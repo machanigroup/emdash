@@ -4,6 +4,7 @@ import * as React from "react";
 import { describe, it, expect, vi, beforeEach } from "vitest";
 
 import type { AdminManifest } from "../../src/lib/api";
+import type { CalendarEntry } from "../../src/lib/api/calendar.js";
 import type { DashboardStats } from "../../src/lib/api/dashboard";
 import type { TransferCapabilities } from "../../src/lib/api/transfer.js";
 import { PluginAdminProvider } from "../../src/lib/plugin-context";
@@ -59,6 +60,13 @@ const mockFetchTransferCapabilities = vi.fn<() => Promise<TransferCapabilities>>
 vi.mock("../../src/lib/api/transfer.js", async () => {
 	const actual = await vi.importActual("../../src/lib/api/transfer.js");
 	return { ...actual, fetchTransferCapabilities: () => mockFetchTransferCapabilities() };
+});
+
+const mockFetchCalendarPage = vi.fn(async () => ({ items: [] as CalendarEntry[] }));
+
+vi.mock("../../src/lib/api/calendar.js", async () => {
+	const actual = await vi.importActual("../../src/lib/api/calendar.js");
+	return { ...actual, fetchCalendarPage: () => mockFetchCalendarPage() };
 });
 
 vi.mock("../../src/lib/api/current-user", async (importOriginal) => ({
@@ -173,6 +181,58 @@ describe("Dashboard", () => {
 		await expect
 			.element(screen.getByRole("link", { name: "Scheduled" }))
 			.toHaveAttribute("href", "/calendar");
+	});
+
+	it("lists upcoming scheduled entries, linked to their editor", async () => {
+		mockFetchCalendarPage.mockResolvedValueOnce({
+			items: [
+				{
+					collection: "pages",
+					id: "p1",
+					locale: "en",
+					title: "Spring launch",
+					status: "draft",
+					kind: "scheduled",
+					at: "2026-12-01T09:00:00.000Z",
+				},
+				{
+					collection: "pages",
+					id: "p2",
+					locale: "en",
+					title: "Already out",
+					status: "published",
+					kind: "published",
+					at: "2026-12-02T09:00:00.000Z",
+				},
+			],
+		});
+		mockFetchDashboardStats.mockResolvedValue(
+			makeStats([
+				{ slug: "pages", label: "Pages", total: 5, published: 2, draft: 3, scheduled: 1 },
+			]),
+		);
+
+		const screen = await render(<Dashboard manifest={manifest} />);
+
+		const card = screen.getByTestId("dashboard-upcoming-scheduled");
+		await expect
+			.element(card.getByRole("link", { name: /Spring launch/ }))
+			.toHaveAttribute("href", "/content/pages/p1");
+		await expect.element(card.getByText("Already out")).not.toBeInTheDocument();
+	});
+
+	it("leaves out upcoming entries when nothing is scheduled", async () => {
+		mockFetchDashboardStats.mockResolvedValue(
+			makeStats([
+				{ slug: "pages", label: "Pages", total: 5, published: 2, draft: 3, scheduled: 0 },
+			]),
+		);
+		const screen = await render(<Dashboard manifest={manifest} />);
+		await expect.element(screen.getByRole("heading", { name: "Drafts" })).toBeInTheDocument();
+		await expect
+			.element(screen.getByTestId("dashboard-upcoming-scheduled"))
+			.not.toBeInTheDocument();
+		expect(mockFetchCalendarPage).not.toHaveBeenCalled();
 	});
 
 	it("does not link the scheduled summary for subscribers, who cannot open the calendar", async () => {

@@ -102,6 +102,8 @@ export async function fetchSwitcherSites(): Promise<SwitcherSite[]> {
 export async function fetchOrganizations(): Promise<{
 	items: OrganizationSummary[];
 	canCreate: boolean;
+	/** Whether the user can open site health and the audit history of every site. */
+	canMonitor?: boolean;
 }> {
 	const response = await apiFetch(`${BASE}/orgs`);
 	return parseApiResponse(response, i18n._(msg`Failed to load organizations`));

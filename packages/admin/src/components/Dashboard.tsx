@@ -7,12 +7,13 @@ import { Link } from "@tanstack/react-router";
 import * as React from "react";
 
 import type { AdminManifest } from "../lib/api";
+import { fetchCalendarPage } from "../lib/api/calendar.js";
 import { useCurrentUser } from "../lib/api/current-user.js";
 import type { CollectionStats, DashboardStats, RecentItem } from "../lib/api/dashboard";
 import { dismissScheduledPolicyRejection, fetchDashboardStats } from "../lib/api/dashboard";
 import { fetchTransferCapabilities, TRANSFER_CAPABILITIES_QUERY_KEY } from "../lib/api/transfer.js";
 import { usePluginWidget } from "../lib/plugin-context";
-import { cn, formatRelativeTime } from "../lib/utils.js";
+import { cn, formatDate, formatRelativeTime } from "../lib/utils.js";
 import { ArrowNext } from "./ArrowIcons";
 import {
 	ContentStatusIcon,
@@ -104,6 +105,12 @@ export function Dashboard({ manifest }: DashboardProps) {
 						/>
 						<RecentActivity items={stats?.recentItems ?? []} loading={isLoading} />
 					</div>
+
+					{stats &&
+						(user?.role ?? 0) >= ROLE_CONTRIBUTOR &&
+						stats.collections.some((collection) => collection.scheduled > 0) && (
+							<UpcomingScheduled manifest={manifest} />
+						)}
 				</>
 			)}
 
@@ -565,6 +572,75 @@ function CountBadge({
 			<span className="sr-only">{label}</span>
 			{count}
 		</Badge>
+	);
+}
+
+// --- Upcoming scheduled publishing ---
+
+const UPCOMING_LIMIT = 5;
+const UPCOMING_WINDOW_DAYS = 61;
+
+function UpcomingScheduled({ manifest }: { manifest: AdminManifest }) {
+	const { t, i18n } = useLingui();
+	const [range] = React.useState(() => {
+		const from = new Date();
+		const to = new Date(from.getTime() + UPCOMING_WINDOW_DAYS * 24 * 60 * 60 * 1000);
+		return { from: from.toISOString(), to: to.toISOString() };
+	});
+	const { data, isLoading, isError } = useQuery({
+		queryKey: ["dashboard-upcoming-scheduled", range.from],
+		queryFn: ({ signal }) => fetchCalendarPage(range, signal),
+	});
+	const items = (data?.items ?? [])
+		.filter((entry) => entry.kind === "scheduled")
+		.slice(0, UPCOMING_LIMIT);
+
+	return (
+		<LayerCard data-testid="dashboard-upcoming-scheduled">
+			<DashboardCardHeading>{t`Coming up`}</DashboardCardHeading>
+			<LayerCard.Primary>
+				{isLoading ? (
+					<SkeletonRows count={3} />
+				) : isError ? (
+					<p className="px-3 text-sm leading-6 text-kumo-subtle">
+						{t`Could not load the publishing calendar`}
+					</p>
+				) : items.length === 0 ? (
+					<p className="px-3 text-sm leading-6 text-pretty text-kumo-subtle">
+						{t`Nothing is due to publish in the next two months`}
+					</p>
+				) : (
+					<div className="space-y-1">
+						{items.map((entry) => (
+							<Link
+								key={`${entry.collection}-${entry.id}`}
+								to="/content/$collection/$id"
+								params={{ collection: entry.collection, id: entry.id }}
+								className="flex items-center justify-between gap-2 rounded-md px-3 py-2 hover:bg-kumo-tint"
+							>
+								<div className="flex min-w-0 items-center gap-2">
+									<ContentStatusIcon state="scheduled" className="shrink-0" />
+									<span className="truncate text-base font-medium leading-5">
+										{entry.title || t`Untitled`}
+									</span>
+									<span className="hidden shrink-0 text-xs leading-5 text-kumo-subtle sm:inline">
+										{manifest.collections[entry.collection]?.label ?? entry.collection}
+									</span>
+								</div>
+								<time
+									dateTime={entry.at}
+									className="shrink-0 text-xs leading-5 text-kumo-subtle tabular-nums"
+								>
+									<bdi>
+										{formatDate(entry.at, i18n.locale, { dateStyle: "medium", timeStyle: "short" })}
+									</bdi>
+								</time>
+							</Link>
+						))}
+					</div>
+				)}
+			</LayerCard.Primary>
+		</LayerCard>
 	);
 }
 

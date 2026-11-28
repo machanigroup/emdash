@@ -20,6 +20,7 @@ import { SettingRow, SettingsFrame, SettingsSection } from "./SettingsLayout.js"
 import { ApprovalsSection } from "./transfer/ApprovalsSection.js";
 import { ExportSection } from "./transfer/ExportSection.js";
 import { ImportSection } from "./transfer/ImportSection.js";
+import { MediaListSection } from "./transfer/MediaListSection.js";
 
 const ROLE_ADMIN = 50;
 
@@ -94,6 +95,7 @@ export function TransferSettings({ focusImport = false }: { focusImport?: boolea
 		<SettingsFrame title={title} description={description}>
 			<div className="grid gap-8">
 				<ExportSection />
+				<MediaListSection />
 				<div ref={importRef} tabIndex={-1} className="scroll-mt-6 outline-none">
 					<ImportSection capabilities={capabilitiesQuery.data} />
 				</div>

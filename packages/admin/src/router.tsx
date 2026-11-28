@@ -56,9 +56,11 @@ import { MagicLinkConfirmPage } from "./components/MagicLinkConfirmPage";
 import { MediaLibrary } from "./components/MediaLibrary";
 import { MenuEditor } from "./components/MenuEditor";
 import { MenuList } from "./components/MenuList";
+import { AuditHistoryPage } from "./components/multisite/AuditHistoryPage";
 import { OrganizationPage } from "./components/multisite/OrganizationPage";
 import { OrganizationsPage } from "./components/multisite/OrganizationsPage";
 import { SiteContext } from "./components/multisite/SiteContext";
+import { SiteHealthPage } from "./components/multisite/SiteHealthPage";
 import { PluginManager } from "./components/PluginManager";
 import { PluginSettings } from "./components/PluginSettings";
 import { Redirects } from "./components/Redirects";
@@ -3587,6 +3589,20 @@ const organizationsRoute = createRoute({
 	staticData: { pageTitle: msg`Organizations` },
 });
 
+const siteHealthRoute = createRoute({
+	getParentRoute: () => adminLayoutRoute,
+	path: "/organizations/health",
+	component: SiteHealthPage,
+	staticData: { pageTitle: msg`Site health`, breadcrumb: { parent: "/organizations" } },
+});
+
+const auditHistoryRoute = createRoute({
+	getParentRoute: () => adminLayoutRoute,
+	path: "/organizations/audit",
+	component: AuditHistoryPage,
+	staticData: { pageTitle: msg`Audit history`, breadcrumb: { parent: "/organizations" } },
+});
+
 const organizationRoute = createRoute({
 	getParentRoute: () => adminLayoutRoute,
 	path: "/organizations/$orgId",
@@ -4122,6 +4138,8 @@ const adminRoutes = adminLayoutRoute.addChildren([
 	pluginRoute,
 	redirectsRoute,
 	organizationsRoute,
+	siteHealthRoute,
+	auditHistoryRoute,
 	organizationRoute,
 	sectionsListRoute,
 	sectionEditRoute,

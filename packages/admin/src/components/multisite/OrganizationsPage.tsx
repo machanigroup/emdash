@@ -14,13 +14,14 @@ import {
 } from "@cloudflare/kumo";
 import { plural } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
-import { Plus } from "@phosphor-icons/react";
+import { ClockCounterClockwise, Heartbeat, Plus } from "@phosphor-icons/react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link, useNavigate } from "@tanstack/react-router";
 import * as React from "react";
 
 import { createOrganization, fetchOrganizations } from "../../lib/api";
 import { DialogError, getMutationError } from "../DialogError.js";
+import { RouterLinkButton } from "../RouterLinkButton.js";
 import { SettingRow, SettingsFrame, SettingsSection } from "../settings/SettingsLayout.js";
 import { useRolesConfig } from "../users/useRolesConfig.js";
 import { slugFromName } from "./slug.js";
@@ -98,10 +99,32 @@ export function OrganizationsPage() {
 			title={title}
 			description={description}
 			actions={
-				data.canCreate ? (
-					<Button icon={<Plus />} onClick={openCreate}>
-						{t`New organization`}
-					</Button>
+				data.canCreate || data.canMonitor ? (
+					<div className="flex flex-wrap gap-2">
+						{data.canMonitor && (
+							<>
+								<RouterLinkButton
+									to="/organizations/health"
+									variant="secondary"
+									icon={<Heartbeat />}
+								>
+									{t`Site health`}
+								</RouterLinkButton>
+								<RouterLinkButton
+									to="/organizations/audit"
+									variant="secondary"
+									icon={<ClockCounterClockwise />}
+								>
+									{t`Audit history`}
+								</RouterLinkButton>
+							</>
+						)}
+						{data.canCreate && (
+							<Button icon={<Plus />} onClick={openCreate}>
+								{t`New organization`}
+							</Button>
+						)}
+					</div>
 				) : undefined
 			}
 		>

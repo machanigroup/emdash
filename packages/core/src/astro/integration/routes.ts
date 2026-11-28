@@ -340,6 +340,11 @@ export function injectCoreRoutes(
 	});
 
 	injectRoute({
+		pattern: "/_emdash/api/admin/media-export",
+		entrypoint: resolveRoute("api/admin/media-export.ts"),
+	});
+
+	injectRoute({
 		pattern: "/_emdash/api/admin/media-usage/repair",
 		entrypoint: resolveRoute("api/admin/media-usage/repair.ts"),
 	});
@@ -1170,6 +1175,8 @@ export function injectMultiSiteRoutes(injectRoute: InjectRoute): void {
 		],
 		["/_emdash/api/multisite/sites/[siteId]/media", "api/multisite/sites/[siteId]/media.ts"],
 		["/_emdash/api/multisite/media-sources", "api/multisite/media-sources.ts"],
+		["/_emdash/api/multisite/health", "api/multisite/health.ts"],
+		["/_emdash/api/multisite/audit", "api/multisite/audit.ts"],
 		["/_emdash/api/multisite/refs", "api/multisite/refs.ts"],
 		["/_emdash/api/multisite/orgs", "api/multisite/orgs/index.ts"],
 		["/_emdash/api/multisite/orgs/[orgId]", "api/multisite/orgs/[orgId]/index.ts"],

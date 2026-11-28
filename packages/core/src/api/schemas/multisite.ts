@@ -33,3 +33,26 @@ export const orgMemberAddBody = z.object({ email: z.email(), role });
 export const orgMemberUpdateBody = z.object({ role });
 
 export const siteRoleBody = z.object({ role });
+
+const auditBound = z.iso
+	.datetime({ offset: true, message: "must be an ISO 8601 datetime" })
+	.transform((value) => new Date(value).toISOString());
+const auditFilter = z.string().trim().min(1).max(200).optional();
+
+export const crossSiteAuditQuery = z
+	.object({
+		orgId: auditFilter,
+		siteId: auditFilter,
+		userId: auditFilter,
+		collection: auditFilter,
+		action: auditFilter,
+		from: auditBound.optional(),
+		to: auditBound.optional(),
+		cursor: z.string().max(2048).optional(),
+		limit: z.coerce.number().int().min(1).max(500).optional().default(100),
+		format: z.enum(["json", "csv"]).optional().default("json"),
+	})
+	.refine((query) => !query.from || !query.to || query.from < query.to, {
+		message: "to must be after from",
+		path: ["to"],
+	});
