@@ -1,5 +1,6 @@
 import { z } from "zod";
 
+import { parseJsonShape } from "../../schema/json-shape.js";
 import {
 	MAX_COLLECTION_GROUP_LENGTH,
 	MAX_COLLECTION_ICON_LENGTH,
@@ -151,8 +152,18 @@ const fieldValidation = z
 		relationSide: z.enum(["parent", "child"]).optional(),
 		allowedTypes: z.array(z.string().min(1).max(63).regex(slugPattern)).optional(),
 		retiredTypes: z.array(z.string().min(1).max(63).regex(slugPattern)).optional(),
+		shape: z.record(z.string(), z.unknown()).optional(),
 	})
 	.superRefine((validation, ctx) => {
+		if (validation.shape !== undefined) {
+			const parsed = parseJsonShape(validation.shape);
+			if (!parsed.success) {
+				for (const error of parsed.errors) {
+					ctx.addIssue({ code: "custom", path: [error.path], message: error.message });
+				}
+			}
+		}
+
 		for (const [minimum, maximum] of [
 			["min", "max"],
 			["minLength", "maxLength"],

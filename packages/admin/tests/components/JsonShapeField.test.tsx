@@ -1,0 +1,117 @@
+import * as React from "react";
+import { describe, expect, it, vi } from "vitest";
+
+import { JsonShapeField } from "../../src/components/JsonShapeField";
+import type { JsonShape } from "../../src/lib/json-shape";
+import { render } from "../utils/render.tsx";
+
+const shape: JsonShape = {
+	type: "object",
+	fields: [
+		{ key: "headline", type: "text", label: "Headline" },
+		{ key: "showBanner", type: "boolean", label: "Show banner" },
+		{ key: "guests", type: "number", integer: true, label: "Guests" },
+		{ key: "cta", type: "link", label: "Call to action" },
+		{
+			key: "faqs",
+			type: "list",
+			label: "FAQs",
+			items: {
+				type: "object",
+				fields: [
+					{ key: "question", type: "text", label: "Question" },
+					{ key: "answer", type: "text", multiline: true, label: "Answer" },
+				],
+			},
+		},
+	],
+};
+
+function Controlled({
+	initial,
+	onChange,
+}: {
+	initial: unknown;
+	onChange: (value: unknown) => void;
+}) {
+	const [value, setValue] = React.useState(initial);
+	return (
+		<JsonShapeField
+			id="field-content"
+			label="Content"
+			shape={shape}
+			value={value}
+			onChange={(next) => {
+				setValue(next);
+				onChange(next);
+			}}
+		/>
+	);
+}
+
+describe("JsonShapeField", () => {
+	it("edits a declared key and keeps keys the shape does not declare", async () => {
+		const onChange = vi.fn();
+		const screen = await render(
+			<Controlled initial={{ headline: "Old", legacy: { keep: [1] } }} onChange={onChange} />,
+		);
+		await expect.element(screen.getByLabelText("Headline")).toHaveValue("Old");
+		await screen.getByLabelText("Headline").fill("New");
+		expect(onChange).toHaveBeenLastCalledWith({ headline: "New", legacy: { keep: [1] } });
+	});
+
+	it("writes typed values for switches and numbers", async () => {
+		const onChange = vi.fn();
+		const screen = await render(<Controlled initial={{}} onChange={onChange} />);
+		await screen.getByRole("switch", { name: "Show banner" }).click();
+		await screen.getByLabelText("Guests").fill("4");
+		expect(onChange).toHaveBeenLastCalledWith({ showBanner: true, guests: 4 });
+	});
+
+	it("adds, reorders and removes list items", async () => {
+		const onChange = vi.fn();
+		const screen = await render(
+			<Controlled
+				initial={{ faqs: [{ question: "First?", answer: "A", note: "kept" }] }}
+				onChange={onChange}
+			/>,
+		);
+		await screen.getByRole("button", { name: "Add item" }).click();
+		expect(onChange).toHaveBeenLastCalledWith({
+			faqs: [{ question: "First?", answer: "A", note: "kept" }, {}],
+		});
+
+		await screen.getByLabelText("Question").nth(1).fill("Second?");
+		await screen.getByRole("button", { name: "Move item 2 up" }).click();
+		expect(onChange).toHaveBeenLastCalledWith({
+			faqs: [{ question: "Second?" }, { question: "First?", answer: "A", note: "kept" }],
+		});
+		await expect.element(screen.getByLabelText("Question").first()).toHaveValue("Second?");
+
+		await screen.getByRole("button", { name: "Remove item 1" }).click();
+		expect(onChange).toHaveBeenLastCalledWith({
+			faqs: [{ question: "First?", answer: "A", note: "kept" }],
+		});
+	});
+
+	it("keeps a bare URL link a string until it gets link text", async () => {
+		const onChange = vi.fn();
+		const screen = await render(<Controlled initial={{ cta: "/old" }} onChange={onChange} />);
+		await screen.getByLabelText("URL").fill("/contact");
+		expect(onChange).toHaveBeenLastCalledWith({ cta: "/contact" });
+		await screen.getByLabelText("Link text").fill("Contact us");
+		expect(onChange).toHaveBeenLastCalledWith({ cta: { href: "/contact", label: "Contact us" } });
+	});
+
+	it("shows a value that does not match its shape as JSON instead of dropping it", async () => {
+		const screen = await render(<Controlled initial={{ faqs: "not a list" }} onChange={vi.fn()} />);
+		await expect.element(screen.getByLabelText("FAQs")).toHaveValue('"not a list"');
+		await expect
+			.element(
+				screen.getByText("This value does not match the structure defined for it", {
+					exact: false,
+				}),
+			)
+			.toBeVisible();
+	});
+});

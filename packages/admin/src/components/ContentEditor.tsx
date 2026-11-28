@@ -77,6 +77,7 @@ import { fromDatetimeLocalInputValue, toDatetimeLocalInputValue } from "../lib/d
 import { getEntryTitle } from "../lib/entryTitle.js";
 import { getFieldLabel } from "../lib/field-label.js";
 import { useStableCallback } from "../lib/hooks.js";
+import { readJsonShape, type JsonShape } from "../lib/json-shape.js";
 import { formatFileSize, getFileIcon, localMediaFileUrl } from "../lib/media-utils";
 import { usePluginAdmins, type PluginAdmins } from "../lib/plugin-context.js";
 import {
@@ -122,6 +123,7 @@ import { focusDocumentStart } from "./editor/BlockCommands.js";
 import { EditorDraftPatchPreview } from "./EditorDraftPatchPreview.js";
 import { EditorPreviewPane, PreviewPaneToggle, usePreviewPane } from "./EditorPreviewPane.js";
 import { ImageFieldRenderer, type ImageFieldValue } from "./ImageFieldRenderer.js";
+import { JsonShapeField } from "./JsonShapeField.js";
 import { NonListFieldValue, isNonListValue } from "./NonListFieldValue.js";
 import { PluginFieldErrorBoundary } from "./PluginFieldErrorBoundary.js";
 import { FieldPresence } from "./presence/FieldPresence.js";
@@ -4421,6 +4423,20 @@ function FieldRenderer({
 		}
 
 		case "json": {
+			const shape = readJsonShape(field.validation?.shape);
+			if (shape) {
+				return (
+					<StructuredJsonField
+						id={id}
+						label={label}
+						shape={shape}
+						value={value}
+						onChange={handleChange}
+						required={field.required}
+						readOnly={readOnly}
+					/>
+				);
+			}
 			const jsonString =
 				typeof value === "string" ? value : value != null ? JSON.stringify(value, null, 2) : "";
 			return (
@@ -5008,6 +5024,54 @@ function UrlFieldEditor({
 /**
  * JSON field editor with syntax validation
  */
+function StructuredJsonField({
+	id,
+	label,
+	shape,
+	value,
+	onChange,
+	required,
+	readOnly,
+}: {
+	id: string;
+	label: string;
+	shape: JsonShape;
+	value: unknown;
+	onChange: (value: unknown) => void;
+	required?: boolean;
+	readOnly?: boolean;
+}) {
+	const { t } = useLingui();
+	const [raw, setRaw] = React.useState(false);
+	return (
+		<div className="grid gap-2">
+			<div className="flex justify-end">
+				<Button variant="ghost" size="sm" onClick={() => setRaw((current) => !current)}>
+					{raw ? t`Edit as form` : t`Edit as JSON`}
+				</Button>
+			</div>
+			{raw ? (
+				<JsonFieldEditor
+					label={label}
+					id={id}
+					value={value != null ? JSON.stringify(value, null, 2) : ""}
+					onChange={onChange}
+					required={required}
+				/>
+			) : (
+				<JsonShapeField
+					id={id}
+					label={label}
+					shape={shape}
+					value={value}
+					onChange={onChange}
+					readOnly={readOnly}
+				/>
+			)}
+		</div>
+	);
+}
+
 function JsonFieldEditor({
 	label,
 	id,

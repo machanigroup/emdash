@@ -1715,6 +1715,31 @@ describe("ContentEditor", () => {
 			await expect.element(textarea).toHaveValue(JSON.stringify(jsonData, null, 2));
 		});
 
+		it("renders json fields with a shape as a form, and as JSON on request", async () => {
+			const screen = await renderEditor({
+				fields: {
+					metadata: {
+						kind: "json",
+						label: "Metadata",
+						validation: {
+							shape: {
+								type: "object",
+								fields: [{ key: "tagline", type: "text", label: "Tagline" }],
+							},
+						},
+					},
+				},
+				item: makeItem({
+					data: { title: "Test", body: "", metadata: { tagline: "Hi", extra: 1 } },
+				}),
+			});
+			await screen.getByLabelText("Tagline").fill("Hello");
+			await screen.getByRole("button", { name: "Edit as JSON" }).click();
+			await expect
+				.element(screen.getByLabelText("Metadata"))
+				.toHaveValue(JSON.stringify({ tagline: "Hello", extra: 1 }, null, 2));
+		});
+
 		it("sizes text field textareas from the rows option", async () => {
 			const screen = await renderEditor({
 				fields: {

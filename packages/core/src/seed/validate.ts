@@ -8,6 +8,7 @@ import { getI18nConfig, resolveConfiguredLocale } from "../i18n/config.js";
 import { isSiteRelativeDestination } from "../redirects/destination.js";
 import { isPattern, validateDestinationParams, validatePattern } from "../redirects/patterns.js";
 import { validateBlockFields } from "../schema/block-type-contract.js";
+import { parseJsonShape } from "../schema/json-shape.js";
 import {
 	FIELD_TYPES,
 	isIndexableFieldType,
@@ -344,6 +345,21 @@ export function validateSeed(data: unknown): ValidationResult {
 							errors.push(
 								`${fieldPrefix}.indexed: a reference field with a targetCollection stores no column to index`,
 							);
+						}
+
+						if (field.validation?.shape !== undefined) {
+							if (field.type !== "json") {
+								errors.push(
+									`${fieldPrefix}.validation.shape: only json fields can declare a shape`,
+								);
+							} else {
+								const parsed = parseJsonShape(field.validation.shape);
+								if (!parsed.success) {
+									for (const error of parsed.errors) {
+										errors.push(`${fieldPrefix}.validation.${error.path}: ${error.message}`);
+									}
+								}
+							}
 						}
 
 						if (field.type === "repeater") {

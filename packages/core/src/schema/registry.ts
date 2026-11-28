@@ -52,6 +52,7 @@ import type {
 } from "../transfer/schema-importer.js";
 import { chunks, SQL_BATCH_SIZE } from "../utils/chunks.js";
 import { resetRegisteredCollectionsCache } from "./collection-slugs-cache.js";
+import { formatJsonShapeErrors, parseJsonShape } from "./json-shape.js";
 import { MAX_SCHEMA_SLUG_LENGTH, SCHEMA_SLUG_PATTERN } from "./slug.js";
 import {
 	type Collection,
@@ -178,6 +179,28 @@ function assertIndexableField(
 		throw new SchemaError(
 			`Field "${slug}" cannot be indexed because it stores no column to index`,
 			"FIELD_NOT_INDEXABLE",
+		);
+	}
+}
+
+function assertJsonShape(
+	field: { type: FieldType; validation?: FieldValidation | null },
+	slug: string,
+): void {
+	const shape = field.validation?.shape;
+	if (shape === undefined) return;
+	if (field.type !== "json") {
+		throw new SchemaError(
+			`Field "${slug}" cannot declare a shape because only json fields have one`,
+			"VALIDATION_ERROR",
+		);
+	}
+	const parsed = parseJsonShape(shape);
+	if (!parsed.success) {
+		throw new SchemaError(
+			`Field "${slug}" has an invalid shape: ${formatJsonShapeErrors(parsed.errors)}`,
+			"VALIDATION_ERROR",
+			{ issues: parsed.errors.map((error) => ({ ...error, path: `validation.${error.path}` })) },
 		);
 	}
 }
@@ -660,6 +683,7 @@ export class SchemaRegistry {
 		for (const field of fields) {
 			this.validateSlug(field.slug, "field");
 			assertIndexableField(field, field.indexed, field.slug);
+			assertJsonShape(field, field.slug);
 			if (RESERVED_FIELD_SLUGS.includes(field.slug)) {
 				throw new SchemaError(`Field slug "${field.slug}" is reserved`, "RESERVED_SLUG");
 			}
@@ -1320,6 +1344,7 @@ export class SchemaRegistry {
 				: input.validation;
 		const columnType = FIELD_TYPE_TO_COLUMN[input.type];
 		assertIndexableField(input, input.indexed, input.slug);
+		assertJsonShape({ type: input.type, validation }, input.slug);
 
 		// Get max sort order
 		const maxSort = await this.db
@@ -1591,6 +1616,9 @@ export class SchemaRegistry {
 					input.indexed ?? field.indexed,
 					fieldSlug,
 				);
+				if (input.validation !== undefined || input.type !== undefined) {
+					assertJsonShape({ type: nextType, validation: nextValidation }, fieldSlug);
+				}
 				if (Object.keys(updates).length === 0) return field;
 
 				activeCoverageInvalidated = await invalidateContentMediaUsageSchemaChange(
