@@ -82,7 +82,7 @@ describe("magic link verify route", () => {
 		const session = { set: vi.fn() };
 		const response = await confirm(token, session);
 		expect(response.status).toBe(200);
-		expect(session.set).toHaveBeenCalledWith("user", { id: userId });
+		expect(session.set).toHaveBeenCalledWith("user", { id: userId, sid: expect.any(String) });
 	});
 
 	it("records a magic-link login for users without passkeys in the list and detail", async () => {

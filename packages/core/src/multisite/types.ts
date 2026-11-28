@@ -56,6 +56,8 @@ export interface OrgInviteTable {
 	role: number;
 	invited_by: string | null;
 	created_at: string;
+	/** Null only for invitations written by code that predates expiry. */
+	expires_at: string | null;
 }
 
 /** Tables in the control-plane database, which is separate from every site database. */

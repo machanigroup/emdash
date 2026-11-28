@@ -822,6 +822,11 @@ export function injectCoreRoutes(
 	});
 
 	injectRoute({
+		pattern: "/_emdash/api/admin/users/[id]/sessions",
+		entrypoint: resolveRoute("api/admin/users/[id]/sessions.ts"),
+	});
+
+	injectRoute({
 		pattern: "/_emdash/api/admin/users/[id]/enable",
 		entrypoint: resolveRoute("api/admin/users/[id]/enable.ts"),
 	});
@@ -1154,6 +1159,16 @@ export function injectCoreRoutes(
 		entrypoint: resolveRoute("api/auth/me.ts"),
 	});
 
+	injectRoute({
+		pattern: "/_emdash/api/auth/sessions",
+		entrypoint: resolveRoute("api/auth/sessions/index.ts"),
+	});
+
+	injectRoute({
+		pattern: "/_emdash/api/auth/sessions/[id]",
+		entrypoint: resolveRoute("api/auth/sessions/[id].ts"),
+	});
+
 	// Logout is always available (though behavior differs by auth mode)
 	injectRoute({
 		pattern: "/_emdash/api/auth/logout",
@@ -1205,6 +1220,11 @@ export function injectMultiSiteRoutes(injectRoute: InjectRoute): void {
 		[
 			"/_emdash/api/multisite/orgs/[orgId]/invites/[email]",
 			"api/multisite/orgs/[orgId]/invites/[email].ts",
+		],
+		["/_emdash/api/multisite/people", "api/multisite/people/index.ts"],
+		[
+			"/_emdash/api/multisite/people/[userId]/sessions",
+			"api/multisite/people/[userId]/sessions.ts",
 		],
 	];
 	for (const [pattern, entrypoint] of routes) {

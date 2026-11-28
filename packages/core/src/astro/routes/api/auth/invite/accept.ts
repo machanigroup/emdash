@@ -13,8 +13,15 @@ import { validateInvite, InviteError, roleFromLevel } from "@emdash-cms/auth";
 import { createKyselyAdapter } from "@emdash-cms/auth/adapters/kysely";
 
 import { apiError, apiSuccess, handleError } from "#api/error.js";
+import {
+	checkRateLimit,
+	getClientIp,
+	rateLimitResponse,
+	recordSignInFailure,
+} from "#auth/rate-limit.js";
+import { getTrustedProxyHeaders } from "#auth/trusted-proxy.js";
 
-export const GET: APIRoute = async ({ url, locals }) => {
+export const GET: APIRoute = async ({ url, locals, request }) => {
 	const { emdash } = locals;
 
 	if (!emdash?.db) {
@@ -26,6 +33,10 @@ export const GET: APIRoute = async ({ url, locals }) => {
 	if (!token) {
 		return apiError("MISSING_PARAM", "Token is required", 400);
 	}
+
+	const ip = getClientIp(request, getTrustedProxyHeaders(emdash.config));
+	const rateLimit = await checkRateLimit(emdash.db, ip, "invite/accept", 10, 60);
+	if (!rateLimit.allowed) return rateLimitResponse(60);
 
 	try {
 		const adapter = createKyselyAdapter(emdash.db);
@@ -39,6 +50,11 @@ export const GET: APIRoute = async ({ url, locals }) => {
 		});
 	} catch (error) {
 		if (error instanceof InviteError) {
+			if (error.code === "invalid_token" || error.code === "token_expired") {
+				await recordSignInFailure(emdash.db, { ip, endpoint: "invite/accept" }).catch(
+					(recordError) => console.error("[invite] counting the failure failed:", recordError),
+				);
+			}
 			const statusMap: Record<string, number> = {
 				invalid_token: 404,
 				token_expired: 410,

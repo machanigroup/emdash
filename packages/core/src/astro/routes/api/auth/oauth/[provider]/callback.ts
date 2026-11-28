@@ -23,7 +23,14 @@ import { getPublicOrigin } from "#api/public-url.js";
 import { finalizeSetup } from "#api/setup-complete.js";
 import { getOAuthEnv } from "#auth/oauth-env.js";
 import { createOAuthStateStore } from "#auth/oauth-state-store.js";
+import {
+	checkRateLimit,
+	getClientIp,
+	isSignInLocked,
+	recordSignInFailure,
+} from "#auth/rate-limit.js";
 import { startUserSession } from "#auth/start-user-session.js";
+import { getTrustedProxyHeaders } from "#auth/trusted-proxy.js";
 import type { AuthProviderDescriptor } from "#auth/types.js";
 import { OptionsRepository } from "#db/repositories/options.js";
 
@@ -164,6 +171,14 @@ export const GET: APIRoute = async ({ params, request, locals, session, redirect
 		);
 	}
 
+	const ip = getClientIp(request, getTrustedProxyHeaders(emdash.config));
+	const rateLimit = await checkRateLimit(emdash.db, ip, "oauth/callback", 20, 60);
+	if (!rateLimit.allowed || (await isSignInLocked(emdash.db, ip))) {
+		return redirect(
+			`/_emdash/admin/login?error=rate_limited&message=${encodeURIComponent("Too many sign-in attempts. Try again later.")}`,
+		);
+	}
+
 	// Validate required params
 	if (!code || !state) {
 		return redirect(
@@ -266,12 +281,19 @@ export const GET: APIRoute = async ({ params, request, locals, session, redirect
 			console.log(`[oauth] Setup complete: created admin user via ${provider} (${user.email})`);
 		}
 
-		await startUserSession(emdash.db, session, user.id);
+		await startUserSession(emdash.db, session, user.id, {
+			method: "oauth",
+			request,
+			config: emdash.config,
+		});
 
 		// Redirect to admin dashboard
 		return redirect("/_emdash/admin");
 	} catch (callbackError) {
 		console.error("OAuth callback error:", callbackError);
+		await recordSignInFailure(emdash.db, { ip, endpoint: `oauth/${provider}/callback` }).catch(
+			(recordError) => console.error("[oauth] counting the failure failed:", recordError),
+		);
 
 		let message = "Authentication failed";
 		let errorCode = "oauth_error";

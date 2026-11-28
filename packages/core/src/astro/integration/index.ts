@@ -240,6 +240,7 @@ export function buildSerializableConfig(resolvedConfig: EmDashConfig): Record<st
 		registry: resolvedConfig.registry,
 		siteUrl: resolvedConfig.siteUrl,
 		trustedProxyHeaders: resolvedConfig.trustedProxyHeaders,
+		sessions: resolvedConfig.sessions,
 		maxUploadSize: resolvedConfig.maxUploadSize,
 		imagePlaceholders: resolvedConfig.imagePlaceholders,
 		admin: resolvedConfig.admin,

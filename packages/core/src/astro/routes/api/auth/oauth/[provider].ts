@@ -17,6 +17,8 @@ import {
 import { getPublicOrigin } from "#api/public-url.js";
 import { getOAuthEnv } from "#auth/oauth-env.js";
 import { createOAuthStateStore } from "#auth/oauth-state-store.js";
+import { checkRateLimit, getClientIp } from "#auth/rate-limit.js";
+import { getTrustedProxyHeaders } from "#auth/trusted-proxy.js";
 
 type ProviderName = "github" | "google" | "microsoft";
 
@@ -125,6 +127,14 @@ export const GET: APIRoute = async ({ params, request, locals, redirect }) => {
 
 	try {
 		const url = new URL(request.url);
+
+		const ip = getClientIp(request, getTrustedProxyHeaders(emdash.config));
+		const rateLimit = await checkRateLimit(emdash.db, ip, "oauth/start", 20, 60);
+		if (!rateLimit.allowed) {
+			return redirect(
+				`${errorRedirectBase}?error=rate_limited&message=${encodeURIComponent("Too many sign-in attempts. Try again in a minute.")}`,
+			);
+		}
 
 		// Astro 6 removed `Astro.locals.runtime.env` (reading it throws).
 		// Cloudflare bindings come from `virtual:emdash/env`. On Node that

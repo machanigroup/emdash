@@ -1036,7 +1036,8 @@ function SiteRolesDialog({
 }
 
 function InvitesSection({ org }: { org: OrganizationDetail }) {
-	const { t } = useLingui();
+	const { t, i18n } = useLingui();
+	const expiryDate = new Intl.DateTimeFormat(i18n.locale, { dateStyle: "medium" });
 	const { getRoleLabel } = useRolesConfig();
 	const queryClient = useQueryClient();
 	const mutation = useMutation({
@@ -1046,7 +1047,7 @@ function InvitesSection({ org }: { org: OrganizationDetail }) {
 	return (
 		<SettingsSection
 			title={t`Pending invitations`}
-			description={t`These people join when they first sign in with the invited email.`}
+			description={t`These people join when they first sign in with the invited email. Invitations expire after 7 days; invite someone again to renew theirs.`}
 		>
 			{org.invites.map((invite) => (
 				<SettingRow key={invite.email}>
@@ -1055,7 +1056,14 @@ function InvitesSection({ org }: { org: OrganizationDetail }) {
 							<div className="truncate text-sm font-medium">
 								<bdi dir="ltr">{invite.email}</bdi>
 							</div>
-							<div className="text-sm text-kumo-subtle">{getRoleLabel(invite.role)}</div>
+							<div className="flex flex-wrap items-center gap-2 text-sm text-kumo-subtle">
+								<span>{getRoleLabel(invite.role)}</span>
+								{invite.expired ? (
+									<Badge variant="warning">{t`Expired`}</Badge>
+								) : invite.expiresAt ? (
+									<span>{t`Expires ${expiryDate.format(new Date(invite.expiresAt))}`}</span>
+								) : null}
+							</div>
 						</div>
 						<Button
 							variant="ghost"

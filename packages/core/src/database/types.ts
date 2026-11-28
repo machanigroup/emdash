@@ -317,6 +317,21 @@ export interface CredentialTable {
 	last_used_at: Generated<string>;
 }
 
+export interface UserSessionTable {
+	id: string;
+	user_id: string;
+	/** How the session was started: passkey, oauth, magic_link, handoff, external, or legacy. */
+	method: string;
+	/** 1 when the sign-in proved possession of a passkey. */
+	second_factor: Generated<number>;
+	ip: string | null;
+	user_agent: string | null;
+	created_at: string;
+	last_seen_at: string;
+	expires_at: string;
+	revoked_at: string | null;
+}
+
 export interface AuthTokenTable {
 	hash: string; // SHA-256 hash of token
 	user_id: string | null;
@@ -782,6 +797,7 @@ export interface Database {
 	_emdash_media_usage_reconciliations: MediaUsageReconciliationTable;
 	users: UserTable;
 	credentials: CredentialTable;
+	_emdash_user_sessions: UserSessionTable;
 	auth_tokens: AuthTokenTable;
 	oauth_accounts: OAuthAccountTable;
 	allowed_domains: AllowedDomainTable;

@@ -533,6 +533,14 @@ export interface EmDashConfig {
 	trustedProxyHeaders?: string[];
 
 	/**
+	 * Lifetime and security of admin sign-in sessions.
+	 *
+	 * Every sign-in is recorded, so people can see and revoke their sessions
+	 * under Settings > Security, and admins can sign a person out everywhere.
+	 */
+	sessions?: SessionsConfig;
+
+	/**
 	 * User middleware that wraps the complete EmDash request pipeline.
 	 *
 	 * Before `next()` it runs before EmDash initializes its runtime or database,
@@ -792,6 +800,28 @@ export interface EmDashConfig {
 	 * ```
 	 */
 	multiSite?: MultiSiteConfig;
+}
+
+export interface SessionsConfig {
+	/**
+	 * How long a session lasts after sign-in, in seconds, however often it is
+	 * used. Defaults to 30 days.
+	 */
+	maxAgeSeconds?: number;
+	/**
+	 * How long a session lasts without being used, in seconds. Defaults to 7
+	 * days.
+	 */
+	idleTimeoutSeconds?: number;
+	/**
+	 * Require Admins to sign in with a passkey. An Admin who signs in another
+	 * way, such as with Google or a magic link, must confirm with a passkey
+	 * before the admin and its API accept the session; an Admin with no passkey
+	 * is asked to add one. In a multi-site deployment with a shared admin host,
+	 * this covers deployment Admins and the Admins of any organization.
+	 * Defaults to `false`. Has no effect with an external auth provider.
+	 */
+	adminSecondFactor?: boolean;
 }
 
 export interface MultiSiteConfig {

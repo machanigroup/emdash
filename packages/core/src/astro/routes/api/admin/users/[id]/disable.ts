@@ -9,6 +9,7 @@ import { createKyselyAdapter } from "@emdash-cms/auth/adapters/kysely";
 import type { APIRoute } from "astro";
 
 import { apiError, apiSuccess, handleError } from "#api/error.js";
+import { revokeUserSessions } from "#auth/user-sessions.js";
 import { withTransaction } from "#db/transaction.js";
 
 export const prerender = false;
@@ -67,6 +68,7 @@ export const POST: APIRoute = async ({ params, locals }) => {
 		// SEC-43: Revoke all OAuth tokens for the disabled user.
 		// Without this, existing refresh tokens remain valid for up to 90 days.
 		await emdash.db.deleteFrom("_emdash_oauth_tokens").where("user_id", "=", id).execute();
+		await revokeUserSessions(emdash.db, id);
 
 		return apiSuccess({ success: true });
 	} catch (error) {

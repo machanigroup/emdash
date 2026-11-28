@@ -19,7 +19,15 @@ import { getSiteTitle } from "#api/site-title.js";
 import { getConfiguredAllowedOrigins, validateAllowedOrigins } from "#auth/allowed-origins.js";
 import { createChallengeStore } from "#auth/challenge-store.js";
 import { getPasskeyConfig } from "#auth/passkey-config.js";
+import {
+	getClientIp,
+	isSignInLocked,
+	rateLimitResponse,
+	recordSignInFailure,
+	SIGN_IN_FAILURE_WINDOW_SECONDS,
+} from "#auth/rate-limit.js";
 import { startUserSession } from "#auth/start-user-session.js";
+import { getTrustedProxyHeaders } from "#auth/trusted-proxy.js";
 import { OptionsRepository } from "#db/repositories/options.js";
 
 import { sessionUnavailableError } from "../../../../session-user.js";
@@ -32,9 +40,15 @@ export const POST: APIRoute = async ({ request, locals, session }) => {
 	}
 	if (!session) return sessionUnavailableError();
 
+	const ip = getClientIp(request, getTrustedProxyHeaders(emdash.config));
+	let credentialId: string | null = null;
 	try {
 		const body = await parseBody(request, passkeyVerifyBody);
 		if (isParseError(body)) return body;
+		credentialId = body.credential.id;
+		if (await isSignInLocked(emdash.db, ip, credentialId)) {
+			return rateLimitResponse(SIGN_IN_FAILURE_WINDOW_SECONDS);
+		}
 
 		// Get passkey config
 		const url = new URL(request.url);
@@ -58,7 +72,11 @@ export const POST: APIRoute = async ({ request, locals, session }) => {
 			challengeStore,
 		);
 
-		await startUserSession(emdash.db, session, user.id);
+		await startUserSession(emdash.db, session, user.id, {
+			method: "passkey",
+			request,
+			config: emdash.config,
+		});
 
 		return apiSuccess({
 			success: true,
@@ -71,6 +89,13 @@ export const POST: APIRoute = async ({ request, locals, session }) => {
 		});
 	} catch (error) {
 		if (error instanceof PasskeyAuthenticationError) {
+			await recordSignInFailure(emdash.db, {
+				ip,
+				account: credentialId,
+				endpoint: "passkey/verify",
+			}).catch((recordError) =>
+				console.error("[passkey] counting the failure failed:", recordError),
+			);
 			return apiError("UNAUTHORIZED", "Authentication failed", 401);
 		}
 

@@ -39,6 +39,7 @@ import { createStorage as virtualCreateStorage } from "virtual:emdash/storage";
 import { after } from "../after.js";
 import { apiError } from "../api/error.js";
 import { startUserSession } from "../auth/start-user-session.js";
+import { requestDetails, sessionPolicy, verifySessionUser } from "../auth/user-sessions.js";
 import { EmDashConfigurationError } from "../config/errors.js";
 import {
 	createRecorder,
@@ -51,6 +52,7 @@ import {
 	resolveRuntimeMigrationMode,
 	type RuntimeMigrationMode,
 } from "../database/migrations/policy.js";
+import { AuditRepository } from "../database/repositories/audit.js";
 import { markRequestScopedDb } from "../database/request-scoped.js";
 import { createDeferredTaskTracker } from "../deferred-tasks.js";
 import {
@@ -77,7 +79,7 @@ import {
 	siteRoleFor,
 	syncSiteUser,
 } from "../multisite/identity.js";
-import { acceptOrgInvites, listSitesForUser } from "../multisite/repository.js";
+import { acceptOrgInvites, isOrgAdmin, listSitesForUser } from "../multisite/repository.js";
 import { getLastContentWriteAt } from "../object-cache/index.js";
 import type { SandboxRunnerFactory } from "../plugins/sandbox/types.js";
 import type { ResolvedPlugin } from "../plugins/types.js";
@@ -1189,7 +1191,11 @@ async function completeHandoff(
 	if (!userId || role === null || !context.session) {
 		return finalizeResponse(apiError("INVALID_TOKEN", "Sign-in link is invalid or expired", 400));
 	}
-	await startUserSession(siteDb, context.session, userId);
+	await startUserSession(siteDb, context.session, userId, {
+		method: "handoff",
+		request: context.request,
+		config: site.config,
+	});
 	return finalizeResponse(
 		new Response(null, { status: 303, headers: { Location: returnPath, ...HANDOFF_HEADERS } }),
 	);
@@ -1227,6 +1233,49 @@ async function selectAdminSite(
 	return null;
 }
 
+function requestHasSessionCookie(context: APIContext): boolean {
+	return context.cookies.get(virtualConfig?.sessionCookieName ?? "astro-session") !== undefined;
+}
+
+type AdminHostSessionCheck = NonNullable<ReturnType<typeof getRequestContext>>["sessionCheck"];
+
+/**
+ * Checks an admin-host session against its record in the control plane, and
+ * whether its user must confirm the sign-in with a passkey: deployment Admins
+ * and the Admins of any organization, when `sessions.adminSecondFactor` is on.
+ */
+async function checkAdminHostSession(
+	context: APIContext,
+	router: SiteRouter,
+	adminConfig: EmDashConfig,
+	accounts: Kysely<Database>,
+	sessionUser: { id: string; sid?: string },
+): Promise<NonNullable<AdminHostSessionCheck>> {
+	const policy = sessionPolicy(adminConfig);
+	const check = await verifySessionUser(accounts, context.session, sessionUser, {
+		policy,
+		details: requestDetails(context.request, adminConfig),
+		adopt: true,
+	});
+	let secondFactorRequired = false;
+	if (policy.adminSecondFactor && check.status === "valid" && !check.secondFactor) {
+		const user = await findControlPlaneUser(accounts, sessionUser.id);
+		secondFactorRequired =
+			!!user && (user.role >= Role.ADMIN || (await isOrgAdmin(router.controlPlane, user.id)));
+	}
+	return { userId: sessionUser.id, check, secondFactorRequired };
+}
+
+function withSessionCheck(
+	sessionCheck: AdminHostSessionCheck,
+	fn: () => Promise<Response>,
+): Promise<Response> {
+	if (!sessionCheck) return fn();
+	const parent = getRequestContext();
+	const ctx = parent ? { ...parent, sessionCheck } : { editMode: false, sessionCheck };
+	return runWithContext(ctx, fn);
+}
+
 /**
  * Requests to the shared admin host. Sign-in and setup run against the control
  * plane. Admin and API requests from a signed-in user run as the site they
@@ -1258,9 +1307,15 @@ async function routeAdminHost(
 		return runAsSiteCheckingAccess(context, router, site, run);
 	}
 	if (isControlPlanePath(pathname) && pathname !== HANDOFF_START_PATH) {
-		return runAsSite(CONTROL_PLANE_SITE_ID, adminConfig, () => {
+		return runAsSite(CONTROL_PLANE_SITE_ID, adminConfig, async (controlRuntime) => {
 			context.locals.emdashMultiSite = { router, config: adminConfig };
-			return run(adminConfig);
+			const sessionUser = requestHasSessionCookie(context)
+				? await resolveSessionUser(context.session)
+				: undefined;
+			const sessionCheck = sessionUser
+				? await checkAdminHostSession(context, router, adminConfig, controlRuntime.db, sessionUser)
+				: undefined;
+			return withSessionCheck(sessionCheck, () => run(adminConfig));
 		});
 	}
 	return runAsSite(
@@ -1268,19 +1323,51 @@ async function routeAdminHost(
 		adminConfig,
 		async (controlRuntime) => {
 			const sessionUser = await resolveSessionUser(context.session);
-			const user = sessionUser
-				? await findControlPlaneUser(controlRuntime.db, sessionUser.id)
-				: null;
+			const sessionCheck = sessionUser
+				? await checkAdminHostSession(context, router, adminConfig, controlRuntime.db, sessionUser)
+				: undefined;
+			const sessionActive = sessionCheck?.check.status === "valid";
+			const user =
+				sessionUser && sessionActive
+					? await findControlPlaneUser(controlRuntime.db, sessionUser.id)
+					: null;
+			const awaitingSecondFactor =
+				sessionCheck?.check.status === "valid" &&
+				!sessionCheck.check.secondFactor &&
+				sessionCheck.secondFactorRequired;
 			if (pathname === HANDOFF_START_PATH) {
 				if (!user || user.disabled) {
 					return finalizeResponse(apiError("NOT_AUTHENTICATED", "Not authenticated", 401));
 				}
+				if (awaitingSecondFactor) {
+					return finalizeResponse(
+						apiError(
+							"SECOND_FACTOR_REQUIRED",
+							"Confirm your sign-in with a passkey to continue",
+							403,
+						),
+					);
+				}
 				return startHandoff(context, router, user);
 			}
-			if (!user || user.disabled) return run(adminConfig);
+			if (!user || user.disabled) return withSessionCheck(sessionCheck, () => run(adminConfig));
 			if (user.emailVerified) {
 				try {
-					await acceptOrgInvites(router.controlPlane, user.id, user.email);
+					await acceptOrgInvites(router.controlPlane, user.id, user.email, {
+						onAccepted: (invites) =>
+							Promise.all(
+								invites.map((invite) =>
+									new AuditRepository(controlRuntime.db).log({
+										actorId: user.id,
+										action: "org_invite_accept",
+										resourceType: "organization",
+										resourceId: invite.orgId,
+										details: { email: user.email, role: invite.role, invitedBy: invite.invitedBy },
+										status: "success",
+									}),
+								),
+							).then(() => undefined),
+					});
 				} catch (error) {
 					console.error("[emdash:multisite] accepting organization invitations failed:", error);
 				}
@@ -1305,30 +1392,32 @@ async function routeAdminHost(
 
 			const selected = site;
 			if (isOrgManagedUserChange(context)) return orgManagedUsersResponse();
-			return runAsSite(
-				selected.siteId,
-				selected.config,
-				async (siteRuntime) => {
-					try {
-						await syncSiteUser(siteRuntime.db, user, selected.role);
-						await ensureSiteSetUp(siteRuntime.db, selected.name);
-					} catch (error) {
-						if (error instanceof MultiSiteError && error.code === "ACCOUNT_CONFLICT") {
-							return finalizeResponse(
-								apiError(
-									"ACCOUNT_CONFLICT",
-									"This site has a separate account with your email",
-									409,
-								),
-							);
+			return withSessionCheck(sessionCheck, () =>
+				runAsSite(
+					selected.siteId,
+					selected.config,
+					async (siteRuntime) => {
+						try {
+							await syncSiteUser(siteRuntime.db, user, selected.role);
+							await ensureSiteSetUp(siteRuntime.db, selected.name);
+						} catch (error) {
+							if (error instanceof MultiSiteError && error.code === "ACCOUNT_CONFLICT") {
+								return finalizeResponse(
+									apiError(
+										"ACCOUNT_CONFLICT",
+										"This site has a separate account with your email",
+										409,
+									),
+								);
+							}
+							console.error("[emdash:multisite] preparing the site for the admin failed:", error);
+							return siteUnavailableResponse();
 						}
-						console.error("[emdash:multisite] preparing the site for the admin failed:", error);
-						return siteUnavailableResponse();
-					}
-					return run(selected.config);
-				},
-				selected.orgId,
-				{ queriesBeforeRender: true, siteLocales: selected.locales },
+						return run(selected.config);
+					},
+					selected.orgId,
+					{ queriesBeforeRender: true, siteLocales: selected.locales },
+				),
 			);
 		},
 		undefined,

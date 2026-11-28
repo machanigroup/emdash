@@ -1,11 +1,14 @@
-import { toRoleLevel, type RoleLevel } from "@emdash-cms/auth";
-import type { Kysely } from "kysely";
+import { Role, toRoleLevel, type RoleLevel } from "@emdash-cms/auth";
+import type { ExpressionBuilder, Kysely } from "kysely";
 import { ulid } from "ulidx";
 
 import { MultiSiteError } from "./errors.js";
 import { requireHostname } from "./hosts.js";
 import { parseSiteLocales } from "./locales.js";
 import type { ControlPlaneDatabase, Organization, Site } from "./types.js";
+
+/** How long an organization invitation can be accepted. */
+export const ORG_INVITE_TTL_MS = 7 * 24 * 60 * 60 * 1000;
 
 const SLUG_PATTERN = /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/;
 
@@ -231,14 +234,24 @@ export async function listSitesForUser(
 /**
  * Invites an email address to an organization. The invitation becomes a
  * membership the next time an account with that email signs in on the admin
- * host, so people can be invited before they have an account.
+ * host, so people can be invited before they have an account. It expires
+ * after {@link ORG_INVITE_TTL_MS}; inviting the same address again renews it.
  */
 export async function inviteToOrg(
 	db: Kysely<ControlPlaneDatabase>,
-	input: { orgId: string; email: string; role: number; invitedBy: string | null },
-): Promise<void> {
+	input: {
+		orgId: string;
+		email: string;
+		role: number;
+		invitedBy: string | null;
+		now?: number;
+	},
+): Promise<{ expiresAt: string }> {
 	const role = requireRole(input.role);
 	const email = input.email.trim().toLowerCase();
+	const now = input.now ?? Date.now();
+	const createdAt = new Date(now).toISOString();
+	const expiresAt = new Date(now + ORG_INVITE_TTL_MS).toISOString();
 	await db
 		.insertInto("_emdash_org_invites")
 		.values({
@@ -246,52 +259,89 @@ export async function inviteToOrg(
 			email,
 			role,
 			invited_by: input.invitedBy,
-			created_at: new Date().toISOString(),
+			created_at: createdAt,
+			expires_at: expiresAt,
 		})
-		.onConflict((oc) => oc.columns(["org_id", "email"]).doUpdateSet({ role }))
+		.onConflict((oc) =>
+			oc.columns(["org_id", "email"]).doUpdateSet({
+				role,
+				invited_by: input.invitedBy,
+				created_at: createdAt,
+				expires_at: expiresAt,
+			}),
+		)
 		.execute();
+	return { expiresAt };
 }
 
+/**
+ * Restricts an invitations query to ones that can still be accepted. An
+ * invitation without an expiry, written by code that predates it, lasts
+ * {@link ORG_INVITE_TTL_MS} from when it was made.
+ */
+function unexpired(now: number) {
+	const nowIso = new Date(now).toISOString();
+	const legacyCutoff = new Date(now - ORG_INVITE_TTL_MS).toISOString();
+	return (eb: ExpressionBuilder<ControlPlaneDatabase, "_emdash_org_invites">) =>
+		eb.or([
+			eb("expires_at", ">", nowIso),
+			eb.and([eb("expires_at", "is", null), eb("created_at", ">", legacyCutoff)]),
+		]);
+}
+
+/** Revokes an invitation. Returns false when there was none. */
 export async function cancelOrgInvite(
 	db: Kysely<ControlPlaneDatabase>,
 	orgId: string,
 	email: string,
-): Promise<void> {
-	await db
+): Promise<boolean> {
+	const result = await db
 		.deleteFrom("_emdash_org_invites")
 		.where("org_id", "=", orgId)
 		.where("email", "=", email.trim().toLowerCase())
-		.execute();
+		.executeTakeFirst();
+	return result.numDeletedRows > 0n;
 }
 
-/** Whether `email` has an invitation to any organization that hasn't been accepted yet. */
+/** Whether `email` has an unexpired invitation to any organization that hasn't been accepted yet. */
 export async function hasPendingOrgInvite(
 	db: Kysely<ControlPlaneDatabase>,
 	email: string,
+	now = Date.now(),
 ): Promise<boolean> {
 	const invite = await db
 		.selectFrom("_emdash_org_invites")
 		.select("org_id")
 		.where("email", "=", email.trim().toLowerCase())
+		.where(unexpired(now))
 		.executeTakeFirst();
 	return invite !== undefined;
 }
 
+export interface AcceptedOrgInvite {
+	orgId: string;
+	role: RoleLevel;
+	invitedBy: string | null;
+}
+
 /**
- * Turns pending invitations for `email` into memberships for `userId`.
- * Returns the number of organizations joined. Existing memberships keep their
- * role.
+ * Turns unexpired invitations for `email` into memberships for `userId`, and
+ * deletes every invitation for `email`, expired ones included. Returns the
+ * number of organizations joined. Existing memberships keep their role.
+ * `onAccepted` runs after the memberships are written.
  */
 export async function acceptOrgInvites(
 	db: Kysely<ControlPlaneDatabase>,
 	userId: string,
 	email: string,
+	options: { now?: number; onAccepted?: (invites: AcceptedOrgInvite[]) => Promise<void> } = {},
 ): Promise<number> {
 	const normalized = email.trim().toLowerCase();
 	const invites = await db
 		.selectFrom("_emdash_org_invites")
-		.select(["org_id", "role"])
+		.select(["org_id", "role", "invited_by"])
 		.where("email", "=", normalized)
+		.where(unexpired(options.now ?? Date.now()))
 		.execute();
 	if (invites.length === 0) return 0;
 	await db.transaction().execute(async (trx) => {
@@ -305,7 +355,28 @@ export async function acceptOrgInvites(
 		}
 		await trx.deleteFrom("_emdash_org_invites").where("email", "=", normalized).execute();
 	});
+	await options.onAccepted?.(
+		invites.map((invite) => ({
+			orgId: invite.org_id,
+			role: toRoleLevel(invite.role),
+			invitedBy: invite.invited_by,
+		})),
+	);
 	return invites.length;
+}
+
+/** Whether `userId` is an Admin of at least one organization. */
+export async function isOrgAdmin(
+	db: Kysely<ControlPlaneDatabase>,
+	userId: string,
+): Promise<boolean> {
+	const row = await db
+		.selectFrom("_emdash_org_members")
+		.select("org_id")
+		.where("user_id", "=", userId)
+		.where("role", ">=", Role.ADMIN)
+		.executeTakeFirst();
+	return row !== undefined;
 }
 
 export interface OrganizationSummary extends Organization {
@@ -554,21 +625,39 @@ export async function listOrgMembers(
 	}));
 }
 
+export interface OrgInvite {
+	email: string;
+	role: RoleLevel;
+	createdAt: string;
+	expiresAt: string;
+	expired: boolean;
+	invitedBy: string | null;
+}
+
+/** An organization's invitations that haven't been accepted, including expired ones. */
 export async function listOrgInvites(
 	db: Kysely<ControlPlaneDatabase>,
 	orgId: string,
-): Promise<Array<{ email: string; role: RoleLevel; createdAt: string }>> {
+	now = Date.now(),
+): Promise<OrgInvite[]> {
 	const rows = await db
 		.selectFrom("_emdash_org_invites")
-		.select(["email", "role", "created_at"])
+		.select(["email", "role", "created_at", "expires_at", "invited_by"])
 		.where("org_id", "=", orgId)
 		.orderBy("created_at")
 		.execute();
-	return rows.map((row) => ({
-		email: row.email,
-		role: toRoleLevel(row.role),
-		createdAt: row.created_at,
-	}));
+	return rows.map((row) => {
+		const expiresAt =
+			row.expires_at ?? new Date(Date.parse(row.created_at) + ORG_INVITE_TTL_MS).toISOString();
+		return {
+			email: row.email,
+			role: toRoleLevel(row.role),
+			createdAt: row.created_at,
+			expiresAt,
+			expired: Date.parse(expiresAt) <= now,
+			invitedBy: row.invited_by,
+		};
+	});
 }
 
 export async function countOrgAdmins(

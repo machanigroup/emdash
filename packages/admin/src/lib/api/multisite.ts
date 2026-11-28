@@ -64,6 +64,9 @@ export interface OrganizationInvite {
 	email: string;
 	role: number;
 	createdAt: string;
+	/** Absent from older servers, whose invitations don't expire. */
+	expiresAt?: string;
+	expired?: boolean;
 }
 
 export interface OrganizationDetail {
@@ -267,6 +270,48 @@ export async function createSiteSignInLink(siteId: string, path = "/"): Promise<
 		i18n._(msg`Failed to open the site`),
 	);
 	return data.url;
+}
+
+export interface PersonSummary {
+	userId: string;
+	email: string;
+	name: string | null;
+	deploymentRole: number;
+	disabled: boolean;
+	lastLoginAt: string | null;
+	activeSessions: number;
+	organizations: Array<{
+		orgId: string;
+		orgName: string;
+		role: number;
+		siteRoles: Array<{ siteId: string; siteName: string; role: number }>;
+	}>;
+}
+
+export interface PeoplePage {
+	items: PersonSummary[];
+	nextCursor?: string;
+	canManageSessions: boolean;
+}
+
+export async function fetchPeople(
+	input: { cursor?: string; search?: string } = {},
+): Promise<PeoplePage> {
+	const params = new URLSearchParams();
+	if (input.cursor) params.set("cursor", input.cursor);
+	if (input.search) params.set("search", input.search);
+	const query = params.size > 0 ? `?${params}` : "";
+	const response = await apiFetch(`${BASE}/people${query}`);
+	return parseApiResponse(response, i18n._(msg`Failed to load people`));
+}
+
+/** Signs a person out of the admin and their sites' own addresses. */
+export async function endPersonSessions(userId: string): Promise<{ revoked: number }> {
+	const response = await apiFetch(
+		`${BASE}/people/${encodeURIComponent(userId)}/sessions`,
+		json("DELETE"),
+	);
+	return parseApiResponse(response, i18n._(msg`Failed to sign the person out`));
 }
 
 /** Reloads the admin on another site. */

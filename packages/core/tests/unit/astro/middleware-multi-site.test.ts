@@ -83,6 +83,11 @@ vi.mock("../../../src/multisite/identity.js", () => identity);
 vi.mock("../../../src/multisite/repository.js", () => ({
 	listSitesForUser: mockListSites,
 	acceptOrgInvites: mockAcceptInvites,
+	isOrgAdmin: vi.fn(async () => false),
+}));
+vi.mock("../../../src/auth/user-sessions.js", async (importOriginal) => ({
+	...(await importOriginal<typeof import("../../../src/auth/user-sessions.js")>()),
+	verifySessionUser: vi.fn(async () => ({ status: "valid", id: "session-1", secondFactor: false })),
 }));
 vi.mock("../../../src/multisite/handoff.js", async (importOriginal) => ({
 	...(await importOriginal<typeof import("../../../src/multisite/handoff.js")>()),
@@ -543,7 +548,12 @@ describe("shared admin host", () => {
 		expect(response.status).toBe(303);
 		expect(response.headers.get("Location")).toBe("/blog");
 		expect(handoff.consumeHandoff).toHaveBeenCalledWith(router.controlPlane, "tok", "site-b");
-		expect(mockStartSession).toHaveBeenCalledWith({ name: "site-b-db" }, ctx.session, ravi.id);
+		expect(mockStartSession).toHaveBeenCalledWith(
+			{ name: "site-b-db" },
+			ctx.session,
+			ravi.id,
+			expect.objectContaining({ method: "handoff" }),
+		);
 	});
 
 	it("refuses a sign-in posted from another website", async () => {
@@ -619,7 +629,12 @@ describe("shared admin host", () => {
 			contextFor("https://admin.example.com/_emdash/admin", { userId: ravi.id }) as never,
 			next,
 		);
-		expect(mockAcceptInvites).toHaveBeenCalledWith(router.controlPlane, ravi.id, ravi.email);
+		expect(mockAcceptInvites).toHaveBeenCalledWith(
+			router.controlPlane,
+			ravi.id,
+			ravi.email,
+			expect.objectContaining({ onAccepted: expect.any(Function) }),
+		);
 	});
 });
 

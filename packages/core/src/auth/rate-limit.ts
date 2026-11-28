@@ -16,6 +16,7 @@ import { sql } from "kysely";
 
 import { after } from "../after.js";
 import { apiError } from "../api/error.js";
+import { AuditRepository } from "../database/repositories/audit.js";
 import type { Database } from "../database/types.js";
 
 /** Loose validation for IPv4 and IPv6 addresses. */
@@ -58,9 +59,7 @@ export async function checkRateLimit(
 		return { allowed: true, count: 0, limit: maxRequests };
 	}
 
-	const windowStart = new Date(
-		Math.floor(Date.now() / (windowSeconds * 1000)) * windowSeconds * 1000,
-	).toISOString();
+	const windowStart = windowStartFor(windowSeconds);
 	const key = `${subject}:${endpoint}`;
 
 	// Atomic upsert: insert or increment, return current count
@@ -90,6 +89,176 @@ export async function checkRateLimit(
 		count,
 		limit: maxRequests,
 	};
+}
+
+function windowStartFor(windowSeconds: number, now = Date.now()): string {
+	return new Date(Math.floor(now / (windowSeconds * 1000)) * windowSeconds * 1000).toISOString();
+}
+
+/** The current count for a subject and endpoint, without counting this request. */
+export async function peekRateLimit(
+	db: Kysely<Database>,
+	subject: string | null,
+	endpoint: string,
+	windowSeconds: number,
+): Promise<number> {
+	if (!subject) return 0;
+	const row = await db
+		.selectFrom("_emdash_rate_limits")
+		.select("count")
+		.where("key", "=", `${subject}:${endpoint}`)
+		.where("window", "=", windowStartFor(windowSeconds))
+		.executeTakeFirst();
+	return row?.count ?? 0;
+}
+
+/** Failed sign-ins are counted over this window, per client address and per account. */
+export const SIGN_IN_FAILURE_WINDOW_SECONDS = 15 * 60;
+/** Failures in one window after which sign-in from that address or for that account is refused. */
+export const SIGN_IN_LOCKOUT_FAILURES = 20;
+/** Failures in one window that raise a security alert. */
+export const SIGN_IN_ALERT_FAILURES = 10;
+const SIGN_IN_FAILURES = "auth/failures";
+
+/**
+ * Rate-limit subjects for a failed sign-in: the client address, and the
+ * account when one is known. Accounts are keyed by a hash, so email addresses
+ * aren't stored in the rate-limit table.
+ */
+/** A short SHA-256 hash of an account identifier such as an email, for rate-limit keys. */
+export async function hashRateLimitSubject(value: string): Promise<string> {
+	const digest = await crypto.subtle.digest(
+		"SHA-256",
+		new TextEncoder().encode(value.trim().toLowerCase()),
+	);
+	return [...new Uint8Array(digest)]
+		.slice(0, 16)
+		.map((byte) => byte.toString(16).padStart(2, "0"))
+		.join("");
+}
+
+async function failureSubjects(ip: string | null, account: string | null | undefined) {
+	const subjects: Array<{ subject: string; kind: "ip" | "account" }> = [];
+	if (ip) subjects.push({ subject: `ip:${ip}`, kind: "ip" });
+	if (account) {
+		subjects.push({ subject: `account:${await hashRateLimitSubject(account)}`, kind: "account" });
+	}
+	return subjects;
+}
+
+/**
+ * Whether sign-in is refused for the address or account after too many
+ * failures in the current window.
+ */
+export async function isSignInLocked(
+	db: Kysely<Database>,
+	ip: string | null,
+	account?: string | null,
+): Promise<boolean> {
+	for (const { subject } of await failureSubjects(ip, account)) {
+		// oxlint-disable-next-line no-await-in-loop -- at most two subjects
+		const count = await peekRateLimit(
+			db,
+			subject,
+			SIGN_IN_FAILURES,
+			SIGN_IN_FAILURE_WINDOW_SECONDS,
+		);
+		if (count >= SIGN_IN_LOCKOUT_FAILURES) return true;
+	}
+	return false;
+}
+
+/**
+ * Counts a failed sign-in against the address and the account. When either
+ * reaches {@link SIGN_IN_ALERT_FAILURES} in a window, logs a
+ * `[emdash:security]` warning and records a `security_alert` in the audit
+ * log, once per window.
+ */
+export async function recordSignInFailure(
+	db: Kysely<Database>,
+	input: { ip: string | null; account?: string | null; endpoint: string },
+): Promise<void> {
+	for (const { subject, kind } of await failureSubjects(input.ip, input.account)) {
+		// oxlint-disable-next-line no-await-in-loop -- at most two subjects
+		const { count } = await checkRateLimit(
+			db,
+			subject,
+			SIGN_IN_FAILURES,
+			SIGN_IN_LOCKOUT_FAILURES,
+			SIGN_IN_FAILURE_WINDOW_SECONDS,
+		);
+		if (count !== SIGN_IN_ALERT_FAILURES) continue;
+		console.warn(
+			`[emdash:security] ${count} failed sign-ins in ${SIGN_IN_FAILURE_WINDOW_SECONDS / 60} minutes for one ${kind}`,
+			{ endpoint: input.endpoint, ip: input.ip },
+		);
+		try {
+			// oxlint-disable-next-line no-await-in-loop -- once per window
+			await new AuditRepository(db).log({
+				action: "security_alert",
+				actorIp: input.ip ?? undefined,
+				resourceType: "sign_in",
+				resourceId: input.endpoint,
+				details: { reason: "repeated_sign_in_failures", subject: kind, failures: count },
+				status: "failure",
+			});
+		} catch (error) {
+			console.error("[emdash:security] recording the alert failed:", error);
+		}
+	}
+}
+
+interface MemoryWindow {
+	start: number;
+	count: number;
+}
+
+const MEMORY_LIMITS_KEY = Symbol.for("emdash:memory-rate-limits");
+const MEMORY_LIMITS_MAX_KEYS = 10_000;
+
+function memoryWindows(): Map<string, MemoryWindow> {
+	const store = globalThis as Record<symbol, unknown>;
+	let windows = store[MEMORY_LIMITS_KEY];
+	if (!(windows instanceof Map)) {
+		windows = new Map<string, MemoryWindow>();
+		store[MEMORY_LIMITS_KEY] = windows;
+	}
+	// eslint-disable-next-line typescript/no-unsafe-type-assertion -- private globalThis slot, written only here
+	return windows as Map<string, MemoryWindow>;
+}
+
+/**
+ * A rate limit kept in this worker's memory, for high-volume public routes
+ * where a database write per request would cost too much. Each worker
+ * instance counts on its own, so the limit is per instance, not global.
+ */
+export function checkMemoryRateLimit(
+	subject: string | null,
+	endpoint: string,
+	maxRequests: number,
+	windowSeconds: number,
+	now = Date.now(),
+): RateLimitResult {
+	if (!subject) return { allowed: true, count: 0, limit: maxRequests };
+	const windows = memoryWindows();
+	const key = `${subject}:${endpoint}`;
+	const windowMs = windowSeconds * 1000;
+	let entry = windows.get(key);
+	if (!entry || now - entry.start >= windowMs) {
+		if (!entry && windows.size >= MEMORY_LIMITS_MAX_KEYS) {
+			for (const [staleKey, stale] of windows) {
+				if (now - stale.start >= windowMs) windows.delete(staleKey);
+			}
+			if (windows.size >= MEMORY_LIMITS_MAX_KEYS) {
+				const oldest = windows.keys().next().value;
+				if (oldest !== undefined) windows.delete(oldest);
+			}
+		}
+		entry = { start: now, count: 0 };
+		windows.set(key, entry);
+	}
+	entry.count++;
+	return { allowed: entry.count <= maxRequests, count: entry.count, limit: maxRequests };
 }
 
 /**

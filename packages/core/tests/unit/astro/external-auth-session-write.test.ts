@@ -115,14 +115,20 @@ describe("external auth session write", () => {
 			.where("id", "=", "user-1")
 			.executeTakeFirstOrThrow();
 
-		expect(session.set).toHaveBeenCalledExactlyOnceWith("user", { id: "user-1" });
+		expect(session.set).toHaveBeenCalledExactlyOnceWith("user", {
+			id: "user-1",
+			sid: expect.any(String),
+		});
 		expect(user.last_login_at).toEqual(expect.any(String));
 	});
 
 	it("writes the session when the read returns null", async () => {
 		const session = await authenticatedRequest(db, async () => null);
 
-		expect(session.set).toHaveBeenCalledExactlyOnceWith("user", { id: "user-1" });
+		expect(session.set).toHaveBeenCalledExactlyOnceWith("user", {
+			id: "user-1",
+			sid: expect.any(String),
+		});
 	});
 
 	it("records the login when replacing a different user's session", async () => {
@@ -133,7 +139,10 @@ describe("external auth session write", () => {
 			.where("id", "=", "user-1")
 			.executeTakeFirstOrThrow();
 
-		expect(session.set).toHaveBeenCalledExactlyOnceWith("user", { id: "user-1" });
+		expect(session.set).toHaveBeenCalledExactlyOnceWith("user", {
+			id: "user-1",
+			sid: expect.any(String),
+		});
 		expect(user.last_login_at).toEqual(expect.any(String));
 	});
 
@@ -142,6 +151,9 @@ describe("external auth session write", () => {
 			throw new Error("session store unavailable");
 		});
 
-		expect(session.set).toHaveBeenCalledExactlyOnceWith("user", { id: "user-1" });
+		expect(session.set).toHaveBeenCalledExactlyOnceWith("user", {
+			id: "user-1",
+			sid: expect.any(String),
+		});
 	});
 });

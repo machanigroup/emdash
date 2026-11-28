@@ -14,6 +14,7 @@ import * as React from "react";
 import { deletePasskey, fetchManifest, fetchPasskeys, renamePasskey } from "../../lib/api";
 import { PasskeyRegistration } from "../auth/PasskeyRegistration.js";
 import { PasskeyList } from "./PasskeyList.js";
+import { SessionList } from "./SessionList.js";
 import { SettingRow, SettingsFrame, SettingsSection } from "./SettingsLayout.js";
 
 interface SecuritySettingsProps {
@@ -200,6 +201,8 @@ export function SecuritySettings({ addPasskey = false }: SecuritySettingsProps) 
 						)}
 					</SettingRow>
 				</SettingsSection>
+
+				<SessionList />
 			</div>
 		</SettingsFrame>
 	);

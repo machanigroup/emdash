@@ -5,6 +5,8 @@ import { after } from "../after.js";
 import type { EmDashConfig } from "../astro/integration/runtime.js";
 import type { SiteRouter } from "../astro/middleware/site.js";
 import type { EmDashHandlers } from "../astro/types.js";
+import { getClientIp } from "../auth/rate-limit.js";
+import { getTrustedProxyHeaders } from "../auth/trusted-proxy.js";
 import { apiError } from "./error.js";
 import type { MultiSiteActor, MultiSiteHandlerContext } from "./handlers/multisite.js";
 import { getSiteBaseUrl } from "./site-url.js";
@@ -77,6 +79,7 @@ export function multiSiteRequest(
 				return db;
 			},
 			invalidateHosts: () => router.invalidate(),
+			actorIp: request ? getClientIp(request, getTrustedProxyHeaders(multiSite.config)) : null,
 			...(emdash && request ? { inviteAccount: accountInviter(emdash, request) } : {}),
 		},
 		actor: { id: user.id, role: user.role },

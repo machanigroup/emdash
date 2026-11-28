@@ -4,6 +4,7 @@ import { type Migration, type MigrationProvider, Migrator } from "kysely/migrati
 import * as m001 from "./migrations/001_organizations.js";
 import * as m002 from "./migrations/002_site_handoffs.js";
 import * as m003 from "./migrations/003_site_locales.js";
+import * as m004 from "./migrations/004_invite_expiry.js";
 import type { ControlPlaneDatabase } from "./types.js";
 
 /**
@@ -18,6 +19,7 @@ const MIGRATIONS: Record<string, Migration> = {
 	"001_organizations": m001,
 	"002_site_handoffs": m002,
 	"003_site_locales": m003,
+	"004_invite_expiry": m004,
 };
 
 class ControlPlaneMigrationProvider implements MigrationProvider {

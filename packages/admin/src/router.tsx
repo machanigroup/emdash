@@ -59,6 +59,7 @@ import { MenuList } from "./components/MenuList";
 import { AuditHistoryPage } from "./components/multisite/AuditHistoryPage";
 import { OrganizationPage } from "./components/multisite/OrganizationPage";
 import { OrganizationsPage } from "./components/multisite/OrganizationsPage";
+import { PeoplePage } from "./components/multisite/PeoplePage";
 import { SiteContext } from "./components/multisite/SiteContext";
 import { SiteHealthPage } from "./components/multisite/SiteHealthPage";
 import { PluginManager } from "./components/PluginManager";
@@ -3659,6 +3660,13 @@ const auditHistoryRoute = createRoute({
 	staticData: { pageTitle: msg`Audit history`, breadcrumb: { parent: "/organizations" } },
 });
 
+const peopleRoute = createRoute({
+	getParentRoute: () => adminLayoutRoute,
+	path: "/people",
+	component: PeoplePage,
+	staticData: { pageTitle: msg`People` },
+});
+
 const organizationRoute = createRoute({
 	getParentRoute: () => adminLayoutRoute,
 	path: "/organizations/$orgId",
@@ -4196,6 +4204,7 @@ const adminRoutes = adminLayoutRoute.addChildren([
 	organizationsRoute,
 	siteHealthRoute,
 	auditHistoryRoute,
+	peopleRoute,
 	organizationRoute,
 	sectionsListRoute,
 	sectionEditRoute,

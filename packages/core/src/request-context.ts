@@ -19,6 +19,7 @@
 
 import { AsyncLocalStorage } from "node:async_hooks";
 
+import type { SessionCheck } from "./auth/user-sessions.js";
 import type { QueryRecorder } from "./database/instrumentation.js";
 import { createDeferredTaskTracker, type DeferredTaskTracker } from "./deferred-tasks.js";
 import type { SiteSettings } from "./settings/types.js";
@@ -133,6 +134,13 @@ export interface EmDashRequestContext {
 	 * of a deployment that signs people in on a shared admin host.
 	 */
 	refreshSiteAccount?: (userId: string) => Promise<number | null>;
+	/**
+	 * The shared admin host's check of the request's session. Admin-host
+	 * sessions are recorded in the control plane, while the auth middleware
+	 * runs as the selected site, so the admin host checks the session first and
+	 * the auth middleware uses this result for `userId`.
+	 */
+	sessionCheck?: { userId: string; check: SessionCheck; secondFactorRequired: boolean };
 	/**
 	 * Query recorder attached by middleware when EMDASH_QUERY_LOG=1 is set.
 	 * The Kysely `log` hook appends an event per query; middleware flushes

@@ -6,16 +6,21 @@
  */
 
 import type { Kysely } from "kysely";
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import {
 	handleDeviceCodeRequest,
 	handleDeviceTokenExchange,
 } from "../../../src/api/handlers/device-flow.js";
 import {
+	checkMemoryRateLimit,
 	checkRateLimit,
 	cleanupExpiredRateLimits,
 	getClientIp,
+	isSignInLocked,
+	recordSignInFailure,
+	SIGN_IN_ALERT_FAILURES,
+	SIGN_IN_LOCKOUT_FAILURES,
 } from "../../../src/auth/rate-limit.js";
 import type { Database } from "../../../src/database/types.js";
 import { setupTestDatabase } from "../../utils/test-db.js";
@@ -426,5 +431,53 @@ describe("Device Token Exchange: slow_down enforcement", () => {
 		expect(poll.success).toBe(false);
 		// Should be authorization_pending, not slow_down
 		expect(poll.deviceFlowError).toBe("authorization_pending");
+	});
+});
+
+describe("failed sign-ins", () => {
+	it("alerts once at the threshold and locks the address and account at the limit", async () => {
+		const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+		for (let i = 0; i < SIGN_IN_LOCKOUT_FAILURES; i++) {
+			expect(await isSignInLocked(db, "198.51.100.1", "cred-1")).toBe(false);
+			// oxlint-disable-next-line no-await-in-loop -- counts one failure at a time
+			await recordSignInFailure(db, {
+				ip: "198.51.100.1",
+				account: "cred-1",
+				endpoint: "passkey/verify",
+			});
+		}
+		expect(await isSignInLocked(db, "198.51.100.1")).toBe(true);
+		expect(await isSignInLocked(db, "198.51.100.2", "cred-1")).toBe(true);
+		expect(await isSignInLocked(db, "198.51.100.2", "cred-2")).toBe(false);
+
+		const alerts = await db
+			.selectFrom("audit_logs")
+			.select(["action", "details"])
+			.where("action", "=", "security_alert")
+			.execute();
+		expect(alerts).toHaveLength(2);
+		expect(alerts.map((alert) => JSON.parse(alert.details ?? "{}").failures)).toEqual([
+			SIGN_IN_ALERT_FAILURES,
+			SIGN_IN_ALERT_FAILURES,
+		]);
+		expect(warn).toHaveBeenCalledTimes(2);
+		const keys = await db.selectFrom("_emdash_rate_limits").select("key").execute();
+		expect(keys.some((row) => row.key.includes("cred-1"))).toBe(false);
+		warn.mockRestore();
+	});
+});
+
+describe("checkMemoryRateLimit", () => {
+	it("counts per subject within a window and starts over in the next", () => {
+		const now = 1_000_000;
+		for (let i = 1; i <= 3; i++) {
+			expect(checkMemoryRateLimit("203.0.113.9", "test-memory", 3, 60, now).allowed).toBe(true);
+		}
+		expect(checkMemoryRateLimit("203.0.113.9", "test-memory", 3, 60, now).allowed).toBe(false);
+		expect(checkMemoryRateLimit("203.0.113.10", "test-memory", 3, 60, now).allowed).toBe(true);
+		expect(checkMemoryRateLimit("203.0.113.9", "test-memory", 3, 60, now + 60_000).allowed).toBe(
+			true,
+		);
+		expect(checkMemoryRateLimit(null, "test-memory", 0, 60, now).allowed).toBe(true);
 	});
 });
