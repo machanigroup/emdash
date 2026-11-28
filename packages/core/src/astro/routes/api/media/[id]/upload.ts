@@ -5,8 +5,10 @@ import { ulid } from "ulidx";
 import { requireOwnerPerm, requirePerm } from "#api/authorize.js";
 import { apiError, apiSuccess, handleError } from "#api/error.js";
 import { MediaRepository } from "#db/repositories/media.js";
+import { contentMatchesType, UPLOAD_SNIFF_BYTES } from "#media/content-sniff.js";
 import { normalizeMime } from "#media/mime.js";
 import { removeUploadAttempt } from "#media/upload-attempts.js";
+import { SVG_MIME_TYPE } from "#media/upload-policy.js";
 import { computeContentHash, MAX_CONTENT_HASH_BYTES } from "#utils/hash.js";
 
 export const prerender = false;
@@ -146,6 +148,7 @@ export const PUT: APIRoute = async ({ params, request, locals }) => {
 		let receivedSize = 0;
 		const shouldHash = expectedSize > 0 && expectedSize <= MAX_CONTENT_HASH_BYTES;
 		let hashBytes: Uint8Array | null = null;
+		const leadingBytes = new Uint8Array(Math.min(expectedSize, UPLOAD_SNIFF_BYTES));
 		const checkedBody = requestBody.pipeThrough(
 			new TransformStream<Uint8Array, Uint8Array>({
 				transform(chunk, controller) {
@@ -154,6 +157,9 @@ export const PUT: APIRoute = async ({ params, request, locals }) => {
 					if (receivedSize > expectedSize) {
 						controller.error(new UploadBodyError("PAYLOAD_TOO_LARGE"));
 						return;
+					}
+					if (offset < leadingBytes.byteLength) {
+						leadingBytes.set(chunk.subarray(0, leadingBytes.byteLength - offset), offset);
 					}
 					if (shouldHash && chunk.byteLength > 0) {
 						if (!hashBytes) {
@@ -206,6 +212,14 @@ export const PUT: APIRoute = async ({ params, request, locals }) => {
 		if (receivedSize !== expectedSize || attemptSize !== expectedSize) {
 			await removeUploadAttempt(emdash.storage, repo, attemptKey);
 			return apiError("UPLOAD_SIZE_MISMATCH", "Upload size does not match the media item", 400);
+		}
+		if (
+			media.mimeType !== SVG_MIME_TYPE &&
+			leadingBytes.byteLength > 0 &&
+			!contentMatchesType(media.mimeType, leadingBytes)
+		) {
+			await removeUploadAttempt(emdash.storage, repo, attemptKey);
+			return apiError("INVALID_TYPE", "File contents do not match its file type", 400);
 		}
 		const contentHash = hashBytes ? await computeContentHash(hashBytes) : undefined;
 

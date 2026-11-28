@@ -14,11 +14,12 @@ import { ulid } from "ulidx";
 
 import { requirePerm } from "#api/authorize.js";
 import { apiError, apiSuccess, handleError } from "#api/error.js";
-import { GLOBAL_UPLOAD_ALLOWLIST, resolveFieldAllowlist } from "#api/handlers/media-allowlist.js";
+import { resolveFieldAllowlist } from "#api/handlers/media-allowlist.js";
 import { isParseError, parseBody } from "#api/parse.js";
-import { DEFAULT_MAX_UPLOAD_SIZE, mediaUploadUrlBody } from "#api/schemas.js";
+import { DEFAULT_MAX_UPLOAD_SIZE, formatFileSize, mediaUploadUrlBody } from "#api/schemas.js";
 import { MediaRepository } from "#db/repositories/media.js";
-import { matchesMimeAllowlist, normalizeMime, resolveUploadMimeType } from "#media/mime.js";
+import { normalizeMime, resolveUploadMimeType } from "#media/mime.js";
+import { isUploadTypeAllowed, loadUploadPolicy, maxUploadSizeFor } from "#media/upload-policy.js";
 
 export const prerender = false;
 
@@ -109,10 +110,19 @@ export const POST: APIRoute = async ({ request, locals }) => {
 		const fieldAllowlist = body.fieldId
 			? await resolveFieldAllowlist(emdash.db, body.fieldId, body.blockType, body.blockVersion)
 			: null;
-		const allowlist = fieldAllowlist ?? [...GLOBAL_UPLOAD_ALLOWLIST];
+		const policy = await loadUploadPolicy(emdash.db);
 
-		if (!matchesMimeAllowlist(mimeType, allowlist)) {
+		if (!isUploadTypeAllowed(policy, mimeType, fieldAllowlist)) {
 			return apiError("INVALID_TYPE", "File type not allowed", 400);
+		}
+
+		const typeMaxSize = maxUploadSizeFor(policy, mimeType, maxSize);
+		if (body.size > typeMaxSize) {
+			return apiError(
+				"PAYLOAD_TOO_LARGE",
+				`File exceeds maximum size of ${formatFileSize(typeMaxSize)}`,
+				413,
+			);
 		}
 
 		const repo = new MediaRepository(emdash.db);

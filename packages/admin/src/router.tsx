@@ -81,6 +81,7 @@ import { SeoSettings } from "./components/settings/SeoSettings";
 import { SidebarsSettings } from "./components/settings/SidebarsSettings";
 import { SocialSettings } from "./components/settings/SocialSettings";
 import { TransferSettings } from "./components/settings/TransferSettings";
+import { UploadSettings } from "./components/settings/UploadSettings";
 import { SetupWizard } from "./components/SetupWizard";
 import { Shell } from "./components/Shell";
 import { SignupPage } from "./components/SignupPage";
@@ -3239,6 +3240,20 @@ const mediaUsageSettingsRoute = createRoute({
 	},
 });
 
+const uploadSettingsRoute = createRoute({
+	getParentRoute: () => adminLayoutRoute,
+	path: "/settings/uploads",
+	component: () => (
+		<RequireAdmin>
+			<UploadSettings />
+		</RequireAdmin>
+	),
+	staticData: {
+		pageTitle: msg`Upload rules`,
+		breadcrumb: { parent: "/settings", label: msg`Upload rules` },
+	},
+});
+
 // Security settings route
 const securitySettingsRoute = createRoute({
 	getParentRoute: () => adminLayoutRoute,
@@ -4132,6 +4147,7 @@ const adminRoutes = adminLayoutRoute.addChildren([
 	widgetsRoute,
 	settingsRoute,
 	mediaUsageSettingsRoute,
+	uploadSettingsRoute,
 	generalSettingsRoute,
 	socialSettingsRoute,
 	seoSettingsRoute,

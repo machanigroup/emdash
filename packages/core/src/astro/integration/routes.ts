@@ -502,6 +502,11 @@ export function injectCoreRoutes(
 	});
 
 	injectRoute({
+		pattern: "/_emdash/api/settings/uploads",
+		entrypoint: resolveRoute("api/settings/uploads.ts"),
+	});
+
+	injectRoute({
 		pattern: "/_emdash/api/settings/domain",
 		entrypoint: resolveRoute("api/settings/domain.ts"),
 	});

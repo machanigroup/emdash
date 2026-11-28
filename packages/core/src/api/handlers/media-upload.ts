@@ -14,13 +14,18 @@ import { ulid } from "ulidx";
 import { MediaRepository, type MediaItem } from "../../database/repositories/media.js";
 import type { Database } from "../../database/types.js";
 import { enrichImageMetadata } from "../../media/enrich.js";
-import { matchesMimeAllowlist, normalizeMime, resolveUploadMimeType } from "../../media/mime.js";
+import { normalizeMime, resolveUploadMimeType } from "../../media/mime.js";
+import {
+	isUploadTypeAllowed,
+	loadUploadPolicy,
+	maxUploadSizeFor,
+	prepareUploadBytes,
+} from "../../media/upload-policy.js";
 import type { Storage } from "../../storage/types.js";
 import { decodeBase64Bytes } from "../../utils/base64.js";
 import { computeContentHash } from "../../utils/hash.js";
 import { CONTENT_TYPE_RE, DEFAULT_MAX_UPLOAD_SIZE, formatFileSize } from "../schemas/media.js";
 import type { ApiResult } from "../types.js";
-import { GLOBAL_UPLOAD_ALLOWLIST } from "./media-allowlist.js";
 
 export interface MediaUploadInput {
 	/** Original filename (e.g. 'logo.png'); the extension is kept on the storage key. */
@@ -111,7 +116,7 @@ export async function handleMediaUpload(
 
 	const acquired = await acquireBytes(input, rawMax);
 	if ("success" in acquired) return acquired;
-	const { bytes } = acquired;
+	let { bytes } = acquired;
 
 	let filename = input.filename;
 	// Resolve from the supplied content type where possible, but fall back to
@@ -128,14 +133,19 @@ export async function handleMediaUpload(
 		return fail("VALIDATION_ERROR", "Invalid content type");
 	}
 
-	if (!matchesMimeAllowlist(mimeType, GLOBAL_UPLOAD_ALLOWLIST)) {
-		return fail("INVALID_TYPE", "File type not allowed");
-	}
-	if (bytes.byteLength > rawMax) {
-		return fail("PAYLOAD_TOO_LARGE", `File exceeds maximum size of ${formatFileSize(rawMax)}`);
-	}
-
 	try {
+		const policy = await loadUploadPolicy(db);
+		if (!isUploadTypeAllowed(policy, mimeType, null)) {
+			return fail("INVALID_TYPE", "File type not allowed");
+		}
+		const typeMaxSize = maxUploadSizeFor(policy, mimeType, rawMax);
+		if (bytes.byteLength > typeMaxSize) {
+			return fail(
+				"PAYLOAD_TOO_LARGE",
+				`File exceeds maximum size of ${formatFileSize(typeMaxSize)}`,
+			);
+		}
+
 		if (hooks.beforeUpload) {
 			const processed = await hooks.beforeUpload({
 				name: filename,
@@ -148,9 +158,15 @@ export async function handleMediaUpload(
 			if (!CONTENT_TYPE_RE.test(processed.type)) {
 				return fail("VALIDATION_ERROR", "Invalid content type");
 			}
-			if (!matchesMimeAllowlist(mimeType, GLOBAL_UPLOAD_ALLOWLIST)) {
+			if (!isUploadTypeAllowed(policy, mimeType, null)) {
 				return fail("INVALID_TYPE", "File type not allowed");
 			}
+		}
+		const prepared = prepareUploadBytes(mimeType, bytes);
+		if (!prepared.ok) return fail(prepared.code, prepared.message);
+		if (prepared.bytes !== bytes) {
+			bytes = prepared.bytes;
+			size = bytes.byteLength;
 		}
 		const contentHash = await computeContentHash(bytes);
 		const repo = new MediaRepository(db);
