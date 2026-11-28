@@ -2,6 +2,7 @@ import type { Kysely } from "kysely";
 
 import { after } from "../after.js";
 import { MultiSiteError } from "./errors.js";
+import { parseSiteLocales } from "./locales.js";
 import type { ControlPlaneDatabase } from "./types.js";
 
 const HOST_LABEL = "[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?";
@@ -43,6 +44,8 @@ export interface ResolvedSiteHost {
 	primaryHostname: string | null;
 	databaseRef: string;
 	storageRef: string | null;
+	/** The site's content locales, or null when it uses every locale the deployment configures. */
+	locales: string[] | null;
 }
 
 /** Active sites by id, and by each hostname they answer on. */
@@ -142,6 +145,7 @@ export class SiteHostResolver {
 				"s.name",
 				"s.database_ref",
 				"s.storage_ref",
+				"s.locales",
 			])
 			.where("s.status", "=", "active")
 			.execute();
@@ -155,6 +159,7 @@ export class SiteHostResolver {
 				primaryHostname: null,
 				databaseRef: row.database_ref,
 				storageRef: row.storage_ref,
+				locales: parseSiteLocales(row.locales),
 			};
 			if (row.hostname && (row.is_primary === 1 || site.primaryHostname === null)) {
 				site.primaryHostname = row.hostname;

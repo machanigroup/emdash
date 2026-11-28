@@ -6,7 +6,7 @@ import { userEvent } from "vitest/browser";
 
 import "../../../dist/styles.css";
 import { OrganizationPage } from "../../../src/components/multisite/OrganizationPage";
-import type { OrganizationDetail } from "../../../src/lib/api";
+import { ApiResponseError, type OrganizationDetail } from "../../../src/lib/api";
 import { render } from "../../utils/render";
 
 const api = vi.hoisted(() => ({
@@ -22,6 +22,23 @@ const api = vi.hoisted(() => ({
 	renameOrganization: vi.fn(),
 	switchToSite: vi.fn(),
 	createSiteSignInLink: vi.fn(),
+}));
+
+const siteApi = vi.hoisted(() => ({
+	setSiteLogo: vi.fn(),
+	uploadSiteLogo: vi.fn(),
+	fetchSharedMedia: vi.fn(),
+}));
+
+vi.mock("../../../src/lib/api/multisite", async () => ({
+	...(await vi.importActual<object>("../../../src/lib/api/multisite")),
+	setSiteLogo: siteApi.setSiteLogo,
+	uploadSiteLogo: siteApi.uploadSiteLogo,
+}));
+
+vi.mock("../../../src/lib/api/shared-media", async () => ({
+	...(await vi.importActual<object>("../../../src/lib/api/shared-media")),
+	fetchSharedMedia: siteApi.fetchSharedMedia,
 }));
 
 vi.mock("../../../src/lib/api", async () => ({
@@ -211,5 +228,133 @@ describe("OrganizationPage", () => {
 		await expect.element(dialog.getByText("Brand A")).toBeVisible();
 		await dialog.getByRole("button", { name: "Done" }).click();
 		await expect.element(dialog).not.toBeInTheDocument();
+	});
+
+	describe("editing a site", () => {
+		const twoHosts = () =>
+			org({
+				contentLocales: { defaultLocale: "en", locales: ["en", "hi", "te"] },
+				sites: [
+					{
+						...org().sites[0]!,
+						hostnames: ["brand-a.com", "www.brand-a.com"],
+						locales: null,
+						logo: null,
+					},
+				],
+			});
+
+		it("reorders, removes, and adds hostnames, and saves the site's languages", async () => {
+			api.fetchOrganization.mockResolvedValue(twoHosts());
+			api.updateSite.mockResolvedValue(undefined);
+			const screen = await renderPage();
+			await screen.getByRole("button", { name: "Edit Brand A" }).click();
+			const dialog = screen.getByRole("dialog", { name: "Edit Brand A" });
+
+			await dialog.getByRole("button", { name: "Make primary" }).click();
+			await dialog.getByRole("button", { name: "Remove brand-a.com" }).click();
+			await userEvent.fill(dialog.getByLabelText("Add a hostname"), "not a host");
+			await dialog.getByRole("button", { name: "Add", exact: true }).click();
+			await expect
+				.element(dialog.getByText("Enter a domain name such as www.example.com."))
+				.toBeVisible();
+			await userEvent.fill(
+				dialog.getByLabelText("Add a hostname"),
+				"https://Shop.Brand-A.com/home",
+			);
+			await dialog.getByRole("button", { name: "Add", exact: true }).click();
+
+			await expect
+				.element(dialog.getByRole("checkbox", { name: "English (default)" }))
+				.toBeDisabled();
+			await dialog.getByRole("checkbox", { name: "Telugu" }).click();
+			await dialog.getByRole("button", { name: "Save" }).click();
+
+			await vi.waitFor(() =>
+				expect(api.updateSite).toHaveBeenCalledWith("site-a", {
+					name: "Brand A",
+					hostnames: ["www.brand-a.com", "shop.brand-a.com"],
+					status: "active",
+					locales: ["en", "hi"],
+				}),
+			);
+		});
+
+		it("marks the hostnames another site already uses", async () => {
+			api.fetchOrganization.mockResolvedValue(twoHosts());
+			api.updateSite.mockRejectedValue(
+				new ApiResponseError(409, "HOSTNAME_TAKEN", "Another site already uses www.brand-a.com", {
+					conflicts: [{ hostname: "www.brand-a.com", siteId: "site-b", siteName: "Brand B" }],
+				}),
+			);
+			const screen = await renderPage();
+			await screen.getByRole("button", { name: "Edit Brand A" }).click();
+			const dialog = screen.getByRole("dialog", { name: "Edit Brand A" });
+			await dialog.getByRole("button", { name: "Save" }).click();
+
+			await expect.element(dialog.getByText("Used by Brand B")).toBeVisible();
+			await expect.element(dialog.getByRole("alert")).toHaveTextContent("www.brand-a.com");
+		});
+
+		it("leaves out languages when the deployment has one", async () => {
+			api.updateSite.mockResolvedValue(undefined);
+			const screen = await renderPage();
+			await screen.getByRole("button", { name: "Edit Brand A" }).click();
+			const dialog = screen.getByRole("dialog", { name: "Edit Brand A" });
+			expect(dialog.getByText("Content languages").query()).toBeNull();
+			await dialog.getByRole("button", { name: "Save" }).click();
+			await vi.waitFor(() =>
+				expect(api.updateSite).toHaveBeenCalledWith("site-a", {
+					name: "Brand A",
+					hostnames: ["brand-a.com"],
+					status: "active",
+				}),
+			);
+		});
+
+		it("picks a logo from the site's media library", async () => {
+			api.fetchOrganization.mockResolvedValue(twoHosts());
+			siteApi.fetchSharedMedia.mockResolvedValue({
+				items: [
+					{
+						id: "m-logo",
+						filename: "logo.png",
+						mimeType: "image/png",
+						previewUrl: "https://brand-a.com/_emdash/api/media/file/logo.png",
+					},
+				],
+			});
+			siteApi.setSiteLogo.mockResolvedValue({
+				mediaId: "m-logo",
+				url: "https://brand-a.com/_emdash/api/media/file/logo.png",
+			});
+			const screen = await renderPage();
+			await screen.getByRole("button", { name: "Edit Brand A" }).click();
+			await screen.getByRole("button", { name: "Choose from media" }).click();
+			const picker = screen.getByRole("dialog", { name: "Choose a logo" });
+			await picker.getByRole("button", { name: "Use logo.png" }).click();
+
+			await vi.waitFor(() => expect(siteApi.setSiteLogo).toHaveBeenCalledWith("site-a", "m-logo"));
+			expect(siteApi.fetchSharedMedia).toHaveBeenCalledWith(
+				"site-a",
+				expect.objectContaining({ mimeType: "image/" }),
+			);
+			await expect.element(screen.getByRole("img", { name: "Logo of Brand A" })).toBeVisible();
+			await expect.element(picker).not.toBeInTheDocument();
+		});
+
+		it("uploads a logo into the site's media library", async () => {
+			api.fetchOrganization.mockResolvedValue(twoHosts());
+			siteApi.uploadSiteLogo.mockResolvedValue({ mediaId: "m-new", url: null });
+			const screen = await renderPage();
+			await screen.getByRole("button", { name: "Edit Brand A" }).click();
+			const file = new File([new Uint8Array([137, 80, 78, 71])], "logo.png", { type: "image/png" });
+			await userEvent.upload(screen.getByLabelText("Upload a logo"), file);
+
+			await vi.waitFor(() =>
+				expect(siteApi.uploadSiteLogo).toHaveBeenCalledWith("site-a", expect.any(File)),
+			);
+			await expect.element(screen.getByText(/media has no public address yet/)).toBeVisible();
+		});
 	});
 });

@@ -1169,6 +1169,7 @@ export function injectMultiSiteRoutes(injectRoute: InjectRoute): void {
 			"api/multisite/sites/[siteId]/import-accounts.ts",
 		],
 		["/_emdash/api/multisite/sites/[siteId]/media", "api/multisite/sites/[siteId]/media.ts"],
+		["/_emdash/api/multisite/sites/[siteId]/logo", "api/multisite/sites/[siteId]/logo.ts"],
 		["/_emdash/api/multisite/media-sources", "api/multisite/media-sources.ts"],
 		["/_emdash/api/multisite/refs", "api/multisite/refs.ts"],
 		["/_emdash/api/multisite/orgs", "api/multisite/orgs/index.ts"],

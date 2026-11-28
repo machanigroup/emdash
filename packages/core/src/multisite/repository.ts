@@ -4,6 +4,7 @@ import { ulid } from "ulidx";
 
 import { MultiSiteError } from "./errors.js";
 import { requireHostname } from "./hosts.js";
+import { parseSiteLocales } from "./locales.js";
 import type { ControlPlaneDatabase, Organization, Site } from "./types.js";
 
 const SLUG_PATTERN = /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/;
@@ -403,6 +404,8 @@ export interface SiteDetail extends Site {
 	hostnames: string[];
 	/** The site's main hostname, or null while it has none. */
 	primaryHostname: string | null;
+	/** The site's content locales, or null when it uses every locale the deployment configures. */
+	locales: string[] | null;
 }
 
 export async function getSite(
@@ -435,6 +438,7 @@ async function listSitesWhere(
 			"s.database_ref",
 			"s.storage_ref",
 			"s.status",
+			"s.locales",
 			"h.hostname",
 			"h.is_primary",
 		])
@@ -458,6 +462,7 @@ async function listSitesWhere(
 				status: row.status,
 				hostnames: [],
 				primaryHostname: row.hostname ?? null,
+				locales: parseSiteLocales(row.locales),
 			};
 			sites.set(row.id, site);
 		}
@@ -466,11 +471,20 @@ async function listSitesWhere(
 	return [...sites.values()];
 }
 
-/** Changes a site's name, status, or hostnames. The first hostname becomes the primary one. */
+/**
+ * Changes a site's name, status, hostnames, or content locales. The first
+ * hostname becomes the primary one. `locales: null` returns the site to
+ * every locale the deployment configures.
+ */
 export async function updateSite(
 	db: Kysely<ControlPlaneDatabase>,
 	siteId: string,
-	input: { name?: string; status?: Site["status"]; hostnames?: string[] },
+	input: {
+		name?: string;
+		status?: Site["status"];
+		hostnames?: string[];
+		locales?: string[] | null;
+	},
 ): Promise<void> {
 	const hostnames = input.hostnames && [...new Set(input.hostnames.map(requireHostname))];
 	await db.transaction().execute(async (trx) => {
@@ -479,6 +493,9 @@ export async function updateSite(
 			.set({
 				...(input.name !== undefined ? { name: input.name } : {}),
 				...(input.status !== undefined ? { status: input.status } : {}),
+				...(input.locales !== undefined
+					? { locales: input.locales === null ? null : JSON.stringify(input.locales) }
+					: {}),
 				updated_at: new Date().toISOString(),
 			})
 			.where("id", "=", siteId)

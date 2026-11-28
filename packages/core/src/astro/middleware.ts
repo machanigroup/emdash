@@ -1023,13 +1023,14 @@ async function runAsSite(
 	siteConfig: EmDashConfig,
 	fn: (runtime: EmDashRuntime) => Promise<Response>,
 	siteOrgId?: string,
-	options: { queriesBeforeRender?: boolean } = {},
+	options: { queriesBeforeRender?: boolean; siteLocales?: string[] | null } = {},
 ): Promise<Response> {
 	const migrationMode = resolveConfiguredMigrationMode(siteConfig);
 	const parent = getRequestContext();
+	const siteLocales = options.siteLocales ?? undefined;
 	const siteContext = parent
-		? { ...parent, siteId, siteOrgId }
-		: { editMode: false, siteId, siteOrgId };
+		? { ...parent, siteId, siteOrgId, siteLocales }
+		: { editMode: false, siteId, siteOrgId, siteLocales };
 	if (siteId !== CONTROL_PLANE_SITE_ID) {
 		recordSiteUse(siteId);
 		scheduleIdleSiteEviction(siteConfig, siteId);
@@ -1327,7 +1328,7 @@ async function routeAdminHost(
 					return run(selected.config);
 				},
 				selected.orgId,
-				{ queriesBeforeRender: true },
+				{ queriesBeforeRender: true, siteLocales: selected.locales },
 			);
 		},
 		undefined,
@@ -1464,7 +1465,11 @@ async function routeToSiteWith(
 	}
 
 	const siteConfig = site.config;
-	if (!adminUrl) return runAsSite(site.siteId, siteConfig, () => run(siteConfig));
+	if (!adminUrl) {
+		return runAsSite(site.siteId, siteConfig, () => run(siteConfig), site.orgId, {
+			siteLocales: site.locales,
+		});
+	}
 	if (pathname === HANDOFF_COMPLETE_PATH) {
 		const siteId = site.siteId;
 		return runAsSite(
@@ -1549,6 +1554,7 @@ function runAsSiteCheckingAccess(
 			return runWithContext(ctx, () => run(siteConfig));
 		},
 		site.orgId,
+		{ siteLocales: site.locales },
 	);
 }
 

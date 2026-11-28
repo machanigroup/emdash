@@ -31,6 +31,8 @@ export interface RequestSite {
 	name: string;
 	/** The deployment config with this site's database, storage, and URL applied. */
 	config: EmDashConfig;
+	/** The site's content locales, or null when it uses every locale the deployment configures. */
+	locales?: string[] | null;
 }
 
 export interface SiteRouter {
@@ -245,7 +247,13 @@ export function createSiteRouter(
 			cached = { host, config: siteConfig(config, host) };
 			siteConfigs.set(host.siteId, cached);
 		}
-		return { siteId: host.siteId, orgId: host.orgId, name: host.name, config: cached.config };
+		return {
+			siteId: host.siteId,
+			orgId: host.orgId,
+			name: host.name,
+			config: cached.config,
+			locales: host.locales,
+		};
 	};
 
 	return {

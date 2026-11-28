@@ -1,6 +1,7 @@
 export type MultiSiteErrorCode =
 	| "INVALID_SLUG"
 	| "INVALID_HOSTNAME"
+	| "INVALID_LOCALES"
 	| "INVALID_ROLE"
 	| "NOT_FOUND"
 	| "NOT_A_MEMBER"
