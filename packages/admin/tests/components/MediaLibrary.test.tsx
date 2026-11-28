@@ -1612,6 +1612,26 @@ describe("MediaLibrary", () => {
 			expect(onLocalMimeFilterChange).toHaveBeenCalledWith("image/");
 		});
 
+		it("narrows the library to images missing alt text, and back", async () => {
+			const onLocalMimeFilterChange = vi.fn();
+			const onLocalMissingAltChange = vi.fn();
+			const items = [makeMediaItem({ id: "1", filename: "a.jpg" })];
+			const screen = await renderLibrary({
+				items,
+				onLocalMimeFilterChange,
+				onLocalMissingAltChange,
+			});
+
+			await screen.getByRole("combobox", { name: "Filter by type" }).click();
+			await screen.getByRole("option", { name: "Missing alt text" }).click();
+			expect(onLocalMimeFilterChange).toHaveBeenLastCalledWith("image/");
+			expect(onLocalMissingAltChange).toHaveBeenLastCalledWith(true);
+
+			await screen.getByRole("combobox", { name: "Filter by type" }).click();
+			await screen.getByRole("option", { name: "All types" }).click();
+			expect(onLocalMissingAltChange).toHaveBeenLastCalledWith(false);
+		});
+
 		it("does not flash the empty-library state while clearing a zero-result search", async () => {
 			function Harness() {
 				const [search, setSearch] = React.useState("");

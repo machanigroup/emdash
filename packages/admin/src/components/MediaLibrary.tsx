@@ -40,7 +40,7 @@ import {
 	Upload,
 } from "@phosphor-icons/react";
 import type { Icon } from "@phosphor-icons/react";
-import { useInfiniteQuery, useMutation, useQuery } from "@tanstack/react-query";
+import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { type AnyRouter, useRouter } from "@tanstack/react-router";
 import * as React from "react";
 
@@ -54,6 +54,7 @@ import {
 	ApiResponseError,
 	fetchMediaProviders,
 	fetchProviderMedia,
+	updateMedia,
 	uploadToProvider,
 } from "../lib/api";
 import { useCurrentUser } from "../lib/api/current-user.js";
@@ -106,7 +107,11 @@ import { TableToolbar, TableToolbarSearch } from "./TableToolbar.js";
 export interface MediaLibraryProps {
 	items?: MediaItem[];
 	isLoading?: boolean;
-	onUpload?: (file: File, options?: MediaUploadOptions) => Promise<void> | void;
+	/** Resolves the uploaded item when it can, so the upload dialog can ask for its alt text. */
+	onUpload?: (
+		file: File,
+		options?: MediaUploadOptions,
+	) => Promise<LocalMediaItem | void> | LocalMediaItem | void;
 	onSelect?: (item: MediaItem) => void;
 	onItemUpdated?: () => void;
 	/** True when more local-library items can be fetched via cursor pagination */
@@ -118,6 +123,8 @@ export interface MediaLibraryProps {
 	onLocalSearchChange?: (q: string) => void;
 	/** Called with the MIME filter for the local library (undefined = all types). */
 	onLocalMimeFilterChange?: (mimeType: string | string[] | undefined) => void;
+	/** Called when the local library is narrowed to, or no longer narrowed to, images missing alt text. */
+	onLocalMissingAltChange?: (missingAlt: boolean) => void;
 	/** Bounded folder pages owned by the main local Media route. */
 	folders?: MediaFolder[];
 	foldersLoading?: boolean;
@@ -202,6 +209,7 @@ export function MediaLibrary({
 	pagination,
 	onLocalSearchChange,
 	onLocalMimeFilterChange,
+	onLocalMissingAltChange,
 	onActiveProviderChange,
 	folders = [],
 	foldersLoading,
@@ -225,6 +233,7 @@ export function MediaLibrary({
 	onMoveMedia,
 }: MediaLibraryProps) {
 	const { t } = useLingui();
+	const queryClient = useQueryClient();
 	const currentUser = useCurrentUser().data;
 	const isAdmin = (currentUser?.role ?? 0) >= 50;
 	const [activeProvider, setActiveProvider] = React.useState<string>("local");
@@ -556,6 +565,7 @@ export function MediaLibrary({
 		onLocalSearchChange?.("");
 		setLocalTypeFilter("all");
 		onLocalMimeFilterChange?.(mimeForMediaTypeFilter("all"));
+		onLocalMissingAltChange?.(false);
 	};
 	const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
 		const next = e.target.value;
@@ -717,16 +727,25 @@ export function MediaLibrary({
 			if (!uploadTarget) throw new Error("Upload target unavailable");
 			if (uploadTarget.id === "local") {
 				if (!onUpload) throw new Error("Upload callback unavailable");
-				await onUpload(file, {
+				const uploaded = await onUpload(file, {
 					...options,
 					folderId: uploadTarget.folderId,
 					...(uploadTarget.folderId ? { deduplicate: false } : {}),
 				});
-				return;
+				return uploaded ?? undefined;
 			}
 			await uploadToProvider(uploadTarget.id, file, undefined, options);
+			return undefined;
 		},
 		[onUpload, uploadTarget],
+	);
+	const saveUploadAlt = React.useCallback(
+		async (id: string, input: { alt?: string; decorative?: boolean }) => {
+			await updateMedia(id, input);
+			void queryClient.invalidateQueries({ queryKey: ["media"] });
+			onItemUpdated?.();
+		},
+		[onItemUpdated, queryClient],
 	);
 	const handleUploadDialogClosed = React.useCallback(() => {
 		setEnqueueRequest(null);
@@ -980,10 +999,12 @@ export function MediaLibrary({
 								const next = v ?? "all";
 								setLocalTypeFilter(next);
 								onLocalMimeFilterChange?.(mimeForMediaTypeFilter(next));
+								onLocalMissingAltChange?.(next === "missing-alt");
 							}}
 							items={{
 								all: t`All types`,
 								image: t`Images`,
+								"missing-alt": t`Missing alt text`,
 								video: t`Video`,
 								audio: t`Audio`,
 								document: t`Documents`,
@@ -1345,6 +1366,7 @@ export function MediaLibrary({
 				onCloseComplete={handleUploadDialogClosed}
 				onQueueIdle={handleUploadQueueIdle}
 				upload={uploadFile}
+				saveAlt={uploadTarget?.id === "local" ? saveUploadAlt : undefined}
 			/>
 
 			{/* Detail Dialog */}

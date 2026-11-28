@@ -93,6 +93,7 @@ export const PUT: APIRoute = async ({ params, request, locals }) => {
 
 		const result = await emdash.handleMediaUpdate(id, {
 			alt: body.alt,
+			decorative: body.decorative,
 			caption: body.caption,
 			width: body.width,
 			height: body.height,

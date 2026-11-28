@@ -86,6 +86,8 @@ export interface MediaTable {
 	focal_x: number | null;
 	focal_y: number | null;
 	alt: string | null;
+	/** 1 when the image is decorative and its empty alt text is deliberate. */
+	decorative: Generated<number>;
 	caption: string | null;
 	storage_key: string;
 	status: string; // 'pending' | 'ready' | 'failed'
@@ -844,6 +846,7 @@ export type MediaRow = {
 	focal_x: number | null;
 	focal_y: number | null;
 	alt: string | null;
+	decorative: number;
 	caption: string | null;
 	storage_key: string;
 	status: string; // 'pending' | 'ready' | 'failed'

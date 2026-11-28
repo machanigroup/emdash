@@ -8,6 +8,7 @@
 import {
 	Banner,
 	Button,
+	Checkbox,
 	ClipboardText,
 	Combobox,
 	Dialog,
@@ -98,6 +99,10 @@ const DIALOG_RESIZE_EASING = "cubic-bezier(0.22, 1, 0.36, 1)";
 const MEDIA_DETAIL_PREVIEW_WIDTH = 1200;
 type MediaDetailTab = "details" | "used-in" | "edit-image";
 type ImageEditMode = "focal-point" | "crop";
+
+function focalPercent(value: number): number {
+	return Math.round(value * 100);
+}
 type CropAction = "duplicate" | "replace";
 
 interface ReplacementImage {
@@ -304,6 +309,7 @@ export function MediaDetailPanel({
 
 	const [filename, setFilename] = React.useState(item.filename);
 	const [alt, setAlt] = React.useState(item.alt ?? "");
+	const [decorative, setDecorative] = React.useState(item.decorative === true);
 	const [caption, setCaption] = React.useState(item.caption ?? "");
 	const [folderId, setFolderId] = React.useState<string | null>(localItem?.folderId ?? null);
 	const [selectedFolder, setSelectedFolder] = React.useState<MediaFolder | null>(null);
@@ -364,6 +370,7 @@ export function MediaDetailPanel({
 		setSuppressDialogResizeOverflow(false);
 		setFilename(item.filename);
 		setAlt(item.alt ?? "");
+		setDecorative(item.decorative === true);
 		setCaption(item.caption ?? "");
 		setFolderId(localItem?.folderId ?? null);
 		setSelectedFolder(null);
@@ -495,9 +502,13 @@ export function MediaDetailPanel({
 	const focalPointChanged =
 		focalPoint?.focalX !== originalFocalPoint?.focalX ||
 		focalPoint?.focalY !== originalFocalPoint?.focalY;
+	const decorativeChanged = decorative !== (item.decorative === true);
 	const metadataChanged =
 		canEditMetadata &&
-		(alt !== (item.alt ?? "") || caption !== (item.caption ?? "") || focalPointChanged);
+		(decorativeChanged ||
+			(!decorative && alt !== (item.alt ?? "")) ||
+			caption !== (item.caption ?? "") ||
+			focalPointChanged);
 	const locationChanged = canMoveLocation && folderId !== localItem?.folderId;
 	const canEdit = canEditMetadata || canMoveLocation;
 	const hasTabs = canEditMetadata || hasUsage;
@@ -877,7 +888,12 @@ export function MediaDetailPanel({
 		savePendingRef.current = true;
 		const changes: MediaUpdateInput = {};
 		if (canEditMetadata) {
-			if (alt !== (item.alt ?? "")) changes.alt = alt;
+			if (decorative) {
+				if (decorativeChanged) changes.decorative = true;
+			} else {
+				if (decorativeChanged) changes.decorative = false;
+				if (alt !== (item.alt ?? "")) changes.alt = alt;
+			}
 			if (caption !== (item.caption ?? "")) changes.caption = caption;
 			if (focalPointChanged) {
 				changes.focalX = focalPoint?.focalX ?? null;
@@ -1037,6 +1053,14 @@ export function MediaDetailPanel({
 			},
 			{ once: true },
 		);
+	};
+	const openFocalPointEditor = () => {
+		if (isBusy) return;
+		transitionDialogLayout(() => {
+			setActiveTab("edit-image");
+			setImageEditMode("focal-point");
+			cropMutation.reset();
+		});
 	};
 	const changeImageEditMode = (mode: ImageEditMode) => {
 		if (mode === imageEditMode || isBusy || (mode === "crop" && !canShowCrop)) return;
@@ -1595,14 +1619,42 @@ export function MediaDetailPanel({
 											</div>
 											<InputArea
 												aria-label={t`Alt Text`}
-												value={alt}
+												value={decorative ? "" : alt}
 												onChange={(event) => setAlt(event.target.value)}
 												placeholder={t`Describe this image for accessibility`}
 												rows={2}
-												disabled={isBusy || mediaUnavailable}
+												disabled={isBusy || mediaUnavailable || decorative}
 												className="w-full"
 											/>
+											<Checkbox
+												checked={decorative}
+												disabled={isBusy || mediaUnavailable}
+												onCheckedChange={(checked) => setDecorative(checked === true)}
+												label={t`Image is decorative`}
+											/>
 										</div>
+
+										{activeTab === "details" && (
+											<div className="flex w-full flex-wrap items-center justify-between gap-2">
+												<div className="min-w-0">
+													<p className="text-[14px] font-medium text-kumo-default">{t`Focal point`}</p>
+													<p className="text-sm text-kumo-subtle">
+														{originalFocalPoint
+															? t`Crops keep the point ${focalPercent(originalFocalPoint.focalX)}% across and ${focalPercent(originalFocalPoint.focalY)}% down in view.`
+															: t`Not set. Crops keep the center in view.`}
+													</p>
+												</div>
+												<Button
+													type="button"
+													variant="outline"
+													size="sm"
+													disabled={isBusy || mediaUnavailable}
+													onClick={openFocalPointEditor}
+												>
+													{originalFocalPoint ? t`Change focal point` : t`Set focal point`}
+												</Button>
+											</div>
+										)}
 
 										<InputArea
 											label={t`Caption`}

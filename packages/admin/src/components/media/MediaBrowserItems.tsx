@@ -11,6 +11,7 @@ import {
 	getMediaObjectPosition,
 	getMediaPreviewUrl,
 	getMediaThumbnailUrl,
+	isMissingAltText,
 } from "../../lib/media-utils.js";
 import { cn } from "../../lib/utils.js";
 import type { MediaUploadJob } from "./useMediaUploadQueue.js";
@@ -20,6 +21,7 @@ export const MEDIA_BROWSER_PAGE_SIZES = [35, 70, 90];
 export function mimeForMediaTypeFilter(value: string): string | string[] | undefined {
 	switch (value) {
 		case "image":
+		case "missing-alt":
 			return "image/";
 		case "video":
 			return "video/";
@@ -57,7 +59,17 @@ export function MediaBrowserItem({
 	className,
 	mediaDraggable,
 }: MediaBrowserItemProps) {
+	const { t } = useLingui();
 	const isImage = item.mimeType.startsWith("image/");
+	const missingAlt = isMissingAltText(item);
+	const missingAltId = React.useId();
+	const missingAltBadge = missingAlt ? (
+		<Badge variant="warning" className="h-5 shrink-0 rounded-md px-2 py-0">
+			<span id={missingAltId} className="text-[11px] leading-none">
+				{t`No alt text`}
+			</span>
+		</Badge>
+	) : null;
 	const hasVisualPreview = Boolean(item.url) && (isImage || Boolean(item.provider));
 	const needsDimensions = hasVisualPreview && (!item.width || !item.height);
 	const previewUrl = item.url ? getMediaPreviewUrl(item.url, item.contentHash) : "";
@@ -96,6 +108,7 @@ export function MediaBrowserItem({
 				render={<button type="button" />}
 				onClick={onClick}
 				aria-label={item.filename}
+				aria-describedby={missingAlt ? missingAltId : undefined}
 				aria-pressed={selectable ? selected : undefined}
 				data-media-layout="list"
 				data-media-draggable={mediaDraggable || undefined}
@@ -113,6 +126,7 @@ export function MediaBrowserItem({
 					<p className="truncate text-sm text-kumo-subtle">
 						{item.mimeType} · {formatFileSize(item.size)}
 					</p>
+					{missingAltBadge && <div className="mt-1">{missingAltBadge}</div>}
 				</div>
 				{selectable && selected ? (
 					<span className="flex size-6 items-center justify-center rounded-full bg-kumo-brand text-kumo-inverse">
@@ -134,6 +148,7 @@ export function MediaBrowserItem({
 			render={<button type="button" />}
 			onClick={onClick}
 			aria-label={item.filename}
+			aria-describedby={missingAlt ? missingAltId : undefined}
 			aria-pressed={selectable ? selected : undefined}
 			data-media-layout="grid"
 			data-media-draggable={mediaDraggable || undefined}
@@ -143,7 +158,14 @@ export function MediaBrowserItem({
 				className,
 			)}
 		>
-			<LayerCard.Primary className="aspect-video p-0">{preview}</LayerCard.Primary>
+			<LayerCard.Primary className="relative aspect-video p-0">
+				{preview}
+				{missingAltBadge && (
+					<span className="absolute start-2 bottom-2 rounded-md bg-kumo-base shadow-sm">
+						{missingAltBadge}
+					</span>
+				)}
+			</LayerCard.Primary>
 			<LayerCard.Secondary className="my-0 min-w-0 justify-between px-3 py-2.5 text-sm text-kumo-default">
 				<span
 					dir="auto"
