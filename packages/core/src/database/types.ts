@@ -373,6 +373,7 @@ export interface OAuthTokenTable {
 	expires_at: string;
 	refresh_token_hash: string | null; // links access → refresh
 	client_id: string | null; // Which OAuth client obtained this token
+	site_id?: string | null; // Multi-site: the site the token acts on
 	created_at: Generated<string>;
 }
 
@@ -385,6 +386,7 @@ export interface AuthorizationCodeTable {
 	code_challenge: string; // S256 challenge
 	code_challenge_method: string; // 'S256'
 	resource: string | null; // RFC 8707 resource indicator
+	site_id?: string | null; // Multi-site: the site the code was approved for
 	expires_at: string;
 	created_at: Generated<string>;
 }

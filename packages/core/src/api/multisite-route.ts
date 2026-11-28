@@ -5,8 +5,10 @@ import { after } from "../after.js";
 import type { EmDashConfig } from "../astro/integration/runtime.js";
 import type { SiteRouter } from "../astro/middleware/site.js";
 import type { EmDashHandlers } from "../astro/types.js";
+import { oauthSiteRole } from "../multisite/oauth.js";
 import { apiError } from "./error.js";
 import type { MultiSiteActor, MultiSiteHandlerContext } from "./handlers/multisite.js";
+import type { SiteRoleResolver } from "./handlers/oauth-authorization.js";
 import { getSiteBaseUrl } from "./site-url.js";
 
 /**
@@ -81,4 +83,18 @@ export function multiSiteRequest(
 		},
 		actor: { id: user.id, role: user.role },
 	};
+}
+
+/**
+ * On the shared admin host, resolves the role a person holds on the site an
+ * OAuth token is bound to. Undefined everywhere else, where tokens aren't
+ * bound to a site.
+ */
+export function oauthSiteRoles(locals: {
+	emdashMultiSite?: { router: SiteRouter };
+}): SiteRoleResolver | undefined {
+	const router = locals.emdashMultiSite?.router;
+	if (!router) return undefined;
+	return (userId, siteId) =>
+		oauthSiteRole(router.controlPlane, router.controlAccounts, userId, siteId);
 }

@@ -16,14 +16,19 @@
 import type { APIRoute } from "astro";
 
 import { escapeHtml } from "#api/escape.js";
+import { handleListMySites } from "#api/handlers/multisite.js";
 import {
 	buildDeniedRedirect,
 	handleAuthorizationApproval,
 	validateRedirectUri,
 } from "#api/handlers/oauth-authorization.js";
 import { lookupOAuthClient, validateClientRedirectUri } from "#api/handlers/oauth-clients.js";
+import { multiSiteRequest } from "#api/multisite-route.js";
 import { getPublicOrigin } from "#api/public-url.js";
 import { isValidScope } from "#auth/api-tokens.js";
+
+import { ADMIN_SITE_COOKIE } from "../../../../multisite/ids.js";
+import { oauthSiteRole } from "../../../../multisite/oauth.js";
 
 export const prerender = false;
 
@@ -90,7 +95,7 @@ const SCOPE_LABELS: Record<string, string> = {
 // GET: Render consent page
 // ---------------------------------------------------------------------------
 
-export const GET: APIRoute = async ({ url, request, locals }) => {
+export const GET: APIRoute = async ({ url, request, locals, cookies }) => {
 	const { emdash, user } = locals;
 
 	// Validate required OAuth params before rendering
@@ -161,6 +166,26 @@ export const GET: APIRoute = async ({ url, request, locals }) => {
 		});
 	}
 
+	// On a multi-site admin host the person chooses which of their sites the
+	// application may act on; the token is bound to that site.
+	let sites: ConsentSite[] | undefined;
+	let selectedSite: string | undefined;
+	if (locals.emdashMultiSite) {
+		selectedSite = cookies.get(ADMIN_SITE_COOKIE)?.value;
+		const multiSite = multiSiteRequest(locals);
+		if (multiSite instanceof Response) return multiSite;
+		const listed = await handleListMySites(multiSite.ctx, multiSite.actor);
+		sites = listed.success
+			? listed.data.items.map((site) => ({ id: site.id, name: site.name, orgName: site.orgName }))
+			: [];
+		if (sites.length === 0) {
+			return new Response(renderErrorPage("Your account doesn't have access to any site yet."), {
+				status: 403,
+				headers: { "Content-Type": "text/html; charset=utf-8" },
+			});
+		}
+	}
+
 	// SEC-18: Generate CSRF token for the consent form (double-submit cookie pattern)
 	const csrfToken = generateCsrfToken();
 
@@ -176,6 +201,8 @@ export const GET: APIRoute = async ({ url, request, locals }) => {
 		resource: url.searchParams.get("resource") ?? "",
 		userName: user.name ?? user.email,
 		csrfToken,
+		sites,
+		selectedSite,
 	});
 
 	return new Response(html, {
@@ -306,17 +333,45 @@ export const POST: APIRoute = async ({ request, locals }) => {
 		return Response.redirect(denyUrl, 302);
 	}
 
+	let role = user.role;
+	let siteId: string | undefined;
+	const multiSite = locals.emdashMultiSite;
+	if (multiSite) {
+		siteId = field("site");
+		const siteRole = siteId
+			? await oauthSiteRole(
+					multiSite.router.controlPlane,
+					multiSite.router.controlAccounts,
+					user.id,
+					siteId,
+				)
+			: null;
+		if (siteRole === null) {
+			return new Response(renderErrorPage("Choose a site your account can access."), {
+				status: 403,
+				headers: { "Content-Type": "text/html; charset=utf-8" },
+			});
+		}
+		role = siteRole;
+	}
+
 	// User approved — process the authorization
-	const result = await handleAuthorizationApproval(emdash.db, user.id, user.role, {
-		response_type: field("response_type", "code"),
-		client_id: field("client_id"),
-		redirect_uri: redirectUri,
-		scope: selectedScopes.join(" "),
-		state,
-		code_challenge: field("code_challenge"),
-		code_challenge_method: field("code_challenge_method", "S256"),
-		resource: field("resource") || undefined,
-	});
+	const result = await handleAuthorizationApproval(
+		emdash.db,
+		user.id,
+		role,
+		{
+			response_type: field("response_type", "code"),
+			client_id: field("client_id"),
+			redirect_uri: redirectUri,
+			scope: selectedScopes.join(" "),
+			state,
+			code_challenge: field("code_challenge"),
+			code_challenge_method: field("code_challenge_method", "S256"),
+			resource: field("resource") || undefined,
+		},
+		{ siteId },
+	);
 
 	if (!result.success) {
 		const errMsg = result.error?.message ?? "Authorization failed";
@@ -347,6 +402,28 @@ export const POST: APIRoute = async ({ request, locals }) => {
 // HTML rendering
 // ---------------------------------------------------------------------------
 
+interface ConsentSite {
+	id: string;
+	name: string;
+	orgName: string;
+}
+
+function renderSiteChoice(sites: ConsentSite[], selectedSite: string | undefined): string {
+	const selected = sites.some((site) => site.id === selectedSite) ? selectedSite : sites[0]?.id;
+	const options = sites
+		.map((site) => {
+			const label =
+				site.orgName.trim().toLowerCase() === site.name.trim().toLowerCase()
+					? site.name
+					: `${site.name} (${site.orgName})`;
+			return `<option value="${escapeHtml(site.id)}"${site.id === selected ? " selected" : ""}>${escapeHtml(label)}</option>`;
+		})
+		.join("\n");
+	return `<h2><label for="site">Site</label></h2>
+    <select id="site" name="site" required>${options}</select>
+    <p class="hint">The application works only on this site, with your role there.</p>`;
+}
+
 function renderConsentPage(params: {
 	clientId: string;
 	scopes: string[];
@@ -358,6 +435,8 @@ function renderConsentPage(params: {
 	resource: string;
 	userName: string;
 	csrfToken: string;
+	sites?: ConsentSite[];
+	selectedSite?: string;
 }): string {
 	const scopeList = params.scopes
 		.map((s) => {
@@ -391,6 +470,8 @@ function renderConsentPage(params: {
   .approve:hover { background: #1d4ed8; }
   .deny { background: #262626; color: #e5e5e5; }
   .deny:hover { background: #333; }
+  select { width: 100%; padding: 0.5rem; border-radius: 8px; border: 1px solid #262626; background: #0a0a0a; color: #e5e5e5; font-size: 0.875rem; margin-bottom: 0.5rem; }
+  .hint { color: #a3a3a3; font-size: 0.8125rem; margin-bottom: 1.5rem; }
 </style>
 </head>
 <body>
@@ -399,6 +480,7 @@ function renderConsentPage(params: {
   <p class="client-id">${escapeHtml(params.clientId)}</p>
   <p class="user">Signed in as <strong>${escapeHtml(params.userName)}</strong></p>
   <form method="POST">
+    ${params.sites ? renderSiteChoice(params.sites, params.selectedSite) : ""}
     <h2>Permissions requested</h2>
     <ul>${scopeList}</ul>
     <input type="hidden" name="csrf_token" value="${escapeHtml(params.csrfToken)}">

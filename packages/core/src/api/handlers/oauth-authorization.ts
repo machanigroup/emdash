@@ -61,6 +61,12 @@ export interface TokenExchangeParams {
 	resource?: string;
 }
 
+/**
+ * The role a user holds on a site, or null when they can't reach it. Tokens
+ * bound to a site are clamped to this role instead of the account's own.
+ */
+export type SiteRoleResolver = (userId: string, siteId: string) => Promise<RoleLevel | null>;
+
 export interface TokenResponse {
 	access_token: string;
 	refresh_token: string;
@@ -107,6 +113,7 @@ export async function handleAuthorizationApproval(
 	userId: string,
 	userRole: RoleLevel,
 	params: AuthorizationParams,
+	options: { siteId?: string } = {},
 ): Promise<ApiResult<{ redirect_url: string }>> {
 	try {
 		// Validate response_type
@@ -203,6 +210,7 @@ export async function handleAuthorizationApproval(
 				code_challenge: params.code_challenge,
 				code_challenge_method: params.code_challenge_method,
 				resource: params.resource ?? null,
+				...(options.siteId ? { site_id: options.siteId } : {}),
 				expires_at: expiresAt(AUTH_CODE_TTL_SECONDS),
 			})
 			.execute();
@@ -239,6 +247,7 @@ export async function handleAuthorizationApproval(
 export async function handleAuthorizationCodeExchange(
 	db: Kysely<Database>,
 	params: TokenExchangeParams,
+	siteRoles?: SiteRoleResolver,
 ): Promise<ApiResult<TokenResponse>> {
 	try {
 		// Validate grant_type
@@ -326,9 +335,18 @@ export async function handleAuthorizationCodeExchange(
 			};
 		}
 
+		const siteId = row.site_id ?? null;
+		const role = siteId ? await siteRoles?.(row.user_id, siteId) : userInfo.role;
+		if (role === null || role === undefined) {
+			return {
+				success: false,
+				error: { code: "invalid_grant", message: "User no longer has access to the site" },
+			};
+		}
+
 		// Re-clamp scopes against the user's current role
 		const storedScopes = JSON.parse(row.scopes) as string[];
-		let scopes = clampScopes(storedScopes, userInfo.role);
+		let scopes = clampScopes(storedScopes, role);
 
 		// Intersect with client's registered scopes (if restricted)
 		const client = await lookupOAuthClient(db, row.client_id);
@@ -366,6 +384,7 @@ export async function handleAuthorizationCodeExchange(
 					expires_at: accessExpires,
 					refresh_token_hash: refreshToken.hash,
 					client_id: row.client_id,
+					...(siteId ? { site_id: siteId } : {}),
 				})
 				.execute();
 
@@ -380,6 +399,7 @@ export async function handleAuthorizationCodeExchange(
 					expires_at: refreshExpires,
 					refresh_token_hash: null,
 					client_id: row.client_id,
+					...(siteId ? { site_id: siteId } : {}),
 				})
 				.execute();
 		});

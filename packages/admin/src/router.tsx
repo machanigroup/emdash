@@ -57,6 +57,7 @@ import { MediaLibrary } from "./components/MediaLibrary";
 import { MenuEditor } from "./components/MenuEditor";
 import { MenuList } from "./components/MenuList";
 import { AuditHistoryPage } from "./components/multisite/AuditHistoryPage";
+import { ConnectedApplications } from "./components/multisite/ConnectedApplications";
 import { OrganizationPage } from "./components/multisite/OrganizationPage";
 import { OrganizationsPage } from "./components/multisite/OrganizationsPage";
 import { SiteContext } from "./components/multisite/SiteContext";
@@ -3336,6 +3337,17 @@ const apiTokenSettingsRoute = createRoute({
 	staticData: { pageTitle: msg`API Tokens`, breadcrumb: { parent: "/settings" } },
 });
 
+// Connected applications route (multi-site admin host)
+const connectedApplicationsRoute = createRoute({
+	getParentRoute: () => adminLayoutRoute,
+	path: "/settings/connected-applications",
+	component: ConnectedApplications,
+	staticData: {
+		pageTitle: msg`Connected applications`,
+		breadcrumb: { parent: "/settings" },
+	},
+});
+
 // Email settings route
 const emailSettingsRoute = createRoute({
 	getParentRoute: () => adminLayoutRoute,
@@ -4205,6 +4217,7 @@ const adminRoutes = adminLayoutRoute.addChildren([
 	securitySettingsRoute,
 	allowedDomainsSettingsRoute,
 	apiTokenSettingsRoute,
+	connectedApplicationsRoute,
 	emailSettingsRoute,
 	backupSettingsRoute,
 	transferSettingsRoute,
