@@ -1066,7 +1066,10 @@ async function runAsSite(
 				);
 			}
 		}
-		return runWithContext({ ...siteContext, db: runtime.db }, () => fn(runtime));
+		// The control plane's runtime.db is the worker-wide connection; the
+		// request opened its own control-plane connection before routing.
+		const requestDb = siteId === CONTROL_PLANE_SITE_ID ? parent?.controlPlaneDb : undefined;
+		return runWithContext({ ...siteContext, db: requestDb ?? runtime.db }, () => fn(runtime));
 	});
 }
 
