@@ -25,7 +25,15 @@ export type AuditAction =
 	| "transfer_import_fail"
 	| "transfer_approval_approve"
 	| "transfer_approval_deny"
-	| "backup_restore";
+	| "backup_restore"
+	| "session_revoke"
+	| "org_invite_create"
+	| "org_invite_revoke"
+	| "org_invite_accept"
+	| "org_member_add"
+	| "org_member_role_change"
+	| "org_member_remove"
+	| "security_alert";
 
 export type AuditStatus = "success" | "failure" | "denied";
 

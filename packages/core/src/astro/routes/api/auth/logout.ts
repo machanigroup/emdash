@@ -10,11 +10,20 @@ export const prerender = false;
 
 import { apiSuccess, handleError } from "#api/error.js";
 import { isSafeRedirect } from "#api/redirect.js";
+import { revokeUserSession } from "#auth/user-sessions.js";
 
-export const POST: APIRoute = async ({ session, url }) => {
+import { resolveSessionUser } from "../../../session-user.js";
+
+export const POST: APIRoute = async ({ session, url, locals }) => {
 	try {
-		// Destroy session
 		if (session) {
+			const db = locals?.emdash?.db;
+			const current = db ? await resolveSessionUser(session) : undefined;
+			if (db && current?.sid) {
+				await revokeUserSession(db, current.id, current.sid).catch((error) => {
+					console.error("[logout] revoking the session record failed:", error);
+				});
+			}
 			session.destroy();
 		}
 

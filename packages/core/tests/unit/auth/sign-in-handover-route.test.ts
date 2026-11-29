@@ -77,7 +77,7 @@ describe("sign-in handover route", () => {
 
 		const session = { set: vi.fn() };
 		expect((await confirm(token, session)).status).toBe(200);
-		expect(session.set).toHaveBeenCalledWith("user", { id: user.id });
+		expect(session.set).toHaveBeenCalledWith("user", { id: user.id, sid: expect.any(String) });
 
 		expect((await confirm(token)).status).toBe(400);
 	});

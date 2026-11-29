@@ -35,8 +35,11 @@ import {
 } from "../../api/handlers/api-tokens.js";
 import { hasScope, TRANSFER_SCOPES } from "../../auth/api-tokens.js";
 import { getAuthMode, type ExternalAuthMode } from "../../auth/mode.js";
+import { checkMemoryRateLimit, getClientIp, rateLimitResponse } from "../../auth/rate-limit.js";
 import { startUserSession } from "../../auth/start-user-session.js";
+import { getTrustedProxyHeaders } from "../../auth/trusted-proxy.js";
 import type { AuthResult, ExternalAuthConfig } from "../../auth/types.js";
+import { requestDetails, sessionPolicy, verifySessionUser } from "../../auth/user-sessions.js";
 import { getRegistryConfigInput } from "../../registry/config.js";
 import { getRequestContext } from "../../request-context.js";
 import type { EmDashConfig } from "../integration/runtime.js";
@@ -56,11 +59,17 @@ declare global {
 			emdash?: EmDashHandlers;
 			/** Per-session playground database, set by the `@emdash-cms/cloudflare` playground middleware. */
 			__playgroundDb?: unknown;
+			/**
+			 * Set when the signed-in Admin must still confirm their sign-in with a
+			 * passkey. Until then, the API refuses everything but signing in again.
+			 */
+			secondFactorRequired?: boolean;
 			/** The multi-site control plane, set on the shared admin host's control-plane routes. */
 			emdashMultiSite?: { router: SiteRouter; config: EmDashConfig };
 		}
 		interface SessionData {
-			user: { id: string };
+			/** `sid` names the session's record in `_emdash_user_sessions`; sessions started before it existed have none. */
+			user: { id: string; sid?: string };
 			hasSeenWelcome: boolean;
 		}
 	}
@@ -179,6 +188,24 @@ const CSRF_EXEMPT_PUBLIC_ROUTES = new Set([
 	"/_emdash/api/oauth/device/token",
 ]);
 
+/** Requests per minute one client address may make to the public API, per worker instance. */
+const PUBLIC_API_RATE_LIMIT = 300;
+
+/**
+ * Public API routes under the per-address memory limit. Sign-in, OAuth, and
+ * setup routes have their own database-backed limits, and media files are
+ * page assets.
+ */
+function isMemoryRateLimitedRoute(pathname: string): boolean {
+	return (
+		pathname.startsWith("/_emdash/api/") &&
+		!pathname.startsWith("/_emdash/api/media/file/") &&
+		!pathname.startsWith("/_emdash/api/auth/") &&
+		!pathname.startsWith("/_emdash/api/oauth/") &&
+		!pathname.startsWith("/_emdash/api/setup")
+	);
+}
+
 function stripTrailingSlash(pathname: string): string {
 	return pathname.endsWith("/") ? pathname.slice(0, -1) : pathname;
 }
@@ -212,6 +239,15 @@ export const onRequest = defineMiddleware(async (context, next) => {
 	// We check Origin header against the request host (same approach as Astro's checkOrigin).
 	// This prevents cross-origin form submissions and fetch requests from malicious sites.
 	if (isPublicApiRoute) {
+		if (isMemoryRateLimitedRoute(url.pathname)) {
+			const ip = getClientIp(
+				context.request,
+				getTrustedProxyHeaders(context.locals.emdash?.config),
+			);
+			if (!checkMemoryRateLimit(ip, "public-api", PUBLIC_API_RATE_LIMIT, 60).allowed) {
+				return rateLimitResponse(60);
+			}
+		}
 		const method = context.request.method.toUpperCase();
 		if (
 			isUnsafeMethod(method) &&
@@ -477,7 +513,8 @@ async function handlePluginRouteAuth(
 		if (sessionUser?.id && emdash?.db) {
 			const user = await loadRequestUser(emdash.db, sessionUser.id);
 			if (user && !user.disabled) {
-				locals.user = user;
+				const state = await checkRequestSession(context, emdash, sessionUser, user);
+				if (state === "active") locals.user = user;
 			}
 		}
 	} catch (error) {
@@ -497,6 +534,75 @@ function isPublicPluginApiRoute(pathname: string, emdash: EmDashHandlers | undef
 	return (
 		emdash.getPluginRouteMeta(route.slice(0, slashIndex), route.slice(slashIndex))?.public === true
 	);
+}
+
+/**
+ * Checks the request's session record. "ended" destroys the session: it was
+ * revoked, expired, or idle too long. "second-factor" means an Admin signed in
+ * without a passkey while `sessions.adminSecondFactor` is on.
+ */
+async function checkRequestSession(
+	context: Parameters<Parameters<typeof defineMiddleware>[0]>[0],
+	emdash: EmDashHandlers,
+	sessionUser: { id: string; sid?: string },
+	user: User,
+	options: { adopt?: boolean } = {},
+): Promise<"active" | "ended" | "second-factor"> {
+	const preset = getRequestContext()?.sessionCheck;
+	let ended: boolean;
+	let pending: boolean;
+	if (preset && preset.userId === sessionUser.id) {
+		ended = preset.check.status === "invalid";
+		pending =
+			preset.check.status === "valid" && !preset.check.secondFactor && preset.secondFactorRequired;
+	} else {
+		const policy = sessionPolicy(emdash.config);
+		const check = await verifySessionUser(emdash.db, context.session, sessionUser, {
+			policy,
+			details: requestDetails(context.request, emdash.config),
+			adopt: options.adopt,
+		});
+		ended = check.status === "invalid";
+		pending =
+			check.status === "valid" &&
+			!check.secondFactor &&
+			policy.adminSecondFactor &&
+			user.role >= ROLE_ADMIN;
+	}
+	if (ended) {
+		context.session?.destroy();
+		return "ended";
+	}
+	return pending ? "second-factor" : "active";
+}
+
+const BEFORE_SECOND_FACTOR = new Set([
+	"GET /_emdash/api/auth/me",
+	"GET /_emdash/api/manifest",
+	"GET /_emdash/api/auth/passkey",
+	"POST /_emdash/api/auth/logout",
+]);
+const PASSKEY_ENROLL_PATHS = new Set([
+	"/_emdash/api/auth/passkey/register/options",
+	"/_emdash/api/auth/passkey/register/verify",
+]);
+
+/**
+ * API requests an Admin may make before confirming their sign-in with a
+ * passkey: reading who they are, signing out, and, only while they have no
+ * passkey at all, adding their first one. An account that already has a
+ * passkey can't gain another from a session that hasn't used one.
+ */
+async function allowedBeforeSecondFactor(
+	context: Parameters<Parameters<typeof defineMiddleware>[0]>[0],
+	emdash: EmDashHandlers,
+	userId: string,
+): Promise<boolean> {
+	const path = stripTrailingSlash(context.url.pathname);
+	const method = context.request.method.toUpperCase();
+	if (BEFORE_SECOND_FACTOR.has(`${method} ${path}`)) return true;
+	if (method !== "POST" || !PASSKEY_ENROLL_PATHS.has(path)) return false;
+	return (await createKyselyAdapter(emdash.db).countCredentialsByUserId(userId)) === 0;
 }
 
 /**
@@ -534,7 +640,8 @@ async function handlePublicRouteAuth(
 		if (sessionUser?.id && emdash?.db) {
 			const user = await loadRequestUser(emdash.db, sessionUser.id);
 			if (user && !user.disabled) {
-				locals.user = user;
+				const state = await checkRequestSession(context, emdash, sessionUser, user);
+				if (state === "active") locals.user = user;
 			}
 		}
 	} catch {
@@ -685,7 +792,13 @@ async function handleExternalAuth(
 		const { session } = context;
 		if (session) {
 			const sessionUser = await resolveSessionUser(session);
-			if (sessionUser?.id !== user.id) await startUserSession(emdash.db, session, user.id);
+			if (sessionUser?.id !== user.id) {
+				await startUserSession(emdash.db, session, user.id, {
+					method: "external",
+					request,
+					config: emdash.config,
+				});
+			}
 		}
 	} catch (error) {
 		console.error("[external-auth] User lookup error:", error);
@@ -799,6 +912,26 @@ async function handlePasskeyAuth(
 			const loginUrl = new URL("/_emdash/admin/login", getPublicOrigin(url, emdash?.config));
 			loginUrl.searchParams.set("error", "account_disabled");
 			return context.redirect(loginUrl.toString());
+		}
+
+		const state = await checkRequestSession(context, emdash, sessionUser, user, { adopt: true });
+		if (state === "ended") {
+			if (isApiRoute) {
+				return apiError("SESSION_ENDED", "Your session has ended. Sign in again.", 401);
+			}
+			const loginUrl = new URL("/_emdash/admin/login", getPublicOrigin(url, emdash?.config));
+			loginUrl.searchParams.set("redirect", url.pathname + url.search);
+			return context.redirect(loginUrl.toString());
+		}
+		if (state === "second-factor") {
+			locals.secondFactorRequired = true;
+			if (isApiRoute && !(await allowedBeforeSecondFactor(context, emdash, user.id))) {
+				return apiError(
+					"SECOND_FACTOR_REQUIRED",
+					"Confirm your sign-in with a passkey to continue",
+					403,
+				);
+			}
 		}
 
 		// Set user in locals for use by routes

@@ -110,6 +110,32 @@ describe("OrganizationPage", () => {
 		await expect.element(screen.getByText("new@example.com")).toBeInTheDocument();
 	});
 
+	it("marks expired invitations and shows when the others expire", async () => {
+		api.fetchOrganization.mockResolvedValue(
+			org({
+				invites: [
+					{
+						email: "late@example.com",
+						role: 30,
+						createdAt: "2026-01-01T00:00:00.000Z",
+						expiresAt: "2026-01-08T00:00:00.000Z",
+						expired: true,
+					},
+					{
+						email: "soon@example.com",
+						role: 30,
+						createdAt: new Date().toISOString(),
+						expiresAt: new Date(Date.now() + 3 * 24 * 60 * 60 * 1000).toISOString(),
+						expired: false,
+					},
+				],
+			}),
+		);
+		const screen = await renderPage();
+		await expect.element(screen.getByText("Expired")).toBeInTheDocument();
+		await expect.element(screen.getByText(/^Expires /)).toBeInTheDocument();
+	});
+
 	it("switches the admin to a site from its row", async () => {
 		const screen = await renderPage();
 		await screen.getByRole("button", { name: "Manage" }).click();

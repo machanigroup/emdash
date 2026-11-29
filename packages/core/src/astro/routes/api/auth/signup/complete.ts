@@ -67,7 +67,11 @@ export const POST: APIRoute = async ({ request, locals, session }) => {
 		// Register the passkey for the new user
 		await registerPasskey(adapter, user.id, verified, "Initial passkey");
 
-		await startUserSession(emdash.db, session, user.id);
+		await startUserSession(emdash.db, session, user.id, {
+			method: "passkey",
+			request,
+			config: emdash.config,
+		});
 
 		return apiSuccess({
 			success: true,

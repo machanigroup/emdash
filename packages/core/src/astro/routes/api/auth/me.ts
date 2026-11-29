@@ -48,6 +48,7 @@ export const GET: APIRoute = async ({ locals }) => {
 		avatarUrl: user.avatarUrl,
 		isFirstLogin,
 		adminLayout: adminLayout.success ? adminLayout.data : null,
+		...(locals.secondFactorRequired ? { secondFactorRequired: true } : {}),
 	});
 };
 

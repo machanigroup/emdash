@@ -590,6 +590,7 @@ describe("navigation by role on a multi-site site", () => {
 				"/byline-schema",
 				"/users",
 				"/organizations",
+				"/people",
 				"/plugins-manager",
 				"/import/wordpress",
 				"/settings",

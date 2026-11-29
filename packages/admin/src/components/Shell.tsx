@@ -12,6 +12,7 @@ import { useLocale } from "../locales/useLocale.js";
 import { BreadcrumbProvider } from "./AdminBreadcrumbs.js";
 import { AdminCommandPalette } from "./AdminCommandPalette";
 import { AdminDocumentTitle } from "./AdminDocumentTitle.js";
+import { SecondFactorGate } from "./auth/SecondFactorGate.js";
 import { Header } from "./Header";
 import { RegistryConfigurationBanner } from "./RegistryConfigurationBanner.js";
 import {
@@ -140,6 +141,8 @@ export function Shell({ children, manifest }: ShellProps) {
 			// localStorage unavailable — the toolbar pill just won't appear
 		}
 	}, [t, user]);
+
+	if (user?.secondFactorRequired) return <SecondFactorGate />;
 
 	return (
 		<AdminDocumentTitle

@@ -59,6 +59,11 @@ const configShape = {
 	siteUrl: z.string(),
 	allowedOrigins: stringList,
 	trustedProxyHeaders: stringList,
+	sessions: z.object({
+		maxAgeSeconds: z.number({ error: "Expected a number of seconds" }).positive().optional(),
+		idleTimeoutSeconds: z.number({ error: "Expected a number of seconds" }).positive().optional(),
+		adminSecondFactor: z.boolean({ error: "Expected true or false" }).optional(),
+	}),
 	middleware: z.unknown(),
 	playground: z.object({ middlewareEntrypoint: z.string() }),
 	mediaProviders: z.array(descriptor("a media provider")),
