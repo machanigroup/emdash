@@ -22,6 +22,8 @@ import { inviteRegisterOptionsBody } from "#api/schemas.js";
 import { getSiteTitle } from "#api/site-title.js";
 import { createChallengeStore } from "#auth/challenge-store.js";
 import { getPasskeyConfig } from "#auth/passkey-config.js";
+import { checkRateLimit, getClientIp, rateLimitResponse } from "#auth/rate-limit.js";
+import { getTrustedProxyHeaders } from "#auth/trusted-proxy.js";
 import { OptionsRepository } from "#db/repositories/options.js";
 
 export const POST: APIRoute = async ({ request, locals }) => {
@@ -34,6 +36,10 @@ export const POST: APIRoute = async ({ request, locals }) => {
 	try {
 		const body = await parseBody(request, inviteRegisterOptionsBody);
 		if (isParseError(body)) return body;
+
+		const ip = getClientIp(request, getTrustedProxyHeaders(emdash.config));
+		const rateLimit = await checkRateLimit(emdash.db, ip, "invite/register-options", 10, 60);
+		if (!rateLimit.allowed) return rateLimitResponse(60);
 
 		// Validate the invite token to get the email
 		const adapter = createKyselyAdapter(emdash.db);

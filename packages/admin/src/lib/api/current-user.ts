@@ -23,6 +23,8 @@ export interface CurrentUser {
 	 * from older servers, which means "none".
 	 */
 	adminLayout?: unknown;
+	/** Present when the user is an Admin who must confirm their sign-in with a passkey first. */
+	secondFactorRequired?: boolean;
 }
 
 async function fetchCurrentUser(): Promise<CurrentUser> {

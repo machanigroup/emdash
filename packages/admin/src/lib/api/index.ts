@@ -478,6 +478,8 @@ export {
 	type OrganizationMember,
 	type OrganizationSite,
 	type OrganizationSummary,
+	type PeoplePage,
+	type PersonSummary,
 	type SiteAccountImport,
 	type SwitcherSite,
 	type UpdateSiteInput,
@@ -486,9 +488,11 @@ export {
 	createOrganization,
 	createSite,
 	createSiteSignInLink,
+	endPersonSessions,
 	fetchConnectedApplications,
 	fetchOrganization,
 	fetchOrganizations,
+	fetchPeople,
 	fetchSiteRefs,
 	fetchSwitcherSites,
 	importSiteAccounts,
@@ -500,3 +504,4 @@ export {
 	updateMemberRole,
 	updateSite,
 } from "./multisite.js";
+export { type UserSession, fetchSessions, revokeOtherSessions, revokeSession } from "./sessions.js";

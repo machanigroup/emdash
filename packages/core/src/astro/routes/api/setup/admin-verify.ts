@@ -133,7 +133,11 @@ export const POST: APIRoute = async ({ cookies, request, locals, session }) => {
 		await options.set("emdash:setup_complete", true);
 
 		// Authenticate the newly created admin so the dashboard opens immediately.
-		await startUserSession(emdash.db, session, user.id);
+		await startUserSession(emdash.db, session, user.id, {
+			method: "passkey",
+			request,
+			config: emdash.config,
+		});
 
 		// Clean up setup state and the session nonce cookie
 		await options.delete("emdash:setup_state");

@@ -21,7 +21,16 @@ import { createKyselyAdapter } from "@emdash-cms/auth/adapters/kysely";
 import { apiError, apiSuccess, handleError } from "#api/error.js";
 import { isParseError, parseBody } from "#api/parse.js";
 import { magicLinkVerifyBody } from "#api/schemas.js";
+import {
+	checkRateLimit,
+	getClientIp,
+	isSignInLocked,
+	rateLimitResponse,
+	recordSignInFailure,
+	SIGN_IN_FAILURE_WINDOW_SECONDS,
+} from "#auth/rate-limit.js";
 import { startUserSession } from "#auth/start-user-session.js";
+import { getTrustedProxyHeaders } from "#auth/trusted-proxy.js";
 
 import { after } from "../../../../../after.js";
 import { sessionUnavailableError } from "../../../../session-user.js";
@@ -46,9 +55,16 @@ export const POST: APIRoute = async ({ request, locals, session }) => {
 	}
 	if (!session) return sessionUnavailableError();
 
+	const ip = getClientIp(request, getTrustedProxyHeaders(emdash.config));
 	try {
 		const body = await parseBody(request, magicLinkVerifyBody);
 		if (isParseError(body)) return body;
+
+		const rateLimit = await checkRateLimit(emdash.db, ip, "magic-link/verify", 10, 60);
+		if (!rateLimit.allowed) return rateLimitResponse(60);
+		if (await isSignInLocked(emdash.db, ip)) {
+			return rateLimitResponse(SIGN_IN_FAILURE_WINDOW_SECONDS);
+		}
 
 		const adapter = createKyselyAdapter(emdash.db);
 		const user = await verifyMagicLink(adapter, body.token);
@@ -62,11 +78,20 @@ export const POST: APIRoute = async ({ request, locals, session }) => {
 			}
 		});
 
-		await startUserSession(emdash.db, session, user.id);
+		await startUserSession(emdash.db, session, user.id, {
+			method: "magic_link",
+			request,
+			config: emdash.config,
+		});
 
 		return apiSuccess({ success: true });
 	} catch (error) {
 		if (error instanceof MagicLinkError) {
+			if (error.code === "invalid_token" || error.code === "token_expired") {
+				await recordSignInFailure(emdash.db, { ip, endpoint: "magic-link/verify" }).catch(
+					(recordError) => console.error("[magic-link] counting the failure failed:", recordError),
+				);
+			}
 			const statusMap: Record<MagicLinkError["code"], number> = {
 				invalid_token: 400,
 				token_expired: 410,

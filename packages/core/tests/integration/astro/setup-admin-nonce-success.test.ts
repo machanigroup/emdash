@@ -218,7 +218,10 @@ describe("POST /setup/admin/verify — success path", () => {
 		expect(body.data?.success).toBe(true);
 		expect(body.data?.user?.id).toBeDefined();
 		expect(sessionSet).toHaveBeenCalledTimes(1);
-		expect(sessionSet).toHaveBeenCalledWith("user", { id: body.data!.user!.id });
+		expect(sessionSet).toHaveBeenCalledWith("user", {
+			id: body.data!.user!.id,
+			sid: expect.any(String),
+		});
 	});
 
 	it("rejects verification when no Astro session is available", async () => {

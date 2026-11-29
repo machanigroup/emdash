@@ -107,7 +107,7 @@ describe("external auth on plugin API routes", () => {
 		expect(response.status).toBe(200);
 		expect(authenticate).toHaveBeenCalledOnce();
 		expect(locals.user).toMatchObject({ id: "user-1", email: "admin@example.com" });
-		expect(session.set).toHaveBeenCalledWith("user", { id: "user-1" });
+		expect(session.set).toHaveBeenCalledWith("user", { id: "user-1", sid: expect.any(String) });
 		const user = await db
 			.selectFrom("users")
 			.select("last_login_at")

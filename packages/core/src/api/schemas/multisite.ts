@@ -59,3 +59,9 @@ export const crossSiteAuditQuery = z
 		message: "to must be after from",
 		path: ["to"],
 	});
+
+export const peopleListQuery = z.object({
+	cursor: z.string().max(2048).optional(),
+	limit: z.coerce.number().int().min(1).max(100).optional(),
+	search: z.string().trim().max(200).optional(),
+});

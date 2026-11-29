@@ -13,6 +13,7 @@ import { z } from "zod";
 import { apiError, handleError, unwrapResult } from "#api/error.js";
 import { handleDeviceAuthorize, handleDeviceCodeLookup } from "#api/handlers/device-flow.js";
 import { isParseError, parseBody, parseQuery } from "#api/parse.js";
+import { checkRateLimit, rateLimitResponse } from "#auth/rate-limit.js";
 
 export const prerender = false;
 
@@ -37,6 +38,9 @@ export const GET: APIRoute = async ({ url, locals }) => {
 		return apiError("NOT_AUTHENTICATED", "Authentication required", 401);
 	}
 
+	const rateLimit = await checkRateLimit(emdash.db, `user:${user.id}`, "device/authorize", 10, 60);
+	if (!rateLimit.allowed) return rateLimitResponse(60);
+
 	try {
 		const query = parseQuery(url, lookupSchema);
 		if (isParseError(query)) return query;
@@ -59,6 +63,9 @@ export const POST: APIRoute = async ({ request, locals }) => {
 	if (!user) {
 		return apiError("NOT_AUTHENTICATED", "Authentication required", 401);
 	}
+
+	const rateLimit = await checkRateLimit(emdash.db, `user:${user.id}`, "device/authorize", 10, 60);
+	if (!rateLimit.allowed) return rateLimitResponse(60);
 
 	try {
 		const body = await parseBody(request, authorizeSchema);

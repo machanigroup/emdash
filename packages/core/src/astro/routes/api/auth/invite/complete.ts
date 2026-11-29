@@ -21,7 +21,9 @@ import { getSiteTitle } from "#api/site-title.js";
 import { getConfiguredAllowedOrigins, validateAllowedOrigins } from "#auth/allowed-origins.js";
 import { createChallengeStore } from "#auth/challenge-store.js";
 import { getPasskeyConfig } from "#auth/passkey-config.js";
+import { checkRateLimit, getClientIp, rateLimitResponse } from "#auth/rate-limit.js";
 import { startUserSession } from "#auth/start-user-session.js";
+import { getTrustedProxyHeaders } from "#auth/trusted-proxy.js";
 import { OptionsRepository } from "#db/repositories/options.js";
 
 import { sessionUnavailableError } from "../../../../session-user.js";
@@ -37,6 +39,10 @@ export const POST: APIRoute = async ({ request, locals, session }) => {
 	try {
 		const body = await parseBody(request, inviteCompleteBody);
 		if (isParseError(body)) return body;
+
+		const ip = getClientIp(request, getTrustedProxyHeaders(emdash.config));
+		const rateLimit = await checkRateLimit(emdash.db, ip, "invite/complete", 10, 60);
+		if (!rateLimit.allowed) return rateLimitResponse(60);
 
 		const adapter = createKyselyAdapter(emdash.db);
 
@@ -67,7 +73,11 @@ export const POST: APIRoute = async ({ request, locals, session }) => {
 		// Register the passkey for the new user
 		await registerPasskey(adapter, user.id, verified, "Initial passkey");
 
-		await startUserSession(emdash.db, session, user.id);
+		await startUserSession(emdash.db, session, user.id, {
+			method: "passkey",
+			request,
+			config: emdash.config,
+		});
 
 		return apiSuccess({
 			success: true,

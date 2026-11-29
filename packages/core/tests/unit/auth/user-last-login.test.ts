@@ -56,7 +56,7 @@ describeEachDialect("user last login", (dialect) => {
 		vi.setSystemTime(second);
 		await startUserSession(db, session, user.id);
 		expect((await adapter.getUserWithDetails(user.id))?.lastLogin).toEqual(second);
-		expect(session.set).toHaveBeenLastCalledWith("user", { id: user.id });
+		expect(session.set).toHaveBeenLastCalledWith("user", { id: user.id, sid: expect.any(String) });
 	});
 
 	it("preserves legacy passkey history and prefers the recorded login", async () => {

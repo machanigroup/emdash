@@ -11,7 +11,7 @@ import {
 	type Permission,
 	type RoleLevel,
 } from "@emdash-cms/auth";
-import type { Kysely } from "kysely";
+import { type Kysely, sql } from "kysely";
 
 import type { EmDashConfig, MultiSiteConfig } from "../../astro/integration/runtime.js";
 import {
@@ -19,8 +19,15 @@ import {
 	isControlPlaneDatabase,
 	siteOrigin,
 } from "../../astro/middleware/site.js";
+import { revokeUserSessions } from "../../auth/user-sessions.js";
+import { AuditRepository, type CreateAuditLogInput } from "../../database/repositories/audit.js";
 import { MediaRepository } from "../../database/repositories/media.js";
 import { OptionsRepository } from "../../database/repositories/options.js";
+import {
+	decodeCursor,
+	encodeCursor,
+	InvalidCursorError,
+} from "../../database/repositories/types.js";
 import type { Database } from "../../database/types.js";
 import { getI18nConfig } from "../../i18n/config.js";
 import { MultiSiteError } from "../../multisite/errors.js";
@@ -41,6 +48,7 @@ import {
 	listOrgMembers,
 	listOrgSites,
 	listSitesForUser,
+	type OrgInvite,
 	orgRoleFor,
 	type OrganizationSummary,
 	removeOrgMember,
@@ -74,6 +82,8 @@ export interface MultiSiteHandlerContext {
 	) => Promise<{ inviteUrl?: string }>;
 	/** Drops this worker's cached hostnames after a site or hostname change. */
 	invalidateHosts: () => void;
+	/** The client address of the request, for the audit log. */
+	actorIp?: string | null;
 }
 
 /** The signed-in user, with their role in the control plane. */
@@ -99,6 +109,27 @@ function fail(
 
 function isDeploymentAdmin(actor: MultiSiteActor): boolean {
 	return actor.role >= Role.ADMIN;
+}
+
+/**
+ * Records a membership or invitation change in the control plane's audit log.
+ * A failed write is logged and doesn't undo the change.
+ */
+async function audit(
+	ctx: MultiSiteHandlerContext,
+	actor: MultiSiteActor,
+	entry: Omit<CreateAuditLogInput, "actorId" | "actorIp" | "status">,
+): Promise<void> {
+	try {
+		await new AuditRepository(ctx.accounts).log({
+			...entry,
+			actorId: actor.id,
+			actorIp: ctx.actorIp ?? undefined,
+			status: "success",
+		});
+	} catch (error) {
+		console.error("[emdash:multisite] writing the audit log failed:", error);
+	}
 }
 
 function fromError(error: unknown, fallback: string): Failure {
@@ -334,7 +365,7 @@ export interface OrgDetail {
 		role: RoleLevel;
 		siteRoles: Array<{ siteId: string; role: RoleLevel }>;
 	}>;
-	invites: Array<{ email: string; role: RoleLevel; createdAt: string }>;
+	invites: OrgInvite[];
 }
 
 export async function handleGetOrg(
@@ -574,7 +605,18 @@ export async function handleAddMember(
 			.where("email", "=", email)
 			.executeTakeFirst();
 		if (!account) {
-			await inviteToOrg(ctx.controlPlane, { orgId, email, role, invitedBy: actor.id });
+			const { expiresAt } = await inviteToOrg(ctx.controlPlane, {
+				orgId,
+				email,
+				role,
+				invitedBy: actor.id,
+			});
+			await audit(ctx, actor, {
+				action: "org_invite_create",
+				resourceType: "organization",
+				resourceId: orgId,
+				details: { email, role, expiresAt },
+			});
 			const org = await getOrganization(ctx.controlPlane, orgId);
 			const invite = ctx.inviteAccount
 				? await ctx.inviteAccount(email, org?.name ?? "EmDash", actor.id)
@@ -585,6 +627,12 @@ export async function handleAddMember(
 			return fail("ALREADY_MEMBER", "This person is already a member", 409);
 		}
 		await setOrgMember(ctx.controlPlane, orgId, account.id, role);
+		await audit(ctx, actor, {
+			action: "org_member_add",
+			resourceType: "organization",
+			resourceId: orgId,
+			details: { userId: account.id, email, role },
+		});
 		return { success: true, data: { status: "added" } };
 	} catch (error) {
 		return fromError(error, "Failed to add member");
@@ -618,7 +666,14 @@ export async function handleUpdateMember(
 		const role = toRoleLevel(roleInput);
 		const blocked = await keepsAnAdmin(ctx, orgId, userId, role);
 		if (blocked) return blocked;
+		const previous = await orgRoleFor(ctx.controlPlane, orgId, userId);
 		await setOrgMember(ctx.controlPlane, orgId, userId, role);
+		await audit(ctx, actor, {
+			action: "org_member_role_change",
+			resourceType: "organization",
+			resourceId: orgId,
+			details: { userId, from: previous, to: role },
+		});
 		return { success: true, data: { userId } };
 	} catch (error) {
 		return fromError(error, "Failed to change member role");
@@ -630,14 +685,25 @@ export async function handleRemoveMember(
 	actor: MultiSiteActor,
 	orgId: string,
 	userId: string,
-): Promise<ApiResult<{ userId: string }>> {
+): Promise<ApiResult<{ userId: string; endedSessions: number }>> {
 	try {
 		const denied = await checkOrgPermission(ctx, actor, orgId, "orgs:members");
 		if (denied) return denied;
 		const blocked = await keepsAnAdmin(ctx, orgId, userId, null);
 		if (blocked) return blocked;
 		await removeOrgMember(ctx.controlPlane, orgId, userId);
-		return { success: true, data: { userId } };
+		const endedSessions = await endSiteSessions(
+			ctx,
+			await listOrgSites(ctx.controlPlane, orgId),
+			userId,
+		);
+		await audit(ctx, actor, {
+			action: "org_member_remove",
+			resourceType: "organization",
+			resourceId: orgId,
+			details: { userId, endedSessions },
+		});
+		return { success: true, data: { userId, endedSessions } };
 	} catch (error) {
 		return fromError(error, "Failed to remove member");
 	}
@@ -652,7 +718,14 @@ export async function handleCancelInvite(
 	try {
 		const denied = await checkOrgPermission(ctx, actor, orgId, "orgs:members");
 		if (denied) return denied;
-		await cancelOrgInvite(ctx.controlPlane, orgId, email);
+		if (await cancelOrgInvite(ctx.controlPlane, orgId, email)) {
+			await audit(ctx, actor, {
+				action: "org_invite_revoke",
+				resourceType: "organization",
+				resourceId: orgId,
+				details: { email: email.trim().toLowerCase() },
+			});
+		}
 		return { success: true, data: { email } };
 	} catch (error) {
 		return fromError(error, "Failed to cancel invitation");
@@ -702,5 +775,252 @@ export async function handleImportSiteAccounts(
 		return { success: true, data: result };
 	} catch (error) {
 		return fromError(error, "Failed to import site accounts");
+	}
+}
+
+/**
+ * Revokes `userId`'s sessions on the sites' own hostnames, which sign-in
+ * handoffs start. Returns how many were revoked. A site that can't be reached
+ * is logged and skipped: its next request rechecks the user's access anyway.
+ */
+async function endSiteSessions(
+	ctx: MultiSiteHandlerContext,
+	sites: Array<{ id: string; status: string }>,
+	userId: string,
+): Promise<number> {
+	const counts = await Promise.all(
+		sites
+			.filter((site) => site.status === "active")
+			.map(async (site) => {
+				try {
+					const siteDb = await ctx.siteDatabase(site.id);
+					return siteDb ? await revokeUserSessions(siteDb, userId) : 0;
+				} catch (error) {
+					console.error(`[emdash:multisite] ending sessions on site ${site.id} failed:`, error);
+					return 0;
+				}
+			}),
+	);
+	return counts.reduce((sum, count) => sum + count, 0);
+}
+
+export interface PersonOrganization {
+	orgId: string;
+	orgName: string;
+	role: RoleLevel;
+	/** Sites of the organization where the person has a different role. */
+	siteRoles: Array<{ siteId: string; siteName: string; role: RoleLevel }>;
+}
+
+export interface PersonSummary {
+	userId: string;
+	email: string;
+	name: string | null;
+	/** The person's deployment-wide role. Admin means a deployment Admin. */
+	deploymentRole: RoleLevel;
+	disabled: boolean;
+	lastLoginAt: string | null;
+	/** Sessions on the admin host that are still signed in. */
+	activeSessions: number;
+	organizations: PersonOrganization[];
+}
+
+const PEOPLE_DEFAULT_LIMIT = 50;
+const PEOPLE_MAX_LIMIT = 100;
+const PEOPLE_BATCH = 50;
+
+function chunked<T>(items: T[], size: number): T[][] {
+	const result: T[][] = [];
+	for (let i = 0; i < items.length; i += size) result.push(items.slice(i, i + size));
+	return result;
+}
+
+/**
+ * Everyone with an account on the admin host, with their organizations,
+ * roles, last sign-in, and active sessions, ordered by email. Deployment
+ * Admins see everyone; an organization Admin sees the members of the
+ * organizations they administer, and only those memberships.
+ */
+export async function handleListPeople(
+	ctx: MultiSiteHandlerContext,
+	actor: MultiSiteActor,
+	input: { cursor?: string; limit?: number; search?: string; idleTimeoutMs: number },
+): Promise<ApiResult<{ items: PersonSummary[]; nextCursor?: string; canManageSessions: boolean }>> {
+	try {
+		const deploymentAdmin = isDeploymentAdmin(actor);
+		let orgScope: string[] | null = null;
+		if (!deploymentAdmin) {
+			const administered = await ctx.controlPlane
+				.selectFrom("_emdash_org_members")
+				.select("org_id")
+				.where("user_id", "=", actor.id)
+				.where("role", ">=", Role.ADMIN)
+				.execute();
+			if (administered.length === 0) return fail("FORBIDDEN", "Insufficient permissions");
+			orgScope = administered.map((row) => row.org_id);
+		}
+		const limit = Math.min(Math.max(1, input.limit ?? PEOPLE_DEFAULT_LIMIT), PEOPLE_MAX_LIMIT);
+		let query = ctx.accounts
+			.selectFrom("users")
+			.select(["id", "email", "name", "role", "disabled", "last_login_at"])
+			.orderBy("email")
+			.orderBy("id")
+			.limit(limit + 1);
+		if (orgScope) {
+			query = query.where(
+				"id",
+				"in",
+				sql<string>`(SELECT user_id FROM _emdash_org_members WHERE org_id IN (${sql.join(orgScope)}))`,
+			);
+		}
+		const search = input.search?.trim().toLowerCase();
+		if (search) {
+			const pattern = `%${search.replace(/[\\%_]/g, (char) => `\\${char}`)}%`;
+			query = query.where((eb) =>
+				eb.or([
+					eb(eb.fn("lower", ["email"]), "like", sql<string>`${pattern} ESCAPE '\\'`),
+					eb(eb.fn("lower", ["name"]), "like", sql<string>`${pattern} ESCAPE '\\'`),
+				]),
+			);
+		}
+		if (input.cursor) {
+			const { orderValue, id } = decodeCursor(input.cursor);
+			query = query.where((eb) =>
+				eb.or([
+					eb("email", ">", orderValue),
+					eb.and([eb("email", "=", orderValue), eb("id", ">", id)]),
+				]),
+			);
+		}
+		const rows = await query.execute();
+		const page = rows.slice(0, limit);
+		const ids = page.map((row) => row.id);
+		const memberships: Array<{
+			user_id: string;
+			org_id: string;
+			org_name: string;
+			role: number;
+		}> = [];
+		const overrides: Array<{
+			user_id: string;
+			site_id: string;
+			site_name: string;
+			role: number;
+			org_id: string;
+		}> = [];
+		const sessionCounts = new Map<string, number>();
+		const now = Date.now();
+		for (const batch of chunked(ids, PEOPLE_BATCH)) {
+			let membershipQuery = ctx.controlPlane
+				.selectFrom("_emdash_org_members as m")
+				.innerJoin("_emdash_orgs as o", "o.id", "m.org_id")
+				.select(["m.user_id", "m.org_id", "o.name as org_name", "m.role"])
+				.where("m.user_id", "in", batch)
+				.orderBy("o.name");
+			let overrideQuery = ctx.controlPlane
+				.selectFrom("_emdash_site_role_overrides as r")
+				.innerJoin("_emdash_sites as s", "s.id", "r.site_id")
+				.select(["r.user_id", "r.site_id", "s.name as site_name", "r.role", "s.org_id"])
+				.where("r.user_id", "in", batch);
+			if (orgScope) {
+				membershipQuery = membershipQuery.where("m.org_id", "in", orgScope);
+				overrideQuery = overrideQuery.where("s.org_id", "in", orgScope);
+			}
+			// oxlint-disable-next-line no-await-in-loop -- at most two batches per page
+			const [batchMemberships, batchOverrides, batchSessions] = await Promise.all([
+				membershipQuery.execute(),
+				overrideQuery.execute(),
+				ctx.accounts
+					.selectFrom("_emdash_user_sessions")
+					.select((eb) => ["user_id", eb.fn.countAll<number>().as("n")])
+					.where("user_id", "in", batch)
+					.where("revoked_at", "is", null)
+					.where("expires_at", ">", new Date(now).toISOString())
+					.where("last_seen_at", ">", new Date(now - input.idleTimeoutMs).toISOString())
+					.groupBy("user_id")
+					.execute()
+					.catch((error: unknown) => {
+						console.error("[emdash:multisite] counting sessions failed:", error);
+						return [];
+					}),
+			]);
+			memberships.push(...batchMemberships);
+			overrides.push(...batchOverrides);
+			for (const row of batchSessions) sessionCounts.set(row.user_id, Number(row.n));
+		}
+		const items: PersonSummary[] = page.map((row) => ({
+			userId: row.id,
+			email: row.email,
+			name: row.name,
+			deploymentRole: toRoleLevel(row.role),
+			disabled: row.disabled === 1,
+			lastLoginAt: row.last_login_at ?? null,
+			activeSessions: sessionCounts.get(row.id) ?? 0,
+			organizations: memberships
+				.filter((membership) => membership.user_id === row.id)
+				.map((membership) => ({
+					orgId: membership.org_id,
+					orgName: membership.org_name,
+					role: toRoleLevel(membership.role),
+					siteRoles: overrides
+						.filter(
+							(override) => override.user_id === row.id && override.org_id === membership.org_id,
+						)
+						.map((override) => ({
+							siteId: override.site_id,
+							siteName: override.site_name,
+							role: toRoleLevel(override.role),
+						})),
+				})),
+		}));
+		const last = page.at(-1);
+		return {
+			success: true,
+			data: {
+				items,
+				...(rows.length > limit && last ? { nextCursor: encodeCursor(last.email, last.id) } : {}),
+				canManageSessions: hasPermission(actor, "users:manage"),
+			},
+		};
+	} catch (error) {
+		if (error instanceof InvalidCursorError) return fail("INVALID_CURSOR", "Invalid cursor", 400);
+		return fromError(error, "Failed to list people");
+	}
+}
+
+/**
+ * Signs a person out everywhere: their admin-host sessions and their sessions
+ * on the hostnames of the sites they can reach. Deployment Admins only.
+ */
+export async function handleEndPersonSessions(
+	ctx: MultiSiteHandlerContext,
+	actor: MultiSiteActor,
+	userId: string,
+): Promise<ApiResult<{ revoked: number }>> {
+	const denied = requireDeploymentPermission(actor, "users:manage");
+	if (denied) return denied;
+	try {
+		const account = await ctx.accounts
+			.selectFrom("users")
+			.select("id")
+			.where("id", "=", userId)
+			.executeTakeFirst();
+		if (!account) return fail("NOT_FOUND", "Person not found");
+		const adminHost = await revokeUserSessions(ctx.accounts, userId);
+		const sites = await listSitesForUser(ctx.controlPlane, userId);
+		const onSites = await endSiteSessions(
+			ctx,
+			sites.map((site) => ({ id: site.id, status: "active" })),
+			userId,
+		);
+		await audit(ctx, actor, {
+			action: "session_revoke",
+			resourceType: "user",
+			resourceId: userId,
+			details: { adminHost, sites: onSites },
+		});
+		return { success: true, data: { revoked: adminHost + onSites } };
+	} catch (error) {
+		return fromError(error, "Failed to sign the person out");
 	}
 }

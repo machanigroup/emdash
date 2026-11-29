@@ -4,7 +4,14 @@ import type { I18n, MessageDescriptor } from "@lingui/core";
 import { msg } from "@lingui/core/macro";
 import { useLingui as useLinguiContext } from "@lingui/react";
 import { useLingui } from "@lingui/react/macro";
-import { Buildings, Gear, PencilSimple, Storefront, Users } from "@phosphor-icons/react";
+import {
+	Buildings,
+	Gear,
+	PencilSimple,
+	Storefront,
+	Users,
+	UsersThree,
+} from "@phosphor-icons/react";
 import { useQuery } from "@tanstack/react-query";
 import { Link, useLocation } from "@tanstack/react-router";
 import * as React from "react";
@@ -586,7 +593,15 @@ export function buildNavGroups(input: NavBuildInput): NavGroup[] {
 		{ ...BYLINE_SCHEMA_NAV_ITEM, label: translate(msg`Byline Schema`) },
 		{ to: "/users", label: translate(msg`Users`), icon: Users, minRole: ROLE_ADMIN },
 		...(manifest.multiSite
-			? [{ to: "/organizations", label: translate(msg`Organizations`), icon: Buildings }]
+			? [
+					{ to: "/organizations", label: translate(msg`Organizations`), icon: Buildings },
+					{
+						to: "/people",
+						label: translate(msg`People`),
+						icon: UsersThree,
+						minRole: ROLE_ADMIN,
+					},
+				]
 			: []),
 		{
 			to: "/plugins-manager",
