@@ -26,6 +26,7 @@ import type {
 	ContentDeleteEvent,
 	ContentStateChangeEvent,
 	ContentRevisionRestoreEvent,
+	ContentRollbackInfo,
 	MediaUploadEvent,
 	MediaAfterUploadEvent,
 	LifecycleEvent,
@@ -925,14 +926,19 @@ export class HookPipeline {
 		collection: string,
 		revision: ContentRevisionRestoreEvent["revision"],
 		actor?: ActorInfo,
+		rollback?: ContentRollbackInfo,
 	): Promise<HookResult<void>[]> {
 		const hooks = this.getTypedHooks("content:afterRevisionRestore");
 		const results: HookResult<void>[] = [];
 
 		for (const hook of hooks) {
-			const event: ContentRevisionRestoreEvent = actor
-				? { content, collection, revision, actor }
-				: { content, collection, revision };
+			const event: ContentRevisionRestoreEvent = {
+				content,
+				collection,
+				revision,
+				...(actor ? { actor } : {}),
+				...(rollback ? { rollback } : {}),
+			};
 			const ctx = this.getContext(hook.pluginId);
 			const start = Date.now();
 

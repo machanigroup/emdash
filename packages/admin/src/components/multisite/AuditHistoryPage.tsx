@@ -18,9 +18,11 @@ import {
 	type AuditEntry,
 	type AuditFilters,
 } from "../../lib/api/multisite-ops.js";
+import type { RollbackTarget } from "../../lib/api/rollback.js";
 import { formatDate } from "../../lib/utils.js";
 import { DataTable } from "../DataTable.js";
 import { getMutationError } from "../DialogError.js";
+import { RevisionRollbackDialog } from "../revisions/RevisionRollbackDialog.js";
 
 const ANY = "__any";
 
@@ -34,6 +36,7 @@ const ACTION_LABELS: Record<string, MessageDescriptor> = {
 	unschedule: msg`Unscheduled`,
 	restore: msg`Restored`,
 	restore_version: msg`Restored an earlier version`,
+	rollback: msg`Rolled back to an earlier version`,
 	"media:upload": msg`Uploaded media`,
 	"media:delete": msg`Deleted media`,
 };
@@ -54,12 +57,59 @@ export function dayEnd(value: string): string | undefined {
 	return date.toISOString();
 }
 
+const ROLLBACK_ACTIONS = new Set(["publish", "restore_version", "rollback"]);
+
+/** The version a row's Roll back action restores: a rollback's offers the version it replaced. */
+function rollbackRevision(entry: AuditEntry): string | null {
+	return (entry.action === "rollback" ? entry.replacedRevisionId : entry.revisionId) ?? null;
+}
+
+function RollbackCell({
+	entry,
+	onRollBack,
+}: {
+	entry: AuditEntry;
+	onRollBack: (entry: AuditEntry, revisionId: string) => void;
+}) {
+	const { t } = useLingui();
+	if (entry.resourceType !== "content" || !ROLLBACK_ACTIONS.has(entry.action)) return null;
+	const revisionId = rollbackRevision(entry);
+	const label =
+		entry.action === "rollback"
+			? t`Roll back to the replaced version`
+			: t`Roll back to this version`;
+	const available = revisionId !== null && entry.versionAvailable !== false;
+	const reason = !revisionId
+		? t`This entry was recorded without its version.`
+		: t`This version was removed before published versions were kept.`;
+	if (!available || !revisionId) {
+		return (
+			<span className="flex flex-col items-start gap-0.5">
+				<Button variant="secondary" size="sm" disabled aria-describedby={`${entry.key}-reason`}>
+					{label}
+				</Button>
+				<span id={`${entry.key}-reason`} className="text-xs text-kumo-subtle">
+					{reason}
+				</span>
+			</span>
+		);
+	}
+	return (
+		<Button variant="secondary" size="sm" onClick={() => onRollBack(entry, revisionId)}>
+			{label}
+		</Button>
+	);
+}
+
 export function AuditHistoryTable({
 	items,
 	onSelectUser,
+	onRollBack,
 }: {
 	items: AuditEntry[];
 	onSelectUser?: (userId: string) => void;
+	/** Shows a Roll back action on publish, restore and rollback rows. */
+	onRollBack?: (entry: AuditEntry, revisionId: string) => void;
 }) {
 	const { t, i18n } = useLingui();
 	return (
@@ -72,6 +122,11 @@ export function AuditHistoryTable({
 					<th scope="col">{t`Action`}</th>
 					<th scope="col">{t`Collection`}</th>
 					<th scope="col">{t`Entry`}</th>
+					{onRollBack ? (
+						<th scope="col">
+							<span className="sr-only">{t`Roll back`}</span>
+						</th>
+					) : null}
 				</tr>
 			</thead>
 			<tbody>
@@ -114,14 +169,25 @@ export function AuditHistoryTable({
 											dateStyle: "medium",
 											timeStyle: "short",
 										})}`
-									: label
-										? t(label)
-										: entry.action}
+									: entry.action === "rollback" && entry.restoredFrom
+										? t`Rolled back to the version from ${formatDate(
+												entry.restoredFrom,
+												i18n.locale,
+												{ dateStyle: "medium", timeStyle: "short" },
+											)}`
+										: label
+											? t(label)
+											: entry.action}
 							</td>
 							<td className="text-sm">
 								{entry.collection ? <bdi dir="ltr">{entry.collection}</bdi> : "—"}
 							</td>
 							<td className="text-sm wrap-anywhere">{entry.title ?? entry.resourceId}</td>
+							{onRollBack ? (
+								<td className="text-sm">
+									<RollbackCell entry={entry} onRollBack={onRollBack} />
+								</td>
+							) : null}
 						</tr>
 					);
 				})}
@@ -140,6 +206,7 @@ export function AuditHistoryPage() {
 	const [from, setFrom] = React.useState("");
 	const [to, setTo] = React.useState("");
 	const [users, setUsers] = React.useState<Map<string, string>>(() => new Map());
+	const [rollback, setRollback] = React.useState<RollbackTarget | null>(null);
 
 	const orgsQuery = useQuery({ queryKey: ["multisite", "orgs"], queryFn: fetchOrganizations });
 	const sitesQuery = useQuery({
@@ -297,7 +364,11 @@ export function AuditHistoryPage() {
 				<p className="text-sm text-kumo-subtle">{t`No changes match these filters.`}</p>
 			) : (
 				<>
-					<AuditHistoryTable items={items} onSelectUser={setUserId} />
+					<AuditHistoryTable
+						items={items}
+						onSelectUser={setUserId}
+						onRollBack={(entry, revisionId) => setRollback({ siteId: entry.siteId, revisionId })}
+					/>
 					{historyQuery.hasNextPage ? (
 						<div className="flex justify-center">
 							<Button
@@ -312,6 +383,9 @@ export function AuditHistoryPage() {
 					) : null}
 				</>
 			)}
+			{rollback ? (
+				<RevisionRollbackDialog open onClose={() => setRollback(null)} target={rollback} />
+			) : null}
 		</div>
 	);
 }

@@ -8,6 +8,7 @@ export function resolvePluginLinkTarget(pluginId: string, target: LinkTarget): s
 			const search = new URLSearchParams();
 			if (target.locale) search.set("locale", target.locale);
 			if (target.revision) search.set("revision", target.revision);
+			if (target.revision && target.rollback) search.set("rollback", "1");
 			const query = search.toString();
 			return query ? `${url}?${query}` : url;
 		}

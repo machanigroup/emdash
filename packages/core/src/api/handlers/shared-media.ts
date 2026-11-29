@@ -89,7 +89,8 @@ function fail(code: string, message: string, status?: number): Failure {
 	return { success: false, error: { code, message }, ...(status ? { status } : {}) };
 }
 
-async function siteRole(
+/** The role the user holds on a site: Admin for Deployment Admins, otherwise from their organization. */
+export async function siteRole(
 	ctx: MultiSiteHandlerContext,
 	actor: MultiSiteActor,
 	siteId: string,

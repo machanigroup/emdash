@@ -71,6 +71,7 @@ import { RegistryBrowse } from "./components/RegistryBrowse";
 import { RegistryPluginDetail } from "./components/RegistryPluginDetail";
 import { RelationList } from "./components/RelationList";
 import { RequireAdmin } from "./components/RequireAdmin.js";
+import { RevisionRollbackDialog } from "./components/revisions/RevisionRollbackDialog.js";
 import { SandboxedPluginPage } from "./components/SandboxedPluginPage";
 import { SectionEditor } from "./components/SectionEditor";
 import { Sections } from "./components/Sections";
@@ -1135,6 +1136,7 @@ const contentEditRoute = createRoute({
 		...(typeof search.field === "string" && { field: search.field }),
 		...(typeof search.locale === "string" && { locale: search.locale }),
 		...(typeof search.revision === "string" && { revision: search.revision }),
+		...(search.rollback === "1" || search.rollback === 1 ? { rollback: "1" } : {}),
 	}),
 });
 
@@ -1624,6 +1626,15 @@ function ContentEditPage() {
 
 	const handleRevisionOpened = React.useCallback(() => {
 		const { revision: _, ...preservedSearch } = searchParams;
+		void navigate({ search: preservedSearch as never, replace: true });
+	}, [searchParams, navigate]);
+
+	const rollbackRevisionId =
+		searchParams.rollback === "1" && typeof searchParams.revision === "string"
+			? searchParams.revision
+			: undefined;
+	const handleRollbackClosed = React.useCallback(() => {
+		const { revision: _, rollback: __, ...preservedSearch } = searchParams;
 		void navigate({ search: preservedSearch as never, replace: true });
 	}, [searchParams, navigate]);
 
@@ -2701,7 +2712,11 @@ function ContentEditPage() {
 				fieldLinkReady && typeof searchParams.field === "string" ? searchParams.field : undefined
 			}
 			onFieldFocused={handleFieldFocused}
-			openRevisionId={typeof searchParams.revision === "string" ? searchParams.revision : undefined}
+			openRevisionId={
+				typeof searchParams.revision === "string" && !rollbackRevisionId
+					? searchParams.revision
+					: undefined
+			}
 			onRevisionOpened={handleRevisionOpened}
 			timezone={manifest.timezone ?? "UTC"}
 			fields={(editorManifest?.collections[collection] ?? collectionConfig).fields}
@@ -2773,7 +2788,17 @@ function ContentEditPage() {
 		/>
 	);
 	return (
-		<RoomOperationsContext.Provider value={roomOperations}>{editor}</RoomOperationsContext.Provider>
+		<RoomOperationsContext.Provider value={roomOperations}>
+			{editor}
+			{rollbackRevisionId ? (
+				<RevisionRollbackDialog
+					open
+					onClose={handleRollbackClosed}
+					target={{ revisionId: rollbackRevisionId }}
+					onRolledBack={handleRevisionRestored}
+				/>
+			) : null}
+		</RoomOperationsContext.Provider>
 	);
 }
 

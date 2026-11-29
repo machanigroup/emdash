@@ -318,6 +318,12 @@ export const revisionRestoreBody = z.object({
 	publish: z.boolean().optional(),
 });
 
+export const revisionRollbackBody = z.object({
+	overrideLock: overrideLockFlag,
+	/** Publish the version straight away (the default), or restore it as the draft with `false`. */
+	publish: z.boolean().optional(),
+});
+
 export const contentPublishBody = contentRevisionConditionBody
 	.extend({
 		// .optional() rather than .nullish(): publishing has no semantic

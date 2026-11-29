@@ -14,9 +14,16 @@
 	// entries. `content:write` is what the runtime requires to register a
 	// `content:beforeSave` hook, because any such hook can rewrite the draft;
 	// this plugin's hook returns the draft unchanged. `media:read` is
-	// required for `media:afterUpload`. `users:read` shows who made each change by name. Declares the `entries` storage
+	// required for `media:afterUpload`. `users:read` shows who made each change by name.
+	// `content:revisions:read` checks that a version a row can roll back to still exists. Declares the `entries` storage
 	// collection where the audit log lives. No outbound network.
-	"capabilities": ["content:read", "content:write", "media:read", "users:read"],
+	"capabilities": [
+		"content:read",
+		"content:revisions:read",
+		"content:write",
+		"media:read",
+		"users:read",
+	],
 	"allowedHosts": [],
 	"storage": {
 		"entries": { "indexes": ["timestamp", "action", "resourceType", "collection"] },

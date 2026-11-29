@@ -24,7 +24,7 @@ import type {
 	RouteCallerInput,
 	RouteMeta,
 } from "../plugins/routes.js";
-import type { ActorInfo, ContentActionOrigin } from "../plugins/types.js";
+import type { ActorInfo, ContentActionOrigin, ContentRollbackInfo } from "../plugins/types.js";
 import type { ManifestRegistryConfigurationError } from "../registry/config.js";
 import type { CollectionWithFields } from "../schema/types.js";
 
@@ -606,6 +606,7 @@ export interface EmDashHandlers {
 		revisionId: string,
 		callerUserId: string,
 		role?: import("@emdash-cms/auth").RoleLevel,
+		options?: { rollback?: ContentRollbackInfo },
 	) => Promise<HandlerResponse>;
 
 	// Plugin API route handler. `user` is the authenticated caller for

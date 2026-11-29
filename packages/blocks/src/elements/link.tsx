@@ -9,6 +9,17 @@ export function LinkElementComponent({
 	element: LinkElement;
 	resolveTarget?: LinkTargetResolver;
 }) {
+	if (element.disabledReason !== undefined) {
+		return (
+			<span className="inline-flex flex-col">
+				<span aria-disabled="true" className="text-kumo-subtle">
+					{element.label}
+				</span>
+				<span className="text-xs text-kumo-subtle">{element.disabledReason}</span>
+			</span>
+		);
+	}
+
 	const href = resolveTarget?.(element.target) ?? null;
 	if (!href) return null;
 

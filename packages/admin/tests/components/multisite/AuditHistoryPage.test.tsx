@@ -1,3 +1,4 @@
+import { Toasty } from "@cloudflare/kumo";
 import * as React from "react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -12,6 +13,8 @@ import { render } from "../../utils/render";
 
 const ops = vi.hoisted(() => ({ fetchAuditHistory: vi.fn() }));
 const api = vi.hoisted(() => ({ fetchOrganizations: vi.fn(), fetchSwitcherSites: vi.fn() }));
+const rollback = vi.hoisted(() => ({ fetchRollbackPreview: vi.fn(), rollBackToRevision: vi.fn() }));
+vi.mock("../../../src/lib/api/rollback", () => rollback);
 vi.mock("../../../src/lib/api/multisite-ops", async () => ({
 	...(await vi.importActual<object>("../../../src/lib/api/multisite-ops")),
 	...ops,
@@ -79,6 +82,85 @@ describe("AuditHistoryPage", () => {
 		await expect
 			.element(screen.getByRole("row", { name: /Launch/ }))
 			.toHaveTextContent(/Restored version from .*2026/);
+	});
+
+	it("offers Roll back on publish rows, and explains when the version is gone", async () => {
+		ops.fetchAuditHistory.mockResolvedValue({
+			items: [
+				entry({ revisionId: "rev-1", versionAvailable: true }),
+				entry({
+					key: "s1:e2",
+					title: "Old news",
+					revisionId: "rev-0",
+					versionAvailable: false,
+				}),
+				entry({ key: "s1:e3", title: "Draft only", action: "update" }),
+			],
+		});
+		const screen = await render(<AuditHistoryPage />);
+		const launch = screen.getByRole("row", { name: /Launch/ });
+		await expect
+			.element(launch.getByRole("button", { name: "Roll back to this version" }))
+			.toBeEnabled();
+		const old = screen.getByRole("row", { name: /Old news/ });
+		await expect
+			.element(old.getByRole("button", { name: "Roll back to this version" }))
+			.toBeDisabled();
+		await expect
+			.element(old)
+			.toHaveTextContent("This version was removed before published versions were kept.");
+		await expect
+			.element(
+				screen.getByRole("row", { name: /Draft only/ }).getByRole("button", { name: /Roll back/ }),
+			)
+			.not.toBeInTheDocument();
+	});
+
+	it("rolls back on the row's site after confirming", async () => {
+		ops.fetchAuditHistory.mockResolvedValue({
+			items: [entry({ siteId: "s2", revisionId: "rev-1", versionAvailable: true })],
+		});
+		rollback.fetchRollbackPreview.mockResolvedValue({
+			revision: {
+				id: "rev-1",
+				createdAt: "2026-10-14 09:30:00",
+				publishedAt: "2026-10-14 09:30:00",
+				author: { id: "u-priya", name: "Priya" },
+				data: { title: "Launch" },
+			},
+			entry: {
+				collection: "posts",
+				id: "p1",
+				locale: "en",
+				status: "published",
+				liveRevisionId: "rev-2",
+				draftRevisionId: null,
+			},
+			live: { revisionId: "rev-2", data: { title: "Relaunch" } },
+			collection: {
+				label: "Posts",
+				labelSingular: "Post",
+				fields: { title: { kind: "string", label: "Title" } },
+			},
+		});
+		rollback.rollBackToRevision.mockResolvedValue({ id: "p1" });
+		const screen = await render(<AuditHistoryPage />, { wrapper: Toasty });
+		await screen.getByRole("button", { name: "Roll back to this version" }).click();
+
+		const dialog = screen.getByRole("dialog");
+		await expect.element(dialog).toHaveTextContent(/by .?Priya.? goes live now/);
+		await expect.element(dialog).toHaveTextContent("Changed the title");
+		expect(rollback.fetchRollbackPreview).toHaveBeenCalledWith({
+			siteId: "s2",
+			revisionId: "rev-1",
+		});
+		await dialog.getByRole("button", { name: "Roll back and publish" }).click();
+		await vi.waitFor(() =>
+			expect(rollback.rollBackToRevision).toHaveBeenCalledWith(
+				{ siteId: "s2", revisionId: "rev-1" },
+				{ publish: true },
+			),
+		);
 	});
 
 	it("filters to a person and downloads the same filter as CSV", async () => {

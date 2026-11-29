@@ -262,6 +262,11 @@ export function injectCoreRoutes(
 		entrypoint: resolveRoute("api/revisions/[revisionId]/restore.ts"),
 	});
 
+	injectRoute({
+		pattern: "/_emdash/api/revisions/[revisionId]/rollback",
+		entrypoint: resolveRoute("api/revisions/[revisionId]/rollback.ts"),
+	});
+
 	// Media API routes
 	injectRoute({
 		pattern: "/_emdash/api/media",
@@ -1205,6 +1210,10 @@ export function injectMultiSiteRoutes(injectRoute: InjectRoute): void {
 		],
 		["/_emdash/api/multisite/sites/[siteId]/media", "api/multisite/sites/[siteId]/media.ts"],
 		["/_emdash/api/multisite/sites/[siteId]/logo", "api/multisite/sites/[siteId]/logo.ts"],
+		[
+			"/_emdash/api/multisite/sites/[siteId]/revisions/[revisionId]/rollback",
+			"api/multisite/sites/[siteId]/revisions/[revisionId]/rollback.ts",
+		],
 		["/_emdash/api/multisite/media-sources", "api/multisite/media-sources.ts"],
 		["/_emdash/api/multisite/health", "api/multisite/health.ts"],
 		["/_emdash/api/multisite/audit", "api/multisite/audit.ts"],
