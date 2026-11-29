@@ -425,6 +425,29 @@ describe("FieldEditor", () => {
 			expect(onSave).not.toHaveBeenCalled();
 		});
 
+		it("keeps a json field's shape when other settings are saved", async () => {
+			const onSave = vi.fn();
+			const shape = { type: "object", fields: [{ key: "headline", type: "text" }] };
+			const field = makeField({
+				slug: "content",
+				label: "Content",
+				type: "json",
+				validation: { shape },
+			});
+			const screen = await renderInRouter(
+				<FieldEditor {...defaultProps} field={field} onSave={onSave} />,
+			);
+			await screen.getByLabelText("Label").fill("Page content");
+			const button = screen.getByRole("button", { name: "Update Field" });
+			await expect.element(button).toBeEnabled();
+			button.element().click();
+			await expect.poll(() => onSave.mock.calls.length).toBe(1);
+			expect(onSave.mock.calls[0]![0]).toMatchObject({
+				label: "Page content",
+				validation: { shape },
+			});
+		});
+
 		it("enables save button when label and slug are filled", async () => {
 			const field = makeField({ slug: "test", label: "Test" });
 			const screen = await renderInRouter(<FieldEditor {...defaultProps} field={field} />);
