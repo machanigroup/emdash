@@ -33,6 +33,7 @@ const ACTION_LABELS: Record<string, MessageDescriptor> = {
 	schedule: msg`Scheduled`,
 	unschedule: msg`Unscheduled`,
 	restore: msg`Restored`,
+	restore_version: msg`Restored an earlier version`,
 	"media:upload": msg`Uploaded media`,
 	"media:delete": msg`Deleted media`,
 };
@@ -107,7 +108,16 @@ export function AuditHistoryTable({
 									<span className="text-kumo-subtle">{t`System`}</span>
 								)}
 							</td>
-							<td className="text-sm">{label ? t(label) : entry.action}</td>
+							<td className="text-sm">
+								{entry.action === "restore_version" && entry.restoredFrom
+									? t`Restored version from ${formatDate(entry.restoredFrom, i18n.locale, {
+											dateStyle: "medium",
+											timeStyle: "short",
+										})}`
+									: label
+										? t(label)
+										: entry.action}
+							</td>
 							<td className="text-sm">
 								{entry.collection ? <bdi dir="ltr">{entry.collection}</bdi> : "—"}
 							</td>

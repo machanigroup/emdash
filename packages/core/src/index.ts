@@ -410,6 +410,7 @@ export type {
 	ContentDeleteEvent,
 	ContentPublishStateChangeEvent,
 	ContentRestoreStateChangeEvent,
+	ContentRevisionRestoreEvent,
 	ContentScheduleStateChangeEvent,
 	ContentStateChangeEvent,
 	MediaUploadEvent,

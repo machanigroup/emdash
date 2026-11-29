@@ -23,6 +23,7 @@ interface AuditEntry {
 		| "schedule"
 		| "unschedule"
 		| "restore"
+		| "restore_version"
 		| "media:upload"
 		| "media:delete";
 	collection?: string;
@@ -89,12 +90,17 @@ function entryTitle(content: Record<string, unknown>): string | undefined {
 }
 
 async function recordStateChange(
-	action: StateChangeAction,
+	action: StateChangeAction | "restore_version",
 	event: { content: Record<string, unknown>; collection: string; actor?: { id: string } },
 	ctx: PluginContext,
+	extra: Record<string, unknown> = {},
 ): Promise<void> {
 	const contentId = stringifyId(event.content.id);
 	if (!contentId) return;
+	const liveRevisionId =
+		action === "publish" && typeof event.content.liveRevisionId === "string"
+			? event.content.liveRevisionId
+			: undefined;
 	const entry: AuditEntry = {
 		timestamp: new Date().toISOString(),
 		action,
@@ -106,6 +112,9 @@ async function recordStateChange(
 			title: entryTitle(event.content),
 			slug: event.content.slug,
 			status: event.content.status,
+			...(typeof event.content.locale === "string" ? { locale: event.content.locale } : {}),
+			...(liveRevisionId ? { revisionId: liveRevisionId } : {}),
+			...extra,
 		},
 	};
 	try {
@@ -136,6 +145,40 @@ async function namesFor(entries: AuditEntry[], ctx: PluginContext): Promise<Map<
 function entryLabel(e: AuditEntry): string {
 	const title = typeof e.metadata?.title === "string" ? e.metadata.title : undefined;
 	return title ?? e.resourceId;
+}
+
+/** What the Action column says, naming the restored version's date for a restore. */
+function actionLabel(e: AuditEntry): string {
+	const restoredFrom = e.metadata?.revisionCreatedAt;
+	if (e.action === "restore_version" && typeof restoredFrom === "string") {
+		return `restored version from ${formatTimestamp(restoredFrom)}`;
+	}
+	return e.action;
+}
+
+function formatTimestamp(value: string): string {
+	const date = new Date(value);
+	if (Number.isNaN(date.getTime())) return value;
+	return `${date.toISOString().slice(0, 16).replace("T", " ")} UTC`;
+}
+
+/** A link that opens the published or restored version, read-only, with its changes. */
+function versionLink(e: AuditEntry) {
+	const revision = e.metadata?.revisionId;
+	if (e.resourceType !== "content" || !e.collection || typeof revision !== "string") return null;
+	const locale = typeof e.metadata?.locale === "string" ? e.metadata.locale : undefined;
+	return {
+		type: "link",
+		label: "View version",
+		appearance: "inline",
+		target: {
+			kind: "content",
+			collection: e.collection,
+			id: e.resourceId,
+			revision,
+			...(locale ? { locale } : {}),
+		},
+	};
 }
 
 // ── Plugin definition ──
@@ -276,6 +319,15 @@ export default {
 			handler: async (event, ctx) => recordStateChange("restore", event, ctx),
 		},
 
+		"content:afterRevisionRestore": {
+			handler: async (event, ctx) =>
+				recordStateChange("restore_version", event, ctx, {
+					revisionId: event.revision.id,
+					revisionCreatedAt: event.revision.createdAt,
+					revisionPublishedAt: event.revision.publishedAt,
+				}),
+		},
+
 		"media:afterUpload": {
 			handler: async (event, ctx) => {
 				const entry: AuditEntry = {
@@ -396,7 +448,7 @@ async function buildHistoryBlocks(ctx: PluginContext, cursor?: string) {
 				{ type: "header", text: "Audit History" },
 				{
 					type: "context",
-					text: "Who changed what, and when: saves, publishing, scheduling, deletions and uploads",
+					text: "Who changed what, and when: saves, publishing, restored versions, scheduling, deletions and uploads",
 				},
 				{ type: "divider" },
 				{
@@ -408,13 +460,15 @@ async function buildHistoryBlocks(ctx: PluginContext, cursor?: string) {
 						{ key: "action", label: "Action", format: "badge" },
 						{ key: "collection", label: "Collection", format: "text" },
 						{ key: "entry", label: "Entry", format: "text" },
+						{ key: "version", label: "Version", format: "element" },
 					],
 					rows: entries.map((e) => ({
 						time: e.timestamp,
 						who: e.userId ? (names.get(e.userId) ?? e.userId) : "System",
-						action: e.action,
+						action: actionLabel(e),
 						collection: e.collection ?? "-",
 						entry: entryLabel(e),
+						version: versionLink(e),
 					})),
 					pageActionId: "load-page",
 					nextCursor: result.cursor,

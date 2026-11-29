@@ -39,6 +39,8 @@ export type Revision = {
 	data: Record<string, unknown>;
 	authorId: string | null;
 	createdAt: string;
+	/** When the revision first went live, or `null` if it never did. */
+	publishedAt: string | null;
 };
 
 export type RevisionKind = "autosave" | "recovery";
@@ -197,6 +199,16 @@ export class RevisionRepository {
 
 	private findRow(id: string) {
 		return this.db.selectFrom("revisions").selectAll().where("id", "=", id).executeTakeFirst();
+	}
+
+	/** Records that a revision went live at `at`, unless an earlier publish already did. */
+	async markPublished(id: string, at: string): Promise<void> {
+		await this.db
+			.updateTable("revisions")
+			.set({ published_at: at })
+			.where("id", "=", id)
+			.where("published_at", "is", null)
+			.execute();
 	}
 
 	/** Shallow-merge `patch` into a stored revision's data. */
@@ -446,7 +458,7 @@ export class RevisionRepository {
 	}
 
 	/**
-	 * Delete old revisions, keeping the most recent N
+	 * Delete old revisions, keeping the most recent N and every one that was published
 	 */
 	async pruneOldRevisions(
 		collection: string,
@@ -482,6 +494,7 @@ export class RevisionRepository {
 			AND entry_id = ${entryId}
 			${revisionBoundary}
 			AND id NOT IN (${sql.join(keepIds.map((id) => sql`${id}`))})
+			AND published_at IS NULL
 			AND NOT EXISTS (
 				SELECT 1 FROM ${sql.ref(tableName)} AS content
 				WHERE content.live_revision_id = revisions.id
@@ -526,6 +539,7 @@ export class RevisionRepository {
 			AND collection = ${collection}
 			AND entry_id = ${entryId}
 			${options.autosaveOnly ? sql`AND kind = 'autosave'` : sql``}
+			AND published_at IS NULL
 			AND NOT EXISTS (
 				SELECT 1 FROM ${sql.ref(tableName)} AS content
 				WHERE content.live_revision_id = revisions.id
@@ -546,6 +560,7 @@ export class RevisionRepository {
 		kind: string | null;
 		author_id: string | null;
 		created_at: string;
+		published_at?: string | null;
 	}): Promise<Revision> {
 		const [data] = await this.normalizeRows(row.collection, [row]);
 		return this.rowToRevision(row, data ?? {});
@@ -574,6 +589,7 @@ export class RevisionRepository {
 			data: string;
 			author_id: string | null;
 			created_at: string;
+			published_at?: string | null;
 		},
 		data: Record<string, unknown>,
 	): Revision {
@@ -584,6 +600,7 @@ export class RevisionRepository {
 			data,
 			authorId: row.author_id,
 			createdAt: row.created_at,
+			publishedAt: row.published_at ?? null,
 		};
 	}
 }

@@ -25,6 +25,7 @@ import type {
 	ContentSaveHookDetails,
 	ContentDeleteEvent,
 	ContentStateChangeEvent,
+	ContentRevisionRestoreEvent,
 	MediaUploadEvent,
 	MediaAfterUploadEvent,
 	LifecycleEvent,
@@ -43,6 +44,7 @@ import type {
 	ContentAfterDeleteHandler,
 	ContentAfterPublishHandler,
 	ContentAfterRestoreHandler,
+	ContentAfterRevisionRestoreHandler,
 	ContentAfterScheduleHandler,
 	ContentAfterUnpublishHandler,
 	ContentAfterUnscheduleHandler,
@@ -88,6 +90,7 @@ type HookNameV2 =
 	| "content:afterPublish"
 	| "content:afterUnpublish"
 	| "content:afterRestore"
+	| "content:afterRevisionRestore"
 	| "content:afterSchedule"
 	| "content:afterUnschedule"
 	| "media:beforeUpload"
@@ -145,6 +148,7 @@ interface HookHandlerMap {
 	"content:afterPublish": ContentAfterPublishHandler;
 	"content:afterUnpublish": ContentAfterUnpublishHandler;
 	"content:afterRestore": ContentAfterRestoreHandler;
+	"content:afterRevisionRestore": ContentAfterRevisionRestoreHandler;
 	"content:afterSchedule": ContentAfterScheduleHandler;
 	"content:afterUnschedule": ContentAfterUnscheduleHandler;
 	"media:beforeUpload": MediaBeforeUploadHandler;
@@ -305,6 +309,7 @@ export class HookPipeline {
 			this.registerPluginHook(plugin, "content:afterPublish");
 			this.registerPluginHook(plugin, "content:afterUnpublish");
 			this.registerPluginHook(plugin, "content:afterRestore");
+			this.registerPluginHook(plugin, "content:afterRevisionRestore");
 			this.registerPluginHook(plugin, "content:afterSchedule");
 			this.registerPluginHook(plugin, "content:afterUnschedule");
 			this.registerPluginHook(plugin, "media:beforeUpload");
@@ -357,6 +362,7 @@ export class HookPipeline {
 		["content:afterPublish", "content:read"],
 		["content:afterUnpublish", "content:read"],
 		["content:afterRestore", "content:read"],
+		["content:afterRevisionRestore", "content:read"],
 		["content:afterSchedule", "content:read"],
 		["content:afterUnschedule", "content:read"],
 		// Media
@@ -909,6 +915,42 @@ export class HookPipeline {
 		actor?: ActorInfo,
 	): Promise<HookResult<void>[]> {
 		return this.runContentStateChangeHook("content:afterRestore", content, collection, actor);
+	}
+
+	/**
+	 * Run content:afterRevisionRestore hooks (fire-and-forget).
+	 */
+	async runContentAfterRevisionRestore(
+		content: Record<string, unknown>,
+		collection: string,
+		revision: ContentRevisionRestoreEvent["revision"],
+		actor?: ActorInfo,
+	): Promise<HookResult<void>[]> {
+		const hooks = this.getTypedHooks("content:afterRevisionRestore");
+		const results: HookResult<void>[] = [];
+
+		for (const hook of hooks) {
+			const event: ContentRevisionRestoreEvent = actor
+				? { content, collection, revision, actor }
+				: { content, collection, revision };
+			const ctx = this.getContext(hook.pluginId);
+			const start = Date.now();
+
+			try {
+				await this.executeWithTimeout(() => hook.handler(event, ctx), hook.timeout);
+				results.push({ success: true, pluginId: hook.pluginId, duration: Date.now() - start });
+			} catch (error) {
+				results.push({
+					success: false,
+					error: error instanceof Error ? error : new Error(String(error)),
+					pluginId: hook.pluginId,
+					duration: Date.now() - start,
+				});
+				if (hook.errorPolicy === "abort") throw error;
+			}
+		}
+
+		return results;
 	}
 
 	/**
