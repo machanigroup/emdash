@@ -18,6 +18,10 @@
  *      `interpolateUrlPattern` + `localizePath` helpers.
  *   4. the generic `/{collection}/{id}` fallback.
  *
+ * A pattern that ends in `/` keeps its trailing slash. In multi-site mode
+ * the URL is absolute, on the site's primary hostname, because the shared
+ * admin host is a different origin from the site that renders the preview.
+ *
  * Response:
  * {
  *   url: string;      // The preview URL with token
@@ -78,6 +82,7 @@ export const POST: APIRoute = async ({ params, request, locals }) => {
 	if (isParseError(body)) return body;
 
 	const expiresIn = body.expiresIn || "1h";
+	const baseUrl = multiSiteBaseUrl(emdash.config);
 	// A project-wide default `pathPattern` (body or env) always wins so callers
 	// can force a specific shape. When neither is set we resolve the
 	// collection's own `url_pattern` below.
@@ -128,13 +133,16 @@ export const POST: APIRoute = async ({ params, request, locals }) => {
 				// `localizePath` returns null when the entry's locale isn't in the
 				// configured i18n list; fall back to the un-prefixed path so we
 				// still hand back a usable preview link rather than failing.
-				const localized = await localizePath(path, entryLocale ?? "");
+				let localized = (await localizePath(path, entryLocale ?? "")) ?? path;
+				if (collectionInfo.urlPattern.endsWith("/") && !localized.endsWith("/")) {
+					localized = `${localized}/`;
+				}
 				const token = await generatePreviewToken({
 					contentId: `${collection}:${entryId}`,
 					expiresIn,
 					secret: previewSecret,
 				});
-				const url = buildPreviewUrl({ path: localized ?? path, token });
+				const url = buildPreviewUrl({ path: localized, token, baseUrl });
 				return apiSuccess({ url, expiresAt });
 			}
 		}
@@ -146,6 +154,7 @@ export const POST: APIRoute = async ({ params, request, locals }) => {
 			expiresIn,
 			pathPattern: explicitPattern || "/{collection}/{id}",
 			locale: localeSegment,
+			baseUrl,
 		});
 
 		return apiSuccess({ url, expiresAt });
@@ -153,6 +162,17 @@ export const POST: APIRoute = async ({ params, request, locals }) => {
 		return handleError(error, "Failed to generate preview URL", "TOKEN_ERROR");
 	}
 };
+
+function multiSiteBaseUrl(
+	config: { multiSite?: unknown; siteUrl?: string } | undefined,
+): string | undefined {
+	if (!config?.multiSite || !config.siteUrl) return undefined;
+	try {
+		return new URL(config.siteUrl).origin;
+	} catch {
+		return undefined;
+	}
+}
 
 /**
  * Parse duration string to seconds

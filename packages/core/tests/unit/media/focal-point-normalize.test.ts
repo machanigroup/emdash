@@ -50,3 +50,44 @@ it("preserves a focal point in a complete content snapshot without a provider lo
 	expect(local.get).not.toHaveBeenCalled();
 	expect(result).toMatchObject({ focalX: 0.2, focalY: 0.8 });
 });
+
+it("fills a missing focal point from the library when the value is enriched", async () => {
+	const local = provider({
+		id: "01ABC",
+		filename: "photo.jpg",
+		mimeType: "image/jpeg",
+		width: 1200,
+		height: 800,
+		focalX: 0.3,
+		focalY: 0.6,
+		meta: { storageKey: "01ABC.jpg" },
+	});
+
+	const result = await normalizeMediaValue(
+		{ provider: "local", id: "01ABC", alt: "A photo" },
+		(id) => (id === "local" ? local : undefined),
+	);
+
+	expect(local.get).toHaveBeenCalledWith("01ABC");
+	expect(result).toMatchObject({ focalX: 0.3, focalY: 0.6, alt: "A photo" });
+});
+
+it("keeps the value's own focal point over the library's when enriching", async () => {
+	const local = provider({
+		id: "01ABC",
+		filename: "photo.jpg",
+		mimeType: "image/jpeg",
+		width: 1200,
+		height: 800,
+		focalX: 0.3,
+		focalY: 0.6,
+		meta: { storageKey: "01ABC.jpg" },
+	});
+
+	const result = await normalizeMediaValue(
+		{ provider: "local", id: "01ABC", focalX: 0.9, focalY: 0.1 },
+		(id) => (id === "local" ? local : undefined),
+	);
+
+	expect(result).toMatchObject({ focalX: 0.9, focalY: 0.1 });
+});

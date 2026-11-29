@@ -51,6 +51,7 @@ export type { CompoundSelectLimitedAdapter } from "./database/dialect-helpers.js
 // Fields
 export { portableText, image, file, reference } from "./fields/index.js";
 export { normalizeMediaValue } from "./media/normalize.js";
+export { focalPointToObjectPosition } from "./media/focal-point.js";
 export { generatePlaceholder } from "./media/placeholder.js";
 export type { PlaceholderData } from "./media/placeholder.js";
 export type {

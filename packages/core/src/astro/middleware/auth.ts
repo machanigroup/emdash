@@ -10,7 +10,7 @@
  * we know setup is complete and users exist.
  */
 
-import { toRoleLevel, type User, type RoleLevel } from "@emdash-cms/auth";
+import { clampScopes, toRoleLevel, type User, type RoleLevel } from "@emdash-cms/auth";
 import { createKyselyAdapter } from "@emdash-cms/auth/adapters/kysely";
 import { defineMiddleware } from "astro:middleware";
 import { ulid } from "ulidx";
@@ -835,11 +835,12 @@ async function handleBearerAuth(
 
 	// Resolve token based on prefix
 	let resolved: ResolvedBearerToken | null = null;
+	const controlPlaneGrant = getRequestContext()?.controlPlaneGrant;
 
 	if (token.startsWith("ec_pat_")) {
 		resolved = await resolveApiToken(emdash.db, token);
 	} else if (token.startsWith("ec_oat_")) {
-		resolved = await resolveOAuthToken(emdash.db, token);
+		resolved = controlPlaneGrant ?? (await resolveOAuthToken(emdash.db, token));
 	} else {
 		// Unknown token format
 		return "invalid";
@@ -853,7 +854,12 @@ async function handleBearerAuth(
 
 	// Set user and scopes on locals
 	locals.user = user;
-	locals.tokenScopes = resolved.scopes;
+	// A token approved on a multi-site admin host never grants more than the
+	// person's current role on the site it acts on.
+	locals.tokenScopes =
+		controlPlaneGrant && token.startsWith("ec_oat_")
+			? clampScopes(resolved.scopes, user.role)
+			: resolved.scopes;
 	locals.tokenId = resolved.tokenId;
 
 	return "authenticated";

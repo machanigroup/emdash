@@ -10,6 +10,7 @@ import { z } from "zod";
 
 import { apiError, handleError, unwrapResult } from "#api/error.js";
 import { handleTokenRefresh } from "#api/handlers/device-flow.js";
+import { oauthSiteRoles } from "#api/multisite-route.js";
 import { isParseError, parseBody } from "#api/parse.js";
 
 export const prerender = false;
@@ -30,7 +31,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
 		const body = await parseBody(request, refreshSchema);
 		if (isParseError(body)) return body;
 
-		const result = await handleTokenRefresh(emdash.db, body);
+		const result = await handleTokenRefresh(emdash.db, body, oauthSiteRoles(locals));
 		return unwrapResult(result);
 	} catch (error) {
 		return handleError(error, "Failed to refresh token", "TOKEN_REFRESH_ERROR");

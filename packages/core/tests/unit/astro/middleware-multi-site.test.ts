@@ -15,6 +15,7 @@ const {
 	mockAcceptInvites,
 	mockListSites,
 	mockReleaseSite,
+	mockResolveGrant,
 } = vi.hoisted(() => ({
 	VIRTUAL_CONFIG: {
 		database: { entrypoint: "test", config: { url: "default" }, type: "sqlite" },
@@ -28,6 +29,7 @@ const {
 	mockGetDb: vi.fn(),
 	router: {
 		controlPlane: { name: "control-plane" },
+		controlAccounts: { name: "control-accounts" },
 		adminConfig: null as Record<string, unknown> | null,
 		adminHostname: null as string | null,
 		resolve: vi.fn(),
@@ -46,6 +48,7 @@ const {
 	mockAcceptInvites: vi.fn(),
 	mockListSites: vi.fn(),
 	mockReleaseSite: vi.fn(),
+	mockResolveGrant: vi.fn(),
 }));
 
 vi.mock("virtual:emdash/config", () => ({ default: VIRTUAL_CONFIG }), { virtual: true });
@@ -94,6 +97,7 @@ vi.mock("../../../src/multisite/handoff.js", async (importOriginal) => ({
 	...handoff,
 }));
 vi.mock("../../../src/auth/start-user-session.js", () => ({ startUserSession: mockStartSession }));
+vi.mock("../../../src/multisite/oauth.js", () => ({ resolveControlPlaneGrant: mockResolveGrant }));
 
 import onRequest, { runScheduledTasks } from "../../../src/astro/middleware.js";
 import { waitForDeferredTasks } from "../../../src/deferred-tasks.js";
@@ -465,6 +469,104 @@ describe("shared admin host", () => {
 		expect(response.status).toBe(400);
 		expect(((await response.json()) as { error: { code: string } }).error.code).toBe(
 			"SITE_REQUIRED",
+		);
+		expect(next).not.toHaveBeenCalled();
+	});
+
+	it.each([
+		"/.well-known/oauth-protected-resource",
+		"/.well-known/oauth-authorization-server/_emdash",
+	])("serves OAuth discovery at %s from the control plane", async (path) => {
+		const { contexts, next } = seen();
+		const response = await onRequest(contextFor(`https://admin.example.com${path}`) as never, next);
+
+		expect(response.status).toBe(200);
+		expect(contexts.map((c) => c.siteId)).toEqual(["control-plane"]);
+	});
+
+	it.each(["/_emdash/oauth/authorize", "/_emdash/api/oauth/token", "/_emdash/api/oauth/register"])(
+		"runs %s on the control plane for a signed-in user",
+		async (path) => {
+			const { contexts, next } = seen();
+			await onRequest(
+				contextFor(`https://admin.example.com${path}`, {
+					userId: ravi.id,
+					cookies: { "emdash-site": "site-b" },
+				}) as never,
+				next,
+			);
+
+			expect(contexts.map((c) => c.siteId)).toEqual(["control-plane"]);
+			expect(identity.syncSiteUser).not.toHaveBeenCalled();
+		},
+	);
+
+	it("runs an OAuth token approved on the admin host as the site it is bound to", async () => {
+		const grant = {
+			userId: ravi.id,
+			scopes: ["content:read"],
+			tokenId: "oauth:x",
+			siteId: "site-b",
+		};
+		mockResolveGrant.mockResolvedValue(grant);
+		const seenGrants: unknown[] = [];
+		const next = vi.fn(async () => {
+			const ctx = getRequestContext();
+			seenGrants.push({ siteId: ctx?.siteId, grant: ctx?.controlPlaneGrant });
+			return new Response("tools");
+		});
+
+		await onRequest(
+			contextFor("https://admin.example.com/_emdash/api/mcp", {
+				method: "POST",
+				headers: { Authorization: "Bearer ec_oat_x" },
+			}) as never,
+			next,
+		);
+
+		expect(seenGrants).toEqual([
+			{
+				siteId: "site-b",
+				grant: { userId: ravi.id, scopes: ["content:read"], tokenId: "oauth:x" },
+			},
+		]);
+	});
+
+	it("refuses an OAuth token sent for a site other than the one it is bound to", async () => {
+		mockResolveGrant.mockResolvedValue({
+			userId: ravi.id,
+			scopes: ["content:read"],
+			tokenId: "oauth:x",
+			siteId: "site-b",
+		});
+		const { next } = seen();
+
+		const response = await onRequest(
+			contextFor("https://admin.example.com/_emdash/api/content/posts", {
+				headers: { Authorization: "Bearer ec_oat_x", "X-EmDash-Site": "site-a" },
+			}) as never,
+			next,
+		);
+
+		expect(response.status).toBe(403);
+		expect(next).not.toHaveBeenCalled();
+	});
+
+	it("sends an MCP client with an unknown OAuth token back to discovery", async () => {
+		mockResolveGrant.mockResolvedValue(null);
+		const { next } = seen();
+
+		const response = await onRequest(
+			contextFor("https://admin.example.com/_emdash/api/mcp", {
+				method: "POST",
+				headers: { Authorization: "Bearer ec_oat_gone" },
+			}) as never,
+			next,
+		);
+
+		expect(response.status).toBe(401);
+		expect(response.headers.get("WWW-Authenticate")).toBe(
+			'Bearer resource_metadata="https://admin.example.com/.well-known/oauth-protected-resource"',
 		);
 		expect(next).not.toHaveBeenCalled();
 	});

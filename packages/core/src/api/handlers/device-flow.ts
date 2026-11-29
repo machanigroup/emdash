@@ -24,6 +24,7 @@ import {
 import { withTransaction } from "../../database/transaction.js";
 import type { Database, DeviceCodeTable } from "../../database/types.js";
 import type { ApiResult } from "../types.js";
+import type { SiteRoleResolver } from "./oauth-authorization.js";
 import { lookupOAuthClient } from "./oauth-clients.js";
 import { lookupUserRoleAndStatus } from "./oauth-user-lookup.js";
 
@@ -561,6 +562,7 @@ export async function handleTokenRefresh(
 		refresh_token: string;
 		grant_type: string;
 	},
+	siteRoles?: SiteRoleResolver,
 ): Promise<ApiResult<TokenResponse>> {
 	try {
 		if (input.grant_type !== "refresh_token") {
@@ -629,10 +631,24 @@ export async function handleTokenRefresh(
 			};
 		}
 
+		const siteId = row.site_id ?? null;
+		const role = siteId ? await siteRoles?.(row.user_id, siteId) : userInfo.role;
+		if (role === null || role === undefined) {
+			await db.deleteFrom("_emdash_oauth_tokens").where("token_hash", "=", refreshHash).execute();
+			await db
+				.deleteFrom("_emdash_oauth_tokens")
+				.where("refresh_token_hash", "=", refreshHash)
+				.execute();
+			return {
+				success: false,
+				error: { code: "INVALID_GRANT", message: "User no longer has access to the site" },
+			};
+		}
+
 		// Revalidate stored scopes against the user's current role.
 		// A demoted user's refresh token may carry stale elevated scopes.
 		const storedScopes = JSON.parse(row.scopes) as string[];
-		let scopes = clampScopes(storedScopes, userInfo.role);
+		let scopes = clampScopes(storedScopes, role);
 
 		// SEC-41: Intersect with the client's registered scopes (if any).
 		// Same check as the approval path — a client registered with limited
@@ -682,6 +698,7 @@ export async function handleTokenRefresh(
 				client_type: row.client_type,
 				expires_at: accessExpires,
 				refresh_token_hash: refreshHash,
+				...(siteId ? { site_id: siteId } : {}),
 			})
 			.execute();
 

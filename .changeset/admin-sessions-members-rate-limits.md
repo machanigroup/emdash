@@ -7,7 +7,7 @@ Adds sign-in session controls, a passkey step for Admins, an overview of people 
 
 Sessions:
 
-- Every sign-in is now recorded in a new `_emdash_user_sessions` table (migration `100_user_sessions`). Settings → Security lists your signed-in sessions with the device, address, sign-in method, and when each was started and last used, and lets you sign out any of them or all others.
+- Every sign-in is now recorded in a new `_emdash_user_sessions` table (migration `102_user_sessions`). Settings → Security lists your signed-in sessions with the device, address, sign-in method, and when each was started and last used, and lets you sign out any of them or all others.
 - Sessions end after 30 days, or after 7 days without use. Change this with the new `sessions` option: `sessions: { maxAgeSeconds, idleTimeoutSeconds }`. Sessions started before this release are recorded on their next admin request, and their lifetime counts from then, so nobody is signed out by the upgrade.
 - Signing out, signing in again, and disabling a user end the session records. Admins can list and end a user's sessions with `GET` and `DELETE /_emdash/api/admin/users/:id/sessions`.
 - `sessions: { adminSecondFactor: true }` requires Admins to use a passkey. An Admin who signs in another way, such as with Google or an email link, sees a "Confirm it's you" step and must use their passkey, or add their first one, before the admin and its API respond; until then the API answers `403 SECOND_FACTOR_REQUIRED`. On a shared multi-site admin host this covers deployment Admins and the Admins of any organization. It is off by default and has no effect with an external auth provider.

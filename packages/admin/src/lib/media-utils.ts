@@ -32,6 +32,17 @@ export function getMediaObjectPosition(value: {
 	return `${Math.round(point.focalX * 10_000) / 100}% ${Math.round(point.focalY * 10_000) / 100}%`;
 }
 
+/** An image in the library with no alt text that nobody has marked decorative. */
+export function isMissingAltText(item: {
+	mimeType: string;
+	alt?: string | null;
+	decorative?: boolean;
+	provider?: string;
+}): boolean {
+	if (item.provider && canonicalMediaProviderId(item.provider) !== "local") return false;
+	return item.mimeType.startsWith("image/") && !item.decorative && !item.alt?.trim();
+}
+
 function isDimension(value: unknown): value is number {
 	return typeof value === "number" && Number.isFinite(value) && value > 0;
 }

@@ -517,6 +517,7 @@ export interface EmDashHandlers {
 		mimeType?: string | readonly string[];
 		q?: string;
 		folderId?: string | null;
+		missingAlt?: boolean;
 	}) => Promise<HandlerResponse<MediaListResponse>>;
 
 	handleMediaGet: (id: string) => Promise<HandlerResponse<MediaResponse>>;
@@ -553,6 +554,7 @@ export interface EmDashHandlers {
 		id: string,
 		input: {
 			alt?: string;
+			decorative?: boolean;
 			caption?: string;
 			width?: number;
 			height?: number;

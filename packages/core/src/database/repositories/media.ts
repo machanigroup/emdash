@@ -67,6 +67,8 @@ export interface MediaItem {
 	focalX: number | null;
 	focalY: number | null;
 	alt: string | null;
+	/** True when the image is decorative: its empty alt text is deliberate. */
+	decorative?: boolean;
 	caption: string | null;
 	storageKey: string;
 	status: MediaStatus;
@@ -85,6 +87,7 @@ export interface CreateMediaInput {
 	width?: number;
 	height?: number;
 	alt?: string;
+	decorative?: boolean;
 	caption?: string;
 	storageKey: string;
 	contentHash?: string;
@@ -105,10 +108,14 @@ export interface FindManyMediaOptions {
 	q?: string;
 	/** Omit for all media, pass null for the Main library, or pass a folder ID. */
 	folderId?: string | null;
+	/** Only images that have no alt text and are not marked decorative. */
+	missingAlt?: boolean;
 }
 
 export interface UpdateMediaInput extends FocalPointUpdate {
 	alt?: string | null;
+	/** Marking an image decorative clears its alt text; giving it alt text clears the mark. */
+	decorative?: boolean;
 	caption?: string | null;
 	width?: number;
 	height?: number;
@@ -135,6 +142,22 @@ const UPLOAD_ATTEMPT_CLEANUP_AGE_MS = 60 * 60 * 1000;
 const UPLOAD_ATTEMPT_CLEANUP_BATCH_SIZE = 100;
 
 /**
+ * The alt text columns an update writes. A decorative image keeps empty alt
+ * text, so marking one decorative clears it, and giving an image alt text
+ * means it is no longer decorative.
+ */
+function altUpdates(input: Pick<UpdateMediaInput, "alt" | "decorative">): Partial<MediaRow> {
+	if (input.decorative === true) return { alt: "", decorative: 1 };
+	const updates: Partial<MediaRow> = {};
+	if (input.decorative === false) updates.decorative = 0;
+	if (input.alt !== undefined) {
+		updates.alt = input.alt;
+		if (input.alt?.trim()) updates.decorative = 0;
+	}
+	return updates;
+}
+
+/**
  * Media repository for database operations
  */
 export class MediaRepository {
@@ -147,6 +170,7 @@ export class MediaRepository {
 		const id = ulid();
 		const now = new Date().toISOString();
 
+		const decorative = input.decorative === true;
 		const row: Omit<MediaRow, "rowid"> = {
 			id,
 			filename: input.filename,
@@ -156,7 +180,8 @@ export class MediaRepository {
 			height: input.height ?? null,
 			focal_x: null,
 			focal_y: null,
-			alt: input.alt ?? null,
+			alt: decorative ? "" : (input.alt ?? null),
+			decorative: decorative ? 1 : 0,
 			caption: input.caption ?? null,
 			storage_key: input.storageKey,
 			content_hash: input.contentHash ?? null,
@@ -587,8 +612,7 @@ export class MediaRepository {
 			return null;
 		}
 
-		const updates: Partial<MediaRow> = {};
-		if (input.alt !== undefined) updates.alt = input.alt;
+		const updates: Partial<MediaRow> = { ...altUpdates(input) };
 		if (input.caption !== undefined) updates.caption = input.caption;
 		if (input.width !== undefined) updates.width = input.width;
 		if (input.height !== undefined) updates.height = input.height;
@@ -607,10 +631,9 @@ export class MediaRepository {
 
 	async updateReadyMetadata(
 		id: string,
-		input: Pick<UpdateMediaInput, "alt" | "caption" | "focalX" | "focalY">,
+		input: Pick<UpdateMediaInput, "alt" | "decorative" | "caption" | "focalX" | "focalY">,
 	): Promise<MediaItem | null> {
-		const updates: Partial<MediaRow> = {};
-		if (input.alt !== undefined) updates.alt = input.alt;
+		const updates: Partial<MediaRow> = { ...altUpdates(input) };
 		if (input.caption !== undefined) updates.caption = input.caption;
 		if (input.focalX !== undefined && input.focalY !== undefined) {
 			updates.focal_x = input.focalX;
@@ -729,6 +752,13 @@ export class MediaRepository {
 			query = query.where("status", "=", options.status ?? "ready");
 		}
 
+		if (options.missingAlt) {
+			query = query
+				.where(sql<SqlBool>`mime_type LIKE ${"image/%"}`)
+				.where("decorative", "=", 0)
+				.where((eb) => eb.or([eb("alt", "is", null), eb(sql`trim(alt)`, "=", "")]));
+		}
+
 		if (options.folderId === null) {
 			query = query.where("folder_id", "is", null);
 		} else if (options.folderId !== undefined) {
@@ -788,6 +818,7 @@ export class MediaRepository {
 			focalX: focalPoint?.focalX ?? null,
 			focalY: focalPoint?.focalY ?? null,
 			alt: row.alt,
+			decorative: Boolean(row.decorative),
 			caption: row.caption,
 			storageKey: row.storage_key,
 			contentHash: row.content_hash,

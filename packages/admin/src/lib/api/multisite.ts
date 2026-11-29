@@ -318,3 +318,29 @@ export async function endPersonSessions(userId: string): Promise<{ revoked: numb
 export function switchToSite(siteId: string): void {
 	window.location.assign(`/_emdash/admin?site=${encodeURIComponent(siteId)}`);
 }
+
+/** An application, such as an AI client, the signed-in person connected to one of their sites. */
+export interface ConnectedApplication {
+	id: string;
+	clientId: string | null;
+	clientName: string | null;
+	clientType: string;
+	site: { id: string; name: string } | null;
+	scopes: string[];
+	createdAt: string;
+	expiresAt: string;
+}
+
+export async function fetchConnectedApplications(): Promise<ConnectedApplication[]> {
+	const response = await apiFetch(`${BASE}/connections`);
+	const data = await parseApiResponse<{ items: ConnectedApplication[] }>(
+		response,
+		i18n._(msg`Failed to load connected applications`),
+	);
+	return data.items;
+}
+
+export async function revokeConnectedApplication(id: string): Promise<void> {
+	const response = await apiFetch(`${BASE}/connections/${encodeURIComponent(id)}`, json("DELETE"));
+	await parseApiResponse(response, i18n._(msg`Failed to disconnect the application`));
+}
