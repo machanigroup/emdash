@@ -2,7 +2,7 @@ import { sql } from "kysely";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
 import { handleMediaList, handleMediaUpdate } from "../../../src/api/handlers/media.js";
-import * as migration from "../../../src/database/migrations/099_media_alt_decorative.js";
+import * as migration from "../../../src/database/migrations/100_media_alt_decorative.js";
 import { MediaRepository } from "../../../src/database/repositories/media.js";
 import {
 	describeEachDialect,
