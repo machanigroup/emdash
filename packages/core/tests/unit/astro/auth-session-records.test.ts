@@ -146,6 +146,58 @@ describe("auth middleware session records", () => {
 		expect(response.status).toBe(403);
 	});
 
+	it("applies sessions.secondFactor to everyone, Admins only, or nobody", async () => {
+		const oauthEditor = { id: "editor-1", sid: (await sessionFor("editor-1", "oauth"))! };
+		const oauthAdmin = { id: "admin-1", sid: (await sessionFor("admin-1", "oauth"))! };
+		const passkeyEditor = { id: "editor-1", sid: (await sessionFor("editor-1", "passkey"))! };
+		for (const [stored, secondFactor, status] of [
+			[oauthEditor, "everyone", 403],
+			[oauthAdmin, "everyone", 403],
+			[passkeyEditor, "everyone", 200],
+			[oauthEditor, "admins", 200],
+			[oauthAdmin, "admins", 403],
+			[oauthEditor, "off", 200],
+			[oauthAdmin, "off", 200],
+		] as const) {
+			const { response } = await request(db, "/_emdash/api/content/posts", stored, {
+				config: { sessions: { secondFactor } },
+			});
+			expect({ stored, secondFactor, status: response.status }).toEqual({
+				stored,
+				secondFactor,
+				status,
+			});
+		}
+	});
+
+	it("lets anyone without a passkey add their first one while everyone must use one", async () => {
+		const stored = { id: "editor-1", sid: (await sessionFor("editor-1", "oauth"))! };
+		const config = { sessions: { secondFactor: "everyone" } };
+		const me = await request(db, "/_emdash/api/auth/me", stored, { config });
+		expect(me.locals.secondFactorRequired).toBe(true);
+		const enroll = await request(db, "/_emdash/api/auth/passkey/register/options", stored, {
+			method: "POST",
+			config,
+		});
+		expect(enroll.response.status).toBe(200);
+	});
+
+	it("reads adminSecondFactor as secondFactor: admins, unless secondFactor is set", async () => {
+		const oauthAdmin = { id: "admin-1", sid: (await sessionFor("admin-1", "oauth"))! };
+		const oauthEditor = { id: "editor-1", sid: (await sessionFor("editor-1", "oauth"))! };
+		for (const [stored, sessions, status] of [
+			[oauthAdmin, { adminSecondFactor: true }, 403],
+			[oauthEditor, { adminSecondFactor: true }, 200],
+			[oauthAdmin, { adminSecondFactor: true, secondFactor: "off" }, 200],
+			[oauthEditor, { adminSecondFactor: false, secondFactor: "everyone" }, 403],
+		] as const) {
+			const { response } = await request(db, "/_emdash/api/content/posts", stored, {
+				config: { sessions },
+			});
+			expect({ stored, sessions, status: response.status }).toEqual({ stored, sessions, status });
+		}
+	});
+
 	it("lets Admins who used a passkey, non-Admins, and sites without the setting through", async () => {
 		const passkey = (await sessionFor("admin-1", "passkey"))!;
 		const oauthEditor = (await sessionFor("editor-1", "oauth"))!;

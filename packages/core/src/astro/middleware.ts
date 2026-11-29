@@ -1243,8 +1243,9 @@ type AdminHostSessionCheck = NonNullable<ReturnType<typeof getRequestContext>>["
 
 /**
  * Checks an admin-host session against its record in the control plane, and
- * whether its user must confirm the sign-in with a passkey: deployment Admins
- * and the Admins of any organization, when `sessions.adminSecondFactor` is on.
+ * whether its user must confirm the sign-in with a passkey under
+ * `sessions.secondFactor`, where "admins" covers deployment Admins and the
+ * Admins of any organization.
  */
 async function checkAdminHostSession(
 	context: APIContext,
@@ -1260,10 +1261,14 @@ async function checkAdminHostSession(
 		adopt: true,
 	});
 	let secondFactorRequired = false;
-	if (policy.adminSecondFactor && check.status === "valid" && !check.secondFactor) {
-		const user = await findControlPlaneUser(accounts, sessionUser.id);
-		secondFactorRequired =
-			!!user && (user.role >= Role.ADMIN || (await isOrgAdmin(router.controlPlane, user.id)));
+	if (check.status === "valid" && !check.secondFactor) {
+		if (policy.secondFactor === "everyone") {
+			secondFactorRequired = true;
+		} else if (policy.secondFactor === "admins") {
+			const user = await findControlPlaneUser(accounts, sessionUser.id);
+			secondFactorRequired =
+				!!user && (user.role >= Role.ADMIN || (await isOrgAdmin(router.controlPlane, user.id)));
+		}
 	}
 	return { userId: sessionUser.id, check, secondFactorRequired };
 }

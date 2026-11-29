@@ -18,14 +18,14 @@ function MicrosoftIcon({ className }: { className?: string }) {
 	);
 }
 
-export function LoginButton({ inviteToken }: { inviteToken?: string } = {}) {
+export function LoginButton({ inviteToken, label }: { inviteToken?: string; label?: string } = {}) {
 	const href = inviteToken
 		? `/_emdash/api/auth/oauth/microsoft?invite=${encodeURIComponent(inviteToken)}`
 		: "/_emdash/api/auth/oauth/microsoft";
 	return (
 		<LinkButton href={href} variant="outline" className="w-full justify-center">
 			<MicrosoftIcon className="h-5 w-5" />
-			<span>Microsoft</span>
+			<span>{label ?? "Microsoft"}</span>
 		</LinkButton>
 	);
 }

@@ -39,7 +39,12 @@ import { checkMemoryRateLimit, getClientIp, rateLimitResponse } from "../../auth
 import { startUserSession } from "../../auth/start-user-session.js";
 import { getTrustedProxyHeaders } from "../../auth/trusted-proxy.js";
 import type { AuthResult, ExternalAuthConfig } from "../../auth/types.js";
-import { requestDetails, sessionPolicy, verifySessionUser } from "../../auth/user-sessions.js";
+import {
+	requestDetails,
+	secondFactorApplies,
+	sessionPolicy,
+	verifySessionUser,
+} from "../../auth/user-sessions.js";
 import { getRegistryConfigInput } from "../../registry/config.js";
 import { getRequestContext } from "../../request-context.js";
 import type { EmDashConfig } from "../integration/runtime.js";
@@ -60,7 +65,7 @@ declare global {
 			/** Per-session playground database, set by the `@emdash-cms/cloudflare` playground middleware. */
 			__playgroundDb?: unknown;
 			/**
-			 * Set when the signed-in Admin must still confirm their sign-in with a
+			 * Set when the signed-in user must still confirm their sign-in with a
 			 * passkey. Until then, the API refuses everything but signing in again.
 			 */
 			secondFactorRequired?: boolean;
@@ -538,8 +543,8 @@ function isPublicPluginApiRoute(pathname: string, emdash: EmDashHandlers | undef
 
 /**
  * Checks the request's session record. "ended" destroys the session: it was
- * revoked, expired, or idle too long. "second-factor" means an Admin signed in
- * without a passkey while `sessions.adminSecondFactor` is on.
+ * revoked, expired, or idle too long. "second-factor" means the user signed in
+ * without a passkey and `sessions.secondFactor` asks them for one.
  */
 async function checkRequestSession(
 	context: Parameters<Parameters<typeof defineMiddleware>[0]>[0],
@@ -566,8 +571,7 @@ async function checkRequestSession(
 		pending =
 			check.status === "valid" &&
 			!check.secondFactor &&
-			policy.adminSecondFactor &&
-			user.role >= ROLE_ADMIN;
+			secondFactorApplies(policy, user.role >= ROLE_ADMIN);
 	}
 	if (ended) {
 		context.session?.destroy();
@@ -588,7 +592,7 @@ const PASSKEY_ENROLL_PATHS = new Set([
 ]);
 
 /**
- * API requests an Admin may make before confirming their sign-in with a
+ * API requests a user may make before confirming their sign-in with a
  * passkey: reading who they are, signing out, and, only while they have no
  * passkey at all, adding their first one. An account that already has a
  * passkey can't gain another from a session that hasn't used one.

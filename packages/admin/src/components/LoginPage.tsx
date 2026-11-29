@@ -13,7 +13,7 @@
  * redirects to the admin dashboard since authentication is handled externally.
  */
 
-import { Button, Input, Loader, Select } from "@cloudflare/kumo";
+import { Button, Input, Loader } from "@cloudflare/kumo";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
@@ -23,9 +23,8 @@ import { useAdminBranding } from "../lib/admin-branding-context";
 import { apiFetch, fetchAuthMode } from "../lib/api";
 import { useAuthProviderList } from "../lib/auth-provider-context";
 import { sanitizeRedirectUrl } from "../lib/url";
-import { SUPPORTED_LOCALES } from "../locales/index.js";
-import { useLocale } from "../locales/useLocale.js";
 import { PasskeyLogin } from "./auth/PasskeyLogin";
+import { SignInLanguageSelect } from "./auth/SignInLayout.js";
 import { BrandLogo, SignInLogo } from "./Logo.js";
 import { ProviderSignIn } from "./multisite/ProviderSignIn.js";
 
@@ -169,7 +168,6 @@ export function LoginPage({ redirectUrl = "/_emdash/admin" }: LoginPageProps) {
 	// Defense-in-depth: sanitize even if the caller already validated
 	const safeRedirectUrl = sanitizeRedirectUrl(redirectUrl);
 	const { t } = useLingui();
-	const { locale, setLocale } = useLocale();
 	const { logo: brandLogo, siteName: brandSiteName, loginLogos } = useAdminBranding();
 	const [method, setMethod] = React.useState<LoginMethod>("passkey");
 	const [urlError, setUrlError] = React.useState<string | null>(null);
@@ -261,7 +259,7 @@ export function LoginPage({ redirectUrl = "/_emdash/admin" }: LoginPageProps) {
 	}
 
 	if (authInfo?.providersOnly) {
-		return <ProviderSignIn title={t`Sign in`} titleHidden error={urlError} />;
+		return <ProviderSignIn title={t`Sign in`} error={urlError} />;
 	}
 
 	return (
@@ -383,18 +381,7 @@ export function LoginPage({ redirectUrl = "/_emdash/admin" }: LoginPageProps) {
 					</p>
 				)}
 
-				{/* Language selector — only shown when multiple locales are available */}
-				{SUPPORTED_LOCALES.length > 1 && (
-					<div className="mt-6 flex justify-center">
-						<Select
-							aria-label={t`Language`}
-							className="w-48"
-							value={locale}
-							onValueChange={(v) => v && setLocale(v)}
-							items={Object.fromEntries(SUPPORTED_LOCALES.map((l) => [l.code, l.label]))}
-						/>
-					</div>
-				)}
+				<SignInLanguageSelect />
 			</div>
 		</div>
 	);

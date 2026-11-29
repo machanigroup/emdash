@@ -814,12 +814,22 @@ export interface SessionsConfig {
 	 */
 	idleTimeoutSeconds?: number;
 	/**
-	 * Require Admins to sign in with a passkey. An Admin who signs in another
+	 * Who must sign in with a passkey. Someone it covers who signs in another
 	 * way, such as with Google or a magic link, must confirm with a passkey
-	 * before the admin and its API accept the session; an Admin with no passkey
-	 * is asked to add one. In a multi-site deployment with a shared admin host,
-	 * this covers deployment Admins and the Admins of any organization.
-	 * Defaults to `false`. Has no effect with an external auth provider.
+	 * before the admin and its API accept the session; someone with no passkey
+	 * is asked to add one, and adding it confirms the session.
+	 *
+	 * - `"off"`: nobody (the default).
+	 * - `"admins"`: Admins. In a multi-site deployment with a shared admin host,
+	 *   this covers deployment Admins and the Admins of any organization.
+	 * - `"everyone"`: every signed-in user.
+	 *
+	 * Has no effect with an external auth provider.
+	 */
+	secondFactor?: "off" | "admins" | "everyone";
+	/**
+	 * `true` is the same as `secondFactor: "admins"`. Ignored when
+	 * `secondFactor` is set.
 	 */
 	adminSecondFactor?: boolean;
 }
