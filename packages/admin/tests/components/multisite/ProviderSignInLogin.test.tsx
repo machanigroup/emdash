@@ -38,8 +38,8 @@ describe("LoginPage on a multi-site admin host", () => {
 			.element(screen.getByRole("button", { name: "Continue with Google" }))
 			.toBeVisible();
 		await expect
-			.element(screen.getByText("Use your organization account to continue."))
-			.toBeVisible();
+			.element(screen.getByRole("heading", { level: 1, name: "Sign in" }))
+			.toBeInTheDocument();
 		expect(screen.getByText("Sign in with Passkey").query()).toBeNull();
 		expect(screen.getByText("Sign in with email link").query()).toBeNull();
 	});
