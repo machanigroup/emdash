@@ -2,6 +2,7 @@ import {
 	Badge,
 	Button,
 	Collapsible,
+	DropdownMenu,
 	Input,
 	Label,
 	LayerCard,
@@ -17,6 +18,7 @@ import {
 	CalendarPlus,
 	CalendarX,
 	CaretDown,
+	Copy,
 	Eye,
 	GlobeSimple,
 	GlobeSimpleX,
@@ -831,6 +833,9 @@ export interface ContentSettingsPanelProps {
 	/** Return the request's promise to keep the confirmation open until it lands. */
 	onDelete?: () => Promise<unknown> | void;
 	isDeleting?: boolean;
+	/** Copies the saved entry as a new draft; with `allTranslations`, its translations too. */
+	onDuplicate?: (options: { allTranslations: boolean }) => void;
+	isDuplicating?: boolean;
 	currentUser?: CurrentUserInfo;
 	adminLayout?: ListLayout;
 	users?: UserListItem[];
@@ -905,6 +910,8 @@ export const ContentSettingsPanel = React.memo(function ContentSettingsPanel({
 	onDiscardDraft,
 	onDelete,
 	isDeleting,
+	onDuplicate,
+	isDuplicating,
 	currentUser,
 	adminLayout = EMPTY_LIST_LAYOUT,
 	users,
@@ -1401,32 +1408,104 @@ export const ContentSettingsPanel = React.memo(function ContentSettingsPanel({
 			</ContentSettingsSections>
 
 			{!isNew &&
-				onDelete && (
+				(onDelete || onDuplicate) && (
 					// The editor's Customize sidebar link follows this group and adds the bottom padding.
-					<div data-testid="content-trash-actions" className="border-t bg-kumo-base px-4 pt-4 pb-2">
-						<Button
-							type="button"
-							variant="ghost"
-							className="w-full bg-kumo-danger/10 text-kumo-danger hover:bg-kumo-danger/10 hover:text-kumo-danger"
-							disabled={isDeleting || operationsBlocked}
-							icon={isDeleting ? <Loader size="sm" /> : <Trash />}
-							onClick={trash.show}
-						>
-							{t`Move to Trash`}
-						</Button>
-						<ConfirmDialog
-							{...trash.dialog}
-							undoable
-							title={t`Move to Trash?`}
-							description={t`This will move the item to trash. You can restore it later from the trash.`}
-							confirmLabel={t`Move to Trash`}
-							pendingLabel={t`Moving to trash...`}
-						/>
+					<div
+						data-testid="content-trash-actions"
+						className="space-y-2 border-t bg-kumo-base px-4 pt-4 pb-2"
+					>
+						{onDuplicate && (
+							<DuplicateEntryAction
+								hasTranslations={Boolean(i18n) && (translations?.length ?? 0) > 1}
+								disabled={isDuplicating || operationsBlocked}
+								isDuplicating={isDuplicating}
+								onDuplicate={onDuplicate}
+							/>
+						)}
+						{onDelete && (
+							<>
+								<Button
+									type="button"
+									variant="ghost"
+									className="w-full bg-kumo-danger/10 text-kumo-danger hover:bg-kumo-danger/10 hover:text-kumo-danger"
+									disabled={isDeleting || operationsBlocked}
+									icon={isDeleting ? <Loader size="sm" /> : <Trash />}
+									onClick={trash.show}
+								>
+									{t`Move to Trash`}
+								</Button>
+								<ConfirmDialog
+									{...trash.dialog}
+									undoable
+									title={t`Move to Trash?`}
+									description={t`This will move the item to trash. You can restore it later from the trash.`}
+									confirmLabel={t`Move to Trash`}
+									pendingLabel={t`Moving to trash...`}
+								/>
+							</>
+						)}
 					</div>
 				)}
 		</div>
 	);
 });
+
+interface DuplicateEntryActionProps {
+	hasTranslations: boolean;
+	disabled?: boolean;
+	isDuplicating?: boolean;
+	onDuplicate: (options: { allTranslations: boolean }) => void;
+}
+
+function DuplicateEntryAction({
+	hasTranslations,
+	disabled,
+	isDuplicating,
+	onDuplicate,
+}: DuplicateEntryActionProps) {
+	const { t } = useLingui();
+	const icon = isDuplicating ? <Loader size="sm" /> : <Copy aria-hidden="true" />;
+	const className = "w-full justify-start ps-2.5";
+	if (!hasTranslations) {
+		return (
+			<Button
+				type="button"
+				variant="ghost"
+				className={className}
+				disabled={disabled}
+				icon={icon}
+				onClick={() => onDuplicate({ allTranslations: false })}
+			>
+				{t`Duplicate`}
+			</Button>
+		);
+	}
+	return (
+		<DropdownMenu>
+			<DropdownMenu.Trigger
+				render={
+					<Button
+						type="button"
+						variant="ghost"
+						className={className}
+						disabled={disabled}
+						icon={icon}
+					>
+						{t`Duplicate`}
+					</Button>
+				}
+			/>
+			<DropdownMenu.Content align="start">
+				<DropdownMenu.Item onClick={() => onDuplicate({ allTranslations: false })}>
+					{t`Duplicate this translation`}
+				</DropdownMenu.Item>
+				<DropdownMenu.Item onClick={() => onDuplicate({ allTranslations: true })}>
+					{t`Duplicate all translations`}
+				</DropdownMenu.Item>
+			</DropdownMenu.Content>
+		</DropdownMenu>
+	);
+}
 
 interface AuthorSelectorProps {
 	authorId: string | null;

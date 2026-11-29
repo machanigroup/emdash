@@ -777,8 +777,13 @@ function ContentListPage() {
 
 	const duplicateMutation = useMutation({
 		mutationFn: (id: string) => duplicateContent(collection, id),
-		onSuccess: () => {
+		onSuccess: (copy) => {
 			void invalidateContentViews(queryClient);
+			void navigate({
+				to: "/content/$collection/$id",
+				params: { collection, id: copy.id },
+				search: { locale: copy.locale ?? undefined },
+			});
 		},
 		onError: (mutationError) => {
 			toastManager.add({
@@ -2152,6 +2157,27 @@ function ContentEditPage() {
 		},
 	});
 
+	const duplicateMutation = useMutation({
+		mutationFn: ({ allTranslations }: { allTranslations: boolean }) =>
+			duplicateContent(collection, id, { allTranslations }),
+		onSuccess: (copy) => {
+			void invalidateContentViews(queryClient);
+			void navigate({
+				to: "/content/$collection/$id",
+				params: { collection, id: copy.id },
+				search: { locale: copy.locale ?? undefined },
+			});
+			toastManager.add({ title: t`Duplicated as a new draft` });
+		},
+		onError: (mutationError) => {
+			toastManager.add({
+				title: t`Failed to duplicate`,
+				description: mutationError instanceof Error ? mutationError.message : t`An error occurred`,
+				variant: "error",
+			});
+		},
+	});
+
 	const deleteMutation = useMutation({
 		mutationFn: () => deleteContent(collection, id, { locale: rawItem?.locale ?? activeLocale }),
 		onSuccess: () => {
@@ -2532,6 +2558,11 @@ function ContentEditPage() {
 		(locale: string) => translateMutation.mutate(locale),
 		[translateMutation.mutate],
 	);
+	const handleDuplicate = React.useCallback(
+		(options: { allTranslations: boolean }) => duplicateMutation.mutate(options),
+		[duplicateMutation.mutate],
+	);
+	const canDuplicate = !rawItem || !currentUser || canDuplicateEntry(currentUser, rawItem);
 	const handleQuickCreateByline = React.useCallback(
 		(values: BylineFormValues) => createBylineMutation.mutateAsync(values),
 		[createBylineMutation.mutateAsync],
@@ -2691,6 +2722,8 @@ function ContentEditPage() {
 			isUpdatingPublishedAt={publishedAtMutation.isPending}
 			onDelete={handleDelete}
 			isDeleting={deleteMutation.isPending}
+			onDuplicate={canDuplicate ? handleDuplicate : undefined}
+			isDuplicating={duplicateMutation.isPending}
 			supportsDrafts={collectionConfig.supports.includes("drafts")}
 			supportsScheduling={!collectionConfig.supports.includes("no-scheduling")}
 			supportsRevisions={collectionConfig.supports.includes("revisions")}

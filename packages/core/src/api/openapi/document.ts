@@ -38,6 +38,7 @@ import {
 	contentRestoreResponseSchema,
 	contentRevisionConditionBody,
 	contentResponseSchema,
+	contentDuplicateBody,
 	contentScheduleBody,
 	contentTermsBody,
 	contentTermsResponseSchema,
@@ -545,12 +546,24 @@ const contentPaths = {
 					id: z.string().meta({ description: "Content ID or slug" }),
 				}),
 			},
+			requestBody: {
+				required: false,
+				content: { [JSON_CONTENT]: { schema: contentDuplicateBody } },
+			},
 			responses: {
 				"201": {
 					description: "Duplicated content item",
 					content: {
 						[JSON_CONTENT]: {
-							schema: successEnvelope(z.object({ item: contentItemSchema })),
+							schema: successEnvelope(
+								z.object({
+									item: contentItemSchema,
+									translations: z.array(contentItemSchema).optional().meta({
+										description:
+											"The copies of the entry's other translations, when allTranslations was set",
+									}),
+								}),
+							),
 						},
 					},
 				},

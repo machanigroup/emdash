@@ -5281,10 +5281,28 @@ export class EmDashRuntime {
 		return handleContentCountTrashed(this.db, collection, params);
 	}
 
-	async handleContentDuplicate(collection: string, id: string, authorId?: string) {
-		const result = await handleContentDuplicate(this.db, collection, id, authorId);
+	async handleContentDuplicate(
+		collection: string,
+		id: string,
+		authorId?: string,
+		options: { allTranslations?: boolean; actor?: ActorInfo } = {},
+	) {
+		const result = await handleContentDuplicate(this.db, collection, id, authorId, {
+			allTranslations: options.allTranslations,
+		});
 		if (result.success && result.data) {
-			await this.refreshContentUsageAfterSuccessfulWrite(collection, [result.data.item.id]);
+			const copies = [result.data.item, ...(result.data.translations ?? [])];
+			await this.refreshContentUsageAfterSuccessfulWrite(
+				collection,
+				copies.map((copy) => copy.id),
+			);
+			const actor = options.actor ? { ...options.actor } : undefined;
+			for (const copy of copies) {
+				this.runAfterSaveHooks(contentItemToRecord(copy), collection, true, actor, undefined, {
+					...(copy.locale ? { locale: copy.locale } : {}),
+					...(actor ? { editedBy: [actor.id] } : {}),
+				});
+			}
 		}
 		return result;
 	}

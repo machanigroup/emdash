@@ -2164,3 +2164,53 @@ describe("PublishActions", () => {
 function isolated(name: string): string {
 	return `\u2068${name}\u2069`;
 }
+
+describe("ContentSettingsPanel Duplicate", () => {
+	const translations = [
+		{
+			id: "item-1",
+			locale: "en",
+			slug: "my-post",
+			status: "draft",
+			updatedAt: "2025-01-15T10:30:00Z",
+		},
+		{
+			id: "item-2",
+			locale: "ar",
+			slug: "my-post-ar",
+			status: "draft",
+			updatedAt: "2025-01-15T10:30:00Z",
+		},
+	];
+
+	it("copies the entry in one step when it has no other translations", async () => {
+		const onDuplicate = vi.fn();
+		const screen = await render(<ContentSettingsPanel {...makePanelProps({ onDuplicate })} />);
+
+		await screen.getByRole("button", { name: "Duplicate", exact: true }).click();
+
+		expect(onDuplicate).toHaveBeenCalledWith({ allTranslations: false });
+	});
+
+	it("offers this translation or all translations when the entry has others", async () => {
+		const onDuplicate = vi.fn();
+		const screen = await render(
+			<ContentSettingsPanel {...makePanelProps({ onDuplicate, translations })} />,
+		);
+
+		await screen.getByRole("button", { name: "Duplicate", exact: true }).click();
+		await screen.getByRole("menuitem", { name: "Duplicate all translations" }).click();
+		expect(onDuplicate).toHaveBeenLastCalledWith({ allTranslations: true });
+
+		await screen.getByRole("button", { name: "Duplicate", exact: true }).click();
+		await screen.getByRole("menuitem", { name: "Duplicate this translation" }).click();
+		expect(onDuplicate).toHaveBeenLastCalledWith({ allTranslations: false });
+	});
+
+	it("offers no Duplicate to someone who cannot duplicate the entry", async () => {
+		const screen = await render(<ContentSettingsPanel {...makePanelProps()} />);
+
+		await expect.element(screen.getByRole("button", { name: "Move to Trash" })).toBeInTheDocument();
+		expect(screen.getByRole("button", { name: "Duplicate", exact: true }).query()).toBeNull();
+	});
+});

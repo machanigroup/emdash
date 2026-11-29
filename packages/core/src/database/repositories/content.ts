@@ -692,48 +692,92 @@ export class ContentRepository {
 	}
 
 	/**
-	 * Duplicate a content item
-	 * Creates a new draft copy with "(Copy)" appended to the title.
-	 * A slug is auto-generated from the new title by the handler layer.
+	 * Duplicate a content item as a new draft.
+	 *
+	 * The copy starts from what the editor shows: a pending draft revision's
+	 * values and slug win over the row's. The title gains " (copy)" and the slug
+	 * becomes `<slug>-copy`, then `-copy-2`, `-copy-3`, ... in the same locale.
+	 * With `translationOf`, the copy joins that entry's translation group
+	 * instead of starting its own.
 	 */
-	async duplicate(type: string, id: string, authorId?: string): Promise<ContentItem> {
-		// Fetch the original item
+	async duplicate(
+		type: string,
+		id: string,
+		authorId?: string,
+		options: { titleField?: string | null; translationOf?: string } = {},
+	): Promise<ContentItem> {
 		const original = await this.findById(type, id);
 		if (!original) {
 			throw new EmDashValidationError("Content item not found");
 		}
 
-		// Prepare the new data
 		const newData = { ...original.data };
-
-		// Append "(Copy)" to title if present
-		if (typeof newData.title === "string") {
-			newData.title = `${newData.title} (Copy)`;
-		} else if (typeof newData.name === "string") {
-			newData.name = `${newData.name} (Copy)`;
+		let sourceSlug = original.slug;
+		if (original.draftRevisionId) {
+			const draft = await new RevisionRepository(this.db, this.datetimeContexts).findById(
+				original.draftRevisionId,
+			);
+			if (draft?.data) {
+				for (const [key, value] of Object.entries(draft.data)) {
+					if (Object.hasOwn(original.data, key)) newData[key] = value;
+				}
+				if (typeof draft.data._slug === "string") sourceSlug = draft.data._slug;
+			}
 		}
 
-		// Auto-generate a unique slug from the new title/name
-		const slugSource =
-			typeof newData.title === "string"
-				? newData.title
-				: typeof newData.name === "string"
-					? newData.name
-					: null;
+		const titleKey = [options.titleField, "title", "name"].find(
+			(key): key is string => !!key && typeof newData[key] === "string",
+		);
+		if (titleKey) newData[titleKey] = `${String(newData[titleKey])} (copy)`;
 
-		const slug = slugSource
-			? await this.generateUniqueSlug(type, slugSource, original.locale ?? undefined)
-			: null;
+		const locale = original.locale ?? undefined;
+		let slug: string | null = null;
+		if (sourceSlug) {
+			slug = await this.generateCopySlug(type, sourceSlug, locale);
+		} else if (titleKey) {
+			slug = await this.generateUniqueSlug(type, String(newData[titleKey]), locale);
+		}
 
-		// Create the duplicate as a draft — use override authorId if provided (caller owns the copy)
 		return this.create({
 			type,
 			slug,
 			data: newData,
 			status: "draft",
 			authorId: authorId || original.authorId || undefined,
-			locale: original.locale ?? undefined,
+			locale,
+			translationOf: options.translationOf,
 		});
+	}
+
+	/** The first free slug of `<slug>-copy`, `<slug>-copy-2`, `<slug>-copy-3`, ... in a locale. */
+	private async generateCopySlug(
+		type: string,
+		sourceSlug: string,
+		locale?: string,
+	): Promise<string> {
+		const baseSlug = `${sourceSlug}-copy`;
+		const prefix = `${baseSlug}-`;
+		const tableName = getTableName(type);
+		const localeFilter = locale ? sql`AND ${localeMatches("locale", locale)}` : sql``;
+		// D1 caps LIKE patterns at 50 bytes; compare the literal prefix instead.
+		const candidates = await sql<{ slug: string }>`
+			SELECT slug FROM ${sql.ref(tableName)}
+			WHERE (slug = ${baseSlug} OR substr(slug, 1, length(${prefix})) = ${prefix})
+			${localeFilter}
+		`.execute(this.db);
+		if (candidates.rows.length === 0) return baseSlug;
+
+		const suffixPattern = new RegExp(`^${escapeRegExp(baseSlug)}-(\\d+)$`);
+		let highest = 0;
+		for (const row of candidates.rows) {
+			if (row.slug === baseSlug) {
+				highest = Math.max(highest, 1);
+				continue;
+			}
+			const match = suffixPattern.exec(row.slug);
+			if (match) highest = Math.max(highest, parseInt(match[1], 10));
+		}
+		return highest === 0 ? baseSlug : `${baseSlug}-${highest + 1}`;
 	}
 
 	/**

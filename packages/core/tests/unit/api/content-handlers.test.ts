@@ -402,7 +402,7 @@ describe("Content Handlers — auto-slug generation", () => {
 	});
 
 	describe("handleContentDuplicate", () => {
-		it("should generate slug from duplicated title", async () => {
+		it("should derive the copy's slug from the original slug", async () => {
 			const original = await handleContentCreate(db, "post", {
 				data: { title: "My Post" },
 				slug: "my-post",
@@ -411,7 +411,6 @@ describe("Content Handlers — auto-slug generation", () => {
 			const result = await handleContentDuplicate(db, "post", original.data!.item.id);
 
 			expect(result.success).toBe(true);
-			// Title becomes "My Post (Copy)", slug should be generated from it
 			expect(result.data?.item.slug).toBe("my-post-copy");
 		});
 
@@ -425,11 +424,9 @@ describe("Content Handlers — auto-slug generation", () => {
 			const dup1 = await handleContentDuplicate(db, "post", original.data!.item.id);
 			expect(dup1.data?.item.slug).toBe("my-post-copy");
 
-			// Second duplicate — "My Post (Copy)" title slugifies to "my-post-copy"
-			// which now collides with the first duplicate
 			const dup2 = await handleContentDuplicate(db, "post", original.data!.item.id);
 			expect(dup2.success).toBe(true);
-			expect(dup2.data?.item.slug).toBe("my-post-copy-1");
+			expect(dup2.data?.item.slug).toBe("my-post-copy-2");
 		});
 	});
 
