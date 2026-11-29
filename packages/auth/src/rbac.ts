@@ -30,6 +30,9 @@ export const Permissions = {
 	"content:delete_permanent": Role.ADMIN,
 	"content:publish_own": Role.AUTHOR,
 	"content:publish_any": Role.EDITOR,
+	// Rolling an entry back to an earlier version from the audit log replaces
+	// what's live in one step, so it is an Admin action on top of publishing.
+	"content:rollback": Role.ADMIN,
 
 	// Media
 	"media:read": Role.SUBSCRIBER,

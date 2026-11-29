@@ -365,6 +365,15 @@ export interface CrossSiteAuditEntry {
 	title: string | null;
 	/** For a restored version, when that version was saved. */
 	restoredFrom?: string | null;
+	/** The version a publish, restore or rollback concerns, when the entry recorded it. */
+	revisionId?: string | null;
+	/** For a rollback, the version it replaced. */
+	replacedRevisionId?: string | null;
+	/**
+	 * Whether the site still keeps the version rolling back from this entry restores: a
+	 * rollback's replaced version, otherwise `revisionId`. Null when there is none.
+	 */
+	versionAvailable?: boolean | null;
 	userId: string | null;
 	/** The account's name or email, or null for system changes and removed accounts. */
 	userName: string | null;
@@ -480,6 +489,63 @@ function str(value: unknown): string | null {
 	return typeof value === "string" && value !== "" ? value : null;
 }
 
+function auditRevisionId(item: RawAuditEntry, key = "revisionId"): string | null {
+	const metadata = isRecord(item.data.metadata) ? item.data.metadata : {};
+	return item.data.resourceType === "content" ? str(metadata[key]) : null;
+}
+
+/** The version a Roll back action on this entry restores. */
+function rollbackRevisionId(item: RawAuditEntry): string | null {
+	return auditRevisionId(
+		item,
+		item.data.action === "rollback" ? "replacedRevisionId" : "revisionId",
+	);
+}
+
+/** Which versions the page's Roll back actions restore each site still keeps, one query per site. */
+async function keptVersions(
+	sites: ReadonlyArray<{ siteId: string; db: Kysely<Database> | null }>,
+	page: readonly RawAuditEntry[],
+): Promise<Set<string>> {
+	const kept = new Set<string>();
+	await Promise.all(
+		sites.map(async ({ siteId, db }) => {
+			if (!db) return;
+			const ids = [
+				...new Set(
+					page
+						.filter((item) => item.siteId === siteId)
+						.map(rollbackRevisionId)
+						.filter((id) => id !== null),
+				),
+			];
+			for (const batch of chunks(ids, SQL_BATCH_SIZE)) {
+				// oxlint-disable-next-line no-await-in-loop -- batches of one site's ids
+				const rows = await db
+					.selectFrom("revisions")
+					.select("id")
+					.where("id", "in", batch)
+					.execute();
+				for (const row of rows) kept.add(`${siteId}:${row.id}`);
+			}
+		}),
+	);
+	return kept;
+}
+
+function versionFields(
+	item: RawAuditEntry,
+	metadata: Record<string, unknown>,
+	kept: ReadonlySet<string>,
+): Pick<CrossSiteAuditEntry, "revisionId" | "replacedRevisionId" | "versionAvailable"> {
+	const target = rollbackRevisionId(item);
+	return {
+		revisionId: auditRevisionId(item),
+		replacedRevisionId: str(metadata.replacedRevisionId),
+		versionAvailable: target ? kept.has(`${item.siteId}:${target}`) : null,
+	};
+}
+
 /**
  * One page of the audit history recorded by each site's audit-log plugin,
  * merged across sites and newest first. Deployment Admins only.
@@ -503,8 +569,10 @@ export async function handleCrossSiteAudit(
 		const reads = await Promise.all(
 			sites.map(async (site) => {
 				const db = await ctx.siteDatabase(site.id);
-				if (!db) return { site, read: { items: [], frontier: null } satisfies SiteAuditRead };
-				return { site, read: await readSiteAudit(db, site.id, query, after, limit + 1) };
+				if (!db) {
+					return { site, db, read: { items: [], frontier: null } satisfies SiteAuditRead };
+				}
+				return { site, db, read: await readSiteAudit(db, site.id, query, after, limit + 1) };
 			}),
 		);
 
@@ -537,6 +605,11 @@ export async function handleCrossSiteAudit(
 			for (const account of accounts) names.set(account.id, account.name || account.email);
 		}
 
+		const kept = await keptVersions(
+			reads.map(({ site, db }) => ({ siteId: site.id, db })),
+			page,
+		);
+
 		const items = page.map((item): CrossSiteAuditEntry => {
 			const site = siteById.get(item.siteId)!;
 			const userId = str(item.data.userId);
@@ -554,6 +627,7 @@ export async function handleCrossSiteAudit(
 				collection: str(item.data.collection),
 				title: str(metadata.title),
 				restoredFrom: str(metadata.revisionCreatedAt),
+				...versionFields(item, metadata, kept),
 				userId,
 				userName: userId ? (names.get(userId) ?? null) : null,
 			};

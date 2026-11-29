@@ -24,6 +24,7 @@ interface AuditEntry {
 		| "unschedule"
 		| "restore"
 		| "restore_version"
+		| "rollback"
 		| "media:upload"
 		| "media:delete";
 	collection?: string;
@@ -90,7 +91,7 @@ function entryTitle(content: Record<string, unknown>): string | undefined {
 }
 
 async function recordStateChange(
-	action: StateChangeAction | "restore_version",
+	action: StateChangeAction | "restore_version" | "rollback",
 	event: { content: Record<string, unknown>; collection: string; actor?: { id: string } },
 	ctx: PluginContext,
 	extra: Record<string, unknown> = {},
@@ -147,11 +148,17 @@ function entryLabel(e: AuditEntry): string {
 	return title ?? e.resourceId;
 }
 
-/** What the Action column says, naming the restored version's date for a restore. */
+/** What the Action column says, naming the restored version's date for a restore or rollback. */
 function actionLabel(e: AuditEntry): string {
 	const restoredFrom = e.metadata?.revisionCreatedAt;
 	if (e.action === "restore_version" && typeof restoredFrom === "string") {
 		return `restored version from ${formatTimestamp(restoredFrom)}`;
+	}
+	if (e.action === "rollback" && typeof restoredFrom === "string") {
+		const when = formatTimestamp(restoredFrom);
+		return e.metadata?.published === false
+			? `rolled back to the version from ${when}, as a draft`
+			: `rolled back to the version from ${when}`;
 	}
 	return e.action;
 }
@@ -179,6 +186,73 @@ function versionLink(e: AuditEntry) {
 			...(locale ? { locale } : {}),
 		},
 	};
+}
+
+const ADMIN_ROLE = 50;
+const ROLLBACK_ACTIONS = new Set<AuditEntry["action"]>(["publish", "restore_version", "rollback"]);
+
+/** The version a row's Roll back action restores: a rollback's offers the version it replaced. */
+function rollbackTarget(e: AuditEntry): string | null {
+	const key = e.action === "rollback" ? "replacedRevisionId" : "revisionId";
+	const revision = e.metadata?.[key];
+	return typeof revision === "string" && revision ? revision : null;
+}
+
+/** Which of the versions the rows' Roll back actions restore the site still keeps. */
+async function keptRevisions(entries: AuditEntry[], ctx: PluginContext): Promise<Set<string>> {
+	const kept = new Set<string>();
+	const content = ctx.content;
+	if (!content?.getRevision) return kept;
+	const targets = new Map<string, AuditEntry>();
+	for (const e of entries) {
+		const revision = ROLLBACK_ACTIONS.has(e.action) ? rollbackTarget(e) : null;
+		if (revision && e.collection && !targets.has(revision)) targets.set(revision, e);
+	}
+	await Promise.all(
+		Array.from(targets, async ([revision, e]) => {
+			try {
+				if (await content.getRevision!(e.collection!, e.resourceId, revision)) kept.add(revision);
+			} catch {
+				// Unknown versions stay unavailable.
+			}
+		}),
+	);
+	return kept;
+}
+
+/** The Roll back action for a publish, restore or rollback row, disabled when its version is gone. */
+function rollbackLink(e: AuditEntry, kept: Set<string>) {
+	if (e.resourceType !== "content" || !e.collection || !ROLLBACK_ACTIONS.has(e.action)) return null;
+	const revision = rollbackTarget(e);
+	const label =
+		e.action === "rollback" ? "Roll back to the replaced version" : "Roll back to this version";
+	const locale = typeof e.metadata?.locale === "string" ? e.metadata.locale : undefined;
+	const target = {
+		kind: "content",
+		collection: e.collection,
+		id: e.resourceId,
+		...(revision ? { revision, rollback: true } : {}),
+		...(locale ? { locale } : {}),
+	};
+	if (!revision) {
+		return {
+			type: "link",
+			label,
+			appearance: "inline",
+			target,
+			disabledReason: "This entry was recorded without its version",
+		};
+	}
+	if (!kept.has(revision)) {
+		return {
+			type: "link",
+			label,
+			appearance: "inline",
+			target,
+			disabledReason: "This version was removed before published versions were kept",
+		};
+	}
+	return { type: "link", label, appearance: "inline", target };
 }
 
 // ── Plugin definition ──
@@ -321,10 +395,16 @@ export default {
 
 		"content:afterRevisionRestore": {
 			handler: async (event, ctx) =>
-				recordStateChange("restore_version", event, ctx, {
+				recordStateChange(event.rollback ? "rollback" : "restore_version", event, ctx, {
 					revisionId: event.revision.id,
 					revisionCreatedAt: event.revision.createdAt,
 					revisionPublishedAt: event.revision.publishedAt,
+					...(event.rollback
+						? {
+								replacedRevisionId: event.rollback.replacedRevisionId,
+								published: event.rollback.publish,
+							}
+						: {}),
 				}),
 		},
 
@@ -359,14 +439,15 @@ export default {
 					value?: string;
 				};
 
+				const canRollBack = (routeCtx.user?.role ?? 0) >= ADMIN_ROLE;
 				if (interaction.type === "page_load" && interaction.page === "/history") {
-					return buildHistoryBlocks(ctx);
+					return buildHistoryBlocks(ctx, undefined, canRollBack);
 				}
 				if (interaction.type === "page_load" && interaction.page === "widget:recent-activity") {
 					return buildRecentBlocks(ctx);
 				}
 				if (interaction.type === "block_action" && interaction.action_id === "load-page") {
-					return buildHistoryBlocks(ctx, interaction.value);
+					return buildHistoryBlocks(ctx, interaction.value, canRollBack);
 				}
 				return { blocks: [] };
 			},
@@ -427,7 +508,7 @@ export default {
 
 // ── Block Kit helpers (plain objects, no @emdash-cms/blocks import) ──
 
-async function buildHistoryBlocks(ctx: PluginContext, cursor?: string) {
+async function buildHistoryBlocks(ctx: PluginContext, cursor?: string, canRollBack = false) {
 	try {
 		const result = await ctx.storage.entries!.query({
 			orderBy: { timestamp: "desc" },
@@ -441,14 +522,17 @@ async function buildHistoryBlocks(ctx: PluginContext, cursor?: string) {
 				...(item.data as AuditEntry),
 			}));
 
-		const names = await namesFor(entries, ctx);
+		const [names, kept] = await Promise.all([
+			namesFor(entries, ctx),
+			canRollBack ? keptRevisions(entries, ctx) : new Set<string>(),
+		]);
 
 		return {
 			blocks: [
 				{ type: "header", text: "Audit History" },
 				{
 					type: "context",
-					text: "Who changed what, and when: saves, publishing, restored versions, scheduling, deletions and uploads",
+					text: "Who changed what, and when: saves, publishing, restored versions, rollbacks, scheduling, deletions and uploads",
 				},
 				{ type: "divider" },
 				{
@@ -461,6 +545,7 @@ async function buildHistoryBlocks(ctx: PluginContext, cursor?: string) {
 						{ key: "collection", label: "Collection", format: "text" },
 						{ key: "entry", label: "Entry", format: "text" },
 						{ key: "version", label: "Version", format: "element" },
+						...(canRollBack ? [{ key: "rollback", label: "Roll back", format: "element" }] : []),
 					],
 					rows: entries.map((e) => ({
 						time: e.timestamp,
@@ -469,6 +554,7 @@ async function buildHistoryBlocks(ctx: PluginContext, cursor?: string) {
 						collection: e.collection ?? "-",
 						entry: entryLabel(e),
 						version: versionLink(e),
+						...(canRollBack ? { rollback: rollbackLink(e, kept) } : {}),
 					})),
 					pageActionId: "load-page",
 					nextCursor: result.cursor,

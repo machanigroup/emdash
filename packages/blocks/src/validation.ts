@@ -411,6 +411,9 @@ function validateLinkTarget(
 			) {
 				errors.push({ path: `${path}.revision`, message: "Content revision must be a string" });
 			}
+			if (value.rollback !== undefined && typeof value.rollback !== "boolean") {
+				errors.push({ path: `${path}.rollback`, message: "Content rollback must be a boolean" });
+			}
 			break;
 		case "plugin-page": {
 			const pagePath =
@@ -602,6 +605,12 @@ function validateElement(
 				errors.push({
 					path: `${path}.appearance`,
 					message: `Field 'appearance' must be one of: ${[...LINK_APPEARANCES].join(", ")}`,
+				});
+			}
+			if (value.disabledReason !== undefined && typeof value.disabledReason !== "string") {
+				errors.push({
+					path: `${path}.disabledReason`,
+					message: "Field 'disabledReason' must be a string",
 				});
 			}
 			validateLinkTarget(value.target, `${path}.target`, errors, policy);

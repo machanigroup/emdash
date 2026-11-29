@@ -1492,6 +1492,16 @@ export interface ContentRevisionRestoreEvent extends ContentStateChangeEvent {
 		/** When the version first went live, or `null` if it never did. */
 		publishedAt: string | null;
 	};
+	/** Set when the restore rolled the entry back from the audit log. */
+	rollback?: ContentRollbackInfo;
+}
+
+/** A rollback to an earlier version, as `content:afterRevisionRestore` reports it. */
+export interface ContentRollbackInfo {
+	/** The version the rollback replaced: the live one, or the draft for a rollback to a draft. */
+	replacedRevisionId: string | null;
+	/** Whether the rolled-back version was published straight away. */
+	publish: boolean;
 }
 
 /**

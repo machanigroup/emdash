@@ -418,6 +418,21 @@ export async function runScheduledTasks(
 }
 
 /**
+ * Runs `fn` with another site's runtime from a control-plane request on the
+ * shared admin host. The site's queries use a connection opened for this
+ * call, and its deferred hooks finish before that connection closes.
+ */
+function runOnSite<T>(site: RequestSite, fn: (runtime: EmDashRuntime) => Promise<T>): Promise<T> {
+	recordSiteUse(site.siteId);
+	scheduleIdleSiteEviction(site.config, site.siteId);
+	// The request context holds the control plane's connection, which the
+	// site's runtime would otherwise read as its own database.
+	const parent = getRequestContext();
+	const ctx = parent ? { ...parent, db: undefined } : { editMode: false };
+	return runWithContext(ctx, () => runOutsideRequest(site.config, fn, site.siteId));
+}
+
+/**
  * Run a callback against the EmDash runtime outside any HTTP request — from a
  * Cloudflare Queue consumer, a `scheduled()` handler, or any other
  * platform-event handler that has no request and therefore no `locals.emdash`.
@@ -1385,7 +1400,7 @@ async function routeAdminHost(
 	}
 	if (isControlPlanePath(pathname) && pathname !== HANDOFF_START_PATH) {
 		return runAsSite(CONTROL_PLANE_SITE_ID, adminConfig, async (controlRuntime) => {
-			context.locals.emdashMultiSite = { router, config: adminConfig };
+			context.locals.emdashMultiSite = { router, config: adminConfig, runOnSite };
 			const sessionUser = requestHasSessionCookie(context)
 				? await resolveSessionUser(context.session)
 				: undefined;

@@ -431,6 +431,31 @@ describe("BlockRenderer", () => {
 		expect(screen.queryByRole("link")).toBeNull();
 	});
 
+	it("shows an unavailable link as text with its reason, not as a link", () => {
+		renderBlocks(
+			[
+				{
+					type: "actions",
+					elements: [
+						{
+							type: "link",
+							label: "Roll back to this version",
+							target: { kind: "content", collection: "posts", id: "post-1" },
+							disabledReason: "This version was removed",
+						},
+					],
+				},
+			],
+			undefined,
+			() => "/_emdash/admin/content/posts/post-1",
+		);
+		expect(screen.queryByRole("link")).toBeNull();
+		expect(screen.getByText("Roll back to this version").getAttribute("aria-disabled")).toBe(
+			"true",
+		);
+		expect(screen.getByText("This version was removed")).toBeTruthy();
+	});
+
 	it("divider block renders hr", () => {
 		const { container } = renderBlocks([{ type: "divider" }]);
 		expect(container.querySelector("hr")).toBeTruthy();

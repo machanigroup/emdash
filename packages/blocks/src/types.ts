@@ -27,6 +27,8 @@ export type LinkTarget =
 			locale?: string;
 			/** Opens this saved version of the entry, read-only, instead of the editor. */
 			revision?: string;
+			/** With `revision`, asks to roll the entry back to that version, after a confirmation. */
+			rollback?: boolean;
 	  }
 	| { kind: "plugin-page"; path: string }
 	| { kind: "plugin-settings" }
@@ -38,6 +40,8 @@ export interface LinkElement {
 	label: string;
 	target: LinkTarget;
 	appearance?: "inline" | "primary" | "secondary";
+	/** Shows the link as unavailable, with this reason beside it. */
+	disabledReason?: string;
 }
 
 export type NavigationElement = LinkElement;

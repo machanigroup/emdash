@@ -45,13 +45,14 @@ import {
 	sessionPolicy,
 	verifySessionUser,
 } from "../../auth/user-sessions.js";
+import type { EmDashRuntime } from "../../emdash-runtime.js";
 import { getRegistryConfigInput } from "../../registry/config.js";
 import { getRequestContext } from "../../request-context.js";
 import type { EmDashConfig } from "../integration/runtime.js";
 import { resolveSessionUser } from "../session-user.js";
 import type { EmDashHandlers } from "../types.js";
 import { buildEmDashCsp, getConfiguredStorageEndpoint } from "./csp.js";
-import type { SiteRouter } from "./site.js";
+import type { RequestSite, SiteRouter } from "./site.js";
 
 declare global {
 	namespace App {
@@ -70,7 +71,18 @@ declare global {
 			 */
 			secondFactorRequired?: boolean;
 			/** The multi-site control plane, set on the shared admin host's control-plane routes. */
-			emdashMultiSite?: { router: SiteRouter; config: EmDashConfig };
+			emdashMultiSite?: {
+				router: SiteRouter;
+				config: EmDashConfig;
+				/**
+				 * Runs `fn` with another site's runtime, on a connection opened for
+				 * this request, so its hooks and plugins run as they do on that site.
+				 */
+				runOnSite?: <T>(
+					site: RequestSite,
+					fn: (runtime: EmDashRuntime) => Promise<T>,
+				) => Promise<T>;
+			};
 		}
 		interface SessionData {
 			/** `sid` names the session's record in `_emdash_user_sessions`; sessions started before it existed have none. */

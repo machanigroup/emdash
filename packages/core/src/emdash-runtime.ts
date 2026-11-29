@@ -132,6 +132,7 @@ import type {
 import type {
 	ActorInfo,
 	ContentRevisionRestoreEvent,
+	ContentRollbackInfo,
 	ContentActionOrigin,
 	ContentSaveHookDetails,
 	ContentItem as PluginContentItem,
@@ -6426,8 +6427,16 @@ export class EmDashRuntime {
 		return handleRevisionGet(this.db, revisionId);
 	}
 
-	/** Without `role`, reads the caller's current role, which only a recovery revision needs. */
-	async handleRevisionRestore(revisionId: string, callerUserId: string, role?: RoleLevel) {
+	/**
+	 * Without `role`, reads the caller's current role, which only a recovery revision needs.
+	 * `rollback` is passed on to `content:afterRevisionRestore` hooks.
+	 */
+	async handleRevisionRestore(
+		revisionId: string,
+		callerUserId: string,
+		role?: RoleLevel,
+		options: { rollback?: ContentRollbackInfo } = {},
+	) {
 		// Discover the parent entry up front so we can branch on whether
 		// the collection uses draft revisions.
 		const revision = await new RevisionRepository(this.db).findDraftBase(revisionId);
@@ -6454,6 +6463,7 @@ export class EmDashRuntime {
 				revision.collection,
 				{ id: revision.id, createdAt: revision.createdAt, publishedAt: revision.publishedAt },
 				role === undefined ? undefined : { id: callerUserId, role },
+				options.rollback,
 			);
 		}
 		return result;
@@ -6464,11 +6474,18 @@ export class EmDashRuntime {
 		collection: string,
 		revision: ContentRevisionRestoreEvent["revision"],
 		actor?: ActorInfo,
+		rollback?: ContentRollbackInfo,
 	): void {
 		if (!this.hooks.hasHooks("content:afterRevisionRestore")) return;
 		after(async () => {
 			try {
-				await this.hooks.runContentAfterRevisionRestore(content, collection, revision, actor);
+				await this.hooks.runContentAfterRevisionRestore(
+					content,
+					collection,
+					revision,
+					actor,
+					rollback,
+				);
 			} catch (err) {
 				console.error("EmDash afterRevisionRestore hook error:", err);
 			}

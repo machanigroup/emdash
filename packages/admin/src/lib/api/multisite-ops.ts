@@ -53,6 +53,12 @@ export interface AuditEntry {
 	title: string | null;
 	/** For a restored version, when that version was saved. */
 	restoredFrom?: string | null;
+	/** The version a publish, restore or rollback concerns, when the entry recorded it. */
+	revisionId?: string | null;
+	/** For a rollback, the version it replaced. */
+	replacedRevisionId?: string | null;
+	/** Whether the site still keeps the version the row's Roll back action restores. */
+	versionAvailable?: boolean | null;
 	userId: string | null;
 	userName: string | null;
 }
