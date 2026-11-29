@@ -3,7 +3,9 @@
  *
  * POST /_emdash/api/revisions/{revisionId}/restore - Restore revision
  *
- * Optional JSON body: { overrideLock?: boolean }
+ * Optional JSON body: { overrideLock?: boolean, publish?: boolean }
+ *   publish — publish the restored version straight away. Requires the
+ *   permission to publish the entry as well as to edit it.
  */
 
 import type { APIRoute } from "astro";
@@ -13,10 +15,11 @@ import { apiError, mapErrorStatus, unwrapResult } from "#api/error.js";
 import { claimEntryLockForWrite } from "#api/handlers/entry-lock.js";
 import { isParseError, parseOptionalBody } from "#api/parse.js";
 import { revisionRestoreBody } from "#api/schemas.js";
+import { invalidateRouteCache } from "#cache/route-cache.js";
 
 export const prerender = false;
 
-export const POST: APIRoute = async ({ params, request, locals }) => {
+export const POST: APIRoute = async ({ params, request, locals, cache }) => {
 	const { emdash, user } = locals;
 	const revisionId = params.revisionId!;
 	const body = await parseOptionalBody(request, revisionRestoreBody, {});
@@ -58,6 +61,18 @@ export const POST: APIRoute = async ({ params, request, locals }) => {
 	// Check ownership: authors can only restore their own content, editors+ can restore any
 	const denied = requireOwnerPerm(user, authorId, "content:edit_own", "content:edit_any");
 	if (denied) return denied;
+	if (body.publish) {
+		const publishDenied = requireOwnerPerm(
+			user,
+			authorId,
+			"content:publish_own",
+			"content:publish_any",
+		);
+		if (publishDenied) return publishDenied;
+		if (!emdash.handleContentPublish) {
+			return apiError("NOT_CONFIGURED", "EmDash not configured", 500);
+		}
+	}
 
 	const refusal = await claimEntryLockForWrite(emdash.db, collection, entryId, user!.id, {
 		override: body.overrideLock,
@@ -69,6 +84,12 @@ export const POST: APIRoute = async ({ params, request, locals }) => {
 	}
 
 	const result = await emdash.handleRevisionRestore(revisionId, user!.id, user!.role);
+	if (!body.publish || !result.success) return unwrapResult(result);
 
-	return unwrapResult(result);
+	const published = await emdash.handleContentPublish(collection, entryId, {
+		actor: { id: user!.id, role: user!.role },
+		origin: { source: "api" },
+	});
+	if (published.success) await invalidateRouteCache(cache, [collection, entryId]);
+	return unwrapResult(published);
 };

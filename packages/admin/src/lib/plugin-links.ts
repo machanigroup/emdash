@@ -5,7 +5,11 @@ export function resolvePluginLinkTarget(pluginId: string, target: LinkTarget): s
 		case "content": {
 			if (!target.collection || !target.id) return null;
 			const url = `/_emdash/admin/content/${encodeURIComponent(target.collection)}/${encodeURIComponent(target.id)}`;
-			return target.locale ? `${url}?locale=${encodeURIComponent(target.locale)}` : url;
+			const search = new URLSearchParams();
+			if (target.locale) search.set("locale", target.locale);
+			if (target.revision) search.set("revision", target.revision);
+			const query = search.toString();
+			return query ? `${url}?${query}` : url;
 		}
 		case "plugin-page": {
 			const path = normalizePluginPagePath(target.path);

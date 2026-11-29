@@ -10,7 +10,7 @@ import { cn } from "../../lib/utils.js";
 import { CaretNext, CaretPrev } from "../ArrowIcons.js";
 import { revisionDate, revisionNamed, useRevisionFormat } from "./revision-format.js";
 import { RevisionRestoreDialog } from "./RevisionRestoreDialog.js";
-import type { RevisionStepDirection } from "./useRevisionView.js";
+import type { RevisionCompareWith, RevisionStepDirection } from "./useRevisionView.js";
 
 export interface RevisionViewBarProps {
 	collection: string;
@@ -19,6 +19,14 @@ export interface RevisionViewBarProps {
 	authorColor: UserColor | null;
 	isCurrent: boolean;
 	isPublished: boolean;
+	/** The version went live once but is no longer the published one. */
+	wasPublished?: boolean;
+	compareWith?: RevisionCompareWith;
+	onCompareWithChange?: (compareWith: RevisionCompareWith) => void;
+	/** The version isn't the current one, so it can be compared with it. */
+	canCompareWithCurrent?: boolean;
+	/** The user may publish the entry, so a restored version can go live straight away. */
+	canPublish?: boolean;
 	/** The version holds the same content as the current one, so there is nothing to restore. */
 	sameAsCurrent: boolean;
 	/** The entry has a draft, which restoring replaces. */
@@ -56,6 +64,11 @@ export function RevisionViewBar({
 	authorColor,
 	isCurrent,
 	isPublished,
+	wasPublished = false,
+	compareWith = "previous",
+	onCompareWithChange,
+	canCompareWithCurrent = false,
+	canPublish = false,
 	sameAsCurrent,
 	hasDraft,
 	scheduled,
@@ -152,7 +165,7 @@ export function RevisionViewBar({
 							/>
 							<bdi className="truncate">{format.people(revisionNamed(revision))}</bdi>
 						</span>
-						{isPublished && (
+						{(isPublished || wasPublished) && (
 							<span className="flex shrink-0 items-center gap-1.5">
 								<span aria-hidden="true">·</span>
 								<span className="sr-only">
@@ -161,7 +174,7 @@ export function RevisionViewBar({
 										context: "Read aloud between a version's author and status",
 									})}
 								</span>
-								<span>{t`Published`}</span>
+								<span>{isPublished ? t`Published` : t`Previously published`}</span>
 							</span>
 						)}
 					</p>
@@ -219,16 +232,36 @@ export function RevisionViewBar({
 				{/* The content box holds Restore's height when there's nothing to restore, so the bar
 				    keeps its size from one version to the next. */}
 				<div className="box-content flex min-h-9 items-center justify-between gap-3 border-t border-kumo-line py-1.5 ps-4 pe-1.5">
-					<Switch
-						size="sm"
-						controlFirst={false}
-						label={
-							<span className="font-normal whitespace-nowrap text-kumo-subtle">{t`Show changes`}</span>
-						}
-						checked={showChanges}
-						disabled={!canShowChanges}
-						onCheckedChange={onShowChangesChange}
-					/>
+					<div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+						<Switch
+							size="sm"
+							controlFirst={false}
+							label={
+								<span className="font-normal whitespace-nowrap text-kumo-subtle">
+									{t`Show changes`}
+								</span>
+							}
+							checked={showChanges}
+							disabled={!canShowChanges && compareWith !== "current"}
+							onCheckedChange={onShowChangesChange}
+						/>
+						{onCompareWithChange && canCompareWithCurrent && (
+							<Switch
+								size="sm"
+								controlFirst={false}
+								label={
+									<span className="font-normal whitespace-nowrap text-kumo-subtle">
+										{t`Compare with current`}
+									</span>
+								}
+								checked={compareWith === "current"}
+								onCheckedChange={(checked) => {
+									onCompareWithChange(checked ? "current" : "previous");
+									if (checked) onShowChangesChange(true);
+								}}
+							/>
+						)}
+					</div>
 					{canRestore ? (
 						<Button
 							type="button"
@@ -257,6 +290,7 @@ export function RevisionViewBar({
 				hasDraft={hasDraft}
 				scheduled={scheduled}
 				isDirty={isDirty}
+				canPublish={canPublish}
 				restorePending={restorePending}
 				onRestoreStart={onRestoreStart}
 				onRestoreFailed={onRestoreFailed}

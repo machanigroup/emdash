@@ -226,6 +226,7 @@ function VersionRow({
 	const author = format.people(revisionNamed(item));
 	const isCurrent = view?.currentRevisionId === item.id;
 	const isPublished = view?.liveRevisionId === item.id;
+	const wasPublished = !isPublished && Boolean(item.publishedAt);
 	const isSelected = view?.viewingId === item.id;
 
 	const label =
@@ -235,7 +236,9 @@ function VersionRow({
 				? t`${when}, Current version, ${author}`
 				: isPublished
 					? t`${when}, Published, ${author}`
-					: t`${when}, ${author}`;
+					: wasPublished
+						? t`${when}, Previously published, ${author}`
+						: t`${when}, ${author}`;
 	const restoredWhen = restoredFrom ? savedWhen(restoredFrom) : null;
 	const restoredDate = restoredWhen ? isolate(restoredWhen) : null;
 	const restored = restoredDate ? t`Restored from ${restoredDate}` : null;
@@ -266,6 +269,7 @@ function VersionRow({
 					</time>
 					{isCurrent && <Badge variant="secondary">{t`Current version`}</Badge>}
 					{isPublished && <Badge variant="success">{t`Published`}</Badge>}
+					{wasPublished && <Badge variant="outline">{t`Previously published`}</Badge>}
 				</span>
 				<bdi className="max-w-full justify-self-start truncate text-base text-kumo-subtle">
 					{author}

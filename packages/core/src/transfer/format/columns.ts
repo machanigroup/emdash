@@ -305,6 +305,7 @@ const PORTABLE_TABLE_LIST: PortableTableSpec[] = [
 			created_at: f("createdAt"),
 			kind: EXCLUDED,
 			edited_by: EXCLUDED,
+			published_at: EXCLUDED,
 		},
 	},
 	{

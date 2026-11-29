@@ -314,6 +314,8 @@ export const contentRevisionConditionBody = z
 
 export const revisionRestoreBody = z.object({
 	overrideLock: overrideLockFlag,
+	/** Publish the restored version straight away instead of leaving it as the draft. */
+	publish: z.boolean().optional(),
 });
 
 export const contentPublishBody = contentRevisionConditionBody

@@ -3,7 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import * as React from "react";
 
 import type { ContentItem, RevisionListItem, RevisionListResponse } from "../../lib/api";
-import { diffVersion, restoresNothing } from "../../lib/revision-diff/index.js";
+import { diffRevisions, diffVersion, restoresNothing } from "../../lib/revision-diff/index.js";
 import type { DiffFieldDescriptor, RevisionDiff } from "../../lib/revision-diff/types.js";
 import type { UserColor } from "../../lib/user-color.js";
 import { isolate } from "../../lib/utils.js";
@@ -23,6 +23,9 @@ import {
 import type { RevisionViewContextValue } from "./revision-view-context.js";
 
 export type RevisionStepDirection = "older" | "newer";
+
+/** What a shown version's changes are measured against. */
+export type RevisionCompareWith = "previous" | "current";
 
 /** The phone settings sheet, reported from inside `Sidebar.Provider`. */
 export interface RevisionViewSheet {
@@ -62,6 +65,12 @@ export interface RevisionView {
 	label: string;
 	isCurrent: boolean;
 	isPublished: boolean;
+	/** The viewed version went live once but is no longer the published one. */
+	wasPublished: boolean;
+	compareWith: RevisionCompareWith;
+	setCompareWith: (compareWith: RevisionCompareWith) => void;
+	/** The viewed version isn't the current one, so it can be compared with it. */
+	canCompareWithCurrent: boolean;
 	/** The viewed version holds the same content as the current one, so restoring it changes nothing. */
 	sameAsCurrent: boolean;
 	hasOlder: boolean;
@@ -172,6 +181,7 @@ export function useRevisionView({
 
 	const [viewingId, setViewingId] = React.useState<string | null>(null);
 	const [showChanges, setShowChangesState] = React.useState(true);
+	const [compareWith, setCompareWith] = React.useState<RevisionCompareWith>("previous");
 	const [listLimit, setListLimit] = React.useState(REVISION_LIST_LIMIT);
 	const [restorePending, setRestorePending] = React.useState(false);
 	const [rowToFocus, setRowToFocus] = React.useState<RevisionViewContextValue["rowToFocus"]>(null);
@@ -189,6 +199,7 @@ export function useRevisionView({
 	if (identity !== previousIdentity) {
 		setPreviousIdentity(identity);
 		setViewingId(null);
+		setCompareWith("previous");
 		setListLimit(REVISION_LIST_LIMIT);
 		setRestorePending(false);
 		setRowToFocus(null);
@@ -222,6 +233,7 @@ export function useRevisionView({
 		fields: UseRevisionViewOptions["fields"];
 		locale: string | null | undefined;
 		titleField: string | undefined;
+		base: RevisionListItem | null;
 		diff: RevisionDiff | null;
 		failed: boolean;
 	} | null>(null);
@@ -233,6 +245,12 @@ export function useRevisionView({
 	if (!isViewing) shownRef.current = null;
 	let shown = null;
 	const comparedRevision = comparable ? list?.items[index] : undefined;
+	const currentItem = list?.items.find((item) => item.id === currentRevisionId);
+	const canCompareWithCurrent =
+		comparedRevision !== undefined &&
+		currentItem !== undefined &&
+		comparedRevision.id !== currentItem.id;
+	const base = compareWith === "current" && canCompareWithCurrent ? currentItem : null;
 	if (list && comparedRevision) {
 		const cached = diffCacheRef.current;
 		if (
@@ -241,26 +259,32 @@ export function useRevisionView({
 			cached.index === index &&
 			cached.fields === fields &&
 			cached.locale === locale &&
-			cached.titleField === titleField
+			cached.titleField === titleField &&
+			cached.base === base
 		) {
 			shown = { revision: comparedRevision, diff: cached.diff, failed: cached.failed };
 		} else {
 			let diff: RevisionDiff | null = null;
 			let failed = false;
 			try {
-				diff = diffVersion({
-					revisions: list.items,
-					index,
-					total: list.total,
-					fields,
-					locale: locale ?? undefined,
-					titleField,
-				});
+				diff = base
+					? diffRevisions(base.data, comparedRevision.data, fields, {
+							locale: locale ?? undefined,
+							titleField,
+						})
+					: diffVersion({
+							revisions: list.items,
+							index,
+							total: list.total,
+							fields,
+							locale: locale ?? undefined,
+							titleField,
+						});
 			} catch (error) {
 				console.error("[revisions] Failed to compare versions:", error);
 				failed = true;
 			}
-			diffCacheRef.current = { list, index, fields, locale, titleField, diff, failed };
+			diffCacheRef.current = { list, index, fields, locale, titleField, base, diff, failed };
 			shown = { revision: comparedRevision, diff, failed };
 		}
 		shownRef.current = shown;
@@ -271,7 +295,6 @@ export function useRevisionView({
 	const revision = isViewing ? (shown?.revision ?? null) : null;
 	const diff = isViewing ? (shown?.diff ?? null) : null;
 	const diffFailed = isViewing && Boolean(shown?.failed);
-	const currentItem = list?.items.find((item) => item.id === currentRevisionId);
 	const sameAsCurrent =
 		revision !== null &&
 		revision.id !== currentRevisionId &&
@@ -651,6 +674,11 @@ export function useRevisionView({
 		label: revision ? t`Version from ${when}` : "",
 		isCurrent: revision !== null && revision.id === currentRevisionId,
 		isPublished: revision !== null && revision.id === liveRevisionId,
+		wasPublished:
+			revision !== null && revision.id !== liveRevisionId && Boolean(revision.publishedAt),
+		compareWith,
+		setCompareWith,
+		canCompareWithCurrent,
 		sameAsCurrent,
 		hasOlder,
 		hasNewer,

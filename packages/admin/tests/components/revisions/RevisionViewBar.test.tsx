@@ -38,6 +38,9 @@ function BarAt({
 	editedBy = null,
 	dirty = false,
 	onExit = vi.fn(),
+	canPublish = false,
+	wasPublished = false,
+	onCompareWithChange,
 }: {
 	width: number;
 	createdAt: string;
@@ -55,6 +58,11 @@ function BarAt({
 	/** The editor holds edits that restoring would replace. */
 	dirty?: boolean;
 	onExit?: () => void;
+	/** The user may publish the entry. */
+	canPublish?: boolean;
+	/** The version went live once but isn't the published one now. */
+	wasPublished?: boolean;
+	onCompareWithChange?: (compareWith: "previous" | "current") => void;
 }) {
 	const titleRef = React.useRef<HTMLHeadingElement>(null);
 	const dockRef = React.useRef<HTMLDivElement>(null);
@@ -76,6 +84,11 @@ function BarAt({
 				authorColor={userColor("u-maya")}
 				isCurrent={current}
 				isPublished={published}
+				wasPublished={wasPublished}
+				canPublish={canPublish}
+				compareWith="previous"
+				onCompareWithChange={onCompareWithChange}
+				canCompareWithCurrent={Boolean(onCompareWithChange)}
 				sameAsCurrent={statuses}
 				hasDraft
 				scheduled={false}
@@ -297,6 +310,83 @@ describe("RevisionViewBar", () => {
 				.toHaveFocus();
 		},
 	);
+
+	describe("restoring an earlier published version", () => {
+		afterEach(() => {
+			vi.unstubAllGlobals();
+		});
+
+		function stubRestore() {
+			const bodies: Array<string | null> = [];
+			vi.stubGlobal(
+				"fetch",
+				vi.fn(async (_input: RequestInfo | URL, init?: RequestInit) => {
+					bodies.push(typeof init?.body === "string" ? init.body : null);
+					return Response.json({ data: { item: { id: "post_1" } } });
+				}),
+			);
+			return bodies;
+		}
+
+		it("says the version was published before", async () => {
+			const screen = await renderBar(
+				<BarAt width={2000} createdAt={lastWednesdayEvening()} wasPublished />,
+			);
+			await expect.element(screen.getByText("Previously published")).toBeVisible();
+		});
+
+		it("publishes the restored version straight away when asked", async () => {
+			const bodies = stubRestore();
+			const screen = await renderBar(
+				<BarAt width={2000} createdAt={lastWednesdayEvening()} canPublish />,
+			);
+
+			await screen.getByRole("button", { name: "Restore", exact: true }).click();
+			const dialog = screen.getByRole("dialog", { name: "Restore this version?" });
+			await dialog.getByRole("checkbox").click();
+			await dialog.getByRole("button", { name: "Restore and publish" }).click();
+
+			await vi.waitFor(() => expect(bodies).toEqual([JSON.stringify({ publish: true })]));
+		});
+
+		it("restores to a draft unless publishing is chosen", async () => {
+			const bodies = stubRestore();
+			const screen = await renderBar(
+				<BarAt width={2000} createdAt={lastWednesdayEvening()} canPublish />,
+			);
+
+			await screen.getByRole("button", { name: "Restore", exact: true }).click();
+			await screen
+				.getByRole("dialog", { name: "Restore this version?" })
+				.getByRole("button", { name: "Restore", exact: true })
+				.click();
+
+			await vi.waitFor(() => expect(bodies).toEqual([null]));
+		});
+
+		it("doesn't offer publishing to someone who can't publish", async () => {
+			const screen = await renderBar(<BarAt width={2000} createdAt={lastWednesdayEvening()} />);
+
+			await screen.getByRole("button", { name: "Restore", exact: true }).click();
+			const dialog = screen.getByRole("dialog", { name: "Restore this version?" });
+			await expect.element(dialog).toBeVisible();
+			expect(dialog.getByRole("checkbox").elements()).toHaveLength(0);
+		});
+
+		it("switches the changes to a comparison with the current version", async () => {
+			const onCompareWithChange = vi.fn();
+			const screen = await renderBar(
+				<BarAt
+					width={2000}
+					createdAt={lastWednesdayEvening()}
+					onCompareWithChange={onCompareWithChange}
+				/>,
+			);
+
+			await screen.getByRole("switch", { name: "Compare with current" }).click();
+			expect(onCompareWithChange).toHaveBeenCalledWith("current");
+		});
+	});
 
 	describe("in a room", () => {
 		afterEach(() => {

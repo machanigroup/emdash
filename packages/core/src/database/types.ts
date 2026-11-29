@@ -13,6 +13,7 @@ export interface RevisionTable {
 	created_at: Generated<string>;
 	kind: Generated<string | null>; // 'autosave' | 'recovery'; NULL for a kept revision
 	edited_by: Generated<string | null>; // JSON array of user IDs, latest first; NULL = author alone
+	published_at: Generated<string | null>; // when the revision first went live; NULL = never published
 }
 
 export interface RevisionPruneQueueTable {
