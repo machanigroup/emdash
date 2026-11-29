@@ -116,6 +116,11 @@ export interface EmDashRequestContext {
 	/** The organization of `siteId`, when the request runs as a multi-site site. */
 	siteOrgId?: string;
 	/**
+	 * The content locales of `siteId` when the site uses fewer than the
+	 * deployment configures. Unset when it uses all of them.
+	 */
+	siteLocales?: string[];
+	/**
 	 * The multi-site control-plane database for this request. Connection-backed
 	 * adapters, such as Hyperdrive, must not reuse a connection opened by
 	 * another request, so multi-site code reads the control plane from here.

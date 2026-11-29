@@ -22,9 +22,11 @@ import {
 import { MediaRepository } from "../../database/repositories/media.js";
 import { OptionsRepository } from "../../database/repositories/options.js";
 import type { Database } from "../../database/types.js";
+import { getI18nConfig } from "../../i18n/config.js";
 import { MultiSiteError } from "../../multisite/errors.js";
-import { requireHostname } from "../../multisite/hosts.js";
+import { normalizeHostname } from "../../multisite/hosts.js";
 import { importSiteAccounts, type SiteAccountImport } from "../../multisite/identity.js";
+import { requireSiteLocales } from "../../multisite/locales.js";
 import {
 	cancelOrgInvite,
 	clearSiteRoleOverride,
@@ -82,8 +84,17 @@ export interface MultiSiteActor {
 
 type Failure = Extract<ApiResult<never>, { success: false }>;
 
-function fail(code: string, message: string, status?: number): Failure {
-	return { success: false, error: { code, message }, ...(status ? { status } : {}) };
+function fail(
+	code: string,
+	message: string,
+	status?: number,
+	details?: Record<string, unknown>,
+): Failure {
+	return {
+		success: false,
+		error: { code, message, ...(details ? { details } : {}) },
+		...(status ? { status } : {}),
+	};
 }
 
 function isDeploymentAdmin(actor: MultiSiteActor): boolean {
@@ -165,23 +176,39 @@ export interface SiteSwitcherItem {
 	logoUrl?: string | null;
 }
 
+/** The logo saved in a site's settings. `url` is null when its media has no public address. */
+export interface SiteLogo {
+	mediaId: string;
+	url: string | null;
+}
+
+/** The logo saved in a site's settings, or null when it has none, its media is gone, or the site isn't active. */
+export async function siteLogo(
+	ctx: MultiSiteHandlerContext,
+	siteId: string,
+	mediaUrls: (siteId: string) => Promise<SharedMediaUrl | null>,
+): Promise<SiteLogo | null> {
+	try {
+		const [siteDb, urlFor] = await Promise.all([ctx.siteDatabase(siteId), mediaUrls(siteId)]);
+		if (!siteDb) return null;
+		const logo = await new OptionsRepository(siteDb).get("site:logo");
+		if (typeof logo !== "object" || logo === null || !("mediaId" in logo)) return null;
+		if (typeof logo.mediaId !== "string") return null;
+		const media = await new MediaRepository(siteDb).findById(logo.mediaId);
+		if (!media) return null;
+		return { mediaId: media.id, url: urlFor ? urlFor(media.storageKey) : null };
+	} catch (error) {
+		console.error("[emdash:multisite] reading a site's logo failed:", error);
+		return null;
+	}
+}
+
 async function siteLogoUrl(
 	ctx: MultiSiteHandlerContext,
 	siteId: string,
 	mediaUrls: (siteId: string) => Promise<SharedMediaUrl | null>,
 ): Promise<string | null> {
-	try {
-		const [siteDb, urlFor] = await Promise.all([ctx.siteDatabase(siteId), mediaUrls(siteId)]);
-		if (!siteDb || !urlFor) return null;
-		const logo = await new OptionsRepository(siteDb).get("site:logo");
-		if (typeof logo !== "object" || logo === null || !("mediaId" in logo)) return null;
-		if (typeof logo.mediaId !== "string") return null;
-		const media = await new MediaRepository(siteDb).findById(logo.mediaId);
-		return media ? urlFor(media.storageKey) : null;
-	} catch (error) {
-		console.error("[emdash:multisite] reading a site's logo failed:", error);
-		return null;
-	}
+	return (await siteLogo(ctx, siteId, mediaUrls))?.url ?? null;
 }
 
 /**
@@ -288,7 +315,18 @@ export interface OrgDetail {
 	viewerRole: RoleLevel | null;
 	canManageMembers: boolean;
 	canManageSites: boolean;
-	sites: Array<SiteDetail & { url: string | null }>;
+	/**
+	 * The content locales the deployment configures, which a site can narrow
+	 * down. Null when it configures fewer than two.
+	 */
+	contentLocales: { defaultLocale: string; locales: string[] } | null;
+	sites: Array<
+		SiteDetail & {
+			url: string | null;
+			/** Present only when the caller resolves logos and the viewer can manage sites. */
+			logo?: SiteLogo | null;
+		}
+	>;
 	members: Array<{
 		userId: string;
 		email: string | null;
@@ -303,6 +341,7 @@ export async function handleGetOrg(
 	ctx: MultiSiteHandlerContext,
 	actor: MultiSiteActor,
 	orgId: string,
+	mediaUrls?: (siteId: string) => Promise<SharedMediaUrl | null>,
 ): Promise<ApiResult<OrgDetail>> {
 	try {
 		const denied = await checkOrgPermission(ctx, actor, orgId, "orgs:read");
@@ -331,14 +370,32 @@ export async function handleGetOrg(
 						.execute()
 				: [];
 		const byId = new Map(accounts.map((account) => [account.id, account]));
+		const canManageSites = hasPermission(actor, "sites:manage");
+		const logos =
+			canManageSites && mediaUrls
+				? await Promise.all(
+						sites.map((site) =>
+							site.status === "active" ? siteLogo(ctx, site.id, mediaUrls) : Promise.resolve(null),
+						),
+					)
+				: null;
+		const i18n = getI18nConfig();
 		return {
 			success: true,
 			data: {
 				...org,
 				viewerRole,
 				canManageMembers,
-				canManageSites: hasPermission(actor, "sites:manage"),
-				sites: sites.map((site) => ({ ...site, url: siteUrl(ctx, site.primaryHostname) })),
+				canManageSites,
+				contentLocales:
+					i18n && i18n.locales.length > 1
+						? { defaultLocale: i18n.defaultLocale, locales: [...i18n.locales] }
+						: null,
+				sites: sites.map((site, index) => ({
+					...site,
+					url: siteUrl(ctx, site.primaryHostname),
+					...(logos ? { logo: logos[index] ?? null } : {}),
+				})),
 				members: members.map((member) => ({
 					...member,
 					email: byId.get(member.userId)?.email ?? null,
@@ -368,23 +425,47 @@ export async function handleRenameOrg(
 	}
 }
 
+/**
+ * Refuses hostnames that `normalizeHostname` rejects, that another site
+ * already answers on, or that name the admin host. Every offending hostname
+ * is listed in the failure's details: `invalid`, or `conflicts` with the
+ * name of the site that has each one.
+ */
 async function hostnameConflict(
 	ctx: MultiSiteHandlerContext,
 	hostnames: string[],
 	siteId: string | null,
 ): Promise<Failure | null> {
-	const normalized = hostnames.map(requireHostname);
-	const taken = await ctx.controlPlane
-		.selectFrom("_emdash_site_hosts")
-		.select(["hostname", "site_id"])
-		.where("hostname", "in", normalized)
-		.execute();
-	const conflict = taken.find((row) => row.site_id !== siteId);
-	if (conflict) {
-		return fail("HOSTNAME_TAKEN", `Another site already uses ${conflict.hostname}`, 409);
+	const invalid = hostnames.filter((hostname) => normalizeHostname(hostname) === null);
+	if (invalid.length > 0) {
+		return fail("VALIDATION_ERROR", `Not a valid hostname: ${invalid.join(", ")}`, 400, {
+			invalid,
+		});
 	}
-	if (ctx.config.adminUrl && normalized.includes(new URL(ctx.config.adminUrl).hostname)) {
-		return fail("HOSTNAME_TAKEN", "The admin host can't also serve a site", 409);
+	const normalized = [
+		...new Set(hostnames.map((hostname) => normalizeHostname(hostname) ?? hostname)),
+	];
+	if (normalized.length === 0) return null;
+	const adminHostname = ctx.config.adminUrl ? new URL(ctx.config.adminUrl).hostname : null;
+	if (adminHostname && normalized.includes(adminHostname)) {
+		return fail("HOSTNAME_TAKEN", "The admin host can't also serve a site", 409, {
+			conflicts: [{ hostname: adminHostname, siteId: null, siteName: null }],
+		});
+	}
+	const taken = await ctx.controlPlane
+		.selectFrom("_emdash_site_hosts as h")
+		.innerJoin("_emdash_sites as s", "s.id", "h.site_id")
+		.select(["h.hostname", "h.site_id", "s.name"])
+		.where("h.hostname", "in", normalized)
+		.execute();
+	const conflicts = taken
+		.filter((row) => row.site_id !== siteId)
+		.map((row) => ({ hostname: row.hostname, siteId: row.site_id, siteName: row.name }));
+	if (conflicts.length > 0) {
+		const list = conflicts.map((conflict) => `${conflict.hostname} (${conflict.siteName})`);
+		return fail("HOSTNAME_TAKEN", `Another site already uses ${list.join(", ")}`, 409, {
+			conflicts,
+		});
 	}
 	return null;
 }
@@ -436,7 +517,12 @@ export async function handleUpdateSite(
 	ctx: MultiSiteHandlerContext,
 	actor: MultiSiteActor,
 	siteId: string,
-	input: { name?: string; status?: "active" | "disabled"; hostnames?: string[] },
+	input: {
+		name?: string;
+		status?: "active" | "disabled";
+		hostnames?: string[];
+		locales?: string[] | null;
+	},
 ): Promise<ApiResult<{ id: string }>> {
 	const denied = requireDeploymentPermission(actor, "sites:manage");
 	if (denied) return denied;
@@ -445,7 +531,16 @@ export async function handleUpdateSite(
 			const conflict = await hostnameConflict(ctx, input.hostnames, siteId);
 			if (conflict) return conflict;
 		}
-		await updateSite(ctx.controlPlane, siteId, input);
+		let locales = input.locales;
+		if (locales) {
+			const i18n = getI18nConfig();
+			locales = requireSiteLocales(locales, i18n);
+			if (i18n && locales.length === i18n.locales.length) locales = null;
+		}
+		await updateSite(ctx.controlPlane, siteId, {
+			...input,
+			...(locales !== undefined ? { locales } : {}),
+		});
 		ctx.invalidateHosts();
 		return { success: true, data: { id: siteId } };
 	} catch (error) {

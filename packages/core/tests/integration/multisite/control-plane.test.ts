@@ -98,6 +98,7 @@ describeEachDialect("multi-site control plane", (dialect) => {
 				primaryHostname: "brand-a.com",
 				databaseRef: "DB_BRAND_A",
 				storageRef: "MEDIA_BRAND_A",
+				locales: null,
 			});
 			expect((await resolver.resolve("www.brand-a.com"))?.primaryHostname).toBe("brand-a.com");
 			expect((await resolver.resolve("www.brand-a.com"))?.siteId).toBe(brandA.id);

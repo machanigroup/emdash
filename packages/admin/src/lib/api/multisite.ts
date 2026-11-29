@@ -40,6 +40,16 @@ export interface OrganizationSite {
 	hostnames: string[];
 	primaryHostname: string | null;
 	url: string | null;
+	/** The site's content locales, or null when it uses every locale the deployment configures. */
+	locales?: string[] | null;
+	/** The logo saved in the site's settings; present only for people who can manage sites. */
+	logo?: SiteLogo | null;
+}
+
+export interface SiteLogo {
+	mediaId: string;
+	/** Absolute URL of the image, or null when the site's media has no public address. */
+	url: string | null;
 }
 
 export interface OrganizationMember {
@@ -63,6 +73,8 @@ export interface OrganizationDetail {
 	viewerRole: number | null;
 	canManageMembers: boolean;
 	canManageSites: boolean;
+	/** The content locales sites can choose from; null or absent when the deployment has one. */
+	contentLocales?: { defaultLocale: string; locales: string[] } | null;
 	sites: OrganizationSite[];
 	members: OrganizationMember[];
 	invites: OrganizationInvite[];
@@ -79,7 +91,10 @@ export interface CreateSiteInput {
 export interface UpdateSiteInput {
 	name?: string;
 	status?: "active" | "disabled";
+	/** Every hostname of the site; the first is its primary one. */
 	hostnames?: string[];
+	/** The site's content locales, or null for every locale the deployment configures. */
+	locales?: string[] | null;
 }
 
 function json(method: string, body?: unknown): RequestInit {
@@ -149,6 +164,37 @@ export async function updateSite(siteId: string, input: UpdateSiteInput): Promis
 		json("PATCH", input),
 	);
 	await parseApiResponse(response, i18n._(msg`Failed to update site`));
+}
+
+/** Sets the site's logo to an image in its media library, or removes it with `null`. */
+export async function setSiteLogo(
+	siteId: string,
+	mediaId: string | null,
+): Promise<SiteLogo | null> {
+	const response = await apiFetch(
+		`${BASE}/sites/${encodeURIComponent(siteId)}/logo`,
+		json("PUT", { mediaId }),
+	);
+	const data = await parseApiResponse<{ logo: SiteLogo | null }>(
+		response,
+		i18n._(msg`Failed to change the logo`),
+	);
+	return data.logo;
+}
+
+/** Adds an image to the site's media library and makes it the site's logo. */
+export async function uploadSiteLogo(siteId: string, file: File): Promise<SiteLogo | null> {
+	const body = new FormData();
+	body.append("file", file);
+	const response = await apiFetch(`${BASE}/sites/${encodeURIComponent(siteId)}/logo`, {
+		method: "POST",
+		body,
+	});
+	const data = await parseApiResponse<{ logo: SiteLogo | null }>(
+		response,
+		i18n._(msg`Failed to upload the logo`),
+	);
+	return data.logo;
 }
 
 export async function addMember(

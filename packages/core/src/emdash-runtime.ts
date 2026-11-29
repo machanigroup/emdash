@@ -94,6 +94,7 @@ import type {
 import type { ImageValue } from "./fields/types.js";
 import { getI18nConfig, resolveContentCreateLocale } from "./i18n/config.js";
 import { repairLocaleCasing } from "./i18n/repair-locale-casing.js";
+import { getSiteI18nConfig, narrowI18nConfig } from "./i18n/site.js";
 import { warnAboutUnconfiguredTaxonomyLocales } from "./i18n/taxonomy-locale-diagnostic.js";
 import { safeJsonSchemaToZod } from "./mcp/json-schema.js";
 import { pluginToolName } from "./mcp/plugin-tool-name.js";
@@ -4246,7 +4247,10 @@ export class EmDashRuntime {
 		const authModeValue = authMode.type === "external" ? authMode.providerType : "passkey";
 
 		// Include i18n config if enabled (read from virtual module to avoid SSR module singleton mismatch)
-		const i18nConfig = virtualConfig?.i18n ?? getI18nConfig();
+		const i18nConfig = narrowI18nConfig(
+			virtualConfig?.i18n ?? getI18nConfig(),
+			getRequestContext()?.siteLocales,
+		);
 		const i18n =
 			i18nConfig && i18nConfig.locales && i18nConfig.locales.length > 1
 				? {
@@ -4478,7 +4482,7 @@ export class EmDashRuntime {
 		const actor = body.actor ? { ...body.actor } : undefined;
 		let locale: string;
 		try {
-			locale = resolveContentCreateLocale(body.locale);
+			locale = resolveContentCreateLocale(body.locale, getSiteI18nConfig());
 		} catch (error) {
 			return {
 				success: false as const,

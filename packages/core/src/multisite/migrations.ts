@@ -3,6 +3,7 @@ import { type Migration, type MigrationProvider, Migrator } from "kysely/migrati
 
 import * as m001 from "./migrations/001_organizations.js";
 import * as m002 from "./migrations/002_site_handoffs.js";
+import * as m003 from "./migrations/003_site_locales.js";
 import type { ControlPlaneDatabase } from "./types.js";
 
 /**
@@ -16,6 +17,7 @@ const CONTROL_PLANE_MIGRATION_LOCK_TABLE = "_emdash_control_migrations_lock";
 const MIGRATIONS: Record<string, Migration> = {
 	"001_organizations": m001,
 	"002_site_handoffs": m002,
+	"003_site_locales": m003,
 };
 
 class ControlPlaneMigrationProvider implements MigrationProvider {

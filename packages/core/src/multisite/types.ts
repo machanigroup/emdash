@@ -18,6 +18,8 @@ export interface SiteTable {
 	database_ref: string;
 	storage_ref: string | null;
 	status: SiteStatus;
+	/** JSON array of the site's content locales, or null to use every locale the deployment configures. */
+	locales: string | null;
 	created_at: Generated<string>;
 	updated_at: Generated<string>;
 }

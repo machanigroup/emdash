@@ -25,8 +25,11 @@ export const siteUpdateBody = z
 		name: name.optional(),
 		status: z.enum(["active", "disabled"]).optional(),
 		hostnames: z.array(hostname).max(20).optional(),
+		locales: z.array(z.string().trim().min(1).max(35)).min(1).max(100).nullable().optional(),
 	})
 	.refine((body) => Object.keys(body).length > 0, "Nothing to update");
+
+export const siteLogoBody = z.object({ mediaId: z.string().min(1).max(100).nullable() });
 
 export const orgMemberAddBody = z.object({ email: z.email(), role });
 

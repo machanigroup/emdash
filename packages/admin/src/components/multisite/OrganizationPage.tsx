@@ -30,6 +30,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import * as React from "react";
 
 import {
+	ApiResponseError,
 	addMember,
 	cancelInvite,
 	createSite,
@@ -53,6 +54,12 @@ import { DialogError, getMutationError } from "../DialogError.js";
 import { SettingRow, SettingsFrame, SettingsSection } from "../settings/SettingsLayout.js";
 import { useRolesConfig } from "../users/useRolesConfig.js";
 import { gmailComposeUrl, mailtoUrl, parseEmailList, type InviteResult } from "./invite-email.js";
+import {
+	HostnamesField,
+	SiteLanguagesField,
+	SiteLogoField,
+	type HostnameConflict,
+} from "./SiteSettingsFields.js";
 import { slugFromName } from "./slug.js";
 
 const ORG_ROLE_VALUE = "org";
@@ -63,6 +70,20 @@ function parseHostnames(text: string): string[] {
 		.split(HOSTNAME_SEPARATORS)
 		.map((hostname) => hostname.trim().toLowerCase())
 		.filter(Boolean);
+}
+
+/** The hostnames a refused site save reported as taken. */
+function hostnameConflicts(error: unknown): HostnameConflict[] {
+	if (!(error instanceof ApiResponseError) || error.code !== "HOSTNAME_TAKEN") return [];
+	const conflicts = error.details?.conflicts;
+	if (!Array.isArray(conflicts)) return [];
+	return conflicts.flatMap((conflict: unknown) => {
+		if (typeof conflict !== "object" || conflict === null) return [];
+		const hostname: unknown = Reflect.get(conflict, "hostname");
+		const siteName: unknown = Reflect.get(conflict, "siteName");
+		if (typeof hostname !== "string") return [];
+		return [{ hostname, siteName: typeof siteName === "string" ? siteName : null }];
+	});
 }
 
 function useOrgQueryKey(orgId: string) {
@@ -454,7 +475,8 @@ function EditSiteDialog({
 	const queryClient = useQueryClient();
 	const formId = React.useId();
 	const [name, setName] = React.useState("");
-	const [hostnames, setHostnames] = React.useState("");
+	const [hostnames, setHostnames] = React.useState<string[]>([]);
+	const [locales, setLocales] = React.useState<string[] | null>(null);
 	const [active, setActive] = React.useState(true);
 	const toastManager = useKumoToastManager();
 	const importMutation = useMutation({
@@ -477,8 +499,9 @@ function EditSiteDialog({
 			if (!site) return Promise.resolve();
 			return updateSite(site.id, {
 				name: name.trim(),
-				hostnames: parseHostnames(hostnames),
+				hostnames,
 				status: active ? "active" : "disabled",
+				...(org.contentLocales ? { locales } : {}),
 			});
 		},
 		onSuccess: () => {
@@ -489,7 +512,8 @@ function EditSiteDialog({
 	React.useEffect(() => {
 		if (!site) return;
 		setName(site.name);
-		setHostnames(site.hostnames.join("\n"));
+		setHostnames(site.hostnames);
+		setLocales(site.locales ?? null);
 		setActive(site.status === "active");
 		mutation.reset();
 		importMutation.reset();
@@ -520,14 +544,19 @@ function EditSiteDialog({
 							required
 							onChange={(e) => setName(e.target.value)}
 						/>
-						<InputArea
-							dir="ltr"
-							label={t`Hostnames`}
-							description={t`One per line. The first is the site's main address.`}
+						{site?.status === "active" && <SiteLogoField site={site} />}
+						<HostnamesField
 							value={hostnames}
-							rows={3}
-							onChange={(event) => setHostnames(event.target.value)}
+							onChange={setHostnames}
+							conflicts={hostnameConflicts(mutation.error)}
 						/>
+						{org.contentLocales && (
+							<SiteLanguagesField
+								contentLocales={org.contentLocales}
+								value={locales}
+								onChange={setLocales}
+							/>
+						)}
 						<Switch label={t`Site is online`} checked={active} onCheckedChange={setActive} />
 						{!active && (
 							<p className="text-sm text-kumo-subtle">
