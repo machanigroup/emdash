@@ -227,6 +227,7 @@ const PORTABLE_TABLE_LIST: PortableTableSpec[] = [
 			focal_x: f("focalX", "real"),
 			focal_y: f("focalY", "real"),
 			alt: f("alt"),
+			decorative: EXCLUDED,
 			caption: f("caption"),
 			storage_key: TARGET_LOCAL,
 			content_hash: DERIVED,

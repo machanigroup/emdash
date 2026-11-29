@@ -28,6 +28,10 @@ export function isValidFocalPointUpdate(input: FocalPointUpdate): boolean {
 	return normalizeFocalPoint(input.focalX, input.focalY) !== null;
 }
 
+/**
+ * A CSS `object-position` value for an image value's focal point, such as
+ * `"40% 25%"`, or undefined when the image has none.
+ */
 export function focalPointToObjectPosition(focalX: unknown, focalY: unknown): string | undefined {
 	const point = normalizeFocalPoint(focalX, focalY);
 	if (!point) return undefined;

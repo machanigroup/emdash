@@ -37,6 +37,9 @@ export const mediaListQuery = cursorPaginationQuery
 		includeUsage: z.literal("1").optional().meta({
 			description: "Include a coverage-aware usage summary on each media item",
 		}),
+		missingAlt: z.literal("1").optional().meta({
+			description: "Only images that have no alt text and are not marked decorative",
+		}),
 	})
 	.refine(({ cursor, page }) => cursor === undefined || page === undefined, {
 		message: "cursor and page cannot be used together",
@@ -68,6 +71,10 @@ export const mediaGetQuery = z
 export const mediaUpdateBody = z
 	.object({
 		alt: z.string().optional(),
+		decorative: z.boolean().optional().meta({
+			description:
+				"Mark the image decorative, which clears its alt text, or unmark it. Setting non-empty alt text also unmarks it.",
+		}),
 		caption: z.string().optional(),
 		width: z.number().int().positive().optional(),
 		height: z.number().int().positive().optional(),
@@ -303,6 +310,7 @@ export const mediaItemSchema = z
 		focalX: z.number().nullable(),
 		focalY: z.number().nullable(),
 		alt: z.string().nullable(),
+		decorative: z.boolean().optional(),
 		caption: z.string().nullable(),
 		storageKey: z.string(),
 		status: mediaStatusSchema,

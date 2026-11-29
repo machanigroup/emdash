@@ -114,6 +114,8 @@ export interface MediaItem {
 	/** LQIP dominant-color placeholder, as a CSS color (images only) */
 	dominantColor?: string;
 	alt?: string;
+	/** True when the image is decorative: its empty alt text is deliberate. */
+	decorative?: boolean;
 	caption?: string;
 	createdAt: string;
 	status?: "pending" | "ready" | "failed";
@@ -154,6 +156,8 @@ export async function fetchMediaList(options?: {
 	folderId?: string | null;
 	/** Case-insensitive filename substring search (also matches extensions). */
 	search?: string;
+	/** Only images that have no alt text and are not marked decorative. */
+	missingAlt?: boolean;
 }): Promise<MediaListResult> {
 	const params = new URLSearchParams();
 	if (options?.cursor) params.set("cursor", options.cursor);
@@ -174,6 +178,7 @@ export async function fetchMediaList(options?: {
 		const q = normalizeMediaSearch(options.search);
 		if (q) params.set("q", q);
 	}
+	if (options?.missingAlt) params.set("missingAlt", "1");
 
 	const url = `${API_BASE}/media${params.toString() ? `?${params}` : ""}`;
 	const response = await apiFetch(url);
@@ -790,6 +795,7 @@ export async function deleteMedia(id: string): Promise<void> {
  */
 export interface MediaUpdateInput {
 	alt?: string;
+	decorative?: boolean;
 	caption?: string;
 	width?: number;
 	height?: number;

@@ -6067,6 +6067,7 @@ export class EmDashRuntime {
 		mimeType?: string | readonly string[];
 		q?: string;
 		folderId?: string | null;
+		missingAlt?: boolean;
 	}) {
 		return handleMediaList(this.db, params);
 	}
@@ -6186,6 +6187,7 @@ export class EmDashRuntime {
 		id: string,
 		input: {
 			alt?: string;
+			decorative?: boolean;
 			caption?: string;
 			width?: number;
 			height?: number;

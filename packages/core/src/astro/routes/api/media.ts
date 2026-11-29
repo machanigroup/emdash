@@ -74,6 +74,7 @@ export const GET: APIRoute = async ({ request, locals }) => {
 		mimeType: query.mimeType,
 		q: query.q,
 		folderId: query.folderId === "unfiled" ? null : query.folderId,
+		missingAlt: query.missingAlt === "1",
 	});
 
 	if (!result.success) {

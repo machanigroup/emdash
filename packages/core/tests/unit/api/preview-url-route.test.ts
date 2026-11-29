@@ -92,7 +92,12 @@ describe("preview-url route — respects collection url_pattern", () => {
 		});
 	}
 
-	const call = async (collection: string, id: string, body: Record<string, unknown> = {}) => {
+	const call = async (
+		collection: string,
+		id: string,
+		body: Record<string, unknown> = {},
+		config?: Partial<EmDashConfig>,
+	) => {
 		const request = new Request(
 			`http://localhost/_emdash/api/content/${collection}/${id}/preview-url`,
 			{
@@ -107,6 +112,7 @@ describe("preview-url route — respects collection url_pattern", () => {
 			locals: {
 				emdash: {
 					db,
+					config,
 					handleContentGet: runtime.handleContentGet.bind(runtime),
 				},
 				user: { id: "u1", role: Role.ADMIN },
@@ -141,6 +147,54 @@ describe("preview-url route — respects collection url_pattern", () => {
 		expect(url.startsWith("/blog/hello-world?_preview=")).toBe(true);
 		// The generic collection/id fallback must NOT leak through.
 		expect(url.startsWith("/post/")).toBe(false);
+	});
+
+	it("keeps the trailing slash of a url_pattern that ends in one", async () => {
+		await new SchemaRegistry(db).updateCollection("post", { urlPattern: "/blog/{slug}/" });
+		const created = await handleContentCreate(db, "post", {
+			data: { title: "Hello World" },
+		});
+
+		const response = await call("post", created.data!.item.id);
+		expect(response.status).toBe(200);
+		const { url } = (await response.json()).data as { url: string };
+
+		expect(url.startsWith("/blog/hello-world/?_preview=")).toBe(true);
+	});
+
+	it("puts the link on the site's primary hostname in multi-site mode", async () => {
+		await new SchemaRegistry(db).updateCollection("post", { urlPattern: "/blog/{slug}/" });
+		const created = await handleContentCreate(db, "post", {
+			data: { title: "Hello World" },
+		});
+		const id = created.data!.item.id;
+		const multiSite = {
+			multiSite: { databases: {}, storages: {} } as unknown as EmDashConfig["multiSite"],
+			siteUrl: "https://www.example.com",
+		};
+
+		const patterned = await call("post", id, {}, multiSite);
+		const { url } = (await patterned.json()).data as { url: string };
+		const resolved = new URL(url);
+		expect(resolved.origin).toBe("https://www.example.com");
+		expect(resolved.pathname).toBe("/blog/hello-world/");
+		const { previewSecret } = await resolveSecretsCached(db);
+		expect((await verifyPreviewToken({ url: resolved, secret: previewSecret })).valid).toBe(true);
+
+		const fallback = await call("post", id, { pathPattern: "/custom/{id}" }, multiSite);
+		const { url: fallbackUrl } = (await fallback.json()).data as { url: string };
+		expect(fallbackUrl.startsWith(`https://www.example.com/custom/${id}?_preview=`)).toBe(true);
+	});
+
+	it("keeps the link relative outside multi-site mode", async () => {
+		const created = await handleContentCreate(db, "post", {
+			data: { title: "Single Site" },
+		});
+		const id = created.data!.item.id;
+
+		const response = await call("post", id, {}, { siteUrl: "https://www.example.com" });
+		const { url } = (await response.json()).data as { url: string };
+		expect(url.startsWith(`/post/${id}?_preview=`)).toBe(true);
 	});
 
 	it("falls back to /{collection}/{id} when no url_pattern is configured", async () => {
