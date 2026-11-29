@@ -1,0 +1,309 @@
+/**
+ * Who changed what on every site of a multi-site deployment, from each site's
+ * audit log, for Deployment Admins.
+ */
+
+import { Banner, Button, Input, LinkButton, Loader, Select } from "@cloudflare/kumo";
+import type { MessageDescriptor } from "@lingui/core";
+import { msg } from "@lingui/core/macro";
+import { useLingui } from "@lingui/react/macro";
+import { DownloadSimple } from "@phosphor-icons/react";
+import { useInfiniteQuery, useQuery } from "@tanstack/react-query";
+import * as React from "react";
+
+import { fetchOrganizations, fetchSwitcherSites } from "../../lib/api";
+import {
+	auditCsvUrl,
+	fetchAuditHistory,
+	type AuditEntry,
+	type AuditFilters,
+} from "../../lib/api/multisite-ops.js";
+import { formatDate } from "../../lib/utils.js";
+import { DataTable } from "../DataTable.js";
+import { getMutationError } from "../DialogError.js";
+
+const ANY = "__any";
+
+const ACTION_LABELS: Record<string, MessageDescriptor> = {
+	create: msg`Created`,
+	update: msg`Updated`,
+	delete: msg`Deleted`,
+	publish: msg`Published`,
+	unpublish: msg`Unpublished`,
+	schedule: msg`Scheduled`,
+	unschedule: msg`Unscheduled`,
+	restore: msg`Restored`,
+	"media:upload": msg`Uploaded media`,
+	"media:delete": msg`Deleted media`,
+};
+
+/** The start of a local calendar day as an ISO datetime, or undefined for an empty input. */
+export function dayStart(value: string): string | undefined {
+	if (!value) return undefined;
+	const date = new Date(`${value}T00:00:00`);
+	return Number.isNaN(date.getTime()) ? undefined : date.toISOString();
+}
+
+/** The start of the day after a local calendar day, so the day itself is included. */
+export function dayEnd(value: string): string | undefined {
+	const start = dayStart(value);
+	if (!start) return undefined;
+	const date = new Date(start);
+	date.setDate(date.getDate() + 1);
+	return date.toISOString();
+}
+
+export function AuditHistoryTable({
+	items,
+	onSelectUser,
+}: {
+	items: AuditEntry[];
+	onSelectUser?: (userId: string) => void;
+}) {
+	const { t, i18n } = useLingui();
+	return (
+		<DataTable>
+			<thead>
+				<tr>
+					<th scope="col">{t`When`}</th>
+					<th scope="col">{t`Site`}</th>
+					<th scope="col">{t`Who`}</th>
+					<th scope="col">{t`Action`}</th>
+					<th scope="col">{t`Collection`}</th>
+					<th scope="col">{t`Entry`}</th>
+				</tr>
+			</thead>
+			<tbody>
+				{items.map((entry) => {
+					const label = ACTION_LABELS[entry.action];
+					return (
+						<tr key={entry.key}>
+							<td className="text-sm whitespace-nowrap tabular-nums">
+								<time dateTime={entry.timestamp}>
+									<bdi>
+										{formatDate(entry.timestamp, i18n.locale, {
+											dateStyle: "medium",
+											timeStyle: "short",
+										})}
+									</bdi>
+								</time>
+							</td>
+							<td className="text-sm">
+								<span className="block leading-5">{entry.siteName}</span>
+								<span className="block text-xs leading-5 text-kumo-subtle">{entry.orgName}</span>
+							</td>
+							<td className="text-sm">
+								{entry.userId && onSelectUser ? (
+									<button
+										type="button"
+										className="text-start hover:text-kumo-link hover:underline"
+										onClick={() => onSelectUser(entry.userId!)}
+									>
+										{entry.userName ?? entry.userId}
+									</button>
+								) : entry.userId ? (
+									(entry.userName ?? entry.userId)
+								) : (
+									<span className="text-kumo-subtle">{t`System`}</span>
+								)}
+							</td>
+							<td className="text-sm">{label ? t(label) : entry.action}</td>
+							<td className="text-sm">
+								{entry.collection ? <bdi dir="ltr">{entry.collection}</bdi> : "—"}
+							</td>
+							<td className="text-sm wrap-anywhere">{entry.title ?? entry.resourceId}</td>
+						</tr>
+					);
+				})}
+			</tbody>
+		</DataTable>
+	);
+}
+
+export function AuditHistoryPage() {
+	const { t } = useLingui();
+	const [orgId, setOrgId] = React.useState(ANY);
+	const [siteId, setSiteId] = React.useState(ANY);
+	const [userId, setUserId] = React.useState(ANY);
+	const [action, setAction] = React.useState(ANY);
+	const [collection, setCollection] = React.useState("");
+	const [from, setFrom] = React.useState("");
+	const [to, setTo] = React.useState("");
+	const [users, setUsers] = React.useState<Map<string, string>>(() => new Map());
+
+	const orgsQuery = useQuery({ queryKey: ["multisite", "orgs"], queryFn: fetchOrganizations });
+	const sitesQuery = useQuery({
+		queryKey: ["multisite", "switcher-sites"],
+		queryFn: fetchSwitcherSites,
+	});
+	const sites = (sitesQuery.data ?? []).filter((site) => orgId === ANY || site.orgId === orgId);
+
+	const filters: AuditFilters = {
+		orgId: orgId === ANY ? undefined : orgId,
+		siteId: siteId === ANY ? undefined : siteId,
+		userId: userId === ANY ? undefined : userId,
+		action: action === ANY ? undefined : action,
+		collection: collection.trim() || undefined,
+		from: dayStart(from),
+		to: dayEnd(to),
+	};
+
+	const historyQuery = useInfiniteQuery({
+		queryKey: ["multisite", "audit", filters],
+		queryFn: ({ pageParam }) => fetchAuditHistory(filters, pageParam),
+		initialPageParam: undefined as string | undefined,
+		getNextPageParam: (page) => page.nextCursor,
+	});
+	const items = historyQuery.data?.pages.flatMap((page) => page.items) ?? [];
+
+	React.useEffect(() => {
+		setUsers((known) => {
+			let changed = false;
+			const next = new Map(known);
+			for (const entry of items) {
+				if (entry.userId && !next.has(entry.userId)) {
+					next.set(entry.userId, entry.userName ?? entry.userId);
+					changed = true;
+				}
+			}
+			return changed ? next : known;
+		});
+	}, [items]);
+
+	const orgItems = {
+		[ANY]: t`All organizations`,
+		...Object.fromEntries((orgsQuery.data?.items ?? []).map((org) => [org.id, org.name])),
+	};
+	const siteItems = {
+		[ANY]: t`All sites`,
+		...Object.fromEntries(sites.map((site) => [site.id, site.name])),
+	};
+	const userItems = { [ANY]: t`Anyone`, ...Object.fromEntries(users) };
+	const actionItems = {
+		[ANY]: t`Any action`,
+		...Object.fromEntries(Object.entries(ACTION_LABELS).map(([key, label]) => [key, t(label)])),
+	};
+
+	return (
+		<div className="space-y-6 pb-6">
+			<div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+				<div>
+					<h1 className="text-2xl font-semibold leading-tight text-balance">{t`Audit history`}</h1>
+					<p className="mt-1.5 max-w-2xl text-sm leading-5 text-pretty text-kumo-subtle">
+						{t`Who changed what on every site, from each site's audit log. Sites without the Audit Log plugin have no entries.`}
+					</p>
+				</div>
+				<LinkButton href={auditCsvUrl(filters)} variant="secondary" icon={<DownloadSimple />}>
+					{t`Download CSV`}
+				</LinkButton>
+			</div>
+
+			<div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+				<Select
+					label={t`Organization`}
+					value={orgId}
+					items={orgItems}
+					onValueChange={(value) => {
+						setOrgId(value === null ? ANY : String(value));
+						setSiteId(ANY);
+					}}
+				>
+					{Object.entries(orgItems).map(([value, label]) => (
+						<Select.Option key={value} value={value}>
+							{label}
+						</Select.Option>
+					))}
+				</Select>
+				<Select
+					label={t`Site`}
+					value={siteId}
+					items={siteItems}
+					onValueChange={(value) => setSiteId(value === null ? ANY : String(value))}
+				>
+					{Object.entries(siteItems).map(([value, label]) => (
+						<Select.Option key={value} value={value}>
+							{label}
+						</Select.Option>
+					))}
+				</Select>
+				<Select
+					label={t`User`}
+					value={userId}
+					items={userItems}
+					onValueChange={(value) => setUserId(value === null ? ANY : String(value))}
+				>
+					{Object.entries(userItems).map(([value, label]) => (
+						<Select.Option key={value} value={value}>
+							{label}
+						</Select.Option>
+					))}
+				</Select>
+				<Select
+					label={t`Action`}
+					value={action}
+					items={actionItems}
+					onValueChange={(value) => setAction(value === null ? ANY : String(value))}
+				>
+					{Object.entries(actionItems).map(([value, label]) => (
+						<Select.Option key={value} value={value}>
+							{label}
+						</Select.Option>
+					))}
+				</Select>
+				<Input
+					dir="ltr"
+					label={t`Collection`}
+					placeholder={t`For example, posts`}
+					value={collection}
+					onChange={(event) => setCollection(event.target.value)}
+				/>
+				<Input
+					type="date"
+					label={t`From`}
+					value={from}
+					onChange={(event) => setFrom(event.target.value)}
+				/>
+				<Input
+					type="date"
+					label={t`To`}
+					value={to}
+					onChange={(event) => setTo(event.target.value)}
+				/>
+			</div>
+
+			{historyQuery.isLoading ? (
+				<div role="status" className="flex items-center gap-2 text-sm text-kumo-subtle">
+					<Loader size="sm" />
+					<span>{t`Loading...`}</span>
+				</div>
+			) : historyQuery.error ? (
+				<Banner
+					variant="error"
+					role="alert"
+					title={t`Failed to load audit history`}
+					description={getMutationError(historyQuery.error) ?? undefined}
+				/>
+			) : items.length === 0 ? (
+				<p className="text-sm text-kumo-subtle">{t`No changes match these filters.`}</p>
+			) : (
+				<>
+					<AuditHistoryTable items={items} onSelectUser={setUserId} />
+					{historyQuery.hasNextPage ? (
+						<div className="flex justify-center">
+							<Button
+								variant="secondary"
+								disabled={historyQuery.isFetchingNextPage}
+								icon={historyQuery.isFetchingNextPage ? <Loader size="sm" /> : undefined}
+								onClick={() => void historyQuery.fetchNextPage()}
+							>
+								{t`Load more`}
+							</Button>
+						</div>
+					) : null}
+				</>
+			)}
+		</div>
+	);
+}
+
+export default AuditHistoryPage;

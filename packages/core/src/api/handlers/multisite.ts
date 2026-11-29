@@ -241,12 +241,19 @@ export async function handleListMySites(
 export async function handleListOrgs(
 	ctx: MultiSiteHandlerContext,
 	actor: MultiSiteActor,
-): Promise<ApiResult<{ items: OrganizationSummary[]; canCreate: boolean }>> {
+): Promise<ApiResult<{ items: OrganizationSummary[]; canCreate: boolean; canMonitor: boolean }>> {
 	try {
 		const items = await listOrganizations(ctx.controlPlane, actor.id, {
 			all: isDeploymentAdmin(actor),
 		});
-		return { success: true, data: { items, canCreate: hasPermission(actor, "orgs:create") } };
+		return {
+			success: true,
+			data: {
+				items,
+				canCreate: hasPermission(actor, "orgs:create"),
+				canMonitor: hasPermission(actor, "sites:manage"),
+			},
+		};
 	} catch (error) {
 		return fromError(error, "Failed to list organizations");
 	}
