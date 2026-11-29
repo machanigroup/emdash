@@ -300,7 +300,16 @@ describe("Settings → Sidebars", () => {
 			.toBeInTheDocument();
 		await vi.waitFor(() => expect(server.posts).toHaveLength(1));
 		expect(server.posts[0]?.body.adminLayout).toEqual(
-			layout({ order: ["/calendar", "/media", "folder:Blog", "/content/posts", "/content/pages"] }),
+			layout({
+				order: [
+					"/calendar",
+					"/media",
+					"folder:Blog",
+					"/content/posts",
+					"/content/pages",
+					"/settings",
+				],
+			}),
 		);
 	});
 

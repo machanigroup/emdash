@@ -19,6 +19,7 @@ import { useHotkeys } from "react-hotkeys-hook";
 
 import { apiFetch, type AdminManifest } from "../lib/api/client.js";
 import { useCurrentUser } from "../lib/api/current-user";
+import { PERMISSION_MIN_ROLE } from "../lib/permissions.js";
 import { ADMIN_NAV_ICONS, getCollectionNavIcon, resolveNavIcon } from "./admin-navigation-icons.js";
 import {
 	declaredLabelTranslator,
@@ -247,7 +248,7 @@ export function buildNavItems(
 			title: msg`Settings`,
 			to: "/settings",
 			icon: Gear,
-			minRole: ROLE_ADMIN,
+			minRole: PERMISSION_MIN_ROLE["auth:manage_own_credentials"],
 			keywords: ["configuration", "preferences"],
 		},
 		{
@@ -263,7 +264,7 @@ export function buildNavItems(
 			title: msg`Security Settings`,
 			to: "/settings/security",
 			icon: Gear,
-			minRole: ROLE_ADMIN,
+			minRole: PERMISSION_MIN_ROLE["auth:manage_own_credentials"],
 			keywords: ["passkeys", "authentication"],
 		},
 	);

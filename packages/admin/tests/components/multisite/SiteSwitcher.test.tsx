@@ -8,10 +8,16 @@ import { render } from "../../utils/render";
 
 const api = vi.hoisted(() => ({ fetchSwitcherSites: vi.fn(), switchToSite: vi.fn() }));
 const navigate = vi.hoisted(() => vi.fn());
+const currentUser = vi.hoisted(() => ({ role: 50 }));
 
 vi.mock("../../../src/lib/api", async () => ({
 	...(await vi.importActual<object>("../../../src/lib/api")),
 	...api,
+}));
+vi.mock("../../../src/lib/api/current-user.js", () => ({
+	useCurrentUser: () => ({
+		data: { id: "user_1", email: "a@example.com", role: currentUser.role },
+	}),
 }));
 vi.mock("@tanstack/react-router", async () => ({
 	...(await vi.importActual<object>("@tanstack/react-router")),
@@ -72,6 +78,7 @@ async function renderSwitcher(
 
 beforeEach(() => {
 	vi.clearAllMocks();
+	currentUser.role = 50;
 	api.fetchSwitcherSites.mockResolvedValue(sites);
 });
 
@@ -171,6 +178,23 @@ describe("SiteSwitcher", () => {
 
 		await current.click();
 		expect(api.switchToSite).not.toHaveBeenCalled();
+	});
+
+	it("offers Manage organizations to an Admin of the site", async () => {
+		const screen = await renderSwitcher("site-a");
+		await screen.getByRole("button", { name: "Switch site, current: Brand A" }).click();
+		await screen.getByRole("menuitem", { name: "Manage organizations" }).click();
+		expect(navigate).toHaveBeenCalledWith({ to: "/organizations" });
+	});
+
+	it("leaves Manage organizations out for an Editor of the site", async () => {
+		currentUser.role = 40;
+		const screen = await renderSwitcher("site-b");
+		await screen.getByRole("button", { name: "Switch site, current: Brand B" }).click();
+		await expect.element(screen.getByRole("menuitem", { name: /Brand A/ })).toBeInTheDocument();
+		await expect
+			.element(screen.getByRole("menuitem", { name: "Manage organizations" }))
+			.not.toBeInTheDocument();
 	});
 
 	it("asks for a site when the admin shows the control plane", async () => {

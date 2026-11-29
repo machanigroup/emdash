@@ -61,6 +61,7 @@ import { ConnectedApplications } from "./components/multisite/ConnectedApplicati
 import { OrganizationPage } from "./components/multisite/OrganizationPage";
 import { OrganizationsPage } from "./components/multisite/OrganizationsPage";
 import { PeoplePage } from "./components/multisite/PeoplePage";
+import { RequireDeploymentAdmin } from "./components/multisite/RequireDeploymentAdmin";
 import { SiteContext } from "./components/multisite/SiteContext";
 import { SiteHealthPage } from "./components/multisite/SiteHealthPage";
 import { PluginManager } from "./components/PluginManager";
@@ -3677,21 +3678,33 @@ const organizationsRoute = createRoute({
 const siteHealthRoute = createRoute({
 	getParentRoute: () => adminLayoutRoute,
 	path: "/organizations/health",
-	component: SiteHealthPage,
+	component: () => (
+		<RequireDeploymentAdmin>
+			<SiteHealthPage />
+		</RequireDeploymentAdmin>
+	),
 	staticData: { pageTitle: msg`Site health`, breadcrumb: { parent: "/organizations" } },
 });
 
 const auditHistoryRoute = createRoute({
 	getParentRoute: () => adminLayoutRoute,
 	path: "/organizations/audit",
-	component: AuditHistoryPage,
+	component: () => (
+		<RequireDeploymentAdmin>
+			<AuditHistoryPage />
+		</RequireDeploymentAdmin>
+	),
 	staticData: { pageTitle: msg`Audit history`, breadcrumb: { parent: "/organizations" } },
 });
 
 const peopleRoute = createRoute({
 	getParentRoute: () => adminLayoutRoute,
 	path: "/people",
-	component: PeoplePage,
+	component: () => (
+		<RequireAdmin>
+			<PeoplePage />
+		</RequireAdmin>
+	),
 	staticData: { pageTitle: msg`People` },
 });
 

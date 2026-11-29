@@ -146,6 +146,54 @@ describe("Settings", () => {
 		}
 	});
 
+	it.each([
+		["Editor", 40],
+		["Author", 30],
+		["Contributor", 20],
+	])("offers an %s only the settings pages they can open", async (_name, role) => {
+		currentUser.role = role;
+		const screen = await render(
+			<Wrapper>
+				<Settings />
+			</Wrapper>,
+		);
+
+		await expect.element(screen.getByRole("link", { name: /^Security/ })).toBeInTheDocument();
+		const hrefs = screen
+			.getByRole("link")
+			.elements()
+			.map((link) => link.getAttribute("href"));
+		expect(hrefs).toEqual(["/settings/security", "/settings/sidebars"]);
+	});
+
+	it("offers an Admin every site settings page", async () => {
+		const screen = await render(
+			<Wrapper>
+				<Settings />
+			</Wrapper>,
+		);
+
+		await expect.element(screen.getByRole("link", { name: /^Security/ })).toBeInTheDocument();
+		const hrefs = screen
+			.getByRole("link")
+			.elements()
+			.map((link) => link.getAttribute("href"));
+		expect(hrefs).toEqual([
+			"/settings/general",
+			"/settings/social",
+			"/settings/seo",
+			"/settings/media-usage",
+			"/settings/uploads",
+			"/settings/security",
+			"/settings/allowed-domains",
+			"/settings/api-tokens",
+			"/settings/email",
+			"/settings/backups",
+			"/settings/transfer",
+			"/settings/sidebars",
+		]);
+	});
+
 	it("groups settings into clear semantic sections", async () => {
 		const screen = await render(
 			<Wrapper>

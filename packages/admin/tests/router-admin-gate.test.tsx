@@ -72,6 +72,18 @@ vi.mock("../src/components/settings/SeoSettings.js", () => ({
 	SeoSettings: () => <div>SEO settings content</div>,
 }));
 
+vi.mock("../src/components/multisite/PeoplePage.js", () => ({
+	PeoplePage: () => <div>People page content</div>,
+}));
+
+vi.mock("../src/components/multisite/SiteHealthPage.js", () => ({
+	SiteHealthPage: () => <div>Site health content</div>,
+}));
+
+vi.mock("../src/components/multisite/AuditHistoryPage.js", () => ({
+	AuditHistoryPage: () => <div>Audit history content</div>,
+}));
+
 vi.mock("../src/components/settings/SocialSettings.js", () => ({
 	SocialSettings: () => <div>Social settings content</div>,
 }));
@@ -114,6 +126,7 @@ const WRAPPED_ROUTES: Array<[string, string]> = [
 	["/settings/social", "Social settings content"],
 	["/settings/seo", "SEO settings content"],
 	["/users", "Users page content"],
+	["/people", "People page content"],
 	["/import/wordpress", "WordPress import content"],
 	["/plugins-manager/test-plugin/settings", "Plugin settings content"],
 ];
@@ -182,6 +195,59 @@ describe("routes that stay reachable for non-admins", () => {
 			.on("GET", "/_emdash/api/schema/collections", { data: { items: [] } })
 			.on("GET", "/_emdash/api/schema/orphans", { data: { items: [] } })
 			.on("GET", "/_emdash/api/schema/block-types", { data: { items: [] } });
+
+		const { router, TestApp } = buildRouter();
+		await router.navigate({ to });
+		const screen = await render(<TestApp />);
+
+		await expect.element(screen.getByText(marker)).toBeInTheDocument();
+		await expect.element(screen.getByText("Access denied")).not.toBeInTheDocument();
+	});
+});
+
+describe("deployment pages show Access denied to everyone but Deployment Admins", () => {
+	let mockFetch: ReturnType<typeof createMockFetch>;
+
+	afterEach(() => {
+		mockFetch.restore();
+	});
+
+	const DEPLOYMENT_ROUTES: Array<[string, string]> = [
+		["/organizations/health", "Site health content"],
+		["/organizations/audit", "Audit history content"],
+	];
+
+	it.each(DEPLOYMENT_ROUTES)(
+		"shows Access denied instead of %s to a site Admin who can't monitor the deployment",
+		async (to, marker) => {
+			mockFetch = createMockFetch();
+			mockFetch
+				.on("GET", "/_emdash/api/manifest", { data: MANIFEST })
+				.on("GET", "/_emdash/api/auth/me", { data: { id: "user_01", role: 50 } })
+				.on("GET", "/_emdash/api/multisite/orgs", {
+					data: { items: [], canCreate: false, canMonitor: false },
+				});
+
+			const { router, TestApp } = buildRouter();
+			await router.navigate({ to });
+			const screen = await render(<TestApp />);
+
+			await expect.element(screen.getByText("Access denied")).toBeInTheDocument();
+			await expect
+				.element(screen.getByText("Only Deployment Admins can view this page."))
+				.toBeInTheDocument();
+			await expect.element(screen.getByText(marker)).not.toBeInTheDocument();
+		},
+	);
+
+	it.each(DEPLOYMENT_ROUTES)("renders %s for a Deployment Admin", async (to, marker) => {
+		mockFetch = createMockFetch();
+		mockFetch
+			.on("GET", "/_emdash/api/manifest", { data: MANIFEST })
+			.on("GET", "/_emdash/api/auth/me", { data: { id: "user_01", role: 50 } })
+			.on("GET", "/_emdash/api/multisite/orgs", {
+				data: { items: [], canCreate: true, canMonitor: true },
+			});
 
 		const { router, TestApp } = buildRouter();
 		await router.navigate({ to });
