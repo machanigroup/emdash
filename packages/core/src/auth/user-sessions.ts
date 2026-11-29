@@ -29,11 +29,13 @@ const MAX_USER_AGENT_LENGTH = 512;
 
 export type SessionMethod = "passkey" | "oauth" | "magic_link" | "handoff" | "external" | "legacy";
 
+/** Who must use a passkey before the admin and its API accept their session. */
+export type SecondFactorPolicy = "off" | "admins" | "everyone";
+
 export interface SessionPolicy {
 	maxAgeMs: number;
 	idleTimeoutMs: number;
-	/** Admins must sign in with a passkey before the admin and its API accept their session. */
-	adminSecondFactor: boolean;
+	secondFactor: SecondFactorPolicy;
 }
 
 export function sessionPolicy(
@@ -43,8 +45,13 @@ export function sessionPolicy(
 	return {
 		maxAgeMs: (sessions?.maxAgeSeconds ?? DEFAULT_SESSION_MAX_AGE_SECONDS) * 1000,
 		idleTimeoutMs: (sessions?.idleTimeoutSeconds ?? DEFAULT_SESSION_IDLE_TIMEOUT_SECONDS) * 1000,
-		adminSecondFactor: sessions?.adminSecondFactor === true,
+		secondFactor: sessions?.secondFactor ?? (sessions?.adminSecondFactor ? "admins" : "off"),
 	};
+}
+
+/** Whether the policy asks this user to confirm a sign-in made another way with a passkey. */
+export function secondFactorApplies(policy: SessionPolicy, isAdmin: boolean): boolean {
+	return policy.secondFactor === "everyone" || (policy.secondFactor === "admins" && isAdmin);
 }
 
 /**
@@ -238,6 +245,21 @@ export async function listUserSessions(
 		lastSeenAt: row.last_seen_at,
 		expiresAt: row.expires_at,
 	}));
+}
+
+/** Records that a session's user has now proven possession of a passkey. */
+export async function confirmUserSessionSecondFactor(
+	db: Kysely<Database>,
+	userId: string,
+	sessionId: string,
+): Promise<void> {
+	await db
+		.updateTable("_emdash_user_sessions")
+		.set({ second_factor: 1 })
+		.where("id", "=", sessionId)
+		.where("user_id", "=", userId)
+		.where("revoked_at", "is", null)
+		.execute();
 }
 
 /** Revokes one of a user's sessions. Returns false when the user has no such active session. */

@@ -203,17 +203,21 @@ interface SignInLogoProps {
 	siteName?: string;
 	logos?: { src: string; name: string; background?: string }[];
 	className?: string;
+	/** Always shows the tile, with the brand logo in it when fewer than two `logos` are listed. */
+	tile?: boolean;
 }
 
 /**
  * The sign-in page's logo: the brand logo, or with several `logos` each in turn, crossfading on a rounded tile like an
  * app icon (white unless a logo sets its own `background`), so every company's mark reads in light and dark mode. Every
  * logo stays in the page, stacked, so none loads late; only the one showing is exposed to assistive technology. Reduced
- * motion keeps the first.
+ * motion keeps the first. With `tile`, a single logo sits on the same tile.
  */
-export function SignInLogo({ logoUrl, siteName, logos, className }: SignInLogoProps) {
+export function SignInLogo({ logoUrl, siteName, logos, className, tile = false }: SignInLogoProps) {
 	const [shown, setShown] = React.useState(0);
 	const count = logos?.length ?? 0;
+	const tileLogos: SignInLogoProps["logos"] =
+		tile && count < 2 && logoUrl ? [{ src: logoUrl, name: siteName ?? "" }] : logos;
 
 	React.useEffect(() => {
 		if (count < 2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -221,14 +225,17 @@ export function SignInLogo({ logoUrl, siteName, logos, className }: SignInLogoPr
 		return () => window.clearInterval(timer);
 	}, [count]);
 
-	if (!logos || count < 2)
+	if (!tile && (!logos || count < 2))
 		return <BrandLogo logoUrl={logoUrl} siteName={siteName} className={className} />;
 	return (
 		<div
 			className="relative mx-auto mb-6 size-32 overflow-hidden rounded-[22%] shadow-lg ring-1 ring-kumo-line transition-colors duration-700 motion-reduce:transition-none sm:size-36"
-			style={{ backgroundColor: logos[shown]?.background ?? LOGO_TILE_BACKGROUND }}
+			style={{ backgroundColor: tileLogos?.[shown]?.background ?? LOGO_TILE_BACKGROUND }}
 		>
-			{logos.map((logo, i) => (
+			{!tileLogos?.length && (
+				<LogoIcon role="img" aria-label="EmDash" className="absolute inset-[18%] size-[64%]" />
+			)}
+			{tileLogos?.map((logo, i) => (
 				<img
 					key={logo.src}
 					src={logo.src}

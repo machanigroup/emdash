@@ -19,7 +19,10 @@ import { getSiteTitle } from "#api/site-title.js";
 import { getConfiguredAllowedOrigins, validateAllowedOrigins } from "#auth/allowed-origins.js";
 import { createChallengeStore } from "#auth/challenge-store.js";
 import { getPasskeyConfig } from "#auth/passkey-config.js";
+import { confirmUserSessionSecondFactor } from "#auth/user-sessions.js";
 import { OptionsRepository } from "#db/repositories/options.js";
+
+import { resolveSessionUser } from "../../../../../session-user.js";
 
 const MAX_PASSKEYS = 10;
 
@@ -32,7 +35,7 @@ interface PasskeyResponse {
 	lastUsedAt: string;
 }
 
-export const POST: APIRoute = async ({ request, locals }) => {
+export const POST: APIRoute = async ({ request, locals, session }) => {
 	const { emdash, user } = locals;
 
 	if (!emdash?.db) {
@@ -90,6 +93,15 @@ export const POST: APIRoute = async ({ request, locals }) => {
 
 		// Register the passkey
 		const credential = await registerPasskey(adapter, user.id, verified, passKeyName);
+
+		// Whoever holds this session could sign in with the passkey just added,
+		// so a first passkey completes the passkey step the session is waiting for.
+		if (count === 0 && locals.secondFactorRequired) {
+			const sessionUser = await resolveSessionUser(session);
+			if (sessionUser?.sid) {
+				await confirmUserSessionSecondFactor(emdash.db, user.id, sessionUser.sid);
+			}
+		}
 
 		// Return the new passkey info
 		const passkey: PasskeyResponse = {

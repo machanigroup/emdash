@@ -601,6 +601,39 @@ describe("shared admin host", () => {
 	});
 
 	it.each([
+		["everyone", 403],
+		["admins", 200],
+	] as const)(
+		"with secondFactor %s, holds a member who signed in with Google at the passkey step",
+		async (secondFactor, status) => {
+			handoff.createHandoff.mockResolvedValue("tok");
+			router.siteById.mockImplementation(async (id: string) =>
+				id === "site-b"
+					? {
+							...siteFor("site-b", "brand-b"),
+							config: { ...VIRTUAL_CONFIG, siteUrl: "https://brand-b.com" },
+						}
+					: null,
+			);
+			router.adminConfig = { ...adminConfig, sessions: { secondFactor } };
+			const response = await onRequest(
+				contextFor("https://admin.example.com/_emdash/api/multisite/handoff?site=site-b", {
+					userId: ravi.id,
+					method: "POST",
+					headers: { "X-EmDash-Request": "1" },
+				}) as never,
+				vi.fn(),
+			);
+			expect(response.status).toBe(status);
+			if (status === 403) {
+				expect(await response.json()).toMatchObject({
+					error: { code: "SECOND_FACTOR_REQUIRED" },
+				});
+			}
+		},
+	);
+
+	it.each([
 		["a GET", { method: "GET", headers: {} }],
 		["a POST without the request header", { method: "POST", headers: {} }],
 	])("refuses to issue a sign-in link from %s", async (_label, request) => {

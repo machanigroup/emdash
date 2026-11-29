@@ -30,14 +30,14 @@ function GoogleIcon({ className }: { className?: string }) {
 	);
 }
 
-export function LoginButton({ inviteToken }: { inviteToken?: string } = {}) {
+export function LoginButton({ inviteToken, label }: { inviteToken?: string; label?: string } = {}) {
 	const href = inviteToken
 		? `/_emdash/api/auth/oauth/google?invite=${encodeURIComponent(inviteToken)}`
 		: "/_emdash/api/auth/oauth/google";
 	return (
 		<LinkButton href={href} variant="outline" className="w-full justify-center">
 			<GoogleIcon className="h-5 w-5" />
-			<span>Google</span>
+			<span>{label ?? "Google"}</span>
 		</LinkButton>
 	);
 }

@@ -62,6 +62,9 @@ const configShape = {
 	sessions: z.object({
 		maxAgeSeconds: z.number({ error: "Expected a number of seconds" }).positive().optional(),
 		idleTimeoutSeconds: z.number({ error: "Expected a number of seconds" }).positive().optional(),
+		secondFactor: z
+			.enum(["off", "admins", "everyone"], { error: 'Expected "off", "admins" or "everyone"' })
+			.optional(),
 		adminSecondFactor: z.boolean({ error: "Expected true or false" }).optional(),
 	}),
 	middleware: z.unknown(),

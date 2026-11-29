@@ -15,14 +15,14 @@ function GitHubIcon({ className }: { className?: string }) {
 	);
 }
 
-export function LoginButton({ inviteToken }: { inviteToken?: string } = {}) {
+export function LoginButton({ inviteToken, label }: { inviteToken?: string; label?: string } = {}) {
 	const href = inviteToken
 		? `/_emdash/api/auth/oauth/github?invite=${encodeURIComponent(inviteToken)}`
 		: "/_emdash/api/auth/oauth/github";
 	return (
 		<LinkButton href={href} variant="outline" className="w-full justify-center">
 			<GitHubIcon className="h-5 w-5" />
-			<span>GitHub</span>
+			<span>{label ?? "GitHub"}</span>
 		</LinkButton>
 	);
 }

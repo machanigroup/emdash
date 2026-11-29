@@ -16,9 +16,10 @@ export interface AuthProviderModule {
 	/**
 	 * Compact button for the login page (icon + label). When rendered on the
 	 * invite-accept page it receives the invite token so the button can start an
-	 * invite-completing OAuth flow.
+	 * invite-completing OAuth flow. `label` replaces the provider's name as the
+	 * button text, such as "Continue with Google" where the button stands alone.
 	 */
-	LoginButton?: React.ComponentType<{ inviteToken?: string }>;
+	LoginButton?: React.ComponentType<{ inviteToken?: string; label?: string }>;
 	/** Full form if the provider needs custom input (e.g., handle field) */
 	LoginForm?: React.ComponentType;
 	/** Optional help text shown below the provider's LoginForm */
