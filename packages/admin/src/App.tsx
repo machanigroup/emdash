@@ -11,6 +11,7 @@
 import { LinkProvider, Toasty, type LinkComponentProps } from "@cloudflare/kumo";
 import { i18n } from "@lingui/core";
 import type { Messages } from "@lingui/core";
+import { compileMessage } from "@lingui/message-utils/compileMessage";
 import { I18nProvider } from "@lingui/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Link, RouterProvider, type LinkProps } from "@tanstack/react-router";
@@ -166,6 +167,9 @@ export function AdminApp({
 
 	const i18nInitialized = React.useRef(false);
 	if (!i18nInitialized.current) {
+		// A message missing from the compiled catalog falls back to its source text,
+		// which production Lingui only interpolates when a compiler is set.
+		i18n.setMessagesCompiler(compileMessage);
 		i18n.loadAndActivate({ locale, messages });
 		i18nInitialized.current = true;
 	}
