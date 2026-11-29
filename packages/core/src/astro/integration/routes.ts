@@ -537,6 +537,16 @@ export function injectCoreRoutes(
 		entrypoint: resolveRoute("api/settings/backups/archives/[name].ts"),
 	});
 
+	injectRoute({
+		pattern: "/_emdash/api/settings/backups/restore",
+		entrypoint: resolveRoute("api/settings/backups/restore/index.ts"),
+	});
+
+	injectRoute({
+		pattern: "/_emdash/api/settings/backups/restore/preview",
+		entrypoint: resolveRoute("api/settings/backups/restore/preview.ts"),
+	});
+
 	// Site transfer routes
 	injectRoute({
 		pattern: "/_emdash/api/admin/transfer/[...path]",

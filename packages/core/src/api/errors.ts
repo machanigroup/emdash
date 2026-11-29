@@ -381,6 +381,13 @@ export const ErrorCode = {
 	BACKUP_CREATE_ERROR: "BACKUP_CREATE_ERROR",
 	BACKUP_DELETE_ERROR: "BACKUP_DELETE_ERROR",
 	BACKUP_DOWNLOAD_ERROR: "BACKUP_DOWNLOAD_ERROR",
+	BACKUP_INVALID: "BACKUP_INVALID",
+	BACKUP_TOO_LARGE: "BACKUP_TOO_LARGE",
+	BACKUP_DIGEST_MISMATCH: "BACKUP_DIGEST_MISMATCH",
+	BACKUP_CONFIRMATION_MISMATCH: "BACKUP_CONFIRMATION_MISMATCH",
+	BACKUP_RESTORE_BLOCKED: "BACKUP_RESTORE_BLOCKED",
+	BACKUP_PRE_RESTORE_FAILED: "BACKUP_PRE_RESTORE_FAILED",
+	BACKUP_RESTORE_ERROR: "BACKUP_RESTORE_ERROR",
 
 	// Search
 	SEARCH_UNAVAILABLE: "SEARCH_UNAVAILABLE",
@@ -480,6 +487,7 @@ export function mapErrorStatus(code: string | undefined): number {
 		case ErrorCode.REORDER_MISMATCH:
 		case ErrorCode.INVALID_VERSION:
 		case ErrorCode.DOWNGRADE_NOT_ALLOWED:
+		case ErrorCode.BACKUP_CONFIRMATION_MISMATCH:
 			return 400;
 
 		// 409 Conflict
@@ -547,7 +555,13 @@ export function mapErrorStatus(code: string | undefined): number {
 		case ErrorCode.MEDIA_USAGE_ACTIVATION_BUSY:
 		case ErrorCode.MEDIA_USAGE_ACTIVATION_CONFLICT:
 		case ErrorCode.MEDIA_USAGE_PROGRESS_NOT_ACTIVE:
+		case ErrorCode.BACKUP_DIGEST_MISMATCH:
+		case ErrorCode.BACKUP_RESTORE_BLOCKED:
 			return 409;
+
+		// 413 Payload Too Large
+		case ErrorCode.BACKUP_TOO_LARGE:
+			return 413;
 
 		// 410 Gone
 		case ErrorCode.TOKEN_EXPIRED:
@@ -562,6 +576,7 @@ export function mapErrorStatus(code: string | undefined): number {
 		case ErrorCode.INVALID_BUNDLE:
 		case ErrorCode.BUNDLE_EXTRACT_FAILED:
 		case ErrorCode.DOMAIN_CHECK_FAILED:
+		case ErrorCode.BACKUP_INVALID:
 			return 422;
 
 		// 429 Too Many Requests

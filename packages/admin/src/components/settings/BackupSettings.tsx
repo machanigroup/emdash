@@ -33,6 +33,7 @@ import {
 import { ConfirmDialog } from "../ConfirmDialog.js";
 import { getMutationError } from "../DialogError.js";
 import { SaveButton } from "../SaveButton.js";
+import { RestoreBackupSection } from "./RestoreBackupSection.js";
 import { SettingRow, SettingsFrame, SettingsSection } from "./SettingsLayout.js";
 
 function formatBytes(bytes: number): string {
@@ -213,6 +214,18 @@ export function BackupSettings() {
 						</p>
 					</SettingRow>
 				</SettingsSection>
+
+				<RestoreBackupSection
+					storageAvailable={storageAvailable}
+					onRestored={(safetyBackup) =>
+						toastManager.add({
+							title: t`Backup restored`,
+							description: t`The site as it was before is saved as ${safetyBackup}.`,
+							variant: "success",
+							timeout: 8000,
+						})
+					}
+				/>
 
 				<form id="automatic-backups-form" onSubmit={handleSave} noValidate>
 					<SettingsSection

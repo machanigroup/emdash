@@ -92,6 +92,8 @@ export const Permissions = {
 
 	// Backups (full content export — admin-only, same tier as settings:manage)
 	"backups:manage": Role.ADMIN,
+	// Overwrites the site's entries from an uploaded backup file
+	"backups:restore": Role.ADMIN,
 
 	// Site transfer (whole-site export, and import into an empty site)
 	"transfer:export": Role.ADMIN,

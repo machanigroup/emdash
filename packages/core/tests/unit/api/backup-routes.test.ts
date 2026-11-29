@@ -22,6 +22,8 @@ import {
 	GET as backupsGet,
 	PUT as backupsPut,
 } from "../../../src/astro/routes/api/settings/backups/index.js";
+import { POST as restorePost } from "../../../src/astro/routes/api/settings/backups/restore/index.js";
+import { POST as restorePreviewPost } from "../../../src/astro/routes/api/settings/backups/restore/preview.js";
 
 // Minimal APIContext stand-in; routes only touch locals/params/request.
 // eslint-disable-next-line typescript/no-explicit-any -- test double for APIContext
@@ -44,6 +46,8 @@ describe("backup route registration", () => {
 		expect(patterns).toContain("/_emdash/api/settings/backups/export");
 		expect(patterns).toContain("/_emdash/api/settings/backups/archives");
 		expect(patterns).toContain("/_emdash/api/settings/backups/archives/[name]");
+		expect(patterns).toContain("/_emdash/api/settings/backups/restore");
+		expect(patterns).toContain("/_emdash/api/settings/backups/restore/preview");
 	});
 });
 
@@ -55,6 +59,8 @@ describe("backup route authorization", () => {
 		["POST /settings/backups/archives", (c) => archivesPost(c as never)],
 		["GET /settings/backups/archives/[name]", (c) => archiveGet(c as never)],
 		["DELETE /settings/backups/archives/[name]", (c) => archiveDelete(c as never)],
+		["POST /settings/backups/restore/preview", (c) => restorePreviewPost(c as never)],
+		["POST /settings/backups/restore", (c) => restorePost(c as never)],
 	];
 
 	for (const [label, invoke] of cases) {

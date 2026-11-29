@@ -7,6 +7,8 @@ import type {
 	BackupArchive,
 	BackupOverview,
 	BackupSettings,
+	RestorePreview,
+	RestoreResult,
 } from "../../../src/lib/api/backups.js";
 import { render } from "../../utils/render.js";
 
@@ -14,6 +16,9 @@ const mockFetchBackupOverview = vi.fn<() => Promise<BackupOverview>>();
 const mockUpdateBackupSettings = vi.fn<(settings: BackupSettings) => Promise<BackupSettings>>();
 const mockCreateBackupArchive = vi.fn<() => Promise<BackupArchive>>();
 const mockDeleteBackupArchive = vi.fn<(name: string) => Promise<void>>();
+const mockPreviewBackupRestore = vi.fn<(file: File) => Promise<RestorePreview>>();
+const mockRestoreBackup =
+	vi.fn<(file: File, digest: string, confirm: string) => Promise<RestoreResult>>();
 
 vi.mock("@tanstack/react-router", async () => {
 	const actual = await vi.importActual("@tanstack/react-router");
@@ -35,6 +40,9 @@ vi.mock("../../../src/lib/api/backups.js", async () => {
 		updateBackupSettings: (settings: BackupSettings) => mockUpdateBackupSettings(settings),
 		createBackupArchive: () => mockCreateBackupArchive(),
 		deleteBackupArchive: (name: string) => mockDeleteBackupArchive(name),
+		previewBackupRestore: (file: File) => mockPreviewBackupRestore(file),
+		restoreBackup: (file: File, digest: string, confirm: string) =>
+			mockRestoreBackup(file, digest, confirm),
 	};
 });
 
@@ -51,6 +59,42 @@ const defaultOverview: BackupOverview = {
 	archives: [],
 	storageAvailable: true,
 };
+
+const restorePreview: RestorePreview = {
+	digest: `sha256:${"a".repeat(64)}`,
+	generatedAt: "2026-11-01T10:00:00.000Z",
+	emdashVersion: "1.0.0",
+	confirmation: "Northwind",
+	collections: [
+		{
+			collection: "posts",
+			added: 1,
+			changed: 1,
+			removed: 1,
+			unchanged: 4,
+			samples: {
+				added: [{ id: "p2", slug: "second", locale: "en", title: "Second post" }],
+				changed: [{ id: "p1", slug: "first", locale: "en", title: "First post" }],
+				removed: [{ id: "p3", slug: "third", locale: "en", title: "Third post" }],
+			},
+		},
+	],
+	untouchedCollections: ["products"],
+	terms: { added: 0, changed: 0 },
+	totals: { added: 1, changed: 1, removed: 1 },
+	blockers: [],
+};
+
+async function chooseBackupFile(screen: Awaited<ReturnType<typeof renderBackupSettings>>) {
+	await expect.element(screen.getByRole("button", { name: "Choose backup file" })).toBeVisible();
+	const input = document.querySelector<HTMLInputElement>('input[type="file"]');
+	if (!input) throw new Error("no file input");
+	const file = new File(['{"format":"emdash-backup"}'], "site-backup.json", {
+		type: "application/json",
+	});
+	await userEvent.upload(input, file);
+	return file;
+}
 
 function Wrapper({ children }: { children: React.ReactNode }) {
 	return <Toasty>{children}</Toasty>;
@@ -160,6 +204,52 @@ describe("BackupSettings", () => {
 		await expect
 			.element(listScreen.getByRole("button", { name: `Delete ${archive.name}` }))
 			.toBeInTheDocument();
+	});
+
+	it("previews a backup file and restores it only after the confirmation is typed", async () => {
+		mockPreviewBackupRestore.mockResolvedValue(restorePreview);
+		mockRestoreBackup.mockResolvedValue({
+			totals: restorePreview.totals,
+			safetyBackup: "emdash-backup-2026-11-29T10-00-00-1a2b3c4d.json",
+		});
+		const screen = await renderBackupSettings();
+
+		const file = await chooseBackupFile(screen);
+		await expect.element(screen.getByText("Second post")).toBeInTheDocument();
+		await expect.element(screen.getByText("First post")).toBeInTheDocument();
+		await expect.element(screen.getByText("Third post")).toBeInTheDocument();
+		await expect.element(screen.getByText("1 moved to trash")).toBeInTheDocument();
+		await expect
+			.element(screen.getByText("Not in the backup and left unchanged: products"))
+			.toBeInTheDocument();
+
+		await userEvent.click(screen.getByRole("button", { name: "Restore backup" }));
+		const confirm = screen.getByRole("button", { name: "Restore", exact: true });
+		await expect.element(confirm).toBeDisabled();
+		await screen.getByLabelText("Type Northwind to confirm").fill("Northwind");
+		await expect.element(confirm).toBeEnabled();
+		confirm.element().click();
+
+		await vi.waitFor(() => {
+			expect(mockRestoreBackup).toHaveBeenCalledWith(file, restorePreview.digest, "Northwind");
+		});
+		await expect.element(screen.getByText("Backup restored")).toBeInTheDocument();
+	});
+
+	it("explains why a backup can't be restored and offers no restore", async () => {
+		mockPreviewBackupRestore.mockResolvedValue({
+			...restorePreview,
+			blockers: [{ code: "collection_missing", collection: "products" }],
+		});
+		const screen = await renderBackupSettings();
+
+		await chooseBackupFile(screen);
+		await expect
+			.element(
+				screen.getByText('The site has no "products" collection. Create it before restoring.'),
+			)
+			.toBeInTheDocument();
+		await expect.element(screen.getByRole("button", { name: "Restore backup" })).toBeDisabled();
 	});
 
 	it("requires confirmation and keeps delete errors in the dialog", async () => {
