@@ -13,6 +13,8 @@ const NESTED_PAGES_OUTSIDE_SETTINGS = [
 	"/plugins-manager/$pluginId/settings",
 	"/plugins/registry/$publisher/$slug",
 	"/organizations/$orgId",
+	"/organizations/health",
+	"/organizations/audit",
 ];
 
 const routesByPath: Record<string, AnyRoute | undefined> =

@@ -198,7 +198,10 @@ describe("admin breadcrumbs", () => {
 		const rows = [
 			...document.querySelectorAll<HTMLAnchorElement>(`main a[href^="${ADMIN}/settings/"]`),
 		];
-		const subpages = Object.keys(routes).filter((path) => path.startsWith("/settings/"));
+		// Connected applications is listed only on a multi-site deployment.
+		const subpages = Object.keys(routes).filter(
+			(path) => path.startsWith("/settings/") && path !== "/settings/connected-applications",
+		);
 		expect(rows.map((row) => row.getAttribute("href")!.slice(ADMIN.length)).toSorted()).toEqual(
 			subpages.toSorted(),
 		);

@@ -15,7 +15,9 @@ vi.mock("../../../src/lib/api", async () => ({
 	...api,
 }));
 vi.mock("../../../src/lib/api/current-user.js", () => ({
-	useCurrentUser: () => ({ data: { id: "user_1", email: "a@example.com", role: currentUser.role } }),
+	useCurrentUser: () => ({
+		data: { id: "user_1", email: "a@example.com", role: currentUser.role },
+	}),
 }));
 vi.mock("@tanstack/react-router", async () => ({
 	...(await vi.importActual<object>("@tanstack/react-router")),
