@@ -330,6 +330,15 @@ export const contentPublishBody = contentRevisionConditionBody
 	})
 	.meta({ id: "ContentPublishBody" });
 
+export const contentDuplicateBody = z
+	.object({
+		allTranslations: z.boolean().optional().meta({
+			description:
+				"Copy every translation of the entry into one new translation group. By default only the requested locale is copied.",
+		}),
+	})
+	.meta({ id: "ContentDuplicateBody" });
+
 export const contentPreviewUrlBody = z
 	.object({
 		expiresIn: z.union([z.string(), z.number()]).optional(),

@@ -64,7 +64,7 @@ describeEachDialect("an entry's starting content in Revisions", (dialect) => {
 
 	it.each([
 		["a new entry", () => create("posts"), "Lorem ipsum dolor sit amet."],
-		["a duplicate", duplicate, "Lorem ipsum dolor sit amet. (Copy)"],
+		["a duplicate", duplicate, "Lorem ipsum dolor sit amet. (copy)"],
 	])("keeps %s's starting content through autosave and save", async (_, start, title) => {
 		const id = await start();
 

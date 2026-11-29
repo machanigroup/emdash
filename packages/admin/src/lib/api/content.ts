@@ -403,11 +403,22 @@ export async function permanentDeleteContent(collection: string, id: string): Pr
 }
 
 /**
- * Duplicate content (creates a draft copy)
+ * Duplicate content (creates a draft copy). With `allTranslations`, every
+ * translation is copied into one new translation group; the copy of `id` is returned.
  */
-export async function duplicateContent(collection: string, id: string): Promise<ContentItem> {
+export async function duplicateContent(
+	collection: string,
+	id: string,
+	options: { allTranslations?: boolean } = {},
+): Promise<ContentItem> {
 	const response = await apiFetch(`${API_BASE}/content/${collection}/${id}/duplicate`, {
 		method: "POST",
+		...(options.allTranslations
+			? {
+					headers: { "Content-Type": "application/json" },
+					body: JSON.stringify({ allTranslations: true }),
+				}
+			: {}),
 	});
 	const data = await parseApiResponse<{ item: ContentItem }>(
 		response,

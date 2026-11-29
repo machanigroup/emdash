@@ -457,6 +457,7 @@ export interface EmDashHandlers {
 		collection: string,
 		id: string,
 		authorId?: string,
+		options?: { allTranslations?: boolean; actor?: ActorInfo },
 	) => Promise<HandlerResponse>;
 
 	// Publishing & Scheduling handlers
@@ -503,7 +504,10 @@ export interface EmDashHandlers {
 
 	handleContentCompare: (collection: string, id: string) => Promise<HandlerResponse>;
 
-	handleContentTranslations: (collection: string, id: string) => Promise<HandlerResponse>;
+	handleContentTranslations: (
+		collection: string,
+		id: string,
+	) => Promise<HandlerResponse<{ translationGroup: string; translations: Array<{ id: string }> }>>;
 
 	// Media handlers
 	handleMediaList: (params: {

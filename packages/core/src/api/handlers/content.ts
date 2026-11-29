@@ -1893,8 +1893,10 @@ export async function handleContentUpdate(
 }
 
 /**
- * Duplicate content item.
+ * Duplicate content item as a new draft, optionally with all of its translations.
  *
+ * With `allTranslations`, every translation of the entry is copied into one new
+ * translation group, and `translations` lists the copies other than `item`.
  * Only copies SEO data if the collection has SEO enabled.
  * Always returns consistent `seo` shape for SEO-enabled collections.
  */
@@ -1903,17 +1905,54 @@ export async function handleContentDuplicate(
 	collection: string,
 	id: string,
 	authorId?: string,
-): Promise<ApiResult<{ item: ContentItem }>> {
+	options: { allTranslations?: boolean } = {},
+): Promise<ApiResult<{ item: ContentItem; translations?: ContentItem[] }>> {
 	try {
 		const hasSeo = await collectionHasSeo(db, collection);
+		const titleField = await getCollectionTitleField(db, collection);
 
 		// Wrap duplicate + SEO copy in a transaction for atomicity
 		const duplicate = await withTransaction(db, async (trx) => {
 			const repo = new ContentRepository(trx);
 			const bylineRepo = new BylineRepository(trx);
+			const seoRepo = hasSeo ? new SeoRepository(trx) : null;
 			const resolvedId = (await resolveId(repo, collection, id)) ?? id;
 			const original = await repo.findById(collection, resolvedId);
-			const dup = await repo.duplicate(collection, resolvedId, authorId);
+
+			const copyRowSatellites = async (sourceId: string, copy: ContentItem) => {
+				const existingBylines = await bylineRepo.getContentBylines(collection, sourceId);
+				if (existingBylines.length > 0) {
+					await bylineRepo.setContentBylines(
+						collection,
+						copy.id,
+						existingBylines.map((entry) => ({
+							bylineId: entry.byline.id,
+							roleLabel: entry.roleLabel,
+						})),
+					);
+				}
+				if (seoRepo) {
+					// Copy SEO data from the original (clears canonical)
+					await seoRepo.copyForDuplicate(collection, sourceId, copy.id);
+				}
+			};
+
+			const dup = await repo.duplicate(collection, resolvedId, authorId, { titleField });
+			await copyRowSatellites(resolvedId, dup);
+
+			const translations: ContentItem[] = [];
+			if (options.allTranslations && original?.translationGroup) {
+				const siblings = await repo.findTranslations(collection, original.translationGroup);
+				for (const sibling of siblings) {
+					if (sibling.id === resolvedId) continue;
+					const copy = await repo.duplicate(collection, sibling.id, authorId, {
+						titleField,
+						translationOf: dup.id,
+					});
+					await copyRowSatellites(sibling.id, copy);
+					translations.push(copy);
+				}
+			}
 
 			// Reference edges are storage-less (keyed by translation_group, not in
 			// `data`), so they don't ride along in the row copy — carry the original's
@@ -1948,34 +1987,19 @@ export async function handleContentDuplicate(
 				}
 			}
 
-			const existingBylines = await bylineRepo.getContentBylines(collection, resolvedId);
-			if (existingBylines.length > 0) {
-				await bylineRepo.setContentBylines(
-					collection,
-					dup.id,
-					existingBylines.map((entry) => ({
-						bylineId: entry.byline.id,
-						roleLabel: entry.roleLabel,
-					})),
-				);
-			}
-
-			if (hasSeo) {
-				// Copy SEO data from the original (clears canonical)
-				const seoRepo = new SeoRepository(trx);
-				await seoRepo.copyForDuplicate(collection, resolvedId, dup.id);
+			if (seoRepo) {
 				// Always hydrate SEO for consistent response shape
 				dup.seo = await seoRepo.get(collection, dup.id);
 			}
 
 			await hydrateBylines(trx, collection, dup);
 
-			return dup;
+			return { item: dup, translations };
 		});
 
 		return {
 			success: true,
-			data: { item: duplicate },
+			data: options.allTranslations ? duplicate : { item: duplicate.item },
 		};
 	} catch (err) {
 		if (err instanceof EmDashValidationError) {

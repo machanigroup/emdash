@@ -796,6 +796,9 @@ export interface ContentEditorProps {
 	onDelete?: () => Promise<unknown> | void;
 	/** Whether delete is in progress */
 	isDeleting?: boolean;
+	/** Copies the saved entry as a new draft; with `allTranslations`, its translations too. */
+	onDuplicate?: (options: { allTranslations: boolean }) => void;
+	isDuplicating?: boolean;
 	/** i18n config — present when multiple locales are configured */
 	i18n?: { defaultLocale: string; locales: string[]; prefixDefaultLocale?: boolean };
 	/** Existing translations for this content item */
@@ -908,6 +911,8 @@ export function ContentEditor({
 	onQuickEditByline,
 	onDelete,
 	isDeleting,
+	onDuplicate,
+	isDuplicating,
 	i18n,
 	translations,
 	onTranslate,
@@ -3249,6 +3254,8 @@ export function ContentEditor({
 										onDiscardDraft={onDiscardDraft}
 										onDelete={onDelete}
 										isDeleting={isDeleting}
+										onDuplicate={onDuplicate}
+										isDuplicating={isDuplicating}
 										currentUser={currentUser}
 										adminLayout={adminLayout}
 										users={users}
@@ -3279,7 +3286,12 @@ export function ContentEditor({
 								</RevisionViewProvider>
 							</fieldset>
 							{!blockSidebarPanel && (
-								<div className={cn("px-4 pb-4", (isNew || !onDelete) && "border-t pt-4")}>
+								<div
+									className={cn(
+										"px-4 pb-4",
+										(isNew || (!onDelete && !onDuplicate)) && "border-t pt-4",
+									)}
+								>
 									<RouterLinkButton
 										to="/settings/sidebars"
 										search={{ tab: "editor" }}
