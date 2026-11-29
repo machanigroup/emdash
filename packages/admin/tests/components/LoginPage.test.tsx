@@ -320,17 +320,35 @@ describe("LoginPage", () => {
 			mockFetchAuthMode.mockResolvedValue({ authMode: "passkey", providersOnly: true });
 		});
 
-		it("says what the sign-in is for and which companies it covers", async () => {
+		it("shows only the company logos and the sign-in buttons", async () => {
 			const screen = await renderShared();
-			await expect
-				.element(screen.getByRole("heading", { name: "Sign in to Machani Group" }))
-				.toBeVisible();
-			await expect.element(screen.getByText("Machani Group and Svasa Life")).toBeVisible();
 			await expect.element(screen.getByRole("button", { name: "Google" })).toBeVisible();
+			await expect.element(screen.getByRole("img", { name: "Machani Group" })).toBeVisible();
 			await expect
-				.element(screen.getByText("Use the account your invitation was sent to."))
-				.toBeVisible();
-			await expect.element(screen.getByText("Can't sign in?")).toBeVisible();
+				.element(screen.getByRole("heading", { level: 1, name: "Sign in" }))
+				.toBeInTheDocument();
+			const text = screen.container.textContent ?? "";
+			expect(text).not.toContain("Sign in to");
+			expect(text).not.toContain("Svasa Life");
+			expect(text).not.toContain("One sign-in");
+			expect(text).not.toContain("{");
+		});
+
+		it("shows the single brand logo when no login logos are configured", async () => {
+			const screen = await render(
+				<QueryWrapper>
+					<AdminBrandingProvider
+						adminBranding={{ logo: "https://example.com/logo.png", siteName: "Acme CMS" }}
+					>
+						<AuthProviderProvider authProviders={{ google }}>
+							<LoginPage />
+						</AuthProviderProvider>
+					</AdminBrandingProvider>
+				</QueryWrapper>,
+			);
+			await expect.element(screen.getByRole("img", { name: "Acme CMS" })).toBeVisible();
+			await expect.element(screen.getByRole("button", { name: "Google" })).toBeVisible();
+			expect(screen.container.textContent ?? "").not.toContain("Sign in to");
 		});
 
 		it("explains a refused sign-in by its error code, not the server's wording", async () => {

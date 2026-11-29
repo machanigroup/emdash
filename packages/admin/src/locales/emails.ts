@@ -14,6 +14,7 @@
 
 import { setupI18n, type I18n, type MessageDescriptor } from "@lingui/core";
 import { msg } from "@lingui/core/macro";
+import { compileMessage } from "@lingui/message-utils/compileMessage";
 
 import { loadMessages } from "./loadMessages.js";
 
@@ -87,7 +88,9 @@ async function i18nFor(locale: string): Promise<I18n> {
 	// loadMessages falls back to the default (English) catalog for
 	// unknown locales, so an unconfigured/garbage locale yields English.
 	const messages = await loadMessages(locale);
-	return setupI18n({ locale, messages: { [locale]: messages } });
+	const i18n = setupI18n({ locale, messages: { [locale]: messages } });
+	i18n.setMessagesCompiler(compileMessage);
+	return i18n;
 }
 
 function resolver(i18n: I18n, values: Record<string, string>) {

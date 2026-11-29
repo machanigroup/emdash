@@ -261,18 +261,7 @@ export function LoginPage({ redirectUrl = "/_emdash/admin" }: LoginPageProps) {
 	}
 
 	if (authInfo?.providersOnly) {
-		return (
-			<ProviderSignIn
-				title={brandSiteName ? t`Sign in to ${brandSiteName}` : t`Sign in`}
-				description={
-					loginLogos && loginLogos.length > 1
-						? t`One sign-in for every company's website:`
-						: t`Use your organization account to continue.`
-				}
-				error={urlError}
-				accessHelp
-			/>
-		);
+		return <ProviderSignIn title={t`Sign in`} titleHidden error={urlError} />;
 	}
 
 	return (
