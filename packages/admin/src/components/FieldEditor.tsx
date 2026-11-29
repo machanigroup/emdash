@@ -945,6 +945,10 @@ export function FieldEditor({
 				(validation as Record<string, unknown>).maxItems = wholeNumber(formState.maxItems);
 		}
 
+		if (selectedType === "json" && field?.validation?.shape !== undefined) {
+			validation.shape = field.validation.shape;
+		}
+
 		if (selectedType === "blocks") {
 			validation.allowedTypes = formState.allowedTypes;
 			if (formState.minItems) validation.minItems = wholeNumber(formState.minItems);

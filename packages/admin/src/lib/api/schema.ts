@@ -129,6 +129,8 @@ export interface SchemaField {
 		retiredTypes?: string[];
 		minItems?: number;
 		maxItems?: number;
+		/** JSON fields: the structure the editor renders as a form. */
+		shape?: Record<string, unknown>;
 	};
 	blockTypes?: BlockType[];
 	blockTypeFingerprint?: string;
@@ -206,6 +208,8 @@ export interface CreateFieldInput {
 		retiredTypes?: string[];
 		minItems?: number;
 		maxItems?: number;
+		/** JSON fields: the structure the editor renders as a form. */
+		shape?: Record<string, unknown>;
 	} | null;
 	widget?: string;
 	options?: Record<string, unknown>;
@@ -233,6 +237,8 @@ export interface UpdateFieldInput {
 		retiredTypes?: string[];
 		minItems?: number;
 		maxItems?: number;
+		/** JSON fields: the structure the editor renders as a form. */
+		shape?: Record<string, unknown>;
 	} | null;
 	widget?: string;
 	options?: Record<string, unknown>;

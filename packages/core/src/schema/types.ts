@@ -6,6 +6,7 @@
  */
 
 import type { BlockType } from "./block-types.js";
+import type { JsonShape } from "./json-shape.js";
 
 /**
  * Supported field types
@@ -228,6 +229,11 @@ export interface FieldValidation {
 	multiple?: boolean;
 	allowedTypes?: string[]; // For blocks fields
 	retiredTypes?: string[]; // Server-owned retained types for blocks fields
+	/**
+	 * JSON fields: the structure the admin edits as a form and writes are checked
+	 * against. Stored as JSON, so read it through `parseJsonShape`.
+	 */
+	shape?: JsonShape | Record<string, unknown>;
 }
 
 /**

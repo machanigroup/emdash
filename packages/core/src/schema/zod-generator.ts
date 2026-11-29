@@ -4,6 +4,7 @@ import { siteScopedGlobal } from "../site-scope.js";
 import { hashString } from "../utils/hash.js";
 import { isSafeUrlFieldValue } from "../utils/url.js";
 import type { BlockFieldDefinition } from "./block-types.js";
+import { generateJsonShapeSchema, jsonShapeToTypeScript, parseJsonShape } from "./json-shape.js";
 import {
 	isStoragelessField,
 	type CollectionWithFields,
@@ -205,8 +206,12 @@ function getBaseSchema(type: FieldType, field: Pick<Field, "validation">): ZodTy
 		case "reference":
 			return z.string(); // Reference ID
 
-		case "json":
-			return z.unknown();
+		case "json": {
+			const shape = field.validation?.shape;
+			if (shape === undefined) return z.unknown();
+			const parsed = parseJsonShape(shape);
+			return parsed.success ? generateJsonShapeSchema(parsed.shape) : z.unknown();
+		}
 
 		default:
 			return z.unknown();
@@ -659,8 +664,12 @@ function fieldTypeToTypeScript(field: {
 			// Could be enhanced to include the referenced collection type
 			return "string";
 
-		case "json":
-			return "unknown";
+		case "json": {
+			const shape = field.validation?.shape;
+			if (shape === undefined) return "unknown";
+			const parsed = parseJsonShape(shape);
+			return parsed.success ? jsonShapeToTypeScript(parsed.shape) : "unknown";
+		}
 
 		case "blocks":
 			return "unknown[]";

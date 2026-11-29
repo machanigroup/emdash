@@ -56,3 +56,18 @@ export {
 	validateContent,
 	generateTypeScript,
 } from "./zod-generator.js";
+
+export { parseJsonShape } from "./json-shape.js";
+export type {
+	JsonShape,
+	JsonShapeMember,
+	JsonShapeType,
+	JsonObjectShape,
+	JsonListShape,
+	JsonTextShape,
+	JsonRichTextShape,
+	JsonImageShape,
+	JsonLinkShape,
+	JsonNumberShape,
+	JsonBooleanShape,
+} from "./json-shape.js";
