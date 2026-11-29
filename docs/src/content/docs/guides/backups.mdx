@@ -5,7 +5,7 @@ description: Create and verify restorable database, media, and key backups for e
 
 import { Aside } from "@astrojs/starlight/components";
 
-A recovery point must restore the complete database. EmDash's JSON backups are useful for inspection and custom tooling, but EmDash cannot restore them. Use a raw database backup or point-in-time recovery before a database migration or destructive operation.
+A recovery point must restore the complete database. EmDash's JSON backups can bring a site's entries back (see [Restore entries from a backup file](#restore-entries-from-a-backup-file)), but they leave out users, plugin data, and media files, so they are not a complete recovery point. Use a raw database backup or point-in-time recovery before a database migration or destructive operation.
 
 Back up media binaries separately. If the site stores encrypted plugin settings, keep the complete `EMDASH_ENCRYPTION_KEY` rotation list in a separate secret-manager backup. Database backups and exports do not contain those files or keys.
 
@@ -23,6 +23,26 @@ Use the method for the site's configured [database adapter](/deployment/database
 | Another remote libSQL provider | Use the provider's full-database export or point-in-time recovery procedure and test it against an isolated database. |
 
 Keep the recovery point with the matching application artifact, media backup, and key-list version. Before a planned migration, record the exact database and environment, stop application writes when the provider's procedure requires it, and confirm that the recovery point remains available for the intended rollback window.
+
+## Restore entries from a backup file
+
+Admins can upload a JSON backup on **Settings > Backups** and restore it into the same site or another site with the same collections. In a multi-site deployment, a site's Admins can restore their own site, and Deployment Admins can restore any site.
+
+1. Under **Restore From a Backup File**, select **Choose backup file** and pick a file downloaded from **Download backup** or **Stored Backups**.
+2. Review the preview. For each collection it lists how many entries the restore adds, overwrites, and moves to the trash, with examples of each.
+3. Select **Restore backup**, type the site's title (or `restore` when the site has no title), and confirm.
+
+The restore makes each collection in the backup match it. Entries the site lacks are added, entries that differ are overwritten, and entries the backup doesn't have are moved to the trash, where they can be restored. The entries' revisions, SEO fields, and taxonomy assignments come back with them, and taxonomy terms in the backup are added or updated. Collection schemas, menus, widgets, settings, media files, users, and collections that the backup doesn't contain are not changed.
+
+Before writing anything, EmDash stores a backup of the site under **Stored Backups**, so restoring needs a storage backend. To undo a restore, restore that backup. Each restore is recorded in the audit log with the person who ran it, the backup's digest, and the number of entries changed.
+
+The preview blocks a restore when:
+
+- The backup has a collection the site doesn't have, or the site's collection lacks a field the backup uses. Create the collection or field first, or move the whole site with [site transfer](/guides/site-transfer/).
+- The backup was made by a newer EmDash version than the site runs.
+- An entry or taxonomy term on the site uses the same slug as a different one in the backup.
+
+Uploaded files are limited to 32 MB. EmDash reads the file from the request for the preview and again for the restore and never stores it.
 
 ## Back up and restore media objects
 

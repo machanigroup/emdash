@@ -24,7 +24,8 @@ export type AuditAction =
 	| "transfer_import_complete"
 	| "transfer_import_fail"
 	| "transfer_approval_approve"
-	| "transfer_approval_deny";
+	| "transfer_approval_deny"
+	| "backup_restore";
 
 export type AuditStatus = "success" | "failure" | "denied";
 

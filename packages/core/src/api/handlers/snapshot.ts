@@ -522,7 +522,7 @@ function approximateRowChars(row: Record<string, unknown>): number {
  * result size limit. A column named like the rowid shadows it, so the first
  * rowid name that no column uses is the one paged on.
  */
-async function readTableRows(
+export async function readTableRows(
 	db: Kysely<Database>,
 	tableName: string,
 	columns: string[],
