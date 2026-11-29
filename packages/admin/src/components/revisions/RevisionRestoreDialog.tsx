@@ -1,4 +1,4 @@
-import { useKumoToastManager } from "@cloudflare/kumo";
+import { Checkbox, useKumoToastManager } from "@cloudflare/kumo";
 import { useLingui } from "@lingui/react/macro";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import * as React from "react";
@@ -23,6 +23,8 @@ export interface RevisionRestoreDialogProps {
 	scheduled: boolean;
 	/** The editor holds edits that restoring would replace. */
 	isDirty: boolean;
+	/** The user may publish the entry, so the restored version can go live straight away. */
+	canPublish?: boolean;
 	/** The server restored the version and the editor is loading it. */
 	restorePending: boolean;
 	onRestoreStart: (restoredItem: ContentItem) => void;
@@ -42,12 +44,15 @@ export function RevisionRestoreDialog({
 	hasDraft,
 	scheduled,
 	isDirty,
+	canPublish = false,
 	restorePending,
 	onRestoreStart,
 	onRestoreFailed,
 	onRestoreSettled,
 	onRevisionRestored,
 }: RevisionRestoreDialogProps) {
+	const [publishNow, setPublishNow] = React.useState(false);
+	const publish = canPublish && publishNow;
 	const { t } = useLingui();
 	const format = useRevisionFormat();
 	const queryClient = useQueryClient();
@@ -70,11 +75,11 @@ export function RevisionRestoreDialog({
 	}, [open]);
 
 	const restore = useMutation({
-		mutationFn: async (revisionId: string) => {
+		mutationFn: async (request: { revisionId: string; publish: boolean }) => {
 			await operations.prepare();
-			return restoreRevision(revisionId);
+			return restoreRevision(request.revisionId, { publish: request.publish });
 		},
-		onSuccess: async (restoredItem) => {
+		onSuccess: async (restoredItem, request) => {
 			onRestoreStart(restoredItem);
 			void invalidateContentViews(queryClient, { collection, id: entryId });
 			void queryClient.invalidateQueries({ queryKey: ["content", collection, entryId] });
@@ -91,10 +96,12 @@ export function RevisionRestoreDialog({
 			}
 			onClose();
 			toastManager.add({
-				title: t`Version restored`,
-				description: scheduled
-					? t`The version from ${when} is now your draft. It goes live at the scheduled time.`
-					: t`The version from ${when} is now your draft. Publish when you're ready.`,
+				title: request.publish ? t`Version restored and published` : t`Version restored`,
+				description: request.publish
+					? t`The version from ${when} is live.`
+					: scheduled
+						? t`The version from ${when} is now your draft. It goes live at the scheduled time.`
+						: t`The version from ${when} is now your draft. Publish when you're ready.`,
 				variant: "success",
 			});
 		},
@@ -111,7 +118,9 @@ export function RevisionRestoreDialog({
 
 	const resetRestore = restore.reset;
 	React.useEffect(() => {
-		if (open) resetRestore();
+		if (!open) return;
+		resetRestore();
+		setPublishNow(false);
 	}, [open, resetRestore]);
 
 	return (
@@ -123,13 +132,17 @@ export function RevisionRestoreDialog({
 			title={t`Restore this version?`}
 			description={
 				<>
-					{hasDraft
-						? scheduled
-							? t`Your draft will be replaced with the version from ${when}. Your current draft stays in Revisions, and the restored version goes live at the scheduled time.`
-							: t`Your draft will be replaced with the version from ${when}. Your current draft stays in Revisions, and the live site won't change until you publish.`
-						: scheduled
-							? t`The version from ${when} becomes your draft and goes live at the scheduled time.`
-							: t`The version from ${when} becomes your draft. The live site won't change until you publish.`}
+					{publish
+						? hasDraft
+							? t`The version from ${when} goes live now and replaces your draft. Your current draft stays in Revisions.`
+							: t`The version from ${when} goes live now.`
+						: hasDraft
+							? scheduled
+								? t`Your draft will be replaced with the version from ${when}. Your current draft stays in Revisions, and the restored version goes live at the scheduled time.`
+								: t`Your draft will be replaced with the version from ${when}. Your current draft stays in Revisions, and the live site won't change until you publish.`
+							: scheduled
+								? t`The version from ${when} becomes your draft and goes live at the scheduled time.`
+								: t`The version from ${when} becomes your draft. The live site won't change until you publish.`}
 					{warning && (
 						<>
 							{" "}
@@ -138,11 +151,20 @@ export function RevisionRestoreDialog({
 					)}
 				</>
 			}
-			confirmLabel={t`Restore`}
-			pendingLabel={t`Restoring…`}
+			confirmLabel={publish ? t`Restore and publish` : t`Restore`}
+			pendingLabel={publish ? t`Publishing…` : t`Restoring…`}
 			isPending={restore.isPending || restorePending}
 			error={restore.error}
-			onConfirm={() => restore.mutate(revision.id)}
-		/>
+			onConfirm={() => restore.mutate({ revisionId: revision.id, publish })}
+		>
+			{canPublish && (
+				<Checkbox
+					checked={publishNow}
+					disabled={restore.isPending || restorePending}
+					onCheckedChange={(checked) => setPublishNow(checked === true)}
+					label={t`Publish it straight away, replacing what's live now`}
+				/>
+			)}
+		</ConfirmDialog>
 	);
 }

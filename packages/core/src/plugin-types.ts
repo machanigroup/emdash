@@ -64,6 +64,7 @@ import type {
 	ContentAfterDeleteHandler,
 	ContentAfterPublishHandler,
 	ContentAfterRestoreHandler,
+	ContentAfterRevisionRestoreHandler,
 	ContentAfterSaveHandler,
 	ContentAfterScheduleHandler,
 	ContentAfterUnpublishHandler,
@@ -77,6 +78,7 @@ import type {
 	ContentHookEvent,
 	ContentPublishStateChangeEvent,
 	ContentRestoreStateChangeEvent,
+	ContentRevisionRestoreEvent,
 	ContentScheduleStateChangeEvent,
 	ContentStateChangeEvent,
 	CronEvent,
@@ -130,6 +132,7 @@ export interface HookHandlers {
 	"content:afterPublish": ContentAfterPublishHandler;
 	"content:afterUnpublish": ContentAfterUnpublishHandler;
 	"content:afterRestore": ContentAfterRestoreHandler;
+	"content:afterRevisionRestore": ContentAfterRevisionRestoreHandler;
 	"content:afterSchedule": ContentAfterScheduleHandler;
 	"content:afterUnschedule": ContentAfterUnscheduleHandler;
 	"media:beforeUpload": MediaBeforeUploadHandler;
@@ -366,6 +369,7 @@ export type {
 	ContentHookEvent,
 	ContentPublishStateChangeEvent,
 	ContentRestoreStateChangeEvent,
+	ContentRevisionRestoreEvent,
 	ContentScheduleStateChangeEvent,
 	ContentStateChangeEvent,
 	CronEvent,

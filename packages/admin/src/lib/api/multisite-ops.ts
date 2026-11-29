@@ -51,6 +51,8 @@ export interface AuditEntry {
 	resourceId: string;
 	collection: string | null;
 	title: string | null;
+	/** For a restored version, when that version was saved. */
+	restoredFrom?: string | null;
 	userId: string | null;
 	userName: string | null;
 }

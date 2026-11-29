@@ -2807,6 +2807,7 @@ export class ContentRepository {
 				if (!published) {
 					throw requireDue ? new ScheduledNotDueError() : new ContentMutationConflictError();
 				}
+				await this.recordPublishedRevision(revisionRepo, liveRevisionId, now);
 
 				invalidateCollectionCache(type);
 				notifyRoom({ collection: type, id }, ["publishedAt"]);
@@ -2948,6 +2949,7 @@ export class ContentRepository {
 			if (!promoted) {
 				throw requireDue ? new ScheduledNotDueError() : new ContentMutationConflictError();
 			}
+			await this.recordPublishedRevision(revisionRepo, revisionToPublish, now);
 
 			invalidateCollectionCache(type);
 			notifyRoom({ collection: type, id }, ["publishedAt"]);
@@ -2969,6 +2971,19 @@ export class ContentRepository {
 				}
 			}
 			throw error;
+		}
+	}
+
+	/** The entry is already live, so a failure here costs only the revision's place in history. */
+	private async recordPublishedRevision(
+		revisionRepo: RevisionRepository,
+		revisionId: string,
+		at: string,
+	): Promise<void> {
+		try {
+			await revisionRepo.markPublished(revisionId, at);
+		} catch (error) {
+			console.error(`[content] Failed to record published revision ${revisionId}:`, error);
 		}
 	}
 

@@ -1131,6 +1131,7 @@ const contentEditRoute = createRoute({
 	validateSearch: (search) => ({
 		...(typeof search.field === "string" && { field: search.field }),
 		...(typeof search.locale === "string" && { locale: search.locale }),
+		...(typeof search.revision === "string" && { revision: search.revision }),
 	}),
 });
 
@@ -1615,6 +1616,11 @@ function ContentEditPage() {
 
 	const handleFieldFocused = React.useCallback(() => {
 		const { field: _, ...preservedSearch } = searchParams;
+		void navigate({ search: preservedSearch as never, replace: true });
+	}, [searchParams, navigate]);
+
+	const handleRevisionOpened = React.useCallback(() => {
+		const { revision: _, ...preservedSearch } = searchParams;
 		void navigate({ search: preservedSearch as never, replace: true });
 	}, [searchParams, navigate]);
 
@@ -2692,6 +2698,8 @@ function ContentEditPage() {
 				fieldLinkReady && typeof searchParams.field === "string" ? searchParams.field : undefined
 			}
 			onFieldFocused={handleFieldFocused}
+			openRevisionId={typeof searchParams.revision === "string" ? searchParams.revision : undefined}
+			onRevisionOpened={handleRevisionOpened}
 			timezone={manifest.timezone ?? "UTC"}
 			fields={(editorManifest?.collections[collection] ?? collectionConfig).fields}
 			isSaving={

@@ -71,6 +71,16 @@ describe("AuditHistoryPage", () => {
 		await expect.element(upload).toHaveTextContent("Uploaded media");
 	});
 
+	it("names the date of a restored version", async () => {
+		ops.fetchAuditHistory.mockResolvedValue({
+			items: [entry({ action: "restore_version", restoredFrom: "2026-10-14T09:30:00.000Z" })],
+		});
+		const screen = await render(<AuditHistoryPage />);
+		await expect
+			.element(screen.getByRole("row", { name: /Launch/ }))
+			.toHaveTextContent(/Restored version from .*2026/);
+	});
+
 	it("filters to a person and downloads the same filter as CSV", async () => {
 		const screen = await render(<AuditHistoryPage />);
 		await screen.getByRole("button", { name: "Priya" }).click();

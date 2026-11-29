@@ -405,6 +405,12 @@ function validateLinkTarget(
 			if (value.locale !== undefined && typeof value.locale !== "string") {
 				errors.push({ path: `${path}.locale`, message: "Content locale must be a string" });
 			}
+			if (
+				value.revision !== undefined &&
+				(typeof value.revision !== "string" || value.revision.length === 0)
+			) {
+				errors.push({ path: `${path}.revision`, message: "Content revision must be a string" });
+			}
 			break;
 		case "plugin-page": {
 			const pagePath =

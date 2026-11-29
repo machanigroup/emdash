@@ -20,7 +20,14 @@ export interface ButtonElement {
 }
 
 export type LinkTarget =
-	| { kind: "content"; collection: string; id: string; locale?: string }
+	| {
+			kind: "content";
+			collection: string;
+			id: string;
+			locale?: string;
+			/** Opens this saved version of the entry, read-only, instead of the editor. */
+			revision?: string;
+	  }
 	| { kind: "plugin-page"; path: string }
 	| { kind: "plugin-settings" }
 	| { kind: "external"; url: string };
