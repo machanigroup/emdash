@@ -21,6 +21,7 @@ import { formatAdminVersion } from "../lib/admin-version.js";
 import { useAdminLayout } from "../lib/api/admin-layout.js";
 import { fetchCommentCounts } from "../lib/api/comments";
 import { useCurrentUser } from "../lib/api/current-user";
+import { useLandingPage, type LandingPageLink } from "../lib/landing-page.js";
 import { hasAdminPermission, PERMISSION_MIN_ROLE } from "../lib/permissions.js";
 import { resolvePluginPagePath, usePluginAdmins, type PluginAdmins } from "../lib/plugin-context";
 import {
@@ -149,6 +150,7 @@ export interface SidebarNavProps {
 			hiddenNavItems?: string[];
 		};
 		multiSite?: { siteId: string | null; orgId: string | null };
+		landingPage?: { collection: string; id: string };
 	};
 }
 
@@ -453,6 +455,7 @@ export interface NavBuildInput {
 	/** The current URL's `?locale=`, carried by taxonomy links but not by their IDs. */
 	routeLocale?: string;
 	commentBadge?: number;
+	landingPage?: LandingPageLink | null;
 }
 
 function flatEntries(links: NavLink[]): NavEntry<NavLink>[] {
@@ -490,6 +493,22 @@ export function buildNavGroups(input: NavBuildInput): NavGroup[] {
 
 	const collections = visibleCollectionEntries(manifest.collections);
 	const contentItems: NavItem[] = [];
+	if (input.landingPage?.kind === "entry") {
+		contentItems.push({
+			to: "/content/$collection/$id",
+			label: translate(msg`Landing page`),
+			icon: ADMIN_NAV_ICONS.landingPage,
+			params: { collection: input.landingPage.collection, id: input.landingPage.entry.id },
+			search: input.landingPage.locale ? { locale: input.landingPage.locale } : undefined,
+		});
+	} else if (input.landingPage?.kind === "choose") {
+		contentItems.push({
+			to: "/settings/general",
+			label: translate(msg`Choose a landing page`),
+			icon: ADMIN_NAV_ICONS.landingPage,
+			minRole: PERMISSION_MIN_ROLE["settings:manage"],
+		});
+	}
 	for (const [name, config] of collections) {
 		contentItems.push({
 			to: "/content/$collection",
@@ -724,6 +743,7 @@ export function SidebarNav({ manifest }: SidebarNavProps) {
 			!manifest.admin?.hiddenNavItems?.includes("comments"),
 	});
 	const commentBadge = commentCounts?.pending;
+	const landingPage = useLandingPage(manifest, routeLocale);
 
 	const groups = React.useMemo(
 		() =>
@@ -736,10 +756,21 @@ export function SidebarNav({ manifest }: SidebarNavProps) {
 					translate,
 					routeLocale,
 					commentBadge,
+					landingPage,
 				}),
 				layout.nav,
 			),
-		[manifest, pluginAdmins, role, i18n, translate, routeLocale, commentBadge, layout.nav],
+		[
+			manifest,
+			pluginAdmins,
+			role,
+			i18n,
+			translate,
+			routeLocale,
+			commentBadge,
+			landingPage,
+			layout.nav,
+		],
 	);
 
 	const folders = useFolderState();

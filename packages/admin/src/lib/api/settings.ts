@@ -7,6 +7,12 @@ import { msg } from "@lingui/core/macro";
 
 import { API_BASE, apiFetch, parseApiResponse } from "./client.js";
 
+/** An entry of the site; `id` names any one of its translations. */
+export interface LandingPageReference {
+	collection: string;
+	id: string;
+}
+
 export interface SiteSettings {
 	// Identity
 	title: string;
@@ -41,12 +47,15 @@ export interface SiteSettings {
 		googleVerification?: string;
 		bingVerification?: string;
 	};
+
+	landingPage?: LandingPageReference;
 }
 export interface SiteSettingsUpdate extends Omit<
 	Partial<SiteSettings>,
-	"logo" | "favicon" | "seo"
+	"logo" | "favicon" | "seo" | "landingPage"
 > {
 	logo?: SiteSettings["logo"] | null;
+	landingPage?: LandingPageReference | null;
 	favicon?: SiteSettings["favicon"] | null;
 	seo?: Omit<NonNullable<SiteSettings["seo"]>, "defaultOgImage"> & {
 		defaultOgImage?: NonNullable<SiteSettings["seo"]>["defaultOgImage"] | null;

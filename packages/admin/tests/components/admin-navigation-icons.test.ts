@@ -8,6 +8,7 @@ import {
 	Files,
 	Folder,
 	Folders,
+	House,
 	IdentificationCard,
 	ImagesSquare,
 	Newspaper,
@@ -32,6 +33,7 @@ describe("ADMIN_NAV_ICONS", () => {
 	it("keeps shared admin navigation surfaces on the approved icon set", () => {
 		expect(ADMIN_NAV_ICONS).toEqual({
 			dashboard: SquaresFour,
+			landingPage: House,
 			calendar: CalendarBlank,
 			collection: Files,
 			pages: Browser,

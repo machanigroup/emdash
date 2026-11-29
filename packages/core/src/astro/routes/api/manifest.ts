@@ -14,6 +14,7 @@ import { resolveSiteTitle } from "#api/site-title.js";
 import { getAuthMode } from "#auth/mode.js";
 import { MediaRepository } from "#db/repositories/media.js";
 import { OptionsRepository } from "#db/repositories/options.js";
+import type { LandingPageReference } from "#settings/types.js";
 
 import { getRequestContext } from "../../../request-context.js";
 import { COMMIT, VERSION } from "../../../version.js";
@@ -61,6 +62,7 @@ export const GET: APIRoute = async ({ locals }) => {
 		let siteTitle: string | undefined;
 		let siteTimezone = "UTC";
 		let staging = false;
+		let landingPage: LandingPageReference | undefined;
 
 		// Read the site timezone alongside the title fallback so datetime controls
 		// and branding share one options query. When no build-time `admin.siteName`
@@ -78,6 +80,7 @@ export const GET: APIRoute = async ({ locals }) => {
 					"site:timezone",
 					"site:staging",
 					"site:logo",
+					"site:landingPage",
 				]);
 				const savedSiteTitle = titles.get("site:title");
 				siteTitle =
@@ -88,6 +91,7 @@ export const GET: APIRoute = async ({ locals }) => {
 				const timezone = titles.get("site:timezone");
 				siteTimezone = typeof timezone === "string" && timezone ? timezone : "UTC";
 				staging = titles.get("site:staging") === true;
+				landingPage = parseLandingPage(titles.get("site:landingPage"));
 				if ((!adminBranding?.siteName || managedSite) && brandingSiteTitle) {
 					adminBranding = { ...adminBranding, siteName: brandingSiteTitle };
 				}
@@ -143,6 +147,7 @@ export const GET: APIRoute = async ({ locals }) => {
 					siteTitle,
 					timezone: siteTimezone,
 					staging,
+					landingPage,
 					coEditing: Boolean(emdash?.rooms),
 					authMode: authMode.type === "external" ? authMode.providerType : "passkey",
 					providerManagedName,
@@ -159,6 +164,7 @@ export const GET: APIRoute = async ({ locals }) => {
 					siteTitle,
 					timezone: siteTimezone,
 					staging,
+					landingPage,
 					taxonomies: [],
 					authMode: "passkey",
 					providerManagedName,
@@ -172,3 +178,12 @@ export const GET: APIRoute = async ({ locals }) => {
 		return handleError(error, "Failed to build manifest", "MANIFEST_BUILD_ERROR");
 	}
 };
+
+function parseLandingPage(value: unknown): LandingPageReference | undefined {
+	if (typeof value !== "object" || value === null) return undefined;
+	const collection: unknown = Reflect.get(value, "collection");
+	const id: unknown = Reflect.get(value, "id");
+	return typeof collection === "string" && typeof id === "string" && collection && id
+		? { collection, id }
+		: undefined;
+}

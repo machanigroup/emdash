@@ -79,6 +79,8 @@ The following example contains every root property:
 
 `settings` is a partial site-settings object. Common properties are `title`, `tagline`, `logo`, `favicon`, `url`, `postsPerPage`, `dateFormat`, `timezone`, `social`, and `seo`.
 
+`landingPage` sets the entry that the admin's Landing page item opens. Give the collection slug and the entry's id, or name an entry from the seed's `content` with `$ref:`, for example `{ "collection": "pages", "id": "$ref:home" }`. The reference is set after the content is applied.
+
 The setup wizard lets the administrator replace the seeded title and tagline. The default `onConflict: "skip"` preserves those values when the seed is applied again and fills in any supplied settings that are still missing.
 
 ```json title="seed/seed.json"

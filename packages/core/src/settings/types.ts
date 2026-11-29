@@ -52,6 +52,15 @@ export interface SeoSettings {
 	bingVerification?: string;
 }
 
+/**
+ * The entry the admin's Landing page item opens. `id` names any one of the
+ * entry's translations; the admin opens the one in the language being edited.
+ */
+export interface LandingPageReference {
+	collection: string;
+	id: string;
+}
+
 /** Site settings schema */
 export interface SiteSettings {
 	// Identity
@@ -87,6 +96,8 @@ export interface SiteSettings {
 
 	// SEO
 	seo?: SeoSettings;
+
+	landingPage?: LandingPageReference;
 }
 
 /** Partial SEO update. `null` removes the configured default image. */
@@ -97,11 +108,12 @@ export interface SeoSettingsUpdate extends Omit<SeoSettings, "defaultOgImage"> {
 /** Site-settings write shape. `null` removes media references; omitted fields are unchanged. */
 export interface SiteSettingsUpdate extends Omit<
 	Partial<SiteSettings>,
-	"logo" | "favicon" | "seo"
+	"logo" | "favicon" | "seo" | "landingPage"
 > {
 	logo?: MediaReference | null;
 	favicon?: MediaReference | null;
 	seo?: SeoSettingsUpdate;
+	landingPage?: LandingPageReference | null;
 }
 
 /** Keys that are valid site settings */

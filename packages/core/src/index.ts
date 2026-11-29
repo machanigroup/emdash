@@ -616,6 +616,7 @@ export type {
 	MediaReference,
 	SeoSettings,
 	SeoSettingsUpdate,
+	LandingPageReference,
 } from "./settings/types.js";
 
 // SEO

@@ -16,6 +16,14 @@ const mediaReferenceInput = z.object({
 	alt: z.string().optional(),
 });
 
+const landingPageReference = z.object({
+	collection: z
+		.string()
+		.max(63)
+		.regex(/^[a-z][a-z0-9_]*$/),
+	id: z.string().min(1).max(128),
+});
+
 const socialSettings = z.object({
 	twitter: z.string().optional(),
 	github: z.string().optional(),
@@ -47,6 +55,7 @@ export const settingsUpdateBody = z
 		timezone: z.string().optional(),
 		social: socialSettings.optional(),
 		seo: seoSettingsInput.optional(),
+		landingPage: landingPageReference.nullable().optional(),
 	})
 	.meta({ id: "SettingsUpdateBody" });
 
@@ -95,5 +104,6 @@ export const siteSettingsSchema = z
 		timezone: z.string().optional(),
 		social: socialSettings.optional(),
 		seo: seoSettingsResponse.optional(),
+		landingPage: landingPageReference.optional(),
 	})
 	.meta({ id: "SiteSettings" });

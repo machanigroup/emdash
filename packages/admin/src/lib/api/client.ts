@@ -298,6 +298,8 @@ export interface AdminManifest {
 	multiSite?: { siteId: string | null; orgId: string | null };
 	/** Whether the site is in staging (hidden from search engines). */
 	staging?: boolean;
+	/** The entry the Landing page item opens, when the site has chosen one. */
+	landingPage?: { collection: string; id: string };
 	/** Whether this host runs co-editing rooms. When false, the editor doesn't ask to join one. */
 	coEditing?: boolean;
 	/**

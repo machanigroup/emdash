@@ -26,6 +26,7 @@ const mockCreateSignInHandover = vi.fn<() => Promise<{ url: string }>>();
 const mockFetchEmailSettings = vi.fn<() => Promise<Partial<EmailSettings>>>();
 const mockNotifyUsersOfDomain = vi.fn<() => Promise<{ sent: number; failed: number }>>();
 const mockUseCurrentUser = vi.hoisted(() => vi.fn());
+const mockFetchContent = vi.fn();
 
 vi.mock("@tanstack/react-router", async () => {
 	const actual = await vi.importActual("@tanstack/react-router");
@@ -51,8 +52,33 @@ vi.mock("../../../src/lib/api", async () => {
 		createSignInHandover: () => mockCreateSignInHandover(),
 		fetchEmailSettings: () => mockFetchEmailSettings(),
 		notifyUsersOfDomain: () => mockNotifyUsersOfDomain(),
+		fetchContent: (...args: unknown[]) => mockFetchContent(...args),
 	};
 });
+
+vi.mock("../../../src/components/ContentPickerModal.js", () => ({
+	ContentPickerModal: ({
+		open,
+		onConfirm,
+	}: {
+		open: boolean;
+		onConfirm: (
+			rows: Array<{ collection: string; id: string; slug: string; title: string }>,
+		) => void;
+	}) =>
+		open ? (
+			<div role="dialog" aria-label="Choose the landing page">
+				<button
+					type="button"
+					onClick={() =>
+						onConfirm([{ collection: "pages", id: "home-1", slug: "home", title: "Home" }])
+					}
+				>
+					Pick Home
+				</button>
+			</div>
+		) : null,
+}));
 
 vi.mock("../../../src/lib/api/current-user.js", () => ({ useCurrentUser: mockUseCurrentUser }));
 
@@ -141,6 +167,57 @@ beforeEach(() => {
 			mockFetchManifest.mockResolvedValue({ ...manifest, staging: settings.staging });
 		}
 		return settings;
+	});
+});
+
+describe("GeneralSettings landing page", () => {
+	it("lets an Admin choose the landing page from the site's entries and saves it", async () => {
+		const screen = await renderGeneralSettings();
+		await expect.element(screen.getByText("Not set").first()).toBeInTheDocument();
+
+		await screen.getByRole("button", { name: "Choose entry" }).click();
+		await screen.getByRole("button", { name: "Pick Home" }).click();
+		await expect.element(screen.getByText("Home", { exact: true })).toBeInTheDocument();
+
+		await screen.getByRole("button", { name: "Save", exact: true }).first().click();
+		await vi.waitFor(() =>
+			expect(mockUpdateSettings).toHaveBeenCalledWith(
+				expect.objectContaining({ landingPage: { collection: "pages", id: "home-1" } }),
+			),
+		);
+	});
+
+	it("shows the stored entry's title and removes it", async () => {
+		mockFetchSettings.mockResolvedValue({
+			...defaultSettings,
+			landingPage: { collection: "pages", id: "home-1" },
+		});
+		mockFetchContent.mockResolvedValue({
+			id: "home-1",
+			slug: "home",
+			data: { title: "Welcome home" },
+		});
+		const screen = await renderGeneralSettings();
+		await expect.element(screen.getByText("Welcome home")).toBeInTheDocument();
+
+		await screen.getByRole("button", { name: "Remove" }).last().click();
+		await screen.getByRole("button", { name: "Save", exact: true }).first().click();
+		await vi.waitFor(() =>
+			expect(mockUpdateSettings).toHaveBeenCalledWith(
+				expect.objectContaining({ landingPage: null }),
+			),
+		);
+	});
+
+	it("does not offer the choice to Editors", async () => {
+		mockUseCurrentUser.mockReturnValue({
+			data: { id: "editor", email: "editor@example.com", role: 40 },
+		});
+		const screen = await renderGeneralSettings();
+		await expect
+			.element(screen.getByRole("heading", { name: "Landing page", level: 2 }))
+			.toBeInTheDocument();
+		expect(screen.getByRole("button", { name: "Choose entry" }).query()).toBeNull();
 	});
 });
 
