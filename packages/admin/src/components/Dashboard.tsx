@@ -11,6 +11,7 @@ import { fetchCalendarPage } from "../lib/api/calendar.js";
 import { useCurrentUser } from "../lib/api/current-user.js";
 import type { CollectionStats, DashboardStats, RecentItem } from "../lib/api/dashboard";
 import { dismissScheduledPolicyRejection, fetchDashboardStats } from "../lib/api/dashboard";
+import { hasAdminPermission } from "../lib/permissions.js";
 import { fetchTransferCapabilities, TRANSFER_CAPABILITIES_QUERY_KEY } from "../lib/api/transfer.js";
 import { usePluginWidget } from "../lib/plugin-context";
 import { cn, formatDate, formatRelativeTime } from "../lib/utils.js";
@@ -340,9 +341,13 @@ function DashboardCardInset({ className, ...props }: React.ComponentPropsWithout
 
 function QuickActions({ manifest }: { manifest: AdminManifest }) {
 	const { t } = useLingui();
-	const collections = visibleCollectionEntries(manifest.collections).filter(
-		([, config]) => config.quickCreate !== false,
-	);
+	const { data: user } = useCurrentUser();
+	const collections = hasAdminPermission(user, "content:create")
+		? visibleCollectionEntries(manifest.collections).filter(
+				([, config]) => config.quickCreate !== false,
+			)
+		: [];
+	const canUpload = hasAdminPermission(user, "media:upload");
 
 	return (
 		<div className="flex flex-wrap items-center gap-2">
@@ -358,7 +363,7 @@ function QuickActions({ manifest }: { manifest: AdminManifest }) {
 					{config.labelSingular ?? config.label}
 				</RouterLinkButton>
 			))}
-			{!manifest.admin?.hiddenNavItems?.includes("media") && (
+			{canUpload && !manifest.admin?.hiddenNavItems?.includes("media") && (
 				<RouterLinkButton to="/media" variant="secondary" icon={<Upload aria-hidden="true" />}>
 					{t`Upload Media`}
 				</RouterLinkButton>

@@ -543,3 +543,77 @@ describe("buildNavGroups", () => {
 		expect(labels).not.toContain("Orders again");
 	});
 });
+
+describe("navigation by role on a multi-site site", () => {
+	const i18n = setupI18n({ locale: "en", messages: { en: {} } });
+
+	function visibleIds(role: number) {
+		const groups = buildNavGroups({
+			manifest: {
+				collections: { posts: { label: "Posts" } },
+				plugins: {},
+				taxonomies: [{ name: "category", label: "Categories" }],
+				multiSite: { siteId: "site_1", orgId: "org_1" },
+			},
+			pluginAdmins: {},
+			role,
+			i18n,
+			translate: i18n._.bind(i18n),
+		});
+		return Object.fromEntries(
+			groups.map((navGroup) => [
+				navGroup.key,
+				navGroup.entries.flatMap((entry) =>
+					entry.kind === "item" ? [entry.item.id] : entry.items.map((item) => item.id),
+				),
+			]),
+		);
+	}
+
+	const content = ["/content/posts", "/media"];
+
+	it("shows an Admin every area, including users, plugins, import and organizations", () => {
+		expect(visibleIds(ROLE_ADMIN)).toEqual({
+			top: ["/", "/calendar"],
+			content,
+			manage: [
+				"/comments",
+				"/menus",
+				"/redirects",
+				"/widgets",
+				"/sections",
+				"/taxonomies/category",
+				"/bylines",
+			],
+			admin: [
+				"/content-types",
+				"/byline-schema",
+				"/users",
+				"/organizations",
+				"/plugins-manager",
+				"/import/wordpress",
+				"/settings",
+			],
+		});
+	});
+
+	it("shows an Editor content, site structure and their own settings, but no admin areas", () => {
+		expect(visibleIds(ROLE_EDITOR)).toEqual({
+			top: ["/", "/calendar"],
+			content,
+			manage: ["/comments", "/menus", "/widgets", "/sections", "/taxonomies/category", "/bylines"],
+			admin: ["/settings"],
+		});
+	});
+
+	it.each([
+		["Author", ROLE_AUTHOR],
+		["Contributor", ROLE_CONTRIBUTOR],
+	])("shows the %s role only content, media and their own settings", (_name, role) => {
+		expect(visibleIds(role)).toEqual({
+			top: ["/", "/calendar"],
+			content,
+			admin: ["/settings"],
+		});
+	});
+});

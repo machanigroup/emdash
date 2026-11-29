@@ -13,6 +13,8 @@ import { useQuery } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
 
 import { fetchSwitcherSites, type SwitcherSite, switchToSite } from "../../lib/api";
+import { useCurrentUser } from "../../lib/api/current-user.js";
+import { hasAdminPermission } from "../../lib/permissions.js";
 import { BrandIcon } from "../Logo.js";
 import { SiteLogoTile, siteDomain } from "./site-logo.js";
 
@@ -44,6 +46,7 @@ function groupByOrganization(sites: SwitcherSite[]) {
 export function SiteSwitcher({ currentSiteId, logoUrl, brandName }: SiteSwitcherProps) {
 	const { t } = useLingui();
 	const navigate = useNavigate();
+	const { data: user } = useCurrentUser();
 	const { data: sites } = useQuery({
 		queryKey: ["multisite", "switcher-sites"],
 		queryFn: fetchSwitcherSites,
@@ -135,13 +138,17 @@ export function SiteSwitcher({ currentSiteId, logoUrl, brandName }: SiteSwitcher
 						disabled
 					>{t`You don't have access to any sites yet`}</DropdownMenu.Item>
 				)}
-				<DropdownMenu.Separator />
-				<DropdownMenu.Item
-					icon={<Buildings className="size-4" aria-hidden="true" />}
-					onClick={() => void navigate({ to: "/organizations" })}
-				>
-					{t`Manage organizations`}
-				</DropdownMenu.Item>
+				{hasAdminPermission(user, "orgs:members") && (
+					<>
+						<DropdownMenu.Separator />
+						<DropdownMenu.Item
+							icon={<Buildings className="size-4" aria-hidden="true" />}
+							onClick={() => void navigate({ to: "/organizations" })}
+						>
+							{t`Manage organizations`}
+						</DropdownMenu.Item>
+					</>
+				)}
 			</DropdownMenu.Content>
 		</DropdownMenu>
 	);

@@ -22,6 +22,7 @@ import * as React from "react";
 
 import { fetchManifest } from "../lib/api";
 import { useCurrentUser } from "../lib/api/current-user.js";
+import { hasAdminPermission } from "../lib/permissions.js";
 import { SUPPORTED_LOCALES } from "../locales/index.js";
 import { useLocale } from "../locales/useLocale.js";
 import { SiteContext } from "./multisite/SiteContext.js";
@@ -40,8 +41,10 @@ export function Settings() {
 	const { t } = useLingui();
 	const { locale, setLocale } = useLocale();
 	const showSecuritySettings = manifest?.authMode === "passkey";
-	const isAdmin = (currentUser?.role ?? 0) >= 50;
-	const showMediaUsageSettings = isAdmin;
+	const canManageSettings = hasAdminPermission(currentUser, "settings:manage");
+	const canManageSchema = hasAdminPermission(currentUser, "schema:manage");
+	const canManageBackups = hasAdminPermission(currentUser, "backups:manage");
+	const canTransfer = hasAdminPermission(currentUser, "transfer:export");
 	const selectedLocale = SUPPORTED_LOCALES.find((option) => option.code === locale) ?? null;
 
 	return (
@@ -52,7 +55,7 @@ export function Settings() {
 			</header>
 
 			<div className="mt-6 grid gap-8">
-				{isAdmin ? (
+				{canManageSettings ? (
 					<SettingsSection title={t`Site`}>
 						<SettingsNavRow
 							to="/settings/general"
@@ -75,20 +78,24 @@ export function Settings() {
 					</SettingsSection>
 				) : null}
 
-				{showMediaUsageSettings ? (
+				{canManageSchema || canManageSettings ? (
 					<SettingsSection title={t`Media`}>
-						<SettingsNavRow
-							to="/settings/media-usage"
-							icon={<Images className="h-5 w-5" />}
-							title={t`Media usage tracking`}
-							description={t`Track where media is used across your content`}
-						/>
-						<SettingsNavRow
-							to="/settings/uploads"
-							icon={<UploadSimple className="h-5 w-5" />}
-							title={t`Upload rules`}
-							description={t`Allowed file types and size limits per type`}
-						/>
+						{canManageSchema ? (
+							<SettingsNavRow
+								to="/settings/media-usage"
+								icon={<Images className="h-5 w-5" />}
+								title={t`Media usage tracking`}
+								description={t`Track where media is used across your content`}
+							/>
+						) : null}
+						{canManageSettings ? (
+							<SettingsNavRow
+								to="/settings/uploads"
+								icon={<UploadSimple className="h-5 w-5" />}
+								title={t`Upload rules`}
+								description={t`Allowed file types and size limits per type`}
+							/>
+						) : null}
 					</SettingsSection>
 				) : null}
 
@@ -100,7 +107,7 @@ export function Settings() {
 							title={t`Security`}
 							description={t`Manage your passkeys and authentication`}
 						/>
-						{isAdmin ? (
+						{canManageSettings ? (
 							<SettingsNavRow
 								to="/settings/allowed-domains"
 								icon={<Globe className="h-5 w-5" />}
@@ -122,7 +129,7 @@ export function Settings() {
 					</SettingsSection>
 				) : null}
 
-				{isAdmin ? (
+				{canManageSettings ? (
 					<SettingsSection title={t`API Tokens`}>
 						<SettingsNavRow
 							to="/settings/api-tokens"
@@ -133,26 +140,32 @@ export function Settings() {
 					</SettingsSection>
 				) : null}
 
-				{isAdmin ? (
+				{canManageSettings || canManageBackups || canTransfer ? (
 					<SettingsSection title={t`Email Settings`}>
-						<SettingsNavRow
-							to="/settings/email"
-							icon={<Envelope className="h-5 w-5" />}
-							title={t`Email`}
-							description={t`View email provider status and send test emails`}
-						/>
-						<SettingsNavRow
-							to="/settings/backups"
-							icon={<DownloadSimple className="h-5 w-5" />}
-							title={t`Backups`}
-							description={t`Download backups and schedule automatic backups to storage`}
-						/>
-						<SettingsNavRow
-							to="/settings/transfer"
-							icon={<ArrowsLeftRight className="h-5 w-5" />}
-							title={t`Transfer`}
-							description={t`Move this site to another EmDash installation, or import a site package`}
-						/>
+						{canManageSettings ? (
+							<SettingsNavRow
+								to="/settings/email"
+								icon={<Envelope className="h-5 w-5" />}
+								title={t`Email`}
+								description={t`View email provider status and send test emails`}
+							/>
+						) : null}
+						{canManageBackups ? (
+							<SettingsNavRow
+								to="/settings/backups"
+								icon={<DownloadSimple className="h-5 w-5" />}
+								title={t`Backups`}
+								description={t`Download backups and schedule automatic backups to storage`}
+							/>
+						) : null}
+						{canTransfer ? (
+							<SettingsNavRow
+								to="/settings/transfer"
+								icon={<ArrowsLeftRight className="h-5 w-5" />}
+								title={t`Transfer`}
+								description={t`Move this site to another EmDash installation, or import a site package`}
+							/>
+						) : null}
 					</SettingsSection>
 				) : null}
 

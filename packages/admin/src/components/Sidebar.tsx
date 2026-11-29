@@ -14,6 +14,7 @@ import { formatAdminVersion } from "../lib/admin-version.js";
 import { useAdminLayout } from "../lib/api/admin-layout.js";
 import { fetchCommentCounts } from "../lib/api/comments";
 import { useCurrentUser } from "../lib/api/current-user";
+import { hasAdminPermission, PERMISSION_MIN_ROLE } from "../lib/permissions.js";
 import { resolvePluginPagePath, usePluginAdmins, type PluginAdmins } from "../lib/plugin-context";
 import {
 	groupNavItems,
@@ -43,11 +44,6 @@ import { RouterLinkButton } from "./RouterLinkButton.js";
 export { KumoSidebar as Sidebar, useSidebar };
 export { resolveNavIcon, toPhosphorIconName };
 
-// Role levels (matching @emdash-cms/auth)
-const ROLE_ADMIN = 50;
-const ROLE_EDITOR = 40;
-const ROLE_CONTRIBUTOR = 20;
-
 /**
  * Static invariants for nav entries that have AC-level visibility
  * requirements (Phase 5 of Discussion #1174: "Admin sees the 'Byline
@@ -63,7 +59,7 @@ const ROLE_CONTRIBUTOR = 20;
  */
 export const BYLINE_SCHEMA_NAV_ITEM = {
 	to: "/byline-schema" as const,
-	minRole: ROLE_ADMIN,
+	minRole: PERMISSION_MIN_ROLE["schema:manage"],
 	icon: ADMIN_NAV_ICONS.bylineSchema,
 } as const;
 
@@ -480,7 +476,7 @@ export function buildNavGroups(input: NavBuildInput): NavGroup[] {
 			to: "/calendar",
 			label: translate(msg`Calendar`),
 			icon: ADMIN_NAV_ICONS.calendar,
-			minRole: ROLE_CONTRIBUTOR,
+			minRole: PERMISSION_MIN_ROLE["content:read_drafts"],
 			navId: "calendar",
 		},
 	];
@@ -515,7 +511,7 @@ export function buildNavGroups(input: NavBuildInput): NavGroup[] {
 			to: "/comments",
 			label: translate(msg`Comments`),
 			icon: ADMIN_NAV_ICONS.comments,
-			minRole: ROLE_EDITOR,
+			minRole: PERMISSION_MIN_ROLE["comments:moderate"],
 			badge: input.commentBadge,
 			navId: "comments",
 		},
@@ -523,35 +519,35 @@ export function buildNavGroups(input: NavBuildInput): NavGroup[] {
 			to: "/menus",
 			label: translate(msg`Menus`),
 			icon: ADMIN_NAV_ICONS.menus,
-			minRole: ROLE_EDITOR,
+			minRole: PERMISSION_MIN_ROLE["menus:manage"],
 			navId: "menus",
 		},
 		{
 			to: "/redirects",
 			label: translate(msg`Redirects`),
 			icon: ADMIN_NAV_ICONS.redirects,
-			minRole: ROLE_ADMIN,
+			minRole: PERMISSION_MIN_ROLE["redirects:manage"],
 			navId: "redirects",
 		},
 		{
 			to: "/widgets",
 			label: translate(msg`Widgets`),
 			icon: ADMIN_NAV_ICONS.widgets,
-			minRole: ROLE_EDITOR,
+			minRole: PERMISSION_MIN_ROLE["widgets:manage"],
 			navId: "widgets",
 		},
 		{
 			to: "/sections",
 			label: translate(msg`Sections`),
 			icon: ADMIN_NAV_ICONS.sections,
-			minRole: ROLE_EDITOR,
+			minRole: PERMISSION_MIN_ROLE["sections:manage"],
 			navId: "sections",
 		},
 		{
 			to: "/bylines",
 			label: translate(msg`Bylines`),
 			icon: ADMIN_NAV_ICONS.bylines,
-			minRole: ROLE_EDITOR,
+			minRole: PERMISSION_MIN_ROLE["bylines:manage"],
 			navId: "bylines",
 		},
 	];
@@ -566,7 +562,7 @@ export function buildNavGroups(input: NavBuildInput): NavGroup[] {
 			icon: getTaxonomyNavIcon(tax),
 			params: { taxonomy: tax.name },
 			search: routeLocale ? { locale: routeLocale } : undefined,
-			minRole: ROLE_EDITOR,
+			minRole: PERMISSION_MIN_ROLE["taxonomies:manage"],
 		};
 		const group = taxonomyGroup(tax.collections ?? [], collectionGroups);
 		if (group) {
@@ -581,18 +577,30 @@ export function buildNavGroups(input: NavBuildInput): NavGroup[] {
 			to: "/content-types",
 			label: translate(msg`Content Types`),
 			icon: ADMIN_NAV_ICONS.contentTypes,
-			minRole: ROLE_ADMIN,
+			minRole: PERMISSION_MIN_ROLE["schema:manage"],
 		},
 		{ ...BYLINE_SCHEMA_NAV_ITEM, label: translate(msg`Byline Schema`) },
-		{ to: "/users", label: translate(msg`Users`), icon: Users, minRole: ROLE_ADMIN },
+		{
+			to: "/users",
+			label: translate(msg`Users`),
+			icon: Users,
+			minRole: PERMISSION_MIN_ROLE["users:manage"],
+		},
 		...(manifest.multiSite
-			? [{ to: "/organizations", label: translate(msg`Organizations`), icon: Buildings }]
+			? [
+					{
+						to: "/organizations",
+						label: translate(msg`Organizations`),
+						icon: Buildings,
+						minRole: PERMISSION_MIN_ROLE["orgs:members"],
+					},
+				]
 			: []),
 		{
 			to: "/plugins-manager",
 			label: translate(msg`Plugins`),
 			icon: ADMIN_NAV_ICONS.plugins,
-			minRole: ROLE_ADMIN,
+			minRole: PERMISSION_MIN_ROLE["plugins:manage"],
 		},
 	];
 
@@ -601,7 +609,7 @@ export function buildNavGroups(input: NavBuildInput): NavGroup[] {
 			to: "/plugins/registry",
 			label: translate(msg`Registry`),
 			icon: Storefront,
-			minRole: ROLE_ADMIN,
+			minRole: PERMISSION_MIN_ROLE["plugins:manage"],
 		});
 	}
 
@@ -610,10 +618,15 @@ export function buildNavGroups(input: NavBuildInput): NavGroup[] {
 			to: "/import/wordpress",
 			label: translate(msg`Import`),
 			icon: ADMIN_NAV_ICONS.import,
-			minRole: ROLE_ADMIN,
+			minRole: PERMISSION_MIN_ROLE["import:execute"],
 			navId: "import",
 		},
-		{ to: "/settings", label: translate(msg`Settings`), icon: Gear, minRole: ROLE_ADMIN },
+		{
+			to: "/settings",
+			label: translate(msg`Settings`),
+			icon: Gear,
+			minRole: PERMISSION_MIN_ROLE["auth:manage_own_credentials"],
+		},
 	);
 
 	const translatePluginLabel = declaredLabelTranslator(input.i18n, (id) => translate(id));
@@ -693,7 +706,9 @@ export function SidebarNav({ manifest }: SidebarNavProps) {
 		queryFn: fetchCommentCounts,
 		staleTime: 60 * 1000,
 		retry: false,
-		enabled: role >= ROLE_EDITOR && !manifest.admin?.hiddenNavItems?.includes("comments"),
+		enabled:
+			hasAdminPermission({ role }, "comments:moderate") &&
+			!manifest.admin?.hiddenNavItems?.includes("comments"),
 	});
 	const commentBadge = commentCounts?.pending;
 
