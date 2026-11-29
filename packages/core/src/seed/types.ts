@@ -36,7 +36,10 @@ export interface SeedFile {
 		author?: string;
 	};
 
-	/** Site settings */
+	/**
+	 * Site settings. `landingPage.id` can name an entry of this seed's
+	 * `content` as `$ref:<entry id>`.
+	 */
 	settings?: Partial<SiteSettings>;
 
 	/** Collection definitions */

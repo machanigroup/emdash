@@ -976,6 +976,10 @@ export function validateSeed(data: unknown): ValidationResult {
 		}
 	}
 
+	if (isRecord(seed.settings) && seed.settings.landingPage !== undefined) {
+		validateSeedLandingPage(seed.settings.landingPage, seed.content, errors, warnings);
+	}
+
 	// Validate byline refs in content
 	if (seed.content) {
 		const seedBylineIds = new Set<string>((seed.bylines ?? []).map((byline) => byline.id));
@@ -1008,6 +1012,34 @@ export function validateSeed(data: unknown): ValidationResult {
 		errors,
 		warnings,
 	};
+}
+
+function validateSeedLandingPage(
+	landingPage: unknown,
+	content: SeedFile["content"],
+	errors: string[],
+	warnings: string[],
+): void {
+	if (
+		!isRecord(landingPage) ||
+		typeof landingPage.collection !== "string" ||
+		!COLLECTION_FIELD_SLUG_PATTERN.test(landingPage.collection) ||
+		typeof landingPage.id !== "string" ||
+		landingPage.id.length === 0
+	) {
+		errors.push(
+			'settings.landingPage: must be { "collection": "<collection slug>", "id": "<entry id or $ref:seed id>" }',
+		);
+		return;
+	}
+	if (!landingPage.id.startsWith("$ref:")) return;
+	const seedId = landingPage.id.slice("$ref:".length);
+	const entries = content?.[landingPage.collection];
+	if (!Array.isArray(entries) || !entries.some((entry) => entry.id === seedId)) {
+		warnings.push(
+			`settings.landingPage: references unknown ${landingPage.collection} content "${seedId}"`,
+		);
+	}
 }
 
 /**

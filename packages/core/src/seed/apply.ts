@@ -109,6 +109,18 @@ async function replaceSeedChildren(
 	});
 }
 
+const SEED_REF_PREFIX = "$ref:";
+
+function seedLandingPageRef(
+	landingPage: Partial<SiteSettings>["landingPage"],
+): { collection: string; seedId: string } | undefined {
+	if (!landingPage?.id.startsWith(SEED_REF_PREFIX)) return undefined;
+	return {
+		collection: landingPage.collection,
+		seedId: landingPage.id.slice(SEED_REF_PREFIX.length),
+	};
+}
+
 async function applySiteSettings(
 	db: Kysely<Database>,
 	settings: Partial<SiteSettings>,
@@ -405,9 +417,16 @@ async function applySeedWrites(
 		}
 	};
 
-	// 1. Site settings
+	// 1. Site settings. A landing page naming seed content waits for that content.
+	const deferredLandingPage = seedLandingPageRef(seed.settings?.landingPage);
 	if (seed.settings) {
-		await applySiteSettings(db, seed.settings, onConflict, result);
+		const { landingPage: _landingPage, ...otherSettings } = seed.settings;
+		await applySiteSettings(
+			db,
+			deferredLandingPage ? otherSettings : seed.settings,
+			onConflict,
+			result,
+		);
 	}
 
 	// 2. Declared relations, before the fields that name them
@@ -1146,6 +1165,22 @@ async function applySeedWrites(
 	if (!complete) {
 		await invalidateSeedCaches();
 		return { result, complete, progress };
+	}
+
+	if (deferredLandingPage) {
+		const id = seedIdMap.get(deferredLandingPage.seedId);
+		if (id) {
+			await applySiteSettings(
+				db,
+				{ landingPage: { collection: deferredLandingPage.collection, id } },
+				onConflict,
+				result,
+			);
+		} else {
+			console.warn(
+				`settings.landingPage: content "${deferredLandingPage.seedId}" was not applied; the landing page is not set.`,
+			);
+		}
 	}
 
 	// 8. Menus and Menu Items (after content so refs can resolve)

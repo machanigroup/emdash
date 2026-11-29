@@ -48,6 +48,7 @@ import type {
 	SeedBylineCredit,
 	SeedBlockType,
 } from "../../seed/types.js";
+import type { LandingPageReference } from "../../settings/types.js";
 import { classifySetting } from "../../transfer/format/settings.js";
 import { isMissingTableError } from "../../utils/db-errors.js";
 import { slugify } from "../../utils/slugify.js";
@@ -229,6 +230,20 @@ export async function exportSeed(
 		);
 	}
 
+	if (seed.settings?.landingPage) {
+		const landingPage = await landingPageSeedRef(
+			db,
+			seed.settings.landingPage,
+			exportedContent?.groupSeedIds,
+		);
+		if (landingPage) {
+			seed.settings.landingPage = landingPage;
+		} else {
+			delete seed.settings.landingPage;
+			warn("The landing page setting was left out: its entry is not in the exported content.");
+		}
+	}
+
 	seed.menus = await exportMenus(db, i18nEnabled, exportedContent?.groupSeedIds ?? new Map());
 
 	const redirects = await exportRedirects(db, warn);
@@ -382,6 +397,20 @@ async function detectLocaleInfo(
 		i18nEnabled: locales.size > 1,
 		defaultLocale: locales.size === 1 ? [...locales][0] : undefined,
 	};
+}
+
+/** The landing page as a `$ref:` to the exported entry of its translation group. */
+async function landingPageSeedRef(
+	db: Kysely<Database>,
+	landingPage: LandingPageReference,
+	groupSeedIds: ContentGroupSeedIds | undefined,
+): Promise<LandingPageReference | undefined> {
+	if (!groupSeedIds) return undefined;
+	const entry = await new ContentRepository(db)
+		.findById(landingPage.collection, landingPage.id)
+		.catch(() => null);
+	const seedId = entry ? groupSeedIds.get(entry.translationGroup ?? entry.id) : undefined;
+	return seedId ? { collection: landingPage.collection, id: `$ref:${seedId}` } : undefined;
 }
 
 /**
