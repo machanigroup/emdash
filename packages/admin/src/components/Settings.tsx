@@ -14,6 +14,7 @@ import {
 	CaretDown,
 	Images,
 	SidebarSimple,
+	UploadSimple,
 } from "@phosphor-icons/react";
 import { useQuery } from "@tanstack/react-query";
 import * as React from "react";
@@ -80,6 +81,12 @@ export function Settings() {
 							icon={<Images className="h-5 w-5" />}
 							title={t`Media usage tracking`}
 							description={t`Track where media is used across your content`}
+						/>
+						<SettingsNavRow
+							to="/settings/uploads"
+							icon={<UploadSimple className="h-5 w-5" />}
+							title={t`Upload rules`}
+							description={t`Allowed file types and size limits per type`}
 						/>
 					</SettingsSection>
 				) : null}

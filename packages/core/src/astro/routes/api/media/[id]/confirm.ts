@@ -8,16 +8,24 @@
  */
 
 import type { APIRoute } from "astro";
-import type { DownloadResult } from "emdash";
+import type { DownloadResult, Storage } from "emdash";
 
 import { requireOwnerPerm, requirePerm } from "#api/authorize.js";
 import { apiError, apiSuccess, handleError } from "#api/error.js";
 import { isParseError, parseOptionalBody } from "#api/parse.js";
 import { mediaConfirmBody } from "#api/schemas.js";
 import { MediaRepository } from "#db/repositories/media.js";
+import { contentMatchesType } from "#media/content-sniff.js";
 import { enrichImageMetadata } from "#media/enrich.js";
 import { readDimensions } from "#media/placeholder.js";
 import { THUMBNAIL_MAX_DIMENSION } from "#media/thumbnail.js";
+import {
+	loadUploadPolicy,
+	maxUploadSizeFor,
+	prepareUploadBytes,
+	readLeadingBytes,
+	SVG_MIME_TYPE,
+} from "#media/upload-policy.js";
 import type { MediaItem } from "#types";
 import { decodeBase64Bytes } from "#utils/base64.js";
 import { computeContentHash, MAX_CONTENT_HASH_BYTES } from "#utils/hash.js";
@@ -59,6 +67,27 @@ async function forgetUploadAttempt(repo: MediaRepository, storageKey: string): P
 	} catch (error) {
 		console.error("[media] confirm upload attempt cleanup failed:", error);
 	}
+}
+
+function sameBytes(a: Uint8Array, b: Uint8Array): boolean {
+	return a.byteLength === b.byteLength && a.every((byte, index) => byte === b[index]);
+}
+
+async function rejectStoredUpload(
+	storage: Storage,
+	repo: MediaRepository,
+	id: string,
+	storageKey: string,
+	response: Response,
+): Promise<Response> {
+	const failed = await repo.markFailed(id, storageKey);
+	if (!failed) return confirmationConflict(repo, id);
+	try {
+		await storage.delete(storageKey);
+	} catch (error) {
+		console.error("[media] confirm rejected upload cleanup failed:", error);
+	}
+	return response;
 }
 
 async function confirmationConflict(repo: MediaRepository, id: string): Promise<Response> {
@@ -203,17 +232,77 @@ export const POST: APIRoute = async ({ params, request, locals }) => {
 			}
 			confirmedSize = storedFile.size;
 
+			const policy = await loadUploadPolicy(emdash.db);
+			const isSvg = existing.mimeType === SVG_MIME_TYPE;
+			const typeMaxSize = maxUploadSizeFor(
+				policy,
+				existing.mimeType,
+				isSvg ? MAX_PLACEHOLDER_DOWNLOAD_BYTES : Number.POSITIVE_INFINITY,
+			);
+			if (storedFile.size > typeMaxSize) {
+				await cancelDownload(storedFile);
+				return rejectStoredUpload(
+					emdash.storage,
+					repo,
+					id,
+					existing.storageKey,
+					apiError("PAYLOAD_TOO_LARGE", "File exceeds the maximum size for its type", 413),
+				);
+			}
+
 			const isImage = existing.mimeType.startsWith("image/");
 			const canBuffer = storedFile.size <= MAX_PLACEHOLDER_DOWNLOAD_BYTES;
-			const hasServerHash =
-				contentHash !== null && (await repo.hasUploadAttempt(existing.storageKey));
+			const proxied = await repo.hasUploadAttempt(existing.storageKey);
+			const hasServerHash = contentHash !== null && proxied;
+			let leadingBytes: Uint8Array | null = null;
 			if (canBuffer && (isImage || !hasServerHash)) {
-				const bytes = await consumeDownload(storedFile);
+				let bytes = await consumeDownload(storedFile);
+				if (isSvg) {
+					const prepared = prepareUploadBytes(existing.mimeType, bytes);
+					if (!prepared.ok) {
+						return rejectStoredUpload(
+							emdash.storage,
+							repo,
+							id,
+							existing.storageKey,
+							apiError(prepared.code, prepared.message, 400),
+						);
+					}
+					if (!sameBytes(prepared.bytes, bytes)) {
+						await emdash.storage.upload({
+							key: existing.storageKey,
+							body: prepared.bytes,
+							contentType: existing.mimeType,
+						});
+						bytes = prepared.bytes;
+						confirmedSize = bytes.byteLength;
+					}
+				} else {
+					leadingBytes = bytes;
+				}
 				contentHash = bytes.byteLength > 0 ? await computeContentHash(bytes) : null;
 				if (isImage && bytes.byteLength > 0) imageBytes = bytes;
 			} else {
 				if (!hasServerHash) contentHash = null;
 				await cancelDownload(storedFile);
+				// The upload route checks the bytes it streams through itself.
+				if (!proxied && storedFile.size > 0) {
+					leadingBytes = await readLeadingBytes(emdash.storage, existing.storageKey);
+				}
+			}
+
+			if (
+				leadingBytes &&
+				leadingBytes.byteLength > 0 &&
+				!contentMatchesType(existing.mimeType, leadingBytes)
+			) {
+				return rejectStoredUpload(
+					emdash.storage,
+					repo,
+					id,
+					existing.storageKey,
+					apiError("INVALID_TYPE", "File contents do not match its file type", 400),
+				);
 			}
 		}
 

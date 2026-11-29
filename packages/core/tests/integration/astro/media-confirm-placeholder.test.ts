@@ -5,6 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { POST as postConfirm } from "../../../src/astro/routes/api/media/[id]/confirm.js";
 import { MediaRepository } from "../../../src/database/repositories/media.js";
 import type { Database } from "../../../src/database/types.js";
+import { UPLOAD_SNIFF_BYTES } from "../../../src/media/content-sniff.js";
 import { computeContentHash } from "../../../src/utils/hash.js";
 import { JPEG_4x4, PNG_4x4, PNG_TRANSPARENT_2x2 } from "../../utils/image-fixtures.js";
 import { setupTestDatabase, teardownTestDatabase } from "../../utils/test-db.js";
@@ -433,7 +434,7 @@ describe("POST /media/:id/confirm — placeholder read-back", () => {
 	});
 
 	it.each([true, false])(
-		"uses a thumbnail for an oversized original without reading its body (dimensions supplied: %s)",
+		"uses a thumbnail for an oversized original without reading its whole body (dimensions supplied: %s)",
 		async (supplyDimensions) => {
 			const repo = new MediaRepository(db);
 			const reportedSize = 8 * 1024 * 1024 + 1;
@@ -450,11 +451,20 @@ describe("POST /media/:id/confirm — placeholder read-back", () => {
 			const cancel = vi.fn(async () => undefined);
 			const storage = {
 				exists: vi.fn(async () => true),
-				download: vi.fn(async () => ({
-					body: { getReader, cancel },
-					contentType: "image/jpeg",
-					size: reportedSize,
-				})),
+				download: vi.fn(async (_key: string, options?: { range?: { length?: number } }) =>
+					options?.range
+						? {
+								body: new Response(JPEG_4x4).body as ReadableStream<Uint8Array>,
+								contentType: "image/jpeg",
+								size: reportedSize,
+								range: { offset: 0, length: JPEG_4x4.byteLength },
+							}
+						: {
+								body: { getReader, cancel },
+								contentType: "image/jpeg",
+								size: reportedSize,
+							},
+				),
 			};
 
 			const res = await postConfirm(
@@ -473,6 +483,9 @@ describe("POST /media/:id/confirm — placeholder read-back", () => {
 			expect(res.status).toBe(200);
 			expect(getReader).not.toHaveBeenCalled();
 			expect(cancel).toHaveBeenCalledOnce();
+			expect(storage.download).toHaveBeenLastCalledWith("large.jpg", {
+				range: { offset: 0, length: UPLOAD_SNIFF_BYTES },
+			});
 			expect(await repo.findById(pending.id)).toMatchObject({
 				status: "ready",
 				width: supplyDimensions ? 4000 : null,

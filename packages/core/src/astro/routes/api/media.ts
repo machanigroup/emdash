@@ -12,7 +12,7 @@ import { ulid } from "ulidx";
 
 import { canReadMediaUsageCount, requirePerm } from "#api/authorize.js";
 import { apiError, apiSuccess, handleError, unwrapResult } from "#api/error.js";
-import { GLOBAL_UPLOAD_ALLOWLIST, resolveFieldAllowlist } from "#api/handlers/media-allowlist.js";
+import { resolveFieldAllowlist } from "#api/handlers/media-allowlist.js";
 import { handleMediaUsageSummaries } from "#api/handlers/media-usage.js";
 import { isParseError, parseQuery } from "#api/parse.js";
 import {
@@ -26,7 +26,13 @@ import {
 } from "#api/schemas.js";
 import { MediaRepository } from "#db/repositories/media.js";
 import { enrichImageMetadata } from "#media/enrich.js";
-import { matchesMimeAllowlist, resolveUploadMimeType } from "#media/mime.js";
+import { resolveUploadMimeType } from "#media/mime.js";
+import {
+	isUploadTypeAllowed,
+	loadUploadPolicy,
+	maxUploadSizeFor,
+	prepareUploadBytes,
+} from "#media/upload-policy.js";
 import { computeContentHash } from "#utils/hash.js";
 
 import type { MediaItem } from "../../types.js";
@@ -205,27 +211,29 @@ export const POST: APIRoute = async ({ request, locals }) => {
 		const fieldAllowlist = fieldId
 			? await resolveFieldAllowlist(emdash.db, fieldId, blockType, blockVersion)
 			: null;
-		const allowlist = fieldAllowlist ?? [...GLOBAL_UPLOAD_ALLOWLIST];
+		const policy = await loadUploadPolicy(emdash.db);
 
 		// Browsers that don't know a format (e.g. `.jxl`) may send an empty or
 		// generic type; fall back to the extension map so allowed uploads aren't
 		// rejected just because the client can't identify them.
 		const mimeType = resolveUploadMimeType(file.name, file.type);
-		if (!mimeType || !matchesMimeAllowlist(mimeType, allowlist)) {
+		if (!mimeType || !isUploadTypeAllowed(policy, mimeType, fieldAllowlist)) {
 			return apiError("INVALID_TYPE", "File type not allowed", 400);
 		}
 
 		// Check file size before buffering
-		if (file.size > maxUploadSize) {
+		const typeMaxSize = maxUploadSizeFor(policy, mimeType, maxUploadSize);
+		if (file.size > typeMaxSize) {
 			return apiError(
 				"PAYLOAD_TOO_LARGE",
-				`File exceeds maximum size of ${formatFileSize(maxUploadSize)}`,
+				`File exceeds maximum size of ${formatFileSize(typeMaxSize)}`,
 				413,
 			);
 		}
 
-		// Get file content and compute hash
-		const buffer = new Uint8Array(await file.arrayBuffer());
+		const prepared = prepareUploadBytes(mimeType, new Uint8Array(await file.arrayBuffer()));
+		if (!prepared.ok) return apiError(prepared.code, prepared.message, 400);
+		const buffer = prepared.bytes;
 		const contentHash = await computeContentHash(buffer);
 
 		// Check for existing media with same content hash (deduplication)
@@ -280,7 +288,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
 		const result = await emdash.handleMediaCreate({
 			filename,
 			mimeType,
-			size: file.size,
+			size: buffer.byteLength,
 			alt: metadataResult.data.alt,
 			caption: metadataResult.data.caption,
 			// Client dimensions win over server header dimensions: the browser's

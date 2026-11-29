@@ -49,6 +49,7 @@ import {
 import { enrichImageMetadata } from "../media/enrich.js";
 import { isRouteCachedMedia } from "../media/image-endpoint.js";
 import { matchesMimeAllowlist, normalizeMime } from "../media/mime.js";
+import { prepareUploadBytes } from "../media/upload-policy.js";
 import { markContentMediaUsageCollectionStaleSafely } from "../media/usage/content-refresh.js";
 import { SchemaRegistry } from "../schema/registry.js";
 import { invalidateSiteSettingsCache } from "../settings/index.js";
@@ -1070,12 +1071,16 @@ export function createMediaAccessWithWrite(
 			}
 
 			const mimeType = allowedUploadType(contentType);
+			const prepared = prepareUploadBytes(mimeType, new Uint8Array(bytes));
+			if (!prepared.ok) {
+				throw new PluginRouteError("UNSUPPORTED_MEDIA_TYPE", prepared.message, 415);
+			}
 			const { basename, storageKey } = uploadStorageKey(filename, mimeType);
 
 			// Upload to storage first
 			await storage.upload({
 				key: storageKey,
-				body: new Uint8Array(bytes),
+				body: prepared.bytes,
 				contentType: mimeType,
 			});
 

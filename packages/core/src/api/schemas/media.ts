@@ -402,3 +402,30 @@ export const mediaStreamUploadResponseSchema = z
 		size: z.number().int().nonnegative(),
 	})
 	.meta({ id: "MediaStreamUploadResponse" });
+
+const uploadTypeEntry = z
+	.string()
+	.trim()
+	.toLowerCase()
+	.regex(
+		/^[a-z0-9][a-z0-9!#$&^_+\-.]*\/(?:[a-z0-9][a-z0-9!#$&^_+\-.]*)?$/,
+		"Expected a MIME type such as image/png, or a type prefix such as video/",
+	);
+
+export const uploadPolicyBody = z
+	.object({
+		allowedTypes: z.array(uploadTypeEntry).min(1).max(100).nullable(),
+		sizeLimits: z
+			.array(
+				z.object({
+					type: uploadTypeEntry,
+					maxBytes: z.number().int().positive(),
+				}),
+			)
+			.max(50)
+			.refine(
+				(limits) => new Set(limits.map((limit) => limit.type)).size === limits.length,
+				"Each type can have only one size limit",
+			),
+	})
+	.meta({ id: "UploadPolicyBody" });

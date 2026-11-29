@@ -10,6 +10,7 @@ import {
 	MUTABLE_MEDIA_CACHE_CONTROL,
 } from "#media/image-endpoint.js";
 import { normalizeMime } from "#media/mime.js";
+import { loadUploadPolicy, maxUploadSizeFor, prepareUploadBytes } from "#media/upload-policy.js";
 import { computeContentHash } from "#utils/hash.js";
 
 export const prerender = false;
@@ -51,7 +52,7 @@ export const PUT: APIRoute = async ({ params, request, locals, cache }) => {
 	if (!Number.isFinite(rawMax) || rawMax <= 0) {
 		return apiError("CONFIGURATION_ERROR", "Invalid maxUploadSize configuration", 500);
 	}
-	const maxUploadSize = rawMax;
+	const maxUploadSize = maxUploadSizeFor(await loadUploadPolicy(emdash.db), sourceMime, rawMax);
 	const contentLength = request.headers.get("Content-Length");
 	if (contentLength && parseInt(contentLength, 10) > maxUploadSize) {
 		return apiError("PAYLOAD_TOO_LARGE", "Upload too large", 413);
@@ -86,7 +87,9 @@ export const PUT: APIRoute = async ({ params, request, locals, cache }) => {
 		}
 		const { width, height } = metadataResult.data;
 
-		const bytes = new Uint8Array(await file.arrayBuffer());
+		const prepared = prepareUploadBytes(sourceMime, new Uint8Array(await file.arrayBuffer()));
+		if (!prepared.ok) return apiError(prepared.code, prepared.message, 400);
+		const bytes = prepared.bytes;
 		const contentHash = await computeContentHash(bytes);
 		try {
 			await emdash.storage.upload({

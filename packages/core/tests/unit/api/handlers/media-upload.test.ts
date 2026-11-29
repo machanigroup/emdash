@@ -18,6 +18,9 @@ import { setupTestDatabase, teardownTestDatabase } from "../../../utils/test-db.
 const PNG_BASE64 =
 	"iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==";
 const PNG_BYTES = Uint8Array.from(atob(PNG_BASE64), (c) => c.charCodeAt(0));
+// The start of a JPEG XL codestream
+const JXL_BYTES = new Uint8Array([0xff, 0x0a, 0xfa, 0x1f, 0x42, 0x10, 0x0a, 0x00]);
+const JXL_BASE64 = btoa(String.fromCharCode(...JXL_BYTES));
 
 function createFakeStorage() {
 	const uploads = new Map<string, { body: Uint8Array; contentType: string }>();
@@ -159,7 +162,7 @@ describe("handleMediaUpload (#620)", () => {
 	it("accepts a .jxl file by deriving image/jxl from the filename extension", async () => {
 		const result = await handleMediaUpload(db, storage, {
 			filename: "photo.jxl",
-			base64: PNG_BASE64,
+			base64: JXL_BASE64,
 			contentType: "application/octet-stream",
 		});
 
@@ -168,14 +171,14 @@ describe("handleMediaUpload (#620)", () => {
 		expect(result.data.item.mimeType).toBe("image/jxl");
 		expect(result.data.item.storageKey).toMatch(/\.jxl$/);
 		const uploaded = storage.uploads.get(result.data.item.storageKey);
-		expect(uploaded?.body).toEqual(PNG_BYTES);
+		expect(uploaded?.body).toEqual(JXL_BYTES);
 		expect(uploaded?.contentType).toBe("image/jxl");
 	});
 
 	it("accepts image/jxl when specified directly", async () => {
 		const result = await handleMediaUpload(db, storage, {
 			filename: "photo.jxl",
-			base64: PNG_BASE64,
+			base64: JXL_BASE64,
 			contentType: "image/jxl",
 		});
 

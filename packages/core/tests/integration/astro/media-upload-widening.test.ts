@@ -813,7 +813,9 @@ describeEachDialect("nested block field upload allowlists", (dialect) => {
 			validation: { allowedTypes: [], retiredTypes: ["attachment"] },
 		});
 		const request = buildUploadRequest({
-			file: new File(["svg"], "logo.svg", { type: "image/svg+xml" }),
+			file: new File(['<svg xmlns="http://www.w3.org/2000/svg" />'], "logo.svg", {
+				type: "image/svg+xml",
+			}),
 			fieldId: `${outerFieldId}:k1:partners.logo`,
 			blockType: "attachment",
 			blockVersion: 1,
@@ -851,7 +853,9 @@ describeEachDialect("nested block field upload allowlists", (dialect) => {
 		});
 		const { storage } = createMemoryStorage();
 		const request = buildUploadRequest({
-			file: new File(["svg"], "logo.svg", { type: "image/svg+xml" }),
+			file: new File(['<svg xmlns="http://www.w3.org/2000/svg" />'], "logo.svg", {
+				type: "image/svg+xml",
+			}),
 			fieldId: `${outerFieldId}:k1:partners.logo`,
 			blockType: "attachment",
 			blockVersion: 1,
@@ -921,7 +925,9 @@ describeEachDialect("nested block field upload allowlists", (dialect) => {
 				.where("id", "=", repeaterFieldId)
 				.execute();
 			const request = buildUploadRequest({
-				file: new File(["svg"], "logo.svg", { type: "image/svg+xml" }),
+				file: new File(['<svg xmlns="http://www.w3.org/2000/svg" />'], "logo.svg", {
+					type: "image/svg+xml",
+				}),
 				fieldId: `${repeaterFieldId}.logo`,
 			});
 			const response = await postMedia(
