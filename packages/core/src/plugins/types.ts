@@ -1480,6 +1480,21 @@ export type ContentPublishStateChangeEvent = ContentStateChangeEvent;
 export type ContentRestoreStateChangeEvent = ContentStateChangeEvent;
 
 /**
+ * Event for `content:afterRevisionRestore`, fired after an earlier version of an entry is
+ * restored. `content` is the entry as the restore left it.
+ */
+export interface ContentRevisionRestoreEvent extends ContentStateChangeEvent {
+	/** The version that was restored. */
+	revision: {
+		id: string;
+		/** When the version was saved. */
+		createdAt: string;
+		/** When the version first went live, or `null` if it never did. */
+		publishedAt: string | null;
+	};
+}
+
+/**
  * Content schedule/unschedule hook event.
  */
 export type ContentScheduleStateChangeEvent = ContentStateChangeEvent;
@@ -1569,6 +1584,11 @@ export type ContentAfterUnpublishHandler = (
 
 export type ContentAfterRestoreHandler = (
 	event: ContentRestoreStateChangeEvent,
+	ctx: PluginContext,
+) => Promise<void>;
+
+export type ContentAfterRevisionRestoreHandler = (
+	event: ContentRevisionRestoreEvent,
 	ctx: PluginContext,
 ) => Promise<void>;
 
@@ -1803,6 +1823,9 @@ export interface PluginHooks {
 		| HookConfig<ContentAfterUnpublishHandler>
 		| ContentAfterUnpublishHandler;
 	"content:afterRestore"?: HookConfig<ContentAfterRestoreHandler> | ContentAfterRestoreHandler;
+	"content:afterRevisionRestore"?:
+		| HookConfig<ContentAfterRevisionRestoreHandler>
+		| ContentAfterRevisionRestoreHandler;
 	"content:afterSchedule"?: HookConfig<ContentAfterScheduleHandler> | ContentAfterScheduleHandler;
 	"content:afterUnschedule"?:
 		| HookConfig<ContentAfterUnscheduleHandler>
@@ -2226,6 +2249,7 @@ export interface ResolvedPluginHooks {
 	"content:afterPublish"?: ResolvedHook<ContentAfterPublishHandler>;
 	"content:afterUnpublish"?: ResolvedHook<ContentAfterUnpublishHandler>;
 	"content:afterRestore"?: ResolvedHook<ContentAfterRestoreHandler>;
+	"content:afterRevisionRestore"?: ResolvedHook<ContentAfterRevisionRestoreHandler>;
 	"content:afterSchedule"?: ResolvedHook<ContentAfterScheduleHandler>;
 	"content:afterUnschedule"?: ResolvedHook<ContentAfterUnscheduleHandler>;
 	"media:beforeUpload"?: ResolvedHook<MediaBeforeUploadHandler>;

@@ -131,6 +131,7 @@ import type {
 } from "./plugins/sandbox/types.js";
 import type {
 	ActorInfo,
+	ContentRevisionRestoreEvent,
 	ContentActionOrigin,
 	ContentSaveHookDetails,
 	ContentItem as PluginContentItem,
@@ -6439,11 +6440,39 @@ export class EmDashRuntime {
 				},
 			};
 		}
-		return this.withRoomHold(
+		const result = await this.withRoomHold(
 			{ collection: revision.collection, id: revision.entryId },
 			{ actor: { id: callerUserId }, overwrite: async () => revision.data },
 			() => this.restoreRevision(revisionId, revision, callerUserId, role),
 		);
+		const data: unknown = result.success ? result.data : undefined;
+		const restored: unknown =
+			data && typeof data === "object" && "item" in data ? data.item : undefined;
+		if (restored && typeof restored === "object") {
+			this.runAfterRevisionRestoreHooks(
+				{ ...restored },
+				revision.collection,
+				{ id: revision.id, createdAt: revision.createdAt, publishedAt: revision.publishedAt },
+				role === undefined ? undefined : { id: callerUserId, role },
+			);
+		}
+		return result;
+	}
+
+	private runAfterRevisionRestoreHooks(
+		content: Record<string, unknown>,
+		collection: string,
+		revision: ContentRevisionRestoreEvent["revision"],
+		actor?: ActorInfo,
+	): void {
+		if (!this.hooks.hasHooks("content:afterRevisionRestore")) return;
+		after(async () => {
+			try {
+				await this.hooks.runContentAfterRevisionRestore(content, collection, revision, actor);
+			} catch (err) {
+				console.error("EmDash afterRevisionRestore hook error:", err);
+			}
+		});
 	}
 
 	private async restoreRevision(

@@ -621,6 +621,8 @@ export interface Revision {
 	data: Record<string, unknown>;
 	authorId: string | null;
 	createdAt: string;
+	/** When the version first went live, or `null` if it never did. Absent from older servers. */
+	publishedAt?: string | null;
 }
 
 export interface RevisionAuthor {
@@ -703,11 +705,18 @@ export async function fetchRevision(revisionId: string): Promise<Revision> {
 }
 
 /**
- * Restore a revision (updates content to this revision's data)
+ * Restore a revision (updates content to this revision's data). With `publish`, the restored
+ * version also goes live.
  */
-export async function restoreRevision(revisionId: string): Promise<ContentItem> {
+export async function restoreRevision(
+	revisionId: string,
+	options: { publish?: boolean } = {},
+): Promise<ContentItem> {
 	const response = await apiFetch(`${API_BASE}/revisions/${revisionId}/restore`, {
 		method: "POST",
+		...(options.publish
+			? { headers: { "Content-Type": "application/json" }, body: JSON.stringify({ publish: true }) }
+			: {}),
 	});
 
 	if (!response.ok) {

@@ -651,6 +651,9 @@ export interface CurrentUserInfo {
 export interface ContentEditorProps {
 	focusField?: string;
 	onFieldFocused?: () => void;
+	/** A saved version to open read-only, compared with the current version, once the entry loads. */
+	openRevisionId?: string;
+	onRevisionOpened?: () => void;
 	collection: string;
 	collectionLabel: string;
 	item?: ContentItem | null;
@@ -936,6 +939,8 @@ export function ContentEditor({
 	sendReferencesRef,
 	focusField,
 	onFieldFocused,
+	openRevisionId,
+	onRevisionOpened,
 }: ContentEditorProps) {
 	const { t } = useLingui();
 	const { locale: uiLocale } = useLocale();
@@ -1259,6 +1264,15 @@ export function ContentEditor({
 		},
 		onFocusFallback: focusAfterRevisionView,
 	});
+	const openRevision = revisionView.view;
+	const setRevisionCompareWith = revisionView.setCompareWith;
+	const revisionViewEnabled = supportsRevisions && !isNew && Boolean(item);
+	React.useEffect(() => {
+		if (!openRevisionId || !revisionViewEnabled) return;
+		setRevisionCompareWith("current");
+		openRevision(openRevisionId);
+		onRevisionOpened?.();
+	}, [openRevisionId, revisionViewEnabled, openRevision, setRevisionCompareWith, onRevisionOpened]);
 	const isViewing = revisionView.viewingId !== null;
 	const isViewingRef = React.useRef(isViewing);
 	isViewingRef.current = isViewing;
@@ -3142,6 +3156,11 @@ export function ContentEditor({
 											authorColor={revisionView.authorColor}
 											isCurrent={revisionView.isCurrent}
 											isPublished={revisionView.isPublished}
+											wasPublished={revisionView.wasPublished}
+											compareWith={revisionView.compareWith}
+											onCompareWithChange={revisionView.setCompareWith}
+											canCompareWithCurrent={revisionView.canCompareWithCurrent}
+											canPublish={Boolean(onPublish)}
 											sameAsCurrent={revisionView.sameAsCurrent}
 											hasDraft={
 												Boolean(item.draftRevisionId) &&

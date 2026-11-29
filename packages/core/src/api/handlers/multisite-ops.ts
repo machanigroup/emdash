@@ -363,6 +363,8 @@ export interface CrossSiteAuditEntry {
 	resourceId: string;
 	collection: string | null;
 	title: string | null;
+	/** For a restored version, when that version was saved. */
+	restoredFrom?: string | null;
 	userId: string | null;
 	/** The account's name or email, or null for system changes and removed accounts. */
 	userName: string | null;
@@ -551,6 +553,7 @@ export async function handleCrossSiteAudit(
 				resourceId: str(item.data.resourceId) ?? "",
 				collection: str(item.data.collection),
 				title: str(metadata.title),
+				restoredFrom: str(metadata.revisionCreatedAt),
 				userId,
 				userName: userId ? (names.get(userId) ?? null) : null,
 			};

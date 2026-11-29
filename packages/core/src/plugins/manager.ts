@@ -27,6 +27,7 @@ import {
 import { PluginRouteRegistry, type RouteResult, type InvokeRouteOptions } from "./routes.js";
 import type {
 	ActorInfo,
+	ContentRevisionRestoreEvent,
 	ContentSaveHookDetails,
 	PluginDefinition,
 	ResolvedPlugin,
@@ -399,6 +400,19 @@ export class PluginManager {
 	): Promise<HookResult<void>[]> {
 		this.ensureInitialized();
 		return this.hookPipeline!.runContentAfterRestore(content, collection, actor);
+	}
+
+	/**
+	 * Run content:afterRevisionRestore hooks across all active plugins
+	 */
+	async runContentAfterRevisionRestore(
+		content: Record<string, unknown>,
+		collection: string,
+		revision: ContentRevisionRestoreEvent["revision"],
+		actor?: ActorInfo,
+	): Promise<HookResult<void>[]> {
+		this.ensureInitialized();
+		return this.hookPipeline!.runContentAfterRevisionRestore(content, collection, revision, actor);
 	}
 
 	/**
