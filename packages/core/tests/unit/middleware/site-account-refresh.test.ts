@@ -38,13 +38,14 @@ async function request(
 	headers: Record<string, string>,
 	session: { id: string } | undefined,
 	pathname = "/_emdash/api/content/posts",
+	controlPlaneGrant?: { userId: string; scopes: string[]; tokenId: string },
 ) {
 	const url = new URL(pathname, "https://brand-a.com");
 	const locals: Record<string, unknown> = { emdash: { db: {}, config: {} } };
 	const next = vi.fn(async () => new Response("ok"));
 	const destroy = vi.fn();
 	const response = await runWithContext(
-		{ editMode: false, siteId: "site-a", refreshSiteAccount },
+		{ editMode: false, siteId: "site-a", refreshSiteAccount, controlPlaneGrant },
 		() =>
 			onRequest(
 				{
@@ -78,6 +79,20 @@ describe("site account refresh on a multi-site hostname", () => {
 
 		expect(next).not.toHaveBeenCalled();
 		expect(response.status).toBe(401);
+	});
+
+	it("limits an admin-host OAuth token to the user's current role on the site", async () => {
+		refreshSiteAccount.mockResolvedValue(40);
+		const { next, locals } = await request(
+			{ Authorization: "Bearer ec_oat_x" },
+			undefined,
+			"/_emdash/api/content/posts",
+			{ userId: "user-1", scopes: ["content:read", "schema:write"], tokenId: "oauth:x" },
+		);
+
+		expect(next).toHaveBeenCalledOnce();
+		expect(locals.user).toMatchObject({ id: "user-1", role: 40 });
+		expect(locals.tokenScopes).toEqual(["content:read"]);
 	});
 
 	it("ends the session of a user who lost access to the site", async () => {

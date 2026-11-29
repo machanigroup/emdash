@@ -77,6 +77,8 @@ import {
 	siteRoleFor,
 	syncSiteUser,
 } from "../multisite/identity.js";
+import { ADMIN_SITE_COOKIE } from "../multisite/ids.js";
+import { resolveControlPlaneGrant, type ControlPlaneGrant } from "../multisite/oauth.js";
 import { acceptOrgInvites, listSitesForUser } from "../multisite/repository.js";
 import { getLastContentWriteAt } from "../object-cache/index.js";
 import type { SandboxRunnerFactory } from "../plugins/sandbox/types.js";
@@ -938,9 +940,6 @@ const SITE_NOT_FOUND_HEADERS = {
 	"Cache-Control": "private, no-store",
 };
 
-/** Cookie that remembers which site the shared admin is managing. */
-const ADMIN_SITE_COOKIE = "emdash-site";
-
 /** Header that names the site an API request on the admin host is for. */
 const SITE_HEADER = "X-EmDash-Site";
 
@@ -1071,8 +1070,8 @@ async function runAsSite(
 
 /**
  * Admin-host paths that always run against the control plane: sign-in,
- * account and passkey management, first-run setup, and anything outside the
- * admin and API. `/auth/me` reports the user's role on the selected site, so
+ * account and passkey management, first-run setup, OAuth consent and token
+ * issuing, and anything outside the admin and API. `/auth/me` reports the user's role on the selected site, so
  * it runs as that site.
  */
 function isControlPlanePath(pathname: string): boolean {
@@ -1083,7 +1082,10 @@ function isControlPlanePath(pathname: string): boolean {
 		pathname.startsWith("/_emdash/api/setup") ||
 		pathname.startsWith("/_emdash/api/multisite/") ||
 		pathname.startsWith("/_emdash/admin/setup") ||
-		pathname.startsWith("/_emdash/.well-known/")
+		pathname.startsWith("/_emdash/.well-known/") ||
+		pathname.startsWith("/_emdash/oauth/authorize") ||
+		pathname.startsWith("/_emdash/api/oauth/token") ||
+		pathname.startsWith("/_emdash/api/oauth/register")
 	);
 }
 
@@ -1227,6 +1229,73 @@ async function selectAdminSite(
 	return null;
 }
 
+const OAUTH_ACCESS_TOKEN_PREFIX = "ec_oat_";
+
+/** An API request on the admin host with a site's own API token, run as the site the header names. */
+async function runAsRequestedSite(
+	context: APIContext,
+	router: SiteRouter,
+	requested: string | null,
+	run: (config: EmDashConfig | null) => Promise<Response>,
+): Promise<Response> {
+	const site = requested ? await router.siteById(requested) : null;
+	if (!site) {
+		return finalizeResponse(
+			apiError(
+				"SITE_REQUIRED",
+				`Send API requests to the site's hostname, or name the site in the ${SITE_HEADER} header`,
+				400,
+			),
+		);
+	}
+	return runAsSiteCheckingAccess(context, router, site, run);
+}
+
+/**
+ * An API request on the admin host with an OAuth token approved there, run as
+ * the site the token is bound to, or the site the header names for a token
+ * approved without one. The person's role is rechecked on that site.
+ */
+async function runGrantAsSite(
+	context: APIContext,
+	router: SiteRouter,
+	grant: ControlPlaneGrant,
+	requested: string | null,
+	run: (config: EmDashConfig | null) => Promise<Response>,
+): Promise<Response> {
+	if (grant.siteId && requested && requested !== grant.siteId) {
+		return finalizeResponse(
+			apiError("SITE_MISMATCH", "This token was approved for a different site", 403),
+		);
+	}
+	const siteId = grant.siteId ?? requested;
+	const site = siteId ? await router.siteById(siteId) : null;
+	if (!site) {
+		return finalizeResponse(
+			grant.siteId
+				? apiError("SITE_UNAVAILABLE", "The site this token was approved for is unavailable", 403)
+				: apiError(
+						"SITE_REQUIRED",
+						`Name the site in the ${SITE_HEADER} header, or connect again and choose a site`,
+						400,
+					),
+		);
+	}
+	const { userId, scopes, tokenId } = grant;
+	return runAsSiteCheckingAccess(context, router, site, run, { userId, scopes, tokenId });
+}
+
+/** The 401 for an OAuth token the admin host doesn't know, which sends MCP clients back to discovery. */
+function invalidAdminHostTokenResponse(url: URL, adminConfig: EmDashConfig): Response {
+	const response = apiError("INVALID_TOKEN", "Invalid or expired token", 401);
+	const origin = adminConfig.siteUrl ?? url.origin;
+	response.headers.set(
+		"WWW-Authenticate",
+		`Bearer resource_metadata="${origin}/.well-known/oauth-protected-resource"`,
+	);
+	return response;
+}
+
 /**
  * Requests to the shared admin host. Sign-in and setup run against the control
  * plane. Admin and API requests from a signed-in user run as the site they
@@ -1245,17 +1314,17 @@ async function routeAdminHost(
 		.startsWith("bearer ");
 	if (bearer && pathname.startsWith("/_emdash/api/") && !isControlPlanePath(pathname)) {
 		const requested = context.request.headers.get(SITE_HEADER);
-		const site = requested ? await router.siteById(requested) : null;
-		if (!site) {
-			return finalizeResponse(
-				apiError(
-					"SITE_REQUIRED",
-					`Send API requests to the site's hostname, or name the site in the ${SITE_HEADER} header`,
-					400,
-				),
-			);
+		const token = (context.request.headers.get("authorization") ?? "").slice(7).trim();
+		if (token.startsWith(OAUTH_ACCESS_TOKEN_PREFIX)) {
+			// Runs as the control plane first so its migrations have run before the lookup.
+			return runAsSite(CONTROL_PLANE_SITE_ID, adminConfig, async () => {
+				const grant = await resolveControlPlaneGrant(router.controlAccounts, token);
+				if (grant) return runGrantAsSite(context, router, grant, requested, run);
+				if (requested) return runAsRequestedSite(context, router, requested, run);
+				return finalizeResponse(invalidAdminHostTokenResponse(context.url, adminConfig));
+			});
 		}
-		return runAsSiteCheckingAccess(context, router, site, run);
+		return runAsRequestedSite(context, router, requested, run);
 	}
 	if (isControlPlanePath(pathname) && pathname !== HANDOFF_START_PATH) {
 		return runAsSite(CONTROL_PLANE_SITE_ID, adminConfig, () => {
@@ -1350,6 +1419,14 @@ function withNoIndex(response: Response): Response {
 	}
 }
 
+/** OAuth discovery documents, which MCP clients read from the admin host to find its sign-in. */
+function isOAuthDiscoveryPath(pathname: string): boolean {
+	return (
+		pathname.startsWith("/.well-known/oauth-protected-resource") ||
+		pathname.startsWith("/.well-known/oauth-authorization-server")
+	);
+}
+
 const ADMIN_HOST_ROBOTS_TXT = "User-agent: *\nDisallow: /\n";
 
 /**
@@ -1359,7 +1436,7 @@ const ADMIN_HOST_ROBOTS_TXT = "User-agent: *\nDisallow: /\n";
  * there (`/_emdash/*` and Astro's own `/_*` routes).
  */
 function adminHostPageResponse(pathname: string): Response | null {
-	if (pathname.startsWith("/_")) return null;
+	if (pathname.startsWith("/_") || isOAuthDiscoveryPath(pathname)) return null;
 	const headers = { "Cache-Control": "public, max-age=3600", "X-Robots-Tag": "noindex, nofollow" };
 	if (pathname === "/robots.txt") {
 		return new Response(ADMIN_HOST_ROBOTS_TXT, {
@@ -1529,6 +1606,7 @@ function runAsSiteCheckingAccess(
 	router: SiteRouter,
 	site: RequestSite,
 	run: (config: EmDashConfig | null) => Promise<Response>,
+	controlPlaneGrant?: { userId: string; scopes: string[]; tokenId: string },
 ): Promise<Response> {
 	const { siteId, config: siteConfig } = site;
 	if (isOrgManagedUserChange(context)) return Promise.resolve(orgManagedUsersResponse());
@@ -1549,8 +1627,8 @@ function runAsSiteCheckingAccess(
 				});
 			const parent = getRequestContext();
 			const ctx = parent
-				? { ...parent, refreshSiteAccount }
-				: { editMode: false, siteId, db: runtime.db, refreshSiteAccount };
+				? { ...parent, refreshSiteAccount, controlPlaneGrant }
+				: { editMode: false, siteId, db: runtime.db, refreshSiteAccount, controlPlaneGrant };
 			return runWithContext(ctx, () => run(siteConfig));
 		},
 		site.orgId,

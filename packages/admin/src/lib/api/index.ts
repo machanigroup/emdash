@@ -473,6 +473,7 @@ export {
 export {
 	type CreateSiteInput,
 	type OrganizationDetail,
+	type ConnectedApplication,
 	type OrganizationInvite,
 	type OrganizationMember,
 	type OrganizationSite,
@@ -485,6 +486,7 @@ export {
 	createOrganization,
 	createSite,
 	createSiteSignInLink,
+	fetchConnectedApplications,
 	fetchOrganization,
 	fetchOrganizations,
 	fetchSiteRefs,
@@ -492,6 +494,7 @@ export {
 	importSiteAccounts,
 	removeMember,
 	renameOrganization,
+	revokeConnectedApplication,
 	setSiteRole,
 	switchToSite,
 	updateMemberRole,

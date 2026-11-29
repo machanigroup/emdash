@@ -107,6 +107,7 @@ import * as m096 from "./096_revision_kind_and_editors.js";
 import * as m097 from "./097_room_storage.js";
 import * as m098 from "./098_user_last_login.js";
 import * as m099 from "./099_revision_published_at.js";
+import * as m101 from "./101_oauth_token_site.js";
 import * as m100 from "./100_media_alt_decorative.js";
 import { CONTENT_SIZED_MIGRATIONS } from "./content-sized.js";
 
@@ -209,6 +210,7 @@ const MIGRATIONS: Readonly<Record<string, Migration>> = Object.freeze({
 	"097_room_storage": m097,
 	"098_user_last_login": m098,
 	"099_revision_published_at": m099,
+	"101_oauth_token_site": m101,
 	"100_media_alt_decorative": m100,
 });
 

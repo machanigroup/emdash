@@ -20,6 +20,7 @@ import { apiError, handleError } from "#api/error.js";
 import { OAuthErrorCode } from "#api/errors.js";
 import { handleDeviceTokenExchange, handleTokenRefresh } from "#api/handlers/device-flow.js";
 import { handleAuthorizationCodeExchange } from "#api/handlers/oauth-authorization.js";
+import { oauthSiteRoles } from "#api/multisite-route.js";
 
 export const prerender = false;
 
@@ -114,7 +115,11 @@ export const POST: APIRoute = async ({ request, locals }) => {
 					return oauthError("invalid_request", formatZodError(parsed.error), 400);
 				}
 
-				const result = await handleAuthorizationCodeExchange(emdash.db, parsed.data);
+				const result = await handleAuthorizationCodeExchange(
+					emdash.db,
+					parsed.data,
+					oauthSiteRoles(locals),
+				);
 				if (!result.success) {
 					const err = result.error ?? { code: "unknown", message: "Unknown error" };
 					return oauthError(err.code, err.message, 400);
@@ -146,7 +151,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
 					return oauthError("invalid_request", formatZodError(parsed.error), 400);
 				}
 
-				const result = await handleTokenRefresh(emdash.db, parsed.data);
+				const result = await handleTokenRefresh(emdash.db, parsed.data, oauthSiteRoles(locals));
 				if (!result.success) {
 					const err = result.error ?? { code: "unknown", message: "Unknown error" };
 					return oauthError(err.code, err.message, 400);

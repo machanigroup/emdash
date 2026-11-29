@@ -15,6 +15,7 @@ import {
 	Images,
 	SidebarSimple,
 	UploadSimple,
+	Plugs,
 } from "@phosphor-icons/react";
 import { useQuery } from "@tanstack/react-query";
 import * as React from "react";
@@ -109,6 +110,17 @@ export function Settings() {
 						) : null}
 					</SettingsSection>
 				)}
+
+				{manifest?.multiSite ? (
+					<SettingsSection title={t`Connected applications`}>
+						<SettingsNavRow
+							to="/settings/connected-applications"
+							icon={<Plugs className="h-5 w-5" />}
+							title={t`Connected applications`}
+							description={t`AI clients and other applications you connected to your sites`}
+						/>
+					</SettingsSection>
+				) : null}
 
 				{isAdmin ? (
 					<SettingsSection title={t`API Tokens`}>

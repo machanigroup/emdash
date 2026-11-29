@@ -134,6 +134,12 @@ export interface EmDashRequestContext {
 	 */
 	refreshSiteAccount?: (userId: string) => Promise<number | null>;
 	/**
+	 * The OAuth access token of this request, already resolved in the
+	 * multi-site control plane, where tokens approved on the shared admin host
+	 * are stored. The site's database has no copy of it.
+	 */
+	controlPlaneGrant?: { userId: string; scopes: string[]; tokenId: string };
+	/**
 	 * Query recorder attached by middleware when EMDASH_QUERY_LOG=1 is set.
 	 * The Kysely `log` hook appends an event per query; middleware flushes
 	 * to NDJSON after the response.

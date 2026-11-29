@@ -1193,6 +1193,8 @@ export function injectMultiSiteRoutes(injectRoute: InjectRoute): void {
 		["/_emdash/api/multisite/media-sources", "api/multisite/media-sources.ts"],
 		["/_emdash/api/multisite/health", "api/multisite/health.ts"],
 		["/_emdash/api/multisite/audit", "api/multisite/audit.ts"],
+		["/_emdash/api/multisite/connections", "api/multisite/connections/index.ts"],
+		["/_emdash/api/multisite/connections/[id]", "api/multisite/connections/[id].ts"],
 		["/_emdash/api/multisite/refs", "api/multisite/refs.ts"],
 		["/_emdash/api/multisite/orgs", "api/multisite/orgs/index.ts"],
 		["/_emdash/api/multisite/orgs/[orgId]", "api/multisite/orgs/[orgId]/index.ts"],
