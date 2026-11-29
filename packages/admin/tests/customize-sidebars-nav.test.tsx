@@ -165,7 +165,14 @@ describe("navigation with a personal sidebar layout", () => {
 
 	it("renders the default navigation without a stored layout", async () => {
 		await renderAdmin();
-		expect(navLinks().slice(0, 5)).toEqual(["Dashboard", "Calendar", "Posts", "Pages", "Media"]);
+		expect(navLinks().slice(0, 6)).toEqual([
+			"Dashboard",
+			"Calendar",
+			"Choose a landing page",
+			"Posts",
+			"Pages",
+			"Media",
+		]);
 		expect(groupLabels()).toEqual(["Content", "Manage", "Admin"]);
 	});
 

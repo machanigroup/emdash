@@ -58,6 +58,7 @@ import {
 	type NavGroup,
 } from "../../src/components/Sidebar";
 import { getRoleConfig } from "../../src/components/users/roleDefinitions";
+import type { ContentItem } from "../../src/lib/api";
 import { render } from "../utils/render.tsx";
 
 // Mirror @emdash-cms/auth Role levels. Kept inline (matching Sidebar.tsx)
@@ -541,6 +542,65 @@ describe("buildNavGroups", () => {
 		expect(labels).not.toContain("Shadow");
 		expect(itemIds(group(groups, "plugins"))).toEqual(["/plugins/shop/orders"]);
 		expect(labels).not.toContain("Orders again");
+	});
+});
+
+describe("buildNavGroups landing page", () => {
+	const i18n = setupI18n({ locale: "en", messages: { en: {} } });
+	const home = {
+		id: "home-hi",
+		type: "site_content",
+		slug: "home",
+		status: "published",
+		locale: "hi",
+		data: {},
+		authorId: null,
+	} as unknown as ContentItem;
+
+	function contentLinks(input: Partial<NavBuildInput>) {
+		const groups = buildNavGroups({
+			manifest: {
+				collections: { site_content: { label: "Site content" } },
+				plugins: {},
+				taxonomies: [],
+			},
+			pluginAdmins: {},
+			role: ROLE_ADMIN,
+			i18n,
+			translate: i18n._.bind(i18n),
+			...input,
+		});
+		const content = groups.find((candidate) => candidate.key === "content");
+		return (content?.entries ?? []).flatMap((entry) =>
+			entry.kind === "item" ? [{ label: entry.item.label, path: resolveItemPath(entry.item) }] : [],
+		);
+	}
+
+	it("puts Landing page above the collections, opening the entry in its language", () => {
+		expect(
+			contentLinks({
+				landingPage: { kind: "entry", collection: "site_content", entry: home, locale: "hi" },
+			}).slice(0, 2),
+		).toEqual([
+			{ label: "Landing page", path: "/content/site_content/home-hi?locale=hi" },
+			{ label: "Site content", path: "/content/site_content" },
+		]);
+	});
+
+	it("offers Admins a prompt to choose a landing page in its place", () => {
+		expect(contentLinks({ landingPage: { kind: "choose" } })[0]).toEqual({
+			label: "Choose a landing page",
+			path: "/settings/general",
+		});
+		expect(
+			contentLinks({ landingPage: { kind: "choose" }, role: ROLE_EDITOR }).map(
+				(link) => link.label,
+			),
+		).not.toContain("Choose a landing page");
+	});
+
+	it("shows neither without a landing page the user can open", () => {
+		expect(contentLinks({ landingPage: null })[0]?.label).toBe("Site content");
 	});
 });
 

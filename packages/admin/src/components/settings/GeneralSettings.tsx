@@ -34,11 +34,13 @@ import {
 	type SiteSettingsUpdate,
 } from "../../lib/api";
 import { useCurrentUser } from "../../lib/api/current-user.js";
+import { hasAdminPermission } from "../../lib/permissions.js";
 import { useDateLocale } from "../../locales/date-locale.js";
 import { ConfirmDialog } from "../ConfirmDialog.js";
 import { MediaPickerModal } from "../MediaPickerModal";
 import { SaveButton } from "../SaveButton.js";
 import { ChangeDomainDialog } from "./ChangeDomainDialog.js";
+import { LandingPageSetting } from "./LandingPageSetting.js";
 import { SettingRow, SettingsFrame, SettingsSection } from "./SettingsLayout.js";
 
 const ROLE_ADMIN = 50;
@@ -71,6 +73,7 @@ function generalSettingsSnapshot(settings: SiteSettingsUpdate) {
 		postsPerPage: settings.postsPerPage ?? 10,
 		dateFormat: settings.dateFormat ?? "MMMM d, yyyy",
 		timezone: settings.timezone ?? "UTC",
+		landingPage: settings.landingPage ?? null,
 	});
 }
 
@@ -165,6 +168,7 @@ export function GeneralSettings() {
 		queryKey: ["email-settings"],
 		queryFn: fetchEmailSettings,
 	});
+	const { data: currentUser } = useCurrentUser();
 	const siteHost =
 		siteDomain?.siteOrigin && manifest && (!manifest.authMode || manifest.authMode === "passkey")
 			? new URL(siteDomain.siteOrigin).host
@@ -555,6 +559,12 @@ export function GeneralSettings() {
 						</div>
 					</SettingRow>
 				</SettingsSection>
+
+				<LandingPageSetting
+					value={formData.landingPage}
+					onChange={(landingPage) => setFormData((prev) => ({ ...prev, landingPage }))}
+					canChange={hasAdminPermission(currentUser, "settings:manage")}
+				/>
 
 				<SettingsSection title={t`Reading`}>
 					<SettingRow>

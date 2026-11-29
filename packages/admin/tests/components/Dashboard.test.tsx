@@ -69,6 +69,13 @@ vi.mock("../../src/lib/api/calendar.js", async () => {
 	return { ...actual, fetchCalendarPage: () => mockFetchCalendarPage() };
 });
 
+const mockFetchContent = vi.fn();
+
+vi.mock("../../src/lib/api", async () => {
+	const actual = await vi.importActual("../../src/lib/api");
+	return { ...actual, fetchContent: (...args: unknown[]) => mockFetchContent(...args) };
+});
+
 vi.mock("../../src/lib/api/current-user", async (importOriginal) => ({
 	...(await importOriginal<typeof import("../../src/lib/api/current-user")>()),
 	useCurrentUser: () => mockUseCurrentUser(),
@@ -145,6 +152,30 @@ describe("Dashboard", () => {
 		mockDismissScheduledPolicyRejection.mockResolvedValue();
 		mockFetchTransferCapabilities.mockResolvedValue(transferCapabilities(false));
 		window.localStorage.clear();
+	});
+
+	it("shows an Edit landing page card that opens the landing page entry", async () => {
+		mockUseCurrentUser.mockReturnValue({ data: { id: "editor", role: 40 } });
+		mockFetchDashboardStats.mockResolvedValue(makeStats([]));
+		mockFetchContent.mockResolvedValue({
+			id: "home-1",
+			type: "pages",
+			slug: "home",
+			status: "published",
+			locale: "en",
+			translationGroup: "home-1",
+			data: { title: "Welcome home" },
+			authorId: null,
+		});
+
+		const screen = await render(
+			<Dashboard manifest={{ ...manifest, landingPage: { collection: "pages", id: "home-1" } }} />,
+		);
+
+		await expect.element(screen.getByText("Welcome home")).toBeInTheDocument();
+		await expect
+			.element(screen.getByRole("link", { name: "Edit landing page" }))
+			.toHaveAttribute("href", "/content/pages/home-1");
 	});
 
 	it("shows marketplace migration guidance to admins", async () => {

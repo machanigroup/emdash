@@ -152,6 +152,7 @@ export {
 	type SiteSettings,
 	type SiteSettingsUpdate,
 	type SiteDomain,
+	type LandingPageReference,
 	fetchSettings,
 	updateSettings,
 	fetchSiteDomain,

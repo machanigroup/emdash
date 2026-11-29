@@ -18,6 +18,7 @@ import {
 	Folders,
 	Gear,
 	GridFour,
+	House,
 	IdentificationCard,
 	Image,
 	ImagesSquare,
@@ -45,6 +46,7 @@ import * as React from "react";
 /** Shared icon vocabulary for first-party admin entities and navigation surfaces. */
 export const ADMIN_NAV_ICONS = {
 	dashboard: SquaresFour,
+	landingPage: House,
 	calendar: CalendarBlank,
 	collection: Files,
 	pages: Browser,

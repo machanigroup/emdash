@@ -1,7 +1,7 @@
 import { Badge, Banner, Button, LayerCard, SkeletonLine } from "@cloudflare/kumo";
 import { plural } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
-import { FileArrowUp, Plus, Upload, X } from "@phosphor-icons/react";
+import { FileArrowUp, House, PencilSimple, Plus, Upload, X } from "@phosphor-icons/react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import * as React from "react";
@@ -12,6 +12,8 @@ import { useCurrentUser } from "../lib/api/current-user.js";
 import type { CollectionStats, DashboardStats, RecentItem } from "../lib/api/dashboard";
 import { dismissScheduledPolicyRejection, fetchDashboardStats } from "../lib/api/dashboard";
 import { fetchTransferCapabilities, TRANSFER_CAPABILITIES_QUERY_KEY } from "../lib/api/transfer.js";
+import { getEntryTitle } from "../lib/entryTitle.js";
+import { useLandingPage } from "../lib/landing-page.js";
 import { hasAdminPermission } from "../lib/permissions.js";
 import { usePluginWidget } from "../lib/plugin-context";
 import { cn, formatDate, formatRelativeTime } from "../lib/utils.js";
@@ -77,6 +79,8 @@ export function Dashboard({ manifest }: DashboardProps) {
 				<h1 className="text-2xl font-semibold leading-tight">{t`Dashboard`}</h1>
 				{manifest.admin?.quickActions !== false && <QuickActions manifest={manifest} />}
 			</div>
+
+			<LandingPageCard manifest={manifest} />
 
 			<CoreUpdateBanner />
 
@@ -335,6 +339,41 @@ function DashboardCardHeading({ children }: { children: React.ReactNode }) {
 
 function DashboardCardInset({ className, ...props }: React.ComponentPropsWithoutRef<"div">) {
 	return <div className={cn("px-3", className)} {...props} />;
+}
+
+function LandingPageCard({ manifest }: { manifest: AdminManifest }) {
+	const { t } = useLingui();
+	const landingPage = useLandingPage(manifest);
+	if (landingPage?.kind !== "entry") return null;
+	const { collection, entry, locale } = landingPage;
+	const title = getEntryTitle(entry, manifest.collections[collection]?.titleField);
+
+	return (
+		<LayerCard>
+			<LayerCard.Primary className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+				<div className="flex min-w-0 items-center gap-3 px-3">
+					<House className="size-5 shrink-0 text-kumo-subtle" aria-hidden="true" />
+					<div className="grid min-w-0 gap-0.5">
+						<h2 className="text-base font-medium leading-5">{t`Landing page`}</h2>
+						<p className="flex min-w-0 items-center gap-2 text-sm text-kumo-subtle">
+							<span className="truncate">{title}</span>
+							{locale && <Badge variant="secondary">{locale.toUpperCase()}</Badge>}
+						</p>
+					</div>
+				</div>
+				<RouterLinkButton
+					to="/content/$collection/$id"
+					params={{ collection, id: entry.id }}
+					search={locale ? { locale } : {}}
+					variant="secondary"
+					icon={<PencilSimple aria-hidden="true" />}
+					className="shrink-0 self-start sm:self-auto"
+				>
+					{t`Edit landing page`}
+				</RouterLinkButton>
+			</LayerCard.Primary>
+		</LayerCard>
+	);
 }
 
 // --- Quick actions ---
