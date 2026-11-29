@@ -36,6 +36,7 @@ export async function handleMediaList(
 		mimeType?: string | readonly string[];
 		q?: string;
 		folderId?: string | null;
+		missingAlt?: boolean;
 	},
 ): Promise<ApiResult<MediaListResponse>> {
 	try {
@@ -61,6 +62,7 @@ export async function handleMediaList(
 				mimeType: params.mimeType,
 				q: params.q,
 				folderId: params.folderId,
+				missingAlt: params.missingAlt,
 			});
 			return { success: true, data: result };
 		}
@@ -72,6 +74,7 @@ export async function handleMediaList(
 			mimeType: params.mimeType,
 			q: params.q,
 			folderId: params.folderId,
+			missingAlt: params.missingAlt,
 		});
 
 		return {
@@ -267,6 +270,7 @@ export async function handleMediaUpdate(
 	id: string,
 	input: {
 		alt?: string;
+		decorative?: boolean;
 		caption?: string;
 		width?: number;
 		height?: number;

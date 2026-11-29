@@ -1,4 +1,4 @@
-import { Button, Dialog, Loader } from "@cloudflare/kumo";
+import { Button, Checkbox, Dialog, Input, Loader } from "@cloudflare/kumo";
 import { plural } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
 import {
@@ -26,6 +26,24 @@ import {
 export const LOCAL_MEDIA_UPLOAD_ACCEPT =
 	"image/png,image/jpeg,image/gif,image/webp,image/avif,image/bmp,image/jxl,.jxl,video/*,audio/*,application/pdf";
 
+/** What the dialog needs to ask for an uploaded image's alt text. */
+export interface UploadedMediaSummary {
+	id: string;
+	mimeType: string;
+	alt?: string | null;
+	decorative?: boolean;
+}
+
+export interface UploadAltInput {
+	alt?: string;
+	decorative?: boolean;
+}
+
+interface AltDraft {
+	alt: string;
+	decorative: boolean;
+}
+
 export interface MediaUploadDialogProps {
 	open: boolean;
 	providerName: string;
@@ -35,8 +53,65 @@ export interface MediaUploadDialogProps {
 	onOpenChange: (open: boolean) => void;
 	onCloseComplete: () => void;
 	onQueueIdle?: () => void;
-	upload: (file: File, options: { signal: AbortSignal }) => Promise<void>;
+	upload: (file: File, options: { signal: AbortSignal }) => Promise<UploadedMediaSummary | void>;
+	/**
+	 * Saves alt text for an uploaded image. When given, every uploaded image
+	 * needs alt text, or to be marked decorative, before the dialog closes.
+	 */
+	saveAlt?: (id: string, input: UploadAltInput) => Promise<void>;
 	concurrency?: number;
+}
+
+type UploadResult = UploadedMediaSummary | void;
+
+function uploadedImage(row: MediaUploadJob<UploadResult>): UploadedMediaSummary | null {
+	if (row.status !== "complete" || !row.result) return null;
+	return row.result.mimeType.startsWith("image/") ? row.result : null;
+}
+
+function savedDraft(image: UploadedMediaSummary): AltDraft {
+	return { alt: image.alt ?? "", decorative: image.decorative === true };
+}
+
+function hasAltText(draft: AltDraft): boolean {
+	return draft.decorative || draft.alt.trim() !== "";
+}
+
+function UploadAltFields({
+	fileName,
+	draft,
+	missing,
+	disabled,
+	onChange,
+}: {
+	fileName: string;
+	draft: AltDraft;
+	missing: boolean;
+	disabled: boolean;
+	onChange: (draft: AltDraft) => void;
+}) {
+	const { t } = useLingui();
+	return (
+		<div className="col-span-full flex flex-col gap-2 pt-1">
+			<Input
+				size="sm"
+				className="w-full"
+				aria-label={t`Alt text for ${fileName}`}
+				placeholder={t`Describe this image for people who can't see it`}
+				value={draft.decorative ? "" : draft.alt}
+				disabled={disabled || draft.decorative}
+				variant={missing ? "error" : "default"}
+				onChange={(event) => onChange({ ...draft, alt: event.target.value })}
+			/>
+			<Checkbox
+				checked={draft.decorative}
+				disabled={disabled}
+				onCheckedChange={(checked) => onChange({ ...draft, decorative: checked === true })}
+				label={t`Image is decorative`}
+				aria-label={t`${fileName} is decorative`}
+			/>
+		</div>
+	);
 }
 
 function FileKindIcon({ file }: { file: File }) {
@@ -85,11 +160,13 @@ function UploadFileRow({
 	onCancel,
 	onRetry,
 	onRemove,
+	children,
 }: {
-	row: MediaUploadJob<void>;
+	row: MediaUploadJob<UploadResult>;
 	onCancel: () => void;
 	onRetry: () => void;
 	onRemove: () => void;
+	children?: React.ReactNode;
 }) {
 	const { t } = useLingui();
 	const isBusy = row.status === "queued" || row.status === "uploading";
@@ -149,6 +226,7 @@ function UploadFileRow({
 					icon={<X aria-hidden="true" />}
 				/>
 			</div>
+			{children}
 		</li>
 	);
 }
@@ -163,6 +241,7 @@ export function MediaUploadDialog({
 	onCloseComplete,
 	onQueueIdle,
 	upload,
+	saveAlt,
 	concurrency,
 }: MediaUploadDialogProps) {
 	const { t } = useLingui();
@@ -181,7 +260,7 @@ export function MediaUploadDialog({
 		cancelUnfinished: cancelRemaining,
 		clearCompleted,
 		reset,
-	} = useMediaUploadQueue({
+	} = useMediaUploadQueue<UploadResult>({
 		upload,
 		concurrency,
 		createPreviewUrl: createUploadPreviewUrl,
@@ -194,6 +273,49 @@ export function MediaUploadDialog({
 		addFiles(enqueueRequest.files);
 		onEnqueueRequestConsumed(enqueueRequest.id);
 	}, [addFiles, enqueueRequest, onEnqueueRequestConsumed, open]);
+
+	const [altDrafts, setAltDrafts] = React.useState<Record<number, AltDraft>>({});
+	const [showMissingAlt, setShowMissingAlt] = React.useState(false);
+	const [savingAlt, setSavingAlt] = React.useState(false);
+	const [altSaveError, setAltSaveError] = React.useState<string | null>(null);
+	const altRows = saveAlt
+		? rows.flatMap((row) => {
+				const image = uploadedImage(row);
+				return image ? [{ row, image, draft: altDrafts[row.id] ?? savedDraft(image) }] : [];
+			})
+		: [];
+	const missingAltCount = altRows.filter(({ draft }) => !hasAltText(draft)).length;
+
+	const finish = async () => {
+		if (hasUnfinished || savingAlt) return;
+		if (missingAltCount > 0) {
+			setShowMissingAlt(true);
+			return;
+		}
+		const changed = altRows.filter(({ image, draft }) => {
+			const saved = savedDraft(image);
+			return (
+				saved.decorative !== draft.decorative || (!draft.decorative && saved.alt !== draft.alt)
+			);
+		});
+		if (saveAlt && changed.length > 0) {
+			setSavingAlt(true);
+			setAltSaveError(null);
+			try {
+				await Promise.all(
+					changed.map(({ image, draft }) =>
+						saveAlt(image.id, draft.decorative ? { decorative: true } : { alt: draft.alt.trim() }),
+					),
+				);
+			} catch (error) {
+				setAltSaveError(error instanceof Error ? error.message : t`Alt text could not be saved`);
+				return;
+			} finally {
+				setSavingAlt(false);
+			}
+		}
+		onOpenChange(false);
+	};
 
 	const liveMessage = hasUnfinished
 		? t`${completedCount} of ${rows.length} uploads complete`
@@ -208,14 +330,21 @@ export function MediaUploadDialog({
 			open={open}
 			onOpenChange={(nextOpen) => {
 				if (!nextOpen && hasUnfinished) return;
+				if (!nextOpen && altRows.length > 0) {
+					void finish();
+					return;
+				}
 				onOpenChange(nextOpen);
 			}}
 			onOpenChangeComplete={(nextOpen) => {
 				if (nextOpen) return;
 				reset();
+				setAltDrafts({});
+				setShowMissingAlt(false);
+				setAltSaveError(null);
 				onCloseComplete();
 			}}
-			disablePointerDismissal={hasUnfinished}
+			disablePointerDismissal={hasUnfinished || altRows.length > 0}
 		>
 			<Dialog
 				size="lg"
@@ -235,8 +364,8 @@ export function MediaUploadDialog({
 						variant="ghost"
 						shape="square"
 						size="sm"
-						disabled={hasUnfinished}
-						onClick={() => onOpenChange(false)}
+						disabled={hasUnfinished || savingAlt}
+						onClick={() => void finish()}
 						aria-label={t`Close`}
 						icon={<X aria-hidden="true" />}
 					/>
@@ -296,18 +425,43 @@ export function MediaUploadDialog({
 
 					{rows.length > 0 && (
 						<ul className="space-y-2">
-							{rows.map((row) => (
-								<UploadFileRow
-									key={row.id}
-									row={row}
-									onCancel={() => removeRow(row.id)}
-									onRetry={() => retryRow(row.id)}
-									onRemove={() => removeRow(row.id)}
-								/>
-							))}
+							{rows.map((row) => {
+								const altRow = altRows.find((entry) => entry.row.id === row.id);
+								return (
+									<UploadFileRow
+										key={row.id}
+										row={row}
+										onCancel={() => removeRow(row.id)}
+										onRetry={() => retryRow(row.id)}
+										onRemove={() => removeRow(row.id)}
+									>
+										{altRow && (
+											<UploadAltFields
+												fileName={row.file.name}
+												draft={altRow.draft}
+												missing={showMissingAlt && !hasAltText(altRow.draft)}
+												disabled={savingAlt}
+												onChange={(draft) =>
+													setAltDrafts((current) => ({ ...current, [row.id]: draft }))
+												}
+											/>
+										)}
+									</UploadFileRow>
+								);
+							})}
 						</ul>
 					)}
 				</div>
+
+				{((showMissingAlt && missingAltCount > 0) || altSaveError) && (
+					<p role="alert" className="shrink-0 px-6 pt-3 text-sm text-kumo-danger">
+						{altSaveError ??
+							plural(missingAltCount, {
+								one: "Add alt text to # image, or mark it decorative.",
+								other: "Add alt text to # images, or mark them decorative.",
+							})}
+					</p>
+				)}
 
 				<div className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-t border-kumo-line px-6 py-4">
 					<p className="text-sm text-kumo-subtle tabular-nums" aria-hidden="true">
@@ -334,7 +488,13 @@ export function MediaUploadDialog({
 								{t`Cancel remaining`}
 							</Button>
 						) : (
-							<Button variant="primary" size="sm" onClick={() => onOpenChange(false)}>
+							<Button
+								variant="primary"
+								size="sm"
+								disabled={savingAlt}
+								icon={savingAlt ? <Loader size="sm" /> : undefined}
+								onClick={() => void finish()}
+							>
 								{t`Done`}
 							</Button>
 						)}

@@ -2799,6 +2799,7 @@ function MediaPage() {
 
 	const [search, setSearch] = React.useState("");
 	const [mimeFilter, setMimeFilter] = React.useState<string | string[] | undefined>(undefined);
+	const [missingAlt, setMissingAlt] = React.useState(false);
 	const [page, setPage] = React.useState(1);
 	const [perPage, setPerPage] = React.useState(35);
 	const [retainedTotalCount, setRetainedTotalCount] = React.useState(0);
@@ -2857,7 +2858,14 @@ function MediaPage() {
 	const { data, isLoading, isFetching, error } = useQuery({
 		queryKey: [
 			"media",
-			{ search, mime: mimeKey, folder: folder ?? "main", page: requestedPage, perPage },
+			{
+				search,
+				mime: mimeKey,
+				missingAlt,
+				folder: folder ?? "main",
+				page: requestedPage,
+				perPage,
+			},
 		],
 		queryFn: () =>
 			fetchMediaList({
@@ -2865,6 +2873,7 @@ function MediaPage() {
 				limit: perPage,
 				search: search || undefined,
 				mimeType: mimeFilter,
+				missingAlt,
 				folderId: search ? undefined : (folder ?? null),
 			}),
 		placeholderData: keepPreviousData,
@@ -2919,6 +2928,12 @@ function MediaPage() {
 		},
 		[],
 	);
+
+	const handleMissingAltChange = React.useCallback((nextMissingAlt: boolean) => {
+		setMissingAlt(nextMissingAlt);
+		setPage(1);
+		setRetainedTotalCount(0);
+	}, []);
 
 	const paginationPending = isLoading || isFetching || isRecoveringPage;
 
@@ -3065,10 +3080,11 @@ function MediaPage() {
 				onPageSizeChange: handlePageSizeChange,
 			}}
 			onUpload={async (file, options) => {
-				await uploadMutation.mutateAsync({ file, options });
+				return uploadMutation.mutateAsync({ file, options });
 			}}
 			onLocalSearchChange={handleSearchChange}
 			onLocalMimeFilterChange={handleMimeFilterChange}
+			onLocalMissingAltChange={handleMissingAltChange}
 			folders={folders}
 			foldersLoading={folderListQuery.isLoading}
 			foldersError={folderListQuery.error}

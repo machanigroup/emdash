@@ -222,6 +222,11 @@ function mergeProviderData(existing: MediaValue, item: MediaProviderItem): Media
 		result.dominantColor = item.dominantColor;
 	}
 
+	if (!normalizeFocalPoint(result.focalX, result.focalY)) {
+		const focalPoint = normalizeFocalPoint(item.focalX, item.focalY);
+		if (focalPoint) Object.assign(result, focalPoint);
+	}
+
 	// Fill missing file info
 	if (!result.filename && item.filename) result.filename = item.filename;
 	if (!result.mimeType && item.mimeType) result.mimeType = item.mimeType;
