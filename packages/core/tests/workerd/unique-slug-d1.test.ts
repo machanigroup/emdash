@@ -48,16 +48,17 @@ describe("unique slugs on D1 for long bases", () => {
 
 	it("duplicates content whose copy slug is taken", async () => {
 		const repo = new ContentRepository(db);
+		const sourceSlug = `${LONG_SLUG}-source`;
 		const original = await repo.create({
 			type: "posts",
-			slug: "original",
+			slug: sourceSlug,
 			data: { title: LONG_TITLE },
 		});
-		await repo.create({ type: "posts", slug: `${LONG_SLUG}-copy`, data: { title: LONG_TITLE } });
+		await repo.create({ type: "posts", slug: `${sourceSlug}-copy`, data: { title: LONG_TITLE } });
 
 		const copy = await repo.duplicate("posts", original.id);
 
-		expect(copy.slug).toBe(`${LONG_SLUG}-copy-1`);
+		expect(copy.slug).toBe(`${sourceSlug}-copy-2`);
 	});
 
 	it("suffixes a taken taxonomy term slug", async () => {

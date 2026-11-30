@@ -22,6 +22,8 @@ permissions: {}
 jobs:
   select:
     name: Select release mode
+    # Releases publish to npm as emdash-cms; forks have no publishing credentials.
+    if: github.repository == 'emdash-cms/emdash'
     runs-on: ubuntu-latest
     outputs:
       mode: ${{ inputs.publish-only && 'publish' || steps.changesets.outputs.mode }}

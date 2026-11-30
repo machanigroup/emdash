@@ -140,7 +140,9 @@ test.describe("Sandboxed plugin admin surfaces", () => {
 			]),
 		});
 		await expect(uploadDialog.getByText("Complete", { exact: true })).toBeVisible();
+		await uploadDialog.getByLabel(`Alt text for ${filename}`).fill("Sandboxed upload");
 		await uploadDialog.getByRole("button", { name: "Done" }).click();
+		await expect(uploadDialog).not.toBeVisible();
 		await admin.waitForLoading();
 		await page.locator('input[type="search"]').fill(filename);
 		await page.getByRole("button", { name: filename, exact: true }).click();

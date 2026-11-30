@@ -106,6 +106,7 @@ async function setupTables(db: Kysely<any>) {
 		.addColumn("focal_x", "real")
 		.addColumn("focal_y", "real")
 		.addColumn("alt", "text")
+		.addColumn("decorative", "integer", (col) => col.notNull().defaultTo(0))
 		.addColumn("caption", "text")
 		.addColumn("storage_key", "text", (col) => col.notNull())
 		.addColumn("status", "text", (col) => col.notNull())

@@ -19,6 +19,7 @@ const TEST_ASSETS_DIR = join(process.cwd(), "e2e/fixtures/assets");
 const MEDIA_API_RESPONSE_PATTERN = /\/api\/media/;
 const UPLOAD_BUTTON_REGEX = /Upload/;
 const BROWSE_FILES_LABEL = "Browse files to upload";
+const ALT_TEXT_FOR_UPLOAD = /^Alt text for /;
 const CROP_TEST_PNG = Buffer.from(
 	"iVBORw0KGgoAAAANSUhEUgAAACgAAAAUCAYAAAD/Rn+7AAAACXBIWXMAAAPoAAAD6AG1e1JrAAAAOklEQVR4nO2WsQ0AAAjC+v/T9QkSlw6uxBCFIrgctnLOFWlBctBu0J7EYsaC2prEuthggXDLgNVvoj5sbjobLqOjWwAAAABJRU5ErkJggg==",
 	"base64",
@@ -70,6 +71,7 @@ async function uploadTestImage(page: Page, filename?: string) {
 	);
 	await uploadResponse;
 	await expect(dialog.getByText("Complete", { exact: true })).toBeVisible();
+	await dialog.getByRole("textbox", { name: ALT_TEXT_FOR_UPLOAD }).fill("E2E test image");
 	await dialog.getByRole("button", { name: "Done" }).click();
 	await expect(dialog).not.toBeVisible();
 }
@@ -84,6 +86,7 @@ async function uploadCropTestImage(page: Page, filename: string) {
 		buffer: CROP_TEST_PNG,
 	});
 	await expect(dialog.getByText("Complete", { exact: true })).toBeVisible();
+	await dialog.getByRole("textbox", { name: ALT_TEXT_FOR_UPLOAD }).fill("E2E test image");
 	await dialog.getByRole("button", { name: "Done" }).click();
 	await expect(dialog).not.toBeVisible();
 }
