@@ -3,18 +3,24 @@
  * whole value back, keeping keys the shape does not declare.
  */
 
-import { Button, Input, InputArea, Label, Switch } from "@cloudflare/kumo";
+import { Button, Collapsible, Input, InputArea, Label, Switch } from "@cloudflare/kumo";
+import { plural } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
-import { ArrowDown, ArrowUp, Plus, Trash } from "@phosphor-icons/react";
+import { ArrowDown, ArrowUp, CaretDown, Plus, Trash } from "@phosphor-icons/react";
 import * as React from "react";
+import { flushSync } from "react-dom";
 
 import {
 	emptyJsonShapeValue,
-	humanizeJsonKey,
+	hasJsonValue,
 	isJsonRecord,
 	jsonItemSummary,
+	jsonMemberLabel,
+	jsonShapeMatches,
 	type JsonShape,
+	type JsonShapeMember,
 } from "../lib/json-shape.js";
+import { cn } from "../lib/utils.js";
 import { ImageFieldRenderer, mediaDisplayUrl, type ImageFieldValue } from "./ImageFieldRenderer.js";
 import { PortableTextEditor } from "./PortableTextEditor";
 
@@ -50,14 +56,14 @@ export function JsonShapeField({
 
 interface ShapeNodeProps extends JsonShapeFieldProps {
 	depth: number;
-	/** A list item's header already names it, so an object item draws no legend of its own. */
+	/** The header of the block holding this node already names it, so the node draws no label of its own. */
 	labelledBy?: string;
 }
 
 function Description({ id, text }: { id: string; text?: string }) {
 	if (!text) return null;
 	return (
-		<p id={id} className="text-xs leading-4 text-kumo-subtle">
+		<p id={id} className="text-xs leading-4 text-kumo-subtle [overflow-wrap:anywhere]">
 			{text}
 		</p>
 	);
@@ -101,7 +107,7 @@ function MismatchNode({
 	const [text, setText] = React.useState(() => JSON.stringify(value, null, 2));
 	const [invalid, setInvalid] = React.useState(false);
 	return (
-		<div className="grid gap-1">
+		<div className="grid min-w-0 gap-1">
 			<InputArea
 				id={id}
 				dir="ltr"
@@ -128,6 +134,163 @@ function MismatchNode({
 	);
 }
 
+const LARGE_SHAPE_FIELDS = 15;
+const OPEN_OBJECT_FIELDS = 4;
+const OPEN_LIST_ITEMS = 3;
+const FOCUSABLE = "button, input, textarea, select, [contenteditable=true], [tabindex]";
+
+/** The lower-case text of the field filter, or "" when there is none. */
+const FilterContext = React.createContext("");
+
+function isContainer(shape: JsonShape) {
+	return shape.type === "object" || shape.type === "list";
+}
+
+function fitsContainer(shape: JsonShape, value: unknown) {
+	if (value == null) return true;
+	return shape.type === "list" ? Array.isArray(value) : isJsonRecord(value);
+}
+
+interface BlockProps {
+	id: string;
+	label: string;
+	summary?: string;
+	defaultOpen: boolean;
+	/** Opens the block while the field filter matches it or something inside it. */
+	matches?: boolean;
+	actions?: React.ReactNode;
+	children: (labelId: string) => React.ReactNode;
+}
+
+function Block({
+	id,
+	label,
+	summary,
+	defaultOpen,
+	matches = false,
+	actions,
+	children,
+}: BlockProps) {
+	const query = React.useContext(FilterContext);
+	const [open, setOpen] = React.useState(defaultOpen);
+	React.useEffect(() => {
+		if (query && matches) setOpen(true);
+	}, [query, matches]);
+	const labelId = `${id}-label`;
+	return (
+		<div
+			id={`${id}-block`}
+			className="min-w-0 rounded-lg border border-kumo-line bg-kumo-base"
+			// The browser can only focus a control its own check flags once the control is shown.
+			onInvalidCapture={() => flushSync(() => setOpen(true))}
+		>
+			<Collapsible.Root open={open} onOpenChange={setOpen}>
+				<div className={cn("flex min-w-0 items-center gap-1", actions && "pe-1")}>
+					<Collapsible.Trigger
+						id={labelId}
+						render={
+							<Button
+								type="button"
+								variant="ghost"
+								className="h-auto min-h-10 min-w-0 flex-1 justify-start gap-2 px-3 py-2 text-start font-medium whitespace-normal"
+							/>
+						}
+					>
+						<CaretDown
+							aria-hidden="true"
+							className={cn(
+								"size-4 shrink-0 text-kumo-subtle transition-transform duration-150 ease-out motion-reduce:transition-none",
+								!open && "-rotate-90 rtl:rotate-90",
+							)}
+						/>
+						<span className="min-w-0 flex-1 [overflow-wrap:anywhere]">
+							{label}
+							{summary && (
+								<span dir="auto" className="block truncate text-xs font-normal text-kumo-subtle">
+									{summary}
+								</span>
+							)}
+						</span>
+					</Collapsible.Trigger>
+					{actions}
+				</div>
+				<Collapsible.Panel
+					hiddenUntilFound
+					className="[&[hidden]:not([hidden='until-found'])]:hidden"
+				>
+					<div className="grid min-w-0 gap-4 border-t border-kumo-line p-3">
+						{children(labelId)}
+					</div>
+				</Collapsible.Panel>
+			</Collapsible.Root>
+		</div>
+	);
+}
+
+interface ObjectMembersProps {
+	id: string;
+	fields: JsonShapeMember[];
+	record: Record<string, unknown>;
+	onMemberChange: (key: string, value: unknown) => void;
+	readOnly?: boolean;
+	depth: number;
+	defaultOpen: (member: JsonShapeMember) => boolean;
+}
+
+function ObjectMembers({
+	id,
+	fields,
+	record,
+	onMemberChange,
+	readOnly,
+	depth,
+	defaultOpen,
+}: ObjectMembersProps) {
+	const query = React.useContext(FilterContext);
+	return fields.map((member) => {
+		const memberId = `${id}.${member.key}`;
+		const memberLabel = jsonMemberLabel(member);
+		const value = record[member.key];
+		const node = (labelledBy?: string) => (
+			<ShapeNode
+				id={memberId}
+				label={memberLabel}
+				shape={member}
+				value={value}
+				onChange={(next) => onMemberChange(member.key, next)}
+				readOnly={readOnly}
+				depth={depth}
+				labelledBy={labelledBy}
+			/>
+		);
+		if (!isContainer(member) || !fitsContainer(member, value)) {
+			return <React.Fragment key={member.key}>{node()}</React.Fragment>;
+		}
+		return (
+			<Block
+				key={member.key}
+				id={memberId}
+				label={memberLabel}
+				summary={
+					member.type === "list" ? itemCount(Array.isArray(value) ? value.length : 0) : undefined
+				}
+				defaultOpen={defaultOpen(member)}
+				matches={query !== "" && jsonShapeMatches(member, memberLabel, query)}
+			>
+				{node}
+			</Block>
+		);
+	});
+}
+
+function itemCount(count: number) {
+	return plural(count, { one: "# item", other: "# items" });
+}
+
+function nestedDefaultOpen(member: JsonShapeMember) {
+	return member.type !== "object" || member.fields.length <= OPEN_OBJECT_FIELDS;
+}
+
 function ObjectNode({
 	id,
 	label,
@@ -144,52 +307,199 @@ function ObjectNode({
 		);
 	}
 	const record = isJsonRecord(value) ? value : {};
-	const legendId = `${id}-legend`;
-	const descriptionId = `${id}-description`;
-	const members = shape.fields.map((member) => (
-		<ShapeNode
-			key={member.key}
-			id={`${id}.${member.key}`}
-			label={member.label ?? humanizeJsonKey(member.key)}
-			shape={member}
-			value={record[member.key]}
-			onChange={(next) => onChange({ ...record, [member.key]: next })}
-			readOnly={readOnly}
-			depth={depth + 1}
-		/>
-	));
-	if (labelledBy) {
+	if (depth === 0 && !labelledBy) {
 		return (
-			<div id={id} role="group" aria-labelledby={labelledBy} className="grid gap-4">
-				<Description id={descriptionId} text={shape.description} />
-				{members}
-			</div>
-		);
-	}
-	if (depth === 0) {
-		return (
-			<div id={id} role="group" aria-labelledby={legendId} className="grid gap-4">
-				<Label>
-					<span id={legendId}>{label}</span>
-				</Label>
-				<Description id={descriptionId} text={shape.description} />
-				{members}
-			</div>
+			<RootObject
+				id={id}
+				label={label}
+				shape={shape}
+				record={record}
+				onChange={onChange}
+				readOnly={readOnly}
+			/>
 		);
 	}
 	return (
-		<fieldset id={id} className="grid gap-4 rounded-lg border border-kumo-line p-3">
-			<legend className="px-1 text-base font-medium text-kumo-default">{label}</legend>
-			<Description id={descriptionId} text={shape.description} />
-			{members}
-		</fieldset>
+		<div
+			id={id}
+			role="group"
+			aria-labelledby={labelledBy}
+			aria-label={labelledBy ? undefined : label}
+			className="grid min-w-0 gap-4"
+		>
+			<Description id={`${id}-description`} text={shape.description} />
+			<ObjectMembers
+				id={id}
+				fields={shape.fields}
+				record={record}
+				onMemberChange={(key, next) => onChange({ ...record, [key]: next })}
+				readOnly={readOnly}
+				depth={depth + 1}
+				defaultOpen={nestedDefaultOpen}
+			/>
+		</div>
 	);
 }
 
-function ListNode({ id, label, shape, value, onChange, readOnly, depth }: NodeProps<"list">) {
+/**
+ * The field itself. A large shape shows only the members this entry uses and
+ * offers the rest under "Other fields", with a filter to find a member by label.
+ */
+function RootObject({
+	id,
+	label,
+	shape,
+	record,
+	onChange,
+	readOnly,
+}: {
+	id: string;
+	label: string;
+	shape: Extract<JsonShape, { type: "object" }>;
+	record: Record<string, unknown>;
+	onChange: (value: unknown) => void;
+	readOnly?: boolean;
+}) {
+	const { t } = useLingui();
+	const large = shape.fields.length > LARGE_SHAPE_FIELDS;
+	const [query, setQuery] = React.useState("");
+	const [kept, setKept] = React.useState(
+		() =>
+			new Set(
+				shape.fields
+					.filter((member) => member.required || hasJsonValue(record[member.key]))
+					.map((member) => member.key),
+			),
+	);
+	const [firstOpen] = React.useState(
+		() =>
+			shape.fields.find((member) => isContainer(member) && hasJsonValue(record[member.key]))?.key,
+	);
+	const [added, setAdded] = React.useState<ReadonlySet<string>>(() => new Set());
+	const [focusKey, setFocusKey] = React.useState<string | null>(null);
+
+	React.useEffect(() => {
+		if (!focusKey) return;
+		setFocusKey(null);
+		const memberId = `${id}.${focusKey}`;
+		const element =
+			document.getElementById(`${memberId}-label`) ?? document.getElementById(memberId);
+		const target = element?.matches(FOCUSABLE)
+			? element
+			: element?.querySelector<HTMLElement>(FOCUSABLE);
+		target?.focus();
+	}, [focusKey, id]);
+
+	const filter = query.trim().toLocaleLowerCase();
+	const shown = (member: JsonShapeMember) =>
+		!large || kept.has(member.key) || hasJsonValue(record[member.key]);
+	const matches = (member: JsonShapeMember) =>
+		!filter || jsonShapeMatches(member, jsonMemberLabel(member), filter);
+	const visible = shape.fields.filter((member) => shown(member) && matches(member));
+	const others = shape.fields.filter((member) => !shown(member) && matches(member));
+
+	const keep = (key: string) => {
+		if (!kept.has(key)) setKept((current) => new Set(current).add(key));
+	};
+	const legendId = `${id}-legend`;
+	const othersId = `${id}-others`;
+
+	return (
+		<div id={id} role="group" aria-labelledby={legendId} className="grid min-w-0 gap-3">
+			<Label>
+				<span id={legendId}>{label}</span>
+			</Label>
+			<Description id={`${id}-description`} text={shape.description} />
+			{large && (
+				<Input
+					type="search"
+					aria-label={t`Find a field`}
+					placeholder={t`Find a field`}
+					value={query}
+					onChange={(event) => setQuery(event.target.value)}
+					onKeyDown={(event) => {
+						if (event.key === "Enter") event.preventDefault();
+					}}
+				/>
+			)}
+			<FilterContext.Provider value={filter}>
+				<ObjectMembers
+					id={id}
+					fields={visible}
+					record={record}
+					onMemberChange={(key, next) => {
+						keep(key);
+						onChange({ ...record, [key]: next });
+					}}
+					readOnly={readOnly}
+					depth={1}
+					defaultOpen={(member) => member.key === firstOpen || added.has(member.key)}
+				/>
+			</FilterContext.Provider>
+			{filter && visible.length === 0 && others.length === 0 && (
+				<p className="text-sm text-kumo-subtle [overflow-wrap:anywhere]">
+					{t`No fields match “${query.trim()}”`}
+				</p>
+			)}
+			{others.length > 0 && (
+				<div
+					role="group"
+					aria-labelledby={othersId}
+					className="grid min-w-0 gap-2 rounded-lg border border-dashed border-kumo-line p-3"
+				>
+					<p id={othersId} className="text-sm font-medium text-kumo-default">
+						{t`Other fields`}
+					</p>
+					<p className="text-xs leading-4 text-kumo-subtle">
+						{t`This entry does not use these fields yet. Add one to edit it.`}
+					</p>
+					<div className="flex min-w-0 flex-wrap gap-2">
+						{others.map((member) => {
+							const memberLabel = jsonMemberLabel(member);
+							return (
+								<Button
+									key={member.key}
+									type="button"
+									variant="outline"
+									size="sm"
+									icon={<Plus />}
+									disabled={readOnly}
+									aria-label={t`Add ${memberLabel}`}
+									className="h-auto min-h-8 max-w-full py-1 text-start whitespace-normal [overflow-wrap:anywhere]"
+									onClick={() => {
+										keep(member.key);
+										setAdded((current) => new Set(current).add(member.key));
+										setFocusKey(member.key);
+									}}
+								>
+									{memberLabel}
+								</Button>
+							);
+						})}
+					</div>
+				</div>
+			)}
+		</div>
+	);
+}
+
+function ListNode({
+	id,
+	label,
+	shape,
+	value,
+	onChange,
+	readOnly,
+	depth,
+	labelledBy,
+}: NodeProps<"list">) {
 	const { t } = useLingui();
 	const keys = React.useRef<string[]>([]);
 	const nextKey = React.useRef(0);
+	const [startedShort] = React.useState(
+		() => !Array.isArray(value) || value.length <= OPEN_LIST_ITEMS,
+	);
+	const [addedKeys, setAddedKeys] = React.useState<ReadonlySet<string>>(() => new Set());
 	if (value != null && !Array.isArray(value)) {
 		return (
 			<MismatchNode id={id} label={label} value={value} onChange={onChange} readOnly={readOnly} />
@@ -215,101 +525,119 @@ function ListNode({ id, label, shape, value, onChange, readOnly, depth }: NodePr
 	};
 
 	return (
-		<div id={id} role="group" aria-labelledby={labelId} className="grid gap-2">
-			<div className="flex items-center justify-between gap-2">
-				<span id={labelId} className="text-base font-medium text-kumo-default">
+		<div
+			id={id}
+			role="group"
+			aria-labelledby={labelledBy ?? labelId}
+			className="grid min-w-0 gap-2"
+		>
+			{!labelledBy && (
+				<span
+					id={labelId}
+					className="text-base font-medium text-kumo-default [overflow-wrap:anywhere]"
+				>
 					{label}
 				</span>
-				{canAdd && (
-					<Button
-						variant="outline"
-						size="sm"
-						icon={<Plus />}
-						onClick={() => {
-							keys.current = [...keys.current, `item-${nextKey.current++}`];
-							onChange([...items, emptyJsonShapeValue(shape.items)]);
-						}}
-					>
-						{t`Add item`}
-					</Button>
-				)}
-			</div>
+			)}
 			<Description id={`${id}-description`} text={shape.description} />
 			{items.length === 0 ? (
 				<p className="rounded-lg border-2 border-dashed p-4 text-center text-xs leading-4 text-kumo-subtle">
 					{t`No items yet`}
 				</p>
 			) : (
-				<ol className="grid gap-2">
+				<ol className="grid min-w-0 gap-2">
 					{items.map((item, index) => {
+						const key = keys.current[index]!;
 						const position = index + 1;
 						const summary = jsonItemSummary(shape.items, item);
 						const itemLabel = summary ? t`Item ${position}: ${summary}` : t`Item ${position}`;
-						return (
-							<li key={keys.current[index]} className="rounded-lg border bg-kumo-base">
-								<div className="flex items-center gap-1 border-b px-3 py-1.5">
-									<span
-										id={`${id}.${index}-label`}
-										className="flex-1 truncate text-sm font-medium"
-										dir="auto"
+						const actions = readOnly ? null : (
+							<>
+								<Button
+									type="button"
+									variant="ghost"
+									shape="square"
+									size="sm"
+									disabled={index === 0}
+									aria-label={t`Move item ${position} up`}
+									onClick={() => move(index, index - 1)}
+								>
+									<ArrowUp className="h-3.5 w-3.5" />
+								</Button>
+								<Button
+									type="button"
+									variant="ghost"
+									shape="square"
+									size="sm"
+									disabled={index === items.length - 1}
+									aria-label={t`Move item ${position} down`}
+									onClick={() => move(index, index + 1)}
+								>
+									<ArrowDown className="h-3.5 w-3.5" />
+								</Button>
+								{canRemove && (
+									<Button
+										type="button"
+										variant="ghost"
+										shape="square"
+										size="sm"
+										aria-label={t`Remove item ${position}`}
+										onClick={() => {
+											keys.current = keys.current.filter((_, i) => i !== index);
+											onChange(items.filter((_, i) => i !== index));
+										}}
 									>
-										{itemLabel}
-									</span>
-									{!readOnly && (
-										<>
-											<Button
-												variant="ghost"
-												shape="square"
-												size="sm"
-												disabled={index === 0}
-												aria-label={t`Move item ${position} up`}
-												onClick={() => move(index, index - 1)}
-											>
-												<ArrowUp className="h-3.5 w-3.5" />
-											</Button>
-											<Button
-												variant="ghost"
-												shape="square"
-												size="sm"
-												disabled={index === items.length - 1}
-												aria-label={t`Move item ${position} down`}
-												onClick={() => move(index, index + 1)}
-											>
-												<ArrowDown className="h-3.5 w-3.5" />
-											</Button>
-										</>
+										<Trash className="h-3.5 w-3.5 text-kumo-danger" />
+									</Button>
+								)}
+							</>
+						);
+						return (
+							<li key={key} className="min-w-0">
+								<Block
+									id={`${id}.${index}`}
+									label={t`Item ${position}`}
+									summary={summary}
+									defaultOpen={startedShort || addedKeys.has(key)}
+									actions={actions}
+								>
+									{(itemLabelId) => (
+										<ShapeNode
+											id={`${id}.${index}`}
+											label={shape.items.label ?? itemLabel}
+											shape={shape.items}
+											value={item}
+											onChange={(next) =>
+												onChange(items.map((old, i) => (i === index ? next : old)))
+											}
+											readOnly={readOnly}
+											depth={depth + 1}
+											labelledBy={itemLabelId}
+										/>
 									)}
-									{canRemove && (
-										<Button
-											variant="ghost"
-											shape="square"
-											size="sm"
-											aria-label={t`Remove item ${position}`}
-											onClick={() => {
-												keys.current = keys.current.filter((_, i) => i !== index);
-												onChange(items.filter((_, i) => i !== index));
-											}}
-										>
-											<Trash className="h-3.5 w-3.5 text-kumo-danger" />
-										</Button>
-									)}
-								</div>
-								<div className="grid gap-3 p-3">
-									<ShapeNode
-										id={`${id}.${index}`}
-										label={shape.items.label ?? itemLabel}
-										shape={shape.items}
-										value={item}
-										onChange={(next) => onChange(items.map((old, i) => (i === index ? next : old)))}
-										readOnly={readOnly}
-										depth={depth + 1}
-										labelledBy={`${id}.${index}-label`}
-									/>
-								</div>
+								</Block>
 							</li>
 						);
 					})}
 				</ol>
+			)}
+			{canAdd && (
+				<div>
+					<Button
+						type="button"
+						variant="outline"
+						size="sm"
+						icon={<Plus />}
+						onClick={() => {
+							const key = `item-${nextKey.current++}`;
+							keys.current = [...keys.current, key];
+							setAddedKeys((current) => new Set(current).add(key));
+							onChange([...items, emptyJsonShapeValue(shape.items)]);
+						}}
+					>
+						{t`Add item`}
+					</Button>
+				</div>
 			)}
 		</div>
 	);
@@ -358,7 +686,7 @@ function RichTextNode({ id, label, shape, value, onChange, readOnly }: NodeProps
 	}
 	const labelId = `${id}-label`;
 	return (
-		<div id={id} className="grid gap-2">
+		<div id={id} className="grid min-w-0 gap-2">
 			<Label>
 				<span id={labelId}>{label}</span>
 			</Label>
@@ -383,17 +711,19 @@ function ImageNode({ id, label, shape, value, onChange }: NodeProps<"image">) {
 				? value
 				: undefined;
 	return (
-		<ImageFieldRenderer
-			id={id}
-			label={label}
-			description={shape.description}
-			value={current}
-			required={shape.required}
-			onChange={(next) => {
-				if (shape.format === "url") onChange(next ? (mediaDisplayUrl(next) ?? null) : null);
-				else onChange(next);
-			}}
-		/>
+		<div className="min-w-0 [&_img]:min-w-0 [&_img]:max-w-full">
+			<ImageFieldRenderer
+				id={id}
+				label={label}
+				description={shape.description}
+				value={current}
+				required={shape.required}
+				onChange={(next) => {
+					if (shape.format === "url") onChange(next ? (mediaDisplayUrl(next) ?? null) : null);
+					else onChange(next);
+				}}
+			/>
+		</div>
 	);
 }
 
@@ -419,10 +749,12 @@ function LinkNode({ id, label, shape, value, onChange, readOnly }: NodeProps<"li
 		onChange(next);
 	};
 	return (
-		<fieldset id={id} className="grid gap-2">
-			<legend className="mb-2 text-base font-medium text-kumo-default">{label}</legend>
+		<fieldset id={id} className="@container grid min-w-0 gap-2">
+			<legend className="mb-2 text-base font-medium text-kumo-default [overflow-wrap:anywhere]">
+				{label}
+			</legend>
 			<Description id={`${id}-description`} text={shape.description} />
-			<div className="grid gap-2 sm:grid-cols-2">
+			<div className="grid min-w-0 gap-2 @md:grid-cols-2">
 				<Input
 					id={`${id}.href`}
 					label={t`URL`}
@@ -467,7 +799,7 @@ function NumberNode({ id, label, shape, value, onChange, readOnly }: NodeProps<"
 
 function BooleanNode({ id, label, shape, value, onChange, readOnly }: NodeProps<"boolean">) {
 	return (
-		<div className="grid gap-1">
+		<div className="grid min-w-0 gap-1">
 			<Switch
 				id={id}
 				checked={value === true}

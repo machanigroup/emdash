@@ -84,3 +84,26 @@ export function jsonItemSummary(shape: JsonShape, value: unknown): string {
 	}
 	return "";
 }
+
+/** Whether an entry has anything in `value`: empty strings, lists and objects count as nothing. */
+export function hasJsonValue(value: unknown): boolean {
+	if (value == null) return false;
+	if (typeof value === "string") return value.trim() !== "";
+	if (Array.isArray(value)) return value.length > 0;
+	if (isJsonRecord(value)) return Object.values(value).some(hasJsonValue);
+	return true;
+}
+
+export function jsonMemberLabel(member: JsonShapeMember): string {
+	return member.label ?? humanizeJsonKey(member.key);
+}
+
+/** Whether `label` or a label anywhere inside `shape` contains `query`, which must be lower case. */
+export function jsonShapeMatches(shape: JsonShape, label: string, query: string): boolean {
+	if (label.toLocaleLowerCase().includes(query)) return true;
+	if (shape.type === "object") {
+		return shape.fields.some((member) => jsonShapeMatches(member, jsonMemberLabel(member), query));
+	}
+	if (shape.type === "list") return jsonShapeMatches(shape.items, shape.items.label ?? "", query);
+	return false;
+}
