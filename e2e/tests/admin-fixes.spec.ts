@@ -27,6 +27,7 @@ const ALT_LABEL_PATTERN = /alt/i;
 const SAVE_BUTTON_PATTERN = /save/i;
 const UPLOAD_BUTTON_PATTERN = /Upload/;
 const BROWSE_FILES_LABEL = "Browse files to upload";
+const ALT_TEXT_FOR_UPLOAD = /^Alt text for /;
 // ---------- helpers ----------
 
 const TEST_ASSETS_DIR = join(process.cwd(), "e2e/fixtures/assets");
@@ -72,6 +73,7 @@ async function uploadTestImage(page: Page, testImagePath: string) {
 	await dialog.getByLabel(BROWSE_FILES_LABEL).setInputFiles(testImagePath);
 	await uploadResponse;
 	await expect(dialog.getByText("Complete", { exact: true })).toBeVisible();
+	await dialog.getByRole("textbox", { name: ALT_TEXT_FOR_UPLOAD }).fill("E2E test image");
 	await dialog.getByRole("button", { name: "Done" }).click();
 	await expect(dialog).not.toBeVisible();
 }

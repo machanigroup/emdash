@@ -10399,6 +10399,7 @@ const HOOK_NAMES = [
 	"content:afterPublish",
 	"content:afterUnpublish",
 	"content:afterRestore",
+	"content:afterRevisionRestore",
 	"content:afterSchedule",
 	"content:afterUnschedule",
 	"media:beforeUpload",

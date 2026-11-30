@@ -755,6 +755,9 @@ export function createViteConfig(
 							// System email copy resolution (invite, magic link) — reached
 							// only when one of those routes sends an email.
 							"emdash > @emdash-cms/admin > @lingui/core",
+							// Interpolates messages missing from a catalog. Its parser
+							// imports the CJS-only moo, which workerd cannot load unbundled.
+							"emdash > @emdash-cms/admin > @lingui/message-utils/compileMessage",
 							// React (commonly used, may be hoisted)
 							"react",
 							"react/jsx-dev-runtime",
