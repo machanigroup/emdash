@@ -5,7 +5,7 @@
 
 Adding members on a shared multi-site admin sends invitation emails when an email provider is active.
 
-- **Add members** sends each person their own email through the email pipeline: one message per address, never one with everyone in it. The results list shows **Sent**, **Added (email sent)** or **Not sent** with the reason. Without an email provider, the dialog keeps the invitation links and the message to send from Gmail or your email app.
+- **Add members** sends each person their own email through the email pipeline of the admin host, or, when it has no active provider, of the site on the deployment's main `database` (where Settings → Email is usually set up): one message per address, never one with everyone in it. The results list shows **Sent**, **Added (email sent)** or **Not sent** with the reason. Without an email provider, the dialog keeps the invitation links and the message to send from Gmail or your email app.
 - The email uses the admin's branding (`admin.siteName`, `admin.accentColor` and a logo), names who sent it, the role, the organization's sites, the address to sign in with and the expiry date, and has a plain-text part. It is built from tables with inline styles for Gmail, Outlook and Apple Mail in light and dark mode. Users, Invite sends the same email.
 - New `admin.emailLogo` option: a PNG, JPEG or GIF logo for emails. Gmail and Outlook don't show SVG, so set it when `admin.logo` is an SVG.
 - **Preview email** in Add members shows the message, and **Send me a test** sends the signed-in admin a copy.

@@ -82,18 +82,25 @@ describeEachDialect("invitation emails", (dialect) => {
 	let config: EmDashConfig;
 
 	/** The handler context a route builds for `actor`, with or without an active email provider. */
-	function routeContext(actor: MultiSiteActor, withProvider = true): MultiSiteHandlerContext {
+	function routeContext(
+		actor: MultiSiteActor,
+		withProvider = true,
+		sites: {
+			siteById?: (siteId: string) => Promise<unknown>;
+			runOnSite?: (site: never, fn: (runtime: never) => Promise<unknown>) => Promise<unknown>;
+		} = {},
+	): MultiSiteHandlerContext {
 		const router = {
 			controlPlane,
 			controlAccounts: db.db,
 			deployment: config,
 			siteDatabase: async () => null,
-			siteById: async () => null,
+			siteById: sites.siteById ?? (async () => null),
 			invalidate: () => {},
 		} as unknown as SiteRouter;
 		const result = multiSiteRequest(
 			{
-				emdashMultiSite: { router, config },
+				emdashMultiSite: { router, config, runOnSite: sites.runOnSite as never },
 				emdash: {
 					db: db.db,
 					config,
@@ -203,6 +210,35 @@ describeEachDialect("invitation emails", (dialect) => {
 				.toSorted((a, b) => String(a).localeCompare(String(b))),
 		).toEqual(["new@example.com", "out@example.com"]);
 		expect(JSON.stringify(audit.items)).not.toContain("token");
+	});
+
+	it("sends through the main site's email provider when the admin host has none", async () => {
+		const main = ok(
+			await handleCreateSite(routeContext(admin), admin, orgId, {
+				slug: "main",
+				name: "Main",
+				databaseRef: "default",
+				hostnames: ["main.example"],
+			}),
+		);
+		const sitePipeline = emailPipeline(db.db as Kysely<never>, true);
+		const ranOn: string[] = [];
+		const ctx = routeContext(priya, false, {
+			siteById: async (siteId) => (siteId === main.id ? { siteId, config } : null),
+			runOnSite: async (site: { siteId: string }, fn: (runtime: unknown) => Promise<unknown>) => {
+				ranOn.push(site.siteId);
+				return fn({ email: sitePipeline });
+			},
+		} as never);
+
+		expect(ok(await handleGetOrg(ctx, priya, orgId)).inviteEmail).toBe(true);
+		const result = ok(
+			await handleAddMember(ctx, priya, orgId, { email: "new@example.com", role: Role.AUTHOR }),
+		);
+
+		expect(result).toEqual({ status: "invited", emailDelivery: "sent" });
+		expect(getDevEmails().map((email) => email.message.to)).toEqual(["new@example.com"]);
+		expect(new Set(ranOn)).toEqual(new Set([main.id]));
 	});
 
 	it("keeps the copy link and the manual email when no provider is active", async () => {

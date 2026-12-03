@@ -93,10 +93,16 @@ export interface MultiSiteHandlerContext {
 	actorIp?: string | null;
 }
 
+/** Sends one message through the email pipeline. */
+export type InviteEmailSender = (message: EmailMessage) => Promise<void>;
+
 /** What the admin host needs to write and send invitation emails. */
 export interface InviteMail {
-	/** Sends one message through the email pipeline. Absent when no email provider is active. */
-	send?: (message: EmailMessage) => Promise<void>;
+	/**
+	 * The function that sends one message through the email pipeline, or null
+	 * when no email provider is active.
+	 */
+	sender: () => Promise<InviteEmailSender | null>;
 	brand: InviteEmailBrand;
 	/** The sign-in provider the email names, such as "Google"; null when there's a choice. */
 	provider: string | null;
@@ -472,7 +478,7 @@ export async function handleGetOrg(
 					name: byId.get(member.userId)?.name ?? null,
 				})),
 				invites,
-				inviteEmail: canManageMembers && Boolean(ctx.mail?.send),
+				inviteEmail: canManageMembers && Boolean(await ctx.mail?.sender()),
 			},
 		};
 	} catch (error) {
@@ -700,7 +706,7 @@ async function emailThrottled(
 	ctx: MultiSiteHandlerContext,
 	orgId: string,
 ): Promise<Failure | null> {
-	if (!ctx.mail?.send) return null;
+	if (!(await ctx.mail?.sender())) return null;
 	const budget = await inviteEmailBudget(ctx, orgId);
 	if (budget.allowed || budget.scope !== "minute") return null;
 	return fail(
@@ -776,12 +782,13 @@ async function deliverInviteEmail(
 	details: InviteEmailDetails,
 ): Promise<InviteEmailDelivery | undefined> {
 	const mail = ctx.mail;
-	if (!mail?.send) return undefined;
+	const send = mail ? await mail.sender() : null;
+	if (!mail || !send) return undefined;
 	const budget = await inviteEmailBudget(ctx, org.id);
 	if (!budget.allowed) return budget.scope === "day" ? "daily_limit" : "rate_limited";
 	await countInviteEmail(ctx, org.id);
 	try {
-		await mail.send(await writeInviteEmail(ctx, mail, actor, org, details));
+		await send(await writeInviteEmail(ctx, mail, actor, org, details));
 	} catch (error) {
 		console.error(
 			"[emdash:multisite] sending an invitation email failed:",
@@ -1010,7 +1017,7 @@ export async function handlePreviewInviteEmail(
 				subject: message.subject,
 				html: message.html ?? "",
 				text: message.text,
-				canSend: Boolean(mail.send),
+				canSend: Boolean(await mail.sender()),
 			},
 		};
 	} catch (error) {
@@ -1031,7 +1038,7 @@ export async function handleSendTestInviteEmail(
 	try {
 		const denied = await checkOrgPermission(ctx, actor, orgId, "orgs:members");
 		if (denied) return denied;
-		if (!ctx.mail?.send) {
+		if (!(await ctx.mail?.sender())) {
 			return fail(
 				"EMAIL_NOT_CONFIGURED",
 				"No email provider is active. Set one up in Settings, Email.",

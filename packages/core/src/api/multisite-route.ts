@@ -3,15 +3,22 @@ import { createKyselyAdapter } from "@emdash-cms/auth/adapters/kysely";
 
 import { after } from "../after.js";
 import type { EmDashConfig } from "../astro/integration/runtime.js";
-import type { SiteRouter } from "../astro/middleware/site.js";
+import { DEFAULT_SITE_REF, type RequestSite, type SiteRouter } from "../astro/middleware/site.js";
 import type { EmDashHandlers } from "../astro/types.js";
 import { getClientIp } from "../auth/rate-limit.js";
 import { getTrustedProxyHeaders } from "../auth/trusted-proxy.js";
 import { OptionsRepository } from "../database/repositories/options.js";
+import type { EmDashRuntime } from "../emdash-runtime.js";
 import { oauthSiteRole } from "../multisite/oauth.js";
+import { EmailNotConfiguredError } from "../plugins/email.js";
 import { resolveEmailLocale } from "./email-locale.js";
 import { apiError } from "./error.js";
-import type { InviteMail, MultiSiteActor, MultiSiteHandlerContext } from "./handlers/multisite.js";
+import type {
+	InviteEmailSender,
+	InviteMail,
+	MultiSiteActor,
+	MultiSiteHandlerContext,
+} from "./handlers/multisite.js";
 import type { SiteRoleResolver } from "./handlers/oauth-authorization.js";
 import { siteMediaUrlResolver } from "./handlers/shared-media.js";
 import { inviteEmailBrand, inviteEmailProvider } from "./invite-email.js";
@@ -45,22 +52,55 @@ function accountInviter(
 	};
 }
 
+/** Runs `fn` with another site's runtime, as the admin host's middleware provides. */
+type SiteRunner = <T>(site: RequestSite, fn: (runtime: EmDashRuntime) => Promise<T>) => Promise<T>;
+
 /**
- * Writes invitation emails in the admin's branding and, when an email
- * provider is active, sends them through the email pipeline as system
- * emails, which plugin hooks never see.
+ * The email pipeline invitation emails go through: the admin host's own when
+ * it has an active provider, otherwise that of the site on the deployment's
+ * main database, where Settings → Email is usually set up. Null when neither
+ * has an active provider. Invitations are sent as system emails, which plugin
+ * hooks never see.
  */
+async function inviteEmailSender(
+	emdash: Pick<EmDashHandlers, "email">,
+	router: SiteRouter,
+	runOnSite: SiteRunner | undefined,
+): Promise<InviteEmailSender | null> {
+	const own = emdash.email;
+	if (own?.isAvailable()) return (message) => own.send(message, "system");
+	if (!runOnSite) return null;
+	const main = await router.controlPlane
+		.selectFrom("_emdash_sites")
+		.select("id")
+		.where("database_ref", "=", DEFAULT_SITE_REF)
+		.where("status", "=", "active")
+		.orderBy("created_at")
+		.executeTakeFirst();
+	const site = main ? await router.siteById(main.id) : null;
+	if (!site) return null;
+	const available = await runOnSite(site, async (runtime) => runtime.email?.isAvailable() ?? false);
+	if (!available) return null;
+	return (message) =>
+		runOnSite(site, async (runtime) => {
+			if (!runtime.email) throw new EmailNotConfiguredError();
+			await runtime.email.send(message, "system");
+		});
+}
+
+/** Writes invitation emails in the admin's branding. */
 function inviteMail(
 	emdash: Pick<EmDashHandlers, "db" | "email" | "config">,
 	config: EmDashConfig,
 	request: Request | undefined,
 	router: SiteRouter,
+	runOnSite: SiteRunner | undefined,
 	createStorage: SiteStorageFactory | undefined,
 ): InviteMail {
 	const origin = config.multiSite?.adminUrl ?? (request ? new URL(request.url).origin : "");
-	const email = emdash.email;
+	let sender: Promise<InviteEmailSender | null> | undefined;
 	return {
-		...(email?.isAvailable() ? { send: (message) => email.send(message, "system") } : {}),
+		sender: () => (sender ??= inviteEmailSender(emdash, router, runOnSite)),
 		brand: inviteEmailBrand(config, origin, "EmDash"),
 		provider: inviteEmailProvider(config),
 		locale: async () => {
@@ -88,7 +128,7 @@ export type SiteStorageFactory = Parameters<typeof siteMediaUrlResolver>[1];
  */
 export function multiSiteRequest(
 	locals: {
-		emdashMultiSite?: { router: SiteRouter; config: EmDashConfig };
+		emdashMultiSite?: { router: SiteRouter; config: EmDashConfig; runOnSite?: SiteRunner };
 		emdash?: Pick<EmDashHandlers, "db" | "email" | "config">;
 		user?: { id: string; role: RoleLevel };
 	},
@@ -118,7 +158,14 @@ export function multiSiteRequest(
 			...(emdash && request ? { inviteAccount: accountInviter(emdash, request) } : {}),
 			...(emdash
 				? {
-						mail: inviteMail(emdash, multiSite.config, request, router, options.createStorage),
+						mail: inviteMail(
+							emdash,
+							multiSite.config,
+							request,
+							router,
+							multiSite.runOnSite,
+							options.createStorage,
+						),
 					}
 				: {}),
 		},
