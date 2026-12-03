@@ -296,8 +296,9 @@ describeEachDialect("upload hardening", (dialect) => {
 			),
 		);
 		expect(confirm.status).toBe(200);
-		expect(new TextDecoder().decode(storage.objects.get(data.storageKey))).toBe(CLEAN_SVG);
-		expect(await new MediaRepository(ctx.db).findById(data.mediaId)).toMatchObject({
+		const confirmed = await new MediaRepository(ctx.db).findById(data.mediaId);
+		expect(new TextDecoder().decode(storage.objects.get(confirmed!.storageKey))).toBe(CLEAN_SVG);
+		expect(confirmed).toMatchObject({
 			status: "ready",
 			size: CLEAN_SVG.length,
 		});

@@ -2,7 +2,7 @@ import { z, type ZodType } from "zod";
 
 import { siteScopedGlobal } from "../site-scope.js";
 import { hashString } from "../utils/hash.js";
-import { isSafeUrlFieldValue } from "../utils/url.js";
+import { isSafeMediaUrl, isSafeUrlFieldValue } from "../utils/url.js";
 import type { BlockFieldDefinition } from "./block-types.js";
 import { generateJsonShapeSchema, jsonShapeToTypeScript, parseJsonShape } from "./json-shape.js";
 import {
@@ -76,6 +76,20 @@ export function generateBlockFieldSchema(field: BlockFieldDefinition): ZodType {
 		defaultValue: field.defaultValue,
 	});
 }
+
+/**
+ * A URL inside an `image` or `file` value. Themes render these in `src` and
+ * `href` attributes, so only http, https and scheme-less values are accepted.
+ */
+const mediaUrlSchema = z.string().check((ctx) => {
+	if (isSafeMediaUrl(ctx.value)) return;
+	ctx.issues.push({
+		code: "invalid_format",
+		format: "url",
+		input: ctx.value,
+		message: "media URL must use http or https, or be a relative path",
+	});
+});
 
 /**
  * Get base Zod schema for a field type
@@ -164,7 +178,7 @@ function getBaseSchema(type: FieldType, field: Pick<Field, "validation">): ZodTy
 		case "image": {
 			const mediaSchema = z.object({
 				id: z.string(),
-				src: z.string().optional(),
+				src: mediaUrlSchema.optional(),
 				alt: z.string().optional(),
 				caption: z.string().optional(),
 				width: z.number().optional(),
@@ -179,7 +193,7 @@ function getBaseSchema(type: FieldType, field: Pick<Field, "validation">): ZodTy
 				/** Provider ID (e.g. "local", "cloudflare-images") */
 				provider: z.string().optional(),
 				/** Admin-side preview URL for external providers (not persisted by plugins) */
-				previewUrl: z.string().optional(),
+				previewUrl: mediaUrlSchema.optional(),
 				/** Provider-specific metadata; for local media this carries storageKey */
 				meta: z.record(z.string(), z.unknown()).optional(),
 			});
@@ -192,8 +206,8 @@ function getBaseSchema(type: FieldType, field: Pick<Field, "validation">): ZodTy
 		case "file":
 			return z.object({
 				id: z.string(),
-				url: z.string().optional(),
-				src: z.string().optional(),
+				url: mediaUrlSchema.optional(),
+				src: mediaUrlSchema.optional(),
 				filename: z.string().optional(),
 				mimeType: z.string().optional(),
 				size: z.number().optional(),
@@ -401,9 +415,22 @@ export function generateTypeScript(
 	return lines.join("\n");
 }
 
+/**
+ * The types the generated files import from `emdash`. A block declaration must
+ * not take one of these names.
+ */
+const IMPORTED_TYPE_NAMES = [
+	"BylineSummary",
+	"ContentBylineCredit",
+	"TaxonomyTerm",
+	"PortableTextBlock",
+	"ReferencePage",
+];
+
 function generateBlockTypeDeclarations(
 	collection: CollectionWithFields,
 	interfaceName: string,
+	usedNames: Set<string>,
 ): { lines: string[]; fieldTypes: Map<string, string> } {
 	const lines: string[] = [];
 	const fieldTypes = new Map<string, string>();
@@ -415,7 +442,7 @@ function generateBlockTypeDeclarations(
 			const typeName = `${fieldName}${pascalCase(blockType.slug)}`;
 			const versionNames: string[] = [];
 			for (const version of blockType.versions) {
-				const versionName = `${typeName}V${version.version}Block`;
+				const versionName = claimName(`${typeName}V${version.version}Block`, usedNames);
 				versionNames.push(versionName);
 				lines.push(`export interface ${versionName} {`);
 				lines.push(`  _type: ${JSON.stringify(blockType.slug)};`);
@@ -436,17 +463,47 @@ function generateBlockTypeDeclarations(
 				lines.push(`}`);
 				lines.push(``);
 			}
-			const unionName = `${typeName}Block`;
+			const unionName = claimName(`${typeName}Block`, usedNames);
 			lines.push(`export type ${unionName} = ${versionNames.join(" | ") || "never"};`);
 			lines.push(``);
 			typeNames.push(unionName);
 		}
-		const fieldUnion = `${fieldName}Block`;
+		const fieldUnion = claimName(`${fieldName}Block`, usedNames);
 		lines.push(`export type ${fieldUnion} = ${typeNames.join(" | ") || "never"};`);
 		lines.push(``);
 		fieldTypes.set(field.slug, `${fieldUnion}[]`);
 	}
 	return { lines, fieldTypes };
+}
+
+function generateCollectionDeclarations(
+	collection: CollectionWithFields,
+	interfaceName: string,
+	usedNames: Set<string>,
+): string {
+	const blocks = generateBlockTypeDeclarations(collection, interfaceName, usedNames);
+	return [...blocks.lines, generateTypeScript(collection, interfaceName, blocks.fieldTypes)].join(
+		"\n",
+	);
+}
+
+/**
+ * Generate the interface of every collection, with the block types its blocks
+ * fields hold. Blocks fields must be expanded with `expandCollectionBlockFields`
+ * first, or each one is typed as an array of `never`.
+ */
+export function generateCollectionsTypeScript(collections: CollectionWithFields[]): string {
+	const interfaceNames = uniqueInterfaceNames(collections);
+	const usedNames = new Set([...IMPORTED_TYPE_NAMES, ...interfaceNames.values()]);
+	return collections
+		.map((collection) =>
+			generateCollectionDeclarations(
+				collection,
+				interfaceNames.get(collection.slug) ?? getInterfaceName(collection),
+				usedNames,
+			),
+		)
+		.join("\n\n");
 }
 
 /**
@@ -504,11 +561,10 @@ export function generateTypesFile(collections: CollectionWithFields[]): string {
 	]);
 
 	// Generate individual interfaces
+	const usedNames = new Set([...IMPORTED_TYPE_NAMES, ...interfaceNames.values()]);
 	for (const collection of collections) {
 		const interfaceName = interfaceNames.get(collection.slug) ?? getInterfaceName(collection);
-		const blocks = generateBlockTypeDeclarations(collection, interfaceName);
-		lines.push(...blocks.lines);
-		lines.push(generateTypeScript(collection, interfaceName, blocks.fieldTypes));
+		lines.push(generateCollectionDeclarations(collection, interfaceName, usedNames));
 		lines.push(``);
 	}
 
@@ -742,15 +798,18 @@ export function uniqueInterfaceNames(collections: CollectionWithFields[]): Map<s
 	const used = new Set<string>();
 	const names = new Map<string, string>();
 	for (const collection of collections) {
-		const base = getInterfaceName(collection);
-		let name = base;
-		let suffix = 2;
-		while (used.has(name)) {
-			name = `${base}${suffix}`;
-			suffix++;
-		}
-		used.add(name);
-		names.set(collection.slug, name);
+		names.set(collection.slug, claimName(getInterfaceName(collection), used));
 	}
 	return names;
+}
+
+function claimName(base: string, used: Set<string>): string {
+	let name = base;
+	let suffix = 2;
+	while (used.has(name)) {
+		name = `${base}${suffix}`;
+		suffix++;
+	}
+	used.add(name);
+	return name;
 }

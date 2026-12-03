@@ -506,3 +506,22 @@ export {
 	updateSite,
 } from "./multisite.js";
 export { type UserSession, fetchSessions, revokeOtherSessions, revokeSession } from "./sessions.js";
+
+// Editorial comment threads
+export {
+	type EditorialAnchorUpdate,
+	type EditorialComment,
+	type EditorialEntry,
+	type EditorialPerson,
+	type EditorialThread,
+	type EditorialThreadStatus,
+	createEditorialThread,
+	deleteEditorialComment,
+	deleteEditorialThread,
+	editEditorialComment,
+	fetchEditorialMentionable,
+	fetchEditorialThreads,
+	replyToEditorialThread,
+	setEditorialThreadStatus,
+	updateEditorialAnchors,
+} from "./editorial-threads.js";

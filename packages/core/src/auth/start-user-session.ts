@@ -19,12 +19,19 @@ export interface StartUserSessionOptions {
 }
 
 /**
- * Signs `userId` in on `session` and records the session. A session the
- * browser already had is revoked, so signing in again replaces it.
+ * Signs `userId` in on `session`, under a new session id, and records the
+ * session. A session the browser already had is revoked, so signing in again
+ * replaces it.
+ *
+ * `session.set()` alone keeps the id named by the request's session cookie
+ * whenever that id is live in the store, so whoever already holds that id
+ * would share the signed-in session. `regenerate()` issues a new id and
+ * removes the old one from the store.
  */
 export async function startUserSession(
 	db: Kysely<Database>,
 	session: {
+		regenerate(): Promise<void>;
 		set(key: "user", value: { id: string; sid?: string }): void;
 		get?(key: "user"): Promise<{ id: string; sid?: string } | undefined>;
 	},
@@ -44,5 +51,6 @@ export async function startUserSession(
 		details: requestDetails(options.request, options.config),
 		policy: sessionPolicy(options.config),
 	});
+	await session.regenerate();
 	session.set("user", sid ? { id: userId, sid } : { id: userId });
 }

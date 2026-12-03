@@ -12,9 +12,19 @@ import { setupTestDatabase, teardownTestDatabase } from "../../utils/test-db.js"
 
 vi.mock("jpeg-js", { spy: true });
 
+/**
+ * What confirm needs to move a signed upload to a key its URL cannot write,
+ * for an adapter that copies inside the storage service.
+ */
+const signedUploadCopy = {
+	async copy() {},
+	async delete() {},
+};
+
 /** Storage stub matching the real interface: download returns a ReadableStream. */
 function storageWith(bytes: Uint8Array) {
 	return {
+		...signedUploadCopy,
 		async exists() {
 			return true;
 		},
@@ -36,6 +46,7 @@ function spyableStorage(bytes: Uint8Array, reportedSize = bytes.byteLength) {
 		size: reportedSize,
 	}));
 	return {
+		...signedUploadCopy,
 		exists: vi.fn(async () => true),
 		download,
 	};
@@ -158,6 +169,7 @@ describe("POST /media/:id/confirm — placeholder read-back", () => {
 				db,
 				id: pending.id,
 				storage: {
+					...signedUploadCopy,
 					async exists() {
 						return true;
 					},
@@ -190,6 +202,7 @@ describe("POST /media/:id/confirm — placeholder read-back", () => {
 		});
 		const cancel = vi.fn();
 		const storage = {
+			...signedUploadCopy,
 			async exists() {
 				return true;
 			},
@@ -450,6 +463,7 @@ describe("POST /media/:id/confirm — placeholder read-back", () => {
 			});
 			const cancel = vi.fn(async () => undefined);
 			const storage = {
+				...signedUploadCopy,
 				exists: vi.fn(async () => true),
 				download: vi.fn(async (_key: string, options?: { range?: { length?: number } }) =>
 					options?.range
@@ -483,7 +497,7 @@ describe("POST /media/:id/confirm — placeholder read-back", () => {
 			expect(res.status).toBe(200);
 			expect(getReader).not.toHaveBeenCalled();
 			expect(cancel).toHaveBeenCalledOnce();
-			expect(storage.download).toHaveBeenLastCalledWith("large.jpg", {
+			expect(storage.download).toHaveBeenLastCalledWith(expect.stringMatching(/^large\..+\.jpg$/), {
 				range: { offset: 0, length: UPLOAD_SNIFF_BYTES },
 			});
 			expect(await repo.findById(pending.id)).toMatchObject({
@@ -624,6 +638,7 @@ describe("POST /media/:id/confirm — placeholder read-back", () => {
 				db,
 				id: pending.id,
 				storage: {
+					...signedUploadCopy,
 					async exists() {
 						return true;
 					},
@@ -666,6 +681,7 @@ describe("POST /media/:id/confirm — placeholder read-back", () => {
 				db,
 				id: pending.id,
 				storage: {
+					...signedUploadCopy,
 					async exists() {
 						return true;
 					},

@@ -256,6 +256,8 @@ const plugin: SandboxedPlugin = {
 			recordContentAction(ctx, "unschedule", requiredString(event.content.id, "content.id")),
 		"content:afterRestore": (event, ctx) =>
 			recordContentAction(ctx, "restore", requiredString(event.content.id, "content.id")),
+		"content:afterRevisionRestore": (event, ctx) =>
+			recordContentAction(ctx, "revision-restore", requiredString(event.content.id, "content.id")),
 		"media:beforeUpload": async (event) => ({
 			...event.file,
 			name: `checked-${event.file.name}`,

@@ -436,7 +436,7 @@ export default {
 					type: string;
 					page?: string;
 					action_id?: string;
-					value?: string;
+					value?: { cursor?: string };
 				};
 
 				const canRollBack = (routeCtx.user?.role ?? 0) >= ADMIN_ROLE;
@@ -447,7 +447,7 @@ export default {
 					return buildRecentBlocks(ctx);
 				}
 				if (interaction.type === "block_action" && interaction.action_id === "load-page") {
-					return buildHistoryBlocks(ctx, interaction.value, canRollBack);
+					return buildHistoryBlocks(ctx, interaction.value?.cursor, canRollBack);
 				}
 				return { blocks: [] };
 			},
@@ -537,7 +537,7 @@ async function buildHistoryBlocks(ctx: PluginContext, cursor?: string, canRollBa
 				{ type: "divider" },
 				{
 					type: "table",
-					blockId: "history-table",
+					block_id: "history-table",
 					columns: [
 						{ key: "time", label: "When", format: "relative_time" },
 						{ key: "who", label: "Who", format: "text" },
@@ -556,9 +556,9 @@ async function buildHistoryBlocks(ctx: PluginContext, cursor?: string, canRollBa
 						version: versionLink(e),
 						...(canRollBack ? { rollback: rollbackLink(e, kept) } : {}),
 					})),
-					pageActionId: "load-page",
-					nextCursor: result.cursor,
-					emptyText: "No audit entries yet",
+					page_action_id: "load-page",
+					next_cursor: result.cursor,
+					empty_text: "No audit entries yet",
 				},
 				{ type: "context", text: `Showing ${entries.length} entries` },
 			],

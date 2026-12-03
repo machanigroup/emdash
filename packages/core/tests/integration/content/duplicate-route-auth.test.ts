@@ -57,6 +57,8 @@ describe("POST /content/{collection}/{id}/duplicate", () => {
 				emdash: {
 					handleContentGet: (collection: string, id: string) =>
 						handleContentGet(db, collection, id),
+					handleContentGetForWrite: (collection: string, id: string) =>
+						handleContentGet(db, collection, id),
 					handleContentTranslations: (collection: string, id: string) =>
 						handleContentTranslations(db, collection, id),
 					handleContentDuplicate: (
