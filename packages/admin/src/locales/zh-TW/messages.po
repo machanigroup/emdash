@@ -516,12 +516,12 @@ msgid "{0, plural, one {field} other {fields}}"
 msgstr "{0, plural, one {欄位} other {欄位}}"
 
 #. placeholder {0}: stats.mediaCount
-#: packages/admin/src/components/Dashboard.tsx:574
+#: packages/admin/src/components/Dashboard.tsx:582
 msgid "{0, plural, one {Media file} other {Media files}}"
 msgstr "{0, plural, one {媒體檔案} other {媒體檔案}}"
 
 #. placeholder {0}: policyRejected - policyRejections.length
-#: packages/admin/src/components/Dashboard.tsx:311
+#: packages/admin/src/components/Dashboard.tsx:319
 msgid "{0, plural, one {One more entry is not shown.} other {# more entries are not shown.}}"
 msgstr "{0, plural, one {還有一筆內容未顯示。} other {還有 # 筆內容未顯示。}}"
 
@@ -546,7 +546,7 @@ msgid "{0, plural, one {Show the # person here} other {Show the # people here}}"
 msgstr "{0, plural, one {顯示在此的 # 人} other {顯示在此的 # 人}}"
 
 #. placeholder {0}: stats.userCount
-#: packages/admin/src/components/Dashboard.tsx:582
+#: packages/admin/src/components/Dashboard.tsx:590
 msgid "{0, plural, one {User} other {Users}}"
 msgstr "{0, plural, one {使用者} other {使用者}}"
 
@@ -872,7 +872,7 @@ msgstr "{hidden, plural, one {還有 +# 筆} other {還有 +# 筆}}"
 msgid "{hidden, plural, one {and # more change} other {and # more changes}}"
 msgstr ""
 
-#: packages/admin/src/components/Dashboard.tsx:727
+#: packages/admin/src/components/Dashboard.tsx:735
 msgid "{hiddenCount, plural, one {Show # more collection} other {Show # more collections}}"
 msgstr ""
 
@@ -880,7 +880,7 @@ msgstr ""
 msgid "{hiddenCount, plural, one {Show # more} other {Show # more}}"
 msgstr "{hiddenCount, plural, one {再顯示 # 個} other {再顯示 # 個}}"
 
-#: packages/admin/src/components/Dashboard.tsx:298
+#: packages/admin/src/components/Dashboard.tsx:306
 msgid "{hiddenRejectionCount, plural, one {Show # more entry} other {Show # more entries}}"
 msgstr ""
 
@@ -1116,11 +1116,11 @@ msgstr "{origin} 重新導向至 {target}。請改為輸入該位址。"
 msgid "{others, plural, one {# other person} other {# other people}}"
 msgstr "{others, plural, one {其他 # 人} other {其他 # 人}}"
 
-#: packages/admin/src/components/Dashboard.tsx:232
+#: packages/admin/src/components/Dashboard.tsx:240
 msgid "{overdueCount, plural, one {One scheduled item is overdue and the scheduler heartbeat is stale. Run `npx emdash doctor` and verify the deployed Cron Trigger.} other {# scheduled items are overdue and the scheduler heartbeat is stale. Run `npx emdash doctor` and verify the deployed Cron Trigger.}}"
 msgstr "{overdueCount, plural, one {1 個排程項目已逾時，排程器的心跳訊號也已過期。請執行 `npx emdash doctor`，並確認已部署的 Cron Trigger。} other {# 個排程項目已逾時，排程器的心跳訊號也已過期。請執行 `npx emdash doctor`，並確認已部署的 Cron Trigger。}}"
 
-#: packages/admin/src/components/Dashboard.tsx:227
+#: packages/admin/src/components/Dashboard.tsx:235
 msgid "{overdueCount, plural, one {One scheduled item is overdue, but no scheduler run has completed. Run `npx emdash doctor` and verify the deployed Cron Trigger.} other {# scheduled items are overdue, but no scheduler run has completed. Run `npx emdash doctor` and verify the deployed Cron Trigger.}}"
 msgstr "{overdueCount, plural, one {1 個排程項目已逾時，但排程器尚未完成任何一次執行。請執行 `npx emdash doctor`，並確認已部署的 Cron Trigger。} other {# 個排程項目已逾時，但排程器尚未完成任何一次執行。請執行 `npx emdash doctor`，並確認已部署的 Cron Trigger。}}"
 
@@ -1146,7 +1146,7 @@ msgstr "{pluginName} 設定"
 msgid "{plural} go live now; draft edits stay unpublished."
 msgstr "{plural} 會立即公開；草稿中的編輯內容仍不會發佈。"
 
-#: packages/admin/src/components/Dashboard.tsx:246
+#: packages/admin/src/components/Dashboard.tsx:254
 msgid "{policyRejected, plural, one {Open the affected entry, fix the reason shown, and schedule it again. A successful schedule or publish clears this notice.} other {Open the affected entries, fix the reasons shown, and schedule them again. A successful schedule or publish clears each notice.}}"
 msgstr "{policyRejected, plural, one {請開啟受影響的內容，依顯示的原因修正後重新排程。成功排程或發佈後，這則通知就會清除。} other {請開啟受影響的內容，依顯示的原因修正後重新排程。每筆內容成功排程或發佈後，對應的通知就會清除。}}"
 
@@ -1296,11 +1296,11 @@ msgstr "{toFix, plural, one {還有 # 處待修正} other {還有 # 處待修正
 msgid "{total, plural, one {# item} other {# items}}"
 msgstr "{total, plural, one {# 個項目} other {# 個項目}}"
 
-#: packages/admin/src/components/Dashboard.tsx:558
+#: packages/admin/src/components/Dashboard.tsx:566
 msgid "{totalDrafts, plural, one {Draft} other {Drafts}}"
 msgstr "{totalDrafts, plural, one {草稿} other {草稿}}"
 
-#: packages/admin/src/components/Dashboard.tsx:564
+#: packages/admin/src/components/Dashboard.tsx:572
 msgid "{totalScheduled, plural, one {Scheduled} other {Scheduled}}"
 msgstr "{totalScheduled, plural, one {已排程} other {已排程}}"
 
@@ -4131,7 +4131,7 @@ msgstr "欄"
 msgid "Columns distributed evenly"
 msgstr "已平均分配欄寬"
 
-#: packages/admin/src/components/Dashboard.tsx:783
+#: packages/admin/src/components/Dashboard.tsx:791
 msgid "Coming up"
 msgstr ""
 
@@ -4383,7 +4383,7 @@ msgstr "內容"
 #: packages/admin/src/components/AdminCommandPalette.tsx:403
 #: packages/admin/src/components/comments/CommentDetail.tsx:106
 #: packages/admin/src/components/comments/CommentInbox.tsx:359
-#: packages/admin/src/components/Dashboard.tsx:684
+#: packages/admin/src/components/Dashboard.tsx:692
 #: packages/admin/src/components/SectionEditor.tsx:197
 #: packages/admin/src/components/Sidebar.tsx:467
 #: packages/admin/src/components/Widgets.tsx:986
@@ -4657,7 +4657,7 @@ msgstr "無法插入區段"
 msgid "Could not load {pluralLower}."
 msgstr "無法載入 {pluralLower}。"
 
-#: packages/admin/src/components/Dashboard.tsx:407
+#: packages/admin/src/components/Dashboard.tsx:415
 msgid "Could not load dashboard data"
 msgstr "無法載入控制台資料"
 
@@ -4673,7 +4673,7 @@ msgstr "無法載入媒體。"
 msgid "Could not load the calendar"
 msgstr "無法載入行事曆"
 
-#: packages/admin/src/components/Dashboard.tsx:789
+#: packages/admin/src/components/Dashboard.tsx:797
 msgid "Could not load the publishing calendar"
 msgstr ""
 
@@ -5214,7 +5214,7 @@ msgstr "深色模式版本"
 
 #: packages/admin/src/components/AdminCommandPalette.tsx:136
 #: packages/admin/src/components/ContentTypeList.tsx:413
-#: packages/admin/src/components/Dashboard.tsx:85
+#: packages/admin/src/components/Dashboard.tsx:93
 #: packages/admin/src/components/Shell.tsx:93
 #: packages/admin/src/components/Sidebar.tsx:484
 #: packages/admin/src/router.tsx:603
@@ -5857,7 +5857,7 @@ msgid "Disconnecting..."
 msgstr ""
 
 #: packages/admin/src/components/CoreUpdateBanner.tsx:76
-#: packages/admin/src/components/Dashboard.tsx:290
+#: packages/admin/src/components/Dashboard.tsx:298
 #: packages/admin/src/components/editor/ImageUploadExtension.ts:117
 #: packages/admin/src/components/editorial/MarginComments.tsx:543
 #: packages/admin/src/components/settings/ApiTokenSettings.tsx:282
@@ -5869,7 +5869,7 @@ msgstr "關閉"
 msgid "Dismiss completed {0}"
 msgstr "清除已完成的 {0}"
 
-#: packages/admin/src/components/Dashboard.tsx:391
+#: packages/admin/src/components/Dashboard.tsx:399
 msgid "Dismiss import suggestion"
 msgstr "關閉匯入建議"
 
@@ -6083,7 +6083,7 @@ msgid "draft, published, or archived"
 msgstr "草稿、已發佈或已封存"
 
 #: packages/admin/src/components/ContentTypeEditor.tsx:93
-#: packages/admin/src/components/Dashboard.tsx:716
+#: packages/admin/src/components/Dashboard.tsx:724
 msgid "Drafts"
 msgstr "草稿"
 
@@ -6370,7 +6370,7 @@ msgstr "編輯圖片"
 msgid "Edit image {0}"
 msgstr "編輯圖片 {0}"
 
-#: packages/admin/src/components/Dashboard.tsx:449
+#: packages/admin/src/components/Dashboard.tsx:457
 msgid "Edit landing page"
 msgstr ""
 
@@ -7524,7 +7524,7 @@ msgstr "無法捨棄草稿"
 msgid "Failed to disconnect the application"
 msgstr ""
 
-#: packages/admin/src/components/Dashboard.tsx:320
+#: packages/admin/src/components/Dashboard.tsx:328
 #: packages/admin/src/lib/api/dashboard.ts:76
 msgid "Failed to dismiss scheduled publication rejection"
 msgstr "無法關閉排程發佈遭拒的通知"
@@ -9421,7 +9421,7 @@ msgstr "匯入"
 msgid "Import {0}"
 msgstr "匯入 {0}"
 
-#: packages/admin/src/components/Dashboard.tsx:383
+#: packages/admin/src/components/Dashboard.tsx:391
 msgid "Import a site package"
 msgstr "匯入網站套件"
 
@@ -10044,7 +10044,7 @@ msgstr "標籤 (複數)"
 msgid "Label (Singular)"
 msgstr "標籤 (單數)"
 
-#: packages/admin/src/components/Dashboard.tsx:434
+#: packages/admin/src/components/Dashboard.tsx:442
 #: packages/admin/src/components/settings/LandingPageSetting.tsx:51
 #: packages/admin/src/components/Sidebar.tsx:499
 msgid "Landing page"
@@ -11098,7 +11098,7 @@ msgstr "每月"
 msgid "Monthly/yearly archives"
 msgstr "每月/每年彙整"
 
-#: packages/admin/src/components/Dashboard.tsx:492
+#: packages/admin/src/components/Dashboard.tsx:500
 msgid "More"
 msgstr ""
 
@@ -11342,7 +11342,7 @@ msgstr "正在將 {label} 移到 {1} 個位置中的第 {0} 個。"
 msgid "Moving {label} was cancelled."
 msgstr "已取消移動 {label}。"
 
-#: packages/admin/src/components/Dashboard.tsx:373
+#: packages/admin/src/components/Dashboard.tsx:381
 msgid "Moving from another EmDash site?"
 msgstr "要從另一個 EmDash 網站移轉嗎？"
 
@@ -11482,7 +11482,7 @@ msgstr "新增內容類型"
 msgid "New domain"
 msgstr "新網域"
 
-#: packages/admin/src/components/Dashboard.tsx:500
+#: packages/admin/src/components/Dashboard.tsx:508
 msgid "New entry"
 msgstr ""
 
@@ -11686,7 +11686,7 @@ msgstr "沒有變更"
 msgid "No changes match these filters."
 msgstr ""
 
-#: packages/admin/src/components/Dashboard.tsx:689
+#: packages/admin/src/components/Dashboard.tsx:697
 msgid "No collections configured"
 msgstr "尚未設定任何內容集合"
 
@@ -11759,7 +11759,7 @@ msgstr "尚未設定電子郵件服務提供者。請手動分享此連結。"
 msgid "No EmDash users found"
 msgstr "找不到 EmDash 使用者"
 
-#: packages/admin/src/components/Dashboard.tsx:708
+#: packages/admin/src/components/Dashboard.tsx:716
 msgid "No entries"
 msgstr ""
 
@@ -11978,7 +11978,7 @@ msgstr "找不到符合「{debouncedQuery}」的外掛。"
 msgid "No public URL available"
 msgstr "沒有可用的公開網址"
 
-#: packages/admin/src/components/Dashboard.tsx:852
+#: packages/admin/src/components/Dashboard.tsx:860
 msgid "No recent activity"
 msgstr "沒有近期活動"
 
@@ -12180,7 +12180,7 @@ msgstr "這個月沒有其他排程。"
 msgid "Nothing from this entry is live now."
 msgstr ""
 
-#: packages/admin/src/components/Dashboard.tsx:793
+#: packages/admin/src/components/Dashboard.tsx:801
 msgid "Nothing is due to publish in the next two months"
 msgstr ""
 
@@ -12586,7 +12586,7 @@ msgstr "已逾期 · {lateness}"
 msgid "Overrides the page title in search engine results"
 msgstr "取代搜尋引擎結果中的頁面標題"
 
-#: packages/admin/src/components/Dashboard.tsx:591
+#: packages/admin/src/components/Dashboard.tsx:599
 msgid "Overview"
 msgstr ""
 
@@ -13348,23 +13348,23 @@ msgstr "要立即發佈嗎？"
 msgid "Publish, unpublish, schedule, and unschedule content"
 msgstr "發佈、取消發佈、排程及取消排程內容"
 
+#. js-lingui-explicit-id
+#: packages/admin/src/locales/server.ts:91
+msgid "visualEditing.published"
+msgstr "已發佈"
+
 #: packages/admin/src/components/calendar/CalendarEntry.tsx:43
 #: packages/admin/src/components/calendar/CalendarEntryPanel.tsx:228
 #: packages/admin/src/components/ContentList.tsx:1076
 #: packages/admin/src/components/ContentList.tsx:1087
 #: packages/admin/src/components/ContentStatusBadge.tsx:59
 #: packages/admin/src/components/ContentTypeEditor.tsx:666
-#: packages/admin/src/components/Dashboard.tsx:714
+#: packages/admin/src/components/Dashboard.tsx:722
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:33
 #: packages/admin/src/components/revisions/RevisionList.tsx:271
 #: packages/admin/src/components/revisions/RevisionViewBar.tsx:177
 #: packages/admin/src/router.tsx:2029
 msgid "Published"
-msgstr "已發佈"
-
-#. js-lingui-explicit-id
-#: packages/admin/src/locales/server.ts:91
-msgid "visualEditing.published"
 msgstr "已發佈"
 
 #. placeholder {0}: isolate(formatDate(latest.publishedAt, i18n.locale))
@@ -13569,7 +13569,7 @@ msgstr "正在重建搜尋及快取"
 msgid "Receipt digest"
 msgstr "移轉紀錄摘要值"
 
-#: packages/admin/src/components/Dashboard.tsx:847
+#: packages/admin/src/components/Dashboard.tsx:855
 msgid "Recent Activity"
 msgstr "近期活動"
 
@@ -13667,7 +13667,7 @@ msgstr "重新整理狀態"
 msgid "Refresh status before continuing."
 msgstr "繼續前請先重新整理狀態。"
 
-#: packages/admin/src/components/Dashboard.tsx:408
+#: packages/admin/src/components/Dashboard.tsx:416
 msgid "Refresh the page or try again."
 msgstr "重新整理頁面或再試一次。"
 
@@ -14928,7 +14928,7 @@ msgstr "已排程"
 msgid "Scheduled changes"
 msgstr "已排程的變更"
 
-#: packages/admin/src/components/Dashboard.tsx:245
+#: packages/admin/src/components/Dashboard.tsx:253
 msgid "Scheduled content was not published"
 msgstr "排程內容未能發佈"
 
@@ -14946,7 +14946,7 @@ msgstr "已排程於 {0} 發佈"
 msgid "Scheduled publication"
 msgstr "已排程發佈"
 
-#: packages/admin/src/components/Dashboard.tsx:328
+#: packages/admin/src/components/Dashboard.tsx:336
 msgid "Scheduled publishing needs attention"
 msgstr "排程發佈需要處理"
 
@@ -16468,7 +16468,7 @@ msgstr "狀態"
 msgid "Status code"
 msgstr "狀態碼"
 
-#: packages/admin/src/components/Dashboard.tsx:919
+#: packages/admin/src/components/Dashboard.tsx:927
 msgid "Status: {status}"
 msgstr "狀態: {status}"
 
@@ -17833,7 +17833,7 @@ msgstr "這個網站無法匯入"
 msgid "This site has no content yet, so it can receive an import. Choose a .emdash package file. It is checked in your browser and uploaded in parts; nothing on this site changes until you review and confirm the import."
 msgstr "這個網站尚無內容，因此可以匯入。請選取 .emdash 套件檔案。瀏覽器會先檢查檔案，再分批上傳；在你檢查並確認匯入前，這個網站不會有任何變更。"
 
-#: packages/admin/src/components/Dashboard.tsx:374
+#: packages/admin/src/components/Dashboard.tsx:382
 msgid "This site has no content yet, so you can import a .emdash package exported from another EmDash site."
 msgstr "這個網站尚無內容，因此你可以匯入從其他 EmDash 網站匯出的 .emdash 套件。"
 
@@ -18488,8 +18488,8 @@ msgid "Until {0}"
 msgstr "截至 {0}"
 
 #: packages/admin/src/components/BlockListField.tsx:401
-#: packages/admin/src/components/Dashboard.tsx:807
-#: packages/admin/src/components/Dashboard.tsx:861
+#: packages/admin/src/components/Dashboard.tsx:815
+#: packages/admin/src/components/Dashboard.tsx:869
 #: packages/admin/src/components/MediaUsedIn.tsx:320
 msgid "Untitled"
 msgstr "未命名"
@@ -18675,7 +18675,7 @@ msgstr "在這裡上傳檔案，或從 [媒體詳細資料] 將媒體移至此�
 msgid "Upload images, videos, and documents to keep reusable assets in one place."
 msgstr "上傳圖片、影片及文件，將可重複使用的素材集中存放於一處。"
 
-#: packages/admin/src/components/Dashboard.tsx:529
+#: packages/admin/src/components/Dashboard.tsx:537
 msgid "Upload Media"
 msgstr "上傳媒體"
 

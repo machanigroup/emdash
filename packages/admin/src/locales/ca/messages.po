@@ -516,12 +516,12 @@ msgid "{0, plural, one {field} other {fields}}"
 msgstr "{0, plural, one {camp} other {camps}}"
 
 #. placeholder {0}: stats.mediaCount
-#: packages/admin/src/components/Dashboard.tsx:574
+#: packages/admin/src/components/Dashboard.tsx:582
 msgid "{0, plural, one {Media file} other {Media files}}"
 msgstr "{0, plural, one {Fitxer multimèdia} other {Fitxers multimèdia}}"
 
 #. placeholder {0}: policyRejected - policyRejections.length
-#: packages/admin/src/components/Dashboard.tsx:311
+#: packages/admin/src/components/Dashboard.tsx:319
 msgid "{0, plural, one {One more entry is not shown.} other {# more entries are not shown.}}"
 msgstr ""
 
@@ -546,7 +546,7 @@ msgid "{0, plural, one {Show the # person here} other {Show the # people here}}"
 msgstr ""
 
 #. placeholder {0}: stats.userCount
-#: packages/admin/src/components/Dashboard.tsx:582
+#: packages/admin/src/components/Dashboard.tsx:590
 msgid "{0, plural, one {User} other {Users}}"
 msgstr "{0, plural, one {Usuari} other {Usuaris}}"
 
@@ -872,7 +872,7 @@ msgstr "{hidden, plural, one {+# més} other {+# més}}"
 msgid "{hidden, plural, one {and # more change} other {and # more changes}}"
 msgstr ""
 
-#: packages/admin/src/components/Dashboard.tsx:727
+#: packages/admin/src/components/Dashboard.tsx:735
 msgid "{hiddenCount, plural, one {Show # more collection} other {Show # more collections}}"
 msgstr ""
 
@@ -880,7 +880,7 @@ msgstr ""
 msgid "{hiddenCount, plural, one {Show # more} other {Show # more}}"
 msgstr ""
 
-#: packages/admin/src/components/Dashboard.tsx:298
+#: packages/admin/src/components/Dashboard.tsx:306
 msgid "{hiddenRejectionCount, plural, one {Show # more entry} other {Show # more entries}}"
 msgstr ""
 
@@ -1116,11 +1116,11 @@ msgstr ""
 msgid "{others, plural, one {# other person} other {# other people}}"
 msgstr ""
 
-#: packages/admin/src/components/Dashboard.tsx:232
+#: packages/admin/src/components/Dashboard.tsx:240
 msgid "{overdueCount, plural, one {One scheduled item is overdue and the scheduler heartbeat is stale. Run `npx emdash doctor` and verify the deployed Cron Trigger.} other {# scheduled items are overdue and the scheduler heartbeat is stale. Run `npx emdash doctor` and verify the deployed Cron Trigger.}}"
 msgstr "{overdueCount, plural, one {Un element programat està vençut i el senyal del planificador està caducat. Executa `npx emdash doctor` i verifica el Cron Trigger desplegat.} other {# elements programats estan vençuts i el senyal del planificador està caducat. Executa `npx emdash doctor` i verifica el Cron Trigger desplegat.}}"
 
-#: packages/admin/src/components/Dashboard.tsx:227
+#: packages/admin/src/components/Dashboard.tsx:235
 msgid "{overdueCount, plural, one {One scheduled item is overdue, but no scheduler run has completed. Run `npx emdash doctor` and verify the deployed Cron Trigger.} other {# scheduled items are overdue, but no scheduler run has completed. Run `npx emdash doctor` and verify the deployed Cron Trigger.}}"
 msgstr "{overdueCount, plural, one {Un element programat està vençut, però no s'ha completat cap execució del planificador. Executa `npx emdash doctor` i verifica el Cron Trigger desplegat.} other {# elements programats estan vençuts, però no s'ha completat cap execució del planificador. Executa `npx emdash doctor` i verifica el Cron Trigger desplegat.}}"
 
@@ -1146,7 +1146,7 @@ msgstr "Configuració de {pluginName}"
 msgid "{plural} go live now; draft edits stay unpublished."
 msgstr "{plural} es publiquen ara; les edicions de l'esborrany queden sense publicar."
 
-#: packages/admin/src/components/Dashboard.tsx:246
+#: packages/admin/src/components/Dashboard.tsx:254
 msgid "{policyRejected, plural, one {Open the affected entry, fix the reason shown, and schedule it again. A successful schedule or publish clears this notice.} other {Open the affected entries, fix the reasons shown, and schedule them again. A successful schedule or publish clears each notice.}}"
 msgstr ""
 
@@ -1296,11 +1296,11 @@ msgstr ""
 msgid "{total, plural, one {# item} other {# items}}"
 msgstr "{total, plural, one {# element} other {# elements}}"
 
-#: packages/admin/src/components/Dashboard.tsx:558
+#: packages/admin/src/components/Dashboard.tsx:566
 msgid "{totalDrafts, plural, one {Draft} other {Drafts}}"
 msgstr "{totalDrafts, plural, one {Esborrany} other {Esborranys}}"
 
-#: packages/admin/src/components/Dashboard.tsx:564
+#: packages/admin/src/components/Dashboard.tsx:572
 msgid "{totalScheduled, plural, one {Scheduled} other {Scheduled}}"
 msgstr "{totalScheduled, plural, one {Programat} other {Programats}}"
 
@@ -4131,7 +4131,7 @@ msgstr "Columnes"
 msgid "Columns distributed evenly"
 msgstr "Columnes distribuïdes uniformement"
 
-#: packages/admin/src/components/Dashboard.tsx:783
+#: packages/admin/src/components/Dashboard.tsx:791
 msgid "Coming up"
 msgstr ""
 
@@ -4383,7 +4383,7 @@ msgstr "contingut"
 #: packages/admin/src/components/AdminCommandPalette.tsx:403
 #: packages/admin/src/components/comments/CommentDetail.tsx:106
 #: packages/admin/src/components/comments/CommentInbox.tsx:359
-#: packages/admin/src/components/Dashboard.tsx:684
+#: packages/admin/src/components/Dashboard.tsx:692
 #: packages/admin/src/components/SectionEditor.tsx:197
 #: packages/admin/src/components/Sidebar.tsx:467
 #: packages/admin/src/components/Widgets.tsx:986
@@ -4657,7 +4657,7 @@ msgstr "No s'ha pogut inserir la secció"
 msgid "Could not load {pluralLower}."
 msgstr "No s'han pogut carregar {pluralLower}."
 
-#: packages/admin/src/components/Dashboard.tsx:407
+#: packages/admin/src/components/Dashboard.tsx:415
 msgid "Could not load dashboard data"
 msgstr "No s'han pogut carregar les dades del tauler"
 
@@ -4673,7 +4673,7 @@ msgstr "No s'ha pogut carregar el multimèdia."
 msgid "Could not load the calendar"
 msgstr "No s'ha pogut carregar el calendari"
 
-#: packages/admin/src/components/Dashboard.tsx:789
+#: packages/admin/src/components/Dashboard.tsx:797
 msgid "Could not load the publishing calendar"
 msgstr ""
 
@@ -5214,7 +5214,7 @@ msgstr "Variant de mode fosc"
 
 #: packages/admin/src/components/AdminCommandPalette.tsx:136
 #: packages/admin/src/components/ContentTypeList.tsx:413
-#: packages/admin/src/components/Dashboard.tsx:85
+#: packages/admin/src/components/Dashboard.tsx:93
 #: packages/admin/src/components/Shell.tsx:93
 #: packages/admin/src/components/Sidebar.tsx:484
 #: packages/admin/src/router.tsx:603
@@ -5857,7 +5857,7 @@ msgid "Disconnecting..."
 msgstr ""
 
 #: packages/admin/src/components/CoreUpdateBanner.tsx:76
-#: packages/admin/src/components/Dashboard.tsx:290
+#: packages/admin/src/components/Dashboard.tsx:298
 #: packages/admin/src/components/editor/ImageUploadExtension.ts:117
 #: packages/admin/src/components/editorial/MarginComments.tsx:543
 #: packages/admin/src/components/settings/ApiTokenSettings.tsx:282
@@ -5869,7 +5869,7 @@ msgstr "Descarta"
 msgid "Dismiss completed {0}"
 msgstr "Descarta {0} completat"
 
-#: packages/admin/src/components/Dashboard.tsx:391
+#: packages/admin/src/components/Dashboard.tsx:399
 msgid "Dismiss import suggestion"
 msgstr "Descarta el suggeriment d'importació"
 
@@ -6083,7 +6083,7 @@ msgid "draft, published, or archived"
 msgstr "esborrany, publicat o arxivat"
 
 #: packages/admin/src/components/ContentTypeEditor.tsx:93
-#: packages/admin/src/components/Dashboard.tsx:716
+#: packages/admin/src/components/Dashboard.tsx:724
 msgid "Drafts"
 msgstr "Esborranys"
 
@@ -6370,7 +6370,7 @@ msgstr "Edita la imatge"
 msgid "Edit image {0}"
 msgstr "Edita la imatge {0}"
 
-#: packages/admin/src/components/Dashboard.tsx:449
+#: packages/admin/src/components/Dashboard.tsx:457
 msgid "Edit landing page"
 msgstr ""
 
@@ -7524,7 +7524,7 @@ msgstr ""
 msgid "Failed to disconnect the application"
 msgstr ""
 
-#: packages/admin/src/components/Dashboard.tsx:320
+#: packages/admin/src/components/Dashboard.tsx:328
 #: packages/admin/src/lib/api/dashboard.ts:76
 msgid "Failed to dismiss scheduled publication rejection"
 msgstr "No s'ha pogut descartar el rebuig de la publicació programada"
@@ -9421,7 +9421,7 @@ msgstr "Importa"
 msgid "Import {0}"
 msgstr "Importa {0}"
 
-#: packages/admin/src/components/Dashboard.tsx:383
+#: packages/admin/src/components/Dashboard.tsx:391
 msgid "Import a site package"
 msgstr "Importa un paquet de lloc"
 
@@ -10044,7 +10044,7 @@ msgstr "Etiqueta (plural)"
 msgid "Label (Singular)"
 msgstr "Etiqueta (singular)"
 
-#: packages/admin/src/components/Dashboard.tsx:434
+#: packages/admin/src/components/Dashboard.tsx:442
 #: packages/admin/src/components/settings/LandingPageSetting.tsx:51
 #: packages/admin/src/components/Sidebar.tsx:499
 msgid "Landing page"
@@ -11098,7 +11098,7 @@ msgstr "Mensual"
 msgid "Monthly/yearly archives"
 msgstr "Arxius mensuals/anuals"
 
-#: packages/admin/src/components/Dashboard.tsx:492
+#: packages/admin/src/components/Dashboard.tsx:500
 msgid "More"
 msgstr ""
 
@@ -11342,7 +11342,7 @@ msgstr "S'està movent {label} a la posició {0} de {1}."
 msgid "Moving {label} was cancelled."
 msgstr "S'ha cancel·lat el moviment de {label}."
 
-#: packages/admin/src/components/Dashboard.tsx:373
+#: packages/admin/src/components/Dashboard.tsx:381
 msgid "Moving from another EmDash site?"
 msgstr "Vens d'un altre lloc EmDash?"
 
@@ -11482,7 +11482,7 @@ msgstr "Tipus de contingut nou"
 msgid "New domain"
 msgstr "Domini nou"
 
-#: packages/admin/src/components/Dashboard.tsx:500
+#: packages/admin/src/components/Dashboard.tsx:508
 msgid "New entry"
 msgstr ""
 
@@ -11686,7 +11686,7 @@ msgstr ""
 msgid "No changes match these filters."
 msgstr ""
 
-#: packages/admin/src/components/Dashboard.tsx:689
+#: packages/admin/src/components/Dashboard.tsx:697
 msgid "No collections configured"
 msgstr "No hi ha cap col·lecció configurada"
 
@@ -11759,7 +11759,7 @@ msgstr "No hi ha cap proveïdor de correu configurat. Comparteix aquest enllaç 
 msgid "No EmDash users found"
 msgstr "No s'ha trobat cap usuari d'EmDash"
 
-#: packages/admin/src/components/Dashboard.tsx:708
+#: packages/admin/src/components/Dashboard.tsx:716
 msgid "No entries"
 msgstr ""
 
@@ -11978,7 +11978,7 @@ msgstr "Cap connector coincideix amb \"{debouncedQuery}\"."
 msgid "No public URL available"
 msgstr "No hi ha cap URL públic disponible"
 
-#: packages/admin/src/components/Dashboard.tsx:852
+#: packages/admin/src/components/Dashboard.tsx:860
 msgid "No recent activity"
 msgstr "No hi ha activitat recent"
 
@@ -12180,7 +12180,7 @@ msgstr "No hi ha res més programat aquest mes."
 msgid "Nothing from this entry is live now."
 msgstr ""
 
-#: packages/admin/src/components/Dashboard.tsx:793
+#: packages/admin/src/components/Dashboard.tsx:801
 msgid "Nothing is due to publish in the next two months"
 msgstr ""
 
@@ -12586,7 +12586,7 @@ msgstr "Vençut · {lateness}"
 msgid "Overrides the page title in search engine results"
 msgstr "Substitueix el títol de la pàgina als resultats dels motors de cerca"
 
-#: packages/admin/src/components/Dashboard.tsx:591
+#: packages/admin/src/components/Dashboard.tsx:599
 msgid "Overview"
 msgstr ""
 
@@ -13348,24 +13348,24 @@ msgstr "Vols publicar ara?"
 msgid "Publish, unpublish, schedule, and unschedule content"
 msgstr "Publica, despublica, programa i desprograma contingut"
 
+#. js-lingui-explicit-id
+#: packages/admin/src/locales/server.ts:91
+msgid "visualEditing.published"
+msgstr "visualEditing.published"
+
 #: packages/admin/src/components/calendar/CalendarEntry.tsx:43
 #: packages/admin/src/components/calendar/CalendarEntryPanel.tsx:228
 #: packages/admin/src/components/ContentList.tsx:1076
 #: packages/admin/src/components/ContentList.tsx:1087
 #: packages/admin/src/components/ContentStatusBadge.tsx:59
 #: packages/admin/src/components/ContentTypeEditor.tsx:666
-#: packages/admin/src/components/Dashboard.tsx:714
+#: packages/admin/src/components/Dashboard.tsx:722
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:33
 #: packages/admin/src/components/revisions/RevisionList.tsx:271
 #: packages/admin/src/components/revisions/RevisionViewBar.tsx:177
 #: packages/admin/src/router.tsx:2029
 msgid "Published"
 msgstr "Publicat"
-
-#. js-lingui-explicit-id
-#: packages/admin/src/locales/server.ts:91
-msgid "visualEditing.published"
-msgstr "visualEditing.published"
 
 #. placeholder {0}: isolate(formatDate(latest.publishedAt, i18n.locale))
 #: packages/admin/src/components/MarketplacePluginDetail.tsx:348
@@ -13569,7 +13569,7 @@ msgstr "S'estan reconstruint la cerca i les memòries cau"
 msgid "Receipt digest"
 msgstr "Resum del rebut"
 
-#: packages/admin/src/components/Dashboard.tsx:847
+#: packages/admin/src/components/Dashboard.tsx:855
 msgid "Recent Activity"
 msgstr "Activitat recent"
 
@@ -13667,7 +13667,7 @@ msgstr "Actualitza l'estat"
 msgid "Refresh status before continuing."
 msgstr "Actualitza l'estat abans de continuar."
 
-#: packages/admin/src/components/Dashboard.tsx:408
+#: packages/admin/src/components/Dashboard.tsx:416
 msgid "Refresh the page or try again."
 msgstr "Actualitza la pàgina o torna-ho a provar."
 
@@ -14928,7 +14928,7 @@ msgstr "Programat"
 msgid "Scheduled changes"
 msgstr "Canvis programats"
 
-#: packages/admin/src/components/Dashboard.tsx:245
+#: packages/admin/src/components/Dashboard.tsx:253
 msgid "Scheduled content was not published"
 msgstr ""
 
@@ -14946,7 +14946,7 @@ msgstr ""
 msgid "Scheduled publication"
 msgstr "Publicació programada"
 
-#: packages/admin/src/components/Dashboard.tsx:328
+#: packages/admin/src/components/Dashboard.tsx:336
 msgid "Scheduled publishing needs attention"
 msgstr "La publicació programada necessita atenció"
 
@@ -16468,7 +16468,7 @@ msgstr "Estat"
 msgid "Status code"
 msgstr "Codi d'estat"
 
-#: packages/admin/src/components/Dashboard.tsx:919
+#: packages/admin/src/components/Dashboard.tsx:927
 msgid "Status: {status}"
 msgstr "Estat: {status}"
 
@@ -17833,7 +17833,7 @@ msgstr "Aquest lloc no pot rebre una importació"
 msgid "This site has no content yet, so it can receive an import. Choose a .emdash package file. It is checked in your browser and uploaded in parts; nothing on this site changes until you review and confirm the import."
 msgstr "Aquest lloc encara no té contingut, així que pot rebre una importació. Tria un fitxer de paquet .emdash. Es comprova al teu navegador i es puja per parts; res d'aquest lloc canvia fins que revisis i confirmis la importació."
 
-#: packages/admin/src/components/Dashboard.tsx:374
+#: packages/admin/src/components/Dashboard.tsx:382
 msgid "This site has no content yet, so you can import a .emdash package exported from another EmDash site."
 msgstr "Aquest lloc encara no té contingut, així que pots importar un paquet .emdash exportat des d'un altre lloc EmDash."
 
@@ -18488,8 +18488,8 @@ msgid "Until {0}"
 msgstr "Fins a {0}"
 
 #: packages/admin/src/components/BlockListField.tsx:401
-#: packages/admin/src/components/Dashboard.tsx:807
-#: packages/admin/src/components/Dashboard.tsx:861
+#: packages/admin/src/components/Dashboard.tsx:815
+#: packages/admin/src/components/Dashboard.tsx:869
 #: packages/admin/src/components/MediaUsedIn.tsx:320
 msgid "Untitled"
 msgstr "Sense títol"
@@ -18675,7 +18675,7 @@ msgstr ""
 msgid "Upload images, videos, and documents to keep reusable assets in one place."
 msgstr "Puja imatges, vídeos i documents per tenir els recursos reutilitzables en un sol lloc."
 
-#: packages/admin/src/components/Dashboard.tsx:529
+#: packages/admin/src/components/Dashboard.tsx:537
 msgid "Upload Media"
 msgstr "Puja fitxers multimèdia"
 
