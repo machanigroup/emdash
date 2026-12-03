@@ -48,7 +48,7 @@ describe("POST /revisions/{id}/restore with publish", () => {
 						success: true,
 						data: { item: { collection: "posts", entryId: ENTRY_ID } },
 					}),
-					handleContentGet: vi.fn().mockResolvedValue({
+					handleContentGetById: vi.fn().mockResolvedValue({
 						success: true,
 						data: { item: { id: ENTRY_ID, authorId: OWNER } },
 					}),

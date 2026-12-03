@@ -931,6 +931,7 @@ function ContentListPage() {
 			onDuplicate={(id) => duplicateMutation.mutate(id)}
 			canDuplicate={(item) => !currentUser || canDuplicateEntry(currentUser, item)}
 			i18n={i18n}
+			basePath={manifest.basePath}
 			activeLocale={activeLocale}
 			onLocaleChange={handleLocaleChange}
 			urlPattern={collectionConfig.urlPattern}
@@ -1137,6 +1138,7 @@ const contentEditRoute = createRoute({
 		...(typeof search.locale === "string" && { locale: search.locale }),
 		...(typeof search.revision === "string" && { revision: search.revision }),
 		...(search.rollback === "1" || search.rollback === 1 ? { rollback: "1" } : {}),
+		...(typeof search.thread === "string" && { thread: search.thread }),
 	}),
 });
 
@@ -2256,7 +2258,7 @@ function ContentEditPage() {
 			keepReplacedRevision?: boolean;
 		}) => {
 			const { referenceRows, keepReplacedRevision, ...changes } = payload;
-			void serializeEditorSave(() =>
+			const saved = serializeEditorSave(() =>
 				autosaveMutation.mutateAsync({
 					targetId: id,
 					targetLocale: rawItem?.locale ?? activeLocale,
@@ -2264,7 +2266,9 @@ function ContentEditPage() {
 					referenceRows,
 					keepReplacedRevision,
 				}),
-			).catch(() => undefined);
+			);
+			void saved.catch(() => undefined);
+			return saved;
 		},
 		[activeLocale, autosaveMutation.mutateAsync, id, rawItem?.locale, serializeEditorSave],
 	);
@@ -2759,6 +2763,7 @@ function ContentEditPage() {
 			supportsPreview={collectionConfig.supports.includes("preview")}
 			currentUser={currentUser}
 			adminLayout={adminLayout.editor}
+			initialThreadId={searchParams.thread}
 			users={usersData?.items}
 			onAuthorChange={handleAuthorChange}
 			i18n={i18n}

@@ -300,6 +300,8 @@ export interface AdminManifest {
 	staging?: boolean;
 	/** The entry the Landing page item opens, when the site has chosen one. */
 	landingPage?: { collection: string; id: string };
+	/** Astro's `base` without its trailing slash, `""` at the root. Public site links start with it. */
+	basePath?: string;
 	/** Whether this host runs co-editing rooms. When false, the editor doesn't ask to join one. */
 	coEditing?: boolean;
 	/**

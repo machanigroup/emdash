@@ -17,7 +17,7 @@ import { apiError, apiSuccess, handleError } from "#api/error.js";
 import { resolveFieldAllowlist } from "#api/handlers/media-allowlist.js";
 import { isParseError, parseBody } from "#api/parse.js";
 import { DEFAULT_MAX_UPLOAD_SIZE, formatFileSize, mediaUploadUrlBody } from "#api/schemas.js";
-import { MediaRepository } from "#db/repositories/media.js";
+import { MediaRepository, SIGNED_UPLOAD_URL_EXPIRES_IN_SECONDS } from "#db/repositories/media.js";
 import { normalizeMime, resolveUploadMimeType } from "#media/mime.js";
 import { isUploadTypeAllowed, loadUploadPolicy, maxUploadSizeFor } from "#media/upload-policy.js";
 
@@ -155,7 +155,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
 				key: storageKey,
 				contentType: mimeType,
 				size: body.size,
-				expiresIn: 3600,
+				expiresIn: SIGNED_UPLOAD_URL_EXPIRES_IN_SECONDS,
 			});
 		} catch (error) {
 			if (!isUnsupportedSignedUpload(error)) throw error;

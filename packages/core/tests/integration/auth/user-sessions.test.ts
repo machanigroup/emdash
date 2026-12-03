@@ -115,6 +115,7 @@ describeEachDialect("sign-in sessions", (dialect) => {
 		let stored: { id: string; sid?: string } | undefined;
 		const session = {
 			get: async () => stored,
+			regenerate: async () => {},
 			set: (_key: "user", value: { id: string; sid?: string }) => {
 				stored = value;
 			},

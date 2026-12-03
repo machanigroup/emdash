@@ -20,6 +20,11 @@ import { enrichImageMetadata } from "#media/enrich.js";
 import { readDimensions } from "#media/placeholder.js";
 import { THUMBNAIL_MAX_DIMENSION } from "#media/thumbnail.js";
 import {
+	copySignedUpload,
+	removeUploadAttempt,
+	retireSignedUploadKey,
+} from "#media/upload-attempts.js";
+import {
 	loadUploadPolicy,
 	maxUploadSizeFor,
 	prepareUploadBytes,
@@ -212,6 +217,8 @@ export const POST: APIRoute = async ({ params, request, locals }) => {
 		let confirmedSize = existing.size ?? body.size;
 		let contentHash = existing.contentHash;
 		let imageBytes: Uint8Array | undefined;
+		// The key the item becomes ready under.
+		let storageKey = existing.storageKey;
 
 		if (emdash.storage) {
 			const exists = await emdash.storage.exists(existing.storageKey);
@@ -221,9 +228,19 @@ export const POST: APIRoute = async ({ params, request, locals }) => {
 				return apiError("FILE_NOT_FOUND", "File was not uploaded to storage", 400);
 			}
 
-			const storedFile = await emdash.storage.download(existing.storageKey);
+			// Objects streamed through EmDash already sit under an upload attempt
+			// key. Anything else arrived through a signed upload URL, which stays
+			// valid after this request: verify and publish a copy at a key that
+			// URL does not write to.
+			const streamed = await repo.hasUploadAttempt(existing.storageKey);
+			if (!streamed) {
+				storageKey = await copySignedUpload(emdash.storage, repo, existing);
+			}
+
+			const storedFile = await emdash.storage.download(storageKey);
 			if (confirmedSize !== undefined && storedFile.size !== confirmedSize) {
 				await cancelDownload(storedFile);
+				if (!streamed) await removeUploadAttempt(emdash.storage, repo, storageKey);
 				return apiError(
 					"UPLOAD_SIZE_MISMATCH",
 					"Stored file size does not match the pending media item",
@@ -231,6 +248,11 @@ export const POST: APIRoute = async ({ params, request, locals }) => {
 				);
 			}
 			confirmedSize = storedFile.size;
+			const storage = emdash.storage;
+			const reject = async (response: Response): Promise<Response> => {
+				if (!streamed) await removeUploadAttempt(storage, repo, storageKey);
+				return rejectStoredUpload(storage, repo, id, existing.storageKey, response);
+			};
 
 			const policy = await loadUploadPolicy(emdash.db);
 			const isSvg = existing.mimeType === SVG_MIME_TYPE;
@@ -241,36 +263,25 @@ export const POST: APIRoute = async ({ params, request, locals }) => {
 			);
 			if (storedFile.size > typeMaxSize) {
 				await cancelDownload(storedFile);
-				return rejectStoredUpload(
-					emdash.storage,
-					repo,
-					id,
-					existing.storageKey,
+				return reject(
 					apiError("PAYLOAD_TOO_LARGE", "File exceeds the maximum size for its type", 413),
 				);
 			}
 
 			const isImage = existing.mimeType.startsWith("image/");
 			const canBuffer = storedFile.size <= MAX_PLACEHOLDER_DOWNLOAD_BYTES;
-			const proxied = await repo.hasUploadAttempt(existing.storageKey);
-			const hasServerHash = contentHash !== null && proxied;
+			const hasServerHash = contentHash !== null && streamed;
 			let leadingBytes: Uint8Array | null = null;
 			if (canBuffer && (isImage || !hasServerHash)) {
 				let bytes = await consumeDownload(storedFile);
 				if (isSvg) {
 					const prepared = prepareUploadBytes(existing.mimeType, bytes);
 					if (!prepared.ok) {
-						return rejectStoredUpload(
-							emdash.storage,
-							repo,
-							id,
-							existing.storageKey,
-							apiError(prepared.code, prepared.message, 400),
-						);
+						return reject(apiError(prepared.code, prepared.message, 400));
 					}
 					if (!sameBytes(prepared.bytes, bytes)) {
 						await emdash.storage.upload({
-							key: existing.storageKey,
+							key: storageKey,
 							body: prepared.bytes,
 							contentType: existing.mimeType,
 						});
@@ -286,8 +297,8 @@ export const POST: APIRoute = async ({ params, request, locals }) => {
 				if (!hasServerHash) contentHash = null;
 				await cancelDownload(storedFile);
 				// The upload route checks the bytes it streams through itself.
-				if (!proxied && storedFile.size > 0) {
-					leadingBytes = await readLeadingBytes(emdash.storage, existing.storageKey);
+				if (!streamed && storedFile.size > 0) {
+					leadingBytes = await readLeadingBytes(emdash.storage, storageKey);
 				}
 			}
 
@@ -296,13 +307,7 @@ export const POST: APIRoute = async ({ params, request, locals }) => {
 				leadingBytes.byteLength > 0 &&
 				!contentMatchesType(existing.mimeType, leadingBytes)
 			) {
-				return rejectStoredUpload(
-					emdash.storage,
-					repo,
-					id,
-					existing.storageKey,
-					apiError("INVALID_TYPE", "File contents do not match its file type", 400),
-				);
+				return reject(apiError("INVALID_TYPE", "File contents do not match its file type", 400));
 			}
 		}
 
@@ -340,6 +345,14 @@ export const POST: APIRoute = async ({ params, request, locals }) => {
 			}
 		}
 
+		if (emdash.storage && storageKey !== existing.storageKey) {
+			if (!(await repo.publishPendingStorageKey(id, existing.storageKey, storageKey))) {
+				await removeUploadAttempt(emdash.storage, repo, storageKey);
+				return await confirmationConflict(repo, id);
+			}
+			await retireSignedUploadKey(emdash.storage, repo, id, existing.storageKey);
+		}
+
 		// Confirm the upload
 		const item = await repo.confirmUpload(
 			id,
@@ -351,7 +364,7 @@ export const POST: APIRoute = async ({ params, request, locals }) => {
 				dominantColor,
 				contentHash,
 			},
-			existing.storageKey,
+			storageKey,
 		);
 
 		if (!item) {

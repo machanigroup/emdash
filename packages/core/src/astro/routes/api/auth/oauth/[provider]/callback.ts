@@ -13,6 +13,7 @@ import {
 	OAuthError,
 	Role,
 	isValidMicrosoftTenant,
+	secureCompare,
 	type OAuthConsumerConfig,
 	type RoleLevel,
 } from "@emdash-cms/auth";
@@ -20,9 +21,18 @@ import { createKyselyAdapter } from "@emdash-cms/auth/adapters/kysely";
 import type { Kysely } from "kysely";
 
 import { getPublicOrigin } from "#api/public-url.js";
-import { finalizeSetup } from "#api/setup-complete.js";
+import {
+	clearFirstAdminClaim,
+	createFirstAdmin,
+	finalizeSetup,
+	findClaimedFirstAdmin,
+} from "#api/setup-complete.js";
 import { getOAuthEnv } from "#auth/oauth-env.js";
-import { createOAuthStateStore } from "#auth/oauth-state-store.js";
+import {
+	createOAuthStateStore,
+	OAUTH_STATE_COOKIE_PATH,
+	oauthStateCookieName,
+} from "#auth/oauth-state-store.js";
 import {
 	checkRateLimit,
 	getClientIp,
@@ -140,7 +150,7 @@ function getOAuthConfig(
 	return providers;
 }
 
-export const GET: APIRoute = async ({ params, request, locals, session, redirect }) => {
+export const GET: APIRoute = async ({ params, request, locals, session, cookies, redirect }) => {
 	const { emdash } = locals;
 	const provider = params.provider;
 
@@ -206,6 +216,15 @@ export const GET: APIRoute = async ({ params, request, locals, session, redirect
 			);
 		}
 
+		// Checked before the state store is read, so a callback URL opened in
+		// another browser neither signs it in nor uses up the stored state.
+		const cookieName = oauthStateCookieName(state);
+		const browserState = cookieName ? cookies.get(cookieName)?.value : undefined;
+		if (!cookieName || !browserState || !secureCompare(browserState, state)) {
+			throw new OAuthError("invalid_state", "Invalid OAuth state");
+		}
+		cookies.delete(cookieName, { path: OAUTH_STATE_COOKIE_PATH });
+
 		const adapter = createKyselyAdapter(emdash.db);
 		const stateStore = createOAuthStateStore(emdash.db);
 
@@ -213,9 +232,9 @@ export const GET: APIRoute = async ({ params, request, locals, session, redirect
 			baseUrl: `${getPublicOrigin(url, emdash?.config)}/_emdash`,
 			providers,
 			canSelfSignup: async (email: string) => {
-				// During setup: first user becomes admin.
-				// Check setup_complete flag instead of countUsers() to avoid
-				// a TOCTOU race where concurrent callbacks both see 0 users.
+				// During setup the first user becomes admin. setup_complete is
+				// written only after that user exists, so concurrent callbacks can
+				// all read it as unset; the conditional insert picks one of them.
 				const options = new OptionsRepository(emdash.db);
 				const setupComplete = await options.get("emdash:setup_complete");
 				const isSetUp = setupComplete === true || setupComplete === "true";
@@ -229,7 +248,21 @@ export const GET: APIRoute = async ({ params, request, locals, session, redirect
 				if (adminHost !== undefined) return adminHost;
 
 				if (!isSetUp) {
-					return { allowed: true, role: Role.ADMIN };
+					return {
+						allowed: true,
+						role: Role.ADMIN,
+						createUser: async (newUser, account) => {
+							const admin = await createFirstAdmin(emdash.db, {
+								email: newUser.email,
+								name: newUser.name ?? null,
+								avatarUrl: newUser.avatarUrl,
+								emailVerified: newUser.emailVerified,
+								claim: account,
+							});
+							const adminId = admin?.id ?? (await findClaimedFirstAdmin(emdash.db, account));
+							return adminId ? adapter.getUserById(adminId) : null;
+						},
+					};
 				}
 
 				// Extract domain from email
@@ -275,8 +308,9 @@ export const GET: APIRoute = async ({ params, request, locals, session, redirect
 		const user = await handleOAuthCallback(config, adapter, provider, code, state, stateStore);
 		const isFirstUser = setupCompleteBefore !== true && setupCompleteBefore !== "true";
 
-		// Finalize setup outside the transaction (idempotent, safe if two callbacks race).
+		// finalizeSetup is idempotent.
 		if (isFirstUser) {
+			await clearFirstAdminClaim(emdash.db, user.id);
 			await finalizeSetup(emdash.db);
 			console.log(`[oauth] Setup complete: created admin user via ${provider} (${user.email})`);
 		}

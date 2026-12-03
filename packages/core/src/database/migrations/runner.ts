@@ -110,6 +110,7 @@ import * as m099 from "./099_revision_published_at.js";
 import * as m100 from "./100_media_alt_decorative.js";
 import * as m101 from "./101_oauth_token_site.js";
 import * as m102 from "./102_user_sessions.js";
+import * as m103 from "./103_editorial_comments.js";
 import { CONTENT_SIZED_MIGRATIONS } from "./content-sized.js";
 
 const MIGRATIONS: Readonly<Record<string, Migration>> = Object.freeze({
@@ -214,6 +215,7 @@ const MIGRATIONS: Readonly<Record<string, Migration>> = Object.freeze({
 	"100_media_alt_decorative": m100,
 	"101_oauth_token_site": m101,
 	"102_user_sessions": m102,
+	"103_editorial_comments": m103,
 });
 
 /** Ordered names from the statically registered migration set. */
