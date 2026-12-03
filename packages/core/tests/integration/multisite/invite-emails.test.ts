@@ -134,7 +134,7 @@ describeEachDialect("invitation emails", (dialect) => {
 		}
 		const multiSite = {
 			controlPlane: { url: "control" },
-			databases: { "brand-a": { url: "a" } },
+			databases: { "brand-a": { url: "a" }, "main-by-name": { url: "default" } },
 			adminUrl: "https://admin.example.com",
 		};
 		config = {
@@ -212,12 +212,12 @@ describeEachDialect("invitation emails", (dialect) => {
 		expect(JSON.stringify(audit.items)).not.toContain("token");
 	});
 
-	it("sends through the main site's email provider when the admin host has none", async () => {
+	it("sends through the email provider of the site on the main database when the admin host has none", async () => {
 		const main = ok(
 			await handleCreateSite(routeContext(admin), admin, orgId, {
 				slug: "main",
 				name: "Main",
-				databaseRef: "default",
+				databaseRef: "main-by-name",
 				hostnames: ["main.example"],
 			}),
 		);

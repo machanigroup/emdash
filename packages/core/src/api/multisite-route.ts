@@ -3,7 +3,7 @@ import { createKyselyAdapter } from "@emdash-cms/auth/adapters/kysely";
 
 import { after } from "../after.js";
 import type { EmDashConfig } from "../astro/integration/runtime.js";
-import { DEFAULT_SITE_REF, type RequestSite, type SiteRouter } from "../astro/middleware/site.js";
+import { isMainDatabase, type RequestSite, type SiteRouter } from "../astro/middleware/site.js";
 import type { EmDashHandlers } from "../astro/types.js";
 import { getClientIp } from "../auth/rate-limit.js";
 import { getTrustedProxyHeaders } from "../auth/trusted-proxy.js";
@@ -57,8 +57,8 @@ type SiteRunner = <T>(site: RequestSite, fn: (runtime: EmDashRuntime) => Promise
 
 /**
  * The email pipeline invitation emails go through: the admin host's own when
- * it has an active provider, otherwise that of the site on the deployment's
- * main database, where Settings → Email is usually set up. Null when neither
+ * it has an active provider, otherwise that of the first site on the
+ * deployment's main database (by name or by the same options), where Settings → Email is usually set up. Null when neither
  * has an active provider. Invitations are sent as system emails, which plugin
  * hooks never see.
  */
@@ -70,13 +70,13 @@ async function inviteEmailSender(
 	const own = emdash.email;
 	if (own?.isAvailable()) return (message) => own.send(message, "system");
 	if (!runOnSite) return null;
-	const main = await router.controlPlane
+	const active = await router.controlPlane
 		.selectFrom("_emdash_sites")
-		.select("id")
-		.where("database_ref", "=", DEFAULT_SITE_REF)
+		.select(["id", "database_ref"])
 		.where("status", "=", "active")
 		.orderBy("created_at")
-		.executeTakeFirst();
+		.execute();
+	const main = active.find((row) => isMainDatabase(router.deployment, row.database_ref));
 	const site = main ? await router.siteById(main.id) : null;
 	if (!site) return null;
 	const available = await runOnSite(site, async (runtime) => runtime.email?.isAvailable() ?? false);
