@@ -19,6 +19,9 @@ const api = vi.hoisted(() => ({
 	createSite: vi.fn(),
 	updateSite: vi.fn(),
 	cancelInvite: vi.fn(),
+	resendInvite: vi.fn(),
+	fetchInviteEmailPreview: vi.fn(),
+	sendTestInviteEmail: vi.fn(),
 	renameOrganization: vi.fn(),
 	switchToSite: vi.fn(),
 	createSiteSignInLink: vi.fn(),
@@ -234,6 +237,155 @@ describe("OrganizationPage", () => {
 			.element()
 			.getAttribute("href")!;
 		expect(mail.startsWith("mailto:?bcc=")).toBe(true);
+	});
+
+	describe("with an email provider", () => {
+		beforeEach(() => {
+			api.fetchOrganization.mockResolvedValue(org({ inviteEmail: true }));
+		});
+
+		it("lists who was emailed and who wasn't, and offers the manual email only for those", async () => {
+			api.addMember.mockImplementation(async (_org: string, { email }: { email: string }) => {
+				if (email === "ravi@example.com") return { status: "added", emailDelivery: "sent" };
+				if (email === "late@example.com") {
+					return {
+						status: "invited",
+						emailDelivery: "daily_limit",
+						inviteUrl: "https://admin.example.com/_emdash/admin/invite/accept?token=late",
+					};
+				}
+				return { status: "invited", emailDelivery: "sent" };
+			});
+			const screen = await renderPage();
+			await screen.getByRole("button", { name: "Add member" }).click();
+			await userEvent.fill(
+				screen.getByLabelText("Email addresses"),
+				"sam@example.com, ravi@example.com, late@example.com",
+			);
+			await screen
+				.getByRole("dialog")
+				.getByRole("button", { name: "Add and email 3 people" })
+				.click();
+
+			const results = screen.getByRole("list", { name: "Results" });
+			await expect.element(results.getByText("Sent", { exact: true })).toBeVisible();
+			await expect.element(results.getByText("Added (email sent)")).toBeVisible();
+			await expect.element(results.getByText("Not sent", { exact: true })).toBeVisible();
+			await expect
+				.element(
+					results.getByText("Today's email limit is reached. Resend the invitation tomorrow."),
+				)
+				.toBeVisible();
+			await expect
+				.element(
+					results.getByText("https://admin.example.com/_emdash/admin/invite/accept?token=late"),
+				)
+				.toBeVisible();
+			const gmail = new URL(
+				screen.getByRole("link", { name: "Open in Gmail" }).element().getAttribute("href")!,
+			);
+			expect(gmail.searchParams.get("to")).toBe("late@example.com");
+		});
+
+		it("says the invitations were sent when every email went out", async () => {
+			api.addMember.mockResolvedValue({ status: "invited", emailDelivery: "sent" });
+			const screen = await renderPage();
+			await screen.getByRole("button", { name: "Add member" }).click();
+			await userEvent.fill(screen.getByLabelText("Email addresses"), "sam@example.com");
+			await screen
+				.getByRole("dialog")
+				.getByRole("button", { name: "Add and email 1 person" })
+				.click();
+
+			await expect.element(screen.getByRole("heading", { name: "Invitations sent" })).toBeVisible();
+			expect(screen.getByRole("link", { name: "Open in Gmail" }).query()).toBeNull();
+		});
+
+		it("waits for the per-minute email limit and carries on with the list", async () => {
+			api.addMember
+				.mockRejectedValueOnce(
+					new ApiResponseError(429, "RATE_LIMITED", "Too many emails", { retryAfter: 1 }),
+				)
+				.mockResolvedValue({ status: "invited", emailDelivery: "sent" });
+			const screen = await renderPage();
+			await screen.getByRole("button", { name: "Add member" }).click();
+			await userEvent.fill(screen.getByLabelText("Email addresses"), "sam@example.com");
+			await screen
+				.getByRole("dialog")
+				.getByRole("button", { name: "Add and email 1 person" })
+				.click();
+
+			await expect
+				.element(
+					screen.getByText("Sent 0 of 1. Waiting a minute to stay within the email limit..."),
+				)
+				.toBeVisible();
+			const results = screen.getByRole("list", { name: "Results" });
+			await expect.element(results.getByText("Sent", { exact: true })).toBeVisible();
+			expect(api.addMember).toHaveBeenCalledTimes(2);
+		});
+
+		it("previews the email in a sandboxed frame and sends the admin a test copy", async () => {
+			api.fetchInviteEmailPreview.mockResolvedValue({
+				subject: "Priya invited you to Acme",
+				html: "<!DOCTYPE html><html><body><h1>You're invited to Acme</h1></body></html>",
+				text: "You're invited to Acme",
+				canSend: true,
+			});
+			api.sendTestInviteEmail.mockResolvedValue({ to: "priya@example.com", emailDelivery: "sent" });
+			const screen = await renderPage();
+			await screen.getByRole("button", { name: "Add member" }).click();
+			await userEvent.fill(screen.getByLabelText("Email addresses"), "sam@example.com");
+			await screen.getByRole("button", { name: "Preview email" }).click();
+
+			const frame = screen.getByTitle("Invitation email preview");
+			await expect.element(frame).toBeVisible();
+			expect(frame.element().getAttribute("sandbox")).toBe("");
+			expect(frame.element().getAttribute("srcdoc")).toContain("You're invited to Acme");
+			await expect.element(screen.getByText("Priya invited you to Acme")).toBeVisible();
+			expect(api.fetchInviteEmailPreview).toHaveBeenCalledWith("org-1", {
+				role: 30,
+				email: "sam@example.com",
+			});
+
+			await screen.getByRole("button", { name: "Send me a test" }).click();
+			await vi.waitFor(() =>
+				expect(api.sendTestInviteEmail).toHaveBeenCalledWith("org-1", { role: 30 }),
+			);
+			await expect.element(screen.getByText("Test email sent to priya@example.com")).toBeVisible();
+			expect(api.addMember).not.toHaveBeenCalled();
+		});
+
+		it("resends a pending invitation", async () => {
+			api.resendInvite.mockResolvedValue({
+				email: "new@example.com",
+				expiresAt: "2026-12-10T00:00:00.000Z",
+				emailDelivery: "sent",
+			});
+			const screen = await renderPage();
+			await screen.getByRole("button", { name: "Resend invitation" }).click();
+
+			await vi.waitFor(() =>
+				expect(api.resendInvite).toHaveBeenCalledWith("org-1", "new@example.com"),
+			);
+			await expect.element(screen.getByText("Invitation sent to new@example.com")).toBeVisible();
+		});
+	});
+
+	it("renews a pending invitation and shows its link when no email provider is active", async () => {
+		api.resendInvite.mockResolvedValue({
+			email: "new@example.com",
+			expiresAt: "2026-12-10T00:00:00.000Z",
+			inviteUrl: "https://admin.example.com/_emdash/admin/invite/accept?token=renewed",
+		});
+		const screen = await renderPage();
+		await screen.getByRole("button", { name: "Resend invitation" }).click();
+
+		await expect
+			.element(
+				screen.getByText("https://admin.example.com/_emdash/admin/invite/accept?token=renewed"),
+			)
+			.toBeVisible();
 	});
 
 	it("refuses a list with something that isn't an email address", async () => {

@@ -472,7 +472,10 @@ export {
 
 // Multi-site organizations and sites
 export {
+	type AddMemberResult,
 	type CreateSiteInput,
+	type InviteEmailDelivery,
+	type InviteEmailPreview,
 	type OrganizationDetail,
 	type ConnectedApplication,
 	type OrganizationInvite,
@@ -481,6 +484,7 @@ export {
 	type OrganizationSummary,
 	type PeoplePage,
 	type PersonSummary,
+	type ResendInviteResult,
 	type SiteAccountImport,
 	type SwitcherSite,
 	type UpdateSiteInput,
@@ -491,6 +495,7 @@ export {
 	createSiteSignInLink,
 	endPersonSessions,
 	fetchConnectedApplications,
+	fetchInviteEmailPreview,
 	fetchOrganization,
 	fetchOrganizations,
 	fetchPeople,
@@ -499,7 +504,9 @@ export {
 	importSiteAccounts,
 	removeMember,
 	renameOrganization,
+	resendInvite,
 	revokeConnectedApplication,
+	sendTestInviteEmail,
 	setSiteRole,
 	switchToSite,
 	updateMemberRole,

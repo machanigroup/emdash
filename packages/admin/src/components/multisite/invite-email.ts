@@ -1,10 +1,24 @@
-/** Invitations sent from the admin's own email: who was invited, and the compose links that write the message. */
+/**
+ * Invitations: who was invited and whether their email went out, and, when no email provider is active, the compose
+ * links that write the message to send from the admin's own email.
+ */
+
+import { ApiResponseError, type InviteEmailDelivery } from "../../lib/api";
 
 export interface InviteResult {
 	email: string;
 	status: "added" | "invited" | "failed";
 	inviteUrl?: string;
+	/** What happened to the invitation email; absent when no email provider is active. */
+	emailDelivery?: InviteEmailDelivery;
 	error?: string;
+}
+
+/** Seconds to wait before trying again, when the server refused a request for sending too many emails this minute. */
+export function rateLimitRetryAfter(error: unknown): number | null {
+	if (!(error instanceof ApiResponseError) || error.code !== "RATE_LIMITED") return null;
+	const retryAfter = error.details?.retryAfter;
+	return typeof retryAfter === "number" && retryAfter > 0 ? retryAfter : null;
 }
 
 const SEPARATORS = /[\s,;]+/;

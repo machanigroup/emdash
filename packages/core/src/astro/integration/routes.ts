@@ -1274,6 +1274,14 @@ export function injectMultiSiteRoutes(injectRoute: InjectRoute): void {
 			"/_emdash/api/multisite/orgs/[orgId]/invites/[email]",
 			"api/multisite/orgs/[orgId]/invites/[email].ts",
 		],
+		[
+			"/_emdash/api/multisite/orgs/[orgId]/invites/[email]/resend",
+			"api/multisite/orgs/[orgId]/invites/[email]/resend.ts",
+		],
+		[
+			"/_emdash/api/multisite/orgs/[orgId]/invite-email",
+			"api/multisite/orgs/[orgId]/invite-email.ts",
+		],
 		["/_emdash/api/multisite/people", "api/multisite/people/index.ts"],
 		[
 			"/_emdash/api/multisite/people/[userId]/sessions",

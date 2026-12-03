@@ -1,4 +1,4 @@
-import { createInvite, InviteError, Role, type RoleLevel } from "@emdash-cms/auth";
+import { createInviteToken, InviteError, Role, type RoleLevel } from "@emdash-cms/auth";
 import { createKyselyAdapter } from "@emdash-cms/auth/adapters/kysely";
 
 import { after } from "../after.js";
@@ -7,47 +7,79 @@ import type { SiteRouter } from "../astro/middleware/site.js";
 import type { EmDashHandlers } from "../astro/types.js";
 import { getClientIp } from "../auth/rate-limit.js";
 import { getTrustedProxyHeaders } from "../auth/trusted-proxy.js";
+import { OptionsRepository } from "../database/repositories/options.js";
 import { oauthSiteRole } from "../multisite/oauth.js";
+import { resolveEmailLocale } from "./email-locale.js";
 import { apiError } from "./error.js";
-import type { MultiSiteActor, MultiSiteHandlerContext } from "./handlers/multisite.js";
+import type { InviteMail, MultiSiteActor, MultiSiteHandlerContext } from "./handlers/multisite.js";
 import type { SiteRoleResolver } from "./handlers/oauth-authorization.js";
+import { siteMediaUrlResolver } from "./handlers/shared-media.js";
+import { inviteEmailBrand, inviteEmailProvider } from "./invite-email.js";
 import { getSiteBaseUrl } from "./site-url.js";
 
 /**
  * Invites an email to create an account on the admin host, so someone added
  * to an organization before they have an account can sign in and join it.
  * The account gets no deployment-wide role; its access comes from the
- * organization invitation. Returns the link to share when no email provider
- * is configured.
+ * organization invitation. Returns the invitation link, or null when an
+ * account already uses the email.
  */
 function accountInviter(
-	emdash: Pick<EmDashHandlers, "db" | "email" | "config">,
+	emdash: Pick<EmDashHandlers, "db" | "config">,
 	request: Request,
-): (email: string, organizationName: string, invitedBy: string) => Promise<{ inviteUrl?: string }> {
-	return async (email, organizationName, invitedBy) => {
-		const emailSend = emdash.email?.isAvailable()
-			? (message: { to: string; subject: string; text: string; html?: string }) =>
-					emdash.email!.send(message, "system")
-			: undefined;
+): (email: string, invitedBy: string) => Promise<string | null> {
+	return async (email, invitedBy) => {
 		try {
-			const result = await createInvite(
-				{
-					baseUrl: await getSiteBaseUrl(emdash.db, request, emdash.config),
-					siteName: organizationName,
-					email: emailSend,
-				},
+			const result = await createInviteToken(
+				{ baseUrl: await getSiteBaseUrl(emdash.db, request, emdash.config) },
 				createKyselyAdapter(emdash.db),
 				email,
 				Role.SUBSCRIBER,
 				invitedBy,
 			);
-			return emailSend ? {} : { inviteUrl: result.url };
+			return result.url;
 		} catch (error) {
-			if (error instanceof InviteError && error.code === "user_exists") return {};
+			if (error instanceof InviteError && error.code === "user_exists") return null;
 			throw error;
 		}
 	};
 }
+
+/**
+ * Writes invitation emails in the admin's branding and, when an email
+ * provider is active, sends them through the email pipeline as system
+ * emails, which plugin hooks never see.
+ */
+function inviteMail(
+	emdash: Pick<EmDashHandlers, "db" | "email" | "config">,
+	config: EmDashConfig,
+	request: Request | undefined,
+	router: SiteRouter,
+	createStorage: SiteStorageFactory | undefined,
+): InviteMail {
+	const origin = config.multiSite?.adminUrl ?? (request ? new URL(request.url).origin : "");
+	const email = emdash.email;
+	return {
+		...(email?.isAvailable() ? { send: (message) => email.send(message, "system") } : {}),
+		brand: inviteEmailBrand(config, origin, "EmDash"),
+		provider: inviteEmailProvider(config),
+		locale: async () => {
+			const siteLocale = await new OptionsRepository(emdash.db).get("emdash:locale");
+			return request ? resolveEmailLocale(siteLocale, request) : "en";
+		},
+		...(createStorage
+			? {
+					mediaUrls: async (siteId: string) => {
+						const site = await router.siteById(siteId);
+						return site ? siteMediaUrlResolver(site.config, createStorage) : null;
+					},
+				}
+			: {}),
+	};
+}
+
+/** Creates a site's media storage, for the logos invitation emails show. */
+export type SiteStorageFactory = Parameters<typeof siteMediaUrlResolver>[1];
 
 /**
  * The handler context and signed-in user for a multi-site management route,
@@ -61,6 +93,7 @@ export function multiSiteRequest(
 		user?: { id: string; role: RoleLevel };
 	},
 	request?: Request,
+	options: { createStorage?: SiteStorageFactory } = {},
 ): { ctx: MultiSiteHandlerContext; actor: MultiSiteActor } | Response {
 	const multiSite = locals.emdashMultiSite;
 	if (!multiSite?.config.multiSite) {
@@ -83,6 +116,11 @@ export function multiSiteRequest(
 			invalidateHosts: () => router.invalidate(),
 			actorIp: request ? getClientIp(request, getTrustedProxyHeaders(multiSite.config)) : null,
 			...(emdash && request ? { inviteAccount: accountInviter(emdash, request) } : {}),
+			...(emdash
+				? {
+						mail: inviteMail(emdash, multiSite.config, request, router, options.createStorage),
+					}
+				: {}),
 		},
 		actor: { id: user.id, role: user.role },
 	};

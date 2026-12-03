@@ -5,6 +5,7 @@
  */
 
 import {
+	type EmailMessage,
 	hasPermission,
 	Role,
 	toRoleLevel,
@@ -12,6 +13,7 @@ import {
 	type RoleLevel,
 } from "@emdash-cms/auth";
 import { type Kysely, sql } from "kysely";
+import { encodeTime } from "ulidx";
 
 import type { EmDashConfig, MultiSiteConfig } from "../../astro/integration/runtime.js";
 import {
@@ -19,6 +21,7 @@ import {
 	isControlPlaneDatabase,
 	siteOrigin,
 } from "../../astro/middleware/site.js";
+import { checkRateLimit, peekRateLimit } from "../../auth/rate-limit.js";
 import { revokeUserSessions } from "../../auth/user-sessions.js";
 import { AuditRepository, type CreateAuditLogInput } from "../../database/repositories/audit.js";
 import { MediaRepository } from "../../database/repositories/media.js";
@@ -48,6 +51,7 @@ import {
 	listOrgMembers,
 	listOrgSites,
 	listSitesForUser,
+	ORG_INVITE_TTL_MS,
 	type OrgInvite,
 	orgRoleFor,
 	type OrganizationSummary,
@@ -59,6 +63,11 @@ import {
 	updateSite,
 } from "../../multisite/repository.js";
 import type { ControlPlaneDatabase } from "../../multisite/types.js";
+import {
+	composeInviteEmail,
+	type InviteEmailBrand,
+	type InviteEmailCompany,
+} from "../invite-email.js";
 import type { ApiResult } from "../types.js";
 import type { SharedMediaUrl } from "./shared-media.js";
 
@@ -72,19 +81,47 @@ export interface MultiSiteHandlerContext {
 	/** Opens an active site's database, or null when the site isn't active. */
 	siteDatabase: (siteId: string) => Promise<Kysely<Database> | null>;
 	/**
-	 * Invites an email to create an account on the admin host, returning the
-	 * link to share when no email provider is configured.
+	 * Invites an email to create an account on the admin host. Returns the
+	 * invitation link, or null when an account already uses the email.
 	 */
-	inviteAccount?: (
-		email: string,
-		organizationName: string,
-		invitedBy: string,
-	) => Promise<{ inviteUrl?: string }>;
+	inviteAccount?: (email: string, invitedBy: string) => Promise<string | null>;
+	/** Writes and sends invitation emails. */
+	mail?: InviteMail;
 	/** Drops this worker's cached hostnames after a site or hostname change. */
 	invalidateHosts: () => void;
 	/** The client address of the request, for the audit log. */
 	actorIp?: string | null;
 }
+
+/** What the admin host needs to write and send invitation emails. */
+export interface InviteMail {
+	/** Sends one message through the email pipeline. Absent when no email provider is active. */
+	send?: (message: EmailMessage) => Promise<void>;
+	brand: InviteEmailBrand;
+	/** The sign-in provider the email names, such as "Google"; null when there's a choice. */
+	provider: string | null;
+	/** The locale the email is written in. */
+	locale: () => Promise<string>;
+	/** Resolves a site's media URLs, for the logos of the companies an invitation names. */
+	mediaUrls?: (siteId: string) => Promise<SharedMediaUrl | null>;
+}
+
+/**
+ * Invitation emails one organization can send per minute and in any 24 hours,
+ * and the whole deployment in any 24 hours. They keep a Google Workspace
+ * sender (about 2,000 messages a day) clear of its limits.
+ */
+export const INVITE_EMAIL_LIMITS = { perMinute: 30, perDay: 500, deploymentPerDay: 1500 };
+
+const MINUTE_SECONDS = 60;
+const TRAILING_SLASH = /\/$/;
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+/**
+ * What happened to an invitation email: sent; held back by the daily limit or
+ * the per-minute limit; or refused by the email provider.
+ */
+export type InviteEmailDelivery = "sent" | "daily_limit" | "rate_limited" | "failed";
 
 /** The signed-in user, with their role in the control plane. */
 export interface MultiSiteActor {
@@ -366,6 +403,8 @@ export interface OrgDetail {
 		siteRoles: Array<{ siteId: string; role: RoleLevel }>;
 	}>;
 	invites: OrgInvite[];
+	/** Whether adding members sends them an invitation email: an email provider is active and the viewer manages members. */
+	inviteEmail: boolean;
 }
 
 export async function handleGetOrg(
@@ -433,6 +472,7 @@ export async function handleGetOrg(
 					name: byId.get(member.userId)?.name ?? null,
 				})),
 				invites,
+				inviteEmail: canManageMembers && Boolean(ctx.mail?.send),
 			},
 		};
 	} catch (error) {
@@ -588,15 +628,214 @@ export function handleSiteRefs(
 	return { success: true, data: availableRefs(ctx.config, ctx.deployment) };
 }
 
+type EmailBudget =
+	| { allowed: true }
+	| { allowed: false; scope: "day" }
+	| { allowed: false; scope: "minute"; retryAfter: number };
+
+function orgEmailSubject(orgId: string): string {
+	return `org:${orgId}`;
+}
+
+/**
+ * Invitation emails sent since `since`, by one organization or (with null) the
+ * whole deployment, counted from the audit log entries each sent email
+ * writes. Audit log IDs are ULIDs, so they sort by when they were written.
+ */
+async function emailsSentSince(
+	ctx: MultiSiteHandlerContext,
+	orgId: string | null,
+	since: number,
+): Promise<number> {
+	let query = ctx.accounts
+		.selectFrom("audit_logs")
+		.select((eb) => eb.fn.countAll<number>().as("n"))
+		.where("action", "in", ["org_invite_email_send", "org_invite_email_test"])
+		.where("id", ">=", `${encodeTime(since, 10)}${"0".repeat(16)}`);
+	if (orgId) {
+		query = query.where("resource_type", "=", "organization").where("resource_id", "=", orgId);
+	}
+	const row = await query.executeTakeFirst();
+	return Number(row?.n ?? 0);
+}
+
+/** Whether the organization can send another invitation email now, without counting one. */
+async function inviteEmailBudget(
+	ctx: MultiSiteHandlerContext,
+	orgId: string,
+): Promise<EmailBudget> {
+	const dayAgo = Date.now() - DAY_MS;
+	const [minute, day, deployment] = await Promise.all([
+		peekRateLimit(ctx.accounts, orgEmailSubject(orgId), "invite-email:minute", MINUTE_SECONDS),
+		emailsSentSince(ctx, orgId, dayAgo),
+		emailsSentSince(ctx, null, dayAgo),
+	]);
+	if (day >= INVITE_EMAIL_LIMITS.perDay || deployment >= INVITE_EMAIL_LIMITS.deploymentPerDay) {
+		return { allowed: false, scope: "day" };
+	}
+	if (minute >= INVITE_EMAIL_LIMITS.perMinute) {
+		const retryAfter = MINUTE_SECONDS - (Math.floor(Date.now() / 1000) % MINUTE_SECONDS);
+		return { allowed: false, scope: "minute", retryAfter: Math.max(1, retryAfter) };
+	}
+	return { allowed: true };
+}
+
+async function countInviteEmail(ctx: MultiSiteHandlerContext, orgId: string): Promise<void> {
+	await checkRateLimit(
+		ctx.accounts,
+		orgEmailSubject(orgId),
+		"invite-email:minute",
+		INVITE_EMAIL_LIMITS.perMinute,
+		MINUTE_SECONDS,
+	);
+}
+
+/**
+ * The failure to return before changing anything when the organization has
+ * sent its invitation emails for this minute. The caller waits `retryAfter`
+ * seconds and tries again, so a long list goes out in batches instead of
+ * stopping partway.
+ */
+async function emailThrottled(
+	ctx: MultiSiteHandlerContext,
+	orgId: string,
+): Promise<Failure | null> {
+	if (!ctx.mail?.send) return null;
+	const budget = await inviteEmailBudget(ctx, orgId);
+	if (budget.allowed || budget.scope !== "minute") return null;
+	return fail(
+		"RATE_LIMITED",
+		"This organization has sent as many invitation emails as it can this minute",
+		429,
+		{ retryAfter: budget.retryAfter },
+	);
+}
+
+interface InviteEmailDetails {
+	to: string;
+	url: string;
+	role: RoleLevel;
+	kind: "invite" | "added";
+	expiresAt: string | null;
+	test?: boolean;
+}
+
+/** The invitation email for one person, written in the admin's branding. */
+async function writeInviteEmail(
+	ctx: MultiSiteHandlerContext,
+	mail: InviteMail,
+	actor: MultiSiteActor,
+	org: { id: string; name: string },
+	details: InviteEmailDetails,
+): Promise<EmailMessage> {
+	const [inviter, sites, locale] = await Promise.all([
+		ctx.accounts
+			.selectFrom("users")
+			.select(["name", "email"])
+			.where("id", "=", actor.id)
+			.executeTakeFirst(),
+		listOrgSites(ctx.controlPlane, org.id),
+		mail.locale(),
+	]);
+	const active = sites.filter((site) => site.status === "active");
+	const mediaUrls = mail.mediaUrls;
+	const logos = mediaUrls
+		? await Promise.all(active.map((site) => siteLogoUrl(ctx, site.id, mediaUrls)))
+		: [];
+	const companies: InviteEmailCompany[] = active.map((site, index) => ({
+		name: site.name,
+		logoUrl: logos[index] ?? null,
+	}));
+	return composeInviteEmail({
+		to: details.to,
+		url: details.url,
+		locale,
+		brand: mail.brand,
+		companies,
+		values: {
+			organizationName: org.name,
+			inviterName: inviter?.name || inviter?.email || null,
+			role: details.role,
+			provider: mail.provider,
+			kind: details.kind,
+			test: details.test,
+			expiresAt: details.expiresAt,
+		},
+	});
+}
+
+/**
+ * Sends one invitation email within the organization's limits and records it
+ * in the audit log. Returns undefined when no email provider is active. The
+ * message and its link are never logged.
+ */
+async function deliverInviteEmail(
+	ctx: MultiSiteHandlerContext,
+	actor: MultiSiteActor,
+	org: { id: string; name: string },
+	details: InviteEmailDetails,
+): Promise<InviteEmailDelivery | undefined> {
+	const mail = ctx.mail;
+	if (!mail?.send) return undefined;
+	const budget = await inviteEmailBudget(ctx, org.id);
+	if (!budget.allowed) return budget.scope === "day" ? "daily_limit" : "rate_limited";
+	await countInviteEmail(ctx, org.id);
+	try {
+		await mail.send(await writeInviteEmail(ctx, mail, actor, org, details));
+	} catch (error) {
+		console.error(
+			"[emdash:multisite] sending an invitation email failed:",
+			error instanceof Error ? error.message : error,
+		);
+		return "failed";
+	}
+	await audit(ctx, actor, {
+		action: details.test ? "org_invite_email_test" : "org_invite_email_send",
+		resourceType: "organization",
+		resourceId: org.id,
+		details: {
+			email: details.to,
+			kind: details.kind,
+			role: details.role,
+			...(details.expiresAt ? { expiresAt: details.expiresAt } : {}),
+		},
+	});
+	return "sent";
+}
+
+/** Where an email's button goes for someone who signs in without an invitation link. */
+function adminLink(ctx: MultiSiteHandlerContext): string {
+	if (ctx.mail) return ctx.mail.brand.homeUrl;
+	return ctx.config.adminUrl
+		? `${ctx.config.adminUrl.replace(TRAILING_SLASH, "")}/_emdash/admin`
+		: "/_emdash/admin";
+}
+
+export interface AddMemberResult {
+	status: "added" | "invited";
+	/** The account invitation link to share by hand: present when no email went out. */
+	inviteUrl?: string;
+	/** What happened to the invitation email. Absent when no email provider is active. */
+	emailDelivery?: InviteEmailDelivery;
+}
+
+/**
+ * Adds a member by email, or invites the email when no account uses it yet.
+ * With an email provider active, the person gets an invitation email.
+ */
 export async function handleAddMember(
 	ctx: MultiSiteHandlerContext,
 	actor: MultiSiteActor,
 	orgId: string,
 	input: { email: string; role: number },
-): Promise<ApiResult<{ status: "added" | "invited"; inviteUrl?: string }>> {
+): Promise<ApiResult<AddMemberResult>> {
 	try {
 		const denied = await checkOrgPermission(ctx, actor, orgId, "orgs:members");
 		if (denied) return denied;
+		const throttled = await emailThrottled(ctx, orgId);
+		if (throttled) return throttled;
+		const org = await getOrganization(ctx.controlPlane, orgId);
+		if (!org) return fail("NOT_FOUND", "Organization not found");
 		const role = toRoleLevel(input.role);
 		const email = input.email.trim().toLowerCase();
 		const account = await ctx.accounts
@@ -617,11 +856,22 @@ export async function handleAddMember(
 				resourceId: orgId,
 				details: { email, role, expiresAt },
 			});
-			const org = await getOrganization(ctx.controlPlane, orgId);
-			const invite = ctx.inviteAccount
-				? await ctx.inviteAccount(email, org?.name ?? "EmDash", actor.id)
-				: {};
-			return { success: true, data: { status: "invited", ...invite } };
+			const inviteUrl = ctx.inviteAccount ? await ctx.inviteAccount(email, actor.id) : null;
+			const emailDelivery = await deliverInviteEmail(ctx, actor, org, {
+				to: email,
+				url: inviteUrl ?? adminLink(ctx),
+				role,
+				kind: "invite",
+				expiresAt,
+			});
+			return {
+				success: true,
+				data: {
+					status: "invited",
+					...(inviteUrl && emailDelivery !== "sent" ? { inviteUrl } : {}),
+					...(emailDelivery ? { emailDelivery } : {}),
+				},
+			};
 		}
 		if ((await orgRoleFor(ctx.controlPlane, orgId, account.id)) !== null) {
 			return fail("ALREADY_MEMBER", "This person is already a member", 409);
@@ -633,9 +883,180 @@ export async function handleAddMember(
 			resourceId: orgId,
 			details: { userId: account.id, email, role },
 		});
-		return { success: true, data: { status: "added" } };
+		const emailDelivery = await deliverInviteEmail(ctx, actor, org, {
+			to: email,
+			url: adminLink(ctx),
+			role,
+			kind: "added",
+			expiresAt: null,
+		});
+		return {
+			success: true,
+			data: { status: "added", ...(emailDelivery ? { emailDelivery } : {}) },
+		};
 	} catch (error) {
 		return fromError(error, "Failed to add member");
+	}
+}
+
+export interface ResendInviteResult {
+	email: string;
+	/** When the renewed invitation expires. */
+	expiresAt: string;
+	/** The account invitation link to share by hand: present when no email went out. */
+	inviteUrl?: string;
+	/** What happened to the invitation email. Absent when no email provider is active. */
+	emailDelivery?: InviteEmailDelivery;
+}
+
+/**
+ * Renews a pending invitation for another {@link ORG_INVITE_TTL_MS} and, with
+ * an email provider active, sends the invitation email again.
+ */
+export async function handleResendInvite(
+	ctx: MultiSiteHandlerContext,
+	actor: MultiSiteActor,
+	orgId: string,
+	emailInput: string,
+): Promise<ApiResult<ResendInviteResult>> {
+	try {
+		const denied = await checkOrgPermission(ctx, actor, orgId, "orgs:members");
+		if (denied) return denied;
+		const email = emailInput.trim().toLowerCase();
+		const invite = await ctx.controlPlane
+			.selectFrom("_emdash_org_invites")
+			.select("role")
+			.where("org_id", "=", orgId)
+			.where("email", "=", email)
+			.executeTakeFirst();
+		if (!invite) return fail("NOT_FOUND", "Invitation not found");
+		const throttled = await emailThrottled(ctx, orgId);
+		if (throttled) return throttled;
+		const org = await getOrganization(ctx.controlPlane, orgId);
+		if (!org) return fail("NOT_FOUND", "Organization not found");
+		const role = toRoleLevel(invite.role);
+		const { expiresAt } = await inviteToOrg(ctx.controlPlane, {
+			orgId,
+			email,
+			role,
+			invitedBy: actor.id,
+		});
+		await audit(ctx, actor, {
+			action: "org_invite_renew",
+			resourceType: "organization",
+			resourceId: orgId,
+			details: { email, role, expiresAt },
+		});
+		const inviteUrl = ctx.inviteAccount ? await ctx.inviteAccount(email, actor.id) : null;
+		const emailDelivery = await deliverInviteEmail(ctx, actor, org, {
+			to: email,
+			url: inviteUrl ?? adminLink(ctx),
+			role,
+			kind: "invite",
+			expiresAt,
+		});
+		return {
+			success: true,
+			data: {
+				email,
+				expiresAt,
+				...(inviteUrl && emailDelivery !== "sent" ? { inviteUrl } : {}),
+				...(emailDelivery ? { emailDelivery } : {}),
+			},
+		};
+	} catch (error) {
+		return fromError(error, "Failed to resend invitation");
+	}
+}
+
+export interface InviteEmailPreview {
+	subject: string;
+	html: string;
+	text: string;
+	/** Whether an email provider is active, so invitations and test copies are sent. */
+	canSend: boolean;
+}
+
+/** The address a preview shows when no recipient is given. */
+const PREVIEW_RECIPIENT = "name@example.com";
+
+/**
+ * The invitation email as `email` would receive it, without sending it or
+ * creating an invitation. Its button opens the admin.
+ */
+export async function handlePreviewInviteEmail(
+	ctx: MultiSiteHandlerContext,
+	actor: MultiSiteActor,
+	orgId: string,
+	input: { role: number; email?: string },
+): Promise<ApiResult<InviteEmailPreview>> {
+	try {
+		const denied = await checkOrgPermission(ctx, actor, orgId, "orgs:members");
+		if (denied) return denied;
+		const mail = ctx.mail;
+		if (!mail) return fail("NOT_CONFIGURED", "Invitation emails aren't available here", 404);
+		const org = await getOrganization(ctx.controlPlane, orgId);
+		if (!org) return fail("NOT_FOUND", "Organization not found");
+		const message = await writeInviteEmail(ctx, mail, actor, org, {
+			to: input.email?.trim().toLowerCase() || PREVIEW_RECIPIENT,
+			url: adminLink(ctx),
+			role: toRoleLevel(input.role),
+			kind: "invite",
+			expiresAt: new Date(Date.now() + ORG_INVITE_TTL_MS).toISOString(),
+		});
+		return {
+			success: true,
+			data: {
+				subject: message.subject,
+				html: message.html ?? "",
+				text: message.text,
+				canSend: Boolean(mail.send),
+			},
+		};
+	} catch (error) {
+		return fromError(error, "Failed to preview the invitation email");
+	}
+}
+
+/**
+ * Sends the signed-in admin a copy of the invitation email, addressed to
+ * them. Its button opens the admin; it carries no invitation.
+ */
+export async function handleSendTestInviteEmail(
+	ctx: MultiSiteHandlerContext,
+	actor: MultiSiteActor,
+	orgId: string,
+	input: { role: number },
+): Promise<ApiResult<{ to: string; emailDelivery: InviteEmailDelivery }>> {
+	try {
+		const denied = await checkOrgPermission(ctx, actor, orgId, "orgs:members");
+		if (denied) return denied;
+		if (!ctx.mail?.send) {
+			return fail(
+				"EMAIL_NOT_CONFIGURED",
+				"No email provider is active. Set one up in Settings, Email.",
+				409,
+			);
+		}
+		const org = await getOrganization(ctx.controlPlane, orgId);
+		if (!org) return fail("NOT_FOUND", "Organization not found");
+		const account = await ctx.accounts
+			.selectFrom("users")
+			.select("email")
+			.where("id", "=", actor.id)
+			.executeTakeFirst();
+		if (!account?.email) return fail("NOT_FOUND", "Your account has no email address");
+		const emailDelivery = await deliverInviteEmail(ctx, actor, org, {
+			to: account.email,
+			url: adminLink(ctx),
+			role: toRoleLevel(input.role),
+			kind: "invite",
+			expiresAt: new Date(Date.now() + ORG_INVITE_TTL_MS).toISOString(),
+			test: true,
+		});
+		return { success: true, data: { to: account.email, emailDelivery: emailDelivery ?? "failed" } };
+	} catch (error) {
+		return fromError(error, "Failed to send the test email");
 	}
 }
 

@@ -159,13 +159,13 @@ describeEachDialect("multi-site management", (dialect) => {
 	});
 
 	it("invites someone without an account to create one on the admin host", async () => {
-		const inviteAccount = vi.fn(async () => ({ inviteUrl: "https://admin.example.com/invite" }));
+		const inviteAccount = vi.fn(async () => "https://admin.example.com/invite");
 		ctx.inviteAccount = inviteAccount;
 
 		expect(
 			ok(await handleAddMember(ctx, priya, orgId, { email: "New@Example.com", role: Role.AUTHOR })),
 		).toEqual({ status: "invited", inviteUrl: "https://admin.example.com/invite" });
-		expect(inviteAccount).toHaveBeenCalledWith("new@example.com", "Acme", priya.id);
+		expect(inviteAccount).toHaveBeenCalledWith("new@example.com", priya.id);
 
 		inviteAccount.mockClear();
 		ok(await handleAddMember(ctx, priya, orgId, { email: "ravi@example.com", role: Role.AUTHOR }));
