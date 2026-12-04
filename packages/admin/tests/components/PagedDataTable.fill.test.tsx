@@ -58,10 +58,42 @@ describe("PagedDataTable fill", () => {
 		await expect.poll(() => table.getBoundingClientRect().height).toBeGreaterThan(short + 300);
 	});
 
-	it("keeps room for rows when little of the screen is left", async () => {
+	it("keeps 16rem of rows when little of the screen is left, and never hides the page controls", async () => {
 		await page.viewport(1280, 600);
 		const table = await renderUnder(500, true);
-		await expect.poll(() => table.getBoundingClientRect().height).toBeGreaterThanOrEqual(352);
+		const rowsArea = table.querySelector("table")!.parentElement!;
+		await expect.poll(() => rowsArea.getBoundingClientRect().height).toBeGreaterThanOrEqual(256);
+		const pages = table.querySelector("nav")!;
+		expect(pages.getBoundingClientRect().bottom).toBeLessThanOrEqual(
+			table.getBoundingClientRect().bottom + 1,
+		);
+	});
+
+	it("moves the page controls down when the toolbar grows instead of cutting them off", async () => {
+		await page.viewport(1280, 800);
+		const screen = await render(
+			<div style={{ width: 900 }}>
+				<div style={{ height: 200 }} />
+				<PagedDataTable
+					label="Rows"
+					columns={columns}
+					rows={rows}
+					rowKey={(row) => row.id}
+					pagination={pagination}
+					fill
+					toolbar={<div data-testid="tall" style={{ height: 400, width: 10 }} />}
+				/>
+			</div>,
+		);
+		const table = screen.getByRole("region", { name: "Rows" }).element();
+		const pages = table.querySelector("nav")!;
+		await expect
+			.poll(() => table.querySelector("table")!.parentElement!.getBoundingClientRect().height)
+			.toBeGreaterThanOrEqual(256);
+		expect(pages.getBoundingClientRect().height).toBeGreaterThan(20);
+		expect(pages.getBoundingClientRect().bottom).toBeLessThanOrEqual(
+			table.getBoundingClientRect().bottom + 1,
+		);
 	});
 
 	it("leaves a table without fill at its own height", async () => {

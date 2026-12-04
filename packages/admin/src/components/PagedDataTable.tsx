@@ -116,13 +116,15 @@ function usePreferences(key: string | undefined) {
 
 /** Space left under a filling table for the page's bottom padding. */
 const FILL_GAP = 24;
-/** The least a filling table is: the 16rem of rows, plus room for its toolbar and pages. */
-const FILL_MIN = 352;
+/** The least a filling table's rows get: 16rem. */
+const FILL_MIN_ROWS = 256;
 
 /**
- * Sets the element's height so it ends at the bottom of the screen. Its top is measured as if
- * the page were scrolled to the start, so scrolling doesn't change the height, and it is
- * measured again when the screen or what sits above the table changes size.
+ * Sets the height of a table's rows so the table ends at the bottom of the screen. The rows'
+ * top is measured as if the page were scrolled to the start, so scrolling doesn't change the
+ * height, and it is measured again when the screen or what sits above the rows, such as a
+ * toolbar showing its filters, changes size. What comes after the rows, the page controls, is
+ * left room for, so it is never cut off.
  */
 function useFillHeight(enabled: boolean) {
 	const [element, setElement] = React.useState<HTMLElement | null>(null);
@@ -135,12 +137,22 @@ function useFillHeight(enabled: boolean) {
 			const padding = scroller
 				? Number.parseFloat(getComputedStyle(scroller).paddingBottom) || 0
 				: 0;
-			const height = Math.max(FILL_MIN, window.innerHeight - top - padding - FILL_GAP);
+			let after = 0;
+			for (let next = element.nextElementSibling; next; next = next.nextElementSibling) {
+				after += next.getBoundingClientRect().height;
+			}
+			const frame = element.parentElement;
+			const border = frame ? Number.parseFloat(getComputedStyle(frame).borderBottomWidth) || 0 : 0;
+			const height = Math.max(
+				FILL_MIN_ROWS,
+				window.innerHeight - top - after - border - padding - FILL_GAP,
+			);
 			element.style.height = `${Math.floor(height)}px`;
 		};
 		update();
 		const observer = new ResizeObserver(update);
 		observer.observe(scroller?.firstElementChild ?? document.body);
+		if (element.parentElement) observer.observe(element.parentElement);
 		window.addEventListener("resize", update);
 		return () => {
 			observer.disconnect();
@@ -211,7 +223,6 @@ export function PagedDataTable<Row>({
 
 	return (
 		<section
-			ref={fillRef}
 			aria-label={label}
 			aria-busy={loading || undefined}
 			className={cn(
@@ -261,10 +272,11 @@ export function PagedDataTable<Row>({
 			</div>
 
 			<div
+				ref={fillRef}
 				className={cn(
 					"relative overflow-y-auto",
 					fill && pagination
-						? "min-h-64 flex-1"
+						? "min-h-64"
 						: pagination
 							? "h-[min(62dvh,36rem)] min-h-64"
 							: "max-h-[min(62dvh,36rem)]",

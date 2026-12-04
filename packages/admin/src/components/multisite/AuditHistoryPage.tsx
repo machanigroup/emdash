@@ -25,6 +25,7 @@ import { DetailsPanel } from "../DetailsPanel.js";
 import { getMutationError } from "../DialogError.js";
 import { PagedDataTable, type CursorPagination, type PagedColumn } from "../PagedDataTable.js";
 import { RevisionRollbackDialog } from "../revisions/RevisionRollbackDialog.js";
+import { ToolbarFilters } from "../ToolbarFilters.js";
 
 const ANY = "__any";
 
@@ -361,7 +362,7 @@ export function AuditHistoryPage() {
 		options: Record<string, string>,
 		onChange: (value: string | null) => void,
 	) => (
-		<div className="w-full min-w-0 @lg:w-44">
+		<div className="w-full min-w-0 @md:w-40">
 			<Select
 				size="sm"
 				className="w-full min-w-0"
@@ -373,14 +374,17 @@ export function AuditHistoryPage() {
 		</div>
 	);
 
+	const activeFilters =
+		[orgId, siteId, userId, action].filter((value) => value !== ANY).length +
+		[collection, from, to].filter(Boolean).length;
 	const toolbar = (
-		<>
+		<ToolbarFilters active={activeFilters}>
 			{filter(t`Organization`, orgId, orgItems, (next) => setFilter({ org: next, site: null }))}
 			{filter(t`Site`, siteId, siteItems, (next) => setFilter({ site: next }))}
 			{filter(t`User`, userId, userItems, (next) => setFilter({ user: next }))}
 			{filter(t`Action`, action, actionItems, (next) => setFilter({ action: next }))}
 			<form
-				className="w-full min-w-0 @lg:w-36"
+				className="w-full min-w-0 @md:w-36"
 				onSubmit={(event) => {
 					event.preventDefault();
 					setFilter({ collection: collectionDraft.trim() || null });
@@ -396,7 +400,7 @@ export function AuditHistoryPage() {
 					onBlur={() => setFilter({ collection: collectionDraft.trim() || null })}
 				/>
 			</form>
-			<div className="w-full min-w-0 @lg:w-36">
+			<div className="w-full min-w-0 @md:w-36">
 				<Input
 					size="sm"
 					type="date"
@@ -405,7 +409,7 @@ export function AuditHistoryPage() {
 					onChange={(event) => setFilter({ from: event.target.value || null })}
 				/>
 			</div>
-			<div className="w-full min-w-0 @lg:w-36">
+			<div className="w-full min-w-0 @md:w-36">
 				<Input
 					size="sm"
 					type="date"
@@ -414,7 +418,7 @@ export function AuditHistoryPage() {
 					onChange={(event) => setFilter({ to: event.target.value || null })}
 				/>
 			</div>
-		</>
+		</ToolbarFilters>
 	);
 
 	return (
