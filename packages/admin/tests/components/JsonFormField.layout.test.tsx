@@ -71,4 +71,51 @@ describe("JSON form layout", () => {
 			expect(layoutOverflow(column)).toEqual(FITS);
 		},
 	);
+
+	it.each(
+		[480, 520, 600, 720].flatMap((width) =>
+			(["ltr", "rtl"] as const).map((dir) => [width, dir] as const),
+		),
+	)(
+		"keeps a map entry's key and value apart when they sit side by side at %ipx (%s)",
+		async (width, dir) => {
+			const screen = await render(
+				<div data-testid="column" dir={dir} style={{ width }}>
+					<JsonShapeField
+						id="field-model"
+						label="Retrofit calculator figures"
+						shape={shape}
+						value={value}
+						onChange={() => {}}
+					/>
+				</div>,
+			);
+			const column = screen.getByTestId("column").element();
+			for (let pass = 0; pass < 4; pass++) {
+				for (const button of column.querySelectorAll<HTMLElement>('[aria-expanded="false"]'))
+					button.click();
+				await new Promise((resolve) => setTimeout(resolve, 0));
+			}
+			await expect.element(screen.getByLabelText("Price").first()).toBeVisible();
+			for (const index of [0, 1]) {
+				const key = column.querySelector<HTMLElement>(
+					`[id="field-model.icePriceLakh.${index}.key"]`,
+				)!;
+				const price = column.querySelector<HTMLElement>(
+					`[id="field-model.icePriceLakh.${index}.value"]`,
+				)!;
+				const a = key.getBoundingClientRect();
+				const b = price.getBoundingClientRect();
+				const apart =
+					a.bottom <= b.top + 1 ||
+					b.bottom <= a.top + 1 ||
+					a.right <= b.left + 1 ||
+					b.right <= a.left + 1;
+				expect(apart, `entry ${index}: key ${a.left}-${a.right}, price ${b.left}-${b.right}`).toBe(
+					true,
+				);
+			}
+			expect(layoutOverflow(column)).toEqual(FITS);
+		},
+	);
 });

@@ -3254,7 +3254,12 @@ export function ContentEditor({
 				<div className="flex min-h-0 flex-1">
 					{/* The scrollbar is drawn over the canvas rather than beside it, so the page
 					    keeps its width, centered, whether or not it scrolls. */}
-					<ScrollArea.Root className="relative min-w-0 flex-1">
+					<ScrollArea.Root
+						className={cn(
+							"relative min-w-0 flex-1",
+							canShowPreviewPane && previewPane.open && "min-w-80",
+						)}
+					>
 						<ScrollArea.Viewport
 							ref={canvasRef}
 							data-emdash-editor-canvas=""
@@ -3515,7 +3520,7 @@ export function ContentEditor({
 							version={roomSaveState?.rev ?? lastSavedData}
 							onClose={previewPane.close}
 							onMessage={handlePreviewMessage}
-							className="w-[45%] max-w-[56rem] min-w-80 shrink-0"
+							className="w-[45%] max-w-[56rem] min-w-72 shrink"
 						/>
 					)}
 

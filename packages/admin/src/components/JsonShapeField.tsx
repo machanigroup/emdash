@@ -831,7 +831,7 @@ function MapNode({
 							return (
 								<li
 									key={key}
-									className="grid min-w-0 items-end gap-2 rounded-lg border border-kumo-line p-3 @md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)_auto]"
+									className="grid min-w-0 items-end gap-2 rounded-lg border border-kumo-line p-3 @md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)_auto] [&_input]:min-w-0 [&>*]:min-w-0"
 								>
 									{keyInput}
 									<ShapeNode
