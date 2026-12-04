@@ -97,6 +97,28 @@ export interface PluginStoreListingTable {
 	checked_at: string | null;
 }
 
+export interface TeamTable {
+	id: string;
+	org_id: string;
+	slug: string;
+	name: string;
+	created_at: Generated<string>;
+	updated_at: Generated<string>;
+}
+
+export interface TeamMemberTable {
+	team_id: string;
+	user_id: string;
+	created_at: Generated<string>;
+}
+
+/** Teams an invitation adds the person to when they accept it. */
+export interface OrgInviteTeamTable {
+	org_id: string;
+	email: string;
+	team_id: string;
+}
+
 /** Tables in the control-plane database, which is separate from every site database. */
 export interface ControlPlaneDatabase {
 	_emdash_plugin_store_settings: PluginStoreSettingTable;
@@ -109,6 +131,9 @@ export interface ControlPlaneDatabase {
 	_emdash_site_hosts: SiteHostTable;
 	_emdash_org_members: OrgMemberTable;
 	_emdash_site_role_overrides: SiteRoleOverrideTable;
+	_emdash_teams: TeamTable;
+	_emdash_team_members: TeamMemberTable;
+	_emdash_org_invite_teams: OrgInviteTeamTable;
 }
 
 export interface Organization {

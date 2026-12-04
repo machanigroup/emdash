@@ -31,7 +31,19 @@ export const siteUpdateBody = z
 
 export const siteLogoBody = z.object({ mediaId: z.string().min(1).max(100).nullable() });
 
-export const orgMemberAddBody = z.object({ email: z.email(), role });
+const teamId = z.string().min(1).max(100);
+
+export const orgMemberAddBody = z.object({
+	email: z.email(),
+	role,
+	teamIds: z.array(teamId).max(50).optional(),
+});
+
+export const teamCreateBody = z.object({ name, slug });
+
+export const teamUpdateBody = z
+	.object({ name: name.optional(), slug: slug.optional() })
+	.refine((body) => body.name !== undefined || body.slug !== undefined, "Nothing to update");
 
 export const orgMemberUpdateBody = z.object({ role });
 

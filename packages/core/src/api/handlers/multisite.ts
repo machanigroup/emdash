@@ -62,6 +62,17 @@ import {
 	type SiteDetail,
 	updateSite,
 } from "../../multisite/repository.js";
+import {
+	addTeamMember,
+	createTeam,
+	deleteTeam,
+	getTeam,
+	listOrgTeams,
+	removeTeamMember,
+	requireOrgTeams,
+	type Team,
+	updateTeam,
+} from "../../multisite/teams.js";
 import type { ControlPlaneDatabase } from "../../multisite/types.js";
 import {
 	composeInviteEmail,
@@ -182,6 +193,10 @@ function fromError(error: unknown, fallback: string): Failure {
 				return fail("NOT_FOUND", error.message);
 			case "NOT_A_MEMBER":
 				return fail("NOT_A_MEMBER", error.message, 400);
+			case "SLUG_TAKEN":
+				return fail("SLUG_TAKEN", error.message, 409);
+			case "UNKNOWN_TEAM":
+				return fail("VALIDATION_ERROR", error.message, 400);
 			case "INVALID_DATABASE":
 				return fail("VALIDATION_ERROR", error.message);
 			default:
@@ -409,6 +424,8 @@ export interface OrgDetail {
 		siteRoles: Array<{ siteId: string; role: RoleLevel }>;
 	}>;
 	invites: OrgInvite[];
+	/** The organization's teams, ordered by name. */
+	teams: Team[];
 	/** Whether adding members sends them an invitation email: an email provider is active and the viewer manages members. */
 	inviteEmail: boolean;
 }
@@ -428,10 +445,11 @@ export async function handleGetOrg(
 		const canManageMembers =
 			isDeploymentAdmin(actor) ||
 			(viewerRole !== null && hasPermission({ role: viewerRole }, "orgs:members"));
-		const [sites, members, invites] = await Promise.all([
+		const [sites, members, invites, teams] = await Promise.all([
 			listOrgSites(ctx.controlPlane, orgId),
 			listOrgMembers(ctx.controlPlane, orgId),
 			canManageMembers ? listOrgInvites(ctx.controlPlane, orgId) : Promise.resolve([]),
+			listOrgTeams(ctx.controlPlane, orgId),
 		]);
 		const accounts =
 			members.length > 0
@@ -478,6 +496,7 @@ export async function handleGetOrg(
 					name: byId.get(member.userId)?.name ?? null,
 				})),
 				invites,
+				teams,
 				inviteEmail: canManageMembers && Boolean(await ctx.mail?.sender()),
 			},
 		};
@@ -829,16 +848,20 @@ export interface AddMemberResult {
 /**
  * Adds a member by email, or invites the email when no account uses it yet.
  * With an email provider active, the person gets an invitation email.
+ * `teamIds` puts the person in those teams of the organization, straight
+ * away or when they accept the invitation.
  */
 export async function handleAddMember(
 	ctx: MultiSiteHandlerContext,
 	actor: MultiSiteActor,
 	orgId: string,
-	input: { email: string; role: number },
+	input: { email: string; role: number; teamIds?: string[] },
 ): Promise<ApiResult<AddMemberResult>> {
 	try {
 		const denied = await checkOrgPermission(ctx, actor, orgId, "orgs:members");
 		if (denied) return denied;
+		const teamIds = await requireOrgTeams(ctx.controlPlane, orgId, input.teamIds ?? []);
+		const teamDetails = teamIds.length > 0 ? { teamIds } : {};
 		const throttled = await emailThrottled(ctx, orgId);
 		if (throttled) return throttled;
 		const org = await getOrganization(ctx.controlPlane, orgId);
@@ -856,12 +879,13 @@ export async function handleAddMember(
 				email,
 				role,
 				invitedBy: actor.id,
+				teamIds,
 			});
 			await audit(ctx, actor, {
 				action: "org_invite_create",
 				resourceType: "organization",
 				resourceId: orgId,
-				details: { email, role, expiresAt },
+				details: { email, role, expiresAt, ...teamDetails },
 			});
 			const inviteUrl = ctx.inviteAccount ? await ctx.inviteAccount(email, actor.id) : null;
 			const emailDelivery = await deliverInviteEmail(ctx, actor, org, {
@@ -888,8 +912,20 @@ export async function handleAddMember(
 			action: "org_member_add",
 			resourceType: "organization",
 			resourceId: orgId,
-			details: { userId: account.id, email, role },
+			details: { userId: account.id, email, role, ...teamDetails },
 		});
+		for (const teamId of teamIds) {
+			// oxlint-disable-next-line no-await-in-loop -- a few teams, each with its own audit entry
+			if (await addTeamMember(ctx.controlPlane, teamId, account.id)) {
+				// oxlint-disable-next-line no-await-in-loop -- as above
+				await audit(ctx, actor, {
+					action: "team_member_add",
+					resourceType: "team",
+					resourceId: teamId,
+					details: { orgId, userId: account.id },
+				});
+			}
+		}
 		const emailDelivery = await deliverInviteEmail(ctx, actor, org, {
 			to: email,
 			url: adminLink(ctx),
@@ -1450,5 +1486,227 @@ export async function handleEndPersonSessions(
 		return { success: true, data: { revoked: adminHost + onSites } };
 	} catch (error) {
 		return fromError(error, "Failed to sign the person out");
+	}
+}
+
+export interface TeamList {
+	items: Team[];
+	/** Whether the viewer can create, change, and delete the organization's teams. */
+	canManage: boolean;
+}
+
+/** An organization's teams, for anyone in the organization and deployment Admins. */
+export async function handleListTeams(
+	ctx: MultiSiteHandlerContext,
+	actor: MultiSiteActor,
+	orgId: string,
+): Promise<ApiResult<TeamList>> {
+	try {
+		const denied = await checkOrgPermission(ctx, actor, orgId, "orgs:read");
+		if (denied) return denied;
+		const canManage = (await checkOrgPermission(ctx, actor, orgId, "orgs:members")) === null;
+		return {
+			success: true,
+			data: { items: await listOrgTeams(ctx.controlPlane, orgId), canManage },
+		};
+	} catch (error) {
+		return fromError(error, "Failed to list teams");
+	}
+}
+
+/** The team when it belongs to the organization, after checking that the actor manages its members. */
+async function managedTeam(
+	ctx: MultiSiteHandlerContext,
+	actor: MultiSiteActor,
+	orgId: string,
+	teamId: string,
+): Promise<Team | Failure> {
+	const denied = await checkOrgPermission(ctx, actor, orgId, "orgs:members");
+	if (denied) return denied;
+	const team = await getTeam(ctx.controlPlane, teamId);
+	if (!team || team.orgId !== orgId) return fail("NOT_FOUND", "Team not found");
+	return team;
+}
+
+function isFailure(value: Team | Failure): value is Failure {
+	return "success" in value;
+}
+
+export async function handleCreateTeam(
+	ctx: MultiSiteHandlerContext,
+	actor: MultiSiteActor,
+	orgId: string,
+	input: { name: string; slug: string },
+): Promise<ApiResult<Team>> {
+	try {
+		const denied = await checkOrgPermission(ctx, actor, orgId, "orgs:members");
+		if (denied) return denied;
+		const team = await createTeam(ctx.controlPlane, { orgId, ...input });
+		await audit(ctx, actor, {
+			action: "team_create",
+			resourceType: "team",
+			resourceId: team.id,
+			details: { orgId, name: team.name, slug: team.slug },
+		});
+		return { success: true, data: team };
+	} catch (error) {
+		return fromError(error, "Failed to create team");
+	}
+}
+
+/** Renames a team or changes its slug. */
+export async function handleUpdateTeam(
+	ctx: MultiSiteHandlerContext,
+	actor: MultiSiteActor,
+	orgId: string,
+	teamId: string,
+	input: { name?: string; slug?: string },
+): Promise<ApiResult<Team>> {
+	try {
+		const team = await managedTeam(ctx, actor, orgId, teamId);
+		if (isFailure(team)) return team;
+		await updateTeam(ctx.controlPlane, teamId, input);
+		const updated = await getTeam(ctx.controlPlane, teamId);
+		if (!updated) return fail("NOT_FOUND", "Team not found");
+		await audit(ctx, actor, {
+			action: "team_update",
+			resourceType: "team",
+			resourceId: teamId,
+			details: {
+				orgId,
+				from: { name: team.name, slug: team.slug },
+				to: { name: updated.name, slug: updated.slug },
+			},
+		});
+		return { success: true, data: updated };
+	} catch (error) {
+		return fromError(error, "Failed to update team");
+	}
+}
+
+/** Deletes a team. Its members stay in the organization. */
+export async function handleDeleteTeam(
+	ctx: MultiSiteHandlerContext,
+	actor: MultiSiteActor,
+	orgId: string,
+	teamId: string,
+): Promise<ApiResult<{ id: string }>> {
+	try {
+		const team = await managedTeam(ctx, actor, orgId, teamId);
+		if (isFailure(team)) return team;
+		await deleteTeam(ctx.controlPlane, teamId);
+		await audit(ctx, actor, {
+			action: "team_delete",
+			resourceType: "team",
+			resourceId: teamId,
+			details: { orgId, name: team.name, slug: team.slug, memberIds: team.memberIds },
+		});
+		return { success: true, data: { id: teamId } };
+	} catch (error) {
+		return fromError(error, "Failed to delete team");
+	}
+}
+
+/** Adds a member of the organization to one of its teams. */
+export async function handleAddTeamMember(
+	ctx: MultiSiteHandlerContext,
+	actor: MultiSiteActor,
+	orgId: string,
+	teamId: string,
+	userId: string,
+): Promise<ApiResult<{ userId: string; added: boolean }>> {
+	try {
+		const team = await managedTeam(ctx, actor, orgId, teamId);
+		if (isFailure(team)) return team;
+		const added = await addTeamMember(ctx.controlPlane, teamId, userId);
+		if (added) {
+			await audit(ctx, actor, {
+				action: "team_member_add",
+				resourceType: "team",
+				resourceId: teamId,
+				details: { orgId, userId },
+			});
+		}
+		return { success: true, data: { userId, added } };
+	} catch (error) {
+		return fromError(error, "Failed to add the team member");
+	}
+}
+
+/** Takes someone out of a team. They stay in the organization. */
+export async function handleRemoveTeamMember(
+	ctx: MultiSiteHandlerContext,
+	actor: MultiSiteActor,
+	orgId: string,
+	teamId: string,
+	userId: string,
+): Promise<ApiResult<{ userId: string; removed: boolean }>> {
+	try {
+		const team = await managedTeam(ctx, actor, orgId, teamId);
+		if (isFailure(team)) return team;
+		const removed = await removeTeamMember(ctx.controlPlane, teamId, userId);
+		if (removed) {
+			await audit(ctx, actor, {
+				action: "team_member_remove",
+				resourceType: "team",
+				resourceId: teamId,
+				details: { orgId, userId },
+			});
+		}
+		return { success: true, data: { userId, removed } };
+	} catch (error) {
+		return fromError(error, "Failed to remove the team member");
+	}
+}
+
+/** A team of the organization a site belongs to, with the people in it. */
+export interface SiteTeam {
+	id: string;
+	slug: string;
+	name: string;
+	members: Array<{ userId: string; name: string | null; email: string }>;
+}
+
+/**
+ * The teams of an organization with their members' names and emails, for
+ * features of its sites that pick a team, such as review approvals and
+ * @mentions. People whose accounts are disabled are left out.
+ */
+export async function handleListSiteTeams(
+	controlPlane: Kysely<ControlPlaneDatabase>,
+	accounts: Kysely<Database>,
+	orgId: string,
+): Promise<ApiResult<{ items: SiteTeam[] }>> {
+	try {
+		const teams = await listOrgTeams(controlPlane, orgId);
+		const ids = [...new Set(teams.flatMap((team) => team.memberIds))];
+		const people = new Map<string, { name: string | null; email: string }>();
+		for (const batch of chunked(ids, PEOPLE_BATCH)) {
+			// oxlint-disable-next-line no-await-in-loop -- a few batches of members
+			const rows = await accounts
+				.selectFrom("users")
+				.select(["id", "name", "email", "disabled"])
+				.where("id", "in", batch)
+				.execute();
+			for (const row of rows) {
+				if (row.disabled !== 1) people.set(row.id, { name: row.name, email: row.email });
+			}
+		}
+		return {
+			success: true,
+			data: {
+				items: teams.map((team) => ({
+					id: team.id,
+					slug: team.slug,
+					name: team.name,
+					members: team.memberIds.flatMap((userId) => {
+						const person = people.get(userId);
+						return person ? [{ userId, ...person }] : [];
+					}),
+				})),
+			},
+		};
+	} catch (error) {
+		return fromError(error, "Failed to list teams");
 	}
 }

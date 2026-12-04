@@ -1295,7 +1295,8 @@ export function injectMcpRoute(injectRoute: InjectRoute): void {
 
 /**
  * Injects the organization and site management routes of a multi-site
- * deployment. They answer on the shared admin host only.
+ * deployment, which answer on the shared admin host only, and the team list
+ * of the site a request runs as.
  */
 export function injectMultiSiteRoutes(injectRoute: InjectRoute): void {
 	const routes: Array<[pattern: string, entrypoint: string]> = [
@@ -1357,6 +1358,16 @@ export function injectMultiSiteRoutes(injectRoute: InjectRoute): void {
 			"/_emdash/api/multisite/orgs/[orgId]/invite-email",
 			"api/multisite/orgs/[orgId]/invite-email.ts",
 		],
+		["/_emdash/api/multisite/orgs/[orgId]/teams", "api/multisite/orgs/[orgId]/teams/index.ts"],
+		[
+			"/_emdash/api/multisite/orgs/[orgId]/teams/[teamId]",
+			"api/multisite/orgs/[orgId]/teams/[teamId]/index.ts",
+		],
+		[
+			"/_emdash/api/multisite/orgs/[orgId]/teams/[teamId]/members/[userId]",
+			"api/multisite/orgs/[orgId]/teams/[teamId]/members/[userId].ts",
+		],
+		["/_emdash/api/teams", "api/teams.ts"],
 		["/_emdash/api/multisite/people", "api/multisite/people/index.ts"],
 		[
 			"/_emdash/api/multisite/people/[userId]/sessions",

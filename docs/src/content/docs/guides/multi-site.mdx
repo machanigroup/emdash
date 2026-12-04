@@ -70,6 +70,14 @@ Point the admin hostname and every site hostname at the deployment.
 
 </Steps>
 
+## Teams
+
+A team groups some of an organization's members, such as Marketing, Legal or Brand. Under **Teams** on the organization's page, its Admins and deployment Admins select **Create team**, give it a name and a slug (unique in the organization), and use **Members** to add or remove people. Only members of the organization can be in its teams, and a person can be in several. Deleting a team keeps its members in the organization; removing someone from the organization takes them out of its teams.
+
+**Add member** lists the organization's teams. Someone who already has an account joins the chosen teams at once; someone invited joins them when they accept, and **Pending invitations** shows which teams each invitation joins.
+
+Every change is written to the audit log of the admin host. On a site, `GET /_emdash/api/teams` lists the teams of the site's organization with their members, for anyone who can read drafts there.
+
 ## Work across sites
 
 The site switcher in the admin header lists every site you can reach. Switching reloads the admin on that site, with the role you hold there.

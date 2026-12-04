@@ -482,6 +482,7 @@ export {
 	type OrganizationMember,
 	type OrganizationSite,
 	type OrganizationSummary,
+	type OrganizationTeam,
 	type PeoplePage,
 	type PersonSummary,
 	type ResendInviteResult,
@@ -489,10 +490,13 @@ export {
 	type SwitcherSite,
 	type UpdateSiteInput,
 	addMember,
+	addTeamMember,
 	cancelInvite,
 	createOrganization,
 	createSite,
 	createSiteSignInLink,
+	createTeam,
+	deleteTeam,
 	endPersonSessions,
 	fetchConnectedApplications,
 	fetchInviteEmailPreview,
@@ -503,6 +507,7 @@ export {
 	fetchSwitcherSites,
 	importSiteAccounts,
 	removeMember,
+	removeTeamMember,
 	renameOrganization,
 	resendInvite,
 	revokeConnectedApplication,
@@ -511,6 +516,7 @@ export {
 	switchToSite,
 	updateMemberRole,
 	updateSite,
+	updateTeam,
 } from "./multisite.js";
 export { type UserSession, fetchSessions, revokeOtherSessions, revokeSession } from "./sessions.js";
 

@@ -319,6 +319,12 @@ export function createSiteRouter(
 const ROUTER_KEY = Symbol.for("emdash:multi-site-router");
 const store = globalThis as Record<symbol, unknown>;
 
+/** The deployment's site router when a request has already created it; undefined on a single-site deployment. */
+export function existingSiteRouter(): SiteRouter | undefined {
+	// eslint-disable-next-line typescript/no-unsafe-type-assertion -- private globalThis symbol slot, written only below
+	return store[ROUTER_KEY] as SiteRouter | undefined;
+}
+
 /** The deployment's site router, created on first use and shared by every request in the worker. */
 export function getSiteRouter(
 	config: MultiSiteDeploymentConfig,
