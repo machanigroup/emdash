@@ -234,6 +234,31 @@ export function injectCoreRoutes(
 	});
 
 	injectRoute({
+		pattern: "/_emdash/api/content/[collection]/[id]/review",
+		entrypoint: resolveRoute("api/content/[collection]/[id]/review/index.ts"),
+	});
+
+	injectRoute({
+		pattern: "/_emdash/api/content/[collection]/[id]/review/submit",
+		entrypoint: resolveRoute("api/content/[collection]/[id]/review/submit.ts"),
+	});
+
+	injectRoute({
+		pattern: "/_emdash/api/content/[collection]/[id]/review/approve",
+		entrypoint: resolveRoute("api/content/[collection]/[id]/review/approve.ts"),
+	});
+
+	injectRoute({
+		pattern: "/_emdash/api/content/[collection]/[id]/review/request-changes",
+		entrypoint: resolveRoute("api/content/[collection]/[id]/review/request-changes.ts"),
+	});
+
+	injectRoute({
+		pattern: "/_emdash/api/reviews",
+		entrypoint: resolveRoute("api/reviews.ts"),
+	});
+
+	injectRoute({
 		pattern: "/_emdash/api/content/[collection]/[id]/threads",
 		entrypoint: resolveRoute("api/content/[collection]/[id]/threads/index.ts"),
 	});
@@ -561,6 +586,11 @@ export function injectCoreRoutes(
 	injectRoute({
 		pattern: "/_emdash/api/settings/email",
 		entrypoint: resolveRoute("api/settings/email.ts"),
+	});
+
+	injectRoute({
+		pattern: "/_emdash/api/settings/review",
+		entrypoint: resolveRoute("api/settings/review.ts"),
 	});
 
 	injectRoute({
@@ -1163,6 +1193,20 @@ export function injectCoreRoutes(
 		injectRoute({
 			pattern: "/robots.txt",
 			entrypoint: resolveRoute("robots.txt.ts"),
+		});
+	}
+
+	if (!options.srcDir || !hasUserDefinedPublicRoute(options.srcDir, "llms.txt")) {
+		injectRoute({
+			pattern: "/llms.txt",
+			entrypoint: resolveRoute("llms.txt.ts"),
+		});
+	}
+
+	if (!options.srcDir || !hasUserDefinedPublicRoute(options.srcDir, "llms-full.txt")) {
+		injectRoute({
+			pattern: "/llms-full.txt",
+			entrypoint: resolveRoute("llms-full.txt.ts"),
 		});
 	}
 

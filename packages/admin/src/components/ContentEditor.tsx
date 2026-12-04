@@ -478,6 +478,7 @@ import {
 	type BlockSidebarPanel,
 	type PortableTextEditorProps,
 } from "./PortableTextEditor";
+import { EntryReviewBar, reviewBlocksPublishing, useEntryReview } from "./review/EntryReviewBar.js";
 
 export interface FieldDescriptor {
 	id?: string;
@@ -2911,6 +2912,13 @@ export function ContentEditor({
 
 	const isPublished = status === "published";
 
+	const reviewEntry = React.useMemo(
+		() => (!isNew && item ? { collection, id: item.id, locale: entryLocale ?? undefined } : null),
+		[collection, isNew, item?.id, entryLocale],
+	);
+	const { data: review } = useEntryReview(reviewEntry, item?._rev);
+	const reviewBlocksPublish = reviewBlocksPublishing(review);
+
 	// Draft revision status (only meaningful when supportsDrafts is on)
 	const draftStatus = item ? getDraftStatus(item) : "unpublished";
 	const hasPendingChanges = draftStatus === "published_with_changes";
@@ -2945,6 +2953,7 @@ export function ContentEditor({
 		!isNew &&
 		!hasSchedule &&
 		Boolean(onSchedule) &&
+		!reviewBlocksPublish &&
 		(!isPublished || hasPendingChanges);
 	const publishingState = getContentPublishingState({
 		isLive,
@@ -3097,7 +3106,7 @@ export function ContentEditor({
 						hasPendingChanges={hasPendingChanges}
 						publishingState={publishingState}
 						publishingPending={publishingPending}
-						publishDisabled={hasSaveConflict || isViewing}
+						publishDisabled={hasSaveConflict || isViewing || reviewBlocksPublish}
 						liveViewUrl={liveViewUrl}
 						supportsPreview={supportsPreview}
 						isLoadingPreview={isLoadingPreview}
@@ -3148,6 +3157,16 @@ export function ContentEditor({
 					{settingsPanel.toggle && <SettingsPanelToggle {...settingsPanel.toggle} />}
 				</div>
 			</div>
+			{reviewEntry && review ? (
+				<EntryReviewBar
+					entry={reviewEntry}
+					review={review}
+					rev={item?._rev}
+					isDirty={isDirty}
+					disabled={readOnly || isViewing}
+					onShowThread={canComment ? openEditorialThread : undefined}
+				/>
+			) : null}
 			{saveError && (
 				<EditorSaveError
 					key={`${item?.id ?? "new"}:${item?.locale ?? entryLocale}:${saveError.token}`}

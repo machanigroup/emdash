@@ -38,6 +38,8 @@ const seoSettingsInput = z.object({
 	defaultOgImage: mediaReferenceInput.nullable().optional(),
 	robotsTxt: z.string().max(5000).optional(),
 	disallowAiTraining: z.boolean().optional(),
+	disallowAiSearch: z.boolean().optional(),
+	llmsTxt: z.string().max(20000).optional(),
 	googleVerification: z.string().max(100).optional(),
 	bingVerification: z.string().max(100).optional(),
 });
@@ -87,6 +89,8 @@ const seoSettingsResponse = z.object({
 	defaultOgImage: mediaReferenceResponse.optional(),
 	robotsTxt: z.string().max(5000).optional(),
 	disallowAiTraining: z.boolean().optional(),
+	disallowAiSearch: z.boolean().optional(),
+	llmsTxt: z.string().max(20000).optional(),
 	googleVerification: z.string().max(100).optional(),
 	bingVerification: z.string().max(100).optional(),
 });

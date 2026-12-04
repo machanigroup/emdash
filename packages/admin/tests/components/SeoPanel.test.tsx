@@ -97,6 +97,7 @@ describe("SeoPanel", () => {
 						image: "https://example.com/og.jpg",
 						canonical: null,
 						noIndex: false,
+						noSitemap: false,
 					}}
 					onChange={() => {}}
 				/>
@@ -141,6 +142,7 @@ describe("SeoPanel", () => {
 			description: null,
 			canonical: null,
 			noIndex: false,
+			noSitemap: false,
 		});
 	});
 
@@ -157,7 +159,7 @@ describe("SeoPanel", () => {
 			</QueryWrapper>,
 		);
 
-		await userEvent.click(screen.getByRole("switch"));
+		await userEvent.click(screen.getByRole("switch", { name: "Hide from search engines" }));
 
 		await vi.waitFor(() => {
 			expect(onChange).toHaveBeenCalledWith({
@@ -165,8 +167,45 @@ describe("SeoPanel", () => {
 				description: null,
 				canonical: null,
 				noIndex: true,
+				noSitemap: false,
 			});
 		});
+		await expect.element(screen.getByRole("switch", { name: "Include in sitemap" })).toBeDisabled();
+		await expect
+			.element(screen.getByRole("switch", { name: "Include in sitemap" }))
+			.not.toBeChecked();
+	});
+
+	it("saves sitemap changes immediately, separately from noindex", async () => {
+		const onChange = vi.fn();
+
+		const screen = await render(
+			<QueryWrapper>
+				<SeoPanel
+					contentKey="post-1"
+					seo={{ title: "", description: null, image: null, canonical: null, noIndex: false }}
+					onChange={onChange}
+				/>
+			</QueryWrapper>,
+		);
+
+		const sitemap = screen.getByRole("switch", { name: "Include in sitemap" });
+		await expect.element(sitemap).toBeChecked();
+		await userEvent.click(sitemap);
+
+		await vi.waitFor(() => {
+			expect(onChange).toHaveBeenCalledWith({
+				title: null,
+				description: null,
+				canonical: null,
+				noIndex: false,
+				noSitemap: true,
+			});
+		});
+		await expect.element(sitemap).not.toBeChecked();
+		await expect
+			.element(screen.getByRole("switch", { name: "Hide from search engines" }))
+			.not.toBeChecked();
 	});
 
 	it("does not overwrite newer local text when stale props arrive", async () => {
@@ -177,6 +216,7 @@ describe("SeoPanel", () => {
 				image: null,
 				canonical: null,
 				noIndex: false,
+				noSitemap: false,
 			});
 
 			return (
@@ -191,6 +231,7 @@ describe("SeoPanel", () => {
 								image: null,
 								canonical: null,
 								noIndex: false,
+								noSitemap: false,
 							})
 						}
 					>
@@ -229,6 +270,7 @@ describe("SeoPanel", () => {
 				image: null,
 				canonical: null,
 				noIndex: false,
+				noSitemap: false,
 			});
 
 			return (
@@ -244,6 +286,7 @@ describe("SeoPanel", () => {
 								image: null,
 								canonical: null,
 								noIndex: false,
+								noSitemap: false,
 							});
 						}}
 					>
@@ -269,6 +312,7 @@ describe("SeoPanel", () => {
 			description: null,
 			canonical: null,
 			noIndex: false,
+			noSitemap: false,
 		});
 		expect((titleInput.element() as HTMLInputElement).value).toBe("Second post");
 
@@ -313,6 +357,7 @@ describe("SeoPanel", () => {
 			description: null,
 			canonical: null,
 			noIndex: false,
+			noSitemap: false,
 		};
 		expect(onChange).toHaveBeenCalledWith(expectedSeo);
 
@@ -466,6 +511,7 @@ describe("SeoPanel text bridge", () => {
 				description: null,
 				canonical: null,
 				noIndex: false,
+				noSitemap: false,
 			}),
 		);
 
@@ -476,6 +522,7 @@ describe("SeoPanel text bridge", () => {
 			description: null,
 			canonical: null,
 			noIndex: false,
+			noSitemap: false,
 		});
 		expect(bridge.setText).toBeNull();
 	});
@@ -519,6 +566,7 @@ describe("SeoPanel text bridge", () => {
 			description: null,
 			canonical: null,
 			noIndex: false,
+			noSitemap: false,
 		});
 	});
 
@@ -576,10 +624,19 @@ describe("SeoPanel text bridge", () => {
 				description: null,
 				canonical: null,
 				noIndex: false,
+				noSitemap: false,
 			}),
 		);
 		expect(savesToFirst.mock.calls).toEqual([
-			[{ title: "Unsaved first", description: null, canonical: null, noIndex: false }],
+			[
+				{
+					title: "Unsaved first",
+					description: null,
+					canonical: null,
+					noIndex: false,
+					noSitemap: false,
+				},
+			],
 		]);
 		expect(entries["post-1"].bridge.text.title).toBe("Unsaved first");
 	});

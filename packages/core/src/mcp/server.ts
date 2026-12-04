@@ -217,6 +217,18 @@ const settingsSeoSchema = z.object({
 			"Add robots.txt rules asking AI crawlers not to use the site for training. " +
 				"Changes are rejected when the site serves its own src/pages/robots.txt.",
 		),
+	disallowAiSearch: z
+		.boolean()
+		.optional()
+		.describe(
+			"Add robots.txt rules asking AI search and assistant crawlers not to fetch the site. " +
+				"Changes are rejected when the site serves its own src/pages/robots.txt.",
+		),
+	llmsTxt: z
+		.string()
+		.max(20000)
+		.optional()
+		.describe("Custom llms.txt body. Leave unset to generate one from the entries in the sitemap."),
 	googleVerification: z
 		.string()
 		.max(100)
@@ -3921,18 +3933,22 @@ export function createMcpServer(
 				if (
 					ec.config.robotsTxtOverridden &&
 					seo &&
-					(Boolean(seo.robotsTxt) || seo.disallowAiTraining === true)
+					(Boolean(seo.robotsTxt) ||
+						seo.disallowAiTraining === true ||
+						seo.disallowAiSearch === true)
 				) {
 					const { getSiteSettingWithDb } = await import("../settings/index.js");
 					const stored = await getSiteSettingWithDb("seo", ec.db);
 					const changesRobotsTxt = Boolean(seo.robotsTxt) && seo.robotsTxt !== stored?.robotsTxt;
 					const enablesAiRule =
-						seo.disallowAiTraining === true && stored?.disallowAiTraining !== true;
+						(seo.disallowAiTraining === true && stored?.disallowAiTraining !== true) ||
+						(seo.disallowAiSearch === true && stored?.disallowAiSearch !== true);
 					if (changesRobotsTxt || enablesAiRule) {
 						return respondError(
 							"ROBOTS_TXT_OVERRIDDEN",
-							"This site serves its own src/pages/robots.txt, so seo.robotsTxt and " +
-								"seo.disallowAiTraining would have no effect. Edit that file instead.",
+							"This site serves its own src/pages/robots.txt, so seo.robotsTxt, " +
+								"seo.disallowAiTraining and seo.disallowAiSearch would have no effect. " +
+								"Edit that file instead.",
 						);
 					}
 				}

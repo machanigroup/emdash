@@ -622,6 +622,13 @@ export type {
 
 // SEO
 export { getSeoMeta, getContentSeo, getHreflangAlternates } from "./seo/index.js";
+export {
+	buildRobotsTxt,
+	buildAiCrawlerRules,
+	AI_SEARCH_CRAWLERS,
+	AI_TRAINING_CRAWLERS,
+} from "./seo/robots.js";
+export type { RobotsTxtOptions } from "./seo/robots.js";
 export type { SeoMeta, SeoMetaOptions, HreflangAlternate, HreflangOptions } from "./seo/index.js";
 
 // Public page contribution types

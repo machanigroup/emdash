@@ -77,6 +77,37 @@ describeEachDialect("Loader SEO hydration (#1270)", (dialect) => {
 		expect(seo.title).toBe("SEO Title");
 	});
 
+	it("adds data.seo to collection lists that ask for it", async () => {
+		const listed = await createPublishedPost("Listed Post");
+		const unlisted = await createPublishedPost("Unlisted Post");
+		await seoRepo.upsert("post", unlisted.id, { noSitemap: true, title: "Panel title" });
+
+		const loader = emdashLoader();
+		const list = (seo?: boolean) =>
+			runWithContext({ db: ctx.db }, () =>
+				loader.loadCollection!({ filter: { type: "post", ...(seo && { seo }) } }),
+			);
+		const entries = (result: unknown) =>
+			(result as { entries: { data: Record<string, unknown> }[] }).entries;
+
+		const withSeo = entries(await list(true));
+		const byId = new Map(withSeo.map((e) => [e.data.id, e.data]));
+		expect(byId.get(listed.id)?.seo).toBeUndefined();
+		expect(byId.get(unlisted.id)?.seo).toMatchObject({
+			noSitemap: true,
+			noIndex: false,
+			title: "Panel title",
+		});
+		expect(
+			withSeo.filter((e) => getSeoMeta({ data: e.data }).sitemap).map((e) => e.data.id),
+		).toEqual([listed.id]);
+		expect(byId.get(unlisted.id)?._emdash_seo_no_sitemap).toBeUndefined();
+
+		for (const entry of entries(await list())) {
+			expect(entry.data.seo).toBeUndefined();
+		}
+	});
+
 	it("does not attach data.seo when no SEO row exists", async () => {
 		const post = await createPublishedPost("Plain Post");
 

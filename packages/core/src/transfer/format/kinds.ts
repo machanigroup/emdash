@@ -413,6 +413,7 @@ export const seoRecordSchema = z.strictObject({
 	seoImage: longText.optional(),
 	seoCanonical: longText.optional(),
 	seoNoIndex: z.boolean(),
+	seoNoSitemap: z.boolean().default(false),
 	createdAt: timestamp,
 	updatedAt: timestamp,
 });

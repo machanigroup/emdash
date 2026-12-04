@@ -116,6 +116,30 @@ describe("robots.txt route", () => {
 		expect(body.trimEnd().endsWith("Sitemap: https://example.com/sitemap.xml")).toBe(true);
 	});
 
+	it("blocks AI search and assistant crawlers but not training crawlers or search engines", async () => {
+		await setSiteSettings({ seo: { disallowAiSearch: true } }, db);
+		const body = await robots(db);
+
+		expect(isAllowed(body, "Googlebot", "/blog")).toBe(true);
+		expect(isAllowed(body, "OAI-SearchBot", "/blog")).toBe(false);
+		expect(isAllowed(body, "ChatGPT-User", "/blog")).toBe(false);
+		expect(isAllowed(body, "PerplexityBot", "/blog")).toBe(false);
+		expect(isAllowed(body, "GPTBot", "/blog")).toBe(true);
+		expect(body).toContain("Content-Signal: search=yes, ai-input=no");
+		expect(body.trimEnd().endsWith("Sitemap: https://example.com/sitemap.xml")).toBe(true);
+	});
+
+	it("combines the AI training and AI search rules in one block", async () => {
+		await setSiteSettings({ seo: { disallowAiTraining: true, disallowAiSearch: true } }, db);
+		const body = await robots(db);
+
+		expect(isAllowed(body, "Googlebot", "/blog")).toBe(true);
+		expect(isAllowed(body, "GPTBot", "/blog")).toBe(false);
+		expect(isAllowed(body, "Claude-User", "/blog")).toBe(false);
+		expect(body).toContain("Content-Signal: search=yes, ai-input=no, ai-train=no");
+		expect(body.match(/^User-agent: \*$/gm)).toHaveLength(2);
+	});
+
 	it("keeps a custom robots.txt's rules for search engines when appending the AI rules", async () => {
 		await setSiteSettings(
 			{ seo: { robotsTxt: "User-agent: *\nDisallow: /private/\n", disallowAiTraining: true } },

@@ -491,6 +491,7 @@ export interface SeoTable {
 	seo_image: string | null;
 	seo_canonical: string | null;
 	seo_no_index: number; // 0 or 1
+	seo_no_sitemap: Generated<number>; // 0 or 1
 	created_at: Generated<string>;
 	updated_at: Generated<string>;
 }
@@ -849,6 +850,8 @@ export interface Database {
 	_emdash_room_updates: RoomUpdateTable;
 	_emdash_editorial_threads: EditorialThreadTable;
 	_emdash_editorial_comments: EditorialCommentTable;
+	_emdash_review_requests: ReviewRequestTable;
+	_emdash_review_approvals: ReviewApprovalTable;
 	_emdash_notifications: NotificationTable;
 	_emdash_transfer_operations: TransferOperationTable;
 	_emdash_transfer_identity_map: TransferIdentityMapTable;
@@ -1072,6 +1075,26 @@ export interface RateLimitTable {
 }
 
 // Editorial comments
+
+export interface ReviewRequestTable {
+	collection: string;
+	entry_id: string; // per-locale row ID in the ec_* table
+	state: string; // 'in_review' | 'changes_requested'
+	revision_key: string; // the draft that was submitted
+	submitted_by: string | null;
+	submitted_at: string; // ISO 8601
+	thread_id: string | null; // editorial thread holding the latest "request changes" reason
+	updated_at: string; // ISO 8601
+}
+
+export interface ReviewApprovalTable {
+	id: string;
+	collection: string;
+	entry_id: string;
+	revision_key: string; // the draft that was approved
+	approver_id: string;
+	created_at: string; // ISO 8601
+}
 
 export interface EditorialThreadTable {
 	id: string;

@@ -21,6 +21,7 @@ import { formatAdminVersion } from "../lib/admin-version.js";
 import { useAdminLayout } from "../lib/api/admin-layout.js";
 import { fetchCommentCounts } from "../lib/api/comments";
 import { useCurrentUser } from "../lib/api/current-user";
+import { fetchReviewQueue, REVIEW_QUEUE_QUERY_KEY } from "../lib/api/review.js";
 import { useLandingPage, type LandingPageLink } from "../lib/landing-page.js";
 import { hasAdminPermission, PERMISSION_MIN_ROLE } from "../lib/permissions.js";
 import { resolvePluginPagePath, usePluginAdmins, type PluginAdmins } from "../lib/plugin-context";
@@ -455,6 +456,8 @@ export interface NavBuildInput {
 	/** The current URL's `?locale=`, carried by taxonomy links but not by their IDs. */
 	routeLocale?: string;
 	commentBadge?: number;
+	/** Entries waiting for the user's review; the link shows only while the site requires approvals. */
+	reviewQueue?: { count: number } | null;
 	landingPage?: LandingPageLink | null;
 }
 
@@ -490,6 +493,16 @@ export function buildNavGroups(input: NavBuildInput): NavGroup[] {
 			navId: "calendar",
 		},
 	];
+	if (input.reviewQueue) {
+		topItems.push({
+			to: "/reviews",
+			label: translate(msg`Needs my review`),
+			icon: ADMIN_NAV_ICONS.review,
+			minRole: PERMISSION_MIN_ROLE["content:read_drafts"],
+			navId: "reviews",
+			badge: input.reviewQueue.count,
+		});
+	}
 
 	const collections = visibleCollectionEntries(manifest.collections);
 	const contentItems: NavItem[] = [];
@@ -743,6 +756,20 @@ export function SidebarNav({ manifest }: SidebarNavProps) {
 			!manifest.admin?.hiddenNavItems?.includes("comments"),
 	});
 	const commentBadge = commentCounts?.pending;
+	const { data: reviewQueueData } = useQuery({
+		queryKey: REVIEW_QUEUE_QUERY_KEY,
+		queryFn: fetchReviewQueue,
+		staleTime: 60 * 1000,
+		retry: false,
+		enabled: hasAdminPermission({ role }, "content:read_drafts"),
+	});
+	const reviewQueue = React.useMemo(
+		() =>
+			reviewQueueData && reviewQueueData.required > 0
+				? { count: reviewQueueData.items.length }
+				: null,
+		[reviewQueueData],
+	);
 	const landingPage = useLandingPage(manifest, routeLocale);
 
 	const groups = React.useMemo(
@@ -756,6 +783,7 @@ export function SidebarNav({ manifest }: SidebarNavProps) {
 					translate,
 					routeLocale,
 					commentBadge,
+					reviewQueue,
 					landingPage,
 				}),
 				layout.nav,
@@ -768,6 +796,7 @@ export function SidebarNav({ manifest }: SidebarNavProps) {
 			translate,
 			routeLocale,
 			commentBadge,
+			reviewQueue,
 			landingPage,
 			layout.nav,
 		],

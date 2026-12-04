@@ -845,6 +845,7 @@ export function goldenRecords(
 		seoImage: placeholder(ids.heroMedia),
 		seoCanonical: "/blog/hello-world",
 		seoNoIndex: false,
+		seoNoSitemap: false,
 		createdAt: T1,
 		updatedAt: T1,
 	});

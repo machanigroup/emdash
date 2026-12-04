@@ -374,6 +374,8 @@ export interface ContentItemSeo {
 	image: string | null;
 	canonical: string | null;
 	noIndex: boolean;
+	/** Left out of the sitemap while staying indexable. */
+	noSitemap: boolean;
 }
 
 /**
@@ -388,6 +390,7 @@ export interface ContentItemSeoInput {
 	image?: string | null;
 	canonical?: string | null;
 	noIndex?: boolean;
+	noSitemap?: boolean;
 }
 
 /**

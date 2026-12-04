@@ -84,7 +84,8 @@ export function buildEditorialNotificationEmail(data: EditorialNotificationEmail
 	return { to: data.to, subject, text, html };
 }
 
-async function entryTitle(db: Kysely<Database>, collection: string, entryId: string) {
+/** The entry's title as its draft shows it, falling back to its slug. */
+export async function entryTitle(db: Kysely<Database>, collection: string, entryId: string) {
 	const collectionRow = await db
 		.selectFrom("_emdash_collections")
 		.select(["title_field", "label_singular"])

@@ -16,6 +16,7 @@ import {
 	SidebarSimple,
 	UploadSimple,
 	Plugs,
+	SealCheck,
 } from "@phosphor-icons/react";
 import { useQuery } from "@tanstack/react-query";
 import * as React from "react";
@@ -74,6 +75,12 @@ export function Settings() {
 							icon={<MagnifyingGlass className="h-5 w-5" />}
 							title={t`SEO`}
 							description={t`Search engine optimization and verification`}
+						/>
+						<SettingsNavRow
+							to="/settings/review"
+							icon={<SealCheck className="h-5 w-5" />}
+							title={t`Reviews`}
+							description={t`Approvals needed before publishing, and who can approve`}
 						/>
 					</SettingsSection>
 				) : null}

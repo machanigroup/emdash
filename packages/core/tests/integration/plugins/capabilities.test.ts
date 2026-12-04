@@ -827,6 +827,7 @@ describe("Capability Enforcement Integration (v2)", () => {
 					image: null,
 					canonical: null,
 					noIndex: false,
+					noSitemap: false,
 				});
 			});
 
@@ -865,6 +866,7 @@ describe("Capability Enforcement Integration (v2)", () => {
 					image: null,
 					canonical: "https://example.com/canonical",
 					noIndex: false,
+					noSitemap: false,
 				});
 
 				// Verify it persisted via a subsequent read

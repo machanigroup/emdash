@@ -81,6 +81,7 @@ import { CommentRepository } from "./database/repositories/comment.js";
 import type { CommentStatus } from "./database/repositories/comment.js";
 import { ContentRepository } from "./database/repositories/content.js";
 import { MediaRepository } from "./database/repositories/media.js";
+import { ReviewRepository } from "./database/repositories/review.js";
 import {
 	RevisionRepository,
 	type Revision,
@@ -164,6 +165,7 @@ import type {
 	VersionedContentItem,
 } from "./plugins/types.js";
 import { normalizePluginCapabilities, warnDeprecatedPluginCapabilities } from "./plugins/types.js";
+import { checkReviewGate } from "./review/state.js";
 import { recordSchedulerHeartbeatSafely } from "./scheduler-health.js";
 import { inferBlockTypes } from "./schema/block-values.js";
 import { primeRegisteredCollections } from "./schema/collection-slugs-cache.js";
@@ -364,7 +366,11 @@ const ARRAY_FIELD_TYPES = new Set<string>(["portableText", "multiSelect", "repea
 const MAX_DRAFT_STAGE_ATTEMPTS = 32;
 const PLUGIN_INVOCATION_RELEASE_GRACE_MS = 60_000;
 /** Publish errors a scheduled retry cannot clear: the entry has to change first. */
-const SCHEDULED_REFUSAL_CODES: ReadonlySet<string> = new Set(["VALIDATION_ERROR", "SLUG_CONFLICT"]);
+const SCHEDULED_REFUSAL_CODES: ReadonlySet<string> = new Set([
+	"VALIDATION_ERROR",
+	"SLUG_CONFLICT",
+	ErrorCode.REVIEW_REQUIRED,
+]);
 
 type ContentPolicyHookName =
 	| "content:beforePublish"
@@ -4780,6 +4786,7 @@ export class EmDashRuntime {
 				image?: string | null;
 				canonical?: string | null;
 				noIndex?: boolean;
+				noSitemap?: boolean;
 			};
 			taxonomies?: Record<string, string[]>;
 			references?: Record<string, string[]>;
@@ -5944,6 +5951,13 @@ export class EmDashRuntime {
 			}
 			return { success: false as const, error: policy.error };
 		}
+		const review = await checkReviewGate(this.db, collection, id);
+		if (review.refusal) {
+			if (options.origin?.source === "scheduler") {
+				await this.unscheduleRefusedPublish(collection, id, policy.revision, review.refusal);
+			}
+			return { success: false as const, error: review.refusal };
+		}
 		const policyRejectionRevision = await this.getScheduledPolicyRejectionRevision(collection, id);
 		const {
 			actor: _actor,
@@ -5965,6 +5979,7 @@ export class EmDashRuntime {
 				policyRejectionRevision,
 			);
 			const { item } = result.data;
+			if (review.required > 0) await this.closeReviewCycle(collection, item.id, review, options);
 			await this.refreshContentUsageAfterSuccessfulWrite(collection, [
 				item.id,
 				...(await this.findSyncedSiblingsForUsageRefresh(
@@ -5989,6 +6004,34 @@ export class EmDashRuntime {
 		}
 
 		return result;
+	}
+
+	/** Ends a published entry's review cycle and records who approved what went live. */
+	private async closeReviewCycle(
+		collection: string,
+		id: string,
+		review: { required: number; approverIds: string[] },
+		options: PublishOptions,
+	): Promise<void> {
+		try {
+			await new ReviewRepository(this.db).deleteForEntry(collection, id);
+			await new AuditRepository(this.db).log({
+				actorId: options.actor?.id,
+				action: "publish",
+				resourceType: "content",
+				resourceId: `${collection}/${id}`,
+				details: {
+					collection,
+					entryId: id,
+					requiredApprovals: review.required,
+					approvedBy: review.approverIds,
+					source: options.origin?.source ?? "api",
+				},
+				status: "success",
+			});
+		} catch (error) {
+			console.error(`[review] Failed to close the review cycle of ${collection}/${id}:`, error);
+		}
 	}
 
 	async handleContentUnpublish(
@@ -6063,6 +6106,8 @@ export class EmDashRuntime {
 			scheduledAt,
 		);
 		if (!policy.allowed) return { success: false as const, error: policy.error };
+		const review = await checkReviewGate(this.db, collection, id);
+		if (review.refusal) return { success: false as const, error: review.refusal };
 		const policyRejectionRevision = await this.getScheduledPolicyRejectionRevision(collection, id);
 		const result = await handleContentSchedule(
 			this.db,

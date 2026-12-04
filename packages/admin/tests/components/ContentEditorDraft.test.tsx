@@ -505,6 +505,7 @@ describe("trusted panel draft access", () => {
 			description: null,
 			canonical: null,
 			noIndex: false,
+			noSitemap: false,
 		});
 		await expect
 			.element(screen.getByRole("button", { name: "Save", exact: true }))
@@ -583,6 +584,7 @@ describe("trusted panel draft access", () => {
 			description: null,
 			canonical: null,
 			noIndex: true,
+			noSitemap: false,
 		});
 	});
 
