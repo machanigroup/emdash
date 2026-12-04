@@ -88,7 +88,12 @@ function RollbackCell({
 	if (!available || !revisionId) {
 		return (
 			<span className="flex flex-col items-start gap-0.5">
-				<Button variant="secondary" size="sm" disabled aria-describedby={`${entry.key}-${place}-reason`}>
+				<Button
+					variant="secondary"
+					size="sm"
+					disabled
+					aria-describedby={`${entry.key}-${place}-reason`}
+				>
 					{label}
 				</Button>
 				<span id={`${entry.key}-${place}-reason`} className="text-xs text-kumo-subtle">
@@ -205,7 +210,9 @@ export function AuditHistoryTable({
 								<span className="tabular-nums">{when(entry)}</span>
 								<span>{who(entry)}</span>
 								<span>{actionLabel(entry)}</span>
-								{onRollBack ? <RollbackCell entry={entry} onRollBack={onRollBack} place="meta" /> : null}
+								{onRollBack ? (
+									<RollbackCell entry={entry} onRollBack={onRollBack} place="meta" />
+								) : null}
 							</RowMeta>
 						</td>
 						{onRollBack ? (
@@ -301,80 +308,80 @@ export function AuditHistoryPage() {
 
 			<div className="@container">
 				<div className="grid grid-cols-1 gap-3 @lg:grid-cols-2 @3xl:grid-cols-4">
-				<Select
-					className="w-full min-w-0"
-					label={t`Organization`}
-					value={orgId}
-					items={orgItems}
-					onValueChange={(value) => {
-						setOrgId(value === null ? ANY : String(value));
-						setSiteId(ANY);
-					}}
-				>
-					{Object.entries(orgItems).map(([value, label]) => (
-						<Select.Option key={value} value={value}>
-							{label}
-						</Select.Option>
-					))}
-				</Select>
-				<Select
-					className="w-full min-w-0"
-					label={t`Site`}
-					value={siteId}
-					items={siteItems}
-					onValueChange={(value) => setSiteId(value === null ? ANY : String(value))}
-				>
-					{Object.entries(siteItems).map(([value, label]) => (
-						<Select.Option key={value} value={value}>
-							{label}
-						</Select.Option>
-					))}
-				</Select>
-				<Select
-					className="w-full min-w-0"
-					label={t`User`}
-					value={userId}
-					items={userItems}
-					onValueChange={(value) => setUserId(value === null ? ANY : String(value))}
-				>
-					{Object.entries(userItems).map(([value, label]) => (
-						<Select.Option key={value} value={value}>
-							{label}
-						</Select.Option>
-					))}
-				</Select>
-				<Select
-					className="w-full min-w-0"
-					label={t`Action`}
-					value={action}
-					items={actionItems}
-					onValueChange={(value) => setAction(value === null ? ANY : String(value))}
-				>
-					{Object.entries(actionItems).map(([value, label]) => (
-						<Select.Option key={value} value={value}>
-							{label}
-						</Select.Option>
-					))}
-				</Select>
-				<Input
-					dir="ltr"
-					label={t`Collection`}
-					placeholder={t`For example, posts`}
-					value={collection}
-					onChange={(event) => setCollection(event.target.value)}
-				/>
-				<Input
-					type="date"
-					label={t`From`}
-					value={from}
-					onChange={(event) => setFrom(event.target.value)}
-				/>
-				<Input
-					type="date"
-					label={t`To`}
-					value={to}
-					onChange={(event) => setTo(event.target.value)}
-				/>
+					<Select
+						className="w-full min-w-0"
+						label={t`Organization`}
+						value={orgId}
+						items={orgItems}
+						onValueChange={(value) => {
+							setOrgId(value === null ? ANY : String(value));
+							setSiteId(ANY);
+						}}
+					>
+						{Object.entries(orgItems).map(([value, label]) => (
+							<Select.Option key={value} value={value}>
+								{label}
+							</Select.Option>
+						))}
+					</Select>
+					<Select
+						className="w-full min-w-0"
+						label={t`Site`}
+						value={siteId}
+						items={siteItems}
+						onValueChange={(value) => setSiteId(value === null ? ANY : String(value))}
+					>
+						{Object.entries(siteItems).map(([value, label]) => (
+							<Select.Option key={value} value={value}>
+								{label}
+							</Select.Option>
+						))}
+					</Select>
+					<Select
+						className="w-full min-w-0"
+						label={t`User`}
+						value={userId}
+						items={userItems}
+						onValueChange={(value) => setUserId(value === null ? ANY : String(value))}
+					>
+						{Object.entries(userItems).map(([value, label]) => (
+							<Select.Option key={value} value={value}>
+								{label}
+							</Select.Option>
+						))}
+					</Select>
+					<Select
+						className="w-full min-w-0"
+						label={t`Action`}
+						value={action}
+						items={actionItems}
+						onValueChange={(value) => setAction(value === null ? ANY : String(value))}
+					>
+						{Object.entries(actionItems).map(([value, label]) => (
+							<Select.Option key={value} value={value}>
+								{label}
+							</Select.Option>
+						))}
+					</Select>
+					<Input
+						dir="ltr"
+						label={t`Collection`}
+						placeholder={t`For example, posts`}
+						value={collection}
+						onChange={(event) => setCollection(event.target.value)}
+					/>
+					<Input
+						type="date"
+						label={t`From`}
+						value={from}
+						onChange={(event) => setFrom(event.target.value)}
+					/>
+					<Input
+						type="date"
+						label={t`To`}
+						value={to}
+						onChange={(event) => setTo(event.target.value)}
+					/>
 				</div>
 			</div>
 

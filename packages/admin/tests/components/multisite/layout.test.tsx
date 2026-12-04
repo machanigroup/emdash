@@ -56,8 +56,22 @@ const organization: OrganizationDetail = {
 			url: "https://acme.example.com",
 		},
 	],
-	members: [{ userId: "u-1", email: longEmail, name: "Priya Venkataramana Subramanian", role: 50, siteRoles: [] }],
-	invites: [{ email: longEmail.replace("priya", "invited"), role: 40, createdAt: "2026-11-24T00:00:00.000Z" }],
+	members: [
+		{
+			userId: "u-1",
+			email: longEmail,
+			name: "Priya Venkataramana Subramanian",
+			role: 50,
+			siteRoles: [],
+		},
+	],
+	invites: [
+		{
+			email: longEmail.replace("priya", "invited"),
+			role: 40,
+			createdAt: "2026-11-24T00:00:00.000Z",
+		},
+	],
 };
 
 const person: PersonSummary = {
@@ -69,7 +83,12 @@ const person: PersonSummary = {
 	lastLoginAt: null,
 	activeSessions: 17,
 	organizations: [
-		{ orgId: "o-1", orgName: longOrg, role: 50, siteRoles: [{ siteId: "s-1", siteName: longSite, role: 30 }] },
+		{
+			orgId: "o-1",
+			orgName: longOrg,
+			role: 50,
+			siteRoles: [{ siteId: "s-1", siteName: longSite, role: 30 }],
+		},
 		{ orgId: "o-2", orgName: "Acme", role: 30, siteRoles: [] },
 	],
 };
@@ -82,7 +101,12 @@ const health: SiteHealth = {
 	status: "active",
 	database: { reachable: true, latencyMs: 12 },
 	lastPublish: null,
-	lastWebhook: { at: new Date().toISOString(), event: "content:publish", status: "failed", httpStatus: 502 },
+	lastWebhook: {
+		at: new Date().toISOString(),
+		event: "content:publish",
+		status: "failed",
+		httpStatus: 502,
+	},
 	backup: { lastAt: null, scheduled: false },
 	media: { count: 4200, unregisteredFiles: 3, scanComplete: false },
 	scheduled: {
@@ -108,7 +132,8 @@ const auditEntry: AuditEntry = {
 	userName: "Priya Venkataramana Subramanian",
 	collection: "announcements_and_press_releases",
 	resourceId: "01M8ZV4WJWFWM12Y4G06JKRHGN",
-	title: "Announcing the opening of our new flagship residential development in the heart of the city",
+	title:
+		"Announcing the opening of our new flagship residential development in the heart of the city",
 };
 
 beforeEach(() => {
@@ -155,7 +180,11 @@ describe("multi-site screens fit the admin's main column", () => {
 	});
 
 	it.each(cases)("Site health table at %ipx (%s)", async (width, dir) => {
-		const { screen, column } = await renderInColumn(width, dir, <SiteHealthTable items={[health]} />);
+		const { screen, column } = await renderInColumn(
+			width,
+			dir,
+			<SiteHealthTable items={[health]} />,
+		);
 		await expect.element(screen.getByText(longSite)).toBeVisible();
 		expect(layoutOverflow(column)).toEqual(FITS);
 	});

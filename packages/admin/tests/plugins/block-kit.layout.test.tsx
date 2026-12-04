@@ -58,9 +58,16 @@ const webhookSettings: Block[] = [
 	{
 		type: "code",
 		language: "jsonc",
-		code: JSON.stringify({ event: "content:create", collection: "posts", resourceId: "abc123" }, null, 2),
+		code: JSON.stringify(
+			{ event: "content:create", collection: "posts", resourceId: "abc123" },
+			null,
+			2,
+		),
 	},
-	{ type: "actions", elements: [{ type: "button", label: "Test Webhook", action_id: "test_webhook" }] },
+	{
+		type: "actions",
+		elements: [{ type: "button", label: "Test Webhook", action_id: "test_webhook" }],
+	},
 ];
 
 const cases = MAIN_COLUMN_WIDTHS.flatMap((width) =>

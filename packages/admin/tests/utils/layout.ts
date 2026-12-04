@@ -12,7 +12,11 @@ function truncates(element: Element) {
 
 /** Whether an ancestor of `element` below `root` truncates it with an ellipsis. */
 function insideTruncation(element: Element, root: Element) {
-	for (let parent = element.parentElement; parent && parent !== root; parent = parent.parentElement) {
+	for (
+		let parent = element.parentElement;
+		parent && parent !== root;
+		parent = parent.parentElement
+	) {
 		if (truncates(parent)) return true;
 	}
 	return false;
@@ -34,7 +38,10 @@ function hasOwnText(element: Element) {
 
 function describe(element: Element) {
 	const text = (element.textContent ?? "").trim().replace(/\s+/g, " ").slice(0, 40);
-	const classes = String(element.getAttribute("class") ?? "").split(" ").slice(0, 3).join(".");
+	const classes = String(element.getAttribute("class") ?? "")
+		.split(" ")
+		.slice(0, 3)
+		.join(".");
 	return `<${element.localName}${classes ? `.${classes}` : ""}>${text ? ` "${text}"` : ""}`;
 }
 
@@ -70,7 +77,11 @@ export function layoutOverflow(root: Element) {
 			outside.push(describe(element));
 			continue;
 		}
-		for (let parent = element.parentElement; parent && parent !== root; parent = parent.parentElement) {
+		for (
+			let parent = element.parentElement;
+			parent && parent !== root;
+			parent = parent.parentElement
+		) {
 			if (truncates(parent)) break;
 			if (!/auto|scroll|hidden|clip/.test(getComputedStyle(parent).overflowX)) continue;
 			const area = parent.getBoundingClientRect();

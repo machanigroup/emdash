@@ -190,7 +190,9 @@ function PageHeader({
 			<div className="flex min-w-0 items-start gap-2">
 				{back}
 				<div className="min-w-0">
-					<h1 className="text-2xl leading-tight font-semibold text-balance wrap-anywhere">{title}</h1>
+					<h1 className="text-2xl leading-tight font-semibold text-balance wrap-anywhere">
+						{title}
+					</h1>
 					{description && (
 						<p className="mt-1.5 max-w-2xl text-sm leading-5 text-pretty wrap-anywhere text-kumo-subtle">
 							{description}
@@ -1391,22 +1393,22 @@ function SubmissionsPage() {
 				actions={
 					canManage && (
 						<>
-						<Button
-							variant="outline"
-							icon={<Export />}
-							onClick={() => void handleExport("csv")}
-							disabled={submissions.length === 0}
-						>
-							CSV
-						</Button>
-						<Button
-							variant="outline"
-							icon={<Export />}
-							onClick={() => void handleExport("json")}
-							disabled={submissions.length === 0}
-						>
-							JSON
-						</Button>
+							<Button
+								variant="outline"
+								icon={<Export />}
+								onClick={() => void handleExport("csv")}
+								disabled={submissions.length === 0}
+							>
+								CSV
+							</Button>
+							<Button
+								variant="outline"
+								icon={<Export />}
+								onClick={() => void handleExport("json")}
+								disabled={submissions.length === 0}
+							>
+								JSON
+							</Button>
 						</>
 					)
 				}
@@ -1442,9 +1444,7 @@ function SubmissionsPage() {
 					/>
 				</div>
 				{selectedForm && (
-					<span className="text-sm text-kumo-subtle">
-						{selectedForm.submissionCount} total
-					</span>
+					<span className="text-sm text-kumo-subtle">{selectedForm.submissionCount} total</span>
 				)}
 			</div>
 
@@ -1520,7 +1520,10 @@ function SubmissionsPage() {
 																void handleToggleStar(sub);
 															}}
 														>
-															<StarIcon className="h-4 w-4" weight={sub.starred ? "fill" : "regular"} />
+															<StarIcon
+																className="h-4 w-4"
+																weight={sub.starred ? "fill" : "regular"}
+															/>
 														</Button>
 													) : (
 														<span className="text-kumo-warning" aria-hidden="true">
@@ -1536,7 +1539,9 @@ function SubmissionsPage() {
 												</td>
 												<td className={TD}>
 													<span className="block truncate">
-														{previewValues || <span className="text-kumo-subtle italic">Empty</span>}
+														{previewValues || (
+															<span className="text-kumo-subtle italic">Empty</span>
+														)}
 													</span>
 													<span className="mt-1 flex flex-wrap items-center gap-2 text-xs text-kumo-subtle @xl:hidden">
 														{formatDate(sub.createdAt)}
@@ -1708,9 +1713,7 @@ function RecentSubmissionsWidget() {
 	}
 
 	if (forms.length === 0) {
-		return (
-			<div className="text-center text-sm text-kumo-subtle py-4">No forms configured</div>
-		);
+		return <div className="text-center text-sm text-kumo-subtle py-4">No forms configured</div>;
 	}
 
 	if (submissions.length === 0) {
@@ -1734,9 +1737,7 @@ function RecentSubmissionsWidget() {
 							<Badge variant={sub.status === "new" ? "success" : "default"}>{sub.status}</Badge>
 							<span className="truncate">{preview || formMap.get(sub.formId) || "Submission"}</span>
 						</div>
-						<span className="whitespace-nowrap text-kumo-subtle">
-							{formatDate(sub.createdAt)}
-						</span>
+						<span className="whitespace-nowrap text-kumo-subtle">{formatDate(sub.createdAt)}</span>
 					</div>
 				);
 			})}
