@@ -194,13 +194,20 @@ msgstr "(previše nova)"
 msgid "{0, plural, one {(# item)} other {(# items)}}"
 msgstr "{0, plural, one {(# stavka)} few {(# stavke)} other {(# stavki)}}"
 
+#. placeholder {0}: item.required
+#. placeholder {1}: item.approvals
+#. placeholder {2}: item.approvals
+#: packages/admin/src/components/review/ReviewQueue.tsx:88
+msgid "{0, plural, one {{1} of # approval} other {{2} of # approvals}}"
+msgstr ""
+
 #. placeholder {0}: bounds.max
-#: packages/admin/src/components/ContentEditor.tsx:5196
+#: packages/admin/src/components/ContentEditor.tsx:5215
 msgid "{0, plural, one {{counted} of # character, at least {min}} other {{counted} of # characters, at least {min}}}"
 msgstr "{0, plural, one {{counted} od # znaka, najmanje {min}} few {{counted} od # znaka, najmanje {min}} other {{counted} od # znakova, najmanje {min}}}"
 
 #. placeholder {0}: bounds.max
-#: packages/admin/src/components/ContentEditor.tsx:5201
+#: packages/admin/src/components/ContentEditor.tsx:5220
 msgid "{0, plural, one {{counted} of # character} other {{counted} of # characters}}"
 msgstr "{0, plural, one {{counted} od # znaka} few {{counted} od # znaka} other {{counted} od # znakova}}"
 
@@ -227,7 +234,7 @@ msgid "{0, plural, one {# comment imported} other {# comments imported}}"
 msgstr "{0, plural, one {# komentar uvezen} few {# komentara uvezena} other {# komentara uvezeno}}"
 
 #. placeholder {0}: result.affected
-#: packages/admin/src/router.tsx:3255
+#: packages/admin/src/router.tsx:3264
 msgid "{0, plural, one {# comment updated} other {# comments updated}}"
 msgstr "{0, plural, one {# komentar ažuriran} few {# komentara ažurirana} other {# komentara ažurirano}}"
 
@@ -413,6 +420,11 @@ msgstr ""
 msgid "{0, plural, one {# relation this content type takes part in} other {# relations this content type takes part in}}"
 msgstr "{0, plural, one {# relacija u kojoj sudjeluje ova vrsta sadržaja} few {# relacije u kojima sudjeluje ova vrsta sadržaja} other {# relacija u kojima sudjeluje ova vrsta sadržaja}}"
 
+#. placeholder {0}: named.length
+#: packages/admin/src/components/settings/ReviewSettings.tsx:219
+msgid "{0, plural, one {# reviewer} other {# reviewers}}"
+msgstr ""
+
 #. placeholder {0}: controls.rows
 #. placeholder {0}: state.rows
 #. placeholder {1}: controls.columns
@@ -501,7 +513,7 @@ msgid "{0, plural, one {Add and email # person} other {Add and email # people}}"
 msgstr ""
 
 #. placeholder {0}: bounds.min
-#: packages/admin/src/components/ContentEditor.tsx:5206
+#: packages/admin/src/components/ContentEditor.tsx:5225
 msgid "{0, plural, one {At least # character} other {At least # characters}}"
 msgstr "{0, plural, one {Najmanje # znak} few {Najmanje # znaka} other {Najmanje # znakova}}"
 
@@ -548,6 +560,11 @@ msgstr "{0, plural, one {Prikaži još #} other {Prikaži još #}}"
 #. placeholder {0}: users.length
 #: packages/admin/src/components/presence/PresenceAvatars.tsx:152
 msgid "{0, plural, one {Show the # person here} other {Show the # people here}}"
+msgstr ""
+
+#. placeholder {0}: review.staleApprovals
+#: packages/admin/src/components/review/EntryReviewBar.tsx:199
+msgid "{0, plural, one {The draft changed after an approval, so that approval no longer counts.} other {The draft changed after # approvals, so they no longer count.}}"
 msgstr ""
 
 #. placeholder {0}: stats.userCount
@@ -687,17 +704,17 @@ msgid "{0} of {1} steps · {2} of {3}"
 msgstr "{0} od {1} koraka · {2} od {3}"
 
 #. placeholder {0}: failedIds.length
-#: packages/admin/src/router.tsx:867
+#: packages/admin/src/router.tsx:876
 msgid "{0} of {total} could not be deleted"
 msgstr "Nije moguće izbrisati {0} od {total}"
 
 #. placeholder {0}: failedIds.length
-#: packages/admin/src/router.tsx:823
+#: packages/admin/src/router.tsx:832
 msgid "{0} of {total} could not be published"
 msgstr "Nije moguće objaviti {0} od {total}"
 
 #. placeholder {0}: failedIds.length
-#: packages/admin/src/router.tsx:846
+#: packages/admin/src/router.tsx:855
 msgid "{0} of {total} could not be updated"
 msgstr "Nije moguće ažurirati {0} od {total}"
 
@@ -776,6 +793,10 @@ msgstr ""
 msgid "{characters, plural, one {# character} other {# characters}}"
 msgstr "{characters, plural, one {# znak} few {# znaka} other {# znakova}}"
 
+#: packages/admin/src/components/review/ReviewQueue.tsx:84
+msgid "{collectionLabel} · submitted by {submitter} · {submittedAt}"
+msgstr ""
+
 #: packages/admin/src/components/ContentList.tsx:964
 msgid "{collectionLabel} pagination"
 msgstr "Numeriranje stranica: {collectionLabel}"
@@ -793,6 +814,10 @@ msgstr "Dovršeno {completedCount} od {0}"
 #: packages/admin/src/components/MediaUploadDialog.tsx:321
 msgid "{completedCount} of {0} uploads complete"
 msgstr "Dovršeno {completedCount} od {0} prijenosa"
+
+#: packages/admin/src/components/settings/ReviewSettings.tsx:127
+msgid "{count, plural, one {# approval} other {# approvals}}"
+msgstr ""
 
 #: packages/admin/src/components/revisions/RevisionFieldValue.tsx:419
 msgid "{count, plural, one {# block} other {# blocks}}"
@@ -1065,7 +1090,7 @@ msgstr ""
 msgid "{name} (default)"
 msgstr ""
 
-#: packages/admin/src/router.tsx:1305
+#: packages/admin/src/router.tsx:1314
 msgid "{name} changed this entry"
 msgstr ""
 
@@ -1196,6 +1221,14 @@ msgstr "{records, plural, one {Zapisan # zapis} few {Zapisana # zapisa} other {Z
 #: packages/admin/src/components/MediaPickerModal.tsx:1018
 msgid "{rejectedCount, plural, one {# file was not added.} other {# files were not added.}}"
 msgstr "{rejectedCount, plural, one {# datoteka nije dodana.} few {# datoteke nisu dodane.} other {# datoteka nije dodano.}}"
+
+#: packages/admin/src/components/review/EntryReviewBar.tsx:192
+msgid "{required, plural, one {{approvalCount} of # approval} other {{approvalCount} of # approvals}}"
+msgstr ""
+
+#: packages/admin/src/components/review/EntryReviewBar.tsx:208
+msgid "{required, plural, one {Publishing needs # approval. Submit the entry when it's ready.} other {Publishing needs # approvals. Submit the entry when it's ready.}}"
+msgstr ""
 
 #: packages/admin/src/components/MediaImportSummary.tsx:11
 msgid "{rewrittenUrls, plural, one {<rewrittenCount>#</rewrittenCount> image URL updated in {updatedContentItems, plural, one {<contentCount>#</contentCount> content item} other {<contentCount>#</contentCount> content items}}} other {<rewrittenCount>#</rewrittenCount> image URLs updated in {updatedContentItems, plural, one {<contentCount>#</contentCount> content item} other {<contentCount>#</contentCount> content items}}}}"
@@ -1560,6 +1593,10 @@ msgstr "Datoteka nije veličine navedene u manifestu paketa. Paket je možda oš
 msgid "A file must contain what its type says. A web page or a program renamed as an image or a document is refused."
 msgstr ""
 
+#: packages/admin/src/components/review/EntryReviewBar.tsx:188
+msgid "A former member"
+msgstr ""
+
 #: packages/admin/src/components/Sections.tsx:292
 msgid "A full-width hero banner with heading, text, and CTA button"
 msgstr "Naslovni banner pune širine s naslovom, tekstom i gumbom poziva na radnju"
@@ -1603,7 +1640,7 @@ msgstr "Nedostaje datoteka paketa"
 msgid "A publication time has not been selected"
 msgstr "Vrijeme objave nije odabrano"
 
-#: packages/admin/src/components/ContentEditor.tsx:2525
+#: packages/admin/src/components/ContentEditor.tsx:2526
 msgid "A publishing action is already in progress"
 msgstr "Radnja objavljivanja već je u tijeku"
 
@@ -1695,7 +1732,7 @@ msgid "Accept & Update"
 msgstr "Prihvati i ažuriraj"
 
 #: packages/admin/src/locales/emails.ts:152
-#: packages/admin/src/router.tsx:538
+#: packages/admin/src/router.tsx:540
 msgid "Accept invitation"
 msgstr ""
 
@@ -1711,7 +1748,7 @@ msgstr "Prihvati pozivnicu"
 msgid "Access denied"
 msgstr "Pristup odbijen"
 
-#: packages/admin/src/router.tsx:3277
+#: packages/admin/src/router.tsx:3286
 msgid "Access Denied"
 msgstr "Pristup odbijen"
 
@@ -2052,8 +2089,8 @@ msgstr ""
 msgid "Add Passkey"
 msgstr "Dodaj pristupni ključ"
 
-#: packages/admin/src/components/ContentEditor.tsx:5110
-#: packages/admin/src/components/ContentEditor.tsx:5110
+#: packages/admin/src/components/ContentEditor.tsx:5129
+#: packages/admin/src/components/ContentEditor.tsx:5129
 msgid "Add reference"
 msgstr "Dodaj referencu"
 
@@ -2233,12 +2270,12 @@ msgstr "admin"
 msgid "Admin"
 msgstr "Admin"
 
-#: packages/admin/src/components/Sidebar.tsx:469
+#: packages/admin/src/components/Sidebar.tsx:472
 msgctxt "navigation group"
 msgid "Admin"
 msgstr ""
 
-#: packages/admin/src/components/Sidebar.tsx:806
+#: packages/admin/src/components/Sidebar.tsx:835
 msgid "Admin navigation"
 msgstr "Administracijska navigacija"
 
@@ -2293,7 +2330,7 @@ msgstr "MCP alati koje agenti mogu pozivati"
 msgid "AI clients and other applications you allowed to work on your sites. Each one acts on one site, with your role there."
 msgstr ""
 
-#: packages/admin/src/components/Settings.tsx:127
+#: packages/admin/src/components/Settings.tsx:134
 msgid "AI clients and other applications you connected to your sites"
 msgstr ""
 
@@ -2394,7 +2431,7 @@ msgstr "Dopusti MCP tokenima s opsegom alata dodataka pozivanje ovih ruta."
 msgid "Allow multiple references"
 msgstr "Dopusti više referenci"
 
-#: packages/admin/src/components/Settings.tsx:115
+#: packages/admin/src/components/Settings.tsx:122
 #: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:220
 msgid "Allow users from specific domains to sign up"
 msgstr "Dopusti registraciju korisnicima s određenih domena"
@@ -2409,7 +2446,7 @@ msgid "Allowed block types"
 msgstr "Dopuštene vrste blokova"
 
 #: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:265
-#: packages/admin/src/router.tsx:3379
+#: packages/admin/src/router.tsx:3402
 msgid "Allowed Domains"
 msgstr "Dopuštene domene"
 
@@ -2417,7 +2454,7 @@ msgstr "Dopuštene domene"
 msgid "Allowed file types"
 msgstr ""
 
-#: packages/admin/src/components/Settings.tsx:96
+#: packages/admin/src/components/Settings.tsx:103
 msgid "Allowed file types and size limits per type"
 msgstr ""
 
@@ -2511,6 +2548,9 @@ msgstr "Šifrirani digitalni ključ koji otključavate otiskom prsta, licem, PIN
 #: packages/admin/src/components/PluginManager.tsx:168
 #: packages/admin/src/components/PluginManager.tsx:357
 #: packages/admin/src/components/PluginSettings.tsx:76
+#: packages/admin/src/components/review/EntryReviewBar.tsx:148
+#: packages/admin/src/components/review/ReviewQueue.tsx:46
+#: packages/admin/src/components/review/ReviewQueue.tsx:47
 #: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:161
 #: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:191
 #: packages/admin/src/components/settings/ApiTokenSettings.tsx:232
@@ -2527,6 +2567,9 @@ msgstr "Šifrirani digitalni ključ koji otključavate otiskom prsta, licem, PIN
 #: packages/admin/src/components/settings/GeneralSettings.tsx:333
 #: packages/admin/src/components/settings/GeneralSettings.tsx:334
 #: packages/admin/src/components/settings/RestoreBackupSection.tsx:183
+#: packages/admin/src/components/settings/ReviewSettings.tsx:77
+#: packages/admin/src/components/settings/ReviewSettings.tsx:106
+#: packages/admin/src/components/settings/ReviewSettings.tsx:107
 #: packages/admin/src/components/settings/SecuritySettings.tsx:57
 #: packages/admin/src/components/settings/SecuritySettings.tsx:73
 #: packages/admin/src/components/settings/SecuritySettings.tsx:130
@@ -2543,22 +2586,22 @@ msgstr "Šifrirani digitalni ključ koji otključavate otiskom prsta, licem, PIN
 #: packages/admin/src/components/TaxonomySidebar.tsx:712
 #: packages/admin/src/components/TaxonomySidebar.tsx:875
 #: packages/admin/src/components/ThemeMarketplaceBrowse.tsx:114
-#: packages/admin/src/router.tsx:772
-#: packages/admin/src/router.tsx:798
-#: packages/admin/src/router.tsx:1024
-#: packages/admin/src/router.tsx:1250
-#: packages/admin/src/router.tsx:1416
-#: packages/admin/src/router.tsx:1484
-#: packages/admin/src/router.tsx:1857
-#: packages/admin/src/router.tsx:2035
-#: packages/admin/src/router.tsx:2060
-#: packages/admin/src/router.tsx:2147
-#: packages/admin/src/router.tsx:2179
-#: packages/admin/src/router.tsx:2200
-#: packages/admin/src/router.tsx:3227
-#: packages/admin/src/router.tsx:3263
-#: packages/admin/src/router.tsx:3876
-#: packages/admin/src/router.tsx:4070
+#: packages/admin/src/router.tsx:781
+#: packages/admin/src/router.tsx:807
+#: packages/admin/src/router.tsx:1033
+#: packages/admin/src/router.tsx:1259
+#: packages/admin/src/router.tsx:1425
+#: packages/admin/src/router.tsx:1493
+#: packages/admin/src/router.tsx:1866
+#: packages/admin/src/router.tsx:2044
+#: packages/admin/src/router.tsx:2069
+#: packages/admin/src/router.tsx:2156
+#: packages/admin/src/router.tsx:2188
+#: packages/admin/src/router.tsx:2209
+#: packages/admin/src/router.tsx:3236
+#: packages/admin/src/router.tsx:3272
+#: packages/admin/src/router.tsx:3899
+#: packages/admin/src/router.tsx:4093
 #: packages/admin/src/routes/byline-schema.tsx:143
 msgid "An error occurred"
 msgstr "Došlo je do pogreške"
@@ -2665,11 +2708,11 @@ msgstr ""
 msgid "Anything typed into the changed fields during the restore will be lost."
 msgstr ""
 
-#: packages/admin/src/components/Settings.tsx:133
-#: packages/admin/src/components/Settings.tsx:137
+#: packages/admin/src/components/Settings.tsx:140
+#: packages/admin/src/components/Settings.tsx:144
 #: packages/admin/src/components/settings/ApiTokenSettings.tsx:210
 #: packages/admin/src/components/settings/ApiTokenSettings.tsx:351
-#: packages/admin/src/router.tsx:3393
+#: packages/admin/src/router.tsx:3416
 msgid "API Tokens"
 msgstr "API tokeni"
 
@@ -2707,9 +2750,26 @@ msgstr "Primijeni poveznicu"
 msgid "Approval requests"
 msgstr "Zahtjevi za odobrenje"
 
+#: packages/admin/src/components/settings/ReviewSettings.tsx:151
+msgid "Approvals"
+msgstr ""
+
+#: packages/admin/src/components/settings/ReviewSettings.tsx:152
+msgid "Approvals count for the draft that was reviewed. Any edit after an approval means the draft needs approving again."
+msgstr ""
+
+#: packages/admin/src/components/Settings.tsx:83
+msgid "Approvals needed before publishing, and who can approve"
+msgstr ""
+
+#: packages/admin/src/components/settings/ReviewSettings.tsx:156
+msgid "Approvals needed to publish"
+msgstr ""
+
 #: packages/admin/src/components/comments/CommentDetail.tsx:151
 #: packages/admin/src/components/comments/CommentInbox.tsx:300
 #: packages/admin/src/components/comments/CommentInbox.tsx:577
+#: packages/admin/src/components/review/EntryReviewBar.tsx:297
 #: packages/admin/src/components/settings/transfer/ApprovalsSection.tsx:118
 #: packages/admin/src/components/settings/transfer/ApprovalsSection.tsx:161
 msgid "Approve"
@@ -2736,8 +2796,15 @@ msgid "approved"
 msgstr "odobreno"
 
 #: packages/admin/src/components/comments/CommentInbox.tsx:250
+#: packages/admin/src/components/review/EntryReviewBar.tsx:98
+#: packages/admin/src/components/review/EntryReviewBar.tsx:166
 msgid "Approved"
 msgstr "Odobreno"
+
+#. placeholder {0}: approvedNames.join(", ")
+#: packages/admin/src/components/review/EntryReviewBar.tsx:237
+msgid "Approved by {0}"
+msgstr ""
 
 #: packages/admin/src/components/settings/transfer/ApprovalsSection.tsx:162
 msgid "Approving…"
@@ -2808,11 +2875,11 @@ msgstr "Asistenti povezani putem MCP-a trebaju odobrenje administratora za pokre
 msgid "Astro"
 msgstr "Astro"
 
-#: packages/admin/src/components/ContentEditor.tsx:5229
+#: packages/admin/src/components/ContentEditor.tsx:5248
 msgid "At least {min}"
 msgstr "Najmanje {min}"
 
-#: packages/admin/src/components/ContentEditor.tsx:5226
+#: packages/admin/src/components/ContentEditor.tsx:5245
 msgid "At most {max}"
 msgstr "Najviše {max}"
 
@@ -2837,7 +2904,7 @@ msgstr "Zvuk"
 
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:268
 #: packages/admin/src/components/multisite/OrganizationsPage.tsx:118
-#: packages/admin/src/router.tsx:3727
+#: packages/admin/src/router.tsx:3750
 msgid "Audit history"
 msgstr ""
 
@@ -2888,7 +2955,7 @@ msgstr "Autorizacija nije uspjela"
 msgid "Authorize"
 msgstr "Autoriziraj"
 
-#: packages/admin/src/router.tsx:549
+#: packages/admin/src/router.tsx:551
 msgid "Authorize device"
 msgstr ""
 
@@ -2952,7 +3019,7 @@ msgstr "Automatske sigurnosne kopije"
 msgid "Automatic backups need a storage backend (R2, S3, or local storage). Configure storage in your EmDash config to enable them."
 msgstr "Automatske sigurnosne kopije zahtijevaju pozadinsku pohranu (R2, S3 ili lokalnu pohranu). Konfigurirajte pohranu u EmDash konfiguraciji kako biste ih omogućili."
 
-#: packages/admin/src/router.tsx:2002
+#: packages/admin/src/router.tsx:2011
 msgid "Autosave failed"
 msgstr "Automatsko spremanje nije uspjelo"
 
@@ -2999,7 +3066,7 @@ msgstr ""
 msgid "Back"
 msgstr "Natrag"
 
-#: packages/admin/src/components/ContentEditor.tsx:2996
+#: packages/admin/src/components/ContentEditor.tsx:3005
 msgid "Back to {collectionLabel} list"
 msgstr "Natrag na popis: {collectionLabel}"
 
@@ -3064,9 +3131,9 @@ msgstr ""
 msgid "Backup settings saved"
 msgstr "Postavke sigurnosnih kopija spremljene"
 
-#: packages/admin/src/components/Settings.tsx:157
+#: packages/admin/src/components/Settings.tsx:164
 #: packages/admin/src/components/settings/BackupSettings.tsx:145
-#: packages/admin/src/router.tsx:3431
+#: packages/admin/src/router.tsx:3454
 msgid "Backups"
 msgstr "Sigurnosne kopije"
 
@@ -3094,7 +3161,7 @@ msgstr "Prije slanja:"
 msgid "Before you continue:"
 msgstr "Prije nego što nastavite:"
 
-#: packages/admin/src/components/ContentEditor.tsx:5223
+#: packages/admin/src/components/ContentEditor.tsx:5242
 msgid "Between {min} and {max}"
 msgstr "Između {min} i {max}"
 
@@ -3267,8 +3334,8 @@ msgstr "Polja potpisa"
 msgid "Byline schema"
 msgstr "Shema potpisa"
 
-#: packages/admin/src/components/Sidebar.tsx:608
-#: packages/admin/src/router.tsx:3813
+#: packages/admin/src/components/Sidebar.tsx:621
+#: packages/admin/src/router.tsx:3836
 msgid "Byline Schema"
 msgstr "Shema potpisa"
 
@@ -3281,9 +3348,9 @@ msgstr "Potpis ažuriran"
 #: packages/admin/src/components/ContentSettingsPanel.tsx:1226
 #: packages/admin/src/components/settings/transfer/labels.ts:19
 #: packages/admin/src/components/settings/transfer/labels.ts:79
-#: packages/admin/src/components/Sidebar.tsx:574
+#: packages/admin/src/components/Sidebar.tsx:587
 #: packages/admin/src/lib/editor-sections.ts:34
-#: packages/admin/src/router.tsx:3802
+#: packages/admin/src/router.tsx:3825
 #: packages/admin/src/routes/bylines.tsx:302
 msgid "Bylines"
 msgstr "Potpisi"
@@ -3302,8 +3369,8 @@ msgstr "C++"
 
 #: packages/admin/src/components/AdminCommandPalette.tsx:143
 #: packages/admin/src/components/ContentTypeEditor.tsx:586
-#: packages/admin/src/components/Sidebar.tsx:487
-#: packages/admin/src/router.tsx:627
+#: packages/admin/src/components/Sidebar.tsx:490
+#: packages/admin/src/router.tsx:629
 #: packages/admin/src/routes/calendar.tsx:286
 msgid "Calendar"
 msgstr "Kalendar"
@@ -3622,12 +3689,17 @@ msgstr "Zapisnik promjena"
 msgid "Changes apply everywhere this byline appears."
 msgstr "Promjene se primjenjuju svugdje gdje se ovaj potpis pojavljuje."
 
-#: packages/admin/src/router.tsx:2078
+#: packages/admin/src/router.tsx:2087
 msgid "Changes discarded"
 msgstr "Promjene odbačene"
 
 #: packages/admin/src/components/revisions/RevisionList.tsx:353
 msgid "Changes in this version"
+msgstr ""
+
+#: packages/admin/src/components/review/EntryReviewBar.tsx:96
+#: packages/admin/src/components/review/EntryReviewBar.tsx:179
+msgid "Changes requested"
 msgstr ""
 
 #: packages/admin/src/components/BulkTagDialog.tsx:480
@@ -3785,7 +3857,7 @@ msgstr "Odaberi raspon datuma"
 msgid "Choose a file from the library or upload a new one."
 msgstr "Odaberite datoteku iz biblioteke ili prenesite novu."
 
-#: packages/admin/src/components/Sidebar.tsx:507
+#: packages/admin/src/components/Sidebar.tsx:520
 msgid "Choose a landing page"
 msgstr ""
 
@@ -3896,7 +3968,7 @@ msgstr "Odaberite Touch ID ili drugog dostupnog upravitelja vjerodajnica, zatim 
 msgid "Choose what kind of content the field holds."
 msgstr ""
 
-#: packages/admin/src/components/Settings.tsx:177
+#: packages/admin/src/components/Settings.tsx:184
 msgid "Choose what the navigation and editor sidebars show, and in what order"
 msgstr ""
 
@@ -3924,7 +3996,7 @@ msgstr ""
 msgid "Choose Windows Hello or another available credential manager, then confirm with your PIN, fingerprint, or face."
 msgstr "Odaberite Windows Hello ili drugog dostupnog upravitelja vjerodajnica, zatim potvrdite PIN-om, otiskom prsta ili licem."
 
-#: packages/admin/src/components/Settings.tsx:191
+#: packages/admin/src/components/Settings.tsx:198
 msgid "Choose your preferred admin language"
 msgstr "Odaberite željeni jezik administracije"
 
@@ -4060,7 +4132,7 @@ msgstr "Zatvori ploču"
 msgid "Close preview"
 msgstr ""
 
-#: packages/admin/src/components/ContentEditor.tsx:3928
+#: packages/admin/src/components/ContentEditor.tsx:3947
 msgid "Close settings"
 msgstr "Zatvori postavke"
 
@@ -4114,9 +4186,9 @@ msgstr "Zbirka „{0}“ ima unose"
 msgid "Collection “{0}” was created on this site"
 msgstr "Zbirka „{0}“ stvorena je na ovoj web-stranici"
 
-#: packages/admin/src/router.tsx:887
-#: packages/admin/src/router.tsx:1091
-#: packages/admin/src/router.tsx:2628
+#: packages/admin/src/router.tsx:896
+#: packages/admin/src/router.tsx:1100
+#: packages/admin/src/router.tsx:2637
 msgid "Collection \"{collection}\" not found"
 msgstr ""
 
@@ -4271,8 +4343,8 @@ msgstr ""
 #: packages/admin/src/components/editorial/MarginComments.tsx:479
 #: packages/admin/src/components/settings/transfer/labels.ts:34
 #: packages/admin/src/components/settings/transfer/labels.ts:88
-#: packages/admin/src/components/Sidebar.tsx:538
-#: packages/admin/src/router.tsx:3152
+#: packages/admin/src/components/Sidebar.tsx:551
+#: packages/admin/src/router.tsx:3161
 msgid "Comments"
 msgstr "Komentari"
 
@@ -4348,7 +4420,7 @@ msgstr "Potvrdi"
 msgid "Confirm it's you"
 msgstr ""
 
-#: packages/admin/src/router.tsx:512
+#: packages/admin/src/router.tsx:514
 msgid "Confirm magic link"
 msgstr ""
 
@@ -4402,9 +4474,9 @@ msgid "Connected {0}"
 msgstr "Povezano {0}"
 
 #: packages/admin/src/components/multisite/ConnectedApplications.tsx:46
-#: packages/admin/src/components/Settings.tsx:122
-#: packages/admin/src/components/Settings.tsx:126
-#: packages/admin/src/router.tsx:3402
+#: packages/admin/src/components/Settings.tsx:129
+#: packages/admin/src/components/Settings.tsx:133
+#: packages/admin/src/router.tsx:3425
 msgid "Connected applications"
 msgstr ""
 
@@ -4430,9 +4502,9 @@ msgstr "sadržaj"
 #: packages/admin/src/components/comments/CommentInbox.tsx:359
 #: packages/admin/src/components/Dashboard.tsx:692
 #: packages/admin/src/components/SectionEditor.tsx:197
-#: packages/admin/src/components/Sidebar.tsx:467
+#: packages/admin/src/components/Sidebar.tsx:470
 #: packages/admin/src/components/Widgets.tsx:986
-#: packages/admin/src/router.tsx:639
+#: packages/admin/src/router.tsx:648
 msgid "Content"
 msgstr "Sadržaj"
 
@@ -4453,7 +4525,7 @@ msgstr "Pogreške sadržaja ({0})"
 msgid "Content found:"
 msgstr "Pronađeni sadržaj:"
 
-#: packages/admin/src/router.tsx:2128
+#: packages/admin/src/router.tsx:2137
 msgid "Content has been scheduled for publishing"
 msgstr "Sadržaj je zakazan za objavu"
 
@@ -4461,7 +4533,7 @@ msgstr "Sadržaj je zakazan za objavu"
 msgid "Content ID:"
 msgstr "ID sadržaja:"
 
-#: packages/admin/src/router.tsx:2029
+#: packages/admin/src/router.tsx:2038
 msgid "Content is now live"
 msgstr "Sadržaj je sada objavljen"
 
@@ -4490,11 +4562,11 @@ msgstr "Sadržaj upućuje na medije na nevaljan način"
 msgid "Content refers to media that is not in the package"
 msgstr "Sadržaj upućuje na medije kojih nema u paketu"
 
-#: packages/admin/src/router.tsx:2054
+#: packages/admin/src/router.tsx:2063
 msgid "Content removed from public view"
 msgstr "Sadržaj je uklonjen iz javnog prikaza"
 
-#: packages/admin/src/router.tsx:2140
+#: packages/admin/src/router.tsx:2149
 msgid "Content reverted to draft"
 msgstr "Sadržaj je vraćen u skicu"
 
@@ -4520,8 +4592,8 @@ msgstr "Vrste sadržaja"
 
 #: packages/admin/src/components/AdminCommandPalette.tsx:198
 #: packages/admin/src/components/ContentTypeList.tsx:148
-#: packages/admin/src/components/Sidebar.tsx:604
-#: packages/admin/src/router.tsx:3821
+#: packages/admin/src/components/Sidebar.tsx:617
+#: packages/admin/src/router.tsx:3844
 msgid "Content Types"
 msgstr "Vrste sadržaja"
 
@@ -4760,6 +4832,10 @@ msgstr ""
 msgid "Couldn't add this address"
 msgstr ""
 
+#: packages/admin/src/components/review/EntryReviewBar.tsx:168
+msgid "Couldn't approve"
+msgstr ""
+
 #: packages/admin/src/components/MediaDetailPanel.tsx:841
 msgid "Couldn’t confirm whether the media item or selected folder still exists. Try again."
 msgstr "Nije moguće potvrditi postoje li još medijska stavka ili odabrana mapa. Pokušajte ponovno."
@@ -4776,7 +4852,7 @@ msgstr "WordPress nije otkriven"
 msgid "Couldn’t join. Try again."
 msgstr ""
 
-#: packages/admin/src/components/ContentEditor.tsx:5087
+#: packages/admin/src/components/ContentEditor.tsx:5106
 msgid "Couldn't load all references."
 msgstr "Nije moguće učitati sve reference."
 
@@ -4865,6 +4941,10 @@ msgstr "Nije moguće pretražiti potpise."
 #: packages/admin/src/components/settings/transfer/ExportSection.tsx:139
 msgid "Couldn’t start the export"
 msgstr "Nije moguće pokrenuti izvoz"
+
+#: packages/admin/src/components/review/EntryReviewBar.tsx:160
+msgid "Couldn't submit for review"
+msgstr ""
 
 #: packages/admin/src/components/EntryLockNotice.tsx:49
 msgid "Couldn’t take over this entry. Try again."
@@ -4998,7 +5078,7 @@ msgstr ""
 msgid "Create passkey"
 msgstr "Stvori pristupni ključ"
 
-#: packages/admin/src/components/Settings.tsx:138
+#: packages/admin/src/components/Settings.tsx:145
 #: packages/admin/src/components/settings/ApiTokenSettings.tsx:211
 #: packages/admin/src/components/settings/ApiTokenSettings.tsx:245
 #: packages/admin/src/components/settings/ApiTokenSettings.tsx:344
@@ -5115,7 +5195,7 @@ msgid "Created {0}"
 msgstr "Stvoreno {0}"
 
 #. placeholder {0}: result.locale?.toUpperCase() ?? t`new`
-#: packages/admin/src/router.tsx:2171
+#: packages/admin/src/router.tsx:2180
 msgid "Created {0} translation"
 msgstr "Stvoren prijevod: {0}"
 
@@ -5236,8 +5316,8 @@ msgstr "Prilagođeni odjeljak"
 msgid "Custom Taxonomies"
 msgstr "Prilagođene taksonomije"
 
-#: packages/admin/src/components/ContentEditor.tsx:3583
-#: packages/admin/src/components/Sidebar.tsx:869
+#: packages/admin/src/components/ContentEditor.tsx:3602
+#: packages/admin/src/components/Sidebar.tsx:898
 msgid "Customize sidebar"
 msgstr ""
 
@@ -5263,8 +5343,8 @@ msgstr "Varijanta za tamni način"
 #: packages/admin/src/components/ContentTypeList.tsx:413
 #: packages/admin/src/components/Dashboard.tsx:93
 #: packages/admin/src/components/Shell.tsx:93
-#: packages/admin/src/components/Sidebar.tsx:484
-#: packages/admin/src/router.tsx:603
+#: packages/admin/src/components/Sidebar.tsx:487
+#: packages/admin/src/router.tsx:605
 msgid "Dashboard"
 msgstr "Nadzorna ploča"
 
@@ -5307,6 +5387,10 @@ msgstr "Format datuma"
 #: packages/admin/src/components/ContentList.tsx:1208
 msgid "Date range"
 msgstr "Raspon datuma"
+
+#: packages/admin/src/components/settings/ReviewSettings.tsx:85
+msgid "Decide how many people must approve an entry before it can be published or scheduled on this site."
+msgstr ""
 
 #: packages/admin/src/components/FieldEditor.tsx:670
 msgid "Decimal number"
@@ -5925,7 +6009,7 @@ msgstr "Ukloni dovršeno: {0}"
 msgid "Dismiss import suggestion"
 msgstr "Odbaci prijedlog uvoza"
 
-#: packages/admin/src/components/ContentEditor.tsx:3883
+#: packages/admin/src/components/ContentEditor.tsx:3902
 msgid "Dismiss save error"
 msgstr ""
 
@@ -6065,7 +6149,7 @@ msgstr "Preuzmi sigurnosnu kopiju"
 msgid "Download Backup"
 msgstr "Preuzmi sigurnosnu kopiju"
 
-#: packages/admin/src/components/Settings.tsx:158
+#: packages/admin/src/components/Settings.tsx:165
 #: packages/admin/src/components/settings/BackupSettings.tsx:146
 msgid "Download backups and schedule automatic backups to storage"
 msgstr "Preuzimajte sigurnosne kopije i zakažite automatske sigurnosne kopije u pohranu"
@@ -6118,6 +6202,7 @@ msgstr ""
 #: packages/admin/src/components/calendar/CalendarEntryPanel.tsx:420
 #: packages/admin/src/components/ContentList.tsx:1077
 #: packages/admin/src/components/ContentStatusBadge.tsx:61
+#: packages/admin/src/components/review/EntryReviewBar.tsx:92
 msgid "Draft"
 msgstr "Skica"
 
@@ -6242,7 +6327,7 @@ msgstr ""
 msgid "Duplicated {name}"
 msgstr ""
 
-#: packages/admin/src/router.tsx:2195
+#: packages/admin/src/router.tsx:2204
 msgid "Duplicated as a new draft"
 msgstr ""
 
@@ -6333,12 +6418,12 @@ msgstr "Uredi {0}"
 msgid "Edit {0} field"
 msgstr "Uredi polje {0}"
 
-#: packages/admin/src/components/ContentEditor.tsx:2640
-#: packages/admin/src/components/ContentEditor.tsx:2648
+#: packages/admin/src/components/ContentEditor.tsx:2641
+#: packages/admin/src/components/ContentEditor.tsx:2649
 msgid "Edit {itemLabel}"
 msgstr "Uredi {itemLabel}"
 
-#: packages/admin/src/components/ContentEditor.tsx:2647
+#: packages/admin/src/components/ContentEditor.tsx:2648
 msgid "Edit {itemLabel}: {tabEntryTitle}"
 msgstr ""
 
@@ -6347,11 +6432,11 @@ msgstr ""
 msgid "Edit {label}"
 msgstr "Uredi {label}"
 
-#: packages/admin/src/components/ContentEditor.tsx:5353
+#: packages/admin/src/components/ContentEditor.tsx:5372
 msgid "Edit as form"
 msgstr ""
 
-#: packages/admin/src/components/ContentEditor.tsx:5353
+#: packages/admin/src/components/ContentEditor.tsx:5372
 msgid "Edit as JSON"
 msgstr ""
 
@@ -6385,12 +6470,12 @@ msgstr ""
 msgid "Edit comment"
 msgstr ""
 
-#: packages/admin/src/router.tsx:1135
+#: packages/admin/src/router.tsx:1144
 msgid "Edit content"
 msgstr ""
 
-#: packages/admin/src/router.tsx:4016
-#: packages/admin/src/router.tsx:4035
+#: packages/admin/src/router.tsx:4039
+#: packages/admin/src/router.tsx:4058
 msgid "Edit content type"
 msgstr ""
 
@@ -6446,7 +6531,7 @@ msgid "Edit media alt text, captions, and focal points"
 msgstr "Uređivanje alternativnog teksta, opisa i žarišnih točaka medija"
 
 #: packages/admin/src/components/MenuEditor.tsx:186
-#: packages/admin/src/router.tsx:3663
+#: packages/admin/src/router.tsx:3686
 msgid "Edit menu"
 msgstr ""
 
@@ -6477,7 +6562,7 @@ msgid "Edit role"
 msgstr "Uredi ulogu"
 
 #: packages/admin/src/components/SectionEditor.tsx:50
-#: packages/admin/src/router.tsx:3766
+#: packages/admin/src/router.tsx:3789
 msgid "Edit section"
 msgstr ""
 
@@ -6595,10 +6680,10 @@ msgid "em1.…"
 msgstr "em1.…"
 
 #: packages/admin/src/components/InviteAcceptPage.tsx:69
-#: packages/admin/src/components/Settings.tsx:149
+#: packages/admin/src/components/Settings.tsx:156
 #: packages/admin/src/components/SignupPage.tsx:220
 #: packages/admin/src/components/users/UserDetail.tsx:158
-#: packages/admin/src/router.tsx:3418
+#: packages/admin/src/router.tsx:3441
 msgid "Email"
 msgstr "E-pošta"
 
@@ -6645,9 +6730,9 @@ msgstr ""
 msgid "Email provider active"
 msgstr "Pružatelj e-pošte je aktivan"
 
-#: packages/admin/src/components/Settings.tsx:144
+#: packages/admin/src/components/Settings.tsx:151
 #: packages/admin/src/components/settings/EmailSettings.tsx:181
-#: packages/admin/src/router.tsx:3417
+#: packages/admin/src/router.tsx:3440
 msgid "Email Settings"
 msgstr "Postavke e-pošte"
 
@@ -6735,7 +6820,7 @@ msgstr "EmDash pretražuje postojeći sadržaj."
 msgid "EmDash never receives your PIN, password, or biometric information."
 msgstr "EmDash nikada ne prima vaš PIN, lozinku ni biometrijske podatke."
 
-#: packages/admin/src/router.tsx:2670
+#: packages/admin/src/router.tsx:2679
 msgid "EmDash or this entry’s fields changed since you opened it."
 msgstr ""
 
@@ -6949,7 +7034,7 @@ msgid "Enter a valid time"
 msgstr ""
 
 #: packages/admin/src/components/block-field-notes.tsx:51
-#: packages/admin/src/components/ContentEditor.tsx:5277
+#: packages/admin/src/components/ContentEditor.tsx:5296
 msgid "Enter a valid URL (e.g. https://example.com)"
 msgstr "Unesite valjani URL (npr. https://primjer.hr)"
 
@@ -6986,7 +7071,7 @@ msgstr "Unesite e-poštu"
 msgid "Enter name"
 msgstr "Unesite ime"
 
-#: packages/admin/src/components/ContentEditor.tsx:4414
+#: packages/admin/src/components/ContentEditor.tsx:4433
 msgid "Enter plain text..."
 msgstr ""
 
@@ -6994,7 +7079,7 @@ msgstr ""
 msgid "Enter SMTP password"
 msgstr ""
 
-#: packages/admin/src/components/ContentEditor.tsx:4195
+#: packages/admin/src/components/ContentEditor.tsx:4214
 msgid "Enter text..."
 msgstr ""
 
@@ -7039,6 +7124,10 @@ msgstr "Unosi koji se povezuju s ovim"
 msgid "Entries this one links to"
 msgstr "Unosi s kojima se ovaj povezuje"
 
+#: packages/admin/src/components/review/ReviewQueue.tsx:35
+msgid "Entries waiting for your approval. Open one to read it, then approve it or request changes."
+msgstr ""
+
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:124
 msgid "Entry"
 msgstr ""
@@ -7055,7 +7144,7 @@ msgstr "unos na strani koja povezuje"
 #: packages/admin/src/components/MenuEditor.tsx:358
 #: packages/admin/src/components/SetupWizard.tsx:609
 #: packages/admin/src/components/TaxonomyManager.tsx:1127
-#: packages/admin/src/router.tsx:4367
+#: packages/admin/src/router.tsx:4392
 msgid "Error"
 msgstr "Pogreška"
 
@@ -7284,6 +7373,10 @@ msgstr "Analiza uvoza nije uspjela"
 msgid "Failed to analyze WordPress site"
 msgstr "Analiza WordPress web-stranice nije uspjela"
 
+#: packages/admin/src/lib/api/review.ts:95
+msgid "Failed to approve"
+msgstr ""
+
 #: packages/admin/src/lib/api/transfer.ts:532
 msgid "Failed to approve request"
 msgstr "Odobravanje zahtjeva nije uspjelo"
@@ -7447,7 +7540,7 @@ msgid "Failed to create term translation"
 msgstr ""
 
 #: packages/admin/src/components/TaxonomySidebar.tsx:874
-#: packages/admin/src/router.tsx:2176
+#: packages/admin/src/router.tsx:2185
 msgid "Failed to create translation"
 msgstr "Stvaranje prijevoda nije uspjelo"
 
@@ -7459,7 +7552,7 @@ msgstr ""
 msgid "Failed to create widget area"
 msgstr ""
 
-#: packages/admin/src/router.tsx:866
+#: packages/admin/src/router.tsx:875
 msgid "Failed to delete"
 msgstr "Brisanje nije uspjelo"
 
@@ -7593,8 +7686,8 @@ msgstr "Zatvaranje dobrodošlice nije uspjelo"
 msgid "Failed to download a package file"
 msgstr "Preuzimanje datoteke paketa nije uspjelo"
 
-#: packages/admin/src/router.tsx:797
-#: packages/admin/src/router.tsx:2199
+#: packages/admin/src/router.tsx:806
+#: packages/admin/src/router.tsx:2208
 msgid "Failed to duplicate"
 msgstr "Dupliciranje nije uspjelo"
 
@@ -7864,7 +7957,7 @@ msgstr "Dohvaćanje statusa ažuriranja nije uspjelo"
 #: packages/admin/src/lib/api/current-user.ts:32
 #: packages/admin/src/lib/api/users.ts:91
 #: packages/admin/src/lib/api/users.ts:96
-#: packages/admin/src/router.tsx:3173
+#: packages/admin/src/router.tsx:3182
 msgid "Failed to fetch user"
 msgstr "Dohvaćanje korisnika nije uspjelo"
 
@@ -7949,7 +8042,7 @@ msgstr "Dohvaćanje popisa polja potpisa nije uspjelo"
 msgid "Failed to list files to upload"
 msgstr "Dohvaćanje popisa datoteka za prijenos nije uspjelo"
 
-#: packages/admin/src/router.tsx:587
+#: packages/admin/src/router.tsx:589
 msgid "Failed to load admin"
 msgstr "Učitavanje administracije nije uspjelo"
 
@@ -7988,6 +8081,10 @@ msgstr ""
 #: packages/admin/src/components/settings/EmailSettings.tsx:204
 msgid "Failed to load email settings"
 msgstr "Učitavanje postavki e-pošte nije uspjelo"
+
+#: packages/admin/src/lib/api/review.ts:112
+msgid "Failed to load entries to review"
+msgstr ""
 
 #: packages/admin/src/lib/api/transfer.ts:336
 #: packages/admin/src/lib/api/transfer.ts:354
@@ -8063,6 +8160,10 @@ msgstr "Učitavanje dodataka nije uspjelo: {0}"
 msgid "Failed to load plugins. The registry aggregator may be unreachable."
 msgstr "Učitavanje dodataka nije uspjelo. Agregator registra možda nije dostupan."
 
+#: packages/admin/src/lib/api/review.ts:119
+msgid "Failed to load review settings"
+msgstr ""
+
 #: packages/admin/src/components/settings/SessionList.tsx:101
 #: packages/admin/src/lib/api/sessions.ts:27
 msgid "Failed to load sessions"
@@ -8091,6 +8192,10 @@ msgstr ""
 
 #: packages/admin/src/lib/api/publish-webhook.ts:41
 msgid "Failed to load the live site's answer"
+msgstr ""
+
+#: packages/admin/src/lib/api/review.ts:85
+msgid "Failed to load the review"
 msgstr ""
 
 #: packages/admin/src/lib/api/rollback.ts:54
@@ -8140,7 +8245,7 @@ msgid "Failed to open the site"
 msgstr ""
 
 #: packages/admin/src/lib/api/comments.ts:131
-#: packages/admin/src/router.tsx:3262
+#: packages/admin/src/router.tsx:3271
 msgid "Failed to perform bulk action"
 msgstr "Izvršavanje grupne radnje nije uspjelo"
 
@@ -8157,9 +8262,9 @@ msgstr "Priprema uvoza nije uspjela"
 msgid "Failed to probe URL"
 msgstr ""
 
-#: packages/admin/src/router.tsx:822
-#: packages/admin/src/router.tsx:2034
-#: packages/admin/src/router.tsx:2409
+#: packages/admin/src/router.tsx:831
+#: packages/admin/src/router.tsx:2043
+#: packages/admin/src/router.tsx:2418
 msgid "Failed to publish"
 msgstr "Objava nije uspjela"
 
@@ -8175,7 +8280,7 @@ msgstr "Čitanje korištenja polja potpisa nije uspjelo"
 msgid "Failed to read the backup file"
 msgstr ""
 
-#: packages/admin/src/router.tsx:3875
+#: packages/admin/src/router.tsx:3898
 msgid "Failed to register {slug}"
 msgstr ""
 
@@ -8242,12 +8347,16 @@ msgstr "Zamjena medijske slike nije uspjela"
 msgid "Failed to reply"
 msgstr ""
 
+#: packages/admin/src/lib/api/review.ts:107
+msgid "Failed to request changes"
+msgstr ""
+
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:1290
 #: packages/admin/src/lib/api/multisite.ts:275
 msgid "Failed to resend the invitation"
 msgstr ""
 
-#: packages/admin/src/router.tsx:771
+#: packages/admin/src/router.tsx:780
 msgid "Failed to restore"
 msgstr "Vraćanje nije uspjelo"
 
@@ -8278,11 +8387,11 @@ msgstr "Prepisivanje URL-ova nije uspjelo"
 msgid "Failed to roll back"
 msgstr ""
 
-#: packages/admin/src/components/ContentEditor.tsx:3623
-#: packages/admin/src/components/ContentEditor.tsx:3875
-#: packages/admin/src/router.tsx:1019
-#: packages/admin/src/router.tsx:1852
-#: packages/admin/src/router.tsx:4069
+#: packages/admin/src/components/ContentEditor.tsx:3642
+#: packages/admin/src/components/ContentEditor.tsx:3894
+#: packages/admin/src/router.tsx:1028
+#: packages/admin/src/router.tsx:1861
+#: packages/admin/src/router.tsx:4092
 msgid "Failed to save"
 msgstr "Spremanje nije uspjelo"
 
@@ -8297,6 +8406,11 @@ msgstr "Spremanje postavki sigurnosnih kopija nije uspjelo"
 #: packages/admin/src/components/settings/EmailSettings.tsx:88
 #: packages/admin/src/lib/api/email-settings.ts:90
 msgid "Failed to save email settings"
+msgstr ""
+
+#: packages/admin/src/components/settings/ReviewSettings.tsx:76
+#: packages/admin/src/lib/api/review.ts:133
+msgid "Failed to save review settings"
 msgstr ""
 
 #: packages/admin/src/components/PluginSettings.tsx:75
@@ -8380,13 +8494,17 @@ msgstr "Pokretanje izvoza nije uspjelo"
 msgid "Failed to start import"
 msgstr "Pokretanje uvoza nije uspjelo"
 
+#: packages/admin/src/lib/api/review.ts:90
+msgid "Failed to submit for review"
+msgstr ""
+
 #: packages/admin/src/lib/api/marketplace.ts:390
 #: packages/admin/src/lib/api/registry.ts:1003
 msgid "Failed to uninstall plugin"
 msgstr "Deinstalacija dodatka nije uspjela"
 
-#: packages/admin/src/router.tsx:2059
-#: packages/admin/src/router.tsx:2456
+#: packages/admin/src/router.tsx:2068
+#: packages/admin/src/router.tsx:2465
 msgid "Failed to unpublish"
 msgstr "Povlačenje objave nije uspjelo"
 
@@ -8394,8 +8512,8 @@ msgstr "Povlačenje objave nije uspjelo"
 msgid "Failed to unpublish content"
 msgstr ""
 
-#: packages/admin/src/router.tsx:2146
-#: packages/admin/src/router.tsx:2550
+#: packages/admin/src/router.tsx:2155
+#: packages/admin/src/router.tsx:2559
 msgid "Failed to unschedule"
 msgstr "Uklanjanje rasporeda nije uspjelo"
 
@@ -8403,7 +8521,7 @@ msgstr "Uklanjanje rasporeda nije uspjelo"
 msgid "Failed to unschedule content"
 msgstr ""
 
-#: packages/admin/src/router.tsx:845
+#: packages/admin/src/router.tsx:854
 msgid "Failed to update"
 msgstr "Ažuriranje nije uspjelo"
 
@@ -8502,7 +8620,7 @@ msgstr "Ažuriranje postavki nije uspjelo"
 msgid "Failed to update site"
 msgstr ""
 
-#: packages/admin/src/router.tsx:3226
+#: packages/admin/src/router.tsx:3235
 msgid "Failed to update status"
 msgstr "Ažuriranje statusa nije uspjelo"
 
@@ -8743,7 +8861,7 @@ msgstr ""
 msgid "Find files in this site's storage that are not in the media library yet, and add them."
 msgstr ""
 
-#: packages/admin/src/router.tsx:1261
+#: packages/admin/src/router.tsx:1270
 msgid "Find it in this entry’s revisions."
 msgstr ""
 
@@ -8772,11 +8890,11 @@ msgstr "Samo komentatori koji komentiraju prvi put"
 msgid "Fix {field} in the {block} block to resume saving."
 msgstr ""
 
-#: packages/admin/src/components/ContentEditor.tsx:2618
+#: packages/admin/src/components/ContentEditor.tsx:2619
 msgid "Fix invalid fields before changing the publication date"
 msgstr "Ispravite nevaljana polja prije promjene datuma objave"
 
-#: packages/admin/src/components/ContentEditor.tsx:2541
+#: packages/admin/src/components/ContentEditor.tsx:2542
 msgid "Fix invalid fields before changing the schedule"
 msgstr "Ispravite nevaljana polja prije promjene rasporeda"
 
@@ -8799,7 +8917,7 @@ msgid "Focal point. Use arrow keys to move it."
 msgstr "Žarišna točka. Pomičite je tipkama sa strelicama."
 
 #: packages/admin/src/components/MediaPickerModal.tsx:1296
-#: packages/admin/src/router.tsx:3078
+#: packages/admin/src/router.tsx:3087
 msgid "Folder"
 msgstr "Mapa"
 
@@ -8807,7 +8925,7 @@ msgstr "Mapa"
 msgid "Folder deleted"
 msgstr "Mapa izbrisana"
 
-#: packages/admin/src/router.tsx:2857
+#: packages/admin/src/router.tsx:2866
 msgid "Folder no longer exists"
 msgstr "Mapa više ne postoji"
 
@@ -8926,13 +9044,13 @@ msgstr "Galerija"
 msgid "Gallery settings"
 msgstr "Postavke galerije"
 
-#: packages/admin/src/components/Settings.tsx:63
-#: packages/admin/src/router.tsx:3473
+#: packages/admin/src/components/Settings.tsx:64
+#: packages/admin/src/router.tsx:3496
 msgid "General"
 msgstr "Općenito"
 
 #: packages/admin/src/components/settings/GeneralSettings.tsx:311
-#: packages/admin/src/router.tsx:3472
+#: packages/admin/src/router.tsx:3495
 msgid "General Settings"
 msgstr "Opće postavke"
 
@@ -8968,7 +9086,7 @@ msgstr "Dajte ovom pristupnom ključu naziv kako biste ga kasnije lakše prepozn
 msgid "Go"
 msgstr "Go"
 
-#: packages/admin/src/components/ContentEditor.tsx:2528
+#: packages/admin/src/components/ContentEditor.tsx:2529
 msgid "Go back to editing first."
 msgstr ""
 
@@ -8985,7 +9103,7 @@ msgid "Go to block"
 msgstr ""
 
 #: packages/admin/src/components/WordPressImport.tsx:2527
-#: packages/admin/src/router.tsx:4387
+#: packages/admin/src/router.tsx:4412
 msgid "Go to Dashboard"
 msgstr "Idi na nadzornu ploču"
 
@@ -9160,8 +9278,8 @@ msgstr ""
 msgid "Hidden from search engines until you go live"
 msgstr ""
 
-#: packages/admin/src/components/ContentEditor.tsx:3138
-#: packages/admin/src/components/ContentEditor.tsx:3139
+#: packages/admin/src/components/ContentEditor.tsx:3147
+#: packages/admin/src/components/ContentEditor.tsx:3148
 msgid "Hide comments"
 msgstr ""
 
@@ -9221,7 +9339,7 @@ msgstr "Pogoci"
 msgid "Hold an entry while someone is editing it, and refuse other writers"
 msgstr "Zadrži unos dok ga netko uređuje i odbij ostale pisce"
 
-#: packages/admin/src/components/ContentEditor.tsx:4647
+#: packages/admin/src/components/ContentEditor.tsx:4666
 msgid "Holds an entry ID. Set a target collection under Content Types to pick entries instead."
 msgstr "Sadrži ID unosa. Postavite ciljnu zbirku u odjeljku Vrste sadržaja kako biste umjesto toga birali unose."
 
@@ -9489,7 +9607,7 @@ msgstr ""
 #: packages/admin/src/components/AdminCommandPalette.tsx:240
 #: packages/admin/src/components/MediaLibrary.tsx:862
 #: packages/admin/src/components/settings/transfer/ImportSection.tsx:210
-#: packages/admin/src/components/Sidebar.tsx:651
+#: packages/admin/src/components/Sidebar.tsx:664
 #: packages/admin/src/components/WordPressImport.tsx:793
 msgid "Import"
 msgstr "Uvoz"
@@ -9551,7 +9669,7 @@ msgid "Import from storage"
 msgstr ""
 
 #: packages/admin/src/components/WordPressImport.tsx:746
-#: packages/admin/src/router.tsx:3648
+#: packages/admin/src/router.tsx:3671
 msgid "Import from WordPress"
 msgstr "Uvoz iz WordPressa"
 
@@ -9648,6 +9766,10 @@ msgstr ""
 
 #: packages/admin/src/components/settings/RestoreBackupSection.tsx:38
 msgid "In \"{collection}\", an entry on the site and one in the backup both use the slug \"{detail}\"."
+msgstr ""
+
+#: packages/admin/src/components/review/EntryReviewBar.tsx:94
+msgid "In review"
 msgstr ""
 
 #: packages/admin/src/components/MediaUsedIn.tsx:355
@@ -9860,7 +9982,7 @@ msgstr "NEVALJAN HANDLE"
 msgid "Invalid invite link"
 msgstr "Nevaljana poveznica pozivnice"
 
-#: packages/admin/src/components/ContentEditor.tsx:5418
+#: packages/admin/src/components/ContentEditor.tsx:5437
 #: packages/admin/src/components/JsonShapeField.tsx:132
 msgid "Invalid JSON"
 msgstr "Nevaljan JSON"
@@ -9948,7 +10070,7 @@ msgstr "Izolirani okvir"
 msgid "It can once someone who may edit the entry saves it."
 msgstr ""
 
-#: packages/admin/src/components/ContentEditor.tsx:3242
+#: packages/admin/src/components/ContentEditor.tsx:3261
 msgid "It has formatting this editor can’t keep."
 msgstr ""
 
@@ -9964,7 +10086,7 @@ msgstr ""
 msgid "It was started somewhere else, so its plan can no longer be changed. Its progress will appear here."
 msgstr "Pokrenut je negdje drugdje, pa se njegov plan više ne može mijenjati. Njegov napredak prikazivat će se ovdje."
 
-#: packages/admin/src/router.tsx:2691
+#: packages/admin/src/router.tsx:2700
 msgid "It’s shown read-only. An entry in Trash can be restored from there."
 msgstr ""
 
@@ -10056,7 +10178,7 @@ msgstr ""
 msgid "Joining..."
 msgstr ""
 
-#: packages/admin/src/components/ContentEditor.tsx:3609
+#: packages/admin/src/components/ContentEditor.tsx:3628
 #: packages/admin/src/components/SaveButton.tsx:54
 msgid "Joining…"
 msgstr ""
@@ -10162,7 +10284,7 @@ msgstr "Natpis (jednina)"
 
 #: packages/admin/src/components/Dashboard.tsx:442
 #: packages/admin/src/components/settings/LandingPageSetting.tsx:51
-#: packages/admin/src/components/Sidebar.tsx:499
+#: packages/admin/src/components/Sidebar.tsx:512
 msgid "Landing page"
 msgstr ""
 
@@ -10176,8 +10298,8 @@ msgstr "Vodoravno"
 
 #: packages/admin/src/components/auth/SignInLayout.tsx:23
 #: packages/admin/src/components/editor/CodeBlockNode.tsx:286
-#: packages/admin/src/components/Settings.tsx:189
-#: packages/admin/src/components/Settings.tsx:203
+#: packages/admin/src/components/Settings.tsx:196
+#: packages/admin/src/components/Settings.tsx:210
 msgid "Language"
 msgstr "Jezik"
 
@@ -10293,6 +10415,10 @@ msgstr ""
 #: packages/admin/src/components/PortableTextEditor.tsx:4403
 msgid "Left"
 msgstr "Lijevo"
+
+#: packages/admin/src/components/settings/ReviewSettings.tsx:165
+msgid "Let people approve their own work"
+msgstr ""
 
 #: packages/admin/src/components/MediaLibrary.tsx:358
 #: packages/admin/src/components/MediaLibrary.tsx:483
@@ -10497,8 +10623,8 @@ msgid "Load preview"
 msgstr "Učitaj pregled"
 
 #: packages/admin/src/components/calendar/CalendarToolbar.tsx:113
-#: packages/admin/src/components/ContentEditor.tsx:3292
-#: packages/admin/src/router.tsx:4342
+#: packages/admin/src/components/ContentEditor.tsx:3311
+#: packages/admin/src/router.tsx:4367
 msgid "Loading"
 msgstr "Učitavanje"
 
@@ -10527,8 +10653,8 @@ msgstr "Učitavanje zbirki..."
 msgid "Loading comments..."
 msgstr "Učitavanje komentara..."
 
-#: packages/admin/src/router.tsx:4344
-#: packages/admin/src/router.tsx:4356
+#: packages/admin/src/router.tsx:4369
+#: packages/admin/src/router.tsx:4381
 msgid "Loading configuration..."
 msgstr "Učitavanje konfiguracije..."
 
@@ -10594,7 +10720,7 @@ msgstr ""
 msgid "Loading redirects..."
 msgstr "Učitavanje preusmjeravanja..."
 
-#: packages/admin/src/components/ContentEditor.tsx:5095
+#: packages/admin/src/components/ContentEditor.tsx:5114
 msgid "Loading references..."
 msgstr "Učitavanje referenci..."
 
@@ -10610,6 +10736,7 @@ msgstr "Učitavanje odjeljaka..."
 
 #: packages/admin/src/components/PluginSettings.tsx:121
 #: packages/admin/src/components/settings/GeneralSettings.tsx:322
+#: packages/admin/src/components/settings/ReviewSettings.tsx:95
 #: packages/admin/src/components/settings/SeoSettings.tsx:139
 #: packages/admin/src/components/settings/SocialSettings.tsx:100
 #: packages/admin/src/components/settings/UploadSettings.tsx:124
@@ -10663,6 +10790,7 @@ msgstr "Učitavanje widgeta..."
 #: packages/admin/src/components/PortableTextEditor.tsx:1971
 #: packages/admin/src/components/Redirects.tsx:867
 #: packages/admin/src/components/RegistryBrowse.tsx:179
+#: packages/admin/src/components/review/ReviewQueue.tsx:41
 #: packages/admin/src/components/revisions/RevisionRollbackDialog.tsx:138
 #: packages/admin/src/components/SandboxedPluginPage.tsx:110
 #: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:230
@@ -10731,7 +10859,7 @@ msgstr "Zaključaj omjer stranica"
 msgid "Locked because this field has stored values. Delete the values (or the field) to change this."
 msgstr "Zaključano jer ovo polje ima pohranjene vrijednosti. Izbrišite vrijednosti (ili polje) da biste ovo promijenili."
 
-#: packages/admin/src/router.tsx:498
+#: packages/admin/src/router.tsx:500
 msgid "Log in"
 msgstr ""
 
@@ -10790,7 +10918,7 @@ msgid "Make primary"
 msgstr ""
 
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:292
-#: packages/admin/src/components/Sidebar.tsx:468
+#: packages/admin/src/components/Sidebar.tsx:471
 msgid "Manage"
 msgstr "Upravljanje"
 
@@ -10832,7 +10960,7 @@ msgstr "Upravljajte osobama i timovima koji se navode kao autori vašeg sadržaj
 msgid "Manage URL redirects and view 404 errors."
 msgstr "Upravljajte preusmjeravanjima URL-ova i pregledajte pogreške 404."
 
-#: packages/admin/src/components/Settings.tsx:108
+#: packages/admin/src/components/Settings.tsx:115
 #: packages/admin/src/components/settings/SecuritySettings.tsx:95
 msgid "Manage your passkeys and authentication"
 msgstr "Upravljajte pristupnim ključevima i provjerom autentičnosti"
@@ -10884,11 +11012,11 @@ msgstr "Markdown"
 msgid "Marketplace"
 msgstr "Tržnica"
 
-#: packages/admin/src/router.tsx:3636
+#: packages/admin/src/router.tsx:3659
 msgid "Marketplace browsing is no longer available."
 msgstr "Pregledavanje tržnice više nije dostupno."
 
-#: packages/admin/src/router.tsx:3609
+#: packages/admin/src/router.tsx:3632
 msgid "Marketplace browsing is no longer available. Manage installed plugins from Plugins."
 msgstr "Pregledavanje tržnice više nije dostupno. Instaliranim dodacima upravljajte u odjeljku Dodaci."
 
@@ -10938,14 +11066,14 @@ msgstr "MDX"
 
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:182
 #: packages/admin/src/components/PortableTextEditor.tsx:508
-#: packages/admin/src/components/Settings.tsx:82
+#: packages/admin/src/components/Settings.tsx:89
 #: packages/admin/src/components/settings/transfer/labels.ts:17
 #: packages/admin/src/components/settings/transfer/labels.ts:84
-#: packages/admin/src/components/Sidebar.tsx:525
+#: packages/admin/src/components/Sidebar.tsx:538
 #: packages/admin/src/components/WordPressImport.tsx:807
 #: packages/admin/src/components/WordPressImport.tsx:1214
 #: packages/admin/src/components/WordPressImport.tsx:1407
-#: packages/admin/src/router.tsx:2815
+#: packages/admin/src/router.tsx:2824
 msgid "Media"
 msgstr "Mediji"
 
@@ -11019,13 +11147,13 @@ msgstr "Rezultati medija"
 msgid "Media storage"
 msgstr ""
 
-#: packages/admin/src/router.tsx:3330
+#: packages/admin/src/router.tsx:3339
 msgid "Media Usage"
 msgstr ""
 
-#: packages/admin/src/components/Settings.tsx:87
+#: packages/admin/src/components/Settings.tsx:94
 #: packages/admin/src/components/settings/MediaUsageSettings.tsx:299
-#: packages/admin/src/router.tsx:3331
+#: packages/admin/src/router.tsx:3340
 msgid "Media usage tracking"
 msgstr "Praćenje korištenja medija"
 
@@ -11118,9 +11246,9 @@ msgstr ""
 #: packages/admin/src/components/AdminCommandPalette.tsx:174
 #: packages/admin/src/components/MenuList.tsx:159
 #: packages/admin/src/components/settings/transfer/labels.ts:28
-#: packages/admin/src/components/Sidebar.tsx:546
+#: packages/admin/src/components/Sidebar.tsx:559
 #: packages/admin/src/components/WordPressImport.tsx:1218
-#: packages/admin/src/router.tsx:3656
+#: packages/admin/src/router.tsx:3679
 msgid "Menus"
 msgstr "Izbornici"
 
@@ -11284,7 +11412,7 @@ msgstr "Premjestiti „{title}“ u smeće? Kasnije ga možete vratiti."
 
 #. placeholder {0}: blockType.label
 #. placeholder {0}: referenceRowLabel(row)
-#: packages/admin/src/components/ContentEditor.tsx:5062
+#: packages/admin/src/components/ContentEditor.tsx:5081
 #: packages/admin/src/components/FieldEditor.tsx:1531
 msgid "Move {0} down"
 msgstr "Pomakni {0} dolje"
@@ -11301,7 +11429,7 @@ msgstr "Pomakni {0} kasnije"
 
 #. placeholder {0}: blockType.label
 #. placeholder {0}: referenceRowLabel(row)
-#: packages/admin/src/components/ContentEditor.tsx:5051
+#: packages/admin/src/components/ContentEditor.tsx:5070
 #: packages/admin/src/components/FieldEditor.tsx:1512
 msgid "Move {0} up"
 msgstr "Pomakni {0} gore"
@@ -11326,7 +11454,7 @@ msgstr ""
 msgid "Move the focal point to choose what stays visible in cropped images."
 msgstr "Pomaknite žarišnu točku kako biste odabrali što ostaje vidljivo na obrezanim slikama."
 
-#: packages/admin/src/components/Settings.tsx:166
+#: packages/admin/src/components/Settings.tsx:173
 msgid "Move this site to another EmDash installation, or import a site package"
 msgstr "Premjestite ovu web-stranicu na drugu EmDash instalaciju ili uvezite paket web-stranice"
 
@@ -11387,11 +11515,11 @@ msgstr ""
 msgid "Moved {name} to position {position} of {total}"
 msgstr ""
 
-#: packages/admin/src/router.tsx:842
+#: packages/admin/src/router.tsx:851
 msgid "Moved {total} items to draft"
 msgstr "Stavki vraćenih u skicu: {total}"
 
-#: packages/admin/src/router.tsx:863
+#: packages/admin/src/router.tsx:872
 msgid "Moved {total} items to trash"
 msgstr "Stavki premještenih u smeće: {total}"
 
@@ -11525,9 +11653,17 @@ msgstr ""
 msgid "Name the field and choose what it accepts."
 msgstr ""
 
+#: packages/admin/src/components/settings/ReviewSettings.tsx:201
+msgid "Name the reviewers of a collection to let only them approve its entries. Leave a collection empty to use the roles above."
+msgstr ""
+
 #: packages/admin/src/components/Sections.tsx:246
 msgid "Name your section, then add its content in the editor."
 msgstr "Imenujte odjeljak, zatim dodajte njegov sadržaj u uređivaču."
+
+#: packages/admin/src/components/settings/ReviewSettings.tsx:200
+msgid "Named reviewers"
+msgstr ""
 
 #: packages/admin/src/components/TaxonomySidebar.tsx:624
 msgid "Navigate"
@@ -11554,6 +11690,12 @@ msgstr ""
 msgid "Needs attention"
 msgstr "Zahtijeva pozornost"
 
+#: packages/admin/src/components/review/ReviewQueue.tsx:33
+#: packages/admin/src/components/Sidebar.tsx:499
+#: packages/admin/src/router.tsx:637
+msgid "Needs my review"
+msgstr ""
+
 #: packages/admin/src/components/users/UserDetail.tsx:240
 #: packages/admin/src/components/users/UserList.tsx:192
 msgid "Never"
@@ -11563,7 +11705,7 @@ msgstr "Nikada"
 msgid "Never signed in"
 msgstr ""
 
-#: packages/admin/src/router.tsx:2171
+#: packages/admin/src/router.tsx:2180
 msgid "new"
 msgstr "novo"
 
@@ -11571,8 +11713,8 @@ msgstr "novo"
 msgid "NEW"
 msgstr "NOVO"
 
-#: packages/admin/src/components/ContentEditor.tsx:2640
-#: packages/admin/src/components/ContentEditor.tsx:2645
+#: packages/admin/src/components/ContentEditor.tsx:2641
+#: packages/admin/src/components/ContentEditor.tsx:2646
 msgid "New {itemLabel}"
 msgstr "Novi {itemLabel}"
 
@@ -11594,11 +11736,11 @@ msgstr "Novo polje potpisa"
 msgid "New collection"
 msgstr "Nova zbirka"
 
-#: packages/admin/src/router.tsx:971
+#: packages/admin/src/router.tsx:980
 msgid "New content"
 msgstr ""
 
-#: packages/admin/src/router.tsx:3918
+#: packages/admin/src/router.tsx:3941
 msgid "New content type"
 msgstr ""
 
@@ -11818,6 +11960,10 @@ msgstr ""
 #: packages/admin/src/components/Dashboard.tsx:697
 msgid "No collections configured"
 msgstr "Nema konfiguriranih zbirki"
+
+#: packages/admin/src/components/settings/ReviewSettings.tsx:205
+msgid "No collections yet."
+msgstr ""
 
 #: packages/admin/src/components/comments/CommentInbox.tsx:627
 msgid "No comments awaiting moderation."
@@ -12119,7 +12265,7 @@ msgstr ""
 msgid "No redirects yet"
 msgstr "Još nema preusmjeravanja"
 
-#: packages/admin/src/components/ContentEditor.tsx:5005
+#: packages/admin/src/components/ContentEditor.tsx:5024
 msgid "No references selected."
 msgstr "Nije odabrana nijedna referenca."
 
@@ -12147,7 +12293,7 @@ msgid "No results for \"{debouncedQuery}\". Try a different search term."
 msgstr "Nema rezultata za „{debouncedQuery}“. Pokušajte s drugim pojmom za pretraživanje."
 
 #: packages/admin/src/components/AdminCommandPalette.tsx:490
-#: packages/admin/src/components/Settings.tsx:213
+#: packages/admin/src/components/Settings.tsx:220
 msgid "No results found"
 msgstr "Nema rezultata"
 
@@ -12250,6 +12396,10 @@ msgstr "Ništa"
 msgid "None (top level)"
 msgstr "Ništa (najviša razina)"
 
+#: packages/admin/src/components/settings/ReviewSettings.tsx:126
+msgid "None: publish without review"
+msgstr ""
+
 #: packages/admin/src/components/settings/EmailSettings.tsx:301
 msgid "noreply@example.com"
 msgstr ""
@@ -12280,13 +12430,13 @@ msgstr "Nije upareno"
 msgid "Not recorded in this version"
 msgstr ""
 
-#: packages/admin/src/components/ContentEditor.tsx:3613
+#: packages/admin/src/components/ContentEditor.tsx:3632
 #: packages/admin/src/components/SaveButton.tsx:56
 #: packages/admin/src/components/SaveButton.tsx:57
 msgid "Not saved"
 msgstr ""
 
-#: packages/admin/src/components/ContentEditor.tsx:3625
+#: packages/admin/src/components/ContentEditor.tsx:3644
 msgid "Not saved yet"
 msgstr ""
 
@@ -12315,6 +12465,10 @@ msgstr ""
 
 #: packages/admin/src/components/Dashboard.tsx:801
 msgid "Nothing is due to publish in the next two months"
+msgstr ""
+
+#: packages/admin/src/components/review/ReviewQueue.tsx:57
+msgid "Nothing is waiting for your review."
 msgstr ""
 
 #: packages/admin/src/components/calendar/CalendarMonth.tsx:547
@@ -12375,7 +12529,7 @@ msgstr "OAuth autorizacija zahtijeva HTTPS. Upotrijebite ručno unesene vjerodaj
 msgid "Off"
 msgstr "Isključeno"
 
-#: packages/admin/src/components/ContentEditor.tsx:3611
+#: packages/admin/src/components/ContentEditor.tsx:3630
 #: packages/admin/src/components/SaveButton.tsx:55
 msgid "Offline"
 msgstr ""
@@ -12477,7 +12631,7 @@ msgid "Open"
 msgstr "Otvori"
 
 #. placeholder {0}: referenceRowLabel(row)
-#: packages/admin/src/components/ContentEditor.tsx:5040
+#: packages/admin/src/components/ContentEditor.tsx:5059
 msgid "Open {0} in a new tab"
 msgstr "Otvori {0} u novoj kartici"
 
@@ -12638,7 +12792,7 @@ msgstr "Poredani blokovi za izradu stranica"
 
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:280
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:143
-#: packages/admin/src/router.tsx:3749
+#: packages/admin/src/router.tsx:3772
 msgid "Organization"
 msgstr ""
 
@@ -12654,8 +12808,8 @@ msgstr ""
 #: packages/admin/src/components/multisite/OrganizationsPage.tsx:56
 #: packages/admin/src/components/multisite/PeoplePage.tsx:114
 #: packages/admin/src/components/multisite/SiteSwitcher.tsx:58
-#: packages/admin/src/components/Sidebar.tsx:619
-#: packages/admin/src/router.tsx:3705
+#: packages/admin/src/components/Sidebar.tsx:632
+#: packages/admin/src/router.tsx:3728
 msgid "Organizations"
 msgstr ""
 
@@ -12746,11 +12900,11 @@ msgstr "Sažetak paketa (digest)"
 msgid "Package downloaded"
 msgstr "Paket preuzet"
 
-#: packages/admin/src/router.tsx:4247
+#: packages/admin/src/router.tsx:4270
 msgid "Page not found"
 msgstr ""
 
-#: packages/admin/src/router.tsx:4382
+#: packages/admin/src/router.tsx:4407
 msgid "Page Not Found"
 msgstr "Stranica nije pronađena"
 
@@ -12962,8 +13116,8 @@ msgid "Pending invitations"
 msgstr ""
 
 #: packages/admin/src/components/multisite/PeoplePage.tsx:48
-#: packages/admin/src/components/Sidebar.tsx:625
-#: packages/admin/src/router.tsx:3738
+#: packages/admin/src/components/Sidebar.tsx:638
+#: packages/admin/src/router.tsx:3761
 msgid "People"
 msgstr ""
 
@@ -12988,6 +13142,10 @@ msgstr "Osobe koje se javno prikazuju na ovoj objavi."
 msgid "People to mention"
 msgstr ""
 
+#: packages/admin/src/components/settings/ReviewSettings.tsx:178
+msgid "People with these roles can approve entries in any collection that doesn't name its own reviewers."
+msgstr ""
+
 #: packages/admin/src/components/ListPaginationFooter.tsx:128
 msgid "Per page"
 msgstr "Po stranici"
@@ -13005,7 +13163,7 @@ msgstr "Trajno izbrisati „{title}“? Ovo se ne može poništiti."
 msgid "Permissions"
 msgstr "Dopuštenja"
 
-#: packages/admin/src/components/Settings.tsx:172
+#: packages/admin/src/components/Settings.tsx:179
 msgid "Personal"
 msgstr ""
 
@@ -13075,7 +13233,7 @@ msgid "Please enter a valid URL"
 msgstr "Unesite valjani URL"
 
 #: packages/admin/src/components/WordPressImport.tsx:1251
-#: packages/admin/src/router.tsx:4219
+#: packages/admin/src/router.tsx:4242
 msgid "Plugin"
 msgstr "Dodatak"
 
@@ -13113,8 +13271,8 @@ msgid "Plugin details"
 msgstr "Detalji dodatka"
 
 #: packages/admin/src/components/RegistryPluginDetail.tsx:466
-#: packages/admin/src/router.tsx:3578
-#: packages/admin/src/router.tsx:3586
+#: packages/admin/src/router.tsx:3601
+#: packages/admin/src/router.tsx:3609
 msgid "Plugin Details"
 msgstr ""
 
@@ -13139,7 +13297,7 @@ msgstr "Pogreška dodatka ({0})"
 msgid "Plugin installation requires explicit consent"
 msgstr "Instalacija dodatka zahtijeva izričit pristanak"
 
-#: packages/admin/src/router.tsx:3570
+#: packages/admin/src/router.tsx:3593
 msgid "Plugin Marketplace"
 msgstr ""
 
@@ -13179,7 +13337,7 @@ msgid "Plugin Permissions"
 msgstr "Dopuštenja dodatka"
 
 #: packages/admin/src/components/RegistryBrowse.tsx:104
-#: packages/admin/src/router.tsx:3527
+#: packages/admin/src/router.tsx:3550
 msgid "Plugin Registry"
 msgstr "Registar dodataka"
 
@@ -13188,8 +13346,8 @@ msgstr "Registar dodataka"
 msgid "Plugin registry configuration error"
 msgstr "Pogreška u konfiguraciji registra dodataka"
 
-#: packages/admin/src/router.tsx:3563
-#: packages/admin/src/router.tsx:3600
+#: packages/admin/src/router.tsx:3586
+#: packages/admin/src/router.tsx:3623
 msgid "Plugin registry is not configured."
 msgstr "Registar dodataka nije konfiguriran."
 
@@ -13199,7 +13357,7 @@ msgid "Plugin responded with {0}: {text}"
 msgstr "Dodatak je odgovorio s {0}: {text}"
 
 #: packages/admin/src/components/PluginSettings.tsx:39
-#: packages/admin/src/router.tsx:4204
+#: packages/admin/src/router.tsx:4227
 msgid "Plugin Settings"
 msgstr ""
 
@@ -13230,9 +13388,9 @@ msgstr "Pogreška widgeta dodatka"
 #: packages/admin/src/components/PluginManager.tsx:186
 #: packages/admin/src/components/PluginManager.tsx:195
 #: packages/admin/src/components/PluginManager.tsx:205
-#: packages/admin/src/components/Sidebar.tsx:470
-#: packages/admin/src/components/Sidebar.tsx:633
-#: packages/admin/src/router.tsx:3512
+#: packages/admin/src/components/Sidebar.tsx:473
+#: packages/admin/src/components/Sidebar.tsx:646
+#: packages/admin/src/router.tsx:3535
 msgid "Plugins"
 msgstr "Dodaci"
 
@@ -13357,7 +13515,7 @@ msgstr "Pregled: {0}"
 msgid "Preview of this entry"
 msgstr ""
 
-#: packages/admin/src/router.tsx:1493
+#: packages/admin/src/router.tsx:1502
 msgid "Preview opens once your edits are saved"
 msgstr ""
 
@@ -13506,9 +13664,10 @@ msgstr ""
 #: packages/admin/src/components/ContentTypeEditor.tsx:666
 #: packages/admin/src/components/Dashboard.tsx:722
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:33
+#: packages/admin/src/components/review/EntryReviewBar.tsx:100
 #: packages/admin/src/components/revisions/RevisionList.tsx:271
 #: packages/admin/src/components/revisions/RevisionViewBar.tsx:177
-#: packages/admin/src/router.tsx:2029
+#: packages/admin/src/router.tsx:2038
 msgid "Published"
 msgstr "Objavljeno"
 
@@ -13521,7 +13680,7 @@ msgstr "Objavljeno {0}"
 msgid "Published {liveSince}"
 msgstr "Objavljeno {liveSince}"
 
-#: packages/admin/src/router.tsx:819
+#: packages/admin/src/router.tsx:828
 msgid "Published {total} items"
 msgstr "Objavljeno stavki: {total}"
 
@@ -13674,7 +13833,7 @@ msgid "Read your taxonomies and terms"
 msgstr "Čitanje vaših taksonomija i pojmova"
 
 #: packages/admin/src/components/EntryLockNotice.tsx:96
-#: packages/admin/src/router.tsx:2653
+#: packages/admin/src/router.tsx:2662
 msgid "Read-only"
 msgstr "Samo za čitanje"
 
@@ -13705,6 +13864,10 @@ msgstr "Spremno"
 #: packages/admin/src/components/ContentSettingsPanel.tsx:218
 msgid "Ready to publish now or schedule for later"
 msgstr "Spremno za objavu sada ili zakazivanje za kasnije"
+
+#: packages/admin/src/components/review/EntryReviewBar.tsx:213
+msgid "Ready to publish."
+msgstr ""
 
 #: packages/admin/src/components/settings/transfer/labels.ts:64
 msgid "Rebuilding search and caches"
@@ -13768,8 +13931,8 @@ msgstr "Preusmjeravanje na prijavu..."
 #: packages/admin/src/components/Redirects.tsx:747
 #: packages/admin/src/components/settings/transfer/labels.ts:33
 #: packages/admin/src/components/settings/transfer/labels.ts:90
-#: packages/admin/src/components/Sidebar.tsx:553
-#: packages/admin/src/router.tsx:3698
+#: packages/admin/src/components/Sidebar.tsx:566
+#: packages/admin/src/router.tsx:3721
 msgid "Redirects"
 msgstr "Preusmjeravanja"
 
@@ -13839,8 +14002,8 @@ msgstr "Registracija je otkazana ili je isteklo vrijeme. Pokušajte ponovno."
 
 #: packages/admin/src/components/PluginManager.tsx:223
 #: packages/admin/src/components/PluginManager.tsx:477
-#: packages/admin/src/components/Sidebar.tsx:642
-#: packages/admin/src/router.tsx:3527
+#: packages/admin/src/components/Sidebar.tsx:655
+#: packages/admin/src/router.tsx:3550
 msgid "Registry"
 msgstr "Registar"
 
@@ -13849,7 +14012,7 @@ msgstr "Registar"
 #: packages/admin/src/components/RelationsPanel.tsx:65
 #: packages/admin/src/components/settings/transfer/labels.ts:14
 #: packages/admin/src/components/settings/transfer/labels.ts:77
-#: packages/admin/src/router.tsx:3954
+#: packages/admin/src/router.tsx:3977
 msgid "Relations"
 msgstr "Relacije"
 
@@ -13873,7 +14036,7 @@ msgid "Release notes"
 msgstr "Bilješke o izdanju"
 
 #: packages/admin/src/components/co-editing/SyncStatus.tsx:109
-#: packages/admin/src/router.tsx:2678
+#: packages/admin/src/router.tsx:2687
 msgid "Reload"
 msgstr ""
 
@@ -13894,7 +14057,7 @@ msgstr ""
 msgid "Reloading preview"
 msgstr ""
 
-#: packages/admin/src/router.tsx:2669
+#: packages/admin/src/router.tsx:2678
 msgid "Reloading the admin"
 msgstr ""
 
@@ -13908,8 +14071,8 @@ msgid "visualEditing.removeImage"
 msgstr ""
 
 #: packages/admin/src/components/BlockKitMediaPickerField.tsx:109
-#: packages/admin/src/components/ContentEditor.tsx:5611
-#: packages/admin/src/components/ContentEditor.tsx:5677
+#: packages/admin/src/components/ContentEditor.tsx:5630
+#: packages/admin/src/components/ContentEditor.tsx:5696
 #: packages/admin/src/components/editor/GalleryDetailPanel.tsx:473
 #: packages/admin/src/components/editor/ImageDetailPanel.tsx:359
 #: packages/admin/src/components/editor/ImageDetailPanel.tsx:823
@@ -13933,7 +14096,7 @@ msgstr "Ukloni"
 #. placeholder {0}: job.file.name
 #. placeholder {0}: option.term.label
 #. placeholder {0}: passkey.name
-#: packages/admin/src/components/ContentEditor.tsx:5075
+#: packages/admin/src/components/ContentEditor.tsx:5094
 #: packages/admin/src/components/media/MediaBrowserItems.tsx:245
 #: packages/admin/src/components/MediaUploadDialog.tsx:224
 #: packages/admin/src/components/settings/PasskeyItem.tsx:161
@@ -13955,8 +14118,8 @@ msgid "Remove {hostname}"
 msgstr ""
 
 #: packages/admin/src/components/BlockKitMediaPickerField.tsx:107
-#: packages/admin/src/components/ContentEditor.tsx:5609
-#: packages/admin/src/components/ContentEditor.tsx:5675
+#: packages/admin/src/components/ContentEditor.tsx:5628
+#: packages/admin/src/components/ContentEditor.tsx:5694
 #: packages/admin/src/components/ImageFieldRenderer.tsx:833
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:729
 #: packages/admin/src/components/SeoImageField.tsx:206
@@ -14203,9 +14366,9 @@ msgstr ""
 
 #: packages/admin/src/components/BlockKitMediaPickerField.tsx:99
 #: packages/admin/src/components/BlockKitMediaPickerField.tsx:198
-#: packages/admin/src/components/ContentEditor.tsx:5566
-#: packages/admin/src/components/ContentEditor.tsx:5601
-#: packages/admin/src/components/ContentEditor.tsx:5667
+#: packages/admin/src/components/ContentEditor.tsx:5585
+#: packages/admin/src/components/ContentEditor.tsx:5620
+#: packages/admin/src/components/ContentEditor.tsx:5686
 #: packages/admin/src/components/editor/GalleryDetailPanel.tsx:449
 #: packages/admin/src/components/editor/GalleryDetailPanel.tsx:506
 #: packages/admin/src/components/editor/ImageDetailPanel.tsx:299
@@ -14227,7 +14390,7 @@ msgstr "Zamijeni"
 
 #: packages/admin/src/components/BlockKitMediaPickerField.tsx:97
 #: packages/admin/src/components/BlockKitMediaPickerField.tsx:197
-#: packages/admin/src/components/ContentEditor.tsx:5565
+#: packages/admin/src/components/ContentEditor.tsx:5584
 #: packages/admin/src/components/ImageFieldRenderer.tsx:733
 #: packages/admin/src/components/ImageFieldRenderer.tsx:796
 #: packages/admin/src/components/SeoImageField.tsx:191
@@ -14265,7 +14428,7 @@ msgstr "Zamijeniti izvornu sliku?"
 msgid "Replace original is available with the Original aspect ratio."
 msgstr "Zamjena izvornika dostupna je uz izvorni omjer stranica."
 
-#: packages/admin/src/components/ContentEditor.tsx:5110
+#: packages/admin/src/components/ContentEditor.tsx:5129
 msgid "Replace reference"
 msgstr "Zamijeni referencu"
 
@@ -14331,6 +14494,11 @@ msgstr "Repozitorij"
 #: packages/admin/src/components/SignupPage.tsx:299
 msgid "Request a new link"
 msgstr "Zatraži novu poveznicu"
+
+#: packages/admin/src/components/review/EntryReviewBar.tsx:259
+#: packages/admin/src/components/review/EntryReviewBar.tsx:275
+msgid "Request changes"
+msgstr ""
 
 #: packages/admin/src/lib/api/client.ts:390
 msgid "Request failed"
@@ -14442,7 +14610,7 @@ msgstr "Promijeni veličinu obrezivanja od gornjeg lijevog kuta. Upotrijebite ti
 msgid "Resize crop from top-right corner. Use the Arrow keys to resize."
 msgstr "Promijeni veličinu obrezivanja od gornjeg desnog kuta. Upotrijebite tipke sa strelicama."
 
-#: packages/admin/src/components/ContentEditor.tsx:3703
+#: packages/admin/src/components/ContentEditor.tsx:3722
 msgid "Resize settings panel"
 msgstr "Promijeni veličinu ploče postavki"
 
@@ -14543,6 +14711,10 @@ msgstr ""
 msgid "Restoring…"
 msgstr ""
 
+#: packages/admin/src/components/review/EntryReviewBar.tsx:309
+msgid "Resubmit for review"
+msgstr ""
+
 #: packages/admin/src/components/BulkTagDialog.tsx:446
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:1065
 msgid "Results"
@@ -14554,7 +14726,7 @@ msgid "Retired"
 msgstr "Umirovljeno"
 
 #: packages/admin/src/components/BylineCreditsEditor.tsx:371
-#: packages/admin/src/components/ContentEditor.tsx:5089
+#: packages/admin/src/components/ContentEditor.tsx:5108
 #: packages/admin/src/components/ContentPickerModal.tsx:282
 #: packages/admin/src/components/MarketplaceBrowse.tsx:143
 #: packages/admin/src/components/media/MediaBrowserItems.tsx:243
@@ -14572,7 +14744,7 @@ msgstr "Umirovljeno"
 #: packages/admin/src/components/settings/SidebarsSettings.tsx:92
 #: packages/admin/src/components/ThemeMarketplaceBrowse.tsx:122
 #: packages/admin/src/lib/content-editor-panels.tsx:319
-#: packages/admin/src/router.tsx:4370
+#: packages/admin/src/router.tsx:4395
 #: packages/admin/src/routes/byline-schema.tsx:264
 #: packages/admin/src/routes/calendar.tsx:319
 msgid "Retry"
@@ -14624,7 +14796,7 @@ msgstr "Ponovni pokušaj…"
 msgid "Reusable content blocks you can insert into any content"
 msgstr "Blokovi sadržaja za višekratnu upotrebu koje možete umetnuti u bilo koji sadržaj"
 
-#: packages/admin/src/router.tsx:2079
+#: packages/admin/src/router.tsx:2088
 msgid "Reverted to published version"
 msgstr "Vraćeno na objavljenu verziju"
 
@@ -14653,6 +14825,10 @@ msgstr "Pregledaj objave"
 msgid "Review proposed changes"
 msgstr "Pregledaj predložene promjene"
 
+#: packages/admin/src/components/settings/ReviewSettings.tsx:72
+msgid "Review settings saved"
+msgstr ""
+
 #: packages/admin/src/components/settings/transfer/ImportReview.tsx:249
 msgid "Review the import"
 msgstr "Pregledaj uvoz"
@@ -14672,6 +14848,17 @@ msgstr "Pregledaj provjereno ažuriranje"
 #: packages/admin/src/components/BulkTagDialog.tsx:575
 msgid "Reviewing…"
 msgstr "Pregledavanje…"
+
+#: packages/admin/src/components/Settings.tsx:82
+#: packages/admin/src/components/settings/ReviewSettings.tsx:84
+#: packages/admin/src/router.tsx:3367
+#: packages/admin/src/router.tsx:3368
+msgid "Reviews"
+msgstr ""
+
+#: packages/admin/src/components/review/ReviewQueue.tsx:52
+msgid "Reviews are off for this site, so nothing needs approving."
+msgstr ""
 
 #: packages/admin/src/lib/api/content.ts:699
 #: packages/admin/src/lib/api/content.ts:728
@@ -14770,6 +14957,10 @@ msgstr "Uloga ažurirana za {0}."
 #: packages/admin/src/components/RelationForm.tsx:361
 msgid "Roles"
 msgstr "Uloge"
+
+#: packages/admin/src/components/settings/ReviewSettings.tsx:218
+msgid "Roles above"
+msgstr ""
 
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:127
 msgid "Roll back"
@@ -14887,7 +15078,7 @@ msgstr "Spremi (Enter)"
 msgid "Save alt text"
 msgstr "Spremi alternativni tekst"
 
-#: packages/admin/src/components/ContentEditor.tsx:3276
+#: packages/admin/src/components/ContentEditor.tsx:3295
 msgid "Save anyway"
 msgstr "Svejedno spremi"
 
@@ -14912,7 +15103,7 @@ msgstr "Spremi sadržaj kao skicu prije objave"
 msgid "Save date"
 msgstr "Spremi datum"
 
-#: packages/admin/src/components/ContentEditor.tsx:3506
+#: packages/admin/src/components/ContentEditor.tsx:3525
 #: packages/admin/src/components/ContentSettingsPanel.tsx:751
 msgid "Save draft"
 msgstr ""
@@ -14948,13 +15139,21 @@ msgstr "Spremi raspored"
 msgid "Save Settings"
 msgstr "Spremi postavke"
 
+#: packages/admin/src/components/review/EntryReviewBar.tsx:294
+msgid "Save your changes before approving"
+msgstr ""
+
+#: packages/admin/src/components/review/EntryReviewBar.tsx:306
+msgid "Save your changes before submitting"
+msgstr ""
+
 #. js-lingui-explicit-id
 #: packages/admin/src/locales/server.ts:98
 msgid "visualEditing.saved"
 msgstr ""
 
-#: packages/admin/src/components/ContentEditor.tsx:3619
-#: packages/admin/src/components/ContentEditor.tsx:3628
+#: packages/admin/src/components/ContentEditor.tsx:3638
+#: packages/admin/src/components/ContentEditor.tsx:3647
 #: packages/admin/src/components/SaveButton.tsx:53
 msgid "Saved"
 msgstr "Spremljeno"
@@ -14981,8 +15180,8 @@ msgid "Saving creates a draft that stays off the site. You can publish it after 
 msgstr ""
 
 #: packages/admin/src/components/BylineFormDialog.tsx:558
-#: packages/admin/src/components/ContentEditor.tsx:3616
-#: packages/admin/src/components/ContentEditor.tsx:3621
+#: packages/admin/src/components/ContentEditor.tsx:3635
+#: packages/admin/src/components/ContentEditor.tsx:3640
 #: packages/admin/src/components/FieldEditor.tsx:1836
 #: packages/admin/src/components/MediaDetailPanel.tsx:1922
 #: packages/admin/src/components/MediaFolderDialog.tsx:207
@@ -15069,7 +15268,7 @@ msgstr "Raspored uklonjen"
 #: packages/admin/src/components/ContentStatusBadge.tsx:63
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:35
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:183
-#: packages/admin/src/router.tsx:2127
+#: packages/admin/src/router.tsx:2136
 msgid "Scheduled"
 msgstr "Zakazano"
 
@@ -15167,8 +15366,8 @@ msgstr "SCSS"
 
 #: packages/admin/src/components/ContentTypeEditor.tsx:108
 #: packages/admin/src/components/multisite/PeoplePage.tsx:73
-#: packages/admin/src/components/Settings.tsx:212
-#: packages/admin/src/components/Settings.tsx:212
+#: packages/admin/src/components/Settings.tsx:219
+#: packages/admin/src/components/Settings.tsx:219
 #: packages/admin/src/components/Widgets.tsx:167
 msgid "Search"
 msgstr "Pretraživanje"
@@ -15239,7 +15438,7 @@ msgstr "Pretraži sadržaj..."
 msgid "Search Engine Optimization"
 msgstr "Optimizacija za tražilice"
 
-#: packages/admin/src/components/Settings.tsx:76
+#: packages/admin/src/components/Settings.tsx:77
 #: packages/admin/src/components/settings/SeoSettings.tsx:129
 msgid "Search engine optimization and verification"
 msgstr "Optimizacija za tražilice i verifikacija"
@@ -15405,8 +15604,8 @@ msgstr "Naslov odjeljka"
 #: packages/admin/src/components/Sections.tsx:218
 #: packages/admin/src/components/settings/transfer/labels.ts:32
 #: packages/admin/src/components/settings/transfer/labels.ts:93
-#: packages/admin/src/components/Sidebar.tsx:567
-#: packages/admin/src/router.tsx:3758
+#: packages/admin/src/components/Sidebar.tsx:580
+#: packages/admin/src/router.tsx:3781
 msgid "Sections"
 msgstr "Odjeljci"
 
@@ -15419,10 +15618,10 @@ msgid "Secure your account"
 msgstr "Zaštitite svoj račun"
 
 #: packages/admin/src/components/RegistryPluginDetail.tsx:918
-#: packages/admin/src/components/Settings.tsx:107
+#: packages/admin/src/components/Settings.tsx:114
 #: packages/admin/src/components/settings/EmailSettings.tsx:261
 #: packages/admin/src/components/settings/EmailSettings.tsx:350
-#: packages/admin/src/router.tsx:3356
+#: packages/admin/src/router.tsx:3379
 msgid "Security"
 msgstr "Sigurnost"
 
@@ -15461,19 +15660,23 @@ msgstr "Sigurnosna pogreška. Provjerite upotrebljavate li sigurnu vezu."
 
 #: packages/admin/src/components/AdminCommandPalette.tsx:264
 #: packages/admin/src/components/Header.tsx:165
-#: packages/admin/src/components/Settings.tsx:103
+#: packages/admin/src/components/Settings.tsx:110
 #: packages/admin/src/components/settings/SecuritySettings.tsx:94
 #: packages/admin/src/components/settings/SecuritySettings.tsx:116
-#: packages/admin/src/router.tsx:3355
+#: packages/admin/src/router.tsx:3378
 msgid "Security Settings"
 msgstr "Sigurnosne postavke"
+
+#: packages/admin/src/components/review/EntryReviewBar.tsx:250
+msgid "See what to change"
+msgstr ""
 
 #: packages/admin/src/components/MediaUsedIn.tsx:173
 msgid "See where this file is used."
 msgstr "Pogledajte gdje se ova datoteka upotrebljava."
 
 #: packages/admin/src/components/MediaPickerModal.tsx:931
-#: packages/admin/src/components/Settings.tsx:206
+#: packages/admin/src/components/Settings.tsx:213
 msgid "Select"
 msgstr "Odabir"
 
@@ -15485,9 +15688,9 @@ msgid "Select"
 msgstr ""
 
 #: packages/admin/src/components/BlockKitMediaPickerField.tsx:197
-#: packages/admin/src/components/ContentEditor.tsx:5565
-#: packages/admin/src/components/ContentEditor.tsx:5626
-#: packages/admin/src/components/ContentEditor.tsx:5687
+#: packages/admin/src/components/ContentEditor.tsx:5584
+#: packages/admin/src/components/ContentEditor.tsx:5645
+#: packages/admin/src/components/ContentEditor.tsx:5706
 #: packages/admin/src/components/ImageFieldRenderer.tsx:734
 #: packages/admin/src/components/ImageFieldRenderer.tsx:796
 #: packages/admin/src/components/SeoImageField.tsx:252
@@ -15540,7 +15743,7 @@ msgstr "Odaberi sve na ovoj stranici"
 msgid "Select and configure the provider that delivers all outgoing email."
 msgstr ""
 
-#: packages/admin/src/components/ContentEditor.tsx:5113
+#: packages/admin/src/components/ContentEditor.tsx:5132
 msgid "Select at least one entry."
 msgstr "Odaberite barem jedan unos."
 
@@ -15573,8 +15776,8 @@ msgstr "Odaberi favicon"
 msgid "Select Favicon"
 msgstr "Odaberi favicon"
 
-#: packages/admin/src/components/ContentEditor.tsx:5628
-#: packages/admin/src/components/ContentEditor.tsx:5693
+#: packages/admin/src/components/ContentEditor.tsx:5647
+#: packages/admin/src/components/ContentEditor.tsx:5712
 #: packages/admin/src/components/MediaPickerModal.tsx:245
 msgid "Select file"
 msgstr "Odaberi datoteku"
@@ -15679,10 +15882,10 @@ msgstr "Odabir"
 msgid "Selection actions"
 msgstr ""
 
-#: packages/admin/src/components/Settings.tsx:114
+#: packages/admin/src/components/Settings.tsx:121
 #: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:219
 #: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:241
-#: packages/admin/src/router.tsx:3380
+#: packages/admin/src/router.tsx:3403
 msgid "Self-Signup Domains"
 msgstr "Domene za samostalnu registraciju"
 
@@ -15693,6 +15896,10 @@ msgstr "Pošaljite probnu e-poruku kroz cijeli tijek kako biste provjerili konfi
 #: packages/admin/src/components/users/InviteUserModal.tsx:148
 msgid "Send an invitation email to a new team member."
 msgstr "Pošaljite pozivnicu e-poštom novom članu tima."
+
+#: packages/admin/src/components/review/EntryReviewBar.tsx:261
+msgid "Send back"
+msgstr ""
 
 #: packages/admin/src/lib/api/marketplace.ts:444
 msgid "Send email through your site"
@@ -15745,6 +15952,7 @@ msgstr ""
 #: packages/admin/src/components/LoginPage.tsx:153
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:1173
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:1328
+#: packages/admin/src/components/review/EntryReviewBar.tsx:262
 #: packages/admin/src/components/settings/EmailSettings.tsx:410
 #: packages/admin/src/components/settings/GeneralSettings.tsx:672
 #: packages/admin/src/components/SignupPage.tsx:109
@@ -15766,9 +15974,9 @@ msgstr ""
 
 #: packages/admin/src/components/ContentSettingsPanel.tsx:1294
 #: packages/admin/src/components/ContentTypeEditor.tsx:689
-#: packages/admin/src/components/Settings.tsx:75
+#: packages/admin/src/components/Settings.tsx:76
 #: packages/admin/src/lib/editor-sections.ts:37
-#: packages/admin/src/router.tsx:3503
+#: packages/admin/src/router.tsx:3526
 msgid "SEO"
 msgstr "SEO"
 
@@ -15779,7 +15987,7 @@ msgid "SEO settings"
 msgstr "SEO postavke"
 
 #: packages/admin/src/components/settings/SeoSettings.tsx:128
-#: packages/admin/src/router.tsx:3502
+#: packages/admin/src/router.tsx:3525
 msgid "SEO Settings"
 msgstr "SEO postavke"
 
@@ -15875,14 +16083,14 @@ msgid "Setting up..."
 msgstr "Postavljanje..."
 
 #: packages/admin/src/components/AdminCommandPalette.tsx:248
-#: packages/admin/src/components/ContentEditor.tsx:3473
+#: packages/admin/src/components/ContentEditor.tsx:3492
 #: packages/admin/src/components/ContentTypeEditor.tsx:485
 #: packages/admin/src/components/Header.tsx:173
 #: packages/admin/src/components/PluginManager.tsx:560
-#: packages/admin/src/components/Settings.tsx:54
-#: packages/admin/src/components/Sidebar.tsx:658
+#: packages/admin/src/components/Settings.tsx:55
+#: packages/admin/src/components/Sidebar.tsx:671
 #: packages/admin/src/components/WordPressImport.tsx:1878
-#: packages/admin/src/router.tsx:3322
+#: packages/admin/src/router.tsx:3331
 msgid "Settings"
 msgstr "Postavke"
 
@@ -15899,7 +16107,7 @@ msgstr "Čitanje postavki"
 msgid "Settings saved successfully"
 msgstr "Postavke su uspješno spremljene"
 
-#: packages/admin/src/router.tsx:490
+#: packages/admin/src/router.tsx:492
 msgid "Setup"
 msgstr ""
 
@@ -15945,8 +16153,8 @@ msgstr ""
 msgid "Show changes"
 msgstr ""
 
-#: packages/admin/src/components/ContentEditor.tsx:3138
-#: packages/admin/src/components/ContentEditor.tsx:3139
+#: packages/admin/src/components/ContentEditor.tsx:3147
+#: packages/admin/src/components/ContentEditor.tsx:3148
 #: packages/admin/src/components/editorial/FieldCommentsButton.tsx:71
 msgid "Show comments"
 msgstr ""
@@ -16016,9 +16224,9 @@ msgstr "Prikazuje se pri zadržavanju pokazivača iznad slike."
 msgid "Shows a button for creating a new entry"
 msgstr "Prikazuje gumb za stvaranje novog unosa"
 
-#: packages/admin/src/components/Settings.tsx:176
+#: packages/admin/src/components/Settings.tsx:183
 #: packages/admin/src/components/settings/SidebarsSettings.tsx:80
-#: packages/admin/src/router.tsx:3452
+#: packages/admin/src/router.tsx:3475
 msgid "Sidebars"
 msgstr ""
 
@@ -16107,7 +16315,7 @@ msgstr ""
 msgid "Sign out everywhere?"
 msgstr ""
 
-#: packages/admin/src/router.tsx:530
+#: packages/admin/src/router.tsx:532
 msgid "Sign up"
 msgstr ""
 
@@ -16169,7 +16377,7 @@ msgstr "Jednoredni unos teksta"
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:295
 #: packages/admin/src/components/multisite/ConnectedApplications.tsx:68
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:178
-#: packages/admin/src/components/Settings.tsx:59
+#: packages/admin/src/components/Settings.tsx:60
 #: packages/admin/src/components/SetupWizard.tsx:415
 msgid "Site"
 msgstr "Web-stranica"
@@ -16192,7 +16400,7 @@ msgstr "Izvoz web-stranice"
 
 #: packages/admin/src/components/multisite/OrganizationsPage.tsx:111
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:228
-#: packages/admin/src/router.tsx:3716
+#: packages/admin/src/router.tsx:3739
 msgid "Site health"
 msgstr ""
 
@@ -16208,7 +16416,7 @@ msgstr "Identitet web-stranice"
 msgid "site identity applied (title, tagline, logo)"
 msgstr "primijenjen identitet web-stranice (naslov, slogan, logotip)"
 
-#: packages/admin/src/components/Settings.tsx:64
+#: packages/admin/src/components/Settings.tsx:65
 #: packages/admin/src/components/settings/GeneralSettings.tsx:312
 msgid "Site identity, logo, favicon, and reading preferences"
 msgstr "Identitet web-stranice, logotip, favicon i postavke čitanja"
@@ -16329,7 +16537,7 @@ msgstr ""
 #: packages/admin/src/components/BylineFieldEditor.tsx:360
 #: packages/admin/src/components/BylineFormDialog.tsx:425
 #: packages/admin/src/components/BylineFormDialog.tsx:428
-#: packages/admin/src/components/ContentEditor.tsx:2965
+#: packages/admin/src/components/ContentEditor.tsx:2974
 #: packages/admin/src/components/ContentSettingsPanel.tsx:1027
 #: packages/admin/src/components/ContentTypeEditor.tsx:133
 #: packages/admin/src/components/ContentTypeEditor.tsx:507
@@ -16402,9 +16610,9 @@ msgstr ""
 msgid "smtp.example.com"
 msgstr ""
 
-#: packages/admin/src/components/Settings.tsx:69
+#: packages/admin/src/components/Settings.tsx:70
 #: packages/admin/src/components/settings/SocialSettings.tsx:89
-#: packages/admin/src/router.tsx:3488
+#: packages/admin/src/router.tsx:3511
 msgid "Social Links"
 msgstr "Poveznice na društvene mreže"
 
@@ -16412,7 +16620,7 @@ msgstr "Poveznice na društvene mreže"
 msgid "Social links saved"
 msgstr "Poveznice na društvene mreže spremljene"
 
-#: packages/admin/src/components/Settings.tsx:70
+#: packages/admin/src/components/Settings.tsx:71
 #: packages/admin/src/components/settings/SocialSettings.tsx:90
 msgid "Social media profile links"
 msgstr "Poveznice na profile na društvenim mrežama"
@@ -16421,7 +16629,7 @@ msgstr "Poveznice na profile na društvenim mrežama"
 msgid "Social Profiles"
 msgstr "Profili na društvenim mrežama"
 
-#: packages/admin/src/router.tsx:3487
+#: packages/admin/src/router.tsx:3510
 msgid "Social Settings"
 msgstr ""
 
@@ -16470,7 +16678,8 @@ msgstr "Neke poveznice na medije nije moguće povezati s datotekama"
 msgid "Some references point to content that is not in the package"
 msgstr "Neke reference upućuju na sadržaj koji nije u paketu"
 
-#: packages/admin/src/router.tsx:1303
+#: packages/admin/src/components/review/ReviewQueue.tsx:66
+#: packages/admin/src/router.tsx:1312
 msgid "Someone"
 msgstr ""
 
@@ -16594,8 +16803,8 @@ msgstr ""
 msgid "Start writing with plain text"
 msgstr "Počnite pisati običnim tekstom"
 
-#: packages/admin/src/components/ContentEditor.tsx:4334
-#: packages/admin/src/components/ContentEditor.tsx:4358
+#: packages/admin/src/components/ContentEditor.tsx:4353
+#: packages/admin/src/components/ContentEditor.tsx:4377
 #: packages/admin/src/components/PortableTextEditor.tsx:2302
 msgid "Start writing, or type '/' for commands"
 msgstr "Počnite pisati ili upišite „/“ za naredbe"
@@ -16714,6 +16923,14 @@ msgstr ""
 
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:1156
 msgid "Subject:"
+msgstr ""
+
+#: packages/admin/src/components/review/EntryReviewBar.tsx:309
+msgid "Submit for review"
+msgstr ""
+
+#: packages/admin/src/components/review/EntryReviewBar.tsx:158
+msgid "Submitted for review"
 msgstr ""
 
 #: packages/admin/src/components/users/roleDefinitions.ts:18
@@ -16849,7 +17066,7 @@ msgstr "Ciljni jezik"
 #: packages/admin/src/components/settings/transfer/labels.ts:13
 #: packages/admin/src/components/TaxonomySidebar.tsx:989
 #: packages/admin/src/lib/editor-sections.ts:36
-#: packages/admin/src/router.tsx:3676
+#: packages/admin/src/router.tsx:3699
 msgid "Taxonomies"
 msgstr "Taksonomije"
 
@@ -16893,6 +17110,10 @@ msgstr "Tehnički detalji"
 #: packages/admin/src/components/CapabilityConsentDialog.tsx:170
 msgid "Technical verification details"
 msgstr "Detalji tehničke provjere"
+
+#: packages/admin/src/components/review/EntryReviewBar.tsx:260
+msgid "Tell the author what needs to change. Your note is posted as a comment on the entry and clears its approvals."
+msgstr ""
 
 #: packages/admin/src/components/settings/GeneralSettings.tsx:422
 msgid "Tell users where to sign in"
@@ -17012,7 +17233,7 @@ msgstr "polje {0} na {1}, koje bira unose s kojima se povezuje"
 msgid "The admin shows a language switch and translations only for sites with more than one language."
 msgstr ""
 
-#: packages/admin/src/router.tsx:1236
+#: packages/admin/src/router.tsx:1245
 msgid "The admin was updated"
 msgstr ""
 
@@ -17324,7 +17545,7 @@ msgstr "Sadržaj paketa zapisuje se na ovu web-stranicu. Uvoz se ne može poniš
 msgid "The package’s file index is not valid."
 msgstr "Indeks datoteka paketa nije valjan."
 
-#: packages/admin/src/router.tsx:4384
+#: packages/admin/src/router.tsx:4409
 msgid "The page you're looking for doesn't exist."
 msgstr "Stranica koju tražite ne postoji."
 
@@ -17344,16 +17565,16 @@ msgstr "Widget polja dodatka nije se uspio prikazati."
 msgid "The plugin has not saved these changes. Review them before updating the editor."
 msgstr "Dodatak nije spremio ove promjene. Pregledajte ih prije ažuriranja uređivača."
 
-#: packages/admin/src/components/ContentEditor.tsx:2896
+#: packages/admin/src/components/ContentEditor.tsx:2897
 msgid "The plugin proposed a value this editor can't load."
 msgstr ""
 
-#: packages/admin/src/components/ContentEditor.tsx:2901
+#: packages/admin/src/components/ContentEditor.tsx:2902
 msgid "The plugin result has formatting this editor can't show, so it wasn't applied."
 msgstr ""
 
-#: packages/admin/src/components/ContentEditor.tsx:2057
-#: packages/admin/src/components/ContentEditor.tsx:2890
+#: packages/admin/src/components/ContentEditor.tsx:2058
+#: packages/admin/src/components/ContentEditor.tsx:2891
 msgid "The plugin result is stale because the editor changed while it was working."
 msgstr "Rezultat dodatka je zastario jer se uređivač promijenio dok je dodatak radio."
 
@@ -17533,7 +17754,7 @@ msgstr "Tema"
 msgid "Theme \"{id}\" not found"
 msgstr ""
 
-#: packages/admin/src/router.tsx:3627
+#: packages/admin/src/router.tsx:3650
 msgid "Theme Details"
 msgstr ""
 
@@ -17542,7 +17763,7 @@ msgstr ""
 msgid "Theme ID: {0}"
 msgstr "ID teme: {0}"
 
-#: packages/admin/src/router.tsx:3619
+#: packages/admin/src/router.tsx:3642
 msgid "Theme Marketplace"
 msgstr ""
 
@@ -17590,7 +17811,7 @@ msgstr ""
 msgid "These tools remain disabled after installation until you explicitly enable agent access."
 msgstr "Ovi alati ostaju onemogućeni nakon instalacije dok izričito ne omogućite pristup agenata."
 
-#: packages/admin/src/router.tsx:1306
+#: packages/admin/src/router.tsx:1315
 msgid "They changed its publishing or schedule, or replaced its draft."
 msgstr ""
 
@@ -17706,12 +17927,12 @@ msgstr ""
 msgid "This email was sent to {email} because you were added to {organizationName} on {brandName}."
 msgstr ""
 
-#: packages/admin/src/components/ContentEditor.tsx:3266
+#: packages/admin/src/components/ContentEditor.tsx:3285
 msgid "This entry changed somewhere else after you opened it."
 msgstr "Ovaj se unos promijenio negdje drugdje nakon što ste ga otvorili."
 
-#: packages/admin/src/components/ContentEditor.tsx:2547
-#: packages/admin/src/router.tsx:1609
+#: packages/admin/src/components/ContentEditor.tsx:2548
+#: packages/admin/src/router.tsx:1618
 msgid "This entry changed somewhere else. Save anyway, or reload to get the newer version."
 msgstr "Ovaj se unos promijenio negdje drugdje. Svejedno spremite ili ponovno učitajte za noviju verziju."
 
@@ -17719,11 +17940,11 @@ msgstr "Ovaj se unos promijenio negdje drugdje. Svejedno spremite ili ponovno u�
 msgid "This entry does not use these fields yet. Add one to edit it."
 msgstr ""
 
-#: packages/admin/src/router.tsx:2640
+#: packages/admin/src/router.tsx:2649
 msgid "This entry doesn't exist or isn't published. Your role can only view published content."
 msgstr ""
 
-#: packages/admin/src/router.tsx:2641
+#: packages/admin/src/router.tsx:2650
 msgid "This entry doesn't exist or was deleted."
 msgstr ""
 
@@ -17735,11 +17956,11 @@ msgstr "Ovaj unos nema URL dok ne bude objavljen. Umjesto toga zalijepite URL."
 msgid "This entry is open somewhere else"
 msgstr "Ovaj je unos otvoren negdje drugdje"
 
-#: packages/admin/src/components/ContentEditor.tsx:3253
+#: packages/admin/src/components/ContentEditor.tsx:3272
 msgid "This entry is read-only because its schema uses field types this version of EmDash does not support."
 msgstr "Ovaj je unos samo za čitanje jer njegova shema upotrebljava vrste polja koje ova verzija EmDasha ne podržava."
 
-#: packages/admin/src/components/ContentEditor.tsx:2531
+#: packages/admin/src/components/ContentEditor.tsx:2532
 msgid "This entry is still loading."
 msgstr ""
 
@@ -17747,7 +17968,7 @@ msgstr ""
 msgid "This entry was due {lateness} but hasn't published. Scheduled publishing may not be running."
 msgstr "Ovaj je unos trebao biti objavljen prije {lateness}, ali nije. Zakazano objavljivanje možda ne radi."
 
-#: packages/admin/src/router.tsx:2690
+#: packages/admin/src/router.tsx:2699
 msgid "This entry was moved to Trash or deleted"
 msgstr ""
 
@@ -17763,8 +17984,8 @@ msgstr ""
 msgid "This export is large"
 msgstr "Ovaj je izvoz velik"
 
-#: packages/admin/src/components/ContentEditor.tsx:4129
-#: packages/admin/src/components/ContentEditor.tsx:4137
+#: packages/admin/src/components/ContentEditor.tsx:4148
+#: packages/admin/src/components/ContentEditor.tsx:4156
 #: packages/admin/src/components/revisions/RevisionFieldValue.tsx:478
 msgid "This field cannot be edited by this version of EmDash."
 msgstr "Ova verzija EmDasha ne može uređivati ovo polje."
@@ -17790,7 +18011,7 @@ msgstr "Ovo polje ne prihvaća datoteke vrste {mimeType}."
 msgid "This field expects a list. The stored value stays unchanged until you replace it with an empty list, which deletes it. Copy anything you need from it first."
 msgstr "Ovo polje očekuje popis. Pohranjena vrijednost ostaje nepromijenjena dok je ne zamijenite praznim popisom, čime se briše. Najprije kopirajte što vam iz nje treba."
 
-#: packages/admin/src/components/ContentEditor.tsx:5699
+#: packages/admin/src/components/ContentEditor.tsx:5718
 #: packages/admin/src/components/ImageFieldRenderer.tsx:977
 msgid "This field is required"
 msgstr "Ovo je polje obvezno"
@@ -18283,7 +18504,7 @@ msgstr ""
 msgid "Track content history"
 msgstr "Prati povijest sadržaja"
 
-#: packages/admin/src/components/Settings.tsx:88
+#: packages/admin/src/components/Settings.tsx:95
 msgid "Track where media is used across your content"
 msgstr "Pratite gdje se mediji upotrebljavaju u vašem sadržaju"
 
@@ -18291,10 +18512,10 @@ msgstr "Pratite gdje se mediji upotrebljavaju u vašem sadržaju"
 msgid "Track where media is used across your content."
 msgstr "Pratite gdje se mediji upotrebljavaju u vašem sadržaju."
 
-#: packages/admin/src/components/Settings.tsx:165
+#: packages/admin/src/components/Settings.tsx:172
 #: packages/admin/src/components/settings/TransferSettings.tsx:47
 #: packages/admin/src/components/settings/TransferSettings.tsx:80
-#: packages/admin/src/router.tsx:3438
+#: packages/admin/src/router.tsx:3461
 msgid "Transfer"
 msgstr "Prijenos"
 
@@ -18323,7 +18544,7 @@ msgstr "Prevođenje..."
 #: packages/admin/src/components/MenuEditor.tsx:211
 #: packages/admin/src/components/TaxonomyManager.tsx:1173
 #: packages/admin/src/components/TaxonomySidebar.tsx:870
-#: packages/admin/src/router.tsx:2170
+#: packages/admin/src/router.tsx:2179
 msgid "Translation created"
 msgstr "Prijevod stvoren"
 
@@ -18404,7 +18625,7 @@ msgstr "Pokušaj ponovno"
 msgid "Try Again"
 msgstr "Pokušaj ponovno"
 
-#: packages/admin/src/router.tsx:1494
+#: packages/admin/src/router.tsx:1503
 msgid "Try again in a moment."
 msgstr ""
 
@@ -18665,7 +18886,7 @@ msgid "Unpublish {itemLabel}?"
 msgstr ""
 
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:34
-#: packages/admin/src/router.tsx:2054
+#: packages/admin/src/router.tsx:2063
 msgid "Unpublished"
 msgstr "Objava povučena"
 
@@ -18691,8 +18912,8 @@ msgstr "Neriješena dodjela"
 msgid "visualEditing.unsaved"
 msgstr ""
 
-#: packages/admin/src/components/ContentEditor.tsx:3618
-#: packages/admin/src/components/ContentEditor.tsx:3627
+#: packages/admin/src/components/ContentEditor.tsx:3637
+#: packages/admin/src/components/ContentEditor.tsx:3646
 msgid "Unsaved changes"
 msgstr ""
 
@@ -18701,7 +18922,7 @@ msgid "Unsaved content may leave your site"
 msgstr "Nespremljeni sadržaj može napustiti vašu web-stranicu"
 
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:36
-#: packages/admin/src/router.tsx:2139
+#: packages/admin/src/router.tsx:2148
 msgid "Unscheduled"
 msgstr "Raspored uklonjen"
 
@@ -18727,7 +18948,7 @@ msgstr "Do {0}"
 msgid "Untitled"
 msgstr "Bez naslova"
 
-#: packages/admin/src/components/ContentEditor.tsx:5525
+#: packages/admin/src/components/ContentEditor.tsx:5544
 #: packages/admin/src/components/revisions/RevisionFieldValue.tsx:389
 msgid "Untitled file"
 msgstr "Datoteka bez naziva"
@@ -18924,10 +19145,10 @@ msgstr "Prijenos nije dovršen"
 msgid "Upload or choose a video"
 msgstr "Prenesite ili odaberite videozapis"
 
-#: packages/admin/src/components/Settings.tsx:95
+#: packages/admin/src/components/Settings.tsx:102
 #: packages/admin/src/components/settings/UploadSettings.tsx:113
-#: packages/admin/src/router.tsx:3344
-#: packages/admin/src/router.tsx:3345
+#: packages/admin/src/router.tsx:3353
+#: packages/admin/src/router.tsx:3354
 msgid "Upload rules"
 msgstr ""
 
@@ -19155,7 +19376,7 @@ msgstr "Upotrebljava se kao zamjenska Open Graph slika kada stranica nema vlasti
 msgid "Used as the identifier. Lowercase letters, numbers, and underscores only."
 msgstr "Upotrebljava se kao identifikator. Samo mala slova, brojevi i donje crte."
 
-#: packages/admin/src/components/ContentEditor.tsx:4548
+#: packages/admin/src/components/ContentEditor.tsx:4567
 msgid "Used as the main visual for this post on listing pages and at the top of the post"
 msgstr "Upotrebljava se kao glavni vizual ove objave na stranicama s popisima i na vrhu objave"
 
@@ -19225,9 +19446,9 @@ msgid "Username"
 msgstr ""
 
 #: packages/admin/src/components/AdminCommandPalette.tsx:224
-#: packages/admin/src/components/Sidebar.tsx:611
+#: packages/admin/src/components/Sidebar.tsx:624
 #: packages/admin/src/components/users/UserList.tsx:69
-#: packages/admin/src/router.tsx:3780
+#: packages/admin/src/router.tsx:3803
 msgid "Users"
 msgstr "Korisnici"
 
@@ -19360,7 +19581,7 @@ msgstr "Prijenos videozapisa nije uspio. Pokušajte ponovno."
 msgid "View {0}"
 msgstr ""
 
-#: packages/admin/src/components/Settings.tsx:150
+#: packages/admin/src/components/Settings.tsx:157
 msgid "View email provider status and send test emails"
 msgstr "Pregledajte status pružatelja e-pošte i šaljite probne e-poruke"
 
@@ -19555,6 +19776,10 @@ msgstr "Što je pristupni ključ?"
 msgid "What it leaves out"
 msgstr "Što se izostavlja"
 
+#: packages/admin/src/components/review/EntryReviewBar.tsx:280
+msgid "What needs to change"
+msgstr ""
+
 #: packages/admin/src/components/FieldEditor.tsx:1890
 msgid "What the direction changes"
 msgstr "Što mijenja smjer"
@@ -19571,7 +19796,7 @@ msgstr "Što će se uvesti"
 msgid "What will happen when you import"
 msgstr "Što će se dogoditi pri uvozu"
 
-#: packages/admin/src/components/ContentEditor.tsx:3267
+#: packages/admin/src/components/ContentEditor.tsx:3286
 msgid "What you typed is still here. Saving replaces the newer version."
 msgstr "Ono što ste upisali i dalje je ovdje. Spremanjem se zamjenjuje novija verzija."
 
@@ -19581,6 +19806,10 @@ msgstr "Što se prati"
 
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:119
 msgid "When"
+msgstr ""
+
+#: packages/admin/src/components/settings/ReviewSettings.tsx:171
+msgid "When off, the entry's author and whoever submitted it can't approve it."
 msgstr ""
 
 #: packages/admin/src/components/editor/ImageDetailPanel.tsx:551
@@ -19618,6 +19847,10 @@ msgstr ""
 
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:121
 msgid "Who"
+msgstr ""
+
+#: packages/admin/src/components/settings/ReviewSettings.tsx:177
+msgid "Who can approve"
 msgstr ""
 
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:270
@@ -19713,10 +19946,10 @@ msgstr "Widget ažuriran"
 #: packages/admin/src/components/PluginManager.tsx:508
 #: packages/admin/src/components/settings/transfer/labels.ts:31
 #: packages/admin/src/components/settings/transfer/labels.ts:91
-#: packages/admin/src/components/Sidebar.tsx:560
+#: packages/admin/src/components/Sidebar.tsx:573
 #: packages/admin/src/components/Widgets.tsx:456
 #: packages/admin/src/components/WordPressImport.tsx:1226
-#: packages/admin/src/router.tsx:3690
+#: packages/admin/src/router.tsx:3713
 msgid "Widgets"
 msgstr "Widgeti"
 
@@ -19848,6 +20081,10 @@ msgstr "Yoast/RankMath"
 msgid "You"
 msgstr ""
 
+#: packages/admin/src/components/review/EntryReviewBar.tsx:206
+msgid "You approved this draft."
+msgstr ""
+
 #: packages/admin/src/components/multisite/OrganizationsPage.tsx:157
 msgid "You aren't a member of any organization yet. Ask an organization Admin to add you."
 msgstr ""
@@ -19883,6 +20120,10 @@ msgstr "Možete pregledavati web-stranicu i doprinositi joj."
 #: packages/admin/src/components/auth/PasskeyRegistration.tsx:511
 msgid "You can view, rename, or add more passkeys later in Security settings."
 msgstr "Kasnije možete pregledavati, preimenovati ili dodavati pristupne ključeve u sigurnosnim postavkama."
+
+#: packages/admin/src/components/review/EntryReviewBar.tsx:204
+msgid "You can't approve your own work on this site."
+msgstr ""
 
 #: packages/admin/src/components/users/UserDetail.tsx:179
 msgid "You cannot change your own role"
@@ -19925,7 +20166,7 @@ msgstr "Za prijenos ove web-stranice potrebna su administratorska dopuštenja."
 msgid "You need admin permissions to view this page."
 msgstr ""
 
-#: packages/admin/src/router.tsx:3278
+#: packages/admin/src/router.tsx:3287
 msgid "You need Editor permissions to moderate comments."
 msgstr "Za moderiranje komentara potrebna su urednička dopuštenja."
 
@@ -20045,7 +20286,7 @@ msgstr ""
 msgid "Your browser doesn't support passkeys. Please use a modern browser like Chrome, Safari, Firefox, or Edge."
 msgstr "Vaš preglednik ne podržava pristupne ključeve. Upotrijebite moderan preglednik poput Chromea, Safarija, Firefoxa ili Edgea."
 
-#: packages/admin/src/components/ContentEditor.tsx:3241
+#: packages/admin/src/components/ContentEditor.tsx:3260
 msgid "Your change to {refusedFieldLabel} wasn’t saved"
 msgstr ""
 
@@ -20092,11 +20333,11 @@ msgstr ""
 msgid "Your earlier edits weren’t kept"
 msgstr ""
 
-#: packages/admin/src/router.tsx:1237
+#: packages/admin/src/router.tsx:1246
 msgid "Your edits are still on this page. Reload it to edit with others."
 msgstr ""
 
-#: packages/admin/src/router.tsx:1458
+#: packages/admin/src/router.tsx:1467
 msgid "Your edits couldn’t be saved, so this didn’t run. Try again."
 msgstr ""
 
@@ -20120,7 +20361,7 @@ msgstr "Vaše korisničko ime na Instagramu"
 msgid "Your last edits weren’t saved"
 msgstr ""
 
-#: packages/admin/src/router.tsx:1270
+#: packages/admin/src/router.tsx:1279
 msgid "Your latest edits couldn’t be saved"
 msgstr ""
 
@@ -20154,11 +20395,11 @@ msgstr ""
 msgid "Your Role"
 msgstr "Vaša uloga"
 
-#: packages/admin/src/router.tsx:2656
+#: packages/admin/src/router.tsx:2665
 msgid "Your role can edit your own entries only while they are drafts."
 msgstr ""
 
-#: packages/admin/src/router.tsx:2657
+#: packages/admin/src/router.tsx:2666
 msgid "Your role can't edit this entry."
 msgstr ""
 
@@ -20201,15 +20442,15 @@ msgstr "Vaš Twitter/X handle (npr. @korisnik)"
 msgid "Your unsaved changes will be lost."
 msgstr ""
 
-#: packages/admin/src/router.tsx:1260
+#: packages/admin/src/router.tsx:1269
 msgid "Your unsaved edits are in a recovery revision"
 msgstr ""
 
-#: packages/admin/src/router.tsx:1245
+#: packages/admin/src/router.tsx:1254
 msgid "Your unsaved edits are in a recovery revision. Reload the page to edit with others."
 msgstr ""
 
-#: packages/admin/src/router.tsx:1249
+#: packages/admin/src/router.tsx:1258
 msgid "Your unsaved edits couldn’t be kept"
 msgstr ""
 

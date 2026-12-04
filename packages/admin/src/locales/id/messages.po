@@ -194,13 +194,20 @@ msgstr "(terlalu baru)"
 msgid "{0, plural, one {(# item)} other {(# items)}}"
 msgstr "{0, plural, other {(# item)}}"
 
+#. placeholder {0}: item.required
+#. placeholder {1}: item.approvals
+#. placeholder {2}: item.approvals
+#: packages/admin/src/components/review/ReviewQueue.tsx:88
+msgid "{0, plural, one {{1} of # approval} other {{2} of # approvals}}"
+msgstr ""
+
 #. placeholder {0}: bounds.max
-#: packages/admin/src/components/ContentEditor.tsx:5196
+#: packages/admin/src/components/ContentEditor.tsx:5215
 msgid "{0, plural, one {{counted} of # character, at least {min}} other {{counted} of # characters, at least {min}}}"
 msgstr "{0, plural, other {{counted} dari # karakter, setidaknya {min}}}"
 
 #. placeholder {0}: bounds.max
-#: packages/admin/src/components/ContentEditor.tsx:5201
+#: packages/admin/src/components/ContentEditor.tsx:5220
 msgid "{0, plural, one {{counted} of # character} other {{counted} of # characters}}"
 msgstr "{0, plural, other {{counted} dari # karakter}}"
 
@@ -227,7 +234,7 @@ msgid "{0, plural, one {# comment imported} other {# comments imported}}"
 msgstr "{0, plural, other {# komentar diimpor}}"
 
 #. placeholder {0}: result.affected
-#: packages/admin/src/router.tsx:3255
+#: packages/admin/src/router.tsx:3264
 msgid "{0, plural, one {# comment updated} other {# comments updated}}"
 msgstr "{0, plural, other {# komentar diperbarui}}"
 
@@ -413,6 +420,11 @@ msgstr ""
 msgid "{0, plural, one {# relation this content type takes part in} other {# relations this content type takes part in}}"
 msgstr "{0, plural, other {# relasi yang diikuti tipe konten ini}}"
 
+#. placeholder {0}: named.length
+#: packages/admin/src/components/settings/ReviewSettings.tsx:219
+msgid "{0, plural, one {# reviewer} other {# reviewers}}"
+msgstr ""
+
 #. placeholder {0}: controls.rows
 #. placeholder {0}: state.rows
 #. placeholder {1}: controls.columns
@@ -501,7 +513,7 @@ msgid "{0, plural, one {Add and email # person} other {Add and email # people}}"
 msgstr ""
 
 #. placeholder {0}: bounds.min
-#: packages/admin/src/components/ContentEditor.tsx:5206
+#: packages/admin/src/components/ContentEditor.tsx:5225
 msgid "{0, plural, one {At least # character} other {At least # characters}}"
 msgstr "{0, plural, other {Setidaknya # karakter}}"
 
@@ -549,6 +561,11 @@ msgstr "{0, plural, other {Tampilkan # lainnya}}"
 #: packages/admin/src/components/presence/PresenceAvatars.tsx:152
 msgid "{0, plural, one {Show the # person here} other {Show the # people here}}"
 msgstr "{0, plural, other {Tampilkan # orang lain di sini}}"
+
+#. placeholder {0}: review.staleApprovals
+#: packages/admin/src/components/review/EntryReviewBar.tsx:199
+msgid "{0, plural, one {The draft changed after an approval, so that approval no longer counts.} other {The draft changed after # approvals, so they no longer count.}}"
+msgstr ""
 
 #. placeholder {0}: stats.userCount
 #: packages/admin/src/components/Dashboard.tsx:590
@@ -687,17 +704,17 @@ msgid "{0} of {1} steps · {2} of {3}"
 msgstr "{0} dari {1} langkah · {2} dari {3}"
 
 #. placeholder {0}: failedIds.length
-#: packages/admin/src/router.tsx:867
+#: packages/admin/src/router.tsx:876
 msgid "{0} of {total} could not be deleted"
 msgstr "{0} dari {total} tidak dapat dihapus"
 
 #. placeholder {0}: failedIds.length
-#: packages/admin/src/router.tsx:823
+#: packages/admin/src/router.tsx:832
 msgid "{0} of {total} could not be published"
 msgstr "{0} dari {total} tidak dapat diterbitkan"
 
 #. placeholder {0}: failedIds.length
-#: packages/admin/src/router.tsx:846
+#: packages/admin/src/router.tsx:855
 msgid "{0} of {total} could not be updated"
 msgstr "{0} dari {total} tidak dapat diperbarui"
 
@@ -776,6 +793,10 @@ msgstr ""
 msgid "{characters, plural, one {# character} other {# characters}}"
 msgstr "{characters, plural, other {# karakter}}"
 
+#: packages/admin/src/components/review/ReviewQueue.tsx:84
+msgid "{collectionLabel} · submitted by {submitter} · {submittedAt}"
+msgstr ""
+
 #: packages/admin/src/components/ContentList.tsx:964
 msgid "{collectionLabel} pagination"
 msgstr "Paginasi {collectionLabel}"
@@ -793,6 +814,10 @@ msgstr "{completedCount} dari {0} selesai"
 #: packages/admin/src/components/MediaUploadDialog.tsx:321
 msgid "{completedCount} of {0} uploads complete"
 msgstr "{completedCount} dari {0} unggahan selesai"
+
+#: packages/admin/src/components/settings/ReviewSettings.tsx:127
+msgid "{count, plural, one {# approval} other {# approvals}}"
+msgstr ""
 
 #: packages/admin/src/components/revisions/RevisionFieldValue.tsx:419
 msgid "{count, plural, one {# block} other {# blocks}}"
@@ -1065,7 +1090,7 @@ msgstr "{name} · Melihat"
 msgid "{name} (default)"
 msgstr ""
 
-#: packages/admin/src/router.tsx:1305
+#: packages/admin/src/router.tsx:1314
 msgid "{name} changed this entry"
 msgstr "{name} mengubah entri ini"
 
@@ -1196,6 +1221,14 @@ msgstr "{records, plural, other {# rekaman ditulis}}"
 #: packages/admin/src/components/MediaPickerModal.tsx:1018
 msgid "{rejectedCount, plural, one {# file was not added.} other {# files were not added.}}"
 msgstr "{rejectedCount, plural, other {# berkas tidak ditambahkan.}}"
+
+#: packages/admin/src/components/review/EntryReviewBar.tsx:192
+msgid "{required, plural, one {{approvalCount} of # approval} other {{approvalCount} of # approvals}}"
+msgstr ""
+
+#: packages/admin/src/components/review/EntryReviewBar.tsx:208
+msgid "{required, plural, one {Publishing needs # approval. Submit the entry when it's ready.} other {Publishing needs # approvals. Submit the entry when it's ready.}}"
+msgstr ""
 
 #: packages/admin/src/components/MediaImportSummary.tsx:11
 msgid "{rewrittenUrls, plural, one {<rewrittenCount>#</rewrittenCount> image URL updated in {updatedContentItems, plural, one {<contentCount>#</contentCount> content item} other {<contentCount>#</contentCount> content items}}} other {<rewrittenCount>#</rewrittenCount> image URLs updated in {updatedContentItems, plural, one {<contentCount>#</contentCount> content item} other {<contentCount>#</contentCount> content items}}}}"
@@ -1560,6 +1593,10 @@ msgstr "Berkas bukan ukuran yang dinyatakan manifes paket. Paket mungkin rusak."
 msgid "A file must contain what its type says. A web page or a program renamed as an image or a document is refused."
 msgstr ""
 
+#: packages/admin/src/components/review/EntryReviewBar.tsx:188
+msgid "A former member"
+msgstr ""
+
 #: packages/admin/src/components/Sections.tsx:292
 msgid "A full-width hero banner with heading, text, and CTA button"
 msgstr "Spanduk hero lebar penuh dengan judul, teks, dan tombol CTA"
@@ -1603,7 +1640,7 @@ msgstr "Berkas paket hilang"
 msgid "A publication time has not been selected"
 msgstr "Waktu publikasi belum dipilih"
 
-#: packages/admin/src/components/ContentEditor.tsx:2525
+#: packages/admin/src/components/ContentEditor.tsx:2526
 msgid "A publishing action is already in progress"
 msgstr "Tindakan publikasi sudah berlangsung"
 
@@ -1695,7 +1732,7 @@ msgid "Accept & Update"
 msgstr "Terima & Perbarui"
 
 #: packages/admin/src/locales/emails.ts:152
-#: packages/admin/src/router.tsx:538
+#: packages/admin/src/router.tsx:540
 msgid "Accept invitation"
 msgstr "Terima undangan"
 
@@ -1711,7 +1748,7 @@ msgstr "Terima Undangan"
 msgid "Access denied"
 msgstr "Akses ditolak"
 
-#: packages/admin/src/router.tsx:3277
+#: packages/admin/src/router.tsx:3286
 msgid "Access Denied"
 msgstr "Akses Ditolak"
 
@@ -2052,8 +2089,8 @@ msgstr "Tambahkan satu atau lebih tombol tautan"
 msgid "Add Passkey"
 msgstr "Tambahkan Kunci Sandi"
 
-#: packages/admin/src/components/ContentEditor.tsx:5110
-#: packages/admin/src/components/ContentEditor.tsx:5110
+#: packages/admin/src/components/ContentEditor.tsx:5129
+#: packages/admin/src/components/ContentEditor.tsx:5129
 msgid "Add reference"
 msgstr "Tambahkan referensi"
 
@@ -2233,12 +2270,12 @@ msgstr "admin"
 msgid "Admin"
 msgstr "Admin"
 
-#: packages/admin/src/components/Sidebar.tsx:469
+#: packages/admin/src/components/Sidebar.tsx:472
 msgctxt "navigation group"
 msgid "Admin"
 msgstr "Admin"
 
-#: packages/admin/src/components/Sidebar.tsx:806
+#: packages/admin/src/components/Sidebar.tsx:835
 msgid "Admin navigation"
 msgstr "Navigasi admin"
 
@@ -2293,7 +2330,7 @@ msgstr "Alat MCP yang dapat dipanggil agen"
 msgid "AI clients and other applications you allowed to work on your sites. Each one acts on one site, with your role there."
 msgstr ""
 
-#: packages/admin/src/components/Settings.tsx:127
+#: packages/admin/src/components/Settings.tsx:134
 msgid "AI clients and other applications you connected to your sites"
 msgstr ""
 
@@ -2394,7 +2431,7 @@ msgstr "Izinkan token MCP dengan cakupan plugin-tool untuk memanggil rute ini."
 msgid "Allow multiple references"
 msgstr "Izinkan beberapa referensi"
 
-#: packages/admin/src/components/Settings.tsx:115
+#: packages/admin/src/components/Settings.tsx:122
 #: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:220
 msgid "Allow users from specific domains to sign up"
 msgstr "Izinkan pengguna dari domain tertentu untuk mendaftar"
@@ -2409,7 +2446,7 @@ msgid "Allowed block types"
 msgstr "Tipe blok yang diizinkan"
 
 #: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:265
-#: packages/admin/src/router.tsx:3379
+#: packages/admin/src/router.tsx:3402
 msgid "Allowed Domains"
 msgstr "Domain yang Diizinkan"
 
@@ -2417,7 +2454,7 @@ msgstr "Domain yang Diizinkan"
 msgid "Allowed file types"
 msgstr ""
 
-#: packages/admin/src/components/Settings.tsx:96
+#: packages/admin/src/components/Settings.tsx:103
 msgid "Allowed file types and size limits per type"
 msgstr ""
 
@@ -2511,6 +2548,9 @@ msgstr "Kunci digital terenkripsi yang Anda buka menggunakan sidik jari, wajah, 
 #: packages/admin/src/components/PluginManager.tsx:168
 #: packages/admin/src/components/PluginManager.tsx:357
 #: packages/admin/src/components/PluginSettings.tsx:76
+#: packages/admin/src/components/review/EntryReviewBar.tsx:148
+#: packages/admin/src/components/review/ReviewQueue.tsx:46
+#: packages/admin/src/components/review/ReviewQueue.tsx:47
 #: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:161
 #: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:191
 #: packages/admin/src/components/settings/ApiTokenSettings.tsx:232
@@ -2527,6 +2567,9 @@ msgstr "Kunci digital terenkripsi yang Anda buka menggunakan sidik jari, wajah, 
 #: packages/admin/src/components/settings/GeneralSettings.tsx:333
 #: packages/admin/src/components/settings/GeneralSettings.tsx:334
 #: packages/admin/src/components/settings/RestoreBackupSection.tsx:183
+#: packages/admin/src/components/settings/ReviewSettings.tsx:77
+#: packages/admin/src/components/settings/ReviewSettings.tsx:106
+#: packages/admin/src/components/settings/ReviewSettings.tsx:107
 #: packages/admin/src/components/settings/SecuritySettings.tsx:57
 #: packages/admin/src/components/settings/SecuritySettings.tsx:73
 #: packages/admin/src/components/settings/SecuritySettings.tsx:130
@@ -2543,22 +2586,22 @@ msgstr "Kunci digital terenkripsi yang Anda buka menggunakan sidik jari, wajah, 
 #: packages/admin/src/components/TaxonomySidebar.tsx:712
 #: packages/admin/src/components/TaxonomySidebar.tsx:875
 #: packages/admin/src/components/ThemeMarketplaceBrowse.tsx:114
-#: packages/admin/src/router.tsx:772
-#: packages/admin/src/router.tsx:798
-#: packages/admin/src/router.tsx:1024
-#: packages/admin/src/router.tsx:1250
-#: packages/admin/src/router.tsx:1416
-#: packages/admin/src/router.tsx:1484
-#: packages/admin/src/router.tsx:1857
-#: packages/admin/src/router.tsx:2035
-#: packages/admin/src/router.tsx:2060
-#: packages/admin/src/router.tsx:2147
-#: packages/admin/src/router.tsx:2179
-#: packages/admin/src/router.tsx:2200
-#: packages/admin/src/router.tsx:3227
-#: packages/admin/src/router.tsx:3263
-#: packages/admin/src/router.tsx:3876
-#: packages/admin/src/router.tsx:4070
+#: packages/admin/src/router.tsx:781
+#: packages/admin/src/router.tsx:807
+#: packages/admin/src/router.tsx:1033
+#: packages/admin/src/router.tsx:1259
+#: packages/admin/src/router.tsx:1425
+#: packages/admin/src/router.tsx:1493
+#: packages/admin/src/router.tsx:1866
+#: packages/admin/src/router.tsx:2044
+#: packages/admin/src/router.tsx:2069
+#: packages/admin/src/router.tsx:2156
+#: packages/admin/src/router.tsx:2188
+#: packages/admin/src/router.tsx:2209
+#: packages/admin/src/router.tsx:3236
+#: packages/admin/src/router.tsx:3272
+#: packages/admin/src/router.tsx:3899
+#: packages/admin/src/router.tsx:4093
 #: packages/admin/src/routes/byline-schema.tsx:143
 msgid "An error occurred"
 msgstr "Terjadi galat"
@@ -2665,11 +2708,11 @@ msgstr ""
 msgid "Anything typed into the changed fields during the restore will be lost."
 msgstr "Apa pun yang diketik ke dalam kolom yang diubah selama pemulihan akan hilang."
 
-#: packages/admin/src/components/Settings.tsx:133
-#: packages/admin/src/components/Settings.tsx:137
+#: packages/admin/src/components/Settings.tsx:140
+#: packages/admin/src/components/Settings.tsx:144
 #: packages/admin/src/components/settings/ApiTokenSettings.tsx:210
 #: packages/admin/src/components/settings/ApiTokenSettings.tsx:351
-#: packages/admin/src/router.tsx:3393
+#: packages/admin/src/router.tsx:3416
 msgid "API Tokens"
 msgstr "Token API"
 
@@ -2707,9 +2750,26 @@ msgstr "Terapkan tautan"
 msgid "Approval requests"
 msgstr "Permintaan persetujuan"
 
+#: packages/admin/src/components/settings/ReviewSettings.tsx:151
+msgid "Approvals"
+msgstr ""
+
+#: packages/admin/src/components/settings/ReviewSettings.tsx:152
+msgid "Approvals count for the draft that was reviewed. Any edit after an approval means the draft needs approving again."
+msgstr ""
+
+#: packages/admin/src/components/Settings.tsx:83
+msgid "Approvals needed before publishing, and who can approve"
+msgstr ""
+
+#: packages/admin/src/components/settings/ReviewSettings.tsx:156
+msgid "Approvals needed to publish"
+msgstr ""
+
 #: packages/admin/src/components/comments/CommentDetail.tsx:151
 #: packages/admin/src/components/comments/CommentInbox.tsx:300
 #: packages/admin/src/components/comments/CommentInbox.tsx:577
+#: packages/admin/src/components/review/EntryReviewBar.tsx:297
 #: packages/admin/src/components/settings/transfer/ApprovalsSection.tsx:118
 #: packages/admin/src/components/settings/transfer/ApprovalsSection.tsx:161
 msgid "Approve"
@@ -2736,8 +2796,15 @@ msgid "approved"
 msgstr "disetujui"
 
 #: packages/admin/src/components/comments/CommentInbox.tsx:250
+#: packages/admin/src/components/review/EntryReviewBar.tsx:98
+#: packages/admin/src/components/review/EntryReviewBar.tsx:166
 msgid "Approved"
 msgstr "Disetujui"
+
+#. placeholder {0}: approvedNames.join(", ")
+#: packages/admin/src/components/review/EntryReviewBar.tsx:237
+msgid "Approved by {0}"
+msgstr ""
 
 #: packages/admin/src/components/settings/transfer/ApprovalsSection.tsx:162
 msgid "Approving…"
@@ -2808,11 +2875,11 @@ msgstr "Asisten yang tersambung melalui MCP memerlukan persetujuan admin untuk m
 msgid "Astro"
 msgstr "Astro"
 
-#: packages/admin/src/components/ContentEditor.tsx:5229
+#: packages/admin/src/components/ContentEditor.tsx:5248
 msgid "At least {min}"
 msgstr "Setidaknya {min}"
 
-#: packages/admin/src/components/ContentEditor.tsx:5226
+#: packages/admin/src/components/ContentEditor.tsx:5245
 msgid "At most {max}"
 msgstr "Paling banyak {max}"
 
@@ -2837,7 +2904,7 @@ msgstr "Audio"
 
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:268
 #: packages/admin/src/components/multisite/OrganizationsPage.tsx:118
-#: packages/admin/src/router.tsx:3727
+#: packages/admin/src/router.tsx:3750
 msgid "Audit history"
 msgstr ""
 
@@ -2888,7 +2955,7 @@ msgstr "Otorisasi gagal"
 msgid "Authorize"
 msgstr "Otorisasikan"
 
-#: packages/admin/src/router.tsx:549
+#: packages/admin/src/router.tsx:551
 msgid "Authorize device"
 msgstr "Otorisasikan Perangkat"
 
@@ -2952,7 +3019,7 @@ msgstr "Cadangan Otomatis"
 msgid "Automatic backups need a storage backend (R2, S3, or local storage). Configure storage in your EmDash config to enable them."
 msgstr "Cadangan otomatis memerlukan backend penyimpanan (R2, S3, atau penyimpanan lokal). Konfigurasikan penyimpanan dalam konfigurasi EmDash Anda untuk mengaktifkannya."
 
-#: packages/admin/src/router.tsx:2002
+#: packages/admin/src/router.tsx:2011
 msgid "Autosave failed"
 msgstr "Penyimpanan otomatis gagal"
 
@@ -2999,7 +3066,7 @@ msgstr "Kembali"
 msgid "Back"
 msgstr "Kembali"
 
-#: packages/admin/src/components/ContentEditor.tsx:2996
+#: packages/admin/src/components/ContentEditor.tsx:3005
 msgid "Back to {collectionLabel} list"
 msgstr "Kembali ke daftar {collectionLabel}"
 
@@ -3064,9 +3131,9 @@ msgstr ""
 msgid "Backup settings saved"
 msgstr "Pengaturan cadangan disimpan"
 
-#: packages/admin/src/components/Settings.tsx:157
+#: packages/admin/src/components/Settings.tsx:164
 #: packages/admin/src/components/settings/BackupSettings.tsx:145
-#: packages/admin/src/router.tsx:3431
+#: packages/admin/src/router.tsx:3454
 msgid "Backups"
 msgstr "Cadangan"
 
@@ -3094,7 +3161,7 @@ msgstr "Sebelum dikirimkan:"
 msgid "Before you continue:"
 msgstr "Sebelum Anda melanjutkan:"
 
-#: packages/admin/src/components/ContentEditor.tsx:5223
+#: packages/admin/src/components/ContentEditor.tsx:5242
 msgid "Between {min} and {max}"
 msgstr "Antara {min} dan {max}"
 
@@ -3267,8 +3334,8 @@ msgstr "Kolom byline"
 msgid "Byline schema"
 msgstr "Skema byline"
 
-#: packages/admin/src/components/Sidebar.tsx:608
-#: packages/admin/src/router.tsx:3813
+#: packages/admin/src/components/Sidebar.tsx:621
+#: packages/admin/src/router.tsx:3836
 msgid "Byline Schema"
 msgstr "Skema Byline"
 
@@ -3281,9 +3348,9 @@ msgstr "Byline diperbarui"
 #: packages/admin/src/components/ContentSettingsPanel.tsx:1226
 #: packages/admin/src/components/settings/transfer/labels.ts:19
 #: packages/admin/src/components/settings/transfer/labels.ts:79
-#: packages/admin/src/components/Sidebar.tsx:574
+#: packages/admin/src/components/Sidebar.tsx:587
 #: packages/admin/src/lib/editor-sections.ts:34
-#: packages/admin/src/router.tsx:3802
+#: packages/admin/src/router.tsx:3825
 #: packages/admin/src/routes/bylines.tsx:302
 msgid "Bylines"
 msgstr "Byline"
@@ -3302,8 +3369,8 @@ msgstr "C++"
 
 #: packages/admin/src/components/AdminCommandPalette.tsx:143
 #: packages/admin/src/components/ContentTypeEditor.tsx:586
-#: packages/admin/src/components/Sidebar.tsx:487
-#: packages/admin/src/router.tsx:627
+#: packages/admin/src/components/Sidebar.tsx:490
+#: packages/admin/src/router.tsx:629
 #: packages/admin/src/routes/calendar.tsx:286
 msgid "Calendar"
 msgstr "Kalender"
@@ -3622,13 +3689,18 @@ msgstr "Catatan perubahan"
 msgid "Changes apply everywhere this byline appears."
 msgstr "Perubahan diterapkan di mana pun byline ini muncul."
 
-#: packages/admin/src/router.tsx:2078
+#: packages/admin/src/router.tsx:2087
 msgid "Changes discarded"
 msgstr "Perubahan dibatalkan"
 
 #: packages/admin/src/components/revisions/RevisionList.tsx:353
 msgid "Changes in this version"
 msgstr "Perubahan di versi ini"
+
+#: packages/admin/src/components/review/EntryReviewBar.tsx:96
+#: packages/admin/src/components/review/EntryReviewBar.tsx:179
+msgid "Changes requested"
+msgstr ""
 
 #: packages/admin/src/components/BulkTagDialog.tsx:480
 msgid "Changes were saved, but cached pages may still show old {pluralLower}. Retry the cache refresh."
@@ -3785,7 +3857,7 @@ msgstr "Pilih rentang tanggal"
 msgid "Choose a file from the library or upload a new one."
 msgstr "Pilih berkas dari pustaka atau unggah yang baru."
 
-#: packages/admin/src/components/Sidebar.tsx:507
+#: packages/admin/src/components/Sidebar.tsx:520
 msgid "Choose a landing page"
 msgstr ""
 
@@ -3896,7 +3968,7 @@ msgstr "Pilih Touch ID atau pengelola kredensial lain yang tersedia, lalu konfir
 msgid "Choose what kind of content the field holds."
 msgstr "Pilih apa jenis konten yang ditampung kolom."
 
-#: packages/admin/src/components/Settings.tsx:177
+#: packages/admin/src/components/Settings.tsx:184
 msgid "Choose what the navigation and editor sidebars show, and in what order"
 msgstr "Pilih bilah samping navigasi dan penyunting apa yang ditampilkan, dan urutan apa"
 
@@ -3924,7 +3996,7 @@ msgstr ""
 msgid "Choose Windows Hello or another available credential manager, then confirm with your PIN, fingerprint, or face."
 msgstr "Pilih Windows Hello atau pengelola kredensial lain yang tersedia, lalu konfirmasikan dengan PIN, sidik jari, atau wajah Anda."
 
-#: packages/admin/src/components/Settings.tsx:191
+#: packages/admin/src/components/Settings.tsx:198
 msgid "Choose your preferred admin language"
 msgstr "Pilih bahasa admin pilihan Anda"
 
@@ -4060,7 +4132,7 @@ msgstr "Tutup panel"
 msgid "Close preview"
 msgstr ""
 
-#: packages/admin/src/components/ContentEditor.tsx:3928
+#: packages/admin/src/components/ContentEditor.tsx:3947
 msgid "Close settings"
 msgstr "Tutup pengaturan"
 
@@ -4114,9 +4186,9 @@ msgstr "Koleksi “{0}” memiliki entri"
 msgid "Collection “{0}” was created on this site"
 msgstr "Koleksi “{0}” dibuat di situs ini"
 
-#: packages/admin/src/router.tsx:887
-#: packages/admin/src/router.tsx:1091
-#: packages/admin/src/router.tsx:2628
+#: packages/admin/src/router.tsx:896
+#: packages/admin/src/router.tsx:1100
+#: packages/admin/src/router.tsx:2637
 msgid "Collection \"{collection}\" not found"
 msgstr "Koleksi \"{collection}\" tidak ditemukan"
 
@@ -4271,8 +4343,8 @@ msgstr "Utas komentar"
 #: packages/admin/src/components/editorial/MarginComments.tsx:479
 #: packages/admin/src/components/settings/transfer/labels.ts:34
 #: packages/admin/src/components/settings/transfer/labels.ts:88
-#: packages/admin/src/components/Sidebar.tsx:538
-#: packages/admin/src/router.tsx:3152
+#: packages/admin/src/components/Sidebar.tsx:551
+#: packages/admin/src/router.tsx:3161
 msgid "Comments"
 msgstr "Komentar"
 
@@ -4348,7 +4420,7 @@ msgstr "Konfirmasikan"
 msgid "Confirm it's you"
 msgstr ""
 
-#: packages/admin/src/router.tsx:512
+#: packages/admin/src/router.tsx:514
 msgid "Confirm magic link"
 msgstr "Konfirmasikan tautan ajaib"
 
@@ -4402,9 +4474,9 @@ msgid "Connected {0}"
 msgstr "Tersambung {0}"
 
 #: packages/admin/src/components/multisite/ConnectedApplications.tsx:46
-#: packages/admin/src/components/Settings.tsx:122
-#: packages/admin/src/components/Settings.tsx:126
-#: packages/admin/src/router.tsx:3402
+#: packages/admin/src/components/Settings.tsx:129
+#: packages/admin/src/components/Settings.tsx:133
+#: packages/admin/src/router.tsx:3425
 msgid "Connected applications"
 msgstr ""
 
@@ -4430,9 +4502,9 @@ msgstr "konten"
 #: packages/admin/src/components/comments/CommentInbox.tsx:359
 #: packages/admin/src/components/Dashboard.tsx:692
 #: packages/admin/src/components/SectionEditor.tsx:197
-#: packages/admin/src/components/Sidebar.tsx:467
+#: packages/admin/src/components/Sidebar.tsx:470
 #: packages/admin/src/components/Widgets.tsx:986
-#: packages/admin/src/router.tsx:639
+#: packages/admin/src/router.tsx:648
 msgid "Content"
 msgstr "Konten"
 
@@ -4453,7 +4525,7 @@ msgstr "Galat Konten ({0})"
 msgid "Content found:"
 msgstr "Konten ditemukan:"
 
-#: packages/admin/src/router.tsx:2128
+#: packages/admin/src/router.tsx:2137
 msgid "Content has been scheduled for publishing"
 msgstr "Konten telah dijadwalkan untuk dipublikasikan"
 
@@ -4461,7 +4533,7 @@ msgstr "Konten telah dijadwalkan untuk dipublikasikan"
 msgid "Content ID:"
 msgstr "ID Konten:"
 
-#: packages/admin/src/router.tsx:2029
+#: packages/admin/src/router.tsx:2038
 msgid "Content is now live"
 msgstr "Konten sekarang tayang"
 
@@ -4490,11 +4562,11 @@ msgstr "Konten merujuk ke media dengan cara yang tidak valid"
 msgid "Content refers to media that is not in the package"
 msgstr "Konten merujuk ke media yang tidak ada dalam paket"
 
-#: packages/admin/src/router.tsx:2054
+#: packages/admin/src/router.tsx:2063
 msgid "Content removed from public view"
 msgstr "Konten dihapus dari tampilan publik"
 
-#: packages/admin/src/router.tsx:2140
+#: packages/admin/src/router.tsx:2149
 msgid "Content reverted to draft"
 msgstr "Konten dikembalikan ke draf"
 
@@ -4520,8 +4592,8 @@ msgstr "Tipe konten"
 
 #: packages/admin/src/components/AdminCommandPalette.tsx:198
 #: packages/admin/src/components/ContentTypeList.tsx:148
-#: packages/admin/src/components/Sidebar.tsx:604
-#: packages/admin/src/router.tsx:3821
+#: packages/admin/src/components/Sidebar.tsx:617
+#: packages/admin/src/router.tsx:3844
 msgid "Content Types"
 msgstr "Tipe Konten"
 
@@ -4760,6 +4832,10 @@ msgstr "Tidak dapat menambahkan item menu"
 msgid "Couldn't add this address"
 msgstr ""
 
+#: packages/admin/src/components/review/EntryReviewBar.tsx:168
+msgid "Couldn't approve"
+msgstr ""
+
 #: packages/admin/src/components/MediaDetailPanel.tsx:841
 msgid "Couldn’t confirm whether the media item or selected folder still exists. Try again."
 msgstr "Tidak dapat memastikan apakah item media atau map yang dipilih masih ada. Coba lagi."
@@ -4776,7 +4852,7 @@ msgstr "Tidak dapat mendeteksi WordPress"
 msgid "Couldn’t join. Try again."
 msgstr "Tidak dapat bergabung. Coba lagi."
 
-#: packages/admin/src/components/ContentEditor.tsx:5087
+#: packages/admin/src/components/ContentEditor.tsx:5106
 msgid "Couldn't load all references."
 msgstr "Tidak dapat memuat semua referensi."
 
@@ -4865,6 +4941,10 @@ msgstr "Tidak dapat mencari byline."
 #: packages/admin/src/components/settings/transfer/ExportSection.tsx:139
 msgid "Couldn’t start the export"
 msgstr "Tidak dapat memulai ekspor"
+
+#: packages/admin/src/components/review/EntryReviewBar.tsx:160
+msgid "Couldn't submit for review"
+msgstr ""
 
 #: packages/admin/src/components/EntryLockNotice.tsx:49
 msgid "Couldn’t take over this entry. Try again."
@@ -4998,7 +5078,7 @@ msgstr ""
 msgid "Create passkey"
 msgstr "Buat kunci sandi"
 
-#: packages/admin/src/components/Settings.tsx:138
+#: packages/admin/src/components/Settings.tsx:145
 #: packages/admin/src/components/settings/ApiTokenSettings.tsx:211
 #: packages/admin/src/components/settings/ApiTokenSettings.tsx:245
 #: packages/admin/src/components/settings/ApiTokenSettings.tsx:344
@@ -5115,7 +5195,7 @@ msgid "Created {0}"
 msgstr "Dibuat {0}"
 
 #. placeholder {0}: result.locale?.toUpperCase() ?? t`new`
-#: packages/admin/src/router.tsx:2171
+#: packages/admin/src/router.tsx:2180
 msgid "Created {0} translation"
 msgstr "{0} terjemahan dibuat"
 
@@ -5236,8 +5316,8 @@ msgstr "Bagian Kustom"
 msgid "Custom Taxonomies"
 msgstr "Taksonomi Kustom"
 
-#: packages/admin/src/components/ContentEditor.tsx:3583
-#: packages/admin/src/components/Sidebar.tsx:869
+#: packages/admin/src/components/ContentEditor.tsx:3602
+#: packages/admin/src/components/Sidebar.tsx:898
 msgid "Customize sidebar"
 msgstr "Sesuaikan bilah samping"
 
@@ -5263,8 +5343,8 @@ msgstr "Varian mode gelap"
 #: packages/admin/src/components/ContentTypeList.tsx:413
 #: packages/admin/src/components/Dashboard.tsx:93
 #: packages/admin/src/components/Shell.tsx:93
-#: packages/admin/src/components/Sidebar.tsx:484
-#: packages/admin/src/router.tsx:603
+#: packages/admin/src/components/Sidebar.tsx:487
+#: packages/admin/src/router.tsx:605
 msgid "Dashboard"
 msgstr "Dasbor"
 
@@ -5307,6 +5387,10 @@ msgstr "Format Tanggal"
 #: packages/admin/src/components/ContentList.tsx:1208
 msgid "Date range"
 msgstr "Rentang tanggal"
+
+#: packages/admin/src/components/settings/ReviewSettings.tsx:85
+msgid "Decide how many people must approve an entry before it can be published or scheduled on this site."
+msgstr ""
 
 #: packages/admin/src/components/FieldEditor.tsx:670
 msgid "Decimal number"
@@ -5925,7 +6009,7 @@ msgstr "Abaikan {0} selesai"
 msgid "Dismiss import suggestion"
 msgstr "Abaikan saran impor"
 
-#: packages/admin/src/components/ContentEditor.tsx:3883
+#: packages/admin/src/components/ContentEditor.tsx:3902
 msgid "Dismiss save error"
 msgstr "Abaikan galat simpan"
 
@@ -6065,7 +6149,7 @@ msgstr "Unduh cadangan"
 msgid "Download Backup"
 msgstr "Unduh Cadangan"
 
-#: packages/admin/src/components/Settings.tsx:158
+#: packages/admin/src/components/Settings.tsx:165
 #: packages/admin/src/components/settings/BackupSettings.tsx:146
 msgid "Download backups and schedule automatic backups to storage"
 msgstr "Unduh cadangan dan jadwalkan cadangan otomatis ke penyimpanan"
@@ -6118,6 +6202,7 @@ msgstr "Draf"
 #: packages/admin/src/components/calendar/CalendarEntryPanel.tsx:420
 #: packages/admin/src/components/ContentList.tsx:1077
 #: packages/admin/src/components/ContentStatusBadge.tsx:61
+#: packages/admin/src/components/review/EntryReviewBar.tsx:92
 msgid "Draft"
 msgstr "Draf"
 
@@ -6242,7 +6327,7 @@ msgstr "{copied} terduplikasi"
 msgid "Duplicated {name}"
 msgstr "{name} terduplikasi"
 
-#: packages/admin/src/router.tsx:2195
+#: packages/admin/src/router.tsx:2204
 msgid "Duplicated as a new draft"
 msgstr ""
 
@@ -6333,12 +6418,12 @@ msgstr "Sunting {0}"
 msgid "Edit {0} field"
 msgstr "Sunting kolom {0}"
 
-#: packages/admin/src/components/ContentEditor.tsx:2640
-#: packages/admin/src/components/ContentEditor.tsx:2648
+#: packages/admin/src/components/ContentEditor.tsx:2641
+#: packages/admin/src/components/ContentEditor.tsx:2649
 msgid "Edit {itemLabel}"
 msgstr "Sunting {itemLabel}"
 
-#: packages/admin/src/components/ContentEditor.tsx:2647
+#: packages/admin/src/components/ContentEditor.tsx:2648
 msgid "Edit {itemLabel}: {tabEntryTitle}"
 msgstr "Sunting {itemLabel}: {tabEntryTitle}"
 
@@ -6347,11 +6432,11 @@ msgstr "Sunting {itemLabel}: {tabEntryTitle}"
 msgid "Edit {label}"
 msgstr "Sunting {label}"
 
-#: packages/admin/src/components/ContentEditor.tsx:5353
+#: packages/admin/src/components/ContentEditor.tsx:5372
 msgid "Edit as form"
 msgstr ""
 
-#: packages/admin/src/components/ContentEditor.tsx:5353
+#: packages/admin/src/components/ContentEditor.tsx:5372
 msgid "Edit as JSON"
 msgstr ""
 
@@ -6385,12 +6470,12 @@ msgstr "Sunting takarir"
 msgid "Edit comment"
 msgstr "Sunting komentar"
 
-#: packages/admin/src/router.tsx:1135
+#: packages/admin/src/router.tsx:1144
 msgid "Edit content"
 msgstr "Sunting konten"
 
-#: packages/admin/src/router.tsx:4016
-#: packages/admin/src/router.tsx:4035
+#: packages/admin/src/router.tsx:4039
+#: packages/admin/src/router.tsx:4058
 msgid "Edit content type"
 msgstr "Sunting tipe konten"
 
@@ -6446,7 +6531,7 @@ msgid "Edit media alt text, captions, and focal points"
 msgstr "Sunting teks alt, keterangan, dan titik fokus media"
 
 #: packages/admin/src/components/MenuEditor.tsx:186
-#: packages/admin/src/router.tsx:3663
+#: packages/admin/src/router.tsx:3686
 msgid "Edit menu"
 msgstr "Sunting menu"
 
@@ -6477,7 +6562,7 @@ msgid "Edit role"
 msgstr "Sunting peran"
 
 #: packages/admin/src/components/SectionEditor.tsx:50
-#: packages/admin/src/router.tsx:3766
+#: packages/admin/src/router.tsx:3789
 msgid "Edit section"
 msgstr "Sunting bagian"
 
@@ -6595,10 +6680,10 @@ msgid "em1.…"
 msgstr "em1.…"
 
 #: packages/admin/src/components/InviteAcceptPage.tsx:69
-#: packages/admin/src/components/Settings.tsx:149
+#: packages/admin/src/components/Settings.tsx:156
 #: packages/admin/src/components/SignupPage.tsx:220
 #: packages/admin/src/components/users/UserDetail.tsx:158
-#: packages/admin/src/router.tsx:3418
+#: packages/admin/src/router.tsx:3441
 msgid "Email"
 msgstr "Surel"
 
@@ -6645,9 +6730,9 @@ msgstr "Penyedia Surel"
 msgid "Email provider active"
 msgstr "Penyedia surel aktif"
 
-#: packages/admin/src/components/Settings.tsx:144
+#: packages/admin/src/components/Settings.tsx:151
 #: packages/admin/src/components/settings/EmailSettings.tsx:181
-#: packages/admin/src/router.tsx:3417
+#: packages/admin/src/router.tsx:3440
 msgid "Email Settings"
 msgstr "Pengaturan Surel"
 
@@ -6735,7 +6820,7 @@ msgstr "EmDash sedang memindai konten yang ada."
 msgid "EmDash never receives your PIN, password, or biometric information."
 msgstr "EmDash tidak pernah menerima PIN, kata sandi, atau informasi biometrik Anda."
 
-#: packages/admin/src/router.tsx:2670
+#: packages/admin/src/router.tsx:2679
 msgid "EmDash or this entry’s fields changed since you opened it."
 msgstr "EmDash atau kolom entri ini diubah sejak Anda membukanya."
 
@@ -6949,7 +7034,7 @@ msgid "Enter a valid time"
 msgstr "Masukkan waktu yang valid"
 
 #: packages/admin/src/components/block-field-notes.tsx:51
-#: packages/admin/src/components/ContentEditor.tsx:5277
+#: packages/admin/src/components/ContentEditor.tsx:5296
 msgid "Enter a valid URL (e.g. https://example.com)"
 msgstr "Masukkan URL yang valid (cth. https://contoh.com)"
 
@@ -6986,7 +7071,7 @@ msgstr "Masukkan surel"
 msgid "Enter name"
 msgstr "Masukkan nama"
 
-#: packages/admin/src/components/ContentEditor.tsx:4414
+#: packages/admin/src/components/ContentEditor.tsx:4433
 msgid "Enter plain text..."
 msgstr ""
 
@@ -6994,7 +7079,7 @@ msgstr ""
 msgid "Enter SMTP password"
 msgstr "Masukkan kata sandi SMTP"
 
-#: packages/admin/src/components/ContentEditor.tsx:4195
+#: packages/admin/src/components/ContentEditor.tsx:4214
 msgid "Enter text..."
 msgstr ""
 
@@ -7039,6 +7124,10 @@ msgstr "Entri yang ditautkan ke entri ini"
 msgid "Entries this one links to"
 msgstr "Entri yang ditautkan dari entri ini"
 
+#: packages/admin/src/components/review/ReviewQueue.tsx:35
+msgid "Entries waiting for your approval. Open one to read it, then approve it or request changes."
+msgstr ""
+
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:124
 msgid "Entry"
 msgstr ""
@@ -7055,7 +7144,7 @@ msgstr "entri di sisi penautan"
 #: packages/admin/src/components/MenuEditor.tsx:358
 #: packages/admin/src/components/SetupWizard.tsx:609
 #: packages/admin/src/components/TaxonomyManager.tsx:1127
-#: packages/admin/src/router.tsx:4367
+#: packages/admin/src/router.tsx:4392
 msgid "Error"
 msgstr "Galat"
 
@@ -7284,6 +7373,10 @@ msgstr "Gagal menganalisis impor"
 msgid "Failed to analyze WordPress site"
 msgstr "Gagal menganalisis situs WordPress"
 
+#: packages/admin/src/lib/api/review.ts:95
+msgid "Failed to approve"
+msgstr ""
+
 #: packages/admin/src/lib/api/transfer.ts:532
 msgid "Failed to approve request"
 msgstr "Gagal menyetujui permintaan"
@@ -7447,7 +7540,7 @@ msgid "Failed to create term translation"
 msgstr "Gagal membuat terjemahan istilah"
 
 #: packages/admin/src/components/TaxonomySidebar.tsx:874
-#: packages/admin/src/router.tsx:2176
+#: packages/admin/src/router.tsx:2185
 msgid "Failed to create translation"
 msgstr "Gagal membuat terjemahan"
 
@@ -7459,7 +7552,7 @@ msgstr "Gagal membuat widget"
 msgid "Failed to create widget area"
 msgstr "Gagal membuat area widget"
 
-#: packages/admin/src/router.tsx:866
+#: packages/admin/src/router.tsx:875
 msgid "Failed to delete"
 msgstr "Gagal menghapus"
 
@@ -7593,8 +7686,8 @@ msgstr "Gagal mengabaikan sambutan"
 msgid "Failed to download a package file"
 msgstr "Gagal mengunduh berkas paket"
 
-#: packages/admin/src/router.tsx:797
-#: packages/admin/src/router.tsx:2199
+#: packages/admin/src/router.tsx:806
+#: packages/admin/src/router.tsx:2208
 msgid "Failed to duplicate"
 msgstr "Gagal menduplikasi"
 
@@ -7864,7 +7957,7 @@ msgstr "Gagal mengambil status pembaruan"
 #: packages/admin/src/lib/api/current-user.ts:32
 #: packages/admin/src/lib/api/users.ts:91
 #: packages/admin/src/lib/api/users.ts:96
-#: packages/admin/src/router.tsx:3173
+#: packages/admin/src/router.tsx:3182
 msgid "Failed to fetch user"
 msgstr "Gagal mengambil pengguna"
 
@@ -7949,7 +8042,7 @@ msgstr "Gagal mendaftar kolom byline"
 msgid "Failed to list files to upload"
 msgstr "Gagal mendaftar berkas untuk diunggah"
 
-#: packages/admin/src/router.tsx:587
+#: packages/admin/src/router.tsx:589
 msgid "Failed to load admin"
 msgstr "Gagal memuat admin"
 
@@ -7988,6 +8081,10 @@ msgstr ""
 #: packages/admin/src/components/settings/EmailSettings.tsx:204
 msgid "Failed to load email settings"
 msgstr "Gagal memuat pengaturan surel"
+
+#: packages/admin/src/lib/api/review.ts:112
+msgid "Failed to load entries to review"
+msgstr ""
 
 #: packages/admin/src/lib/api/transfer.ts:336
 #: packages/admin/src/lib/api/transfer.ts:354
@@ -8063,6 +8160,10 @@ msgstr "Gagal memuat pengaya: {0}"
 msgid "Failed to load plugins. The registry aggregator may be unreachable."
 msgstr "Gagal memuat pengaya. Agregator registri mungkin tidak dapat dicapai."
 
+#: packages/admin/src/lib/api/review.ts:119
+msgid "Failed to load review settings"
+msgstr ""
+
 #: packages/admin/src/components/settings/SessionList.tsx:101
 #: packages/admin/src/lib/api/sessions.ts:27
 msgid "Failed to load sessions"
@@ -8091,6 +8192,10 @@ msgstr ""
 
 #: packages/admin/src/lib/api/publish-webhook.ts:41
 msgid "Failed to load the live site's answer"
+msgstr ""
+
+#: packages/admin/src/lib/api/review.ts:85
+msgid "Failed to load the review"
 msgstr ""
 
 #: packages/admin/src/lib/api/rollback.ts:54
@@ -8140,7 +8245,7 @@ msgid "Failed to open the site"
 msgstr ""
 
 #: packages/admin/src/lib/api/comments.ts:131
-#: packages/admin/src/router.tsx:3262
+#: packages/admin/src/router.tsx:3271
 msgid "Failed to perform bulk action"
 msgstr "Gagal menjalankan tindakan massal"
 
@@ -8157,9 +8262,9 @@ msgstr "Gagal menyiapkan impor"
 msgid "Failed to probe URL"
 msgstr "Gagal menyelidiki URL"
 
-#: packages/admin/src/router.tsx:822
-#: packages/admin/src/router.tsx:2034
-#: packages/admin/src/router.tsx:2409
+#: packages/admin/src/router.tsx:831
+#: packages/admin/src/router.tsx:2043
+#: packages/admin/src/router.tsx:2418
 msgid "Failed to publish"
 msgstr "Gagal memublikasikan"
 
@@ -8175,7 +8280,7 @@ msgstr "Gagal membaca penggunaan kolom byline"
 msgid "Failed to read the backup file"
 msgstr ""
 
-#: packages/admin/src/router.tsx:3875
+#: packages/admin/src/router.tsx:3898
 msgid "Failed to register {slug}"
 msgstr "Gagal mendaftarkan {slug}"
 
@@ -8242,12 +8347,16 @@ msgstr "Gagal mengganti gambar media"
 msgid "Failed to reply"
 msgstr "Gagal membalas"
 
+#: packages/admin/src/lib/api/review.ts:107
+msgid "Failed to request changes"
+msgstr ""
+
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:1290
 #: packages/admin/src/lib/api/multisite.ts:275
 msgid "Failed to resend the invitation"
 msgstr ""
 
-#: packages/admin/src/router.tsx:771
+#: packages/admin/src/router.tsx:780
 msgid "Failed to restore"
 msgstr "Gagal memulihkan"
 
@@ -8278,11 +8387,11 @@ msgstr "Gagal menulis ulang URL"
 msgid "Failed to roll back"
 msgstr ""
 
-#: packages/admin/src/components/ContentEditor.tsx:3623
-#: packages/admin/src/components/ContentEditor.tsx:3875
-#: packages/admin/src/router.tsx:1019
-#: packages/admin/src/router.tsx:1852
-#: packages/admin/src/router.tsx:4069
+#: packages/admin/src/components/ContentEditor.tsx:3642
+#: packages/admin/src/components/ContentEditor.tsx:3894
+#: packages/admin/src/router.tsx:1028
+#: packages/admin/src/router.tsx:1861
+#: packages/admin/src/router.tsx:4092
 msgid "Failed to save"
 msgstr "Gagal menyimpan"
 
@@ -8298,6 +8407,11 @@ msgstr "Gagal menyimpan pengaturan cadangan"
 #: packages/admin/src/lib/api/email-settings.ts:90
 msgid "Failed to save email settings"
 msgstr "Gagal menyimpan pengaturan surel"
+
+#: packages/admin/src/components/settings/ReviewSettings.tsx:76
+#: packages/admin/src/lib/api/review.ts:133
+msgid "Failed to save review settings"
+msgstr ""
 
 #: packages/admin/src/components/PluginSettings.tsx:75
 #: packages/admin/src/components/settings/GeneralSettings.tsx:101
@@ -8380,13 +8494,17 @@ msgstr "Gagal memulai ekspor"
 msgid "Failed to start import"
 msgstr "Gagal memulai impor"
 
+#: packages/admin/src/lib/api/review.ts:90
+msgid "Failed to submit for review"
+msgstr ""
+
 #: packages/admin/src/lib/api/marketplace.ts:390
 #: packages/admin/src/lib/api/registry.ts:1003
 msgid "Failed to uninstall plugin"
 msgstr "Gagal mencopot pengaya"
 
-#: packages/admin/src/router.tsx:2059
-#: packages/admin/src/router.tsx:2456
+#: packages/admin/src/router.tsx:2068
+#: packages/admin/src/router.tsx:2465
 msgid "Failed to unpublish"
 msgstr "Gagal membatalkan publikasi"
 
@@ -8394,8 +8512,8 @@ msgstr "Gagal membatalkan publikasi"
 msgid "Failed to unpublish content"
 msgstr "Gagal membatalkan publikasi konten"
 
-#: packages/admin/src/router.tsx:2146
-#: packages/admin/src/router.tsx:2550
+#: packages/admin/src/router.tsx:2155
+#: packages/admin/src/router.tsx:2559
 msgid "Failed to unschedule"
 msgstr "Gagal membatalkan penjadwalan"
 
@@ -8403,7 +8521,7 @@ msgstr "Gagal membatalkan penjadwalan"
 msgid "Failed to unschedule content"
 msgstr "Gagal membatalkan jadwal konten"
 
-#: packages/admin/src/router.tsx:845
+#: packages/admin/src/router.tsx:854
 msgid "Failed to update"
 msgstr "Gagal memperbarui"
 
@@ -8502,7 +8620,7 @@ msgstr "Gagal memperbarui pengaturan"
 msgid "Failed to update site"
 msgstr ""
 
-#: packages/admin/src/router.tsx:3226
+#: packages/admin/src/router.tsx:3235
 msgid "Failed to update status"
 msgstr "Gagal memperbarui status"
 
@@ -8743,7 +8861,7 @@ msgstr ""
 msgid "Find files in this site's storage that are not in the media library yet, and add them."
 msgstr ""
 
-#: packages/admin/src/router.tsx:1261
+#: packages/admin/src/router.tsx:1270
 msgid "Find it in this entry’s revisions."
 msgstr "Temukan itu di revisi entri ini."
 
@@ -8772,11 +8890,11 @@ msgstr "Hanya komentator pertama kali"
 msgid "Fix {field} in the {block} block to resume saving."
 msgstr "Perbaiki {field} di blok {block} melanjutkan menyimpan."
 
-#: packages/admin/src/components/ContentEditor.tsx:2618
+#: packages/admin/src/components/ContentEditor.tsx:2619
 msgid "Fix invalid fields before changing the publication date"
 msgstr "Perbaiki kolom yang tidak valid sebelum mengubah tanggal publikasi"
 
-#: packages/admin/src/components/ContentEditor.tsx:2541
+#: packages/admin/src/components/ContentEditor.tsx:2542
 msgid "Fix invalid fields before changing the schedule"
 msgstr "Perbaiki kolom yang tidak valid sebelum mengubah jadwal"
 
@@ -8799,7 +8917,7 @@ msgid "Focal point. Use arrow keys to move it."
 msgstr "Titik fokus. Gunakan tombol panah untuk memindahkannya."
 
 #: packages/admin/src/components/MediaPickerModal.tsx:1296
-#: packages/admin/src/router.tsx:3078
+#: packages/admin/src/router.tsx:3087
 msgid "Folder"
 msgstr "Map"
 
@@ -8807,7 +8925,7 @@ msgstr "Map"
 msgid "Folder deleted"
 msgstr "Map dihapus"
 
-#: packages/admin/src/router.tsx:2857
+#: packages/admin/src/router.tsx:2866
 msgid "Folder no longer exists"
 msgstr "Map tidak ada lagi"
 
@@ -8926,13 +9044,13 @@ msgstr "Galeri"
 msgid "Gallery settings"
 msgstr "Pengaturan galeri"
 
-#: packages/admin/src/components/Settings.tsx:63
-#: packages/admin/src/router.tsx:3473
+#: packages/admin/src/components/Settings.tsx:64
+#: packages/admin/src/router.tsx:3496
 msgid "General"
 msgstr "Umum"
 
 #: packages/admin/src/components/settings/GeneralSettings.tsx:311
-#: packages/admin/src/router.tsx:3472
+#: packages/admin/src/router.tsx:3495
 msgid "General Settings"
 msgstr "Pengaturan Umum"
 
@@ -8968,7 +9086,7 @@ msgstr "Berikan kunci sandi ini nama untuk membantu Anda mengidentifikasinya nan
 msgid "Go"
 msgstr "Go"
 
-#: packages/admin/src/components/ContentEditor.tsx:2528
+#: packages/admin/src/components/ContentEditor.tsx:2529
 msgid "Go back to editing first."
 msgstr "Kembali menyunting lebih dahulu."
 
@@ -8985,7 +9103,7 @@ msgid "Go to block"
 msgstr "Pergi ke blok"
 
 #: packages/admin/src/components/WordPressImport.tsx:2527
-#: packages/admin/src/router.tsx:4387
+#: packages/admin/src/router.tsx:4412
 msgid "Go to Dashboard"
 msgstr "Pergi ke Dasbor"
 
@@ -9160,8 +9278,8 @@ msgstr "Tersembunyi dari mesin pencarian"
 msgid "Hidden from search engines until you go live"
 msgstr "Tersembunyi dari mesin pencarian hingga Anda tayang langsung"
 
-#: packages/admin/src/components/ContentEditor.tsx:3138
-#: packages/admin/src/components/ContentEditor.tsx:3139
+#: packages/admin/src/components/ContentEditor.tsx:3147
+#: packages/admin/src/components/ContentEditor.tsx:3148
 msgid "Hide comments"
 msgstr "Sembunyikan komentar"
 
@@ -9221,7 +9339,7 @@ msgstr "Kunjungan"
 msgid "Hold an entry while someone is editing it, and refuse other writers"
 msgstr "Simpan entri saat seseorang sedang menyuntingnya, dan tolak penulis lain"
 
-#: packages/admin/src/components/ContentEditor.tsx:4647
+#: packages/admin/src/components/ContentEditor.tsx:4666
 msgid "Holds an entry ID. Set a target collection under Content Types to pick entries instead."
 msgstr "Menyimpan ID entri. Atur koleksi target di bawah Tipe Konten untuk memilih entri sebagai pengganti."
 
@@ -9489,7 +9607,7 @@ msgstr "TLS implisit (port 465)"
 #: packages/admin/src/components/AdminCommandPalette.tsx:240
 #: packages/admin/src/components/MediaLibrary.tsx:862
 #: packages/admin/src/components/settings/transfer/ImportSection.tsx:210
-#: packages/admin/src/components/Sidebar.tsx:651
+#: packages/admin/src/components/Sidebar.tsx:664
 #: packages/admin/src/components/WordPressImport.tsx:793
 msgid "Import"
 msgstr "Impor"
@@ -9551,7 +9669,7 @@ msgid "Import from storage"
 msgstr ""
 
 #: packages/admin/src/components/WordPressImport.tsx:746
-#: packages/admin/src/router.tsx:3648
+#: packages/admin/src/router.tsx:3671
 msgid "Import from WordPress"
 msgstr "Impor dari WordPress"
 
@@ -9648,6 +9766,10 @@ msgstr ""
 
 #: packages/admin/src/components/settings/RestoreBackupSection.tsx:38
 msgid "In \"{collection}\", an entry on the site and one in the backup both use the slug \"{detail}\"."
+msgstr ""
+
+#: packages/admin/src/components/review/EntryReviewBar.tsx:94
+msgid "In review"
 msgstr ""
 
 #: packages/admin/src/components/MediaUsedIn.tsx:355
@@ -9860,7 +9982,7 @@ msgstr "HANDLE TIDAK VALID"
 msgid "Invalid invite link"
 msgstr "Tautan undangan tidak valid"
 
-#: packages/admin/src/components/ContentEditor.tsx:5418
+#: packages/admin/src/components/ContentEditor.tsx:5437
 #: packages/admin/src/components/JsonShapeField.tsx:132
 msgid "Invalid JSON"
 msgstr "JSON tidak valid"
@@ -9948,7 +10070,7 @@ msgstr "Bingkai terisolasi"
 msgid "It can once someone who may edit the entry saves it."
 msgstr "Blok ini dapat dikomentari setelah seseorang yang dapat menyunting entri menyimpannya."
 
-#: packages/admin/src/components/ContentEditor.tsx:3242
+#: packages/admin/src/components/ContentEditor.tsx:3261
 msgid "It has formatting this editor can’t keep."
 msgstr "Itu memiliki pemformatan yang tidak dapat disimpan penyunting ini."
 
@@ -9964,7 +10086,7 @@ msgstr ""
 msgid "It was started somewhere else, so its plan can no longer be changed. Its progress will appear here."
 msgstr "Dimulai di tempat lain, sehingga paketnya tidak dapat diubah lagi. Kemajuannya akan muncul di sini."
 
-#: packages/admin/src/router.tsx:2691
+#: packages/admin/src/router.tsx:2700
 msgid "It’s shown read-only. An entry in Trash can be restored from there."
 msgstr "Itu ditampilkan hanya baca. Entri di Sampah dapat dipulihkan dari sana."
 
@@ -10056,7 +10178,7 @@ msgstr "Bergabung entri ini"
 msgid "Joining..."
 msgstr "Bergabung..."
 
-#: packages/admin/src/components/ContentEditor.tsx:3609
+#: packages/admin/src/components/ContentEditor.tsx:3628
 #: packages/admin/src/components/SaveButton.tsx:54
 msgid "Joining…"
 msgstr "Bergabung…"
@@ -10162,7 +10284,7 @@ msgstr "Label (Tunggal)"
 
 #: packages/admin/src/components/Dashboard.tsx:442
 #: packages/admin/src/components/settings/LandingPageSetting.tsx:51
-#: packages/admin/src/components/Sidebar.tsx:499
+#: packages/admin/src/components/Sidebar.tsx:512
 msgid "Landing page"
 msgstr ""
 
@@ -10176,8 +10298,8 @@ msgstr "Lanskap"
 
 #: packages/admin/src/components/auth/SignInLayout.tsx:23
 #: packages/admin/src/components/editor/CodeBlockNode.tsx:286
-#: packages/admin/src/components/Settings.tsx:189
-#: packages/admin/src/components/Settings.tsx:203
+#: packages/admin/src/components/Settings.tsx:196
+#: packages/admin/src/components/Settings.tsx:210
 msgid "Language"
 msgstr "Bahasa"
 
@@ -10293,6 +10415,10 @@ msgstr "Tinggalkan tanpa menyimpan?"
 #: packages/admin/src/components/PortableTextEditor.tsx:4403
 msgid "Left"
 msgstr "Kiri"
+
+#: packages/admin/src/components/settings/ReviewSettings.tsx:165
+msgid "Let people approve their own work"
+msgstr ""
 
 #: packages/admin/src/components/MediaLibrary.tsx:358
 #: packages/admin/src/components/MediaLibrary.tsx:483
@@ -10497,8 +10623,8 @@ msgid "Load preview"
 msgstr "Muat pratinjau"
 
 #: packages/admin/src/components/calendar/CalendarToolbar.tsx:113
-#: packages/admin/src/components/ContentEditor.tsx:3292
-#: packages/admin/src/router.tsx:4342
+#: packages/admin/src/components/ContentEditor.tsx:3311
+#: packages/admin/src/router.tsx:4367
 msgid "Loading"
 msgstr "Memuat"
 
@@ -10527,8 +10653,8 @@ msgstr "Memuat koleksi..."
 msgid "Loading comments..."
 msgstr "Memuat komentar..."
 
-#: packages/admin/src/router.tsx:4344
-#: packages/admin/src/router.tsx:4356
+#: packages/admin/src/router.tsx:4369
+#: packages/admin/src/router.tsx:4381
 msgid "Loading configuration..."
 msgstr "Memuat konfigurasi..."
 
@@ -10594,7 +10720,7 @@ msgstr ""
 msgid "Loading redirects..."
 msgstr "Memuat pengalihan..."
 
-#: packages/admin/src/components/ContentEditor.tsx:5095
+#: packages/admin/src/components/ContentEditor.tsx:5114
 msgid "Loading references..."
 msgstr "Memuat referensi..."
 
@@ -10610,6 +10736,7 @@ msgstr "Memuat bagian..."
 
 #: packages/admin/src/components/PluginSettings.tsx:121
 #: packages/admin/src/components/settings/GeneralSettings.tsx:322
+#: packages/admin/src/components/settings/ReviewSettings.tsx:95
 #: packages/admin/src/components/settings/SeoSettings.tsx:139
 #: packages/admin/src/components/settings/SocialSettings.tsx:100
 #: packages/admin/src/components/settings/UploadSettings.tsx:124
@@ -10663,6 +10790,7 @@ msgstr "Memuat widget..."
 #: packages/admin/src/components/PortableTextEditor.tsx:1971
 #: packages/admin/src/components/Redirects.tsx:867
 #: packages/admin/src/components/RegistryBrowse.tsx:179
+#: packages/admin/src/components/review/ReviewQueue.tsx:41
 #: packages/admin/src/components/revisions/RevisionRollbackDialog.tsx:138
 #: packages/admin/src/components/SandboxedPluginPage.tsx:110
 #: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:230
@@ -10731,7 +10859,7 @@ msgstr "Kunci rasio aspek"
 msgid "Locked because this field has stored values. Delete the values (or the field) to change this."
 msgstr "Dikunci karena kolom ini memiliki nilai tersimpan. Hapus nilainya (atau kolomnya) untuk mengubahnya."
 
-#: packages/admin/src/router.tsx:498
+#: packages/admin/src/router.tsx:500
 msgid "Log in"
 msgstr "Masuk"
 
@@ -10790,7 +10918,7 @@ msgid "Make primary"
 msgstr ""
 
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:292
-#: packages/admin/src/components/Sidebar.tsx:468
+#: packages/admin/src/components/Sidebar.tsx:471
 msgid "Manage"
 msgstr "Kelola"
 
@@ -10832,7 +10960,7 @@ msgstr "Kelola orang dan tim yang dikreditkan dalam konten Anda."
 msgid "Manage URL redirects and view 404 errors."
 msgstr "Kelola pengalihan URL dan lihat galat 404."
 
-#: packages/admin/src/components/Settings.tsx:108
+#: packages/admin/src/components/Settings.tsx:115
 #: packages/admin/src/components/settings/SecuritySettings.tsx:95
 msgid "Manage your passkeys and authentication"
 msgstr "Kelola kunci sandi dan otentikasi Anda"
@@ -10884,11 +11012,11 @@ msgstr "Markdown"
 msgid "Marketplace"
 msgstr "Marketplace"
 
-#: packages/admin/src/router.tsx:3636
+#: packages/admin/src/router.tsx:3659
 msgid "Marketplace browsing is no longer available."
 msgstr "Penjelajahan Marketplace tidak lagi tersedia."
 
-#: packages/admin/src/router.tsx:3609
+#: packages/admin/src/router.tsx:3632
 msgid "Marketplace browsing is no longer available. Manage installed plugins from Plugins."
 msgstr "Penjelajahan Marketplace tidak lagi tersedia. Kelola pengaya yang terpasang dari Pengaya."
 
@@ -10938,14 +11066,14 @@ msgstr "MDX"
 
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:182
 #: packages/admin/src/components/PortableTextEditor.tsx:508
-#: packages/admin/src/components/Settings.tsx:82
+#: packages/admin/src/components/Settings.tsx:89
 #: packages/admin/src/components/settings/transfer/labels.ts:17
 #: packages/admin/src/components/settings/transfer/labels.ts:84
-#: packages/admin/src/components/Sidebar.tsx:525
+#: packages/admin/src/components/Sidebar.tsx:538
 #: packages/admin/src/components/WordPressImport.tsx:807
 #: packages/admin/src/components/WordPressImport.tsx:1214
 #: packages/admin/src/components/WordPressImport.tsx:1407
-#: packages/admin/src/router.tsx:2815
+#: packages/admin/src/router.tsx:2824
 msgid "Media"
 msgstr "Media"
 
@@ -11019,13 +11147,13 @@ msgstr "Hasil media"
 msgid "Media storage"
 msgstr ""
 
-#: packages/admin/src/router.tsx:3330
+#: packages/admin/src/router.tsx:3339
 msgid "Media Usage"
 msgstr "Penggunaan Media"
 
-#: packages/admin/src/components/Settings.tsx:87
+#: packages/admin/src/components/Settings.tsx:94
 #: packages/admin/src/components/settings/MediaUsageSettings.tsx:299
-#: packages/admin/src/router.tsx:3331
+#: packages/admin/src/router.tsx:3340
 msgid "Media usage tracking"
 msgstr "Pelacakan penggunaan media"
 
@@ -11118,9 +11246,9 @@ msgstr "Menu diganti nama"
 #: packages/admin/src/components/AdminCommandPalette.tsx:174
 #: packages/admin/src/components/MenuList.tsx:159
 #: packages/admin/src/components/settings/transfer/labels.ts:28
-#: packages/admin/src/components/Sidebar.tsx:546
+#: packages/admin/src/components/Sidebar.tsx:559
 #: packages/admin/src/components/WordPressImport.tsx:1218
-#: packages/admin/src/router.tsx:3656
+#: packages/admin/src/router.tsx:3679
 msgid "Menus"
 msgstr "Menu"
 
@@ -11284,7 +11412,7 @@ msgstr "Pindahkan \"{title}\" ke tempat sampah? Anda dapat memulihkannya nanti."
 
 #. placeholder {0}: blockType.label
 #. placeholder {0}: referenceRowLabel(row)
-#: packages/admin/src/components/ContentEditor.tsx:5062
+#: packages/admin/src/components/ContentEditor.tsx:5081
 #: packages/admin/src/components/FieldEditor.tsx:1531
 msgid "Move {0} down"
 msgstr "Pindahkan {0} ke bawah"
@@ -11301,7 +11429,7 @@ msgstr "Pindahkan {0} setelahnya"
 
 #. placeholder {0}: blockType.label
 #. placeholder {0}: referenceRowLabel(row)
-#: packages/admin/src/components/ContentEditor.tsx:5051
+#: packages/admin/src/components/ContentEditor.tsx:5070
 #: packages/admin/src/components/FieldEditor.tsx:1512
 msgid "Move {0} up"
 msgstr "Pindahkan {0} ke atas"
@@ -11326,7 +11454,7 @@ msgstr ""
 msgid "Move the focal point to choose what stays visible in cropped images."
 msgstr "Pindahkan titik fokus untuk memilih apa yang tetap terlihat dalam gambar yang dipangkas."
 
-#: packages/admin/src/components/Settings.tsx:166
+#: packages/admin/src/components/Settings.tsx:173
 msgid "Move this site to another EmDash installation, or import a site package"
 msgstr "Pindahkan situs ini ke pemasangan EmDash lain, atau impor paket situs"
 
@@ -11387,11 +11515,11 @@ msgstr "{moved} dipindahkan ke posisi {position} dari {total}"
 msgid "Moved {name} to position {position} of {total}"
 msgstr "{name} dipindahkan ke posisi {position} dari {total}"
 
-#: packages/admin/src/router.tsx:842
+#: packages/admin/src/router.tsx:851
 msgid "Moved {total} items to draft"
 msgstr "{total} item dipindahkan ke draf"
 
-#: packages/admin/src/router.tsx:863
+#: packages/admin/src/router.tsx:872
 msgid "Moved {total} items to trash"
 msgstr "{total} item dipindahkan ke tempat sampah"
 
@@ -11525,9 +11653,17 @@ msgstr ""
 msgid "Name the field and choose what it accepts."
 msgstr "Namakan kolom dan pilih apa yang diterima."
 
+#: packages/admin/src/components/settings/ReviewSettings.tsx:201
+msgid "Name the reviewers of a collection to let only them approve its entries. Leave a collection empty to use the roles above."
+msgstr ""
+
 #: packages/admin/src/components/Sections.tsx:246
 msgid "Name your section, then add its content in the editor."
 msgstr "Beri nama bagian Anda, lalu tambahkan kontennya di penyunting."
+
+#: packages/admin/src/components/settings/ReviewSettings.tsx:200
+msgid "Named reviewers"
+msgstr ""
 
 #: packages/admin/src/components/TaxonomySidebar.tsx:624
 msgid "Navigate"
@@ -11554,6 +11690,12 @@ msgstr "Pengaturan ulang navigasi"
 msgid "Needs attention"
 msgstr "Perlu perhatian"
 
+#: packages/admin/src/components/review/ReviewQueue.tsx:33
+#: packages/admin/src/components/Sidebar.tsx:499
+#: packages/admin/src/router.tsx:637
+msgid "Needs my review"
+msgstr ""
+
 #: packages/admin/src/components/users/UserDetail.tsx:240
 #: packages/admin/src/components/users/UserList.tsx:192
 msgid "Never"
@@ -11563,7 +11705,7 @@ msgstr "Tidak pernah"
 msgid "Never signed in"
 msgstr ""
 
-#: packages/admin/src/router.tsx:2171
+#: packages/admin/src/router.tsx:2180
 msgid "new"
 msgstr "baru"
 
@@ -11571,8 +11713,8 @@ msgstr "baru"
 msgid "NEW"
 msgstr "BARU"
 
-#: packages/admin/src/components/ContentEditor.tsx:2640
-#: packages/admin/src/components/ContentEditor.tsx:2645
+#: packages/admin/src/components/ContentEditor.tsx:2641
+#: packages/admin/src/components/ContentEditor.tsx:2646
 msgid "New {itemLabel}"
 msgstr "{itemLabel} baru"
 
@@ -11594,11 +11736,11 @@ msgstr "Kolom byline baru"
 msgid "New collection"
 msgstr "Koleksi baru"
 
-#: packages/admin/src/router.tsx:971
+#: packages/admin/src/router.tsx:980
 msgid "New content"
 msgstr "Konten baru"
 
-#: packages/admin/src/router.tsx:3918
+#: packages/admin/src/router.tsx:3941
 msgid "New content type"
 msgstr "Tipe konten baru"
 
@@ -11818,6 +11960,10 @@ msgstr ""
 #: packages/admin/src/components/Dashboard.tsx:697
 msgid "No collections configured"
 msgstr "Tidak ada koleksi yang dikonfigurasikan"
+
+#: packages/admin/src/components/settings/ReviewSettings.tsx:205
+msgid "No collections yet."
+msgstr ""
 
 #: packages/admin/src/components/comments/CommentInbox.tsx:627
 msgid "No comments awaiting moderation."
@@ -12119,7 +12265,7 @@ msgstr "Tidak ada pengalihan cocok filter ini"
 msgid "No redirects yet"
 msgstr "Belum ada pengalihan"
 
-#: packages/admin/src/components/ContentEditor.tsx:5005
+#: packages/admin/src/components/ContentEditor.tsx:5024
 msgid "No references selected."
 msgstr "Tidak ada referensi dipilih."
 
@@ -12147,7 +12293,7 @@ msgid "No results for \"{debouncedQuery}\". Try a different search term."
 msgstr "Tidak ada hasil untuk \"{debouncedQuery}\". Coba istilah pencarian berbeda."
 
 #: packages/admin/src/components/AdminCommandPalette.tsx:490
-#: packages/admin/src/components/Settings.tsx:213
+#: packages/admin/src/components/Settings.tsx:220
 msgid "No results found"
 msgstr "Tidak ada hasil ditemukan"
 
@@ -12250,6 +12396,10 @@ msgstr "Tidak ada"
 msgid "None (top level)"
 msgstr "Tidak ada (tingkat atas)"
 
+#: packages/admin/src/components/settings/ReviewSettings.tsx:126
+msgid "None: publish without review"
+msgstr ""
+
 #: packages/admin/src/components/settings/EmailSettings.tsx:301
 msgid "noreply@example.com"
 msgstr "noreply@example.com"
@@ -12280,13 +12430,13 @@ msgstr "Tidak cocok"
 msgid "Not recorded in this version"
 msgstr "Tidak direkam di versi ini"
 
-#: packages/admin/src/components/ContentEditor.tsx:3613
+#: packages/admin/src/components/ContentEditor.tsx:3632
 #: packages/admin/src/components/SaveButton.tsx:56
 #: packages/admin/src/components/SaveButton.tsx:57
 msgid "Not saved"
 msgstr "Tidak disimpan"
 
-#: packages/admin/src/components/ContentEditor.tsx:3625
+#: packages/admin/src/components/ContentEditor.tsx:3644
 msgid "Not saved yet"
 msgstr "Belum disimpan"
 
@@ -12315,6 +12465,10 @@ msgstr ""
 
 #: packages/admin/src/components/Dashboard.tsx:801
 msgid "Nothing is due to publish in the next two months"
+msgstr ""
+
+#: packages/admin/src/components/review/ReviewQueue.tsx:57
+msgid "Nothing is waiting for your review."
 msgstr ""
 
 #: packages/admin/src/components/calendar/CalendarMonth.tsx:547
@@ -12375,7 +12529,7 @@ msgstr "Otorisasi OAuth memerlukan HTTPS. Silakan gunakan kredensial manual."
 msgid "Off"
 msgstr "Mati"
 
-#: packages/admin/src/components/ContentEditor.tsx:3611
+#: packages/admin/src/components/ContentEditor.tsx:3630
 #: packages/admin/src/components/SaveButton.tsx:55
 msgid "Offline"
 msgstr "Luring"
@@ -12477,7 +12631,7 @@ msgid "Open"
 msgstr "Buka"
 
 #. placeholder {0}: referenceRowLabel(row)
-#: packages/admin/src/components/ContentEditor.tsx:5040
+#: packages/admin/src/components/ContentEditor.tsx:5059
 msgid "Open {0} in a new tab"
 msgstr "Buka {0} di tab baru"
 
@@ -12638,7 +12792,7 @@ msgstr "Blok build halaman terurut"
 
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:280
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:143
-#: packages/admin/src/router.tsx:3749
+#: packages/admin/src/router.tsx:3772
 msgid "Organization"
 msgstr ""
 
@@ -12654,8 +12808,8 @@ msgstr ""
 #: packages/admin/src/components/multisite/OrganizationsPage.tsx:56
 #: packages/admin/src/components/multisite/PeoplePage.tsx:114
 #: packages/admin/src/components/multisite/SiteSwitcher.tsx:58
-#: packages/admin/src/components/Sidebar.tsx:619
-#: packages/admin/src/router.tsx:3705
+#: packages/admin/src/components/Sidebar.tsx:632
+#: packages/admin/src/router.tsx:3728
 msgid "Organizations"
 msgstr ""
 
@@ -12746,11 +12900,11 @@ msgstr "Intisari paket"
 msgid "Package downloaded"
 msgstr "Paket diunduh"
 
-#: packages/admin/src/router.tsx:4247
+#: packages/admin/src/router.tsx:4270
 msgid "Page not found"
 msgstr "Halaman tidak ditemukan"
 
-#: packages/admin/src/router.tsx:4382
+#: packages/admin/src/router.tsx:4407
 msgid "Page Not Found"
 msgstr "Halaman Tidak Ditemukan"
 
@@ -12962,8 +13116,8 @@ msgid "Pending invitations"
 msgstr ""
 
 #: packages/admin/src/components/multisite/PeoplePage.tsx:48
-#: packages/admin/src/components/Sidebar.tsx:625
-#: packages/admin/src/router.tsx:3738
+#: packages/admin/src/components/Sidebar.tsx:638
+#: packages/admin/src/router.tsx:3761
 msgid "People"
 msgstr ""
 
@@ -12988,6 +13142,10 @@ msgstr "Orang ditampilkan secara publik pada postingan ini."
 msgid "People to mention"
 msgstr "Orang untuk disebutkan"
 
+#: packages/admin/src/components/settings/ReviewSettings.tsx:178
+msgid "People with these roles can approve entries in any collection that doesn't name its own reviewers."
+msgstr ""
+
 #: packages/admin/src/components/ListPaginationFooter.tsx:128
 msgid "Per page"
 msgstr "Per halaman"
@@ -13005,7 +13163,7 @@ msgstr "Hapus permanen \"{title}\"? Ini tidak dapat dibatalkan."
 msgid "Permissions"
 msgstr "Izin"
 
-#: packages/admin/src/components/Settings.tsx:172
+#: packages/admin/src/components/Settings.tsx:179
 msgid "Personal"
 msgstr "Pribadi"
 
@@ -13075,7 +13233,7 @@ msgid "Please enter a valid URL"
 msgstr "Silakan masukkan URL yang valid"
 
 #: packages/admin/src/components/WordPressImport.tsx:1251
-#: packages/admin/src/router.tsx:4219
+#: packages/admin/src/router.tsx:4242
 msgid "Plugin"
 msgstr "Pengaya"
 
@@ -13113,8 +13271,8 @@ msgid "Plugin details"
 msgstr "Rincian pengaya"
 
 #: packages/admin/src/components/RegistryPluginDetail.tsx:466
-#: packages/admin/src/router.tsx:3578
-#: packages/admin/src/router.tsx:3586
+#: packages/admin/src/router.tsx:3601
+#: packages/admin/src/router.tsx:3609
 msgid "Plugin Details"
 msgstr "Rincian Pengaya"
 
@@ -13139,7 +13297,7 @@ msgstr "Galat pengaya ({0})"
 msgid "Plugin installation requires explicit consent"
 msgstr "Pemasangan pengaya memerlukan persetujuan eksplisit"
 
-#: packages/admin/src/router.tsx:3570
+#: packages/admin/src/router.tsx:3593
 msgid "Plugin Marketplace"
 msgstr "Marketplace Pengaya"
 
@@ -13179,7 +13337,7 @@ msgid "Plugin Permissions"
 msgstr "Izin Pengaya"
 
 #: packages/admin/src/components/RegistryBrowse.tsx:104
-#: packages/admin/src/router.tsx:3527
+#: packages/admin/src/router.tsx:3550
 msgid "Plugin Registry"
 msgstr "Registri Pengaya"
 
@@ -13188,8 +13346,8 @@ msgstr "Registri Pengaya"
 msgid "Plugin registry configuration error"
 msgstr "Galat konfigurasi registri pengaya"
 
-#: packages/admin/src/router.tsx:3563
-#: packages/admin/src/router.tsx:3600
+#: packages/admin/src/router.tsx:3586
+#: packages/admin/src/router.tsx:3623
 msgid "Plugin registry is not configured."
 msgstr "Registri pengaya tidak dikonfigurasikan."
 
@@ -13199,7 +13357,7 @@ msgid "Plugin responded with {0}: {text}"
 msgstr "Pengaya merespons dengan {0}: {text}"
 
 #: packages/admin/src/components/PluginSettings.tsx:39
-#: packages/admin/src/router.tsx:4204
+#: packages/admin/src/router.tsx:4227
 msgid "Plugin Settings"
 msgstr "Pengaturan Pengaya"
 
@@ -13230,9 +13388,9 @@ msgstr "Galat widget pengaya"
 #: packages/admin/src/components/PluginManager.tsx:186
 #: packages/admin/src/components/PluginManager.tsx:195
 #: packages/admin/src/components/PluginManager.tsx:205
-#: packages/admin/src/components/Sidebar.tsx:470
-#: packages/admin/src/components/Sidebar.tsx:633
-#: packages/admin/src/router.tsx:3512
+#: packages/admin/src/components/Sidebar.tsx:473
+#: packages/admin/src/components/Sidebar.tsx:646
+#: packages/admin/src/router.tsx:3535
 msgid "Plugins"
 msgstr "Pengaya"
 
@@ -13357,7 +13515,7 @@ msgstr "Pratinjau dari {0}"
 msgid "Preview of this entry"
 msgstr ""
 
-#: packages/admin/src/router.tsx:1493
+#: packages/admin/src/router.tsx:1502
 msgid "Preview opens once your edits are saved"
 msgstr "Pratinjau dibuka setelah suntingan Anda disimpan"
 
@@ -13506,9 +13664,10 @@ msgstr "Dipublikasikan"
 #: packages/admin/src/components/ContentTypeEditor.tsx:666
 #: packages/admin/src/components/Dashboard.tsx:722
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:33
+#: packages/admin/src/components/review/EntryReviewBar.tsx:100
 #: packages/admin/src/components/revisions/RevisionList.tsx:271
 #: packages/admin/src/components/revisions/RevisionViewBar.tsx:177
-#: packages/admin/src/router.tsx:2029
+#: packages/admin/src/router.tsx:2038
 msgid "Published"
 msgstr "Dipublikasikan"
 
@@ -13521,7 +13680,7 @@ msgstr "Dipublikasikan {0}"
 msgid "Published {liveSince}"
 msgstr "Dipublikasikan {liveSince}"
 
-#: packages/admin/src/router.tsx:819
+#: packages/admin/src/router.tsx:828
 msgid "Published {total} items"
 msgstr "{total} item dipublikasikan"
 
@@ -13674,7 +13833,7 @@ msgid "Read your taxonomies and terms"
 msgstr "Baca taksonomi dan istilah Anda"
 
 #: packages/admin/src/components/EntryLockNotice.tsx:96
-#: packages/admin/src/router.tsx:2653
+#: packages/admin/src/router.tsx:2662
 msgid "Read-only"
 msgstr "Hanya baca"
 
@@ -13705,6 +13864,10 @@ msgstr "Siap"
 #: packages/admin/src/components/ContentSettingsPanel.tsx:218
 msgid "Ready to publish now or schedule for later"
 msgstr "Siap untuk dipublikasikan sekarang atau jadwalkan untuk nanti"
+
+#: packages/admin/src/components/review/EntryReviewBar.tsx:213
+msgid "Ready to publish."
+msgstr ""
 
 #: packages/admin/src/components/settings/transfer/labels.ts:64
 msgid "Rebuilding search and caches"
@@ -13768,8 +13931,8 @@ msgstr "Mengalihkan ke masuk..."
 #: packages/admin/src/components/Redirects.tsx:747
 #: packages/admin/src/components/settings/transfer/labels.ts:33
 #: packages/admin/src/components/settings/transfer/labels.ts:90
-#: packages/admin/src/components/Sidebar.tsx:553
-#: packages/admin/src/router.tsx:3698
+#: packages/admin/src/components/Sidebar.tsx:566
+#: packages/admin/src/router.tsx:3721
 msgid "Redirects"
 msgstr "Pengalihan"
 
@@ -13839,8 +14002,8 @@ msgstr "Pendaftaran telah dibatalkan atau waktu habis. Silakan coba lagi."
 
 #: packages/admin/src/components/PluginManager.tsx:223
 #: packages/admin/src/components/PluginManager.tsx:477
-#: packages/admin/src/components/Sidebar.tsx:642
-#: packages/admin/src/router.tsx:3527
+#: packages/admin/src/components/Sidebar.tsx:655
+#: packages/admin/src/router.tsx:3550
 msgid "Registry"
 msgstr "Registri"
 
@@ -13849,7 +14012,7 @@ msgstr "Registri"
 #: packages/admin/src/components/RelationsPanel.tsx:65
 #: packages/admin/src/components/settings/transfer/labels.ts:14
 #: packages/admin/src/components/settings/transfer/labels.ts:77
-#: packages/admin/src/router.tsx:3954
+#: packages/admin/src/router.tsx:3977
 msgid "Relations"
 msgstr "Relasi"
 
@@ -13873,7 +14036,7 @@ msgid "Release notes"
 msgstr "Catatan rilis"
 
 #: packages/admin/src/components/co-editing/SyncStatus.tsx:109
-#: packages/admin/src/router.tsx:2678
+#: packages/admin/src/router.tsx:2687
 msgid "Reload"
 msgstr "Muat ulang"
 
@@ -13894,7 +14057,7 @@ msgstr ""
 msgid "Reloading preview"
 msgstr ""
 
-#: packages/admin/src/router.tsx:2669
+#: packages/admin/src/router.tsx:2678
 msgid "Reloading the admin"
 msgstr "Memuat ulang admin"
 
@@ -13908,8 +14071,8 @@ msgid "visualEditing.removeImage"
 msgstr "Hapus"
 
 #: packages/admin/src/components/BlockKitMediaPickerField.tsx:109
-#: packages/admin/src/components/ContentEditor.tsx:5611
-#: packages/admin/src/components/ContentEditor.tsx:5677
+#: packages/admin/src/components/ContentEditor.tsx:5630
+#: packages/admin/src/components/ContentEditor.tsx:5696
 #: packages/admin/src/components/editor/GalleryDetailPanel.tsx:473
 #: packages/admin/src/components/editor/ImageDetailPanel.tsx:359
 #: packages/admin/src/components/editor/ImageDetailPanel.tsx:823
@@ -13933,7 +14096,7 @@ msgstr "Hapus"
 #. placeholder {0}: job.file.name
 #. placeholder {0}: option.term.label
 #. placeholder {0}: passkey.name
-#: packages/admin/src/components/ContentEditor.tsx:5075
+#: packages/admin/src/components/ContentEditor.tsx:5094
 #: packages/admin/src/components/media/MediaBrowserItems.tsx:245
 #: packages/admin/src/components/MediaUploadDialog.tsx:224
 #: packages/admin/src/components/settings/PasskeyItem.tsx:161
@@ -13955,8 +14118,8 @@ msgid "Remove {hostname}"
 msgstr ""
 
 #: packages/admin/src/components/BlockKitMediaPickerField.tsx:107
-#: packages/admin/src/components/ContentEditor.tsx:5609
-#: packages/admin/src/components/ContentEditor.tsx:5675
+#: packages/admin/src/components/ContentEditor.tsx:5628
+#: packages/admin/src/components/ContentEditor.tsx:5694
 #: packages/admin/src/components/ImageFieldRenderer.tsx:833
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:729
 #: packages/admin/src/components/SeoImageField.tsx:206
@@ -14203,9 +14366,9 @@ msgstr "Ganti"
 
 #: packages/admin/src/components/BlockKitMediaPickerField.tsx:99
 #: packages/admin/src/components/BlockKitMediaPickerField.tsx:198
-#: packages/admin/src/components/ContentEditor.tsx:5566
-#: packages/admin/src/components/ContentEditor.tsx:5601
-#: packages/admin/src/components/ContentEditor.tsx:5667
+#: packages/admin/src/components/ContentEditor.tsx:5585
+#: packages/admin/src/components/ContentEditor.tsx:5620
+#: packages/admin/src/components/ContentEditor.tsx:5686
 #: packages/admin/src/components/editor/GalleryDetailPanel.tsx:449
 #: packages/admin/src/components/editor/GalleryDetailPanel.tsx:506
 #: packages/admin/src/components/editor/ImageDetailPanel.tsx:299
@@ -14227,7 +14390,7 @@ msgstr "Ganti"
 
 #: packages/admin/src/components/BlockKitMediaPickerField.tsx:97
 #: packages/admin/src/components/BlockKitMediaPickerField.tsx:197
-#: packages/admin/src/components/ContentEditor.tsx:5565
+#: packages/admin/src/components/ContentEditor.tsx:5584
 #: packages/admin/src/components/ImageFieldRenderer.tsx:733
 #: packages/admin/src/components/ImageFieldRenderer.tsx:796
 #: packages/admin/src/components/SeoImageField.tsx:191
@@ -14265,7 +14428,7 @@ msgstr "Ganti gambar asli?"
 msgid "Replace original is available with the Original aspect ratio."
 msgstr "Ganti asli tersedia dengan rasio aspek Asli."
 
-#: packages/admin/src/components/ContentEditor.tsx:5110
+#: packages/admin/src/components/ContentEditor.tsx:5129
 msgid "Replace reference"
 msgstr "Ganti referensi"
 
@@ -14331,6 +14494,11 @@ msgstr "Repositori"
 #: packages/admin/src/components/SignupPage.tsx:299
 msgid "Request a new link"
 msgstr "Minta tautan baru"
+
+#: packages/admin/src/components/review/EntryReviewBar.tsx:259
+#: packages/admin/src/components/review/EntryReviewBar.tsx:275
+msgid "Request changes"
+msgstr ""
 
 #: packages/admin/src/lib/api/client.ts:390
 msgid "Request failed"
@@ -14442,7 +14610,7 @@ msgstr "Ubah ukuran pangkas dari sudut kiri atas. Gunakan tombol Panah untuk men
 msgid "Resize crop from top-right corner. Use the Arrow keys to resize."
 msgstr "Ubah ukuran pangkas dari sudut kanan atas. Gunakan tombol Panah untuk mengubah ukuran."
 
-#: packages/admin/src/components/ContentEditor.tsx:3703
+#: packages/admin/src/components/ContentEditor.tsx:3722
 msgid "Resize settings panel"
 msgstr "Ubah ukuran panel pengaturan"
 
@@ -14543,6 +14711,10 @@ msgstr ""
 msgid "Restoring…"
 msgstr "Memulihkan…"
 
+#: packages/admin/src/components/review/EntryReviewBar.tsx:309
+msgid "Resubmit for review"
+msgstr ""
+
 #: packages/admin/src/components/BulkTagDialog.tsx:446
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:1065
 msgid "Results"
@@ -14554,7 +14726,7 @@ msgid "Retired"
 msgstr "Pensiun"
 
 #: packages/admin/src/components/BylineCreditsEditor.tsx:371
-#: packages/admin/src/components/ContentEditor.tsx:5089
+#: packages/admin/src/components/ContentEditor.tsx:5108
 #: packages/admin/src/components/ContentPickerModal.tsx:282
 #: packages/admin/src/components/MarketplaceBrowse.tsx:143
 #: packages/admin/src/components/media/MediaBrowserItems.tsx:243
@@ -14572,7 +14744,7 @@ msgstr "Pensiun"
 #: packages/admin/src/components/settings/SidebarsSettings.tsx:92
 #: packages/admin/src/components/ThemeMarketplaceBrowse.tsx:122
 #: packages/admin/src/lib/content-editor-panels.tsx:319
-#: packages/admin/src/router.tsx:4370
+#: packages/admin/src/router.tsx:4395
 #: packages/admin/src/routes/byline-schema.tsx:264
 #: packages/admin/src/routes/calendar.tsx:319
 msgid "Retry"
@@ -14624,7 +14796,7 @@ msgstr "Mengulangi…"
 msgid "Reusable content blocks you can insert into any content"
 msgstr "Blok konten yang dapat digunakan kembali yang dapat Anda sisipkan ke konten apa pun"
 
-#: packages/admin/src/router.tsx:2079
+#: packages/admin/src/router.tsx:2088
 msgid "Reverted to published version"
 msgstr "Dikembalikan ke versi terbit"
 
@@ -14653,6 +14825,10 @@ msgstr "Tinjau postingan"
 msgid "Review proposed changes"
 msgstr "Tinjau perubahan yang diusulkan"
 
+#: packages/admin/src/components/settings/ReviewSettings.tsx:72
+msgid "Review settings saved"
+msgstr ""
+
 #: packages/admin/src/components/settings/transfer/ImportReview.tsx:249
 msgid "Review the import"
 msgstr "Tinjau impor"
@@ -14672,6 +14848,17 @@ msgstr "Tinjau Pembaruan Terverifikasi"
 #: packages/admin/src/components/BulkTagDialog.tsx:575
 msgid "Reviewing…"
 msgstr "Meninjau…"
+
+#: packages/admin/src/components/Settings.tsx:82
+#: packages/admin/src/components/settings/ReviewSettings.tsx:84
+#: packages/admin/src/router.tsx:3367
+#: packages/admin/src/router.tsx:3368
+msgid "Reviews"
+msgstr ""
+
+#: packages/admin/src/components/review/ReviewQueue.tsx:52
+msgid "Reviews are off for this site, so nothing needs approving."
+msgstr ""
 
 #: packages/admin/src/lib/api/content.ts:699
 #: packages/admin/src/lib/api/content.ts:728
@@ -14770,6 +14957,10 @@ msgstr "Peran diperbarui untuk {0}."
 #: packages/admin/src/components/RelationForm.tsx:361
 msgid "Roles"
 msgstr "Peran"
+
+#: packages/admin/src/components/settings/ReviewSettings.tsx:218
+msgid "Roles above"
+msgstr ""
 
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:127
 msgid "Roll back"
@@ -14887,7 +15078,7 @@ msgstr "Simpan (Enter)"
 msgid "Save alt text"
 msgstr "Simpan teks alternatif"
 
-#: packages/admin/src/components/ContentEditor.tsx:3276
+#: packages/admin/src/components/ContentEditor.tsx:3295
 msgid "Save anyway"
 msgstr "Simpan saja"
 
@@ -14912,7 +15103,7 @@ msgstr "Simpan konten sebagai draf sebelum dipublikasikan"
 msgid "Save date"
 msgstr "Simpan tanggal"
 
-#: packages/admin/src/components/ContentEditor.tsx:3506
+#: packages/admin/src/components/ContentEditor.tsx:3525
 #: packages/admin/src/components/ContentSettingsPanel.tsx:751
 msgid "Save draft"
 msgstr "Simpan draf"
@@ -14948,13 +15139,21 @@ msgstr "Simpan jadwal"
 msgid "Save Settings"
 msgstr "Simpan Pengaturan"
 
+#: packages/admin/src/components/review/EntryReviewBar.tsx:294
+msgid "Save your changes before approving"
+msgstr ""
+
+#: packages/admin/src/components/review/EntryReviewBar.tsx:306
+msgid "Save your changes before submitting"
+msgstr ""
+
 #. js-lingui-explicit-id
 #: packages/admin/src/locales/server.ts:98
 msgid "visualEditing.saved"
 msgstr "Disimpan"
 
-#: packages/admin/src/components/ContentEditor.tsx:3619
-#: packages/admin/src/components/ContentEditor.tsx:3628
+#: packages/admin/src/components/ContentEditor.tsx:3638
+#: packages/admin/src/components/ContentEditor.tsx:3647
 #: packages/admin/src/components/SaveButton.tsx:53
 msgid "Saved"
 msgstr "Disimpan"
@@ -14981,8 +15180,8 @@ msgid "Saving creates a draft that stays off the site. You can publish it after 
 msgstr "Menyimpan membuat draf yang tetap sembunyi dari situs. Anda dapat memublikasikan itu setelah penyimpanan pertama."
 
 #: packages/admin/src/components/BylineFormDialog.tsx:558
-#: packages/admin/src/components/ContentEditor.tsx:3616
-#: packages/admin/src/components/ContentEditor.tsx:3621
+#: packages/admin/src/components/ContentEditor.tsx:3635
+#: packages/admin/src/components/ContentEditor.tsx:3640
 #: packages/admin/src/components/FieldEditor.tsx:1836
 #: packages/admin/src/components/MediaDetailPanel.tsx:1922
 #: packages/admin/src/components/MediaFolderDialog.tsx:207
@@ -15069,7 +15268,7 @@ msgstr "Jadwal dihapus"
 #: packages/admin/src/components/ContentStatusBadge.tsx:63
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:35
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:183
-#: packages/admin/src/router.tsx:2127
+#: packages/admin/src/router.tsx:2136
 msgid "Scheduled"
 msgstr "Dijadwalkan"
 
@@ -15167,8 +15366,8 @@ msgstr "SCSS"
 
 #: packages/admin/src/components/ContentTypeEditor.tsx:108
 #: packages/admin/src/components/multisite/PeoplePage.tsx:73
-#: packages/admin/src/components/Settings.tsx:212
-#: packages/admin/src/components/Settings.tsx:212
+#: packages/admin/src/components/Settings.tsx:219
+#: packages/admin/src/components/Settings.tsx:219
 #: packages/admin/src/components/Widgets.tsx:167
 msgid "Search"
 msgstr "Cari"
@@ -15239,7 +15438,7 @@ msgstr "Cari konten..."
 msgid "Search Engine Optimization"
 msgstr "Optimisasi Mesin Pencari"
 
-#: packages/admin/src/components/Settings.tsx:76
+#: packages/admin/src/components/Settings.tsx:77
 #: packages/admin/src/components/settings/SeoSettings.tsx:129
 msgid "Search engine optimization and verification"
 msgstr "Optimisasi dan verifikasi mesin pencarian"
@@ -15405,8 +15604,8 @@ msgstr "Judul bagian"
 #: packages/admin/src/components/Sections.tsx:218
 #: packages/admin/src/components/settings/transfer/labels.ts:32
 #: packages/admin/src/components/settings/transfer/labels.ts:93
-#: packages/admin/src/components/Sidebar.tsx:567
-#: packages/admin/src/router.tsx:3758
+#: packages/admin/src/components/Sidebar.tsx:580
+#: packages/admin/src/router.tsx:3781
 msgid "Sections"
 msgstr "Bagian"
 
@@ -15419,10 +15618,10 @@ msgid "Secure your account"
 msgstr "Amankan akun Anda"
 
 #: packages/admin/src/components/RegistryPluginDetail.tsx:918
-#: packages/admin/src/components/Settings.tsx:107
+#: packages/admin/src/components/Settings.tsx:114
 #: packages/admin/src/components/settings/EmailSettings.tsx:261
 #: packages/admin/src/components/settings/EmailSettings.tsx:350
-#: packages/admin/src/router.tsx:3356
+#: packages/admin/src/router.tsx:3379
 msgid "Security"
 msgstr "Keamanan"
 
@@ -15461,19 +15660,23 @@ msgstr "Galat keamanan. Pastikan Anda berada di sambungan yang aman."
 
 #: packages/admin/src/components/AdminCommandPalette.tsx:264
 #: packages/admin/src/components/Header.tsx:165
-#: packages/admin/src/components/Settings.tsx:103
+#: packages/admin/src/components/Settings.tsx:110
 #: packages/admin/src/components/settings/SecuritySettings.tsx:94
 #: packages/admin/src/components/settings/SecuritySettings.tsx:116
-#: packages/admin/src/router.tsx:3355
+#: packages/admin/src/router.tsx:3378
 msgid "Security Settings"
 msgstr "Pengaturan Keamanan"
+
+#: packages/admin/src/components/review/EntryReviewBar.tsx:250
+msgid "See what to change"
+msgstr ""
 
 #: packages/admin/src/components/MediaUsedIn.tsx:173
 msgid "See where this file is used."
 msgstr "Lihat di mana berkas ini digunakan."
 
 #: packages/admin/src/components/MediaPickerModal.tsx:931
-#: packages/admin/src/components/Settings.tsx:206
+#: packages/admin/src/components/Settings.tsx:213
 msgid "Select"
 msgstr "Pilih"
 
@@ -15485,9 +15688,9 @@ msgid "Select"
 msgstr "Pilih"
 
 #: packages/admin/src/components/BlockKitMediaPickerField.tsx:197
-#: packages/admin/src/components/ContentEditor.tsx:5565
-#: packages/admin/src/components/ContentEditor.tsx:5626
-#: packages/admin/src/components/ContentEditor.tsx:5687
+#: packages/admin/src/components/ContentEditor.tsx:5584
+#: packages/admin/src/components/ContentEditor.tsx:5645
+#: packages/admin/src/components/ContentEditor.tsx:5706
 #: packages/admin/src/components/ImageFieldRenderer.tsx:734
 #: packages/admin/src/components/ImageFieldRenderer.tsx:796
 #: packages/admin/src/components/SeoImageField.tsx:252
@@ -15540,7 +15743,7 @@ msgstr "Pilih semua di halaman ini"
 msgid "Select and configure the provider that delivers all outgoing email."
 msgstr "Pilih dan konfigurasikan penyedia yang mengirimkan semua surel keluar."
 
-#: packages/admin/src/components/ContentEditor.tsx:5113
+#: packages/admin/src/components/ContentEditor.tsx:5132
 msgid "Select at least one entry."
 msgstr "Pilih setidaknya satu entri."
 
@@ -15573,8 +15776,8 @@ msgstr "Pilih favicon"
 msgid "Select Favicon"
 msgstr "Pilih Favicon"
 
-#: packages/admin/src/components/ContentEditor.tsx:5628
-#: packages/admin/src/components/ContentEditor.tsx:5693
+#: packages/admin/src/components/ContentEditor.tsx:5647
+#: packages/admin/src/components/ContentEditor.tsx:5712
 #: packages/admin/src/components/MediaPickerModal.tsx:245
 msgid "Select file"
 msgstr "Pilih berkas"
@@ -15679,10 +15882,10 @@ msgstr "Pilihan"
 msgid "Selection actions"
 msgstr "Tindakan pemilihan"
 
-#: packages/admin/src/components/Settings.tsx:114
+#: packages/admin/src/components/Settings.tsx:121
 #: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:219
 #: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:241
-#: packages/admin/src/router.tsx:3380
+#: packages/admin/src/router.tsx:3403
 msgid "Self-Signup Domains"
 msgstr "Domain Pendaftaran Mandiri"
 
@@ -15693,6 +15896,10 @@ msgstr "Kirimkan surel uji melalui pipeline penuh untuk memverifikasi konfiguras
 #: packages/admin/src/components/users/InviteUserModal.tsx:148
 msgid "Send an invitation email to a new team member."
 msgstr "Kirimkan surel undangan kepada anggota tim baru."
+
+#: packages/admin/src/components/review/EntryReviewBar.tsx:261
+msgid "Send back"
+msgstr ""
 
 #: packages/admin/src/lib/api/marketplace.ts:444
 msgid "Send email through your site"
@@ -15745,6 +15952,7 @@ msgstr "Nama pengirim (opsional)"
 #: packages/admin/src/components/LoginPage.tsx:153
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:1173
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:1328
+#: packages/admin/src/components/review/EntryReviewBar.tsx:262
 #: packages/admin/src/components/settings/EmailSettings.tsx:410
 #: packages/admin/src/components/settings/GeneralSettings.tsx:672
 #: packages/admin/src/components/SignupPage.tsx:109
@@ -15766,9 +15974,9 @@ msgstr ""
 
 #: packages/admin/src/components/ContentSettingsPanel.tsx:1294
 #: packages/admin/src/components/ContentTypeEditor.tsx:689
-#: packages/admin/src/components/Settings.tsx:75
+#: packages/admin/src/components/Settings.tsx:76
 #: packages/admin/src/lib/editor-sections.ts:37
-#: packages/admin/src/router.tsx:3503
+#: packages/admin/src/router.tsx:3526
 msgid "SEO"
 msgstr "SEO"
 
@@ -15779,7 +15987,7 @@ msgid "SEO settings"
 msgstr "Pengaturan SEO"
 
 #: packages/admin/src/components/settings/SeoSettings.tsx:128
-#: packages/admin/src/router.tsx:3502
+#: packages/admin/src/router.tsx:3525
 msgid "SEO Settings"
 msgstr "Pengaturan SEO"
 
@@ -15875,14 +16083,14 @@ msgid "Setting up..."
 msgstr "Menyiapkan..."
 
 #: packages/admin/src/components/AdminCommandPalette.tsx:248
-#: packages/admin/src/components/ContentEditor.tsx:3473
+#: packages/admin/src/components/ContentEditor.tsx:3492
 #: packages/admin/src/components/ContentTypeEditor.tsx:485
 #: packages/admin/src/components/Header.tsx:173
 #: packages/admin/src/components/PluginManager.tsx:560
-#: packages/admin/src/components/Settings.tsx:54
-#: packages/admin/src/components/Sidebar.tsx:658
+#: packages/admin/src/components/Settings.tsx:55
+#: packages/admin/src/components/Sidebar.tsx:671
 #: packages/admin/src/components/WordPressImport.tsx:1878
-#: packages/admin/src/router.tsx:3322
+#: packages/admin/src/router.tsx:3331
 msgid "Settings"
 msgstr "Pengaturan"
 
@@ -15899,7 +16107,7 @@ msgstr "Baca Pengaturan"
 msgid "Settings saved successfully"
 msgstr "Pengaturan berhasil disimpan"
 
-#: packages/admin/src/router.tsx:490
+#: packages/admin/src/router.tsx:492
 msgid "Setup"
 msgstr "Penyiapan"
 
@@ -15945,8 +16153,8 @@ msgstr "Tampilkan {label}"
 msgid "Show changes"
 msgstr "Tampilkan perubahan"
 
-#: packages/admin/src/components/ContentEditor.tsx:3138
-#: packages/admin/src/components/ContentEditor.tsx:3139
+#: packages/admin/src/components/ContentEditor.tsx:3147
+#: packages/admin/src/components/ContentEditor.tsx:3148
 #: packages/admin/src/components/editorial/FieldCommentsButton.tsx:71
 msgid "Show comments"
 msgstr "Tampilkan komentar"
@@ -16016,9 +16224,9 @@ msgstr "Ditampilkan saat kursor melayang di atas gambar."
 msgid "Shows a button for creating a new entry"
 msgstr "Menampilkan tombol untuk membuat entri baru"
 
-#: packages/admin/src/components/Settings.tsx:176
+#: packages/admin/src/components/Settings.tsx:183
 #: packages/admin/src/components/settings/SidebarsSettings.tsx:80
-#: packages/admin/src/router.tsx:3452
+#: packages/admin/src/router.tsx:3475
 msgid "Sidebars"
 msgstr "Bilah samping"
 
@@ -16107,7 +16315,7 @@ msgstr ""
 msgid "Sign out everywhere?"
 msgstr ""
 
-#: packages/admin/src/router.tsx:530
+#: packages/admin/src/router.tsx:532
 msgid "Sign up"
 msgstr "Daftar"
 
@@ -16169,7 +16377,7 @@ msgstr "Input teks satu baris"
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:295
 #: packages/admin/src/components/multisite/ConnectedApplications.tsx:68
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:178
-#: packages/admin/src/components/Settings.tsx:59
+#: packages/admin/src/components/Settings.tsx:60
 #: packages/admin/src/components/SetupWizard.tsx:415
 msgid "Site"
 msgstr "Situs"
@@ -16192,7 +16400,7 @@ msgstr "Ekspor Situs"
 
 #: packages/admin/src/components/multisite/OrganizationsPage.tsx:111
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:228
-#: packages/admin/src/router.tsx:3716
+#: packages/admin/src/router.tsx:3739
 msgid "Site health"
 msgstr ""
 
@@ -16208,7 +16416,7 @@ msgstr "Identitas Situs"
 msgid "site identity applied (title, tagline, logo)"
 msgstr "identitas situs diterapkan (judul, slogan, logo)"
 
-#: packages/admin/src/components/Settings.tsx:64
+#: packages/admin/src/components/Settings.tsx:65
 #: packages/admin/src/components/settings/GeneralSettings.tsx:312
 msgid "Site identity, logo, favicon, and reading preferences"
 msgstr "Identitas situs, logo, favicon, dan preferensi bacaan"
@@ -16329,7 +16537,7 @@ msgstr ""
 #: packages/admin/src/components/BylineFieldEditor.tsx:360
 #: packages/admin/src/components/BylineFormDialog.tsx:425
 #: packages/admin/src/components/BylineFormDialog.tsx:428
-#: packages/admin/src/components/ContentEditor.tsx:2965
+#: packages/admin/src/components/ContentEditor.tsx:2974
 #: packages/admin/src/components/ContentSettingsPanel.tsx:1027
 #: packages/admin/src/components/ContentTypeEditor.tsx:133
 #: packages/admin/src/components/ContentTypeEditor.tsx:507
@@ -16402,9 +16610,9 @@ msgstr "Transpor SMTP"
 msgid "smtp.example.com"
 msgstr "smtp.example.com"
 
-#: packages/admin/src/components/Settings.tsx:69
+#: packages/admin/src/components/Settings.tsx:70
 #: packages/admin/src/components/settings/SocialSettings.tsx:89
-#: packages/admin/src/router.tsx:3488
+#: packages/admin/src/router.tsx:3511
 msgid "Social Links"
 msgstr "Tautan Sosial"
 
@@ -16412,7 +16620,7 @@ msgstr "Tautan Sosial"
 msgid "Social links saved"
 msgstr "Tautan sosial disimpan"
 
-#: packages/admin/src/components/Settings.tsx:70
+#: packages/admin/src/components/Settings.tsx:71
 #: packages/admin/src/components/settings/SocialSettings.tsx:90
 msgid "Social media profile links"
 msgstr "Tautan profil media sosial"
@@ -16421,7 +16629,7 @@ msgstr "Tautan profil media sosial"
 msgid "Social Profiles"
 msgstr "Profil Sosial"
 
-#: packages/admin/src/router.tsx:3487
+#: packages/admin/src/router.tsx:3510
 msgid "Social Settings"
 msgstr "Pengaturan Sosial"
 
@@ -16470,7 +16678,8 @@ msgstr "Beberapa tautan media tidak dapat dicocokkan dengan berkas"
 msgid "Some references point to content that is not in the package"
 msgstr "Beberapa referensi menunjuk ke konten yang tidak ada dalam paket"
 
-#: packages/admin/src/router.tsx:1303
+#: packages/admin/src/components/review/ReviewQueue.tsx:66
+#: packages/admin/src/router.tsx:1312
 msgid "Someone"
 msgstr "Seseorang"
 
@@ -16594,8 +16803,8 @@ msgstr ""
 msgid "Start writing with plain text"
 msgstr "Mulai menulis dengan teks biasa"
 
-#: packages/admin/src/components/ContentEditor.tsx:4334
-#: packages/admin/src/components/ContentEditor.tsx:4358
+#: packages/admin/src/components/ContentEditor.tsx:4353
+#: packages/admin/src/components/ContentEditor.tsx:4377
 #: packages/admin/src/components/PortableTextEditor.tsx:2302
 msgid "Start writing, or type '/' for commands"
 msgstr "Mulai menulis, atau ketik '/' untuk perintah"
@@ -16714,6 +16923,14 @@ msgstr ""
 
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:1156
 msgid "Subject:"
+msgstr ""
+
+#: packages/admin/src/components/review/EntryReviewBar.tsx:309
+msgid "Submit for review"
+msgstr ""
+
+#: packages/admin/src/components/review/EntryReviewBar.tsx:158
+msgid "Submitted for review"
 msgstr ""
 
 #: packages/admin/src/components/users/roleDefinitions.ts:18
@@ -16849,7 +17066,7 @@ msgstr "Bahasa target"
 #: packages/admin/src/components/settings/transfer/labels.ts:13
 #: packages/admin/src/components/TaxonomySidebar.tsx:989
 #: packages/admin/src/lib/editor-sections.ts:36
-#: packages/admin/src/router.tsx:3676
+#: packages/admin/src/router.tsx:3699
 msgid "Taxonomies"
 msgstr "Taksonomi"
 
@@ -16893,6 +17110,10 @@ msgstr "Rincian teknisi"
 #: packages/admin/src/components/CapabilityConsentDialog.tsx:170
 msgid "Technical verification details"
 msgstr "Rincian verifikasi teknisi"
+
+#: packages/admin/src/components/review/EntryReviewBar.tsx:260
+msgid "Tell the author what needs to change. Your note is posted as a comment on the entry and clears its approvals."
+msgstr ""
 
 #: packages/admin/src/components/settings/GeneralSettings.tsx:422
 msgid "Tell users where to sign in"
@@ -17012,7 +17233,7 @@ msgstr "kolom {0} di {1}, yang memilih entri yang ditautkannya"
 msgid "The admin shows a language switch and translations only for sites with more than one language."
 msgstr ""
 
-#: packages/admin/src/router.tsx:1236
+#: packages/admin/src/router.tsx:1245
 msgid "The admin was updated"
 msgstr "Admin telah diperbarui"
 
@@ -17324,7 +17545,7 @@ msgstr "Konten paket ditulis ke situs ini. Impor tidak dapat dibatalkan setelah 
 msgid "The package’s file index is not valid."
 msgstr "Indeks berkas paket tidak valid."
 
-#: packages/admin/src/router.tsx:4384
+#: packages/admin/src/router.tsx:4409
 msgid "The page you're looking for doesn't exist."
 msgstr "Halaman yang Anda cari tidak ada."
 
@@ -17344,16 +17565,16 @@ msgstr "Widget kolom pengaya gagal ditampilkan."
 msgid "The plugin has not saved these changes. Review them before updating the editor."
 msgstr "Pengaya belum menyimpan perubahan ini. Tinjau sebelum memperbarui penyunting."
 
-#: packages/admin/src/components/ContentEditor.tsx:2896
+#: packages/admin/src/components/ContentEditor.tsx:2897
 msgid "The plugin proposed a value this editor can't load."
 msgstr "Pengaya mengusulkan nilai yang tidak dapat dimuat oleh penyunting ini."
 
-#: packages/admin/src/components/ContentEditor.tsx:2901
+#: packages/admin/src/components/ContentEditor.tsx:2902
 msgid "The plugin result has formatting this editor can't show, so it wasn't applied."
 msgstr "Hasil pengaya memiliki pemformatan yang tidak dapat ditampilkan penyunting ini, jadi itu tidak diterapkan."
 
-#: packages/admin/src/components/ContentEditor.tsx:2057
-#: packages/admin/src/components/ContentEditor.tsx:2890
+#: packages/admin/src/components/ContentEditor.tsx:2058
+#: packages/admin/src/components/ContentEditor.tsx:2891
 msgid "The plugin result is stale because the editor changed while it was working."
 msgstr "Hasil pengaya usang karena penyunting diubah saat bekerja."
 
@@ -17533,7 +17754,7 @@ msgstr "Tema"
 msgid "Theme \"{id}\" not found"
 msgstr "Tema \"{id}\" tidak ditemukan"
 
-#: packages/admin/src/router.tsx:3627
+#: packages/admin/src/router.tsx:3650
 msgid "Theme Details"
 msgstr "Rincian Tema"
 
@@ -17542,7 +17763,7 @@ msgstr "Rincian Tema"
 msgid "Theme ID: {0}"
 msgstr "ID Tema: {0}"
 
-#: packages/admin/src/router.tsx:3619
+#: packages/admin/src/router.tsx:3642
 msgid "Theme Marketplace"
 msgstr "Marketplace Tema"
 
@@ -17590,7 +17811,7 @@ msgstr ""
 msgid "These tools remain disabled after installation until you explicitly enable agent access."
 msgstr "Alat ini tetap dinonaktifkan setelah pemasangan hingga Anda mengaktifkan akses agen secara eksplisit."
 
-#: packages/admin/src/router.tsx:1306
+#: packages/admin/src/router.tsx:1315
 msgid "They changed its publishing or schedule, or replaced its draft."
 msgstr "Mereka mengubah publikasi atau jadwalnya, atau mengganti drafnya."
 
@@ -17706,12 +17927,12 @@ msgstr ""
 msgid "This email was sent to {email} because you were added to {organizationName} on {brandName}."
 msgstr ""
 
-#: packages/admin/src/components/ContentEditor.tsx:3266
+#: packages/admin/src/components/ContentEditor.tsx:3285
 msgid "This entry changed somewhere else after you opened it."
 msgstr "Entri ini diubah di tempat lain setelah Anda membukanya."
 
-#: packages/admin/src/components/ContentEditor.tsx:2547
-#: packages/admin/src/router.tsx:1609
+#: packages/admin/src/components/ContentEditor.tsx:2548
+#: packages/admin/src/router.tsx:1618
 msgid "This entry changed somewhere else. Save anyway, or reload to get the newer version."
 msgstr "Entri ini diubah di tempat lain. Simpan saja, atau muat ulang untuk mendapatkan versi terbaru."
 
@@ -17719,11 +17940,11 @@ msgstr "Entri ini diubah di tempat lain. Simpan saja, atau muat ulang untuk mend
 msgid "This entry does not use these fields yet. Add one to edit it."
 msgstr ""
 
-#: packages/admin/src/router.tsx:2640
+#: packages/admin/src/router.tsx:2649
 msgid "This entry doesn't exist or isn't published. Your role can only view published content."
 msgstr "Entri ini tidak ada atau tidak dipublikasikan. Peran Anda hanya dapat melihat konten yang dipublikasikan."
 
-#: packages/admin/src/router.tsx:2641
+#: packages/admin/src/router.tsx:2650
 msgid "This entry doesn't exist or was deleted."
 msgstr "Entri ini tidak ada atau telah dihapus."
 
@@ -17735,11 +17956,11 @@ msgstr "Entri ini tidak memiliki URL hingga dipublikasikan. Tempel URL sebagai g
 msgid "This entry is open somewhere else"
 msgstr "Entri ini dibuka di tempat lain"
 
-#: packages/admin/src/components/ContentEditor.tsx:3253
+#: packages/admin/src/components/ContentEditor.tsx:3272
 msgid "This entry is read-only because its schema uses field types this version of EmDash does not support."
 msgstr "Entri ini hanya dapat dibaca karena skemanya menggunakan tipe kolom yang tidak didukung oleh versi EmDash ini."
 
-#: packages/admin/src/components/ContentEditor.tsx:2531
+#: packages/admin/src/components/ContentEditor.tsx:2532
 msgid "This entry is still loading."
 msgstr "Entri ini masih memuat."
 
@@ -17747,7 +17968,7 @@ msgstr "Entri ini masih memuat."
 msgid "This entry was due {lateness} but hasn't published. Scheduled publishing may not be running."
 msgstr "Entri ini telah tenggat {lateness} tetapi belum dipublikasikan. Publikasi terjadwal mungkin tidak berjalan."
 
-#: packages/admin/src/router.tsx:2690
+#: packages/admin/src/router.tsx:2699
 msgid "This entry was moved to Trash or deleted"
 msgstr "Entri ini telah dipindahkan ke Sampah atau dihapus"
 
@@ -17763,8 +17984,8 @@ msgstr ""
 msgid "This export is large"
 msgstr "Ekspor ini besar"
 
-#: packages/admin/src/components/ContentEditor.tsx:4129
-#: packages/admin/src/components/ContentEditor.tsx:4137
+#: packages/admin/src/components/ContentEditor.tsx:4148
+#: packages/admin/src/components/ContentEditor.tsx:4156
 #: packages/admin/src/components/revisions/RevisionFieldValue.tsx:478
 msgid "This field cannot be edited by this version of EmDash."
 msgstr "Kolom ini tidak dapat disunting oleh versi EmDash ini."
@@ -17790,7 +18011,7 @@ msgstr "Kolom ini tidak menerima berkas {mimeType}."
 msgid "This field expects a list. The stored value stays unchanged until you replace it with an empty list, which deletes it. Copy anything you need from it first."
 msgstr "Kolom ini mengharapkan sebuah daftar. Nilai yang tersimpan tidak akan berubah sampai Anda menggantinya dengan daftar kosong, yang akan menghapusnya. Salin apa pun yang Anda perlukan darinya terlebih dahulu."
 
-#: packages/admin/src/components/ContentEditor.tsx:5699
+#: packages/admin/src/components/ContentEditor.tsx:5718
 #: packages/admin/src/components/ImageFieldRenderer.tsx:977
 msgid "This field is required"
 msgstr "Kolom ini diperlukan"
@@ -18283,7 +18504,7 @@ msgstr "Teratas"
 msgid "Track content history"
 msgstr "Lacak riwayat konten"
 
-#: packages/admin/src/components/Settings.tsx:88
+#: packages/admin/src/components/Settings.tsx:95
 msgid "Track where media is used across your content"
 msgstr "Lacak di mana media digunakan di semua konten Anda"
 
@@ -18291,10 +18512,10 @@ msgstr "Lacak di mana media digunakan di semua konten Anda"
 msgid "Track where media is used across your content."
 msgstr "Lacak di mana media digunakan di semua konten Anda."
 
-#: packages/admin/src/components/Settings.tsx:165
+#: packages/admin/src/components/Settings.tsx:172
 #: packages/admin/src/components/settings/TransferSettings.tsx:47
 #: packages/admin/src/components/settings/TransferSettings.tsx:80
-#: packages/admin/src/router.tsx:3438
+#: packages/admin/src/router.tsx:3461
 msgid "Transfer"
 msgstr "Transfer"
 
@@ -18323,7 +18544,7 @@ msgstr "Menerjemahkan..."
 #: packages/admin/src/components/MenuEditor.tsx:211
 #: packages/admin/src/components/TaxonomyManager.tsx:1173
 #: packages/admin/src/components/TaxonomySidebar.tsx:870
-#: packages/admin/src/router.tsx:2170
+#: packages/admin/src/router.tsx:2179
 msgid "Translation created"
 msgstr "Terjemahan dibuat"
 
@@ -18404,7 +18625,7 @@ msgstr "Coba lagi"
 msgid "Try Again"
 msgstr "Coba Lagi"
 
-#: packages/admin/src/router.tsx:1494
+#: packages/admin/src/router.tsx:1503
 msgid "Try again in a moment."
 msgstr "Coba lagi dalam beberapa saat."
 
@@ -18665,7 +18886,7 @@ msgid "Unpublish {itemLabel}?"
 msgstr "Batalkan publikasi {itemLabel}?"
 
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:34
-#: packages/admin/src/router.tsx:2054
+#: packages/admin/src/router.tsx:2063
 msgid "Unpublished"
 msgstr "Tidak diterbitkan"
 
@@ -18691,8 +18912,8 @@ msgstr "Penetapan belum terselesaikan"
 msgid "visualEditing.unsaved"
 msgstr "Belum disimpan"
 
-#: packages/admin/src/components/ContentEditor.tsx:3618
-#: packages/admin/src/components/ContentEditor.tsx:3627
+#: packages/admin/src/components/ContentEditor.tsx:3637
+#: packages/admin/src/components/ContentEditor.tsx:3646
 msgid "Unsaved changes"
 msgstr "Perubahan tidak tersimpan"
 
@@ -18701,7 +18922,7 @@ msgid "Unsaved content may leave your site"
 msgstr "Konten yang belum disimpan mungkin meninggalkan situs Anda"
 
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:36
-#: packages/admin/src/router.tsx:2139
+#: packages/admin/src/router.tsx:2148
 msgid "Unscheduled"
 msgstr "Tidak dijadwalkan"
 
@@ -18727,7 +18948,7 @@ msgstr "Hingga {0}"
 msgid "Untitled"
 msgstr "Tanpa Judul"
 
-#: packages/admin/src/components/ContentEditor.tsx:5525
+#: packages/admin/src/components/ContentEditor.tsx:5544
 #: packages/admin/src/components/revisions/RevisionFieldValue.tsx:389
 msgid "Untitled file"
 msgstr "Berkas tanpa judul"
@@ -18924,10 +19145,10 @@ msgstr "Unggah belum selesai"
 msgid "Upload or choose a video"
 msgstr "Unggah atau pilih video"
 
-#: packages/admin/src/components/Settings.tsx:95
+#: packages/admin/src/components/Settings.tsx:102
 #: packages/admin/src/components/settings/UploadSettings.tsx:113
-#: packages/admin/src/router.tsx:3344
-#: packages/admin/src/router.tsx:3345
+#: packages/admin/src/router.tsx:3353
+#: packages/admin/src/router.tsx:3354
 msgid "Upload rules"
 msgstr ""
 
@@ -19155,7 +19376,7 @@ msgstr "Digunakan sebagai gambar Open Graph cadangan saat halaman tidak memiliki
 msgid "Used as the identifier. Lowercase letters, numbers, and underscores only."
 msgstr "Digunakan sebagai pengenal. Hanya huruf kecil, angka, dan garis bawah."
 
-#: packages/admin/src/components/ContentEditor.tsx:4548
+#: packages/admin/src/components/ContentEditor.tsx:4567
 msgid "Used as the main visual for this post on listing pages and at the top of the post"
 msgstr "Digunakan sebagai visual utama postingan ini di halaman daftar dan di atas postingan"
 
@@ -19225,9 +19446,9 @@ msgid "Username"
 msgstr "Nama pengguna"
 
 #: packages/admin/src/components/AdminCommandPalette.tsx:224
-#: packages/admin/src/components/Sidebar.tsx:611
+#: packages/admin/src/components/Sidebar.tsx:624
 #: packages/admin/src/components/users/UserList.tsx:69
-#: packages/admin/src/router.tsx:3780
+#: packages/admin/src/router.tsx:3803
 msgid "Users"
 msgstr "Pengguna"
 
@@ -19360,7 +19581,7 @@ msgstr "Unggah video gagal. Coba lagi."
 msgid "View {0}"
 msgstr ""
 
-#: packages/admin/src/components/Settings.tsx:150
+#: packages/admin/src/components/Settings.tsx:157
 msgid "View email provider status and send test emails"
 msgstr "Lihat status penyedia surel dan kirimkan surel uji"
 
@@ -19555,6 +19776,10 @@ msgstr "Apa itu kunci sandi?"
 msgid "What it leaves out"
 msgstr "Apa yang ditinggalkannya"
 
+#: packages/admin/src/components/review/EntryReviewBar.tsx:280
+msgid "What needs to change"
+msgstr ""
+
 #: packages/admin/src/components/FieldEditor.tsx:1890
 msgid "What the direction changes"
 msgstr "Apa yang diubah arahnya"
@@ -19571,7 +19796,7 @@ msgstr "Apa yang akan diimpor"
 msgid "What will happen when you import"
 msgstr "Apa yang akan terjadi saat Anda mengimpor"
 
-#: packages/admin/src/components/ContentEditor.tsx:3267
+#: packages/admin/src/components/ContentEditor.tsx:3286
 msgid "What you typed is still here. Saving replaces the newer version."
 msgstr "Apa yang Anda ketik masih ada di sini. Menyimpan menggantikan versi yang lebih baru."
 
@@ -19581,6 +19806,10 @@ msgstr "Apa yang dilacak"
 
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:119
 msgid "When"
+msgstr ""
+
+#: packages/admin/src/components/settings/ReviewSettings.tsx:171
+msgid "When off, the entry's author and whoever submitted it can't approve it."
 msgstr ""
 
 #: packages/admin/src/components/editor/ImageDetailPanel.tsx:551
@@ -19618,6 +19847,10 @@ msgstr ""
 
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:121
 msgid "Who"
+msgstr ""
+
+#: packages/admin/src/components/settings/ReviewSettings.tsx:177
+msgid "Who can approve"
 msgstr ""
 
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:270
@@ -19713,10 +19946,10 @@ msgstr "Widget diperbarui"
 #: packages/admin/src/components/PluginManager.tsx:508
 #: packages/admin/src/components/settings/transfer/labels.ts:31
 #: packages/admin/src/components/settings/transfer/labels.ts:91
-#: packages/admin/src/components/Sidebar.tsx:560
+#: packages/admin/src/components/Sidebar.tsx:573
 #: packages/admin/src/components/Widgets.tsx:456
 #: packages/admin/src/components/WordPressImport.tsx:1226
-#: packages/admin/src/router.tsx:3690
+#: packages/admin/src/router.tsx:3713
 msgid "Widgets"
 msgstr "Widget"
 
@@ -19848,6 +20081,10 @@ msgstr "Yoast/RankMath"
 msgid "You"
 msgstr "Anda"
 
+#: packages/admin/src/components/review/EntryReviewBar.tsx:206
+msgid "You approved this draft."
+msgstr ""
+
 #: packages/admin/src/components/multisite/OrganizationsPage.tsx:157
 msgid "You aren't a member of any organization yet. Ask an organization Admin to add you."
 msgstr ""
@@ -19883,6 +20120,10 @@ msgstr "Anda dapat melihat dan berkontribusi ke situs."
 #: packages/admin/src/components/auth/PasskeyRegistration.tsx:511
 msgid "You can view, rename, or add more passkeys later in Security settings."
 msgstr "Anda dapat melihat, mengganti nama, atau menambahkan kunci sandi lainnya nanti di pengaturan Keamanan."
+
+#: packages/admin/src/components/review/EntryReviewBar.tsx:204
+msgid "You can't approve your own work on this site."
+msgstr ""
 
 #: packages/admin/src/components/users/UserDetail.tsx:179
 msgid "You cannot change your own role"
@@ -19925,7 +20166,7 @@ msgstr "Anda memerlukan izin Admin untuk mentransfer situs ini."
 msgid "You need admin permissions to view this page."
 msgstr "Anda memerlukan izin admin untuk melihat halaman ini."
 
-#: packages/admin/src/router.tsx:3278
+#: packages/admin/src/router.tsx:3287
 msgid "You need Editor permissions to moderate comments."
 msgstr "Anda memerlukan izin Penyunting untuk memoderasi komentar."
 
@@ -20045,7 +20286,7 @@ msgstr ""
 msgid "Your browser doesn't support passkeys. Please use a modern browser like Chrome, Safari, Firefox, or Edge."
 msgstr "Peramban Anda tidak mendukung kunci sandi. Silakan gunakan peramban modern seperti Chrome, Safari, Firefox, atau Edge."
 
-#: packages/admin/src/components/ContentEditor.tsx:3241
+#: packages/admin/src/components/ContentEditor.tsx:3260
 msgid "Your change to {refusedFieldLabel} wasn’t saved"
 msgstr "Perubahan Anda ke {refusedFieldLabel} tidak disimpan"
 
@@ -20092,11 +20333,11 @@ msgstr "Draf Anda akan diganti dengan versi dari {when}. Draf Anda saat ini teta
 msgid "Your earlier edits weren’t kept"
 msgstr "Suntingan Anda sebelumnya tidak disimpan"
 
-#: packages/admin/src/router.tsx:1237
+#: packages/admin/src/router.tsx:1246
 msgid "Your edits are still on this page. Reload it to edit with others."
 msgstr "Suntingan Anda masih pada halaman ini. Muat ulang itu untuk menyunting dengan yang lain."
 
-#: packages/admin/src/router.tsx:1458
+#: packages/admin/src/router.tsx:1467
 msgid "Your edits couldn’t be saved, so this didn’t run. Try again."
 msgstr "Suntingan Anda tidak dapat disimpan, jadi ini tidak dijalankan. Coba lagi."
 
@@ -20120,7 +20361,7 @@ msgstr "Nama pengguna Instagram Anda"
 msgid "Your last edits weren’t saved"
 msgstr "Suntingan terakhir Anda tidak disimpan"
 
-#: packages/admin/src/router.tsx:1270
+#: packages/admin/src/router.tsx:1279
 msgid "Your latest edits couldn’t be saved"
 msgstr "Suntingan terbaru Anda tidak dapat disimpan"
 
@@ -20154,11 +20395,11 @@ msgstr ""
 msgid "Your Role"
 msgstr "Peran Anda"
 
-#: packages/admin/src/router.tsx:2656
+#: packages/admin/src/router.tsx:2665
 msgid "Your role can edit your own entries only while they are drafts."
 msgstr "Peran Anda hanya dapat menyunting entri Anda sendiri selama masih dalam draf."
 
-#: packages/admin/src/router.tsx:2657
+#: packages/admin/src/router.tsx:2666
 msgid "Your role can't edit this entry."
 msgstr "Peran Anda tidak dapat menyunting entri ini."
 
@@ -20201,15 +20442,15 @@ msgstr "Handle Twitter/X Anda (cth., @username)"
 msgid "Your unsaved changes will be lost."
 msgstr "Perubahan yang belum Anda simpan akan hilang."
 
-#: packages/admin/src/router.tsx:1260
+#: packages/admin/src/router.tsx:1269
 msgid "Your unsaved edits are in a recovery revision"
 msgstr "Suntingan tidak tersimpan Anda di revisi pemulihan"
 
-#: packages/admin/src/router.tsx:1245
+#: packages/admin/src/router.tsx:1254
 msgid "Your unsaved edits are in a recovery revision. Reload the page to edit with others."
 msgstr "Suntingan tidak tersimpan Anda di revisi pemulihan. Muat ulang halaman untuk menyunting dengan yang lain."
 
-#: packages/admin/src/router.tsx:1249
+#: packages/admin/src/router.tsx:1258
 msgid "Your unsaved edits couldn’t be kept"
 msgstr "Suntingan tidak tersimpan Anda tidak dapat disimpan"
 

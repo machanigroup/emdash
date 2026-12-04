@@ -194,13 +194,20 @@ msgstr "（対応バージョンより新しい）"
 msgid "{0, plural, one {(# item)} other {(# items)}}"
 msgstr "{0, plural, one {（#件）} other {（#件）}}"
 
+#. placeholder {0}: item.required
+#. placeholder {1}: item.approvals
+#. placeholder {2}: item.approvals
+#: packages/admin/src/components/review/ReviewQueue.tsx:88
+msgid "{0, plural, one {{1} of # approval} other {{2} of # approvals}}"
+msgstr ""
+
 #. placeholder {0}: bounds.max
-#: packages/admin/src/components/ContentEditor.tsx:5196
+#: packages/admin/src/components/ContentEditor.tsx:5215
 msgid "{0, plural, one {{counted} of # character, at least {min}} other {{counted} of # characters, at least {min}}}"
 msgstr "{0, plural, one {{counted}／#文字（{min}文字以上）} other {{counted}／#文字（{min}文字以上）}}"
 
 #. placeholder {0}: bounds.max
-#: packages/admin/src/components/ContentEditor.tsx:5201
+#: packages/admin/src/components/ContentEditor.tsx:5220
 msgid "{0, plural, one {{counted} of # character} other {{counted} of # characters}}"
 msgstr "{0, plural, one {{counted}／#文字} other {{counted}／#文字}}"
 
@@ -227,7 +234,7 @@ msgid "{0, plural, one {# comment imported} other {# comments imported}}"
 msgstr "{0, plural, one {#件のコメントをインポート} other {#件のコメントをインポート}}"
 
 #. placeholder {0}: result.affected
-#: packages/admin/src/router.tsx:3255
+#: packages/admin/src/router.tsx:3264
 msgid "{0, plural, one {# comment updated} other {# comments updated}}"
 msgstr "{0, plural, one {#件のコメントを更新} other {#件のコメントを更新}}"
 
@@ -413,6 +420,11 @@ msgstr ""
 msgid "{0, plural, one {# relation this content type takes part in} other {# relations this content type takes part in}}"
 msgstr "{0, plural, one {このコンテンツタイプに関わる#件の関連付け} other {このコンテンツタイプに関わる#件の関連付け}}"
 
+#. placeholder {0}: named.length
+#: packages/admin/src/components/settings/ReviewSettings.tsx:219
+msgid "{0, plural, one {# reviewer} other {# reviewers}}"
+msgstr ""
+
 #. placeholder {0}: controls.rows
 #. placeholder {0}: state.rows
 #. placeholder {1}: controls.columns
@@ -501,7 +513,7 @@ msgid "{0, plural, one {Add and email # person} other {Add and email # people}}"
 msgstr ""
 
 #. placeholder {0}: bounds.min
-#: packages/admin/src/components/ContentEditor.tsx:5206
+#: packages/admin/src/components/ContentEditor.tsx:5225
 msgid "{0, plural, one {At least # character} other {At least # characters}}"
 msgstr "{0, plural, one {#文字以上} other {#文字以上}}"
 
@@ -549,6 +561,11 @@ msgstr "{0, plural, one {さらに#件表示} other {さらに#件表示}}"
 #: packages/admin/src/components/presence/PresenceAvatars.tsx:152
 msgid "{0, plural, one {Show the # person here} other {Show the # people here}}"
 msgstr "{0, plural, one {参加者#人を表示} other {参加者#人を表示}}"
+
+#. placeholder {0}: review.staleApprovals
+#: packages/admin/src/components/review/EntryReviewBar.tsx:199
+msgid "{0, plural, one {The draft changed after an approval, so that approval no longer counts.} other {The draft changed after # approvals, so they no longer count.}}"
+msgstr ""
 
 #. placeholder {0}: stats.userCount
 #: packages/admin/src/components/Dashboard.tsx:590
@@ -687,17 +704,17 @@ msgid "{0} of {1} steps · {2} of {3}"
 msgstr "{1}ステップ中{0}ステップ · {3}中{2}"
 
 #. placeholder {0}: failedIds.length
-#: packages/admin/src/router.tsx:867
+#: packages/admin/src/router.tsx:876
 msgid "{0} of {total} could not be deleted"
 msgstr "全{total}件中{0}件を削除できませんでした"
 
 #. placeholder {0}: failedIds.length
-#: packages/admin/src/router.tsx:823
+#: packages/admin/src/router.tsx:832
 msgid "{0} of {total} could not be published"
 msgstr "全{total}件中{0}件を公開できませんでした"
 
 #. placeholder {0}: failedIds.length
-#: packages/admin/src/router.tsx:846
+#: packages/admin/src/router.tsx:855
 msgid "{0} of {total} could not be updated"
 msgstr "全{total}件中{0}件を更新できませんでした"
 
@@ -776,6 +793,10 @@ msgstr ""
 msgid "{characters, plural, one {# character} other {# characters}}"
 msgstr "{characters, plural, one {#文字} other {#文字}}"
 
+#: packages/admin/src/components/review/ReviewQueue.tsx:84
+msgid "{collectionLabel} · submitted by {submitter} · {submittedAt}"
+msgstr ""
+
 #: packages/admin/src/components/ContentList.tsx:964
 msgid "{collectionLabel} pagination"
 msgstr "{collectionLabel}一覧のページ切り替え"
@@ -793,6 +814,10 @@ msgstr "{0}件中{completedCount}件が完了"
 #: packages/admin/src/components/MediaUploadDialog.tsx:321
 msgid "{completedCount} of {0} uploads complete"
 msgstr "全{0}件中、{completedCount}件のアップロードが完了"
+
+#: packages/admin/src/components/settings/ReviewSettings.tsx:127
+msgid "{count, plural, one {# approval} other {# approvals}}"
+msgstr ""
 
 #: packages/admin/src/components/revisions/RevisionFieldValue.tsx:419
 msgid "{count, plural, one {# block} other {# blocks}}"
@@ -1065,7 +1090,7 @@ msgstr "{name} · 閲覧中"
 msgid "{name} (default)"
 msgstr ""
 
-#: packages/admin/src/router.tsx:1305
+#: packages/admin/src/router.tsx:1314
 msgid "{name} changed this entry"
 msgstr "{name}がこのコンテンツを変更しました"
 
@@ -1196,6 +1221,14 @@ msgstr "{records, plural, one {#件のレコードを書き込みました} othe
 #: packages/admin/src/components/MediaPickerModal.tsx:1018
 msgid "{rejectedCount, plural, one {# file was not added.} other {# files were not added.}}"
 msgstr "{rejectedCount, plural, one {#件のファイルを追加できませんでした。} other {#件のファイルを追加できませんでした。}}"
+
+#: packages/admin/src/components/review/EntryReviewBar.tsx:192
+msgid "{required, plural, one {{approvalCount} of # approval} other {{approvalCount} of # approvals}}"
+msgstr ""
+
+#: packages/admin/src/components/review/EntryReviewBar.tsx:208
+msgid "{required, plural, one {Publishing needs # approval. Submit the entry when it's ready.} other {Publishing needs # approvals. Submit the entry when it's ready.}}"
+msgstr ""
 
 #: packages/admin/src/components/MediaImportSummary.tsx:11
 msgid "{rewrittenUrls, plural, one {<rewrittenCount>#</rewrittenCount> image URL updated in {updatedContentItems, plural, one {<contentCount>#</contentCount> content item} other {<contentCount>#</contentCount> content items}}} other {<rewrittenCount>#</rewrittenCount> image URLs updated in {updatedContentItems, plural, one {<contentCount>#</contentCount> content item} other {<contentCount>#</contentCount> content items}}}}"
@@ -1560,6 +1593,10 @@ msgstr "ファイルのサイズが、パッケージのマニフェストに記
 msgid "A file must contain what its type says. A web page or a program renamed as an image or a document is refused."
 msgstr ""
 
+#: packages/admin/src/components/review/EntryReviewBar.tsx:188
+msgid "A former member"
+msgstr ""
+
 #: packages/admin/src/components/Sections.tsx:292
 msgid "A full-width hero banner with heading, text, and CTA button"
 msgstr "見出し、本文、CTAボタンを配置した全幅のヒーローバナー"
@@ -1603,7 +1640,7 @@ msgstr "パッケージ内のファイルが不足しています"
 msgid "A publication time has not been selected"
 msgstr "公開日時が選択されていません"
 
-#: packages/admin/src/components/ContentEditor.tsx:2525
+#: packages/admin/src/components/ContentEditor.tsx:2526
 msgid "A publishing action is already in progress"
 msgstr "公開処理を実行中です"
 
@@ -1695,7 +1732,7 @@ msgid "Accept & Update"
 msgstr "承認して更新"
 
 #: packages/admin/src/locales/emails.ts:152
-#: packages/admin/src/router.tsx:538
+#: packages/admin/src/router.tsx:540
 msgid "Accept invitation"
 msgstr "招待を承諾"
 
@@ -1711,7 +1748,7 @@ msgstr "招待を承諾"
 msgid "Access denied"
 msgstr "アクセスが拒否されました"
 
-#: packages/admin/src/router.tsx:3277
+#: packages/admin/src/router.tsx:3286
 msgid "Access Denied"
 msgstr "アクセスが拒否されました"
 
@@ -2052,8 +2089,8 @@ msgstr "リンクボタンを1つ以上追加"
 msgid "Add Passkey"
 msgstr "パスキーを追加"
 
-#: packages/admin/src/components/ContentEditor.tsx:5110
-#: packages/admin/src/components/ContentEditor.tsx:5110
+#: packages/admin/src/components/ContentEditor.tsx:5129
+#: packages/admin/src/components/ContentEditor.tsx:5129
 msgid "Add reference"
 msgstr "参照を追加"
 
@@ -2233,12 +2270,12 @@ msgstr "管理者"
 msgid "Admin"
 msgstr "管理者"
 
-#: packages/admin/src/components/Sidebar.tsx:469
+#: packages/admin/src/components/Sidebar.tsx:472
 msgctxt "navigation group"
 msgid "Admin"
 msgstr "システム管理"
 
-#: packages/admin/src/components/Sidebar.tsx:806
+#: packages/admin/src/components/Sidebar.tsx:835
 msgid "Admin navigation"
 msgstr "管理ナビゲーション"
 
@@ -2293,7 +2330,7 @@ msgstr "エージェントから呼び出し可能なMCPツール"
 msgid "AI clients and other applications you allowed to work on your sites. Each one acts on one site, with your role there."
 msgstr ""
 
-#: packages/admin/src/components/Settings.tsx:127
+#: packages/admin/src/components/Settings.tsx:134
 msgid "AI clients and other applications you connected to your sites"
 msgstr ""
 
@@ -2394,7 +2431,7 @@ msgstr "plugin-toolスコープを持つMCPトークンに、これらのルー�
 msgid "Allow multiple references"
 msgstr "複数の参照を許可"
 
-#: packages/admin/src/components/Settings.tsx:115
+#: packages/admin/src/components/Settings.tsx:122
 #: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:220
 msgid "Allow users from specific domains to sign up"
 msgstr "指定したドメインのメールアドレスを持つユーザーの登録を許可"
@@ -2409,7 +2446,7 @@ msgid "Allowed block types"
 msgstr "使用できるブロックタイプ"
 
 #: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:265
-#: packages/admin/src/router.tsx:3379
+#: packages/admin/src/router.tsx:3402
 msgid "Allowed Domains"
 msgstr "許可ドメイン"
 
@@ -2417,7 +2454,7 @@ msgstr "許可ドメイン"
 msgid "Allowed file types"
 msgstr ""
 
-#: packages/admin/src/components/Settings.tsx:96
+#: packages/admin/src/components/Settings.tsx:103
 msgid "Allowed file types and size limits per type"
 msgstr ""
 
@@ -2511,6 +2548,9 @@ msgstr "指紋、顔、PIN、またはデバイスのパスワードでロック
 #: packages/admin/src/components/PluginManager.tsx:168
 #: packages/admin/src/components/PluginManager.tsx:357
 #: packages/admin/src/components/PluginSettings.tsx:76
+#: packages/admin/src/components/review/EntryReviewBar.tsx:148
+#: packages/admin/src/components/review/ReviewQueue.tsx:46
+#: packages/admin/src/components/review/ReviewQueue.tsx:47
 #: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:161
 #: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:191
 #: packages/admin/src/components/settings/ApiTokenSettings.tsx:232
@@ -2527,6 +2567,9 @@ msgstr "指紋、顔、PIN、またはデバイスのパスワードでロック
 #: packages/admin/src/components/settings/GeneralSettings.tsx:333
 #: packages/admin/src/components/settings/GeneralSettings.tsx:334
 #: packages/admin/src/components/settings/RestoreBackupSection.tsx:183
+#: packages/admin/src/components/settings/ReviewSettings.tsx:77
+#: packages/admin/src/components/settings/ReviewSettings.tsx:106
+#: packages/admin/src/components/settings/ReviewSettings.tsx:107
 #: packages/admin/src/components/settings/SecuritySettings.tsx:57
 #: packages/admin/src/components/settings/SecuritySettings.tsx:73
 #: packages/admin/src/components/settings/SecuritySettings.tsx:130
@@ -2543,22 +2586,22 @@ msgstr "指紋、顔、PIN、またはデバイスのパスワードでロック
 #: packages/admin/src/components/TaxonomySidebar.tsx:712
 #: packages/admin/src/components/TaxonomySidebar.tsx:875
 #: packages/admin/src/components/ThemeMarketplaceBrowse.tsx:114
-#: packages/admin/src/router.tsx:772
-#: packages/admin/src/router.tsx:798
-#: packages/admin/src/router.tsx:1024
-#: packages/admin/src/router.tsx:1250
-#: packages/admin/src/router.tsx:1416
-#: packages/admin/src/router.tsx:1484
-#: packages/admin/src/router.tsx:1857
-#: packages/admin/src/router.tsx:2035
-#: packages/admin/src/router.tsx:2060
-#: packages/admin/src/router.tsx:2147
-#: packages/admin/src/router.tsx:2179
-#: packages/admin/src/router.tsx:2200
-#: packages/admin/src/router.tsx:3227
-#: packages/admin/src/router.tsx:3263
-#: packages/admin/src/router.tsx:3876
-#: packages/admin/src/router.tsx:4070
+#: packages/admin/src/router.tsx:781
+#: packages/admin/src/router.tsx:807
+#: packages/admin/src/router.tsx:1033
+#: packages/admin/src/router.tsx:1259
+#: packages/admin/src/router.tsx:1425
+#: packages/admin/src/router.tsx:1493
+#: packages/admin/src/router.tsx:1866
+#: packages/admin/src/router.tsx:2044
+#: packages/admin/src/router.tsx:2069
+#: packages/admin/src/router.tsx:2156
+#: packages/admin/src/router.tsx:2188
+#: packages/admin/src/router.tsx:2209
+#: packages/admin/src/router.tsx:3236
+#: packages/admin/src/router.tsx:3272
+#: packages/admin/src/router.tsx:3899
+#: packages/admin/src/router.tsx:4093
 #: packages/admin/src/routes/byline-schema.tsx:143
 msgid "An error occurred"
 msgstr "エラーが発生しました"
@@ -2665,11 +2708,11 @@ msgstr ""
 msgid "Anything typed into the changed fields during the restore will be lost."
 msgstr "復元中に変更対象のフィールドに入力した内容は失われます。"
 
-#: packages/admin/src/components/Settings.tsx:133
-#: packages/admin/src/components/Settings.tsx:137
+#: packages/admin/src/components/Settings.tsx:140
+#: packages/admin/src/components/Settings.tsx:144
 #: packages/admin/src/components/settings/ApiTokenSettings.tsx:210
 #: packages/admin/src/components/settings/ApiTokenSettings.tsx:351
-#: packages/admin/src/router.tsx:3393
+#: packages/admin/src/router.tsx:3416
 msgid "API Tokens"
 msgstr "APIトークン"
 
@@ -2707,9 +2750,26 @@ msgstr "リンクを設定"
 msgid "Approval requests"
 msgstr "承認リクエスト"
 
+#: packages/admin/src/components/settings/ReviewSettings.tsx:151
+msgid "Approvals"
+msgstr ""
+
+#: packages/admin/src/components/settings/ReviewSettings.tsx:152
+msgid "Approvals count for the draft that was reviewed. Any edit after an approval means the draft needs approving again."
+msgstr ""
+
+#: packages/admin/src/components/Settings.tsx:83
+msgid "Approvals needed before publishing, and who can approve"
+msgstr ""
+
+#: packages/admin/src/components/settings/ReviewSettings.tsx:156
+msgid "Approvals needed to publish"
+msgstr ""
+
 #: packages/admin/src/components/comments/CommentDetail.tsx:151
 #: packages/admin/src/components/comments/CommentInbox.tsx:300
 #: packages/admin/src/components/comments/CommentInbox.tsx:577
+#: packages/admin/src/components/review/EntryReviewBar.tsx:297
 #: packages/admin/src/components/settings/transfer/ApprovalsSection.tsx:118
 #: packages/admin/src/components/settings/transfer/ApprovalsSection.tsx:161
 msgid "Approve"
@@ -2736,8 +2796,15 @@ msgid "approved"
 msgstr "承認済み"
 
 #: packages/admin/src/components/comments/CommentInbox.tsx:250
+#: packages/admin/src/components/review/EntryReviewBar.tsx:98
+#: packages/admin/src/components/review/EntryReviewBar.tsx:166
 msgid "Approved"
 msgstr "承認済み"
+
+#. placeholder {0}: approvedNames.join(", ")
+#: packages/admin/src/components/review/EntryReviewBar.tsx:237
+msgid "Approved by {0}"
+msgstr ""
 
 #: packages/admin/src/components/settings/transfer/ApprovalsSection.tsx:162
 msgid "Approving…"
@@ -2808,11 +2875,11 @@ msgstr "MCPで接続するアシスタントがエクスポートやインポー
 msgid "Astro"
 msgstr "Astro"
 
-#: packages/admin/src/components/ContentEditor.tsx:5229
+#: packages/admin/src/components/ContentEditor.tsx:5248
 msgid "At least {min}"
 msgstr "{min}以上"
 
-#: packages/admin/src/components/ContentEditor.tsx:5226
+#: packages/admin/src/components/ContentEditor.tsx:5245
 msgid "At most {max}"
 msgstr "{max}以下"
 
@@ -2837,7 +2904,7 @@ msgstr "音声"
 
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:268
 #: packages/admin/src/components/multisite/OrganizationsPage.tsx:118
-#: packages/admin/src/router.tsx:3727
+#: packages/admin/src/router.tsx:3750
 msgid "Audit history"
 msgstr ""
 
@@ -2888,7 +2955,7 @@ msgstr "デバイスの承認に失敗しました"
 msgid "Authorize"
 msgstr "承認"
 
-#: packages/admin/src/router.tsx:549
+#: packages/admin/src/router.tsx:551
 msgid "Authorize device"
 msgstr "デバイスを認証"
 
@@ -2952,7 +3019,7 @@ msgstr "自動バックアップ"
 msgid "Automatic backups need a storage backend (R2, S3, or local storage). Configure storage in your EmDash config to enable them."
 msgstr "自動バックアップにはストレージバックエンド（R2、S3、またはローカルストレージ）が必要です。有効にするにはEmDashの設定でストレージを構成してください。"
 
-#: packages/admin/src/router.tsx:2002
+#: packages/admin/src/router.tsx:2011
 msgid "Autosave failed"
 msgstr "自動保存に失敗しました"
 
@@ -2999,7 +3066,7 @@ msgstr "戻る"
 msgid "Back"
 msgstr "戻る"
 
-#: packages/admin/src/components/ContentEditor.tsx:2996
+#: packages/admin/src/components/ContentEditor.tsx:3005
 msgid "Back to {collectionLabel} list"
 msgstr "{collectionLabel}一覧へ戻る"
 
@@ -3064,9 +3131,9 @@ msgstr ""
 msgid "Backup settings saved"
 msgstr "バックアップ設定を保存しました"
 
-#: packages/admin/src/components/Settings.tsx:157
+#: packages/admin/src/components/Settings.tsx:164
 #: packages/admin/src/components/settings/BackupSettings.tsx:145
-#: packages/admin/src/router.tsx:3431
+#: packages/admin/src/router.tsx:3454
 msgid "Backups"
 msgstr "バックアップ"
 
@@ -3094,7 +3161,7 @@ msgstr "送信前："
 msgid "Before you continue:"
 msgstr "続行する前に、次の点を確認してください。"
 
-#: packages/admin/src/components/ContentEditor.tsx:5223
+#: packages/admin/src/components/ContentEditor.tsx:5242
 msgid "Between {min} and {max}"
 msgstr "{min}～{max}"
 
@@ -3267,8 +3334,8 @@ msgstr "執筆者情報の項目"
 msgid "Byline schema"
 msgstr "執筆者情報に追加する項目"
 
-#: packages/admin/src/components/Sidebar.tsx:608
-#: packages/admin/src/router.tsx:3813
+#: packages/admin/src/components/Sidebar.tsx:621
+#: packages/admin/src/router.tsx:3836
 msgid "Byline Schema"
 msgstr "執筆者情報に追加する項目"
 
@@ -3281,9 +3348,9 @@ msgstr "執筆者を更新しました"
 #: packages/admin/src/components/ContentSettingsPanel.tsx:1226
 #: packages/admin/src/components/settings/transfer/labels.ts:19
 #: packages/admin/src/components/settings/transfer/labels.ts:79
-#: packages/admin/src/components/Sidebar.tsx:574
+#: packages/admin/src/components/Sidebar.tsx:587
 #: packages/admin/src/lib/editor-sections.ts:34
-#: packages/admin/src/router.tsx:3802
+#: packages/admin/src/router.tsx:3825
 #: packages/admin/src/routes/bylines.tsx:302
 msgid "Bylines"
 msgstr "執筆者"
@@ -3302,8 +3369,8 @@ msgstr "C++"
 
 #: packages/admin/src/components/AdminCommandPalette.tsx:143
 #: packages/admin/src/components/ContentTypeEditor.tsx:586
-#: packages/admin/src/components/Sidebar.tsx:487
-#: packages/admin/src/router.tsx:627
+#: packages/admin/src/components/Sidebar.tsx:490
+#: packages/admin/src/router.tsx:629
 #: packages/admin/src/routes/calendar.tsx:286
 msgid "Calendar"
 msgstr "カレンダー"
@@ -3622,13 +3689,18 @@ msgstr "更新履歴"
 msgid "Changes apply everywhere this byline appears."
 msgstr "変更は、この執筆者が表示されるすべての箇所に反映されます。"
 
-#: packages/admin/src/router.tsx:2078
+#: packages/admin/src/router.tsx:2087
 msgid "Changes discarded"
 msgstr "変更を破棄しました"
 
 #: packages/admin/src/components/revisions/RevisionList.tsx:353
 msgid "Changes in this version"
 msgstr "この版の変更内容"
+
+#: packages/admin/src/components/review/EntryReviewBar.tsx:96
+#: packages/admin/src/components/review/EntryReviewBar.tsx:179
+msgid "Changes requested"
+msgstr ""
 
 #: packages/admin/src/components/BulkTagDialog.tsx:480
 msgid "Changes were saved, but cached pages may still show old {pluralLower}. Retry the cache refresh."
@@ -3785,7 +3857,7 @@ msgstr "期間を選択"
 msgid "Choose a file from the library or upload a new one."
 msgstr "ライブラリからファイルを選ぶか、新しくアップロードしてください。"
 
-#: packages/admin/src/components/Sidebar.tsx:507
+#: packages/admin/src/components/Sidebar.tsx:520
 msgid "Choose a landing page"
 msgstr ""
 
@@ -3896,7 +3968,7 @@ msgstr "Touch IDまたは利用可能な別の認証情報マネージャーを�
 msgid "Choose what kind of content the field holds."
 msgstr "フィールドに入力する内容の種類を選択します。"
 
-#: packages/admin/src/components/Settings.tsx:177
+#: packages/admin/src/components/Settings.tsx:184
 msgid "Choose what the navigation and editor sidebars show, and in what order"
 msgstr "ナビゲーションとエディターのサイドバーに表示する項目と順序を選択"
 
@@ -3924,7 +3996,7 @@ msgstr ""
 msgid "Choose Windows Hello or another available credential manager, then confirm with your PIN, fingerprint, or face."
 msgstr "Windows Helloまたは利用可能な別の認証情報マネージャーを選択し、PIN、指紋、または顔で確認してください。"
 
-#: packages/admin/src/components/Settings.tsx:191
+#: packages/admin/src/components/Settings.tsx:198
 msgid "Choose your preferred admin language"
 msgstr "管理画面の言語を選択"
 
@@ -4060,7 +4132,7 @@ msgstr "パネルを閉じる"
 msgid "Close preview"
 msgstr ""
 
-#: packages/admin/src/components/ContentEditor.tsx:3928
+#: packages/admin/src/components/ContentEditor.tsx:3947
 msgid "Close settings"
 msgstr "設定を閉じる"
 
@@ -4114,9 +4186,9 @@ msgstr "コンテンツタイプ「{0}」にコンテンツがあります"
 msgid "Collection “{0}” was created on this site"
 msgstr "コンテンツタイプ「{0}」はこのサイトで作成されました"
 
-#: packages/admin/src/router.tsx:887
-#: packages/admin/src/router.tsx:1091
-#: packages/admin/src/router.tsx:2628
+#: packages/admin/src/router.tsx:896
+#: packages/admin/src/router.tsx:1100
+#: packages/admin/src/router.tsx:2637
 msgid "Collection \"{collection}\" not found"
 msgstr "コンテンツタイプ「{collection}」が見つかりません"
 
@@ -4271,8 +4343,8 @@ msgstr "コメントスレッド"
 #: packages/admin/src/components/editorial/MarginComments.tsx:479
 #: packages/admin/src/components/settings/transfer/labels.ts:34
 #: packages/admin/src/components/settings/transfer/labels.ts:88
-#: packages/admin/src/components/Sidebar.tsx:538
-#: packages/admin/src/router.tsx:3152
+#: packages/admin/src/components/Sidebar.tsx:551
+#: packages/admin/src/router.tsx:3161
 msgid "Comments"
 msgstr "コメント"
 
@@ -4348,7 +4420,7 @@ msgstr "確認"
 msgid "Confirm it's you"
 msgstr ""
 
-#: packages/admin/src/router.tsx:512
+#: packages/admin/src/router.tsx:514
 msgid "Confirm magic link"
 msgstr "マジックリンクを確認"
 
@@ -4402,9 +4474,9 @@ msgid "Connected {0}"
 msgstr "接続日：{0}"
 
 #: packages/admin/src/components/multisite/ConnectedApplications.tsx:46
-#: packages/admin/src/components/Settings.tsx:122
-#: packages/admin/src/components/Settings.tsx:126
-#: packages/admin/src/router.tsx:3402
+#: packages/admin/src/components/Settings.tsx:129
+#: packages/admin/src/components/Settings.tsx:133
+#: packages/admin/src/router.tsx:3425
 msgid "Connected applications"
 msgstr ""
 
@@ -4430,9 +4502,9 @@ msgstr "コンテンツ"
 #: packages/admin/src/components/comments/CommentInbox.tsx:359
 #: packages/admin/src/components/Dashboard.tsx:692
 #: packages/admin/src/components/SectionEditor.tsx:197
-#: packages/admin/src/components/Sidebar.tsx:467
+#: packages/admin/src/components/Sidebar.tsx:470
 #: packages/admin/src/components/Widgets.tsx:986
-#: packages/admin/src/router.tsx:639
+#: packages/admin/src/router.tsx:648
 msgid "Content"
 msgstr "コンテンツ"
 
@@ -4453,7 +4525,7 @@ msgstr "コンテンツエラー（{0}）"
 msgid "Content found:"
 msgstr "検出されたコンテンツ："
 
-#: packages/admin/src/router.tsx:2128
+#: packages/admin/src/router.tsx:2137
 msgid "Content has been scheduled for publishing"
 msgstr "コンテンツの公開を予約しました"
 
@@ -4461,7 +4533,7 @@ msgstr "コンテンツの公開を予約しました"
 msgid "Content ID:"
 msgstr "コンテンツID："
 
-#: packages/admin/src/router.tsx:2029
+#: packages/admin/src/router.tsx:2038
 msgid "Content is now live"
 msgstr "コンテンツを公開しました"
 
@@ -4490,11 +4562,11 @@ msgstr "コンテンツがメディアを無効な形式で参照しています
 msgid "Content refers to media that is not in the package"
 msgstr "コンテンツがパッケージに含まれないメディアを参照しています"
 
-#: packages/admin/src/router.tsx:2054
+#: packages/admin/src/router.tsx:2063
 msgid "Content removed from public view"
 msgstr "コンテンツを公開表示から外しました"
 
-#: packages/admin/src/router.tsx:2140
+#: packages/admin/src/router.tsx:2149
 msgid "Content reverted to draft"
 msgstr "コンテンツを下書きに戻しました"
 
@@ -4520,8 +4592,8 @@ msgstr "コンテンツタイプ"
 
 #: packages/admin/src/components/AdminCommandPalette.tsx:198
 #: packages/admin/src/components/ContentTypeList.tsx:148
-#: packages/admin/src/components/Sidebar.tsx:604
-#: packages/admin/src/router.tsx:3821
+#: packages/admin/src/components/Sidebar.tsx:617
+#: packages/admin/src/router.tsx:3844
 msgid "Content Types"
 msgstr "コンテンツタイプ"
 
@@ -4760,6 +4832,10 @@ msgstr "メニュー項目を追加できませんでした"
 msgid "Couldn't add this address"
 msgstr ""
 
+#: packages/admin/src/components/review/EntryReviewBar.tsx:168
+msgid "Couldn't approve"
+msgstr ""
+
 #: packages/admin/src/components/MediaDetailPanel.tsx:841
 msgid "Couldn’t confirm whether the media item or selected folder still exists. Try again."
 msgstr "メディア項目または選択したフォルダーがまだ存在するか確認できませんでした。もう一度お試しください。"
@@ -4776,7 +4852,7 @@ msgstr "WordPressを検出できませんでした"
 msgid "Couldn’t join. Try again."
 msgstr "参加できませんでした。もう一度お試しください。"
 
-#: packages/admin/src/components/ContentEditor.tsx:5087
+#: packages/admin/src/components/ContentEditor.tsx:5106
 msgid "Couldn't load all references."
 msgstr "参照の一部を読み込めませんでした。"
 
@@ -4865,6 +4941,10 @@ msgstr "執筆者を検索できませんでした。"
 #: packages/admin/src/components/settings/transfer/ExportSection.tsx:139
 msgid "Couldn’t start the export"
 msgstr "エクスポートを開始できませんでした"
+
+#: packages/admin/src/components/review/EntryReviewBar.tsx:160
+msgid "Couldn't submit for review"
+msgstr ""
 
 #: packages/admin/src/components/EntryLockNotice.tsx:49
 msgid "Couldn’t take over this entry. Try again."
@@ -4998,7 +5078,7 @@ msgstr ""
 msgid "Create passkey"
 msgstr "パスキーを作成"
 
-#: packages/admin/src/components/Settings.tsx:138
+#: packages/admin/src/components/Settings.tsx:145
 #: packages/admin/src/components/settings/ApiTokenSettings.tsx:211
 #: packages/admin/src/components/settings/ApiTokenSettings.tsx:245
 #: packages/admin/src/components/settings/ApiTokenSettings.tsx:344
@@ -5115,7 +5195,7 @@ msgid "Created {0}"
 msgstr "作成日時：{0}"
 
 #. placeholder {0}: result.locale?.toUpperCase() ?? t`new`
-#: packages/admin/src/router.tsx:2171
+#: packages/admin/src/router.tsx:2180
 msgid "Created {0} translation"
 msgstr "{0}の翻訳を作成しました"
 
@@ -5236,8 +5316,8 @@ msgstr "カスタムセクション"
 msgid "Custom Taxonomies"
 msgstr "独自の分類グループ"
 
-#: packages/admin/src/components/ContentEditor.tsx:3583
-#: packages/admin/src/components/Sidebar.tsx:869
+#: packages/admin/src/components/ContentEditor.tsx:3602
+#: packages/admin/src/components/Sidebar.tsx:898
 msgid "Customize sidebar"
 msgstr "サイドバーをカスタマイズ"
 
@@ -5263,8 +5343,8 @@ msgstr "ダークモード用の画像"
 #: packages/admin/src/components/ContentTypeList.tsx:413
 #: packages/admin/src/components/Dashboard.tsx:93
 #: packages/admin/src/components/Shell.tsx:93
-#: packages/admin/src/components/Sidebar.tsx:484
-#: packages/admin/src/router.tsx:603
+#: packages/admin/src/components/Sidebar.tsx:487
+#: packages/admin/src/router.tsx:605
 msgid "Dashboard"
 msgstr "ダッシュボード"
 
@@ -5307,6 +5387,10 @@ msgstr "日付形式"
 #: packages/admin/src/components/ContentList.tsx:1208
 msgid "Date range"
 msgstr "期間"
+
+#: packages/admin/src/components/settings/ReviewSettings.tsx:85
+msgid "Decide how many people must approve an entry before it can be published or scheduled on this site."
+msgstr ""
 
 #: packages/admin/src/components/FieldEditor.tsx:670
 msgid "Decimal number"
@@ -5925,7 +6009,7 @@ msgstr "完了した{0}を閉じる"
 msgid "Dismiss import suggestion"
 msgstr "インポートの案内を閉じる"
 
-#: packages/admin/src/components/ContentEditor.tsx:3883
+#: packages/admin/src/components/ContentEditor.tsx:3902
 msgid "Dismiss save error"
 msgstr "保存エラーを閉じる"
 
@@ -6065,7 +6149,7 @@ msgstr "バックアップをダウンロード"
 msgid "Download Backup"
 msgstr "バックアップをダウンロード"
 
-#: packages/admin/src/components/Settings.tsx:158
+#: packages/admin/src/components/Settings.tsx:165
 #: packages/admin/src/components/settings/BackupSettings.tsx:146
 msgid "Download backups and schedule automatic backups to storage"
 msgstr "バックアップのダウンロード、ストレージへの自動バックアップ設定"
@@ -6118,6 +6202,7 @@ msgstr "下書き"
 #: packages/admin/src/components/calendar/CalendarEntryPanel.tsx:420
 #: packages/admin/src/components/ContentList.tsx:1077
 #: packages/admin/src/components/ContentStatusBadge.tsx:61
+#: packages/admin/src/components/review/EntryReviewBar.tsx:92
 msgid "Draft"
 msgstr "下書き"
 
@@ -6242,7 +6327,7 @@ msgstr "{copied}を複製しました"
 msgid "Duplicated {name}"
 msgstr "{name}を複製しました"
 
-#: packages/admin/src/router.tsx:2195
+#: packages/admin/src/router.tsx:2204
 msgid "Duplicated as a new draft"
 msgstr ""
 
@@ -6333,12 +6418,12 @@ msgstr "{0}を編集"
 msgid "Edit {0} field"
 msgstr "{0}フィールドを編集"
 
-#: packages/admin/src/components/ContentEditor.tsx:2640
-#: packages/admin/src/components/ContentEditor.tsx:2648
+#: packages/admin/src/components/ContentEditor.tsx:2641
+#: packages/admin/src/components/ContentEditor.tsx:2649
 msgid "Edit {itemLabel}"
 msgstr "{itemLabel}を編集"
 
-#: packages/admin/src/components/ContentEditor.tsx:2647
+#: packages/admin/src/components/ContentEditor.tsx:2648
 msgid "Edit {itemLabel}: {tabEntryTitle}"
 msgstr "{itemLabel}を編集：{tabEntryTitle}"
 
@@ -6347,11 +6432,11 @@ msgstr "{itemLabel}を編集：{tabEntryTitle}"
 msgid "Edit {label}"
 msgstr "{label}を編集"
 
-#: packages/admin/src/components/ContentEditor.tsx:5353
+#: packages/admin/src/components/ContentEditor.tsx:5372
 msgid "Edit as form"
 msgstr ""
 
-#: packages/admin/src/components/ContentEditor.tsx:5353
+#: packages/admin/src/components/ContentEditor.tsx:5372
 msgid "Edit as JSON"
 msgstr ""
 
@@ -6385,12 +6470,12 @@ msgstr "キャプションを編集"
 msgid "Edit comment"
 msgstr "コメントを編集"
 
-#: packages/admin/src/router.tsx:1135
+#: packages/admin/src/router.tsx:1144
 msgid "Edit content"
 msgstr "コンテンツを編集"
 
-#: packages/admin/src/router.tsx:4016
-#: packages/admin/src/router.tsx:4035
+#: packages/admin/src/router.tsx:4039
+#: packages/admin/src/router.tsx:4058
 msgid "Edit content type"
 msgstr "コンテンツタイプを編集"
 
@@ -6446,7 +6531,7 @@ msgid "Edit media alt text, captions, and focal points"
 msgstr "メディアの代替テキスト、キャプション、画像の焦点を編集"
 
 #: packages/admin/src/components/MenuEditor.tsx:186
-#: packages/admin/src/router.tsx:3663
+#: packages/admin/src/router.tsx:3686
 msgid "Edit menu"
 msgstr "メニューを編集"
 
@@ -6477,7 +6562,7 @@ msgid "Edit role"
 msgstr "役割を編集"
 
 #: packages/admin/src/components/SectionEditor.tsx:50
-#: packages/admin/src/router.tsx:3766
+#: packages/admin/src/router.tsx:3789
 msgid "Edit section"
 msgstr "セクションを編集"
 
@@ -6595,10 +6680,10 @@ msgid "em1.…"
 msgstr "em1.…"
 
 #: packages/admin/src/components/InviteAcceptPage.tsx:69
-#: packages/admin/src/components/Settings.tsx:149
+#: packages/admin/src/components/Settings.tsx:156
 #: packages/admin/src/components/SignupPage.tsx:220
 #: packages/admin/src/components/users/UserDetail.tsx:158
-#: packages/admin/src/router.tsx:3418
+#: packages/admin/src/router.tsx:3441
 msgid "Email"
 msgstr "メール"
 
@@ -6645,9 +6730,9 @@ msgstr "メール送信サービス"
 msgid "Email provider active"
 msgstr "メール送信サービスは有効です"
 
-#: packages/admin/src/components/Settings.tsx:144
+#: packages/admin/src/components/Settings.tsx:151
 #: packages/admin/src/components/settings/EmailSettings.tsx:181
-#: packages/admin/src/router.tsx:3417
+#: packages/admin/src/router.tsx:3440
 msgid "Email Settings"
 msgstr "メール設定"
 
@@ -6735,7 +6820,7 @@ msgstr "EmDashが既存コンテンツを確認しています。"
 msgid "EmDash never receives your PIN, password, or biometric information."
 msgstr "PIN、パスワード、生体認証情報がEmDashに送信されることはありません。"
 
-#: packages/admin/src/router.tsx:2670
+#: packages/admin/src/router.tsx:2679
 msgid "EmDash or this entry’s fields changed since you opened it."
 msgstr "開いた後に、EmDashまたはこのコンテンツのフィールドが変更されました。"
 
@@ -6949,7 +7034,7 @@ msgid "Enter a valid time"
 msgstr "有効な時刻を入力してください"
 
 #: packages/admin/src/components/block-field-notes.tsx:51
-#: packages/admin/src/components/ContentEditor.tsx:5277
+#: packages/admin/src/components/ContentEditor.tsx:5296
 msgid "Enter a valid URL (e.g. https://example.com)"
 msgstr "有効なURL（例：https://example.com）を入力"
 
@@ -6986,7 +7071,7 @@ msgstr "メールアドレスを入力"
 msgid "Enter name"
 msgstr "名前を入力"
 
-#: packages/admin/src/components/ContentEditor.tsx:4414
+#: packages/admin/src/components/ContentEditor.tsx:4433
 msgid "Enter plain text..."
 msgstr ""
 
@@ -6994,7 +7079,7 @@ msgstr ""
 msgid "Enter SMTP password"
 msgstr "SMTPパスワードを入力"
 
-#: packages/admin/src/components/ContentEditor.tsx:4195
+#: packages/admin/src/components/ContentEditor.tsx:4214
 msgid "Enter text..."
 msgstr ""
 
@@ -7039,6 +7124,10 @@ msgstr "このコンテンツを参照するコンテンツ"
 msgid "Entries this one links to"
 msgstr "このコンテンツの参照先"
 
+#: packages/admin/src/components/review/ReviewQueue.tsx:35
+msgid "Entries waiting for your approval. Open one to read it, then approve it or request changes."
+msgstr ""
+
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:124
 msgid "Entry"
 msgstr ""
@@ -7055,7 +7144,7 @@ msgstr "参照元のコンテンツ"
 #: packages/admin/src/components/MenuEditor.tsx:358
 #: packages/admin/src/components/SetupWizard.tsx:609
 #: packages/admin/src/components/TaxonomyManager.tsx:1127
-#: packages/admin/src/router.tsx:4367
+#: packages/admin/src/router.tsx:4392
 msgid "Error"
 msgstr "エラー"
 
@@ -7284,6 +7373,10 @@ msgstr "インポートの分析に失敗しました"
 msgid "Failed to analyze WordPress site"
 msgstr "WordPressサイトの分析に失敗しました"
 
+#: packages/admin/src/lib/api/review.ts:95
+msgid "Failed to approve"
+msgstr ""
+
 #: packages/admin/src/lib/api/transfer.ts:532
 msgid "Failed to approve request"
 msgstr "リクエストの承認に失敗しました"
@@ -7447,7 +7540,7 @@ msgid "Failed to create term translation"
 msgstr "分類項目の翻訳の作成に失敗しました"
 
 #: packages/admin/src/components/TaxonomySidebar.tsx:874
-#: packages/admin/src/router.tsx:2176
+#: packages/admin/src/router.tsx:2185
 msgid "Failed to create translation"
 msgstr "翻訳の作成に失敗しました"
 
@@ -7459,7 +7552,7 @@ msgstr "ウィジェットの作成に失敗しました"
 msgid "Failed to create widget area"
 msgstr "ウィジェットエリアの作成に失敗しました"
 
-#: packages/admin/src/router.tsx:866
+#: packages/admin/src/router.tsx:875
 msgid "Failed to delete"
 msgstr "削除に失敗しました"
 
@@ -7593,8 +7686,8 @@ msgstr "ウェルカム画面を閉じられませんでした"
 msgid "Failed to download a package file"
 msgstr "パッケージ内のファイルのダウンロードに失敗しました"
 
-#: packages/admin/src/router.tsx:797
-#: packages/admin/src/router.tsx:2199
+#: packages/admin/src/router.tsx:806
+#: packages/admin/src/router.tsx:2208
 msgid "Failed to duplicate"
 msgstr "複製に失敗しました"
 
@@ -7864,7 +7957,7 @@ msgstr "更新状況の取得に失敗しました"
 #: packages/admin/src/lib/api/current-user.ts:32
 #: packages/admin/src/lib/api/users.ts:91
 #: packages/admin/src/lib/api/users.ts:96
-#: packages/admin/src/router.tsx:3173
+#: packages/admin/src/router.tsx:3182
 msgid "Failed to fetch user"
 msgstr "ユーザーの取得に失敗しました"
 
@@ -7949,7 +8042,7 @@ msgstr "執筆者情報の項目一覧の取得に失敗しました"
 msgid "Failed to list files to upload"
 msgstr "アップロードするファイルの一覧の取得に失敗しました"
 
-#: packages/admin/src/router.tsx:587
+#: packages/admin/src/router.tsx:589
 msgid "Failed to load admin"
 msgstr "管理画面の読み込みに失敗しました"
 
@@ -7988,6 +8081,10 @@ msgstr ""
 #: packages/admin/src/components/settings/EmailSettings.tsx:204
 msgid "Failed to load email settings"
 msgstr "メール設定を読み込めませんでした"
+
+#: packages/admin/src/lib/api/review.ts:112
+msgid "Failed to load entries to review"
+msgstr ""
 
 #: packages/admin/src/lib/api/transfer.ts:336
 #: packages/admin/src/lib/api/transfer.ts:354
@@ -8063,6 +8160,10 @@ msgstr "プラグインの読み込みに失敗しました：{0}"
 msgid "Failed to load plugins. The registry aggregator may be unreachable."
 msgstr "プラグインを読み込めませんでした。レジストリアグリゲーターに接続できない可能性があります。"
 
+#: packages/admin/src/lib/api/review.ts:119
+msgid "Failed to load review settings"
+msgstr ""
+
 #: packages/admin/src/components/settings/SessionList.tsx:101
 #: packages/admin/src/lib/api/sessions.ts:27
 msgid "Failed to load sessions"
@@ -8091,6 +8192,10 @@ msgstr ""
 
 #: packages/admin/src/lib/api/publish-webhook.ts:41
 msgid "Failed to load the live site's answer"
+msgstr ""
+
+#: packages/admin/src/lib/api/review.ts:85
+msgid "Failed to load the review"
 msgstr ""
 
 #: packages/admin/src/lib/api/rollback.ts:54
@@ -8140,7 +8245,7 @@ msgid "Failed to open the site"
 msgstr ""
 
 #: packages/admin/src/lib/api/comments.ts:131
-#: packages/admin/src/router.tsx:3262
+#: packages/admin/src/router.tsx:3271
 msgid "Failed to perform bulk action"
 msgstr "一括操作に失敗しました"
 
@@ -8157,9 +8262,9 @@ msgstr "インポートの準備に失敗しました"
 msgid "Failed to probe URL"
 msgstr "URLの確認に失敗しました"
 
-#: packages/admin/src/router.tsx:822
-#: packages/admin/src/router.tsx:2034
-#: packages/admin/src/router.tsx:2409
+#: packages/admin/src/router.tsx:831
+#: packages/admin/src/router.tsx:2043
+#: packages/admin/src/router.tsx:2418
 msgid "Failed to publish"
 msgstr "公開に失敗しました"
 
@@ -8175,7 +8280,7 @@ msgstr "執筆者情報の項目の使用状況を取得できませんでした
 msgid "Failed to read the backup file"
 msgstr ""
 
-#: packages/admin/src/router.tsx:3875
+#: packages/admin/src/router.tsx:3898
 msgid "Failed to register {slug}"
 msgstr "{slug}の登録に失敗しました"
 
@@ -8242,12 +8347,16 @@ msgstr "メディアの画像の置き換えに失敗しました"
 msgid "Failed to reply"
 msgstr "返信できませんでした"
 
+#: packages/admin/src/lib/api/review.ts:107
+msgid "Failed to request changes"
+msgstr ""
+
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:1290
 #: packages/admin/src/lib/api/multisite.ts:275
 msgid "Failed to resend the invitation"
 msgstr ""
 
-#: packages/admin/src/router.tsx:771
+#: packages/admin/src/router.tsx:780
 msgid "Failed to restore"
 msgstr "復元に失敗しました"
 
@@ -8278,11 +8387,11 @@ msgstr "URLの書き換えに失敗しました"
 msgid "Failed to roll back"
 msgstr ""
 
-#: packages/admin/src/components/ContentEditor.tsx:3623
-#: packages/admin/src/components/ContentEditor.tsx:3875
-#: packages/admin/src/router.tsx:1019
-#: packages/admin/src/router.tsx:1852
-#: packages/admin/src/router.tsx:4069
+#: packages/admin/src/components/ContentEditor.tsx:3642
+#: packages/admin/src/components/ContentEditor.tsx:3894
+#: packages/admin/src/router.tsx:1028
+#: packages/admin/src/router.tsx:1861
+#: packages/admin/src/router.tsx:4092
 msgid "Failed to save"
 msgstr "保存に失敗しました"
 
@@ -8298,6 +8407,11 @@ msgstr "バックアップ設定を保存できませんでした"
 #: packages/admin/src/lib/api/email-settings.ts:90
 msgid "Failed to save email settings"
 msgstr "メール設定の保存に失敗しました"
+
+#: packages/admin/src/components/settings/ReviewSettings.tsx:76
+#: packages/admin/src/lib/api/review.ts:133
+msgid "Failed to save review settings"
+msgstr ""
 
 #: packages/admin/src/components/PluginSettings.tsx:75
 #: packages/admin/src/components/settings/GeneralSettings.tsx:101
@@ -8380,13 +8494,17 @@ msgstr "エクスポートの開始に失敗しました"
 msgid "Failed to start import"
 msgstr "インポートの開始に失敗しました"
 
+#: packages/admin/src/lib/api/review.ts:90
+msgid "Failed to submit for review"
+msgstr ""
+
 #: packages/admin/src/lib/api/marketplace.ts:390
 #: packages/admin/src/lib/api/registry.ts:1003
 msgid "Failed to uninstall plugin"
 msgstr "プラグインのアンインストールに失敗しました"
 
-#: packages/admin/src/router.tsx:2059
-#: packages/admin/src/router.tsx:2456
+#: packages/admin/src/router.tsx:2068
+#: packages/admin/src/router.tsx:2465
 msgid "Failed to unpublish"
 msgstr "非公開化に失敗しました"
 
@@ -8394,8 +8512,8 @@ msgstr "非公開化に失敗しました"
 msgid "Failed to unpublish content"
 msgstr "コンテンツの非公開化に失敗しました"
 
-#: packages/admin/src/router.tsx:2146
-#: packages/admin/src/router.tsx:2550
+#: packages/admin/src/router.tsx:2155
+#: packages/admin/src/router.tsx:2559
 msgid "Failed to unschedule"
 msgstr "公開予約の解除に失敗しました"
 
@@ -8403,7 +8521,7 @@ msgstr "公開予約の解除に失敗しました"
 msgid "Failed to unschedule content"
 msgstr "コンテンツの公開予約の解除に失敗しました"
 
-#: packages/admin/src/router.tsx:845
+#: packages/admin/src/router.tsx:854
 msgid "Failed to update"
 msgstr "更新に失敗しました"
 
@@ -8502,7 +8620,7 @@ msgstr "設定の更新に失敗しました"
 msgid "Failed to update site"
 msgstr ""
 
-#: packages/admin/src/router.tsx:3226
+#: packages/admin/src/router.tsx:3235
 msgid "Failed to update status"
 msgstr "ステータスの更新に失敗しました"
 
@@ -8743,7 +8861,7 @@ msgstr ""
 msgid "Find files in this site's storage that are not in the media library yet, and add them."
 msgstr ""
 
-#: packages/admin/src/router.tsx:1261
+#: packages/admin/src/router.tsx:1270
 msgid "Find it in this entry’s revisions."
 msgstr "このコンテンツの変更履歴で確認できます。"
 
@@ -8772,11 +8890,11 @@ msgstr "初回コメント投稿者のみ"
 msgid "Fix {field} in the {block} block to resume saving."
 msgstr "保存を再開するには、{block}ブロックの{field}を修正してください。"
 
-#: packages/admin/src/components/ContentEditor.tsx:2618
+#: packages/admin/src/components/ContentEditor.tsx:2619
 msgid "Fix invalid fields before changing the publication date"
 msgstr "公開日時を変更する前に、入力内容の誤りを直してください"
 
-#: packages/admin/src/components/ContentEditor.tsx:2541
+#: packages/admin/src/components/ContentEditor.tsx:2542
 msgid "Fix invalid fields before changing the schedule"
 msgstr "予約を変更する前に、入力内容の誤りを直してください"
 
@@ -8799,7 +8917,7 @@ msgid "Focal point. Use arrow keys to move it."
 msgstr "焦点位置。矢印キーで移動できます。"
 
 #: packages/admin/src/components/MediaPickerModal.tsx:1296
-#: packages/admin/src/router.tsx:3078
+#: packages/admin/src/router.tsx:3087
 msgid "Folder"
 msgstr "フォルダー"
 
@@ -8807,7 +8925,7 @@ msgstr "フォルダー"
 msgid "Folder deleted"
 msgstr "フォルダーを削除しました"
 
-#: packages/admin/src/router.tsx:2857
+#: packages/admin/src/router.tsx:2866
 msgid "Folder no longer exists"
 msgstr "フォルダーが見つかりません"
 
@@ -8926,13 +9044,13 @@ msgstr "ギャラリー"
 msgid "Gallery settings"
 msgstr "ギャラリー設定"
 
-#: packages/admin/src/components/Settings.tsx:63
-#: packages/admin/src/router.tsx:3473
+#: packages/admin/src/components/Settings.tsx:64
+#: packages/admin/src/router.tsx:3496
 msgid "General"
 msgstr "一般"
 
 #: packages/admin/src/components/settings/GeneralSettings.tsx:311
-#: packages/admin/src/router.tsx:3472
+#: packages/admin/src/router.tsx:3495
 msgid "General Settings"
 msgstr "一般設定"
 
@@ -8968,7 +9086,7 @@ msgstr "後で識別しやすいように、このパスキーに名前を付け
 msgid "Go"
 msgstr "Go"
 
-#: packages/admin/src/components/ContentEditor.tsx:2528
+#: packages/admin/src/components/ContentEditor.tsx:2529
 msgid "Go back to editing first."
 msgstr "先に編集画面に戻ってください。"
 
@@ -8985,7 +9103,7 @@ msgid "Go to block"
 msgstr "ブロックへ移動"
 
 #: packages/admin/src/components/WordPressImport.tsx:2527
-#: packages/admin/src/router.tsx:4387
+#: packages/admin/src/router.tsx:4412
 msgid "Go to Dashboard"
 msgstr "ダッシュボードへ"
 
@@ -9160,8 +9278,8 @@ msgstr "検索エンジンに非公開"
 msgid "Hidden from search engines until you go live"
 msgstr "サイトを公開するまで検索エンジンに非公開"
 
-#: packages/admin/src/components/ContentEditor.tsx:3138
-#: packages/admin/src/components/ContentEditor.tsx:3139
+#: packages/admin/src/components/ContentEditor.tsx:3147
+#: packages/admin/src/components/ContentEditor.tsx:3148
 msgid "Hide comments"
 msgstr "コメントを非表示"
 
@@ -9221,7 +9339,7 @@ msgstr "アクセス数"
 msgid "Hold an entry while someone is editing it, and refuse other writers"
 msgstr "編集中のコンテンツをロックし、ほかのユーザーによる書き込みを防ぎます"
 
-#: packages/admin/src/components/ContentEditor.tsx:4647
+#: packages/admin/src/components/ContentEditor.tsx:4666
 msgid "Holds an entry ID. Set a target collection under Content Types to pick entries instead."
 msgstr "コンテンツのIDを保存します。一覧から選べるようにするには、「コンテンツタイプ」で参照先を設定してください。"
 
@@ -9489,7 +9607,7 @@ msgstr "Implicit TLS（ポート465）"
 #: packages/admin/src/components/AdminCommandPalette.tsx:240
 #: packages/admin/src/components/MediaLibrary.tsx:862
 #: packages/admin/src/components/settings/transfer/ImportSection.tsx:210
-#: packages/admin/src/components/Sidebar.tsx:651
+#: packages/admin/src/components/Sidebar.tsx:664
 #: packages/admin/src/components/WordPressImport.tsx:793
 msgid "Import"
 msgstr "インポート"
@@ -9551,7 +9669,7 @@ msgid "Import from storage"
 msgstr ""
 
 #: packages/admin/src/components/WordPressImport.tsx:746
-#: packages/admin/src/router.tsx:3648
+#: packages/admin/src/router.tsx:3671
 msgid "Import from WordPress"
 msgstr "WordPressからインポート"
 
@@ -9648,6 +9766,10 @@ msgstr ""
 
 #: packages/admin/src/components/settings/RestoreBackupSection.tsx:38
 msgid "In \"{collection}\", an entry on the site and one in the backup both use the slug \"{detail}\"."
+msgstr ""
+
+#: packages/admin/src/components/review/EntryReviewBar.tsx:94
+msgid "In review"
 msgstr ""
 
 #: packages/admin/src/components/MediaUsedIn.tsx:355
@@ -9860,7 +9982,7 @@ msgstr "無効なハンドル"
 msgid "Invalid invite link"
 msgstr "無効な招待リンク"
 
-#: packages/admin/src/components/ContentEditor.tsx:5418
+#: packages/admin/src/components/ContentEditor.tsx:5437
 #: packages/admin/src/components/JsonShapeField.tsx:132
 msgid "Invalid JSON"
 msgstr "無効なJSON"
@@ -9948,7 +10070,7 @@ msgstr "隔離されたフレーム"
 msgid "It can once someone who may edit the entry saves it."
 msgstr "このコンテンツの編集権限があるユーザーが保存すると、コメントできるようになります。"
 
-#: packages/admin/src/components/ContentEditor.tsx:3242
+#: packages/admin/src/components/ContentEditor.tsx:3261
 msgid "It has formatting this editor can’t keep."
 msgstr "このエディターでは保持できない書式が含まれています。"
 
@@ -9964,7 +10086,7 @@ msgstr ""
 msgid "It was started somewhere else, so its plan can no longer be changed. Its progress will appear here."
 msgstr "別の場所から開始されたため、計画は変更できなくなりました。進捗はここに表示されます。"
 
-#: packages/admin/src/router.tsx:2691
+#: packages/admin/src/router.tsx:2700
 msgid "It’s shown read-only. An entry in Trash can be restored from there."
 msgstr "閲覧のみで表示しています。ゴミ箱にあるコンテンツは、ゴミ箱から復元できます。"
 
@@ -10056,7 +10178,7 @@ msgstr "このコンテンツの共同編集に参加中"
 msgid "Joining..."
 msgstr "参加中…"
 
-#: packages/admin/src/components/ContentEditor.tsx:3609
+#: packages/admin/src/components/ContentEditor.tsx:3628
 #: packages/admin/src/components/SaveButton.tsx:54
 msgid "Joining…"
 msgstr "参加中…"
@@ -10162,7 +10284,7 @@ msgstr "ラベル（単数形）"
 
 #: packages/admin/src/components/Dashboard.tsx:442
 #: packages/admin/src/components/settings/LandingPageSetting.tsx:51
-#: packages/admin/src/components/Sidebar.tsx:499
+#: packages/admin/src/components/Sidebar.tsx:512
 msgid "Landing page"
 msgstr ""
 
@@ -10176,8 +10298,8 @@ msgstr "横長"
 
 #: packages/admin/src/components/auth/SignInLayout.tsx:23
 #: packages/admin/src/components/editor/CodeBlockNode.tsx:286
-#: packages/admin/src/components/Settings.tsx:189
-#: packages/admin/src/components/Settings.tsx:203
+#: packages/admin/src/components/Settings.tsx:196
+#: packages/admin/src/components/Settings.tsx:210
 msgid "Language"
 msgstr "言語"
 
@@ -10293,6 +10415,10 @@ msgstr "保存せずに移動しますか？"
 #: packages/admin/src/components/PortableTextEditor.tsx:4403
 msgid "Left"
 msgstr "左"
+
+#: packages/admin/src/components/settings/ReviewSettings.tsx:165
+msgid "Let people approve their own work"
+msgstr ""
 
 #: packages/admin/src/components/MediaLibrary.tsx:358
 #: packages/admin/src/components/MediaLibrary.tsx:483
@@ -10497,8 +10623,8 @@ msgid "Load preview"
 msgstr "プレビューを読み込む"
 
 #: packages/admin/src/components/calendar/CalendarToolbar.tsx:113
-#: packages/admin/src/components/ContentEditor.tsx:3292
-#: packages/admin/src/router.tsx:4342
+#: packages/admin/src/components/ContentEditor.tsx:3311
+#: packages/admin/src/router.tsx:4367
 msgid "Loading"
 msgstr "読み込み中"
 
@@ -10527,8 +10653,8 @@ msgstr "コンテンツタイプを読み込み中…"
 msgid "Loading comments..."
 msgstr "コメントを読み込み中…"
 
-#: packages/admin/src/router.tsx:4344
-#: packages/admin/src/router.tsx:4356
+#: packages/admin/src/router.tsx:4369
+#: packages/admin/src/router.tsx:4381
 msgid "Loading configuration..."
 msgstr "設定を読み込み中…"
 
@@ -10594,7 +10720,7 @@ msgstr ""
 msgid "Loading redirects..."
 msgstr "リダイレクトを読み込み中…"
 
-#: packages/admin/src/components/ContentEditor.tsx:5095
+#: packages/admin/src/components/ContentEditor.tsx:5114
 msgid "Loading references..."
 msgstr "参照を読み込み中…"
 
@@ -10610,6 +10736,7 @@ msgstr "セクションを読み込み中…"
 
 #: packages/admin/src/components/PluginSettings.tsx:121
 #: packages/admin/src/components/settings/GeneralSettings.tsx:322
+#: packages/admin/src/components/settings/ReviewSettings.tsx:95
 #: packages/admin/src/components/settings/SeoSettings.tsx:139
 #: packages/admin/src/components/settings/SocialSettings.tsx:100
 #: packages/admin/src/components/settings/UploadSettings.tsx:124
@@ -10663,6 +10790,7 @@ msgstr "ウィジェットを読み込み中…"
 #: packages/admin/src/components/PortableTextEditor.tsx:1971
 #: packages/admin/src/components/Redirects.tsx:867
 #: packages/admin/src/components/RegistryBrowse.tsx:179
+#: packages/admin/src/components/review/ReviewQueue.tsx:41
 #: packages/admin/src/components/revisions/RevisionRollbackDialog.tsx:138
 #: packages/admin/src/components/SandboxedPluginPage.tsx:110
 #: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:230
@@ -10731,7 +10859,7 @@ msgstr "アスペクト比を固定"
 msgid "Locked because this field has stored values. Delete the values (or the field) to change this."
 msgstr "保存済みの値があるため、このフィールドはロックされています。変更するには、値またはフィールドを削除してください。"
 
-#: packages/admin/src/router.tsx:498
+#: packages/admin/src/router.tsx:500
 msgid "Log in"
 msgstr "ログイン"
 
@@ -10790,7 +10918,7 @@ msgid "Make primary"
 msgstr ""
 
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:292
-#: packages/admin/src/components/Sidebar.tsx:468
+#: packages/admin/src/components/Sidebar.tsx:471
 msgid "Manage"
 msgstr "管理"
 
@@ -10832,7 +10960,7 @@ msgstr "コンテンツに執筆者として表示する個人やチームを管
 msgid "Manage URL redirects and view 404 errors."
 msgstr "URLリダイレクトの管理と404エラーの確認"
 
-#: packages/admin/src/components/Settings.tsx:108
+#: packages/admin/src/components/Settings.tsx:115
 #: packages/admin/src/components/settings/SecuritySettings.tsx:95
 msgid "Manage your passkeys and authentication"
 msgstr "パスキーと認証の管理"
@@ -10884,11 +11012,11 @@ msgstr "Markdown"
 msgid "Marketplace"
 msgstr "マーケットプレイス"
 
-#: packages/admin/src/router.tsx:3636
+#: packages/admin/src/router.tsx:3659
 msgid "Marketplace browsing is no longer available."
 msgstr "マーケットプレイスの閲覧は終了しました。"
 
-#: packages/admin/src/router.tsx:3609
+#: packages/admin/src/router.tsx:3632
 msgid "Marketplace browsing is no longer available. Manage installed plugins from Plugins."
 msgstr "マーケットプレイスの閲覧は終了しました。インストール済みのプラグインは「プラグイン」で管理できます。"
 
@@ -10938,14 +11066,14 @@ msgstr "MDX"
 
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:182
 #: packages/admin/src/components/PortableTextEditor.tsx:508
-#: packages/admin/src/components/Settings.tsx:82
+#: packages/admin/src/components/Settings.tsx:89
 #: packages/admin/src/components/settings/transfer/labels.ts:17
 #: packages/admin/src/components/settings/transfer/labels.ts:84
-#: packages/admin/src/components/Sidebar.tsx:525
+#: packages/admin/src/components/Sidebar.tsx:538
 #: packages/admin/src/components/WordPressImport.tsx:807
 #: packages/admin/src/components/WordPressImport.tsx:1214
 #: packages/admin/src/components/WordPressImport.tsx:1407
-#: packages/admin/src/router.tsx:2815
+#: packages/admin/src/router.tsx:2824
 msgid "Media"
 msgstr "メディア"
 
@@ -11019,13 +11147,13 @@ msgstr "メディアの検索結果"
 msgid "Media storage"
 msgstr ""
 
-#: packages/admin/src/router.tsx:3330
+#: packages/admin/src/router.tsx:3339
 msgid "Media Usage"
 msgstr "メディアの使用状況"
 
-#: packages/admin/src/components/Settings.tsx:87
+#: packages/admin/src/components/Settings.tsx:94
 #: packages/admin/src/components/settings/MediaUsageSettings.tsx:299
-#: packages/admin/src/router.tsx:3331
+#: packages/admin/src/router.tsx:3340
 msgid "Media usage tracking"
 msgstr "メディアの使用状況"
 
@@ -11118,9 +11246,9 @@ msgstr "メニューの名前を変更しました"
 #: packages/admin/src/components/AdminCommandPalette.tsx:174
 #: packages/admin/src/components/MenuList.tsx:159
 #: packages/admin/src/components/settings/transfer/labels.ts:28
-#: packages/admin/src/components/Sidebar.tsx:546
+#: packages/admin/src/components/Sidebar.tsx:559
 #: packages/admin/src/components/WordPressImport.tsx:1218
-#: packages/admin/src/router.tsx:3656
+#: packages/admin/src/router.tsx:3679
 msgid "Menus"
 msgstr "メニュー"
 
@@ -11284,7 +11412,7 @@ msgstr "「{title}」をゴミ箱に移動しますか？後で復元できま�
 
 #. placeholder {0}: blockType.label
 #. placeholder {0}: referenceRowLabel(row)
-#: packages/admin/src/components/ContentEditor.tsx:5062
+#: packages/admin/src/components/ContentEditor.tsx:5081
 #: packages/admin/src/components/FieldEditor.tsx:1531
 msgid "Move {0} down"
 msgstr "{0}を下へ移動"
@@ -11301,7 +11429,7 @@ msgstr "{0}を後ろへ移動"
 
 #. placeholder {0}: blockType.label
 #. placeholder {0}: referenceRowLabel(row)
-#: packages/admin/src/components/ContentEditor.tsx:5051
+#: packages/admin/src/components/ContentEditor.tsx:5070
 #: packages/admin/src/components/FieldEditor.tsx:1512
 msgid "Move {0} up"
 msgstr "{0}を上へ移動"
@@ -11326,7 +11454,7 @@ msgstr ""
 msgid "Move the focal point to choose what stays visible in cropped images."
 msgstr "焦点を動かして、切り抜かれたときに残す部分を選んでください。"
 
-#: packages/admin/src/components/Settings.tsx:166
+#: packages/admin/src/components/Settings.tsx:173
 msgid "Move this site to another EmDash installation, or import a site package"
 msgstr "このサイトを別のEmDash環境に移行するか、サイトパッケージをインポートします"
 
@@ -11387,11 +11515,11 @@ msgstr "{moved}を全{total}件中{position}番目に移動しました"
 msgid "Moved {name} to position {position} of {total}"
 msgstr "{name}を全{total}件中{position}番目に移動しました"
 
-#: packages/admin/src/router.tsx:842
+#: packages/admin/src/router.tsx:851
 msgid "Moved {total} items to draft"
 msgstr "{total}件を下書きに移動しました"
 
-#: packages/admin/src/router.tsx:863
+#: packages/admin/src/router.tsx:872
 msgid "Moved {total} items to trash"
 msgstr "{total}件をゴミ箱に移動しました"
 
@@ -11525,9 +11653,17 @@ msgstr ""
 msgid "Name the field and choose what it accepts."
 msgstr "フィールドに名前を付け、入力できる内容を選択します。"
 
+#: packages/admin/src/components/settings/ReviewSettings.tsx:201
+msgid "Name the reviewers of a collection to let only them approve its entries. Leave a collection empty to use the roles above."
+msgstr ""
+
 #: packages/admin/src/components/Sections.tsx:246
 msgid "Name your section, then add its content in the editor."
 msgstr "セクションに名前を付けてから、エディターで内容を追加してください。"
+
+#: packages/admin/src/components/settings/ReviewSettings.tsx:200
+msgid "Named reviewers"
+msgstr ""
 
 #: packages/admin/src/components/TaxonomySidebar.tsx:624
 msgid "Navigate"
@@ -11554,6 +11690,12 @@ msgstr "ナビゲーションをリセットしました"
 msgid "Needs attention"
 msgstr "対応が必要"
 
+#: packages/admin/src/components/review/ReviewQueue.tsx:33
+#: packages/admin/src/components/Sidebar.tsx:499
+#: packages/admin/src/router.tsx:637
+msgid "Needs my review"
+msgstr ""
+
 #: packages/admin/src/components/users/UserDetail.tsx:240
 #: packages/admin/src/components/users/UserList.tsx:192
 msgid "Never"
@@ -11563,7 +11705,7 @@ msgstr "ログイン履歴なし"
 msgid "Never signed in"
 msgstr ""
 
-#: packages/admin/src/router.tsx:2171
+#: packages/admin/src/router.tsx:2180
 msgid "new"
 msgstr "新規"
 
@@ -11571,8 +11713,8 @@ msgstr "新規"
 msgid "NEW"
 msgstr "新規"
 
-#: packages/admin/src/components/ContentEditor.tsx:2640
-#: packages/admin/src/components/ContentEditor.tsx:2645
+#: packages/admin/src/components/ContentEditor.tsx:2641
+#: packages/admin/src/components/ContentEditor.tsx:2646
 msgid "New {itemLabel}"
 msgstr "新しい{itemLabel}"
 
@@ -11594,11 +11736,11 @@ msgstr "新しい執筆者情報の項目"
 msgid "New collection"
 msgstr "新しいコンテンツタイプ"
 
-#: packages/admin/src/router.tsx:971
+#: packages/admin/src/router.tsx:980
 msgid "New content"
 msgstr "新しいコンテンツ"
 
-#: packages/admin/src/router.tsx:3918
+#: packages/admin/src/router.tsx:3941
 msgid "New content type"
 msgstr "新しいコンテンツタイプ"
 
@@ -11818,6 +11960,10 @@ msgstr ""
 #: packages/admin/src/components/Dashboard.tsx:697
 msgid "No collections configured"
 msgstr "コンテンツタイプが設定されていません"
+
+#: packages/admin/src/components/settings/ReviewSettings.tsx:205
+msgid "No collections yet."
+msgstr ""
 
 #: packages/admin/src/components/comments/CommentInbox.tsx:627
 msgid "No comments awaiting moderation."
@@ -12119,7 +12265,7 @@ msgstr "条件に一致するリダイレクトはありません"
 msgid "No redirects yet"
 msgstr "リダイレクトはまだありません"
 
-#: packages/admin/src/components/ContentEditor.tsx:5005
+#: packages/admin/src/components/ContentEditor.tsx:5024
 msgid "No references selected."
 msgstr "参照が選択されていません。"
 
@@ -12147,7 +12293,7 @@ msgid "No results for \"{debouncedQuery}\". Try a different search term."
 msgstr "「{debouncedQuery}」の結果はありません。別の検索キーワードをお試しください。"
 
 #: packages/admin/src/components/AdminCommandPalette.tsx:490
-#: packages/admin/src/components/Settings.tsx:213
+#: packages/admin/src/components/Settings.tsx:220
 msgid "No results found"
 msgstr "結果が見つかりませんでした"
 
@@ -12250,6 +12396,10 @@ msgstr "なし"
 msgid "None (top level)"
 msgstr "なし（最上位）"
 
+#: packages/admin/src/components/settings/ReviewSettings.tsx:126
+msgid "None: publish without review"
+msgstr ""
+
 #: packages/admin/src/components/settings/EmailSettings.tsx:301
 msgid "noreply@example.com"
 msgstr "noreply@example.com"
@@ -12280,13 +12430,13 @@ msgstr "一致なし"
 msgid "Not recorded in this version"
 msgstr "この版には記録されていません"
 
-#: packages/admin/src/components/ContentEditor.tsx:3613
+#: packages/admin/src/components/ContentEditor.tsx:3632
 #: packages/admin/src/components/SaveButton.tsx:56
 #: packages/admin/src/components/SaveButton.tsx:57
 msgid "Not saved"
 msgstr "未保存"
 
-#: packages/admin/src/components/ContentEditor.tsx:3625
+#: packages/admin/src/components/ContentEditor.tsx:3644
 msgid "Not saved yet"
 msgstr "まだ保存されていません"
 
@@ -12315,6 +12465,10 @@ msgstr ""
 
 #: packages/admin/src/components/Dashboard.tsx:801
 msgid "Nothing is due to publish in the next two months"
+msgstr ""
+
+#: packages/admin/src/components/review/ReviewQueue.tsx:57
+msgid "Nothing is waiting for your review."
 msgstr ""
 
 #: packages/admin/src/components/calendar/CalendarMonth.tsx:547
@@ -12375,7 +12529,7 @@ msgstr "OAuth接続の承認にはHTTPSが必要です。認証情報を手動�
 msgid "Off"
 msgstr "無効"
 
-#: packages/admin/src/components/ContentEditor.tsx:3611
+#: packages/admin/src/components/ContentEditor.tsx:3630
 #: packages/admin/src/components/SaveButton.tsx:55
 msgid "Offline"
 msgstr "オフライン"
@@ -12477,7 +12631,7 @@ msgid "Open"
 msgstr "開く"
 
 #. placeholder {0}: referenceRowLabel(row)
-#: packages/admin/src/components/ContentEditor.tsx:5040
+#: packages/admin/src/components/ContentEditor.tsx:5059
 msgid "Open {0} in a new tab"
 msgstr "{0}を新しいタブで開く"
 
@@ -12638,7 +12792,7 @@ msgstr "順序を指定してページを構成するブロック"
 
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:280
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:143
-#: packages/admin/src/router.tsx:3749
+#: packages/admin/src/router.tsx:3772
 msgid "Organization"
 msgstr ""
 
@@ -12654,8 +12808,8 @@ msgstr ""
 #: packages/admin/src/components/multisite/OrganizationsPage.tsx:56
 #: packages/admin/src/components/multisite/PeoplePage.tsx:114
 #: packages/admin/src/components/multisite/SiteSwitcher.tsx:58
-#: packages/admin/src/components/Sidebar.tsx:619
-#: packages/admin/src/router.tsx:3705
+#: packages/admin/src/components/Sidebar.tsx:632
+#: packages/admin/src/router.tsx:3728
 msgid "Organizations"
 msgstr ""
 
@@ -12746,11 +12900,11 @@ msgstr "パッケージのダイジェスト"
 msgid "Package downloaded"
 msgstr "パッケージをダウンロードしました"
 
-#: packages/admin/src/router.tsx:4247
+#: packages/admin/src/router.tsx:4270
 msgid "Page not found"
 msgstr "ページが見つかりません"
 
-#: packages/admin/src/router.tsx:4382
+#: packages/admin/src/router.tsx:4407
 msgid "Page Not Found"
 msgstr "ページが見つかりません"
 
@@ -12962,8 +13116,8 @@ msgid "Pending invitations"
 msgstr ""
 
 #: packages/admin/src/components/multisite/PeoplePage.tsx:48
-#: packages/admin/src/components/Sidebar.tsx:625
-#: packages/admin/src/router.tsx:3738
+#: packages/admin/src/components/Sidebar.tsx:638
+#: packages/admin/src/router.tsx:3761
 msgid "People"
 msgstr ""
 
@@ -12988,6 +13142,10 @@ msgstr "この投稿に表示される執筆者です。"
 msgid "People to mention"
 msgstr "メンションするユーザー"
 
+#: packages/admin/src/components/settings/ReviewSettings.tsx:178
+msgid "People with these roles can approve entries in any collection that doesn't name its own reviewers."
+msgstr ""
+
 #: packages/admin/src/components/ListPaginationFooter.tsx:128
 msgid "Per page"
 msgstr "1ページあたり"
@@ -13005,7 +13163,7 @@ msgstr "「{title}」を完全に削除しますか？この操作は取り消�
 msgid "Permissions"
 msgstr "権限"
 
-#: packages/admin/src/components/Settings.tsx:172
+#: packages/admin/src/components/Settings.tsx:179
 msgid "Personal"
 msgstr "個人設定"
 
@@ -13075,7 +13233,7 @@ msgid "Please enter a valid URL"
 msgstr "有効なURLを入力してください"
 
 #: packages/admin/src/components/WordPressImport.tsx:1251
-#: packages/admin/src/router.tsx:4219
+#: packages/admin/src/router.tsx:4242
 msgid "Plugin"
 msgstr "プラグイン"
 
@@ -13113,8 +13271,8 @@ msgid "Plugin details"
 msgstr "プラグインの詳細"
 
 #: packages/admin/src/components/RegistryPluginDetail.tsx:466
-#: packages/admin/src/router.tsx:3578
-#: packages/admin/src/router.tsx:3586
+#: packages/admin/src/router.tsx:3601
+#: packages/admin/src/router.tsx:3609
 msgid "Plugin Details"
 msgstr "プラグインの詳細"
 
@@ -13139,7 +13297,7 @@ msgstr "プラグインエラー（{0}）"
 msgid "Plugin installation requires explicit consent"
 msgstr "プラグインのインストールには明示的な同意が必要です"
 
-#: packages/admin/src/router.tsx:3570
+#: packages/admin/src/router.tsx:3593
 msgid "Plugin Marketplace"
 msgstr "プラグインマーケットプレイス"
 
@@ -13179,7 +13337,7 @@ msgid "Plugin Permissions"
 msgstr "プラグインの権限"
 
 #: packages/admin/src/components/RegistryBrowse.tsx:104
-#: packages/admin/src/router.tsx:3527
+#: packages/admin/src/router.tsx:3550
 msgid "Plugin Registry"
 msgstr "プラグインレジストリ"
 
@@ -13188,8 +13346,8 @@ msgstr "プラグインレジストリ"
 msgid "Plugin registry configuration error"
 msgstr "プラグインレジストリの設定エラー"
 
-#: packages/admin/src/router.tsx:3563
-#: packages/admin/src/router.tsx:3600
+#: packages/admin/src/router.tsx:3586
+#: packages/admin/src/router.tsx:3623
 msgid "Plugin registry is not configured."
 msgstr "プラグインレジストリが設定されていません。"
 
@@ -13199,7 +13357,7 @@ msgid "Plugin responded with {0}: {text}"
 msgstr "プラグインから{0}が返されました：{text}"
 
 #: packages/admin/src/components/PluginSettings.tsx:39
-#: packages/admin/src/router.tsx:4204
+#: packages/admin/src/router.tsx:4227
 msgid "Plugin Settings"
 msgstr "プラグイン設定"
 
@@ -13230,9 +13388,9 @@ msgstr "プラグインウィジェットエラー"
 #: packages/admin/src/components/PluginManager.tsx:186
 #: packages/admin/src/components/PluginManager.tsx:195
 #: packages/admin/src/components/PluginManager.tsx:205
-#: packages/admin/src/components/Sidebar.tsx:470
-#: packages/admin/src/components/Sidebar.tsx:633
-#: packages/admin/src/router.tsx:3512
+#: packages/admin/src/components/Sidebar.tsx:473
+#: packages/admin/src/components/Sidebar.tsx:646
+#: packages/admin/src/router.tsx:3535
 msgid "Plugins"
 msgstr "プラグイン"
 
@@ -13357,7 +13515,7 @@ msgstr "{0}のプレビュー"
 msgid "Preview of this entry"
 msgstr ""
 
-#: packages/admin/src/router.tsx:1493
+#: packages/admin/src/router.tsx:1502
 msgid "Preview opens once your edits are saved"
 msgstr "編集内容が保存されるとプレビューが開きます"
 
@@ -13506,9 +13664,10 @@ msgstr "公開済み"
 #: packages/admin/src/components/ContentTypeEditor.tsx:666
 #: packages/admin/src/components/Dashboard.tsx:722
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:33
+#: packages/admin/src/components/review/EntryReviewBar.tsx:100
 #: packages/admin/src/components/revisions/RevisionList.tsx:271
 #: packages/admin/src/components/revisions/RevisionViewBar.tsx:177
-#: packages/admin/src/router.tsx:2029
+#: packages/admin/src/router.tsx:2038
 msgid "Published"
 msgstr "公開済み"
 
@@ -13521,7 +13680,7 @@ msgstr "公開日時：{0}"
 msgid "Published {liveSince}"
 msgstr "公開日時：{liveSince}"
 
-#: packages/admin/src/router.tsx:819
+#: packages/admin/src/router.tsx:828
 msgid "Published {total} items"
 msgstr "{total}件を公開しました"
 
@@ -13674,7 +13833,7 @@ msgid "Read your taxonomies and terms"
 msgstr "分類グループと分類項目を読み取る"
 
 #: packages/admin/src/components/EntryLockNotice.tsx:96
-#: packages/admin/src/router.tsx:2653
+#: packages/admin/src/router.tsx:2662
 msgid "Read-only"
 msgstr "閲覧のみ"
 
@@ -13705,6 +13864,10 @@ msgstr "準備完了"
 #: packages/admin/src/components/ContentSettingsPanel.tsx:218
 msgid "Ready to publish now or schedule for later"
 msgstr "今すぐ公開するか、予約公開できます"
+
+#: packages/admin/src/components/review/EntryReviewBar.tsx:213
+msgid "Ready to publish."
+msgstr ""
 
 #: packages/admin/src/components/settings/transfer/labels.ts:64
 msgid "Rebuilding search and caches"
@@ -13768,8 +13931,8 @@ msgstr "ログインにリダイレクト中…"
 #: packages/admin/src/components/Redirects.tsx:747
 #: packages/admin/src/components/settings/transfer/labels.ts:33
 #: packages/admin/src/components/settings/transfer/labels.ts:90
-#: packages/admin/src/components/Sidebar.tsx:553
-#: packages/admin/src/router.tsx:3698
+#: packages/admin/src/components/Sidebar.tsx:566
+#: packages/admin/src/router.tsx:3721
 msgid "Redirects"
 msgstr "リダイレクト"
 
@@ -13839,8 +14002,8 @@ msgstr "登録がキャンセルされたかタイムアウトしました。も
 
 #: packages/admin/src/components/PluginManager.tsx:223
 #: packages/admin/src/components/PluginManager.tsx:477
-#: packages/admin/src/components/Sidebar.tsx:642
-#: packages/admin/src/router.tsx:3527
+#: packages/admin/src/components/Sidebar.tsx:655
+#: packages/admin/src/router.tsx:3550
 msgid "Registry"
 msgstr "レジストリ"
 
@@ -13849,7 +14012,7 @@ msgstr "レジストリ"
 #: packages/admin/src/components/RelationsPanel.tsx:65
 #: packages/admin/src/components/settings/transfer/labels.ts:14
 #: packages/admin/src/components/settings/transfer/labels.ts:77
-#: packages/admin/src/router.tsx:3954
+#: packages/admin/src/router.tsx:3977
 msgid "Relations"
 msgstr "関連付け"
 
@@ -13873,7 +14036,7 @@ msgid "Release notes"
 msgstr "リリースノート"
 
 #: packages/admin/src/components/co-editing/SyncStatus.tsx:109
-#: packages/admin/src/router.tsx:2678
+#: packages/admin/src/router.tsx:2687
 msgid "Reload"
 msgstr "再読み込み"
 
@@ -13894,7 +14057,7 @@ msgstr ""
 msgid "Reloading preview"
 msgstr ""
 
-#: packages/admin/src/router.tsx:2669
+#: packages/admin/src/router.tsx:2678
 msgid "Reloading the admin"
 msgstr "管理画面を再読み込みしています"
 
@@ -13908,8 +14071,8 @@ msgid "visualEditing.removeImage"
 msgstr "削除"
 
 #: packages/admin/src/components/BlockKitMediaPickerField.tsx:109
-#: packages/admin/src/components/ContentEditor.tsx:5611
-#: packages/admin/src/components/ContentEditor.tsx:5677
+#: packages/admin/src/components/ContentEditor.tsx:5630
+#: packages/admin/src/components/ContentEditor.tsx:5696
 #: packages/admin/src/components/editor/GalleryDetailPanel.tsx:473
 #: packages/admin/src/components/editor/ImageDetailPanel.tsx:359
 #: packages/admin/src/components/editor/ImageDetailPanel.tsx:823
@@ -13933,7 +14096,7 @@ msgstr "削除"
 #. placeholder {0}: job.file.name
 #. placeholder {0}: option.term.label
 #. placeholder {0}: passkey.name
-#: packages/admin/src/components/ContentEditor.tsx:5075
+#: packages/admin/src/components/ContentEditor.tsx:5094
 #: packages/admin/src/components/media/MediaBrowserItems.tsx:245
 #: packages/admin/src/components/MediaUploadDialog.tsx:224
 #: packages/admin/src/components/settings/PasskeyItem.tsx:161
@@ -13955,8 +14118,8 @@ msgid "Remove {hostname}"
 msgstr ""
 
 #: packages/admin/src/components/BlockKitMediaPickerField.tsx:107
-#: packages/admin/src/components/ContentEditor.tsx:5609
-#: packages/admin/src/components/ContentEditor.tsx:5675
+#: packages/admin/src/components/ContentEditor.tsx:5628
+#: packages/admin/src/components/ContentEditor.tsx:5694
 #: packages/admin/src/components/ImageFieldRenderer.tsx:833
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:729
 #: packages/admin/src/components/SeoImageField.tsx:206
@@ -14203,9 +14366,9 @@ msgstr "置き換え"
 
 #: packages/admin/src/components/BlockKitMediaPickerField.tsx:99
 #: packages/admin/src/components/BlockKitMediaPickerField.tsx:198
-#: packages/admin/src/components/ContentEditor.tsx:5566
-#: packages/admin/src/components/ContentEditor.tsx:5601
-#: packages/admin/src/components/ContentEditor.tsx:5667
+#: packages/admin/src/components/ContentEditor.tsx:5585
+#: packages/admin/src/components/ContentEditor.tsx:5620
+#: packages/admin/src/components/ContentEditor.tsx:5686
 #: packages/admin/src/components/editor/GalleryDetailPanel.tsx:449
 #: packages/admin/src/components/editor/GalleryDetailPanel.tsx:506
 #: packages/admin/src/components/editor/ImageDetailPanel.tsx:299
@@ -14227,7 +14390,7 @@ msgstr "置き換え"
 
 #: packages/admin/src/components/BlockKitMediaPickerField.tsx:97
 #: packages/admin/src/components/BlockKitMediaPickerField.tsx:197
-#: packages/admin/src/components/ContentEditor.tsx:5565
+#: packages/admin/src/components/ContentEditor.tsx:5584
 #: packages/admin/src/components/ImageFieldRenderer.tsx:733
 #: packages/admin/src/components/ImageFieldRenderer.tsx:796
 #: packages/admin/src/components/SeoImageField.tsx:191
@@ -14265,7 +14428,7 @@ msgstr "元の画像を置き換えますか？"
 msgid "Replace original is available with the Original aspect ratio."
 msgstr "元の画像の置き換えは、アスペクト比が「元の比率」のときだけ使えます。"
 
-#: packages/admin/src/components/ContentEditor.tsx:5110
+#: packages/admin/src/components/ContentEditor.tsx:5129
 msgid "Replace reference"
 msgstr "参照を置き換え"
 
@@ -14331,6 +14494,11 @@ msgstr "リポジトリ"
 #: packages/admin/src/components/SignupPage.tsx:299
 msgid "Request a new link"
 msgstr "新しいリンクをリクエスト"
+
+#: packages/admin/src/components/review/EntryReviewBar.tsx:259
+#: packages/admin/src/components/review/EntryReviewBar.tsx:275
+msgid "Request changes"
+msgstr ""
 
 #: packages/admin/src/lib/api/client.ts:390
 msgid "Request failed"
@@ -14442,7 +14610,7 @@ msgstr "左上の角で切り抜き範囲を調整します。矢印キーで調
 msgid "Resize crop from top-right corner. Use the Arrow keys to resize."
 msgstr "右上の角で切り抜き範囲を調整します。矢印キーで調整できます。"
 
-#: packages/admin/src/components/ContentEditor.tsx:3703
+#: packages/admin/src/components/ContentEditor.tsx:3722
 msgid "Resize settings panel"
 msgstr "設定パネルのサイズを変更"
 
@@ -14543,6 +14711,10 @@ msgstr ""
 msgid "Restoring…"
 msgstr "復元中…"
 
+#: packages/admin/src/components/review/EntryReviewBar.tsx:309
+msgid "Resubmit for review"
+msgstr ""
+
 #: packages/admin/src/components/BulkTagDialog.tsx:446
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:1065
 msgid "Results"
@@ -14554,7 +14726,7 @@ msgid "Retired"
 msgstr "使用終了"
 
 #: packages/admin/src/components/BylineCreditsEditor.tsx:371
-#: packages/admin/src/components/ContentEditor.tsx:5089
+#: packages/admin/src/components/ContentEditor.tsx:5108
 #: packages/admin/src/components/ContentPickerModal.tsx:282
 #: packages/admin/src/components/MarketplaceBrowse.tsx:143
 #: packages/admin/src/components/media/MediaBrowserItems.tsx:243
@@ -14572,7 +14744,7 @@ msgstr "使用終了"
 #: packages/admin/src/components/settings/SidebarsSettings.tsx:92
 #: packages/admin/src/components/ThemeMarketplaceBrowse.tsx:122
 #: packages/admin/src/lib/content-editor-panels.tsx:319
-#: packages/admin/src/router.tsx:4370
+#: packages/admin/src/router.tsx:4395
 #: packages/admin/src/routes/byline-schema.tsx:264
 #: packages/admin/src/routes/calendar.tsx:319
 msgid "Retry"
@@ -14624,7 +14796,7 @@ msgstr "再設定中…"
 msgid "Reusable content blocks you can insert into any content"
 msgstr "コンテンツに挿入して再利用できるセクションを管理"
 
-#: packages/admin/src/router.tsx:2079
+#: packages/admin/src/router.tsx:2088
 msgid "Reverted to published version"
 msgstr "公開版に戻しました"
 
@@ -14653,6 +14825,10 @@ msgstr "投稿を確認"
 msgid "Review proposed changes"
 msgstr "提案された変更を確認"
 
+#: packages/admin/src/components/settings/ReviewSettings.tsx:72
+msgid "Review settings saved"
+msgstr ""
+
 #: packages/admin/src/components/settings/transfer/ImportReview.tsx:249
 msgid "Review the import"
 msgstr "インポート内容を確認"
@@ -14672,6 +14848,17 @@ msgstr "検証済み更新を確認"
 #: packages/admin/src/components/BulkTagDialog.tsx:575
 msgid "Reviewing…"
 msgstr "確認中…"
+
+#: packages/admin/src/components/Settings.tsx:82
+#: packages/admin/src/components/settings/ReviewSettings.tsx:84
+#: packages/admin/src/router.tsx:3367
+#: packages/admin/src/router.tsx:3368
+msgid "Reviews"
+msgstr ""
+
+#: packages/admin/src/components/review/ReviewQueue.tsx:52
+msgid "Reviews are off for this site, so nothing needs approving."
+msgstr ""
 
 #: packages/admin/src/lib/api/content.ts:699
 #: packages/admin/src/lib/api/content.ts:728
@@ -14770,6 +14957,10 @@ msgstr "{0}の役割を更新しました。"
 #: packages/admin/src/components/RelationForm.tsx:361
 msgid "Roles"
 msgstr "役割名"
+
+#: packages/admin/src/components/settings/ReviewSettings.tsx:218
+msgid "Roles above"
+msgstr ""
 
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:127
 msgid "Roll back"
@@ -14887,7 +15078,7 @@ msgstr "保存（Enter）"
 msgid "Save alt text"
 msgstr "代替テキストを保存"
 
-#: packages/admin/src/components/ContentEditor.tsx:3276
+#: packages/admin/src/components/ContentEditor.tsx:3295
 msgid "Save anyway"
 msgstr "このまま保存"
 
@@ -14912,7 +15103,7 @@ msgstr "公開前にコンテンツを下書きとして保存"
 msgid "Save date"
 msgstr "日時を保存"
 
-#: packages/admin/src/components/ContentEditor.tsx:3506
+#: packages/admin/src/components/ContentEditor.tsx:3525
 #: packages/admin/src/components/ContentSettingsPanel.tsx:751
 msgid "Save draft"
 msgstr "下書きを保存"
@@ -14948,13 +15139,21 @@ msgstr "予約を保存"
 msgid "Save Settings"
 msgstr "設定を保存"
 
+#: packages/admin/src/components/review/EntryReviewBar.tsx:294
+msgid "Save your changes before approving"
+msgstr ""
+
+#: packages/admin/src/components/review/EntryReviewBar.tsx:306
+msgid "Save your changes before submitting"
+msgstr ""
+
 #. js-lingui-explicit-id
 #: packages/admin/src/locales/server.ts:98
 msgid "visualEditing.saved"
 msgstr "保存済み"
 
-#: packages/admin/src/components/ContentEditor.tsx:3619
-#: packages/admin/src/components/ContentEditor.tsx:3628
+#: packages/admin/src/components/ContentEditor.tsx:3638
+#: packages/admin/src/components/ContentEditor.tsx:3647
 #: packages/admin/src/components/SaveButton.tsx:53
 msgid "Saved"
 msgstr "保存済み"
@@ -14981,8 +15180,8 @@ msgid "Saving creates a draft that stays off the site. You can publish it after 
 msgstr "保存すると、サイトには表示されない下書きが作成されます。最初の保存後に公開できます。"
 
 #: packages/admin/src/components/BylineFormDialog.tsx:558
-#: packages/admin/src/components/ContentEditor.tsx:3616
-#: packages/admin/src/components/ContentEditor.tsx:3621
+#: packages/admin/src/components/ContentEditor.tsx:3635
+#: packages/admin/src/components/ContentEditor.tsx:3640
 #: packages/admin/src/components/FieldEditor.tsx:1836
 #: packages/admin/src/components/MediaDetailPanel.tsx:1922
 #: packages/admin/src/components/MediaFolderDialog.tsx:207
@@ -15069,7 +15268,7 @@ msgstr "公開予約を解除しました"
 #: packages/admin/src/components/ContentStatusBadge.tsx:63
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:35
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:183
-#: packages/admin/src/router.tsx:2127
+#: packages/admin/src/router.tsx:2136
 msgid "Scheduled"
 msgstr "予約済み"
 
@@ -15167,8 +15366,8 @@ msgstr "SCSS"
 
 #: packages/admin/src/components/ContentTypeEditor.tsx:108
 #: packages/admin/src/components/multisite/PeoplePage.tsx:73
-#: packages/admin/src/components/Settings.tsx:212
-#: packages/admin/src/components/Settings.tsx:212
+#: packages/admin/src/components/Settings.tsx:219
+#: packages/admin/src/components/Settings.tsx:219
 #: packages/admin/src/components/Widgets.tsx:167
 msgid "Search"
 msgstr "検索"
@@ -15239,7 +15438,7 @@ msgstr "コンテンツを検索…"
 msgid "Search Engine Optimization"
 msgstr "検索エンジン最適化"
 
-#: packages/admin/src/components/Settings.tsx:76
+#: packages/admin/src/components/Settings.tsx:77
 #: packages/admin/src/components/settings/SeoSettings.tsx:129
 msgid "Search engine optimization and verification"
 msgstr "検索エンジン最適化と検証"
@@ -15405,8 +15604,8 @@ msgstr "セクションタイトル"
 #: packages/admin/src/components/Sections.tsx:218
 #: packages/admin/src/components/settings/transfer/labels.ts:32
 #: packages/admin/src/components/settings/transfer/labels.ts:93
-#: packages/admin/src/components/Sidebar.tsx:567
-#: packages/admin/src/router.tsx:3758
+#: packages/admin/src/components/Sidebar.tsx:580
+#: packages/admin/src/router.tsx:3781
 msgid "Sections"
 msgstr "セクション"
 
@@ -15419,10 +15618,10 @@ msgid "Secure your account"
 msgstr "アカウントを保護"
 
 #: packages/admin/src/components/RegistryPluginDetail.tsx:918
-#: packages/admin/src/components/Settings.tsx:107
+#: packages/admin/src/components/Settings.tsx:114
 #: packages/admin/src/components/settings/EmailSettings.tsx:261
 #: packages/admin/src/components/settings/EmailSettings.tsx:350
-#: packages/admin/src/router.tsx:3356
+#: packages/admin/src/router.tsx:3379
 msgid "Security"
 msgstr "セキュリティ"
 
@@ -15461,19 +15660,23 @@ msgstr "セキュリティ上の問題が発生しました。セキュアな接
 
 #: packages/admin/src/components/AdminCommandPalette.tsx:264
 #: packages/admin/src/components/Header.tsx:165
-#: packages/admin/src/components/Settings.tsx:103
+#: packages/admin/src/components/Settings.tsx:110
 #: packages/admin/src/components/settings/SecuritySettings.tsx:94
 #: packages/admin/src/components/settings/SecuritySettings.tsx:116
-#: packages/admin/src/router.tsx:3355
+#: packages/admin/src/router.tsx:3378
 msgid "Security Settings"
 msgstr "セキュリティ設定"
+
+#: packages/admin/src/components/review/EntryReviewBar.tsx:250
+msgid "See what to change"
+msgstr ""
 
 #: packages/admin/src/components/MediaUsedIn.tsx:173
 msgid "See where this file is used."
 msgstr "このファイルの使用箇所を確認できます。"
 
 #: packages/admin/src/components/MediaPickerModal.tsx:931
-#: packages/admin/src/components/Settings.tsx:206
+#: packages/admin/src/components/Settings.tsx:213
 msgid "Select"
 msgstr "選択"
 
@@ -15485,9 +15688,9 @@ msgid "Select"
 msgstr "セレクト"
 
 #: packages/admin/src/components/BlockKitMediaPickerField.tsx:197
-#: packages/admin/src/components/ContentEditor.tsx:5565
-#: packages/admin/src/components/ContentEditor.tsx:5626
-#: packages/admin/src/components/ContentEditor.tsx:5687
+#: packages/admin/src/components/ContentEditor.tsx:5584
+#: packages/admin/src/components/ContentEditor.tsx:5645
+#: packages/admin/src/components/ContentEditor.tsx:5706
 #: packages/admin/src/components/ImageFieldRenderer.tsx:734
 #: packages/admin/src/components/ImageFieldRenderer.tsx:796
 #: packages/admin/src/components/SeoImageField.tsx:252
@@ -15540,7 +15743,7 @@ msgstr "表示中の項目をすべて選択"
 msgid "Select and configure the provider that delivers all outgoing email."
 msgstr "すべてのメールの送信に使用するサービスを選択し、設定します。"
 
-#: packages/admin/src/components/ContentEditor.tsx:5113
+#: packages/admin/src/components/ContentEditor.tsx:5132
 msgid "Select at least one entry."
 msgstr "コンテンツを1件以上選択してください。"
 
@@ -15573,8 +15776,8 @@ msgstr "ファビコンを選択"
 msgid "Select Favicon"
 msgstr "ファビコンを選択"
 
-#: packages/admin/src/components/ContentEditor.tsx:5628
-#: packages/admin/src/components/ContentEditor.tsx:5693
+#: packages/admin/src/components/ContentEditor.tsx:5647
+#: packages/admin/src/components/ContentEditor.tsx:5712
 #: packages/admin/src/components/MediaPickerModal.tsx:245
 msgid "Select file"
 msgstr "ファイルを選択"
@@ -15679,10 +15882,10 @@ msgstr "選択範囲"
 msgid "Selection actions"
 msgstr "選択テキストの操作"
 
-#: packages/admin/src/components/Settings.tsx:114
+#: packages/admin/src/components/Settings.tsx:121
 #: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:219
 #: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:241
-#: packages/admin/src/router.tsx:3380
+#: packages/admin/src/router.tsx:3403
 msgid "Self-Signup Domains"
 msgstr "ユーザー登録を許可するドメイン"
 
@@ -15693,6 +15896,10 @@ msgstr "メール設定が正しく動作するか確認するため、テスト
 #: packages/admin/src/components/users/InviteUserModal.tsx:148
 msgid "Send an invitation email to a new team member."
 msgstr "新しいチームメンバーに招待メールを送信します。"
+
+#: packages/admin/src/components/review/EntryReviewBar.tsx:261
+msgid "Send back"
+msgstr ""
 
 #: packages/admin/src/lib/api/marketplace.ts:444
 msgid "Send email through your site"
@@ -15745,6 +15952,7 @@ msgstr "送信者名（任意）"
 #: packages/admin/src/components/LoginPage.tsx:153
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:1173
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:1328
+#: packages/admin/src/components/review/EntryReviewBar.tsx:262
 #: packages/admin/src/components/settings/EmailSettings.tsx:410
 #: packages/admin/src/components/settings/GeneralSettings.tsx:672
 #: packages/admin/src/components/SignupPage.tsx:109
@@ -15766,9 +15974,9 @@ msgstr ""
 
 #: packages/admin/src/components/ContentSettingsPanel.tsx:1294
 #: packages/admin/src/components/ContentTypeEditor.tsx:689
-#: packages/admin/src/components/Settings.tsx:75
+#: packages/admin/src/components/Settings.tsx:76
 #: packages/admin/src/lib/editor-sections.ts:37
-#: packages/admin/src/router.tsx:3503
+#: packages/admin/src/router.tsx:3526
 msgid "SEO"
 msgstr "SEO"
 
@@ -15779,7 +15987,7 @@ msgid "SEO settings"
 msgstr "SEO設定"
 
 #: packages/admin/src/components/settings/SeoSettings.tsx:128
-#: packages/admin/src/router.tsx:3502
+#: packages/admin/src/router.tsx:3525
 msgid "SEO Settings"
 msgstr "SEO設定"
 
@@ -15875,14 +16083,14 @@ msgid "Setting up..."
 msgstr "セットアップ中…"
 
 #: packages/admin/src/components/AdminCommandPalette.tsx:248
-#: packages/admin/src/components/ContentEditor.tsx:3473
+#: packages/admin/src/components/ContentEditor.tsx:3492
 #: packages/admin/src/components/ContentTypeEditor.tsx:485
 #: packages/admin/src/components/Header.tsx:173
 #: packages/admin/src/components/PluginManager.tsx:560
-#: packages/admin/src/components/Settings.tsx:54
-#: packages/admin/src/components/Sidebar.tsx:658
+#: packages/admin/src/components/Settings.tsx:55
+#: packages/admin/src/components/Sidebar.tsx:671
 #: packages/admin/src/components/WordPressImport.tsx:1878
-#: packages/admin/src/router.tsx:3322
+#: packages/admin/src/router.tsx:3331
 msgid "Settings"
 msgstr "設定"
 
@@ -15899,7 +16107,7 @@ msgstr "設定の参照"
 msgid "Settings saved successfully"
 msgstr "設定を保存しました"
 
-#: packages/admin/src/router.tsx:490
+#: packages/admin/src/router.tsx:492
 msgid "Setup"
 msgstr "初期設定"
 
@@ -15945,8 +16153,8 @@ msgstr "{label}を表示"
 msgid "Show changes"
 msgstr "変更箇所を表示"
 
-#: packages/admin/src/components/ContentEditor.tsx:3138
-#: packages/admin/src/components/ContentEditor.tsx:3139
+#: packages/admin/src/components/ContentEditor.tsx:3147
+#: packages/admin/src/components/ContentEditor.tsx:3148
 #: packages/admin/src/components/editorial/FieldCommentsButton.tsx:71
 msgid "Show comments"
 msgstr "コメントを表示"
@@ -16016,9 +16224,9 @@ msgstr "画像にカーソルを合わせた時に表示されます。"
 msgid "Shows a button for creating a new entry"
 msgstr "新しいコンテンツを作成するボタンを表示します"
 
-#: packages/admin/src/components/Settings.tsx:176
+#: packages/admin/src/components/Settings.tsx:183
 #: packages/admin/src/components/settings/SidebarsSettings.tsx:80
-#: packages/admin/src/router.tsx:3452
+#: packages/admin/src/router.tsx:3475
 msgid "Sidebars"
 msgstr "サイドバー"
 
@@ -16107,7 +16315,7 @@ msgstr ""
 msgid "Sign out everywhere?"
 msgstr ""
 
-#: packages/admin/src/router.tsx:530
+#: packages/admin/src/router.tsx:532
 msgid "Sign up"
 msgstr "アカウントを作成"
 
@@ -16169,7 +16377,7 @@ msgstr "1行テキスト入力"
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:295
 #: packages/admin/src/components/multisite/ConnectedApplications.tsx:68
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:178
-#: packages/admin/src/components/Settings.tsx:59
+#: packages/admin/src/components/Settings.tsx:60
 #: packages/admin/src/components/SetupWizard.tsx:415
 msgid "Site"
 msgstr "サイト"
@@ -16192,7 +16400,7 @@ msgstr "サイトのエクスポート"
 
 #: packages/admin/src/components/multisite/OrganizationsPage.tsx:111
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:228
-#: packages/admin/src/router.tsx:3716
+#: packages/admin/src/router.tsx:3739
 msgid "Site health"
 msgstr ""
 
@@ -16208,7 +16416,7 @@ msgstr "サイト情報"
 msgid "site identity applied (title, tagline, logo)"
 msgstr "サイト情報を適用しました（タイトル、タグライン、ロゴ）"
 
-#: packages/admin/src/components/Settings.tsx:64
+#: packages/admin/src/components/Settings.tsx:65
 #: packages/admin/src/components/settings/GeneralSettings.tsx:312
 msgid "Site identity, logo, favicon, and reading preferences"
 msgstr "サイト情報、ロゴ、ファビコン、閲覧設定"
@@ -16329,7 +16537,7 @@ msgstr ""
 #: packages/admin/src/components/BylineFieldEditor.tsx:360
 #: packages/admin/src/components/BylineFormDialog.tsx:425
 #: packages/admin/src/components/BylineFormDialog.tsx:428
-#: packages/admin/src/components/ContentEditor.tsx:2965
+#: packages/admin/src/components/ContentEditor.tsx:2974
 #: packages/admin/src/components/ContentSettingsPanel.tsx:1027
 #: packages/admin/src/components/ContentTypeEditor.tsx:133
 #: packages/admin/src/components/ContentTypeEditor.tsx:507
@@ -16402,9 +16610,9 @@ msgstr "SMTPの通信方式"
 msgid "smtp.example.com"
 msgstr "smtp.example.com"
 
-#: packages/admin/src/components/Settings.tsx:69
+#: packages/admin/src/components/Settings.tsx:70
 #: packages/admin/src/components/settings/SocialSettings.tsx:89
-#: packages/admin/src/router.tsx:3488
+#: packages/admin/src/router.tsx:3511
 msgid "Social Links"
 msgstr "SNSリンク"
 
@@ -16412,7 +16620,7 @@ msgstr "SNSリンク"
 msgid "Social links saved"
 msgstr "SNSリンクを保存しました"
 
-#: packages/admin/src/components/Settings.tsx:70
+#: packages/admin/src/components/Settings.tsx:71
 #: packages/admin/src/components/settings/SocialSettings.tsx:90
 msgid "Social media profile links"
 msgstr "SNSアカウントへのリンク"
@@ -16421,7 +16629,7 @@ msgstr "SNSアカウントへのリンク"
 msgid "Social Profiles"
 msgstr "SNSアカウント"
 
-#: packages/admin/src/router.tsx:3487
+#: packages/admin/src/router.tsx:3510
 msgid "Social Settings"
 msgstr "ソーシャル設定"
 
@@ -16470,7 +16678,8 @@ msgstr "一部のメディアのリンクをファイルと照合できません
 msgid "Some references point to content that is not in the package"
 msgstr "パッケージに含まれないコンテンツへの参照があります"
 
-#: packages/admin/src/router.tsx:1303
+#: packages/admin/src/components/review/ReviewQueue.tsx:66
+#: packages/admin/src/router.tsx:1312
 msgid "Someone"
 msgstr "ほかのユーザー"
 
@@ -16594,8 +16803,8 @@ msgstr ""
 msgid "Start writing with plain text"
 msgstr "テキストで書き始める"
 
-#: packages/admin/src/components/ContentEditor.tsx:4334
-#: packages/admin/src/components/ContentEditor.tsx:4358
+#: packages/admin/src/components/ContentEditor.tsx:4353
+#: packages/admin/src/components/ContentEditor.tsx:4377
 #: packages/admin/src/components/PortableTextEditor.tsx:2302
 msgid "Start writing, or type '/' for commands"
 msgstr "本文を入力するか、「/」を入力してコマンドを表示"
@@ -16714,6 +16923,14 @@ msgstr ""
 
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:1156
 msgid "Subject:"
+msgstr ""
+
+#: packages/admin/src/components/review/EntryReviewBar.tsx:309
+msgid "Submit for review"
+msgstr ""
+
+#: packages/admin/src/components/review/EntryReviewBar.tsx:158
+msgid "Submitted for review"
 msgstr ""
 
 #: packages/admin/src/components/users/roleDefinitions.ts:18
@@ -16849,7 +17066,7 @@ msgstr "翻訳先の言語"
 #: packages/admin/src/components/settings/transfer/labels.ts:13
 #: packages/admin/src/components/TaxonomySidebar.tsx:989
 #: packages/admin/src/lib/editor-sections.ts:36
-#: packages/admin/src/router.tsx:3676
+#: packages/admin/src/router.tsx:3699
 msgid "Taxonomies"
 msgstr "分類グループ"
 
@@ -16893,6 +17110,10 @@ msgstr "技術的な詳細"
 #: packages/admin/src/components/CapabilityConsentDialog.tsx:170
 msgid "Technical verification details"
 msgstr "技術的な検証の詳細"
+
+#: packages/admin/src/components/review/EntryReviewBar.tsx:260
+msgid "Tell the author what needs to change. Your note is posted as a comment on the entry and clears its approvals."
+msgstr ""
 
 #: packages/admin/src/components/settings/GeneralSettings.tsx:422
 msgid "Tell users where to sign in"
@@ -17012,7 +17233,7 @@ msgstr "「{1}」の「{0}」フィールド（参照先のコンテンツを選
 msgid "The admin shows a language switch and translations only for sites with more than one language."
 msgstr ""
 
-#: packages/admin/src/router.tsx:1236
+#: packages/admin/src/router.tsx:1245
 msgid "The admin was updated"
 msgstr "管理画面が更新されました"
 
@@ -17324,7 +17545,7 @@ msgstr "パッケージのコンテンツをこのサイトに書き込みます
 msgid "The package’s file index is not valid."
 msgstr "パッケージのファイルインデックスが無効です。"
 
-#: packages/admin/src/router.tsx:4384
+#: packages/admin/src/router.tsx:4409
 msgid "The page you're looking for doesn't exist."
 msgstr "お探しのページは存在しません。"
 
@@ -17344,16 +17565,16 @@ msgstr "プラグインのフィールドウィジェットを表示できませ
 msgid "The plugin has not saved these changes. Review them before updating the editor."
 msgstr "プラグインはこれらの変更を保存していません。エディターに反映する前に確認してください。"
 
-#: packages/admin/src/components/ContentEditor.tsx:2896
+#: packages/admin/src/components/ContentEditor.tsx:2897
 msgid "The plugin proposed a value this editor can't load."
 msgstr "プラグインが提案した値は、このエディターでは読み込めません。"
 
-#: packages/admin/src/components/ContentEditor.tsx:2901
+#: packages/admin/src/components/ContentEditor.tsx:2902
 msgid "The plugin result has formatting this editor can't show, so it wasn't applied."
 msgstr "プラグインの結果に、このエディターでは表示できない書式が含まれているため、適用されませんでした。"
 
-#: packages/admin/src/components/ContentEditor.tsx:2057
-#: packages/admin/src/components/ContentEditor.tsx:2890
+#: packages/admin/src/components/ContentEditor.tsx:2058
+#: packages/admin/src/components/ContentEditor.tsx:2891
 msgid "The plugin result is stale because the editor changed while it was working."
 msgstr "プラグインの処理中に内容が変更されたため、その結果は使えません。"
 
@@ -17533,7 +17754,7 @@ msgstr "テーマ"
 msgid "Theme \"{id}\" not found"
 msgstr "テーマ「{id}」が見つかりません"
 
-#: packages/admin/src/router.tsx:3627
+#: packages/admin/src/router.tsx:3650
 msgid "Theme Details"
 msgstr "テーマの詳細"
 
@@ -17542,7 +17763,7 @@ msgstr "テーマの詳細"
 msgid "Theme ID: {0}"
 msgstr "テーマID：{0}"
 
-#: packages/admin/src/router.tsx:3619
+#: packages/admin/src/router.tsx:3642
 msgid "Theme Marketplace"
 msgstr "テーママーケットプレイス"
 
@@ -17590,7 +17811,7 @@ msgstr ""
 msgid "These tools remain disabled after installation until you explicitly enable agent access."
 msgstr "これらのツールは、インストール後もエージェントアクセスを明示的に有効にするまで無効のままです。"
 
-#: packages/admin/src/router.tsx:1306
+#: packages/admin/src/router.tsx:1315
 msgid "They changed its publishing or schedule, or replaced its draft."
 msgstr "公開状態や公開予約が変更されたか、下書きが置き換えられました。"
 
@@ -17706,12 +17927,12 @@ msgstr ""
 msgid "This email was sent to {email} because you were added to {organizationName} on {brandName}."
 msgstr ""
 
-#: packages/admin/src/components/ContentEditor.tsx:3266
+#: packages/admin/src/components/ContentEditor.tsx:3285
 msgid "This entry changed somewhere else after you opened it."
 msgstr "開いた後に、このコンテンツがほかの場所で変更されました。"
 
-#: packages/admin/src/components/ContentEditor.tsx:2547
-#: packages/admin/src/router.tsx:1609
+#: packages/admin/src/components/ContentEditor.tsx:2548
+#: packages/admin/src/router.tsx:1618
 msgid "This entry changed somewhere else. Save anyway, or reload to get the newer version."
 msgstr "このコンテンツはほかの場所で変更されました。このまま保存するか、再読み込みして新しい版を取得してください。"
 
@@ -17719,11 +17940,11 @@ msgstr "このコンテンツはほかの場所で変更されました。この
 msgid "This entry does not use these fields yet. Add one to edit it."
 msgstr ""
 
-#: packages/admin/src/router.tsx:2640
+#: packages/admin/src/router.tsx:2649
 msgid "This entry doesn't exist or isn't published. Your role can only view published content."
 msgstr "このコンテンツは存在しないか、公開されていません。あなたの権限では公開済みのコンテンツだけを閲覧できます。"
 
-#: packages/admin/src/router.tsx:2641
+#: packages/admin/src/router.tsx:2650
 msgid "This entry doesn't exist or was deleted."
 msgstr "このコンテンツは存在しないか、削除されました。"
 
@@ -17735,11 +17956,11 @@ msgstr "このコンテンツは公開されるまでURLがありません。代
 msgid "This entry is open somewhere else"
 msgstr "このコンテンツはほかの場所で開かれています"
 
-#: packages/admin/src/components/ContentEditor.tsx:3253
+#: packages/admin/src/components/ContentEditor.tsx:3272
 msgid "This entry is read-only because its schema uses field types this version of EmDash does not support."
 msgstr "このバージョンのEmDashが対応していないフィールドタイプを使っているため、このコンテンツは閲覧のみです。"
 
-#: packages/admin/src/components/ContentEditor.tsx:2531
+#: packages/admin/src/components/ContentEditor.tsx:2532
 msgid "This entry is still loading."
 msgstr "このコンテンツはまだ読み込み中です。"
 
@@ -17747,7 +17968,7 @@ msgstr "このコンテンツはまだ読み込み中です。"
 msgid "This entry was due {lateness} but hasn't published. Scheduled publishing may not be running."
 msgstr "このコンテンツは{lateness}に公開予定でしたが、まだ公開されていません。予約公開の処理が実行されていない可能性があります。"
 
-#: packages/admin/src/router.tsx:2690
+#: packages/admin/src/router.tsx:2699
 msgid "This entry was moved to Trash or deleted"
 msgstr "このコンテンツはゴミ箱に移動されたか、削除されました"
 
@@ -17763,8 +17984,8 @@ msgstr ""
 msgid "This export is large"
 msgstr "このエクスポートはサイズが大きくなっています"
 
-#: packages/admin/src/components/ContentEditor.tsx:4129
-#: packages/admin/src/components/ContentEditor.tsx:4137
+#: packages/admin/src/components/ContentEditor.tsx:4148
+#: packages/admin/src/components/ContentEditor.tsx:4156
 #: packages/admin/src/components/revisions/RevisionFieldValue.tsx:478
 msgid "This field cannot be edited by this version of EmDash."
 msgstr "このバージョンのEmDashでは、このフィールドを編集できません。"
@@ -17790,7 +18011,7 @@ msgstr "このフィールドには{mimeType}ファイルを設定できませ�
 msgid "This field expects a list. The stored value stays unchanged until you replace it with an empty list, which deletes it. Copy anything you need from it first."
 msgstr "このフィールドにはリストが必要です。保存されている値は、空のリストに置き換えるまで変更されません。置き換えると元の値は削除されるため、必要な内容を先にコピーしてください。"
 
-#: packages/admin/src/components/ContentEditor.tsx:5699
+#: packages/admin/src/components/ContentEditor.tsx:5718
 #: packages/admin/src/components/ImageFieldRenderer.tsx:977
 msgid "This field is required"
 msgstr "この項目は必須です"
@@ -18283,7 +18504,7 @@ msgstr "最上部"
 msgid "Track content history"
 msgstr "コンテンツの変更履歴を追跡"
 
-#: packages/admin/src/components/Settings.tsx:88
+#: packages/admin/src/components/Settings.tsx:95
 msgid "Track where media is used across your content"
 msgstr "コンテンツ内でメディアが使われている場所を記録"
 
@@ -18291,10 +18512,10 @@ msgstr "コンテンツ内でメディアが使われている場所を記録"
 msgid "Track where media is used across your content."
 msgstr "コンテンツ内でメディアが使われている場所を記録します。"
 
-#: packages/admin/src/components/Settings.tsx:165
+#: packages/admin/src/components/Settings.tsx:172
 #: packages/admin/src/components/settings/TransferSettings.tsx:47
 #: packages/admin/src/components/settings/TransferSettings.tsx:80
-#: packages/admin/src/router.tsx:3438
+#: packages/admin/src/router.tsx:3461
 msgid "Transfer"
 msgstr "サイト移行"
 
@@ -18323,7 +18544,7 @@ msgstr "翻訳中…"
 #: packages/admin/src/components/MenuEditor.tsx:211
 #: packages/admin/src/components/TaxonomyManager.tsx:1173
 #: packages/admin/src/components/TaxonomySidebar.tsx:870
-#: packages/admin/src/router.tsx:2170
+#: packages/admin/src/router.tsx:2179
 msgid "Translation created"
 msgstr "翻訳を作成しました"
 
@@ -18404,7 +18625,7 @@ msgstr "もう一度試す"
 msgid "Try Again"
 msgstr "再試行"
 
-#: packages/admin/src/router.tsx:1494
+#: packages/admin/src/router.tsx:1503
 msgid "Try again in a moment."
 msgstr "少し待ってから、もう一度お試しください。"
 
@@ -18665,7 +18886,7 @@ msgid "Unpublish {itemLabel}?"
 msgstr "{itemLabel}を非公開にしますか？"
 
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:34
-#: packages/admin/src/router.tsx:2054
+#: packages/admin/src/router.tsx:2063
 msgid "Unpublished"
 msgstr "非公開"
 
@@ -18691,8 +18912,8 @@ msgstr "未解決の割り当て"
 msgid "visualEditing.unsaved"
 msgstr "未保存"
 
-#: packages/admin/src/components/ContentEditor.tsx:3618
-#: packages/admin/src/components/ContentEditor.tsx:3627
+#: packages/admin/src/components/ContentEditor.tsx:3637
+#: packages/admin/src/components/ContentEditor.tsx:3646
 msgid "Unsaved changes"
 msgstr "未保存の変更"
 
@@ -18701,7 +18922,7 @@ msgid "Unsaved content may leave your site"
 msgstr "未保存のコンテンツがサイトの外部に送信される可能性があります"
 
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:36
-#: packages/admin/src/router.tsx:2139
+#: packages/admin/src/router.tsx:2148
 msgid "Unscheduled"
 msgstr "予約なし"
 
@@ -18727,7 +18948,7 @@ msgstr "{0}以前"
 msgid "Untitled"
 msgstr "無題"
 
-#: packages/admin/src/components/ContentEditor.tsx:5525
+#: packages/admin/src/components/ContentEditor.tsx:5544
 #: packages/admin/src/components/revisions/RevisionFieldValue.tsx:389
 msgid "Untitled file"
 msgstr "無題のファイル"
@@ -18924,10 +19145,10 @@ msgstr "アップロードが完了していません"
 msgid "Upload or choose a video"
 msgstr "動画をアップロードまたは選択"
 
-#: packages/admin/src/components/Settings.tsx:95
+#: packages/admin/src/components/Settings.tsx:102
 #: packages/admin/src/components/settings/UploadSettings.tsx:113
-#: packages/admin/src/router.tsx:3344
-#: packages/admin/src/router.tsx:3345
+#: packages/admin/src/router.tsx:3353
+#: packages/admin/src/router.tsx:3354
 msgid "Upload rules"
 msgstr ""
 
@@ -19155,7 +19376,7 @@ msgstr "ページにSNS共有用の画像（Open Graph画像）が設定され�
 msgid "Used as the identifier. Lowercase letters, numbers, and underscores only."
 msgstr "分類グループの識別名として使用します。半角英小文字、数字、アンダースコア（_）のみ使用できます。"
 
-#: packages/admin/src/components/ContentEditor.tsx:4548
+#: packages/admin/src/components/ContentEditor.tsx:4567
 msgid "Used as the main visual for this post on listing pages and at the top of the post"
 msgstr "一覧ページや記事の上部に表示されるメインビジュアルとして使用されます"
 
@@ -19225,9 +19446,9 @@ msgid "Username"
 msgstr "ユーザー名"
 
 #: packages/admin/src/components/AdminCommandPalette.tsx:224
-#: packages/admin/src/components/Sidebar.tsx:611
+#: packages/admin/src/components/Sidebar.tsx:624
 #: packages/admin/src/components/users/UserList.tsx:69
-#: packages/admin/src/router.tsx:3780
+#: packages/admin/src/router.tsx:3803
 msgid "Users"
 msgstr "ユーザー"
 
@@ -19360,7 +19581,7 @@ msgstr "動画をアップロードできませんでした。もう一度お試
 msgid "View {0}"
 msgstr ""
 
-#: packages/admin/src/components/Settings.tsx:150
+#: packages/admin/src/components/Settings.tsx:157
 msgid "View email provider status and send test emails"
 msgstr "メール送信サービスの状態を確認し、テストメールを送信"
 
@@ -19555,6 +19776,10 @@ msgstr "パスキーとは？"
 msgid "What it leaves out"
 msgstr "含まれないもの"
 
+#: packages/admin/src/components/review/EntryReviewBar.tsx:280
+msgid "What needs to change"
+msgstr ""
+
 #: packages/admin/src/components/FieldEditor.tsx:1890
 msgid "What the direction changes"
 msgstr "参照の方向による違い"
@@ -19571,7 +19796,7 @@ msgstr "インポートされるもの"
 msgid "What will happen when you import"
 msgstr "インポート時の動作"
 
-#: packages/admin/src/components/ContentEditor.tsx:3267
+#: packages/admin/src/components/ContentEditor.tsx:3286
 msgid "What you typed is still here. Saving replaces the newer version."
 msgstr "入力した内容は残っています。保存すると新しい版を上書きします。"
 
@@ -19581,6 +19806,10 @@ msgstr "調べる範囲"
 
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:119
 msgid "When"
+msgstr ""
+
+#: packages/admin/src/components/settings/ReviewSettings.tsx:171
+msgid "When off, the entry's author and whoever submitted it can't approve it."
 msgstr ""
 
 #: packages/admin/src/components/editor/ImageDetailPanel.tsx:551
@@ -19618,6 +19847,10 @@ msgstr ""
 
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:121
 msgid "Who"
+msgstr ""
+
+#: packages/admin/src/components/settings/ReviewSettings.tsx:177
+msgid "Who can approve"
 msgstr ""
 
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:270
@@ -19713,10 +19946,10 @@ msgstr "ウィジェットを更新しました"
 #: packages/admin/src/components/PluginManager.tsx:508
 #: packages/admin/src/components/settings/transfer/labels.ts:31
 #: packages/admin/src/components/settings/transfer/labels.ts:91
-#: packages/admin/src/components/Sidebar.tsx:560
+#: packages/admin/src/components/Sidebar.tsx:573
 #: packages/admin/src/components/Widgets.tsx:456
 #: packages/admin/src/components/WordPressImport.tsx:1226
-#: packages/admin/src/router.tsx:3690
+#: packages/admin/src/router.tsx:3713
 msgid "Widgets"
 msgstr "ウィジェット"
 
@@ -19848,6 +20081,10 @@ msgstr "Yoast/RankMath"
 msgid "You"
 msgstr "自分"
 
+#: packages/admin/src/components/review/EntryReviewBar.tsx:206
+msgid "You approved this draft."
+msgstr ""
+
 #: packages/admin/src/components/multisite/OrganizationsPage.tsx:157
 msgid "You aren't a member of any organization yet. Ask an organization Admin to add you."
 msgstr ""
@@ -19883,6 +20120,10 @@ msgstr "サイトの閲覧と投稿ができます。"
 #: packages/admin/src/components/auth/PasskeyRegistration.tsx:511
 msgid "You can view, rename, or add more passkeys later in Security settings."
 msgstr "パスキーの確認、名前の変更、追加は、後からセキュリティ設定で行えます。"
+
+#: packages/admin/src/components/review/EntryReviewBar.tsx:204
+msgid "You can't approve your own work on this site."
+msgstr ""
 
 #: packages/admin/src/components/users/UserDetail.tsx:179
 msgid "You cannot change your own role"
@@ -19925,7 +20166,7 @@ msgstr "このサイトを移行するには管理者権限が必要です。"
 msgid "You need admin permissions to view this page."
 msgstr "このページを表示するには管理者権限が必要です。"
 
-#: packages/admin/src/router.tsx:3278
+#: packages/admin/src/router.tsx:3287
 msgid "You need Editor permissions to moderate comments."
 msgstr "コメントを管理するには、編集者権限が必要です。"
 
@@ -20045,7 +20286,7 @@ msgstr ""
 msgid "Your browser doesn't support passkeys. Please use a modern browser like Chrome, Safari, Firefox, or Edge."
 msgstr "お使いのブラウザーはパスキーに対応していません。Chrome、Safari、Firefox、Edgeなどの最新ブラウザーをご使用ください。"
 
-#: packages/admin/src/components/ContentEditor.tsx:3241
+#: packages/admin/src/components/ContentEditor.tsx:3260
 msgid "Your change to {refusedFieldLabel} wasn’t saved"
 msgstr "{refusedFieldLabel}への変更は保存されませんでした"
 
@@ -20092,11 +20333,11 @@ msgstr "下書きを{when}の版に置き換えます。現在の下書きは変
 msgid "Your earlier edits weren’t kept"
 msgstr "以前の編集内容を保存できませんでした"
 
-#: packages/admin/src/router.tsx:1237
+#: packages/admin/src/router.tsx:1246
 msgid "Your edits are still on this page. Reload it to edit with others."
 msgstr "編集内容はこのページに残っています。共同編集するには、ページを再読み込みしてください。"
 
-#: packages/admin/src/router.tsx:1458
+#: packages/admin/src/router.tsx:1467
 msgid "Your edits couldn’t be saved, so this didn’t run. Try again."
 msgstr "編集内容を保存できなかったため、操作は実行されませんでした。もう一度お試しください。"
 
@@ -20120,7 +20361,7 @@ msgstr "Instagramのユーザー名"
 msgid "Your last edits weren’t saved"
 msgstr "直前の編集内容は保存されませんでした"
 
-#: packages/admin/src/router.tsx:1270
+#: packages/admin/src/router.tsx:1279
 msgid "Your latest edits couldn’t be saved"
 msgstr "最新の編集内容を保存できませんでした"
 
@@ -20154,11 +20395,11 @@ msgstr ""
 msgid "Your Role"
 msgstr "あなたの権限"
 
-#: packages/admin/src/router.tsx:2656
+#: packages/admin/src/router.tsx:2665
 msgid "Your role can edit your own entries only while they are drafts."
 msgstr "あなたの権限では、自分のコンテンツを下書きのあいだだけ編集できます。"
 
-#: packages/admin/src/router.tsx:2657
+#: packages/admin/src/router.tsx:2666
 msgid "Your role can't edit this entry."
 msgstr "あなたの権限では、このコンテンツを編集できません。"
 
@@ -20201,15 +20442,15 @@ msgstr "Twitter/Xのハンドル名（例：@username）"
 msgid "Your unsaved changes will be lost."
 msgstr "保存していない変更は失われます。"
 
-#: packages/admin/src/router.tsx:1260
+#: packages/admin/src/router.tsx:1269
 msgid "Your unsaved edits are in a recovery revision"
 msgstr "未保存の編集内容を復旧用の版として保存しました"
 
-#: packages/admin/src/router.tsx:1245
+#: packages/admin/src/router.tsx:1254
 msgid "Your unsaved edits are in a recovery revision. Reload the page to edit with others."
 msgstr "未保存の編集内容を復旧用の版として保存しました。共同編集するには、ページを再読み込みしてください。"
 
-#: packages/admin/src/router.tsx:1249
+#: packages/admin/src/router.tsx:1258
 msgid "Your unsaved edits couldn’t be kept"
 msgstr "未保存の編集内容を保存できませんでした"
 
