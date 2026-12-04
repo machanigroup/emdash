@@ -109,6 +109,10 @@ Each site publishes scheduled content and runs plugin cron tasks on its own sche
 - On Cloudflare Workers, the `scheduled()` handler's call to `runScheduledTasks()` runs every active site.
 - On Node.js, a timer runs every active site's scheduled work once a minute.
 
+## Co-editing
+
+With [`coEditing: true`](/reference/configuration/#coediting), people edit an entry together on every site. Each site's entries get their own rooms, so two sites whose entries share an ID never share a room. A room loads and saves its entry through its own site's database, and each save rechecks the editor's role on that site against the control plane, so removing a member or lowering their role stops their saves on the next one. On Cloudflare Workers, rooms need the setup in [Co-editing on Cloudflare](/deployment/cloudflare/#co-editing). On Node.js, a multi-site deployment runs no rooms, and its editors use [single-editor mode](/guides/working-with-content/#single-editor-mode).
+
 ## Bring in an existing site
 
 Deployments without `multiSite` work as they did before. To serve an existing site from a multi-site deployment, keep its database and give the control plane a new one:

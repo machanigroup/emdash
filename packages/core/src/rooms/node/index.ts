@@ -15,10 +15,11 @@ import { watchServers } from "./upgrades.js";
 
 /**
  * The runtime's room registry, or null in a `node:cluster` worker: the cluster's primary hands
- * out connections without seeing their paths, so no room path can be routed to one worker.
+ * out connections without seeing their paths, so no room path can be routed to one worker. Null
+ * under multi-site too, where the server's upgrades reach one registry and so one site's database.
  */
 export function createRoomHost(runtime: EmDashRuntime): RuntimeRoomHost | null {
-	if (cluster.isWorker) return null;
+	if (cluster.isWorker || runtime.config.multiSite) return null;
 	watchServers();
 	return new RoomRegistry({
 		db: runtime.db,

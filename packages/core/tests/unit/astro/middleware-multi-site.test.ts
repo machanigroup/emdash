@@ -99,7 +99,7 @@ vi.mock("../../../src/multisite/handoff.js", async (importOriginal) => ({
 vi.mock("../../../src/auth/start-user-session.js", () => ({ startUserSession: mockStartSession }));
 vi.mock("../../../src/multisite/oauth.js", () => ({ resolveControlPlaneGrant: mockResolveGrant }));
 
-import onRequest, { runScheduledTasks } from "../../../src/astro/middleware.js";
+import onRequest, { runScheduledTasks, withEmDashRuntime } from "../../../src/astro/middleware.js";
 import { waitForDeferredTasks } from "../../../src/deferred-tasks.js";
 import { MultiSiteError } from "../../../src/multisite/errors.js";
 import { getRequestContext } from "../../../src/request-context.js";
@@ -841,6 +841,45 @@ describe("site lifecycle", () => {
 		await waitForDeferredTasks();
 
 		expect(mockReleaseSite).not.toHaveBeenCalled();
+	});
+
+	it("runs a callback as the site it names, rechecking accounts against that site", async () => {
+		router.siteById.mockReset().mockResolvedValue(siteFor("site-b", "brand-b"));
+		identity.refreshSiteAccount.mockReset().mockResolvedValue(null);
+
+		const seen = await withEmDashRuntime(
+			async (runtime) => {
+				const context = getRequestContext();
+				return {
+					runtime: (runtime as unknown as { name: string }).name,
+					siteId: context?.siteId,
+					role: await context?.refreshSiteAccount?.("user-1"),
+				};
+			},
+			{ siteId: "site-b" },
+		);
+
+		expect(router.siteById).toHaveBeenCalledWith("site-b");
+		expect(seen).toEqual({ runtime: "site-b", siteId: "site-b", role: null });
+		expect(
+			mockRuntimeCreate.mock.calls.map(([deps]) => (deps as { siteId: string }).siteId),
+		).toEqual(["site-b"]);
+		expect(identity.refreshSiteAccount).toHaveBeenCalledWith(
+			router.controlPlane,
+			router.controlAccounts,
+			expect.anything(),
+			"site-b",
+			"user-1",
+		);
+	});
+
+	it("refuses to run a callback as a site that isn't active, opening no site", async () => {
+		router.siteById.mockReset().mockResolvedValue(null);
+
+		await expect(withEmDashRuntime(async () => "ran", { siteId: "site-gone" })).rejects.toThrow(
+			"isn't active",
+		);
+		expect(mockRuntimeCreate).not.toHaveBeenCalled();
 	});
 
 	it("runs scheduled tasks for the control plane and every active site", async () => {

@@ -337,7 +337,8 @@ import { getRegistryConfigInput, resolveManifestRegistryConfig } from "./registr
 import { requestCached } from "./request-cache.js";
 import { getRequestContext } from "./request-context.js";
 import { notifyRoom } from "./rooms/notifications.js";
-import { roomId, RoomSaveError, type EntryRef, type RuntimeRoomHost } from "./rooms/types.js";
+import { siteRoomId } from "./rooms/scope.js";
+import { RoomSaveError, type EntryRef, type RuntimeRoomHost } from "./rooms/types.js";
 import {
 	sweepScheduledContent,
 	type PublishedRef,
@@ -5700,7 +5701,7 @@ export class EmDashRuntime {
 		if (!rooms || actorId === undefined || source === "scheduler" || source === "plugin") {
 			return run(options._rev);
 		}
-		const id = roomId(entry);
+		const id = siteRoomId(entry);
 		if (options.overwrite && (await rooms.isOpen(id))) {
 			// The editor schema loads only where a room is open.
 			const { findUnsupportedPortableTextMarks } =

@@ -15,6 +15,7 @@ import { encodeRev } from "../api/rev.js";
 import { ContentRepository } from "../database/repositories/content.js";
 import { RevisionRepository } from "../database/repositories/revision.js";
 import type { EmDashRuntime } from "../emdash-runtime.js";
+import { getRequestContext } from "../request-context.js";
 import { assertSiteWriteAllowed } from "../transfer/fence.js";
 import { isMissingTableError } from "../utils/db-errors.js";
 import { withRoomNotificationQueue } from "./notifications.js";
@@ -28,22 +29,28 @@ import {
 	type SaveResult,
 } from "./types.js";
 
-/** Runs a function with the site's runtime, outside any request. */
-export type RunWithRuntime = <T>(fn: (runtime: EmDashRuntime) => Promise<T>) => Promise<T>;
+/** Runs a function with the runtime of the entry's site, outside any request. */
+export type RunWithRuntime = <T>(
+	fn: (runtime: EmDashRuntime) => Promise<T>,
+	entry: EntryRef,
+) => Promise<T>;
 
 const DRAFT_NOT_STAGED = "DRAFT_NOT_STAGED";
 
 export function createRoomSite(run: RunWithRuntime): RoomSite {
 	return {
-		load: (entry) => run((runtime) => loadEntry(runtime, entry)),
+		load: (entry) => run((runtime) => loadEntry(runtime, entry), entry),
 		// The room's own writes don't notify it, but copies to sibling locales notify theirs.
 		save: (entry, checkpoint) =>
-			run((runtime) =>
-				withRoomNotificationQueue(() => saveCheckpoint(runtime, entry, checkpoint), {
-					skip: roomId(entry),
-				}),
+			run(
+				(runtime) =>
+					withRoomNotificationQueue(() => saveCheckpoint(runtime, entry, checkpoint), {
+						skip: roomId(entry),
+					}),
+				entry,
 			),
-		saveRecovery: (entry, recovery) => run((runtime) => saveRecovery(runtime, entry, recovery)),
+		saveRecovery: (entry, recovery) =>
+			run((runtime) => saveRecovery(runtime, entry, recovery), entry),
 	};
 }
 
@@ -97,6 +104,11 @@ async function saveCheckpoint(
 	entry: EntryRef,
 	checkpoint: CheckpointInput,
 ): Promise<SaveResult> {
+	// Under multi-site, the site's copy of the account is only as current as the last recheck.
+	const refresh = getRequestContext()?.refreshSiteAccount;
+	if (refresh && (await refresh(checkpoint.actorId)) === null) {
+		return refused({ code: "FORBIDDEN", message: "The user can't edit this entry" });
+	}
 	const actor = await runtime.db
 		.selectFrom("users")
 		.select(["id", "role", "disabled"])

@@ -3,7 +3,8 @@ import { ulid } from "ulidx";
 
 import { EntryLockRepository, type EntryLock } from "../../database/repositories/entry-locks.js";
 import type { Database } from "../../database/types.js";
-import { roomId, type RoomHost } from "../../rooms/types.js";
+import { siteRoomId } from "../../rooms/scope.js";
+import type { RoomHost } from "../../rooms/types.js";
 import { ErrorCode } from "../errors.js";
 import type { ApiResult } from "../types.js";
 
@@ -92,7 +93,7 @@ async function isRoomOpen(
 	collection: string,
 	entryId: string,
 ): Promise<boolean> {
-	return (await options.rooms?.isOpen(roomId({ collection, id: entryId }))) ?? false;
+	return (await options.rooms?.isOpen(siteRoomId({ collection, id: entryId }))) ?? false;
 }
 
 async function isLockingEnabled(db: Kysely<Database>, collection: string): Promise<boolean | null> {

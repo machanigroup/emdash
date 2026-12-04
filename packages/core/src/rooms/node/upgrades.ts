@@ -134,7 +134,8 @@ function roomUpgrade(request: IncomingMessage): string | null {
 	}
 	const url = request.url ?? "";
 	const query = url.indexOf("?");
-	return roomIdFromPath(query === -1 ? url : url.slice(0, query));
+	if (query === -1) return roomIdFromPath(url);
+	return roomIdFromPath(url.slice(0, query), new URLSearchParams(url.slice(query + 1)).get("site"));
 }
 
 function tokenOf(url: string): string {

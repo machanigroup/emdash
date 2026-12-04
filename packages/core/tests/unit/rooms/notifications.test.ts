@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
 import { waitForDeferredTasks } from "../../../src/deferred-tasks.js";
+import { runWithContext } from "../../../src/request-context.js";
 import {
 	clearRoomNotifier,
 	hasRoomNotifier,
@@ -31,6 +32,15 @@ describe("room notifications", () => {
 
 	afterEach(() => {
 		setRoomNotifier(null);
+	});
+
+	it("tells the room of the site the write runs as", async () => {
+		await runWithContext({ editMode: false, siteId: "01JSITEA0000000000000000AA" }, async () => {
+			notifyRoom(A);
+			await waitForDeferredTasks();
+		});
+
+		expect(await notifier.rooms()).toEqual([[`01JSITEA0000000000000000AA/${roomId(A)}`, []]]);
 	});
 
 	it("does nothing, and opens no queue, while no notifier is set", async () => {

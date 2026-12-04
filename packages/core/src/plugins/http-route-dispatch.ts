@@ -8,7 +8,7 @@ import { getPublicUrl } from "../api/public-url.js";
 import type { EmDashHandlers } from "../astro/types.js";
 import { requireScope } from "../auth/scopes.js";
 import type { PluginEditorExtensionDispatch } from "../emdash-runtime.js";
-import { roomId } from "../rooms/types.js";
+import { siteRoomId } from "../rooms/scope.js";
 import {
 	validateEditorDraftPatch,
 	validateEditorDraftRequest,
@@ -340,7 +340,7 @@ export async function dispatchPluginEditorExtensionApiRequest({
 			patchSelector: definition.extension.draft?.patch,
 			canRead: definition.capabilities.includes("admin.editor-draft:read"),
 			canPatch: definition.capabilities.includes("admin.editor-draft:patch"),
-			roomOpen: (await runtime.rooms?.isOpen(roomId({ collection, id: canonicalId }))) ?? false,
+			roomOpen: (await runtime.rooms?.isOpen(siteRoomId({ collection, id: canonicalId }))) ?? false,
 		});
 		if ("code" in draft) {
 			console.warn(

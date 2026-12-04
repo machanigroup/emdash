@@ -14,7 +14,8 @@ import { after } from "../after.js";
 import type { Database } from "../database/types.js";
 import { validateIdentifier } from "../database/validate.js";
 import { chunks, SQL_BATCH_SIZE } from "../utils/chunks.js";
-import { roomId, type EntryRef, type OutsideValue, type RoomHost } from "./types.js";
+import { siteRoomId } from "./scope.js";
+import type { EntryRef, OutsideValue, RoomHost } from "./types.js";
 
 type RoomNotifier = Pick<RoomHost, "notify">;
 
@@ -68,7 +69,7 @@ export function hasRoomNotifier(): boolean {
 export function notifyRoom(entry: EntryRef, outside: readonly OutsideValue[] = []): void {
 	const { notifier, queues } = state();
 	if (!notifier) return;
-	const id = roomId(entry);
+	const id = siteRoomId(entry);
 	const queue = openQueue(queues.getStore());
 	if (queue) hold(queue, id, outside);
 	else send(id, [...outside]);

@@ -541,6 +541,8 @@ export default {
 
 This resolves the same cached runtime that request handlers use, so plugin storage, hooks, and media access all behave exactly as they do during a request. On connection-backed database adapters (e.g. Postgres over Hyperdrive) the callback runs under an event-scoped connection that is committed and closed when it returns.
 
+On a [multi-site](/guides/multi-site/) deployment, the callback gets the default site's runtime. Pass `{ siteId }` as the second argument to run it as another active site, with that site's database and storage. The call throws when no active site has that ID.
+
 <Aside type="caution">
 	`withEmDashRuntime()` is server-only and fully trusted — the callback gets the raw runtime with
 	no auth or CSRF checks, the same trust level as plugin cron. Validate any external input (queue
