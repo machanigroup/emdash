@@ -809,7 +809,7 @@ async function buildSettingsPage(ctx: PluginContext, test?: TestOutcome) {
 					],
 					submit: { label: "Save Settings", action_id: "save_settings" },
 				},
-				{ type: "header", text: "Payload preview" },
+				{ type: "section", text: "Payload preview" },
 				{ type: "context", text: "Each event is sent as a JSON body like this one." },
 				{ type: "code", code: payloadPreview, language: "jsonc" },
 				{
