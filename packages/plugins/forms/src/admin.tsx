@@ -1151,19 +1151,23 @@ function OptionsEditor({
 	const removeOption = (index: number) => onChange(options.filter((_, i) => i !== index));
 
 	return (
-		<div className="space-y-1">
-			<span className="text-xs text-kumo-subtle">Options:</span>
+		<div className="space-y-2">
+			<span className="text-sm font-medium">Options</span>
 			{options.map((opt, i) => (
 				<div key={i} className="flex items-center gap-2">
 					<Input
+						className="min-w-0 flex-1"
 						value={opt.label}
 						onChange={(e) => updateOption(i, { label: e.target.value })}
 						placeholder="Label"
+						aria-label={`Option ${i + 1} label`}
 					/>
 					<Input
+						className="min-w-0 flex-1"
 						value={opt.value}
 						onChange={(e) => updateOption(i, { value: e.target.value })}
 						placeholder="value"
+						aria-label={`Option ${i + 1} value`}
 					/>
 					<Button
 						variant="ghost"
