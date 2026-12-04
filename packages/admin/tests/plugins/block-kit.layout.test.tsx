@@ -59,7 +59,11 @@ const webhookSettings: Block[] = [
 		type: "code",
 		language: "jsonc",
 		code: JSON.stringify(
-			{ event: "content:create", collection: "posts", resourceId: "abc123" },
+			{
+				event: "content:create",
+				timestamp: "2026-12-04T07:10:29.559Z",
+				metadata: { slug: "announcing-the-opening-of-our-new-flagship-residential-development" },
+			},
 			null,
 			2,
 		),
