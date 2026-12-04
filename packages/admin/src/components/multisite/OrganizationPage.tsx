@@ -21,6 +21,8 @@ import { useLingui } from "@lingui/react/macro";
 import {
 	ArrowSquareOut,
 	EnvelopeSimple,
+	Eye,
+	PaperPlaneTilt,
 	Pencil,
 	Plus,
 	Trash,
@@ -35,15 +37,19 @@ import {
 	cancelInvite,
 	createSite,
 	createSiteSignInLink,
+	fetchInviteEmailPreview,
 	fetchOrganization,
 	fetchSiteRefs,
 	importSiteAccounts,
 	removeMember,
 	renameOrganization,
+	resendInvite,
+	sendTestInviteEmail,
 	setSiteRole,
 	switchToSite,
 	updateMemberRole,
 	updateSite,
+	type InviteEmailDelivery,
 	type OrganizationDetail,
 	type OrganizationMember,
 	type OrganizationSite,
@@ -53,7 +59,13 @@ import { ConfirmDialog } from "../ConfirmDialog.js";
 import { DialogError, getMutationError } from "../DialogError.js";
 import { SettingRow, SettingsFrame, SettingsSection } from "../settings/SettingsLayout.js";
 import { useRolesConfig } from "../users/useRolesConfig.js";
-import { gmailComposeUrl, mailtoUrl, parseEmailList, type InviteResult } from "./invite-email.js";
+import {
+	gmailComposeUrl,
+	mailtoUrl,
+	parseEmailList,
+	rateLimitRetryAfter,
+	type InviteResult,
+} from "./invite-email.js";
 import {
 	HostnamesField,
 	SiteLanguagesField,
@@ -752,6 +764,14 @@ function MembersSection({ org }: { org: OrganizationDetail }) {
 	);
 }
 
+/** Resolves after `seconds`. */
+function wait(seconds: number): Promise<void> {
+	return new Promise((resolve) => setTimeout(resolve, seconds * 1000));
+}
+
+/** Tries a rate-limited request this many times before reporting it failed. */
+const RATE_LIMIT_ATTEMPTS = 5;
+
 function AddMemberDialog({
 	org,
 	open,
@@ -770,24 +790,46 @@ function AddMemberDialog({
 	const [subject, setSubject] = React.useState("");
 	const [message, setMessage] = React.useState("");
 	const [copied, setCopied] = React.useState<string | null>(null);
+	const [previewing, setPreviewing] = React.useState(false);
+	const [progress, setProgress] = React.useState<{
+		done: number;
+		total: number;
+		waiting: boolean;
+	} | null>(null);
 	const parsed = parseEmailList(emails);
 	const adminUrl = `${window.location.origin}/_emdash/admin`;
+	const emailing = org.inviteEmail === true;
 
 	const mutation = useMutation({
 		mutationFn: async () => {
 			const done: InviteResult[] = [];
+			const total = parsed.valid.length;
+			setProgress({ done: 0, total, waiting: false });
 			for (const email of parsed.valid) {
-				try {
-					// oxlint-disable-next-line no-await-in-loop -- one request at a time keeps the order and the server's rate limits
-					const { status, inviteUrl } = await addMember(org.id, { email, role: Number(role) });
-					done.push({ email, status, inviteUrl });
-				} catch (error) {
-					done.push({
-						email,
-						status: "failed",
-						error: getMutationError(error) ?? t`Couldn't add this address`,
-					});
+				for (let attempt = 1; ; attempt++) {
+					try {
+						// oxlint-disable-next-line no-await-in-loop -- one request at a time keeps the order and the server's rate limits
+						const result = await addMember(org.id, { email, role: Number(role) });
+						done.push({ email, ...result });
+						break;
+					} catch (error) {
+						const retryAfter = rateLimitRetryAfter(error);
+						if (retryAfter !== null && attempt < RATE_LIMIT_ATTEMPTS) {
+							setProgress({ done: done.length, total, waiting: true });
+							// oxlint-disable-next-line no-await-in-loop -- the queue waits for the organization's email limit
+							await wait(retryAfter);
+							setProgress({ done: done.length, total, waiting: false });
+							continue;
+						}
+						done.push({
+							email,
+							status: "failed",
+							error: getMutationError(error) ?? t`Couldn't add this address`,
+						});
+						break;
+					}
 				}
+				setProgress({ done: done.length, total, waiting: false });
 			}
 			return done;
 		},
@@ -806,6 +848,7 @@ If you have any trouble, reply to this email.`,
 			);
 			setResults(done);
 		},
+		onSettled: () => setProgress(null),
 	});
 	React.useEffect(() => {
 		if (!open) return;
@@ -813,15 +856,18 @@ If you have any trouble, reply to this email.`,
 		setRole("30");
 		setResults(null);
 		setCopied(null);
+		setPreviewing(false);
 		mutation.reset();
 		// oxlint-disable-next-line react-hooks/exhaustive-deps -- reset when the dialog opens
 	}, [open]);
 
-	const recipients = results?.filter((r) => r.status !== "failed").map((r) => r.email) ?? [];
+	const recipients =
+		results
+			?.filter((r) => r.status !== "failed" && r.emailDelivery !== "sent")
+			.map((r) => r.email) ?? [];
+	const allEmailed = results !== null && recipients.length === 0 && emailing;
 	const copy = (text: string, key: string) =>
 		void navigator.clipboard.writeText(text).then(() => setCopied(key));
-	const statusLabel = (result: InviteResult) =>
-		result.status === "added" ? t`Added` : result.status === "invited" ? t`Invited` : result.error;
 
 	return (
 		<LayerDialog.Root
@@ -829,49 +875,24 @@ If you have any trouble, reply to this email.`,
 			onOpenChange={(next) => !next && !mutation.isPending && onClose()}
 		>
 			<LayerDialog.Content>
-				<LayerDialog.Title>{results ? t`Send the invitation` : t`Add members`}</LayerDialog.Title>
+				<LayerDialog.Title>
+					{results ? (allEmailed ? t`Invitations sent` : t`Send the invitation`) : t`Add members`}
+				</LayerDialog.Title>
 				<LayerDialog.Description>
 					{results
-						? t`Write the invitation once and send it to everyone from your own email. Each person signs in with Google using the address it was sent to.`
-						: t`Add one address or many. People without an account are invited to create one and join ${org.name}.`}
+						? allEmailed
+							? t`Each person got their own email with a link to accept. They sign in using the address it was sent to.`
+							: emailing
+								? t`Some emails didn't go out. Send those people the invitation from your own email, or resend it later from Pending invitations.`
+								: t`Write the invitation once and send it to everyone from your own email. Each person signs in with Google using the address it was sent to.`
+						: emailing
+							? t`Add one address or many. Each person gets their own invitation email; people without an account are invited to create one and join ${org.name}.`
+							: t`Add one address or many. People without an account are invited to create one and join ${org.name}.`}
 				</LayerDialog.Description>
 				<LayerDialog.Body>
 					{results ? (
 						<div className="grid gap-4">
-							<ul className="grid gap-2" aria-label={t`Results`}>
-								{results.map((result) => (
-									<li
-										key={result.email}
-										className="grid gap-1 rounded-lg border border-kumo-line p-2.5"
-									>
-										<div className="flex items-center justify-between gap-3">
-											<span dir="ltr" className="truncate text-sm">
-												{result.email}
-											</span>
-											<Badge variant={result.status === "failed" ? "destructive" : "secondary"}>
-												{statusLabel(result)}
-											</Badge>
-										</div>
-										{result.inviteUrl && (
-											<div className="flex items-center gap-2">
-												<code
-													dir="ltr"
-													className="min-w-0 flex-1 truncate text-xs text-kumo-subtle"
-												>
-													{result.inviteUrl}
-												</code>
-												<Button
-													variant="ghost"
-													size="sm"
-													onClick={() => copy(result.inviteUrl!, result.email)}
-												>
-													{copied === result.email ? t`Copied` : t`Copy link`}
-												</Button>
-											</div>
-										)}
-									</li>
-								))}
-							</ul>
+							<InviteResultList results={results} copied={copied} onCopy={copy} />
 							{recipients.length > 0 && (
 								<div className="grid gap-3">
 									<Input
@@ -936,6 +957,33 @@ If you have any trouble, reply to this email.`,
 								<span className="text-sm font-medium">{t`Role`}</span>
 								<RoleSelect label={t`Role`} value={role} onChange={setRole} />
 							</div>
+							{emailing && (
+								<div className="grid gap-3">
+									<Button
+										variant="secondary"
+										className="justify-self-start"
+										icon={<Eye aria-hidden="true" />}
+										aria-expanded={previewing}
+										onClick={() => setPreviewing((value) => !value)}
+									>
+										{previewing ? t`Hide email preview` : t`Preview email`}
+									</Button>
+									{previewing && (
+										<InviteEmailPreviewPanel
+											orgId={org.id}
+											role={Number(role)}
+											email={parsed.valid[0]}
+										/>
+									)}
+								</div>
+							)}
+							{progress && (
+								<p role="status" className="text-sm text-kumo-subtle">
+									{progress.waiting
+										? t`Sent ${progress.done} of ${progress.total}. Waiting a minute to stay within the email limit...`
+										: t`Adding ${progress.done + 1} of ${progress.total}...`}
+								</p>
+							)}
 						</form>
 					)}
 				</LayerDialog.Body>
@@ -947,6 +995,7 @@ If you have any trouble, reply to this email.`,
 								setResults(null);
 								setEmails("");
 								setCopied(null);
+								setPreviewing(false);
 								mutation.reset();
 							}}
 						>
@@ -962,12 +1011,169 @@ If you have any trouble, reply to this email.`,
 						>
 							{mutation.isPending
 								? t`Adding...`
-								: plural(parsed.valid.length, { one: "Add # member", other: "Add # members" })}
+								: emailing
+									? plural(parsed.valid.length, {
+											one: "Add and email # person",
+											other: "Add and email # people",
+										})
+									: plural(parsed.valid.length, { one: "Add # member", other: "Add # members" })}
 						</LayerDialog.Action>
 					</LayerDialog.Actions>
 				)}
 			</LayerDialog.Content>
 		</LayerDialog.Root>
+	);
+}
+
+/** What happened to each address: added or invited, and whether their email went out. */
+export function InviteResultList({
+	results,
+	copied,
+	onCopy,
+}: {
+	results: InviteResult[];
+	copied: string | null;
+	onCopy: (text: string, key: string) => void;
+}) {
+	const { t } = useLingui();
+	const notSentReason = (delivery: InviteEmailDelivery) =>
+		delivery === "daily_limit"
+			? t`Today's email limit is reached. Resend the invitation tomorrow.`
+			: delivery === "rate_limited"
+				? t`Too many emails this minute. Resend the invitation in a minute.`
+				: t`The email provider refused it.`;
+	const label = (
+		result: InviteResult,
+	): { text: string; variant: "secondary" | "warning" | "destructive"; reason?: string } => {
+		if (result.status === "failed") return { text: result.error ?? "", variant: "destructive" };
+		if (result.emailDelivery === "sent") {
+			return {
+				text: result.status === "added" ? t`Added (email sent)` : t`Sent`,
+				variant: "secondary",
+			};
+		}
+		if (result.emailDelivery) {
+			return {
+				text: t`Not sent`,
+				variant: "warning",
+				reason: notSentReason(result.emailDelivery),
+			};
+		}
+		return { text: result.status === "added" ? t`Added` : t`Invited`, variant: "secondary" };
+	};
+	return (
+		<ul className="grid gap-2" aria-label={t`Results`}>
+			{results.map((result) => {
+				const { text, variant, reason } = label(result);
+				return (
+					<li key={result.email} className="grid gap-1 rounded-lg border border-kumo-line p-2.5">
+						<div className="flex items-center justify-between gap-3">
+							<span dir="ltr" className="truncate text-sm">
+								{result.email}
+							</span>
+							<Badge variant={variant}>{text}</Badge>
+						</div>
+						{reason && <p className="text-sm text-kumo-subtle">{reason}</p>}
+						{result.inviteUrl && (
+							<div className="flex items-center gap-2">
+								<code dir="ltr" className="min-w-0 flex-1 truncate text-xs text-kumo-subtle">
+									{result.inviteUrl}
+								</code>
+								<Button
+									variant="ghost"
+									size="sm"
+									onClick={() => onCopy(result.inviteUrl!, result.email)}
+								>
+									{copied === result.email ? t`Copied` : t`Copy link`}
+								</Button>
+							</div>
+						)}
+					</li>
+				);
+			})}
+		</ul>
+	);
+}
+
+/**
+ * The invitation email for `role`, rendered by the server into a sandboxed frame that runs no scripts, with a button
+ * that sends the signed-in admin a test copy.
+ */
+export function InviteEmailPreviewPanel({
+	orgId,
+	role,
+	email,
+}: {
+	orgId: string;
+	role: number;
+	email?: string;
+}) {
+	const { t } = useLingui();
+	const toastManager = useKumoToastManager();
+	const { data, isLoading, error } = useQuery({
+		queryKey: ["multisite", "org", orgId, "invite-email", role, email ?? ""],
+		queryFn: () => fetchInviteEmailPreview(orgId, { role, email }),
+	});
+	const test = useMutation({
+		mutationFn: () => sendTestInviteEmail(orgId, { role }),
+		onSuccess: ({ to, emailDelivery }) =>
+			toastManager.add(
+				emailDelivery === "sent"
+					? { title: t`Test email sent to ${to}`, variant: "success", timeout: 4000 }
+					: {
+							title: t`The test email wasn't sent`,
+							description:
+								emailDelivery === "failed"
+									? t`The email provider refused it.`
+									: t`The organization has reached its email limit. Try again later.`,
+							variant: "warning",
+							timeout: 6000,
+						},
+			),
+		onError: (mutationError) =>
+			toastManager.add({
+				title: t`The test email wasn't sent`,
+				description: getMutationError(mutationError),
+				variant: "error",
+				timeout: 6000,
+			}),
+	});
+
+	if (isLoading) {
+		return (
+			<div role="status" className="flex items-center gap-2 text-sm text-kumo-subtle">
+				<Loader size="sm" />
+				<span>{t`Loading preview...`}</span>
+			</div>
+		);
+	}
+	if (error || !data) {
+		return <DialogError message={getMutationError(error) ?? t`Failed to load the email preview`} />;
+	}
+	return (
+		<div className="grid gap-2">
+			<div className="text-sm">
+				<span className="text-kumo-subtle">{t`Subject:`}</span>{" "}
+				<span className="font-medium">{data.subject}</span>
+			</div>
+			<iframe
+				title={t`Invitation email preview`}
+				sandbox=""
+				srcDoc={data.html}
+				className="h-[28rem] w-full rounded-lg border border-kumo-line bg-white"
+			/>
+			{data.canSend && (
+				<Button
+					variant="secondary"
+					className="justify-self-start"
+					icon={<PaperPlaneTilt aria-hidden="true" />}
+					disabled={test.isPending}
+					onClick={() => test.mutate()}
+				>
+					{test.isPending ? t`Sending...` : t`Send me a test`}
+				</Button>
+			)}
+		</div>
 	);
 }
 
@@ -1040,18 +1246,64 @@ function InvitesSection({ org }: { org: OrganizationDetail }) {
 	const expiryDate = new Intl.DateTimeFormat(i18n.locale, { dateStyle: "medium" });
 	const { getRoleLabel } = useRolesConfig();
 	const queryClient = useQueryClient();
+	const toastManager = useKumoToastManager();
+	const [links, setLinks] = React.useState<Record<string, string>>({});
+	const [copied, setCopied] = React.useState<string | null>(null);
 	const mutation = useMutation({
 		mutationFn: (email: string) => cancelInvite(org.id, email),
 		onSuccess: () => void queryClient.invalidateQueries({ queryKey: ["multisite"] }),
 	});
+	const resend = useMutation({
+		mutationFn: (email: string) => resendInvite(org.id, email),
+		onSuccess: (result) => {
+			void queryClient.invalidateQueries({ queryKey: ["multisite"] });
+			const inviteUrl = result.inviteUrl;
+			if (inviteUrl) setLinks((current) => ({ ...current, [result.email]: inviteUrl }));
+			const until = expiryDate.format(new Date(result.expiresAt));
+			if (result.emailDelivery === "sent") {
+				toastManager.add({
+					title: t`Invitation sent to ${result.email}`,
+					description: t`It now expires ${until}.`,
+					variant: "success",
+					timeout: 4000,
+				});
+			} else if (result.emailDelivery) {
+				toastManager.add({
+					title: t`Invitation renewed, but the email wasn't sent`,
+					description:
+						result.emailDelivery === "failed"
+							? t`The email provider refused it. Copy the link and send it yourself.`
+							: t`The organization has reached its email limit. Try again later, or copy the link and send it yourself.`,
+					variant: "warning",
+					timeout: 6000,
+				});
+			} else {
+				toastManager.add({
+					title: t`Invitation renewed until ${until}`,
+					variant: "success",
+					timeout: 4000,
+				});
+			}
+		},
+		onError: (error) =>
+			toastManager.add({
+				title: t`Failed to resend the invitation`,
+				description:
+					rateLimitRetryAfter(error) !== null
+						? t`Too many emails this minute. Try again in a minute.`
+						: getMutationError(error),
+				variant: "error",
+				timeout: 5000,
+			}),
+	});
 	return (
 		<SettingsSection
 			title={t`Pending invitations`}
-			description={t`These people join when they first sign in with the invited email. Invitations expire after 7 days; invite someone again to renew theirs.`}
+			description={t`These people join when they first sign in with the invited email. Invitations expire after 7 days; resend one to renew it for 7 more days.`}
 		>
 			{org.invites.map((invite) => (
 				<SettingRow key={invite.email}>
-					<div className="flex items-center justify-between gap-3">
+					<div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
 						<div className="min-w-0">
 							<div className="truncate text-sm font-medium">
 								<bdi dir="ltr">{invite.email}</bdi>
@@ -1065,15 +1317,45 @@ function InvitesSection({ org }: { org: OrganizationDetail }) {
 								) : null}
 							</div>
 						</div>
-						<Button
-							variant="ghost"
-							size="sm"
-							disabled={mutation.isPending}
-							onClick={() => mutation.mutate(invite.email)}
-						>
-							{t`Cancel invitation`}
-						</Button>
+						<div className="flex shrink-0 items-center gap-1 self-end sm:self-center">
+							<Button
+								variant="secondary"
+								size="sm"
+								disabled={resend.isPending}
+								onClick={() => resend.mutate(invite.email)}
+							>
+								{resend.isPending && resend.variables === invite.email
+									? t`Sending...`
+									: t`Resend invitation`}
+							</Button>
+							<Button
+								variant="ghost"
+								size="sm"
+								disabled={mutation.isPending}
+								onClick={() => mutation.mutate(invite.email)}
+							>
+								{t`Cancel invitation`}
+							</Button>
+						</div>
 					</div>
+					{links[invite.email] && (
+						<div className="mt-2 flex items-center gap-2">
+							<code dir="ltr" className="min-w-0 flex-1 truncate text-xs text-kumo-subtle">
+								{links[invite.email]}
+							</code>
+							<Button
+								variant="ghost"
+								size="sm"
+								onClick={() =>
+									void navigator.clipboard
+										.writeText(links[invite.email]!)
+										.then(() => setCopied(invite.email))
+								}
+							>
+								{copied === invite.email ? t`Copied` : t`Copy link`}
+							</Button>
+						</div>
+					)}
 				</SettingRow>
 			))}
 		</SettingsSection>

@@ -75,6 +75,7 @@ const configShape = {
 	}),
 	admin: z.object({
 		logo: z.string().optional(),
+		emailLogo: z.string().optional(),
 		siteName: z.string().optional(),
 		footerLabel: z
 			.union([z.string(), z.literal(false)], { error: "Expected a string or `false`" })

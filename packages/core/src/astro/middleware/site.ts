@@ -139,6 +139,19 @@ export function isControlPlaneDatabase(config: EmDashConfig, databaseRef: string
 	);
 }
 
+/** Whether the named site database is the deployment's main `database`, by name or by the same options. */
+export function isMainDatabase(config: EmDashConfig, databaseRef: string): boolean {
+	if (databaseRef === DEFAULT_SITE_REF) return true;
+	const multiSite = config.multiSite;
+	if (!multiSite || !config.database || !Object.hasOwn(multiSite.databases, databaseRef)) {
+		return false;
+	}
+	return (
+		stableJson(mergeOptions(config.database.config, multiSite.databases[databaseRef])) ===
+		stableJson(mergeOptions(config.database.config, undefined))
+	);
+}
+
 /** Applies a site's named database and storage options and URL to the deployment config. */
 export function siteConfig(config: EmDashConfig, site: ResolvedSiteHost): EmDashConfig {
 	const multiSite = config.multiSite;

@@ -13,17 +13,20 @@ import type { APIRoute } from "astro";
 
 export const prerender = false;
 
-import { getInviteEmailStrings } from "@emdash-cms/admin/locales/emails";
-import { createInvite, InviteError, Role } from "@emdash-cms/auth";
+import { createInviteToken, InviteError, Role } from "@emdash-cms/auth";
 import { createKyselyAdapter } from "@emdash-cms/auth/adapters/kysely";
 
 import { resolveEmailLocale } from "#api/email-locale.js";
 import { apiError, apiSuccess, handleError } from "#api/error.js";
+import { composeInviteEmail, inviteEmailBrand, inviteEmailProvider } from "#api/invite-email.js";
 import { isParseError, parseBody } from "#api/parse.js";
 import { inviteCreateBody } from "#api/schemas.js";
 import { resolveSiteTitle } from "#api/site-title.js";
 import { getSiteBaseUrl } from "#api/site-url.js";
 import { OptionsRepository } from "#db/repositories/options.js";
+
+/** How long an invitation link lasts, as `@emdash-cms/auth` stores it. */
+const INVITE_EXPIRY_MS = 7 * 24 * 60 * 60 * 1000;
 
 export const POST: APIRoute = async ({ request, locals }) => {
 	const { emdash, user } = locals;
@@ -65,31 +68,32 @@ export const POST: APIRoute = async ({ request, locals }) => {
 					emdash.email!.send(message, "system")
 			: undefined;
 
-		// Localize the invite email copy. Only resolved when an
-		// email will actually be sent — the copy-link fallback has no copy.
-		const emailLocale = emailSend
-			? resolveEmailLocale(siteOptions.get("emdash:locale"), request)
-			: undefined;
-		const emailStrings = emailLocale
-			? await getInviteEmailStrings(emailLocale, siteName)
-			: undefined;
-
-		const result = await createInvite(
-			{
-				baseUrl,
-				siteName,
-				email: emailSend,
-				emailStrings,
-				emailLocale,
-			},
-			adapter,
-			body.email,
-			role,
-			user.id,
-		);
+		const result = await createInviteToken({ baseUrl }, adapter, body.email, role, user.id);
 
 		if (emailSend) {
-			// Email was sent
+			// The branded invitation email, in the site's language (or the inviter's).
+			const emailLocale = resolveEmailLocale(siteOptions.get("emdash:locale"), request);
+			const inviter = await emdash.db
+				.selectFrom("users")
+				.select(["name", "email"])
+				.where("id", "=", user.id)
+				.executeTakeFirst();
+			const message = await composeInviteEmail({
+				to: result.email,
+				url: result.url,
+				locale: emailLocale,
+				brand: inviteEmailBrand(emdash.config, new URL(baseUrl).origin, siteName),
+				companies: [],
+				values: {
+					organizationName: siteName,
+					inviterName: inviter?.name || inviter?.email || null,
+					role,
+					provider: inviteEmailProvider(emdash.config),
+					kind: "invite",
+					expiresAt: new Date(Date.now() + INVITE_EXPIRY_MS),
+				},
+			});
+			await emailSend(message);
 			return apiSuccess({
 				success: true,
 				message: `Invite sent to ${body.email}`,

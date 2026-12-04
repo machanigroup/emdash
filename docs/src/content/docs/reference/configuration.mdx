@@ -700,6 +700,7 @@ emdash({
 | Option        | Type              | Description                                                                    |
 | ------------- | ----------------- | ------------------------------------------------------------------------------ |
 | `logo`        | `string`          | Logo URL or path for the login page and sidebar                                |
+| `emailLogo`   | `string`          | PNG, JPEG or GIF logo URL or path for emails the admin sends, such as invitations. Gmail and Outlook don't show SVG, so set this when `logo` is an SVG. Defaults to `logo` when that is a PNG, JPEG or GIF; otherwise emails show `siteName` |
 | `siteName`    | `string`          | Name shown in the sidebar header and browser title                             |
 | `footerLabel` | `string \| false` | Label shown beside the sidebar version. Defaults to `"EmDash"`; `false` hides it |
 | `favicon`     | `string`          | Favicon URL or path for admin pages                                             |

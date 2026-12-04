@@ -681,6 +681,12 @@ export interface EmDashConfig {
 	admin?: {
 		/** URL or path to a custom logo image for the admin UI (login page, sidebar). */
 		logo?: string;
+		/**
+		 * URL or path to a PNG, JPEG or GIF logo for the emails the admin sends, such as invitations. Gmail and Outlook
+		 * don't show SVG, so set this when `logo` is an SVG. Defaults to `logo` when that is a PNG, JPEG or GIF; otherwise
+		 * the emails show `siteName` in its place.
+		 */
+		emailLogo?: string;
 		/** Custom name displayed in the admin sidebar header and browser tab. */
 		siteName?: string;
 		/** Label displayed beside the version in the sidebar footer. Set to false to hide it. */

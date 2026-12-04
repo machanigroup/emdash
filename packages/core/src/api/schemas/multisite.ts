@@ -35,6 +35,13 @@ export const orgMemberAddBody = z.object({ email: z.email(), role });
 
 export const orgMemberUpdateBody = z.object({ role });
 
+export const inviteEmailPreviewQuery = z.object({
+	role: z.coerce.number().pipe(role),
+	email: z.email().optional(),
+});
+
+export const inviteEmailTestBody = z.object({ role });
+
 export const siteRoleBody = z.object({ role });
 
 const auditBound = z.iso

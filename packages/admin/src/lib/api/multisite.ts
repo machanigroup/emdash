@@ -81,6 +81,37 @@ export interface OrganizationDetail {
 	sites: OrganizationSite[];
 	members: OrganizationMember[];
 	invites: OrganizationInvite[];
+	/** Whether adding members sends them an invitation email. Absent from older servers. */
+	inviteEmail?: boolean;
+}
+
+/**
+ * What happened to an invitation email: sent; held back by the organization's daily limit or its per-minute limit; or
+ * refused by the email provider.
+ */
+export type InviteEmailDelivery = "sent" | "daily_limit" | "rate_limited" | "failed";
+
+export interface AddMemberResult {
+	status: "added" | "invited";
+	/** The account invitation link to share by hand, when no email went out. */
+	inviteUrl?: string;
+	/** Absent when no email provider is active. */
+	emailDelivery?: InviteEmailDelivery;
+}
+
+export interface ResendInviteResult {
+	email: string;
+	expiresAt: string;
+	inviteUrl?: string;
+	emailDelivery?: InviteEmailDelivery;
+}
+
+export interface InviteEmailPreview {
+	subject: string;
+	html: string;
+	text: string;
+	/** Whether an email provider is active. */
+	canSend: boolean;
 }
 
 export interface CreateSiteInput {
@@ -203,7 +234,7 @@ export async function uploadSiteLogo(siteId: string, file: File): Promise<SiteLo
 export async function addMember(
 	orgId: string,
 	input: { email: string; role: number },
-): Promise<{ status: "added" | "invited"; inviteUrl?: string }> {
+): Promise<AddMemberResult> {
 	const response = await apiFetch(
 		`${BASE}/orgs/${encodeURIComponent(orgId)}/members`,
 		json("POST", input),
@@ -233,6 +264,40 @@ export async function cancelInvite(orgId: string, email: string): Promise<void> 
 		json("DELETE"),
 	);
 	await parseApiResponse(response, i18n._(msg`Failed to cancel invitation`));
+}
+
+/** Renews a pending invitation for 7 more days and sends its email again when an email provider is active. */
+export async function resendInvite(orgId: string, email: string): Promise<ResendInviteResult> {
+	const response = await apiFetch(
+		`${BASE}/orgs/${encodeURIComponent(orgId)}/invites/${encodeURIComponent(email)}/resend`,
+		json("POST"),
+	);
+	return parseApiResponse(response, i18n._(msg`Failed to resend the invitation`));
+}
+
+/** The invitation email as `email` would receive it for `role`, rendered without sending it. */
+export async function fetchInviteEmailPreview(
+	orgId: string,
+	input: { role: number; email?: string },
+): Promise<InviteEmailPreview> {
+	const params = new URLSearchParams({ role: String(input.role) });
+	if (input.email) params.set("email", input.email);
+	const response = await apiFetch(
+		`${BASE}/orgs/${encodeURIComponent(orgId)}/invite-email?${params.toString()}`,
+	);
+	return parseApiResponse(response, i18n._(msg`Failed to load the email preview`));
+}
+
+/** Sends the signed-in admin a test copy of the invitation email. */
+export async function sendTestInviteEmail(
+	orgId: string,
+	input: { role: number },
+): Promise<{ to: string; emailDelivery: InviteEmailDelivery }> {
+	const response = await apiFetch(
+		`${BASE}/orgs/${encodeURIComponent(orgId)}/invite-email`,
+		json("POST", input),
+	);
+	return parseApiResponse(response, i18n._(msg`Failed to send the test email`));
 }
 
 /** Sets a member's role on one site, or clears it with `null` to use their organization role. */
