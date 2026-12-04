@@ -182,6 +182,7 @@ describe("Settings", () => {
 			"/settings/general",
 			"/settings/social",
 			"/settings/seo",
+			"/settings/review",
 			"/settings/media-usage",
 			"/settings/uploads",
 			"/settings/security",

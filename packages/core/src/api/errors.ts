@@ -40,6 +40,19 @@ export const ErrorCode = {
 	PUBLISH_REJECTED: "PUBLISH_REJECTED",
 	SCHEDULE_REJECTED: "SCHEDULE_REJECTED",
 	UNPUBLISH_REJECTED: "UNPUBLISH_REJECTED",
+	/** The site requires more approvals of the entry's current draft before it is published or scheduled. */
+	REVIEW_REQUIRED: "REVIEW_REQUIRED",
+	/** Reviews are off for this site (no approvals required). */
+	REVIEW_DISABLED: "REVIEW_DISABLED",
+	/** The entry has nothing unpublished to review. */
+	REVIEW_NOTHING_PENDING: "REVIEW_NOTHING_PENDING",
+	/** The entry isn't waiting for review. */
+	REVIEW_NOT_SUBMITTED: "REVIEW_NOT_SUBMITTED",
+	/** The site's settings don't let this person review entries of this collection. */
+	REVIEW_NOT_ALLOWED: "REVIEW_NOT_ALLOWED",
+	/** The author or submitter tried to approve their own work while the site forbids it. */
+	REVIEW_SELF_APPROVAL: "REVIEW_SELF_APPROVAL",
+	REVIEW_ERROR: "REVIEW_ERROR",
 	CONTENT_HOOK_ERROR: "CONTENT_HOOK_ERROR",
 	CONTENT_DELETE_ERROR: "CONTENT_DELETE_ERROR",
 	CONTENT_LIST_ERROR: "CONTENT_LIST_ERROR",
@@ -517,6 +530,8 @@ export function mapErrorStatus(code: string | undefined): number {
 		case ErrorCode.CAPABILITY_ESCALATION:
 		case ErrorCode.ROUTE_VISIBILITY_ESCALATION:
 		case ErrorCode.AUDIT_FAILED:
+		case ErrorCode.REVIEW_NOT_ALLOWED:
+		case ErrorCode.REVIEW_SELF_APPROVAL:
 			return 403;
 
 		// 404 Not Found
@@ -561,6 +576,9 @@ export function mapErrorStatus(code: string | undefined): number {
 		case ErrorCode.MEDIA_USAGE_PROGRESS_NOT_ACTIVE:
 		case ErrorCode.BACKUP_DIGEST_MISMATCH:
 		case ErrorCode.BACKUP_RESTORE_BLOCKED:
+		case ErrorCode.REVIEW_DISABLED:
+		case ErrorCode.REVIEW_NOTHING_PENDING:
+		case ErrorCode.REVIEW_NOT_SUBMITTED:
 			return 409;
 
 		// 413 Payload Too Large
@@ -576,6 +594,7 @@ export function mapErrorStatus(code: string | undefined): number {
 		case ErrorCode.PUBLISH_REJECTED:
 		case ErrorCode.SCHEDULE_REJECTED:
 		case ErrorCode.UNPUBLISH_REJECTED:
+		case ErrorCode.REVIEW_REQUIRED:
 		case ErrorCode.CHECKSUM_MISMATCH:
 		case ErrorCode.INVALID_BUNDLE:
 		case ErrorCode.BUNDLE_EXTRACT_FAILED:
