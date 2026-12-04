@@ -1409,3 +1409,159 @@ describe("validateContentEditorPanelInteraction", () => {
 		expect(validateContentEditorPanelInteraction(interaction).valid).toBe(false);
 	});
 });
+
+describe("timeline, page queries and downloads", () => {
+	const item = {
+		id: "1",
+		timestamp: "2026-12-04T09:30:00.000Z",
+		actor: { name: "Priya Raman" },
+		text: "Priya published Annual report in Stories",
+		badge: { label: "Published", variant: "success" },
+		changes: [{ label: "Title", before: "Draft report", after: "Annual report" }],
+		actions: [
+			{
+				type: "link",
+				label: "View version",
+				target: { kind: "content", collection: "stories", id: "a1", revision: "r1" },
+			},
+		],
+	};
+
+	it("accepts a timeline with avatars, changes and actions", () => {
+		const result = validateBlockResponse(
+			{
+				blocks: [
+					{
+						type: "timeline",
+						items: [item, { ...item, id: "2", actor: undefined, changes: undefined }],
+						page_action_id: "older",
+						next_cursor: "c2",
+						more_label: "Show older changes",
+					},
+				],
+			},
+			{},
+		);
+		expect(result).toEqual({ valid: true, errors: [] });
+	});
+
+	it("rejects timeline items the host can't draw", () => {
+		const result = validateBlocks([
+			{
+				type: "timeline",
+				next_cursor: "c2",
+				items: [
+					{ ...item, timestamp: "yesterday" },
+					{ ...item, actions: [{ type: "text_input", action_id: "x", label: "X" }] },
+					{ ...item, badge: { label: "Gone", variant: "purple" } },
+					{ ...item, changes: [{ label: "Title", before: 3 }] },
+				],
+			},
+		]);
+		expect(result.errors.map((error) => error.path)).toEqual([
+			"blocks[0].page_action_id",
+			"blocks[0].items[0].timestamp",
+			"blocks[0].items[1].actions[0]",
+			"blocks[0].items[2].badge.variant",
+			"blocks[0].items[3].changes[0].before",
+		]);
+	});
+
+	it("checks avatar hosts against the plugin's image policy", () => {
+		const blocks = [
+			{
+				type: "timeline",
+				items: [{ ...item, actor: { name: "Priya", avatar_url: "https://cdn.example.com/p.png" } }],
+			},
+		];
+		expect(validateBlockResponse({ blocks }, { allowedImageHosts: [] }).valid).toBe(false);
+		expect(
+			validateBlockResponse({ blocks }, { allowedImageHosts: ["cdn.example.com"] }).valid,
+		).toBe(true);
+	});
+
+	it("accepts a URL query and a download, and rejects unsafe ones", () => {
+		expect(
+			validateBlockResponse(
+				{
+					blocks: [],
+					query: { action: "publish", from: "2026-12-01" },
+					download: { route: "export.csv", query: { from: "2026-12-01" } },
+				},
+				{},
+			),
+		).toEqual({ valid: true, errors: [] });
+
+		const result = validateBlockResponse(
+			{
+				blocks: [],
+				query: { "bad key": "x", ok: 1 },
+				download: { route: "../secrets" },
+			},
+			{},
+		);
+		expect(result.errors.map((error) => error.path)).toEqual([
+			"query.bad key",
+			"query.ok",
+			"download.route",
+		]);
+	});
+
+	it("accepts links to admin screens and plugin pages with a query", () => {
+		const link = (target: unknown) => ({
+			type: "actions",
+			elements: [{ type: "link", label: "Open", target }],
+		});
+		expect(
+			validateBlocks([
+				link({ kind: "admin", path: "/organizations/audit" }),
+				link({ kind: "plugin-page", path: "/deliveries", query: { endpoint: "e1" } }),
+			]).valid,
+		).toBe(true);
+		const result = validateBlocks([
+			link({ kind: "admin", path: "//evil.example" }),
+			link({ kind: "admin", path: "/../settings" }),
+			link({ kind: "plugin-page", path: "/deliveries", query: { endpoint: ["e1"] } }),
+		]);
+		expect(result.errors.map((error) => error.path)).toEqual([
+			"blocks[0].elements[0].target.path",
+			"blocks[1].elements[0].target.path",
+			"blocks[2].elements[0].target.query.endpoint",
+		]);
+	});
+});
+
+describe("paged tables and panels", () => {
+	it("accepts table pages and a side panel, and rejects malformed ones", () => {
+		const table = (pagination: unknown, column: Record<string, unknown> = {}) => ({
+			type: "table",
+			page_action_id: "page",
+			row_action_id: "open",
+			columns: [{ key: "a", label: "A", hideable: true, width: "8rem", ...column }],
+			rows: [],
+			pagination,
+		});
+		expect(
+			validateBlockResponse(
+				{
+					blocks: [table({ page_size: 50, page_sizes: [25, 50, 100], first: "", next: "c2" })],
+					panel: { title: "Details", close_action_id: "close", blocks: [{ type: "divider" }] },
+				},
+				{},
+			),
+		).toEqual({ valid: true, errors: [] });
+		const result = validateBlockResponse(
+			{
+				blocks: [table({ page_size: 500, next: 2 }, { width: "100%" })],
+				panel: { title: "Details", blocks: [] },
+			},
+			{},
+		);
+		expect(result.errors.map((error) => error.path)).toEqual([
+			"blocks[0].columns[0].width",
+			"blocks[0].pagination.page_size",
+			"blocks[0].pagination.next",
+			"panel",
+		]);
+	});
+});

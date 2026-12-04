@@ -2,6 +2,9 @@ export { BlockRenderer } from "./renderer.js";
 export type { BlockRendererProps } from "./renderer.js";
 export { renderElement } from "./render-element.js";
 export { cn, formatRelativeTime } from "./utils.js";
+export { formatTableCell } from "./blocks/table.js";
+export { BlockOverridesContext } from "./overrides.js";
+export type { BlockOverrides, TableOverrideProps } from "./overrides.js";
 
 // Builders and validation
 export { blocks, elements } from "./builders.js";
@@ -25,6 +28,7 @@ export type {
 	LinkElement,
 	LinkTarget,
 	LinkTargetResolver,
+	PageQuery,
 	NavigationElement,
 	MenuElement,
 	ActionElement,
@@ -46,6 +50,7 @@ export type {
 	FormField,
 	// Block sub-types
 	TableColumn,
+	TablePagination,
 	StatItem,
 	ChartSeries,
 	ChartConfig,
@@ -71,6 +76,9 @@ export type {
 	MeterBlock,
 	EmptyBlock,
 	AccordionBlock,
+	TimelineBlock,
+	TimelineItem,
+	TimelineChange,
 	Block,
 	// Interactions
 	BlockAction,

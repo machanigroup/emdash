@@ -38,6 +38,8 @@ import type {
 	TableBlock,
 	TableColumn,
 	TextInputElement,
+	TimelineBlock,
+	TimelineItem,
 	ToggleElement,
 	TabBlock,
 	TabPanel,
@@ -529,6 +531,25 @@ function accordion(opts: {
 	};
 }
 
+function timeline(opts: {
+	blockId?: string;
+	items: TimelineItem[];
+	pageActionId?: string;
+	nextCursor?: string;
+	moreLabel?: string;
+	emptyText?: string;
+}): TimelineBlock {
+	return {
+		type: "timeline",
+		items: opts.items,
+		...(opts.pageActionId !== undefined && { page_action_id: opts.pageActionId }),
+		...(opts.nextCursor !== undefined && { next_cursor: opts.nextCursor }),
+		...(opts.moreLabel !== undefined && { more_label: opts.moreLabel }),
+		...(opts.emptyText !== undefined && { empty_text: opts.emptyText }),
+		...(opts.blockId !== undefined && { block_id: opts.blockId }),
+	};
+}
+
 // ── Exports ──────────────────────────────────────────────────────────────────
 
 export const blocks = {
@@ -551,6 +572,7 @@ export const blocks = {
 	tab: tabBlock,
 	empty,
 	accordion,
+	timeline,
 };
 
 export const elements = {
