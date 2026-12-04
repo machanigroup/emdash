@@ -77,4 +77,22 @@ describe("SessionList", () => {
 		await screen.getByRole("button", { name: "Sign out all other sessions" }).click();
 		await vi.waitFor(() => expect(api.revokeOtherSessions).toHaveBeenCalled());
 	});
+
+	it("shows the current session and four others, with the rest behind Show more", async () => {
+		const many = Array.from({ length: 16 }, (_, index) => ({
+			...SESSIONS[1]!,
+			id: `s-${index}`,
+			createdAt: hoursAgo(index + 1),
+		}));
+		api.fetchSessions.mockResolvedValue([...many.slice(0, 3), SESSIONS[0], ...many.slice(3)]);
+		const screen = await render(
+			<Toasty>
+				<SessionList />
+			</Toasty>,
+		);
+		await expect.element(screen.getByText("This session")).toBeVisible();
+		expect(screen.getByRole("button", { name: "Sign out", exact: true }).elements()).toHaveLength(4);
+		await screen.getByRole("button", { name: "Show 12 more sessions" }).click();
+		expect(screen.getByRole("button", { name: "Sign out", exact: true }).elements()).toHaveLength(16);
+	});
 });
