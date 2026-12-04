@@ -1151,6 +1151,20 @@ export function injectCoreRoutes(
 		});
 	}
 
+	if (!options.srcDir || !hasUserDefinedPublicRoute(options.srcDir, "llms.txt")) {
+		injectRoute({
+			pattern: "/llms.txt",
+			entrypoint: resolveRoute("llms.txt.ts"),
+		});
+	}
+
+	if (!options.srcDir || !hasUserDefinedPublicRoute(options.srcDir, "llms-full.txt")) {
+		injectRoute({
+			pattern: "/llms-full.txt",
+			entrypoint: resolveRoute("llms-full.txt.ts"),
+		});
+	}
+
 	// Setup wizard API routes
 	injectRoute({
 		pattern: "/_emdash/api/setup/status",

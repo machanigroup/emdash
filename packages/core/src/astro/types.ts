@@ -415,6 +415,7 @@ export interface EmDashHandlers {
 				image?: string | null;
 				canonical?: string | null;
 				noIndex?: boolean;
+				noSitemap?: boolean;
 			};
 			taxonomies?: Record<string, string[]>;
 			references?: Record<string, string[]>;

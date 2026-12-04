@@ -44,6 +44,8 @@ export interface SiteSettings {
 		defaultOgImage?: { mediaId: string; alt?: string; url?: string };
 		robotsTxt?: string;
 		disallowAiTraining?: boolean;
+		disallowAiSearch?: boolean;
+		llmsTxt?: string;
 		googleVerification?: string;
 		bingVerification?: string;
 	};

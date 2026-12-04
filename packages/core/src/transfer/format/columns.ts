@@ -360,6 +360,7 @@ const PORTABLE_TABLE_LIST: PortableTableSpec[] = [
 			seo_image: { class: "mediaRef", property: "seoImage", codec: "text" },
 			seo_canonical: f("seoCanonical"),
 			seo_no_index: f("seoNoIndex", "boolean"),
+			seo_no_sitemap: f("seoNoSitemap", "boolean"),
 			created_at: f("createdAt"),
 			updated_at: f("updatedAt"),
 		},

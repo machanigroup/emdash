@@ -152,6 +152,20 @@ describe("validateRecord", () => {
 		expect(validateRecord("entry", minimalEntry).success).toBe(true);
 	});
 
+	it("reads an SEO record from a package without seoNoSitemap as listed", () => {
+		const record = {
+			kind: "seo",
+			id: "posts:01HZ1",
+			collection: "posts",
+			entryId: "01HZ1",
+			seoNoIndex: false,
+			createdAt: "2026-02-01T10:00:00.000Z",
+			updatedAt: "2026-02-01T10:00:00.000Z",
+		};
+		expect(validateRecord("seo", record).success).toBe(true);
+		expect(RECORD_SCHEMAS.seo.parse(record).seoNoSitemap).toBe(false);
+	});
+
 	it("rejects unknown properties, wrong kinds, null for absent columns, and unsafe identifiers", () => {
 		expect(validateRecord("entry", { ...minimalEntry, extra: 1 }).success).toBe(false);
 		expect(validateRecord("entry", { ...minimalEntry, kind: "revision" }).success).toBe(false);

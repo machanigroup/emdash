@@ -14,8 +14,9 @@ EmDash provides search engine optimization (SEO) features for content entries, p
 | [Structured data](#structured-data) | JSON-LD `BlogPosting` or `WebSite` | `<EmDashHead>` in the page head |
 | [Sitemaps](#sitemaps) | `/sitemap.xml` and `/sitemap-{collection}.xml` | SEO enabled on the collection |
 | [`robots.txt`](#robotstxt) | `/robots.txt` with a sitemap reference | Nothing |
+| [`llms.txt`](#llmstxt) | `/llms.txt` and `/llms-full.txt` for AI tools | SEO enabled on the collection |
 | [Staging](#hide-a-site-until-it-goes-live) | `noindex` on every page | A site created with the setup wizard; `<EmDashHead>` for the tag |
-| [Site-wide settings](#site-wide-seo-settings) | Verification tags, default social image, title separator | Values in **Settings > SEO** |
+| [Site-wide settings](#site-wide-seo-settings) | Verification tags, default social image, title separator, AI crawler rules, `llms.txt` | Values in **Settings > SEO** |
 | [Translations](#translated-content) | `hreflang` links in the head and the sitemap | Astro i18n configured |
 | [Redirects and 404 log](#redirects-and-the-404-log) | Redirect and gone rules, a log of missed URLs | Nothing |
 
@@ -49,6 +50,7 @@ The **SEO** panel in the entry editor holds these fields:
 - **Meta Description** is the summary shown below the title in search results. The panel counts characters against a 160-character guideline.
 - **Canonical URL** points search engines to the original version of a page that is duplicated from another URL.
 - **Hide from search engines** adds `noindex, nofollow` to the page and removes the entry from the sitemap and from `hreflang` alternates.
+- **Include in sitemap** lists the entry in the sitemap and in the generated `llms.txt`. Turn it off for a page that search engines may index but that should not be advertised, such as a thank-you page. A page hidden from search engines is never listed, so the switch is off and disabled while **Hide from search engines** is on.
 
 Empty fields fall back to the values the page passes to `createPublicPageContext()`. `getSeoMeta()` falls back to the entry's title and its `excerpt` field. For an entry from `getEmDashEntry()` or `resolveEmDashPath()`, the title comes from the field named by the collection's [`titleField`](/themes/seed-files/#collection-properties), or from the `title` field when the collection sets no `titleField` or the entry leaves that field empty. For entries from other queries, the title comes from the `title` field.
 
@@ -132,7 +134,7 @@ The JSON-LD uses the same title, description, and image as the Open Graph tags, 
 
 EmDash serves a sitemap index at `/sitemap.xml`. It links a child sitemap at `/sitemap-{collection}.xml` for each collection that has at least one listed entry.
 
-A collection sitemap lists entries that are published, not deleted, have a slug, and are not hidden from search engines. It builds each URL from the collection's URL pattern, or `/{collection}/{slug}` when the collection has none, and lists the entry's SEO image with the Google image sitemap extension.
+A collection sitemap lists entries that are published, not deleted, have a slug, are not hidden from search engines, and have **Include in sitemap** on. It builds each URL from the collection's URL pattern, or `/{collection}/{slug}` when the collection has none, and lists the entry's SEO image with the Google image sitemap extension.
 
 Each child sitemap holds up to 2,000 entries, ordered by entry ID so editing an entry does not move it to another page. Larger collections continue at `/sitemap-{collection}-2.xml`, `/sitemap-{collection}-3.xml`, and so on. The index lists every page with the date of that page's most recently updated entry.
 
@@ -173,6 +175,27 @@ Disallow: /
 
 The rules list the AI training crawlers and opt-out tokens from Cloudflare's [managed `robots.txt`](https://developers.cloudflare.com/bots/additional-configurations/managed-robots-txt/): `Amazonbot`, `Applebot-Extended`, `Bytespider`, `CCBot`, `ClaudeBot`, `Google-Extended`, `GPTBot`, and `meta-externalagent`. `Google-Extended` and `Applebot-Extended` are tokens rather than crawlers: Googlebot and Applebot keep crawling for search, and the tokens tell Google and Apple not to use the content for AI training. The `Content-Signal` line states the preference in the [Content Signals](https://contentsignals.org/) format.
 
+### AI search and assistants
+
+Turn on **Settings > SEO > Disallow AI search and assistants** to ask the crawlers that fetch pages for AI search results, and for assistants answering a person's request, to stay away: `ChatGPT-User`, `Claude-SearchBot`, `Claude-User`, `DuckAssistBot`, `MistralAI-User`, `OAI-SearchBot`, `Perplexity-User`, and `PerplexityBot`. The `Content-Signal` line then includes `ai-input=no`. It is separate from **Disallow AI training**: with both on, the block lists both groups of crawlers under one `Content-Signal` line.
+
+A site with its own `robots.txt` route can build the same file with `buildRobotsTxt()` from `emdash`, passing the SEO settings, the sitemap URL, and the paths to disallow:
+
+```ts title="src/pages/robots.txt.ts"
+import type { APIRoute } from "astro";
+import { buildRobotsTxt, getSiteSettings } from "emdash";
+
+export const GET: APIRoute = async ({ site }) => {
+  const settings = await getSiteSettings();
+  const body = buildRobotsTxt({
+    seo: settings.seo,
+    sitemapUrl: new URL("/sitemap.xml", site).href,
+    disallow: ["/_emdash/", "/api/"],
+  });
+  return new Response(body, { headers: { "Content-Type": "text/plain; charset=utf-8" } });
+};
+```
+
 Search engines keep the access your other rules give them. If a custom `robots.txt` already has a group for one of these crawlers, crawlers merge it with the added group, and an `Allow` rule there can still let that crawler in. A `robots.txt` route in your own project, described below, replaces EmDash's route and ignores this option. Crawlers follow `robots.txt` voluntarily; it does not block requests.
 
 `robots.txt` and the sitemaps build absolute URLs from the **Site URL** in **Settings > General**, then the [`siteUrl`](/reference/configuration/#siteurl) option or the `EMDASH_SITE_URL` environment variable, then the request origin. Set one of these so the URLs match the public domain. Browsers and shared caches may keep `robots.txt` for up to a day and sitemaps for up to an hour.
@@ -180,6 +203,25 @@ Search engines keep the access your other rules give them. If a custom `robots.t
 <Aside>
 To serve your own version, add a route file such as `src/pages/robots.txt.ts`, `src/pages/sitemap.xml.ts`, or `src/pages/sitemap-[collection].xml.ts`. EmDash serves your route for that path and keeps its routes for the others. With your own `robots.txt` route, the MCP `settings_update` tool rejects changes to `seo.robotsTxt` and `seo.disallowAiTraining`, since they would have no effect. Collections with more than 2,000 entries span several child sitemaps: a custom `sitemap.xml` must list `/sitemap-{collection}-{n}.xml` for each further page, and a custom `sitemap-[collection].xml` receives those paged names, such as `post-2`.
 </Aside>
+
+### Sitemaps, feeds, and listings in your own routes
+
+A site that builds its own sitemap, RSS feed, or `llms.txt` can follow the same rules. Pass `seo: true` to `getEmDashCollection()` to get each entry's SEO panel values as `entry.data.seo` in the same query, and keep the entries for which `getSeoMeta(entry).sitemap` is `true`:
+
+```ts title="src/pages/rss.xml.ts"
+import { getEmDashCollection, getSeoMeta } from "emdash";
+
+const { entries } = await getEmDashCollection("posts", { seo: true });
+const listed = entries.filter((entry) => getSeoMeta(entry).sitemap);
+```
+
+`getSeoMeta(entry).sitemap` is `false` when the entry is hidden from search engines or left out of the sitemap. Entries without SEO panel values have no `data.seo` and are listed.
+
+## `llms.txt`
+
+EmDash serves `/llms.txt`, a Markdown summary of the site for AI tools in the [llms.txt](https://llmstxt.org/) format, and `/llms-full.txt`, which follows the same summary with the text of each page. By default `/llms.txt` has the site title and tagline from **Settings > General**, then a section per collection that lists the same entries as the sitemap, newest first, each with its SEO title and description. The title falls back to the collection's title field, and the description to an `excerpt`, `description`, or `summary` field.
+
+To write the summary yourself, enter it in **Settings > SEO > llms.txt**. EmDash serves it as `/llms.txt` and puts it at the start of `/llms-full.txt`, followed by the pages' text. `/llms.txt` lists up to 500 entries per collection and `/llms-full.txt` up to 200. As with `robots.txt`, a `src/pages/llms.txt.ts` or `src/pages/llms-full.txt.ts` route in your project replaces EmDash's. Such a route can read the summary from `settings.seo.llmsTxt`.
 
 ## Hide a site until it goes live
 
@@ -205,6 +247,8 @@ Staging is not access control. Anyone with the address can still open the site, 
 - **Google Verification** and **Bing Verification** add the `google-site-verification` and `msvalidate.01` meta tags that prove site ownership to Google Search Console and Bing Webmaster Tools. `<EmDashHead>` adds them to every page.
 - **robots.txt** replaces the default [`robots.txt`](#robotstxt).
 - **Disallow AI training** adds [rules for AI training crawlers](#ai-training) to `robots.txt`.
+- **Disallow AI search and assistants** adds [rules for AI search and assistant crawlers](#ai-search-and-assistants) to `robots.txt`.
+- **llms.txt** replaces the generated [`llms.txt`](#llmstxt).
 
 ## Translated content
 

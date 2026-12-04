@@ -183,6 +183,7 @@ describeEachDialect("sitemap SEO lastmod", (dialect) => {
 			image: null,
 			canonical: null,
 			noIndex: false,
+			noSitemap: false,
 		});
 	});
 

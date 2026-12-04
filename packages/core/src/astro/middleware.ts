@@ -747,7 +747,12 @@ function pushMetricsTimings(
 }
 
 /** Public routes that require the runtime (sitemap, robots.txt, etc.) */
-const PUBLIC_RUNTIME_ROUTES = new Set(["/sitemap.xml", "/robots.txt"]);
+const PUBLIC_RUNTIME_ROUTES = new Set([
+	"/sitemap.xml",
+	"/robots.txt",
+	"/llms.txt",
+	"/llms-full.txt",
+]);
 const SITEMAP_COLLECTION_RE = /^\/sitemap-([^/]+)\.xml$/;
 
 /** Whether `pathname` is a per-collection sitemap a collection could have. */

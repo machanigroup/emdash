@@ -213,6 +213,26 @@ describe("SeoSettings", () => {
 		});
 	});
 
+	it("saves the AI search opt-out and llms.txt", async () => {
+		const screen = await renderSeoSettings();
+		const toggle = screen.getByRole("switch", { name: "Disallow AI search and assistants" });
+		await expect.element(toggle).not.toBeChecked();
+
+		await userEvent.click(toggle);
+		await userEvent.fill(
+			screen.getByRole("textbox", { name: "llms.txt", exact: true }),
+			"# Example\n\n> About us",
+		);
+		await userEvent.click(screen.getByRole("button", { name: "Save", exact: true }).all()[0]);
+
+		await vi.waitFor(() => {
+			expect(mockUpdateSettings).toHaveBeenCalledWith({
+				...defaultSettings,
+				seo: { ...defaultSettings.seo, disallowAiSearch: true, llmsTxt: "# Example\n\n> About us" },
+			});
+		});
+	});
+
 	it("keeps cached SEO settings visible when the post-save refetch fails", async () => {
 		mockUpdateSettings.mockImplementation(async (settings) => {
 			mockFetchSettings.mockRejectedValue(new Error("Settings refetch failed"));

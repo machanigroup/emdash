@@ -1,8 +1,8 @@
 /**
  * SEO Settings sub-page
  *
- * Title separator, search engine verification codes, robots.txt, and the
- * AI training opt-out.
+ * Title separator, search engine verification codes, robots.txt, the AI
+ * crawler opt-outs, and llms.txt.
  */
 
 import {
@@ -39,6 +39,8 @@ function seoSettingsSnapshot(settings: SiteSettingsUpdate) {
 		bingVerification: settings.seo?.bingVerification ?? "",
 		robotsTxt: settings.seo?.robotsTxt ?? "",
 		disallowAiTraining: settings.seo?.disallowAiTraining === true,
+		disallowAiSearch: settings.seo?.disallowAiSearch === true,
+		llmsTxt: settings.seo?.llmsTxt ?? "",
 	});
 }
 
@@ -283,6 +285,35 @@ export function SeoSettings() {
 							onCheckedChange={(checked) => handleSeoChange("disallowAiTraining", checked)}
 							aria-label={t`Disallow AI training`}
 							aria-describedby="seo-disallow-ai-training-description"
+						/>
+					</SettingRow>
+					<SettingRow className="flex items-start justify-between gap-6">
+						<div className="grid gap-1">
+							<Label htmlFor="seo-disallow-ai-search">{t`Disallow AI search and assistants`}</Label>
+							<p id="seo-disallow-ai-search-description" className="text-sm text-kumo-subtle">
+								{t`Adds rules to robots.txt that ask crawlers for AI search results and AI assistants, such as ChatGPT and Perplexity, not to fetch this site. Search engines can still index it.`}
+							</p>
+						</div>
+						<Switch
+							id="seo-disallow-ai-search"
+							className="shrink-0"
+							checked={formData.seo?.disallowAiSearch === true}
+							onCheckedChange={(checked) => handleSeoChange("disallowAiSearch", checked)}
+							aria-label={t`Disallow AI search and assistants`}
+							aria-describedby="seo-disallow-ai-search-description"
+						/>
+					</SettingRow>
+				</SettingsSection>
+
+				<SettingsSection title={t`llms.txt`}>
+					<SettingRow>
+						<InputArea
+							dir="ltr"
+							label={t`llms.txt`}
+							value={formData.seo?.llmsTxt || ""}
+							onChange={(e) => handleSeoChange("llmsTxt", e.target.value)}
+							rows={8}
+							description={t`A Markdown summary of the site for AI tools, served at /llms.txt and at the start of /llms-full.txt. Leave empty to list the pages in the sitemap.`}
 						/>
 					</SettingRow>
 				</SettingsSection>

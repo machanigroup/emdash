@@ -236,6 +236,7 @@ const SEO_DEFAULTS: ContentSeo = {
 	image: null,
 	canonical: null,
 	noIndex: false,
+	noSitemap: false,
 };
 
 /**
