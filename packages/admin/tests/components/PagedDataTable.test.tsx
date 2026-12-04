@@ -164,4 +164,42 @@ describe("Block Kit tables with pages", () => {
 			{ type: "block_action", action_id: "open", block_id: "history", value: { id: "a1" } },
 		]);
 	});
+
+	it.each(cases)("fits filters and actions in the toolbar at %ipx (%s)", async (width, dir) => {
+		const withToolbar: Block = {
+			...table,
+			filters: {
+				type: "form",
+				fields: [
+					{
+						type: "select",
+						action_id: "who",
+						label: "Person",
+						options: [{ label: "Anyone", value: "" }],
+					},
+					{
+						type: "select",
+						action_id: "action",
+						label: "Action",
+						options: [{ label: "Any action", value: "" }],
+					},
+					{ type: "date_input", action_id: "from", label: "From" },
+					{ type: "text_input", action_id: "q", label: "Search", initial_value: longTitle },
+				],
+				submit: { label: "Apply filters", action_id: "filter" },
+			},
+			actions: [{ type: "button", label: "Export CSV", action_id: "export" }],
+		};
+		const screen = await render(
+			<div data-testid="column" dir={dir} style={{ width }}>
+				<BlockRenderer
+					blocks={[withToolbar]}
+					onAction={() => {}}
+					overrides={{ table: BlockKitTable }}
+				/>
+			</div>,
+		);
+		await expect.element(screen.getByRole("button", { name: "Export CSV" })).toBeVisible();
+		expect(layoutOverflow(screen.getByTestId("column").element())).toEqual(FITS);
+	});
 });

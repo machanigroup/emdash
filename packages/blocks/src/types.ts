@@ -359,6 +359,10 @@ export interface TableBlock extends BlockBase {
 	row_key?: string;
 	/** The selected row's key, highlighted while its panel is open. */
 	selected_row?: string;
+	/** Filters shown in the table's toolbar, in a row. */
+	filters?: FormBlock;
+	/** Buttons, links and menus at the end of the table's toolbar, such as Export or Add. */
+	actions?: ActionElement[];
 }
 
 export interface ActionsBlock extends BlockBase {
@@ -375,6 +379,8 @@ export interface FormBlock extends BlockBase {
 	type: "form";
 	fields: FormField[];
 	submit: { label: string; action_id: string };
+	/** `inline` lays the fields out in a wrapping row, as filters above a table. */
+	layout?: "stack" | "inline";
 }
 
 export interface ImageBlock extends BlockBase {

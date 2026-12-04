@@ -662,7 +662,7 @@ Return `download: { route, query }` to save a file: the admin requests that rout
 
 ## Paged tables and panels
 
-Add `pagination: { page_size, first?, previous?, next?, last?, summary? }` to a table for server-side pages (each cursor turns on its control, `""` is the first page; controls send `page_action_id` with `{ cursor, page_size }`). Add `row_action_id` to open rows (`{ id }` from the `row_key` cell) and answer with `panel: { title, blocks, close_action_id }` for a side panel.
+Add `pagination: { page_size, first?, previous?, next?, last?, summary? }` to a table for server-side pages (each cursor turns on its control, `""` is the first page; controls send `page_action_id` with `{ cursor, page_size }`). Put filters in `filters` (a `form`, drawn inline in the toolbar) and toolbar buttons in `actions`. Add `row_action_id` to open rows (`{ id }` from the `row_key` cell) and answer with `panel: { title, blocks, close_action_id }` for a side panel.
 
 ## Toast Responses
 

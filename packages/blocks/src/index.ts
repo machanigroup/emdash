@@ -3,6 +3,7 @@ export type { BlockRendererProps } from "./renderer.js";
 export { renderElement } from "./render-element.js";
 export { cn, formatRelativeTime } from "./utils.js";
 export { formatTableCell } from "./blocks/table.js";
+export { FormBlockComponent } from "./blocks/form.js";
 export { BlockOverridesContext } from "./overrides.js";
 export type { BlockOverrides, TableOverrideProps } from "./overrides.js";
 

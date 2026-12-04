@@ -1464,6 +1464,34 @@ function validateBlock(
 			}
 			if (value.pagination !== undefined)
 				validateTablePagination(value.pagination, `${path}.pagination`, errors);
+			if (value.filters !== undefined) {
+				if (!isRecord(value.filters) || value.filters.type !== "form") {
+					errors.push({ path: `${path}.filters`, message: "Field 'filters' must be a form block" });
+				} else {
+					validateBlock(value.filters, `${path}.filters`, errors, policy);
+				}
+			}
+			if (value.actions !== undefined) {
+				if (!Array.isArray(value.actions)) {
+					errors.push({ path: `${path}.actions`, message: "Field 'actions' must be an array" });
+				} else {
+					for (let i = 0; i < value.actions.length; i++) {
+						const element = value.actions[i] as unknown;
+						if (
+							!isRecord(element) ||
+							typeof element.type !== "string" ||
+							!TABLE_CELL_ELEMENT_TYPES.has(element.type)
+						) {
+							errors.push({
+								path: `${path}.actions[${i}]`,
+								message: `Table actions must be one of: ${[...TABLE_CELL_ELEMENT_TYPES].join(", ")}`,
+							});
+							continue;
+						}
+						validateElement(element, `${path}.actions[${i}]`, errors, policy);
+					}
+				}
+			}
 			break;
 		}
 		case "actions": {
@@ -1555,6 +1583,12 @@ function validateBlock(
 						message: "Required field 'action_id' must be a string",
 					});
 				}
+			}
+			if (value.layout !== undefined && value.layout !== "stack" && value.layout !== "inline") {
+				errors.push({
+					path: `${path}.layout`,
+					message: 'Field \'layout\' must be "stack" or "inline"',
+				});
 			}
 			break;
 		}

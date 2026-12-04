@@ -208,6 +208,7 @@ return { ...(await renderHistory(ctx, query)), download: { route: "export", quer
 routes: {
 	export: pluginRoute({
 		methods: ["GET"],
+		request: { body: "none" },
 		response: "raw",
 		handler: async (routeCtx, ctx) =>
 			pluginResponse({
@@ -276,6 +277,8 @@ For a long list, give a `table` server-side pages and open each row's details in
 	"pagination": { "page_size": 50, "first": "", "next": "c3", "last": "c9", "summary": "51–100 of 432" }
 }
 ```
+
+Put the table's filters in `filters`, a `form` block drawn in a row in the table's toolbar, and buttons, links or menus such as **Export CSV** in `actions`, at the toolbar's end. The toolbar stays above the rows while they scroll. A `form` anywhere else can also take `layout: "inline"`.
 
 Each cursor in `pagination` turns on its control; `""` stands for the first page. A control sends `page_action_id` with `{ cursor, page_size }`, and choosing a page size sends `{ cursor: "", page_size }`. Keep the page in the URL with `query` so a reload returns to it.
 

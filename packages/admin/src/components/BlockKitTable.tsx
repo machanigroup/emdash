@@ -1,4 +1,5 @@
 import {
+	FormBlockComponent,
 	formatTableCell,
 	renderElement,
 	type ActionElement,
@@ -59,6 +60,25 @@ export function BlockKitTable({ block, onAction, resolveLinkTarget }: TableOverr
 			selectedKey={block.selected_row ?? null}
 			preferencesKey={block.block_id ? `block:${block.block_id}` : undefined}
 			empty={block.empty_text}
+			toolbar={
+				block.filters || block.actions?.length ? (
+					<>
+						{block.filters && (
+							<div className="min-w-0 flex-1">
+								<FormBlockComponent
+									block={{ ...block.filters, layout: "inline" }}
+									onAction={onAction}
+								/>
+							</div>
+						)}
+						{block.actions?.map((action, index) => (
+							<span key={index} className="shrink-0">
+								{renderElement(action, onAction, undefined, resolveLinkTarget)}
+							</span>
+						))}
+					</>
+				) : undefined
+			}
 			onRowOpen={
 				rowActionId
 					? (entry) =>

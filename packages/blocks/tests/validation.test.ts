@@ -1565,3 +1565,38 @@ describe("paged tables and panels", () => {
 		]);
 	});
 });
+
+describe("table toolbars", () => {
+	it("accepts filters and actions in a table's toolbar, and rejects other blocks there", () => {
+		const table = (extra: Record<string, unknown>) => ({
+			type: "table",
+			page_action_id: "page",
+			columns: [{ key: "a", label: "A" }],
+			rows: [],
+			...extra,
+		});
+		const filters = {
+			type: "form",
+			layout: "inline",
+			fields: [{ type: "text_input", action_id: "q", label: "Search" }],
+			submit: { label: "Filter", action_id: "filter" },
+		};
+		expect(
+			validateBlocks([
+				table({ filters, actions: [{ type: "button", label: "Export", action_id: "export" }] }),
+			]).valid,
+		).toBe(true);
+		const result = validateBlocks([
+			table({
+				filters: { type: "header", text: "x" },
+				actions: [{ type: "text_input", action_id: "q", label: "Q" }],
+			}),
+			{ ...filters, layout: "grid" },
+		]);
+		expect(result.errors.map((error) => error.path)).toEqual([
+			"blocks[0].filters",
+			"blocks[0].actions[0]",
+			"blocks[1].layout",
+		]);
+	});
+});

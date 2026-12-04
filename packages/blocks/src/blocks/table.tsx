@@ -12,6 +12,7 @@ import type {
 	TableColumn,
 } from "../types.js";
 import { cn, formatRelativeTime } from "../utils.js";
+import { FormBlockComponent } from "./form.js";
 
 /** A table cell's value drawn in its column's format. Element cells are drawn by the caller. */
 export function formatTableCell(value: unknown, format: TableColumn["format"]): React.ReactNode {
@@ -82,14 +83,38 @@ export function TableBlockComponent({
 		});
 	}
 
+	const toolbar =
+		block.filters || block.actions?.length ? (
+			<div className="mb-3 flex flex-wrap items-end justify-between gap-2">
+				{block.filters && (
+					<FormBlockComponent block={{ ...block.filters, layout: "inline" }} onAction={onAction} />
+				)}
+				{block.actions?.length ? (
+					<div className="flex flex-wrap items-center gap-2">
+						{block.actions.map((action, index) => (
+							<span key={index}>
+								{renderElement(action, onAction, undefined, resolveLinkTarget)}
+							</span>
+						))}
+					</div>
+				) : null}
+			</div>
+		) : null;
+
 	if (block.rows.length === 0 && block.empty_text) {
-		return <p className="py-4 text-center text-sm text-kumo-subtle">{block.empty_text}</p>;
+		return (
+			<>
+				{toolbar}
+				<p className="py-4 text-center text-sm text-kumo-subtle">{block.empty_text}</p>
+			</>
+		);
 	}
 
 	// Below 36rem the table can't fit its columns, so each row becomes a card that lists its
 	// cells under their column labels.
 	return (
 		<div className="@container">
+			{toolbar}
 			<table className="w-full text-start text-sm @max-xl:block">
 				<thead className="@max-xl:sr-only">
 					<tr className="border-b border-kumo-line">
