@@ -103,15 +103,109 @@ describe("JsonShapeField", () => {
 		expect(onChange).toHaveBeenLastCalledWith({ cta: { href: "/contact", label: "Contact us" } });
 	});
 
-	it("shows a value that does not match its shape as JSON instead of dropping it", async () => {
-		const screen = await render(<Controlled initial={{ faqs: "not a list" }} onChange={vi.fn()} />);
-		await expect.element(screen.getByLabelText("FAQs")).toHaveValue('"not a list"');
+	it("draws a value that does not match its shape as stored, never as JSON", async () => {
+		const onChange = vi.fn();
+		const screen = await render(
+			<Controlled
+				initial={{ faqs: { question: "Old?", answer: "Kept" }, guests: "four" }}
+				onChange={onChange}
+			/>,
+		);
+		await expect.element(screen.getByLabelText("Question")).toHaveValue("Old?");
+		await expect.element(screen.getByLabelText("Guests")).toHaveValue("four");
 		await expect
 			.element(
-				screen.getByText("This value does not match the structure defined for it", {
-					exact: false,
-				}),
+				screen.getByText("doesn’t match the structure defined for it", { exact: false }).first(),
 			)
 			.toBeVisible();
+		expect(document.querySelector(".font-mono")).toBeNull();
+		await screen.getByLabelText("Question").fill("New?");
+		expect(onChange).toHaveBeenLastCalledWith({
+			faqs: { question: "New?", answer: "Kept" },
+			guests: "four",
+		});
+	});
+
+	describe("map", () => {
+		const prices: JsonShape = {
+			type: "object",
+			fields: [
+				{
+					key: "price",
+					type: "map",
+					label: "New truck price",
+					keyLabel: "Truck class",
+					values: { type: "number", label: "Price (lakh)" },
+				},
+			],
+		};
+
+		function Prices({
+			initial,
+			onChange,
+		}: {
+			initial: unknown;
+			onChange: (value: unknown) => void;
+		}) {
+			const [value, setValue] = React.useState(initial);
+			return (
+				<JsonShapeField
+					id="field-model"
+					label="Model"
+					shape={prices}
+					value={value}
+					onChange={(next) => {
+						setValue(next);
+						onChange(next);
+					}}
+				/>
+			);
+		}
+
+		it("edits values under keys that are data, and keeps their order", async () => {
+			const onChange = vi.fn();
+			const screen = await render(
+				<Prices initial={{ price: { "12T": 25, "18T": 32 } }} onChange={onChange} />,
+			);
+			const values = screen.getByLabelText("Price (lakh)");
+			await expect.element(values.first()).toHaveValue(25);
+			await values.nth(1).fill("33");
+			expect(onChange).toHaveBeenLastCalledWith({ price: { "12T": 25, "18T": 33 } });
+		});
+
+		it("adds an entry, refuses a key already used, renames and removes", async () => {
+			const onChange = vi.fn();
+			const screen = await render(
+				<Prices initial={{ price: { "12T": 25 } }} onChange={onChange} />,
+			);
+			const newKey = screen.getByLabelText("New Truck class");
+			await newKey.fill("12T");
+			await expect.element(screen.getByText("12T is already in the list")).toBeVisible();
+			await expect.element(screen.getByRole("button", { name: "Add entry" })).toBeDisabled();
+			await newKey.fill("55T");
+			await screen.getByRole("button", { name: "Add entry" }).click();
+			expect(onChange).toHaveBeenLastCalledWith({ price: { "12T": 25, "55T": null } });
+
+			const firstKey = screen.getByLabelText("Truck class", { exact: true }).first();
+			await firstKey.fill("10T");
+			(firstKey.element() as HTMLInputElement).blur();
+			expect(onChange).toHaveBeenLastCalledWith({ price: { "10T": 25, "55T": null } });
+
+			await screen.getByRole("button", { name: "Remove 55T" }).click();
+			expect(onChange).toHaveBeenLastCalledWith({ price: { "10T": 25 } });
+		});
+
+		it("puts a renamed key back when it is empty or already used", async () => {
+			const onChange = vi.fn();
+			const screen = await render(
+				<Prices initial={{ price: { "12T": 25, "18T": 32 } }} onChange={onChange} />,
+			);
+			const second = screen.getByLabelText("Truck class", { exact: true }).nth(1);
+			await second.fill("12T");
+			await expect.element(screen.getByText("12T is already in the list")).toBeVisible();
+			(second.element() as HTMLInputElement).blur();
+			await expect.element(second).toHaveValue("18T");
+			expect(onChange).not.toHaveBeenCalled();
+		});
 	});
 });

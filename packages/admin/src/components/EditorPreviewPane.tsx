@@ -79,6 +79,35 @@ export function PreviewPaneToggle({ open, onClick, controls, disabled }: Preview
 	);
 }
 
+/**
+ * What the previewed page can tell the editor, with `window.parent.postMessage`:
+ * that a visitor clicked the section with `key` (the block's `_key`), or asks to move
+ * that section to position `to`. Only messages from the preview's own frame and
+ * origin are read.
+ */
+export type PreviewMessage =
+	| { type: "emdash:preview:select-section"; key: string }
+	| { type: "emdash:preview:move-section"; key: string; to: number };
+
+export function readPreviewMessage(data: unknown): PreviewMessage | null {
+	if (typeof data !== "object" || data === null) return null;
+	const message = data as Record<string, unknown>;
+	if (typeof message.key !== "string" || message.key === "" || message.key.length > 200)
+		return null;
+	if (message.type === "emdash:preview:select-section") {
+		return { type: message.type, key: message.key };
+	}
+	if (
+		message.type === "emdash:preview:move-section" &&
+		typeof message.to === "number" &&
+		Number.isSafeInteger(message.to) &&
+		message.to >= 0
+	) {
+		return { type: message.type, key: message.key, to: message.to };
+	}
+	return null;
+}
+
 export interface EditorPreviewPaneProps {
 	id: string;
 	/** Resolves a fresh, signed preview URL for the entry's saved draft. */
@@ -86,6 +115,8 @@ export interface EditorPreviewPaneProps {
 	/** Changes whenever a save lands, which reloads the preview. */
 	version: string | number | null;
 	onClose: () => void;
+	/** A section clicked or moved in the preview. */
+	onMessage?: (message: PreviewMessage) => void;
 	className?: string;
 }
 
@@ -95,6 +126,7 @@ export function EditorPreviewPane({
 	resolveUrl,
 	version,
 	onClose,
+	onMessage,
 	className,
 }: EditorPreviewPaneProps) {
 	const { t } = useLingui();
@@ -135,6 +167,28 @@ export function EditorPreviewPane({
 			clearTimeout(timer);
 		};
 	}, [version, reloads]);
+
+	const frameRef = React.useRef<HTMLIFrameElement>(null);
+	const onMessageRef = React.useRef(onMessage);
+	onMessageRef.current = onMessage;
+	React.useEffect(() => {
+		if (!url) return;
+		let origin: string;
+		try {
+			origin = new URL(url, window.location.href).origin;
+		} catch {
+			return;
+		}
+		// An opaque origin ("null") is shared by every sandboxed or data: frame, so it proves nothing.
+		if (origin === "null") return;
+		const listener = (event: MessageEvent) => {
+			if (event.origin !== origin || event.source !== frameRef.current?.contentWindow) return;
+			const message = readPreviewMessage(event.data);
+			if (message) onMessageRef.current?.(message);
+		};
+		window.addEventListener("message", listener);
+		return () => window.removeEventListener("message", listener);
+	}, [url]);
 
 	const shown = url ? displayAddress(url) : null;
 
@@ -217,6 +271,7 @@ export function EditorPreviewPane({
 					</p>
 				) : url ? (
 					<iframe
+						ref={frameRef}
 						key={url}
 						src={url}
 						title={t`Preview of this entry`}

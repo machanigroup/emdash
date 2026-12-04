@@ -108,6 +108,7 @@ function PickerList({
 			!needle ||
 			blockType.label.toLocaleLowerCase().includes(needle) ||
 			blockType.slug.toLocaleLowerCase().includes(needle) ||
+			blockType.description?.toLocaleLowerCase().includes(needle) ||
 			blockType.category?.toLocaleLowerCase().includes(needle);
 		if (!matches) continue;
 		const category = blockType.category || t`Other`;
