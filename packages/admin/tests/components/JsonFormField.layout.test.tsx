@@ -36,6 +36,7 @@ const value = {
 	icePriceLakh: { "12T": 25, [longKey]: 65 },
 	dieselKmpl: { "12T": [6, 4.1, 2.7], [longKey]: [1.8, 1.3, 0.8] },
 	guests: { note: longWord, list: [longWord] },
+	contactEmail: `${longWord}@example.com`,
 };
 
 describe("JSON form layout", () => {
@@ -43,27 +44,31 @@ describe("JSON form layout", () => {
 		MAIN_COLUMN_WIDTHS.flatMap((width) =>
 			(["ltr", "rtl"] as const).map((dir) => [width, dir] as const),
 		),
-	)("keeps maps and values drawn as stored inside the column at %ipx (%s)", async (width, dir) => {
-		const screen = await render(
-			<div data-testid="column" dir={dir} style={{ width }}>
-				<JsonShapeField
-					id="field-model"
-					label="Retrofit calculator figures"
-					shape={shape}
-					value={value}
-					onChange={() => {}}
-				/>
-			</div>,
-		);
-		const column = screen.getByTestId("column").element();
-		for (let pass = 0; pass < 6; pass++) {
-			for (const button of column.querySelectorAll<HTMLElement>('[aria-expanded="false"]')) {
-				button.click();
+	)(
+		"keeps maps, values drawn as stored and other values inside the column at %ipx (%s)",
+		async (width, dir) => {
+			const screen = await render(
+				<div data-testid="column" dir={dir} style={{ width }}>
+					<JsonShapeField
+						id="field-model"
+						label="Retrofit calculator figures"
+						shape={shape}
+						value={value}
+						onChange={() => {}}
+					/>
+				</div>,
+			);
+			const column = screen.getByTestId("column").element();
+			for (let pass = 0; pass < 6; pass++) {
+				for (const button of column.querySelectorAll<HTMLElement>('[aria-expanded="false"]')) {
+					button.click();
+				}
+				await new Promise((resolve) => setTimeout(resolve, 0));
 			}
-			await new Promise((resolve) => setTimeout(resolve, 0));
-		}
-		await expect.element(screen.getByLabelText("Price").first()).toBeVisible();
-		await expect.element(screen.getByLabelText("Note")).toBeVisible();
-		expect(layoutOverflow(column)).toEqual(FITS);
-	});
+			await expect.element(screen.getByLabelText("Price").first()).toBeVisible();
+			await expect.element(screen.getByLabelText("Note")).toBeVisible();
+			await expect.element(screen.getByLabelText("Contact email")).toBeVisible();
+			expect(layoutOverflow(column)).toEqual(FITS);
+		},
+	);
 });

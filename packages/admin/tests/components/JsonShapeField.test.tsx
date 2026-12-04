@@ -60,6 +60,18 @@ describe("JsonShapeField", () => {
 		expect(onChange).toHaveBeenLastCalledWith({ headline: "New", legacy: { keep: [1] } });
 	});
 
+	it("draws keys the shape doesn't declare under Other values, closed, and edits them", async () => {
+		const onChange = vi.fn();
+		const screen = await render(
+			<Controlled initial={{ headline: "Hi", email: "hello@example.com" }} onChange={onChange} />,
+		);
+		const other = screen.getByRole("button", { name: /^Other values/ });
+		await expect.element(other).toHaveAttribute("aria-expanded", "false");
+		await other.click();
+		await screen.getByLabelText("Email").fill("team@example.com");
+		expect(onChange).toHaveBeenLastCalledWith({ headline: "Hi", email: "team@example.com" });
+	});
+
 	it("writes typed values for switches and numbers", async () => {
 		const onChange = vi.fn();
 		const screen = await render(<Controlled initial={{}} onChange={onChange} />);

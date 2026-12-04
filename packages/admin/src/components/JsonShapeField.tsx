@@ -430,6 +430,8 @@ function RootObject({
 	const matches = (member: JsonShapeMember) =>
 		!filter || jsonShapeMatches(member, jsonMemberLabel(member), filter);
 	const visible = shape.fields.filter((member) => shown(member) && matches(member));
+	const declared = new Set(shape.fields.map((member) => member.key));
+	const undeclared = filter ? [] : Object.keys(record).filter((key) => !declared.has(key));
 	const others = shape.fields.filter((member) => !shown(member) && matches(member));
 
 	const keep = (key: string) => {
@@ -475,6 +477,15 @@ function RootObject({
 					{t`No fields match “${query.trim()}”`}
 				</p>
 			)}
+			{undeclared.length > 0 && (
+				<UndeclaredValues
+					id={`${id}.other-values`}
+					keys={undeclared}
+					record={record}
+					onChange={onChange}
+					readOnly={readOnly}
+				/>
+			)}
 			{others.length > 0 && (
 				<div
 					role="group"
@@ -514,6 +525,65 @@ function RootObject({
 				</div>
 			)}
 		</div>
+	);
+}
+
+/**
+ * Keys the entry holds that its shape doesn't declare, drawn as stored under one closed block,
+ * so every value can be reached without JSON.
+ */
+function UndeclaredValues({
+	id,
+	keys,
+	record,
+	onChange,
+	readOnly,
+}: {
+	id: string;
+	keys: string[];
+	record: Record<string, unknown>;
+	onChange: (value: unknown) => void;
+	readOnly?: boolean;
+}) {
+	const { t } = useLingui();
+	const subset = Object.fromEntries(keys.map((key) => [key, record[key]]));
+	const [shape] = React.useState(() => inferJsonShape(subset));
+	return (
+		<Block
+			id={id}
+			label={t`Other values`}
+			summary={plural(keys.length, { one: "# value", other: "# values" })}
+			defaultOpen={false}
+		>
+			{(labelId) => (
+				<>
+					<p className="text-xs leading-4 text-kumo-subtle">
+						{t`This entry holds these values, but the field’s structure doesn’t describe them, so they’re shown as stored.`}
+					</p>
+					<ShapeNode
+						id={id}
+						label={t`Other values`}
+						shape={shape}
+						value={subset}
+						onChange={(next) => {
+							const nextRecord = isJsonRecord(next) ? next : {};
+							const merged: Record<string, unknown> = {};
+							for (const [key, member] of Object.entries(record)) {
+								if (!keys.includes(key)) merged[key] = member;
+								else if (Object.hasOwn(nextRecord, key)) merged[key] = nextRecord[key];
+							}
+							for (const [key, member] of Object.entries(nextRecord)) {
+								if (!Object.hasOwn(merged, key)) merged[key] = member;
+							}
+							onChange(merged);
+						}}
+						readOnly={readOnly}
+						depth={1}
+						labelledBy={labelId}
+					/>
+				</>
+			)}
+		</Block>
 	);
 }
 
