@@ -36,6 +36,14 @@ export type AuditAction =
 	| "org_member_add"
 	| "org_member_role_change"
 	| "org_member_remove"
+	| "plugin_store_install"
+	| "plugin_store_remove"
+	| "plugin_store_listing_approve"
+	| "plugin_store_listing_unapprove"
+	| "plugin_store_repo_add"
+	| "plugin_store_repo_remove"
+	| "plugin_store_token_set"
+	| "plugin_store_token_remove"
 	| "security_alert";
 
 export type AuditStatus = "success" | "failure" | "denied";
