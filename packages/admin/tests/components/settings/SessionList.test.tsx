@@ -91,8 +91,12 @@ describe("SessionList", () => {
 			</Toasty>,
 		);
 		await expect.element(screen.getByText("This session")).toBeVisible();
-		expect(screen.getByRole("button", { name: "Sign out", exact: true }).elements()).toHaveLength(4);
+		expect(screen.getByRole("button", { name: "Sign out", exact: true }).elements()).toHaveLength(
+			4,
+		);
 		await screen.getByRole("button", { name: "Show 12 more sessions" }).click();
-		expect(screen.getByRole("button", { name: "Sign out", exact: true }).elements()).toHaveLength(16);
+		expect(screen.getByRole("button", { name: "Sign out", exact: true }).elements()).toHaveLength(
+			16,
+		);
 	});
 });

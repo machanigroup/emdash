@@ -30,12 +30,22 @@ const forms = [
 		pages: [
 			{
 				fields: [
-					field("a", "text", "Full name as it appears on your government-issued identification document", "fullName"),
+					field(
+						"a",
+						"text",
+						"Full name as it appears on your government-issued identification document",
+						"fullName",
+					),
 					field("b", "email", "Email", "email"),
 				],
 			},
 		],
-		settings: { confirmationMessage: "Thanks", notifyEmails: [longEmail], spamProtection: "none", submitLabel: "Send" },
+		settings: {
+			confirmationMessage: "Thanks",
+			notifyEmails: [longEmail],
+			spamProtection: "none",
+			submitLabel: "Send",
+		},
 		createdAt: "2026-12-01T00:00:00.000Z",
 		updatedAt: "2026-12-01T00:00:00.000Z",
 	},
@@ -47,7 +57,12 @@ const forms = [
 		submissionCount: 0,
 		lastSubmissionAt: null,
 		pages: [{ fields: [field("a", "text", "Name", "name")] }],
-		settings: { confirmationMessage: "Thanks", notifyEmails: [], spamProtection: "honeypot", submitLabel: "Send" },
+		settings: {
+			confirmationMessage: "Thanks",
+			notifyEmails: [],
+			spamProtection: "honeypot",
+			submitLabel: "Send",
+		},
 		createdAt: "2026-12-01T00:00:00.000Z",
 		updatedAt: "2026-12-01T00:00:00.000Z",
 	},
@@ -76,8 +91,8 @@ function respond(data: unknown) {
 beforeEach(() => {
 	vi.stubGlobal(
 		"fetch",
-		vi.fn(async (input: RequestInfo | URL) => {
-			const url = String(input);
+		vi.fn(async (input: string | URL) => {
+			const url = input.toString();
 			if (url.endsWith("/forms/list")) return respond({ items: forms });
 			if (url.endsWith("/submissions/list")) return respond({ items: submissions });
 			return respond({});
@@ -126,17 +141,20 @@ describe("Forms plugin screens fit the admin's main column", () => {
 		expect(layoutOverflow(column)).toEqual(FITS);
 	});
 
-	it.each(cases)("the form picker and status filter don't overlap at %ipx (%s)", async (width, dir) => {
-		const { screen } = await renderInColumn(width, dir, <Submissions />);
-		const picker = screen.getByRole("combobox", { name: "Select form" });
-		const status = screen.getByRole("combobox", { name: "Filter by status" });
-		await expect.element(picker).toBeVisible();
-		const a = picker.element().getBoundingClientRect();
-		const b = status.element().getBoundingClientRect();
-		const overlapX = Math.min(a.right, b.right) - Math.max(a.left, b.left);
-		const overlapY = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
-		expect(overlapX <= 0 || overlapY <= 0).toBe(true);
-	});
+	it.each(cases)(
+		"the form picker and status filter don't overlap at %ipx (%s)",
+		async (width, dir) => {
+			const { screen } = await renderInColumn(width, dir, <Submissions />);
+			const picker = screen.getByRole("combobox", { name: "Select form" });
+			const status = screen.getByRole("combobox", { name: "Filter by status" });
+			await expect.element(picker).toBeVisible();
+			const a = picker.element().getBoundingClientRect();
+			const b = status.element().getBoundingClientRect();
+			const overlapX = Math.min(a.right, b.right) - Math.max(a.left, b.left);
+			const overlapY = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+			expect(overlapX <= 0 || overlapY <= 0).toBe(true);
+		},
+	);
 
 	it.each(cases)("Recent Submissions widget at %ipx (%s)", async (width, dir) => {
 		const { screen, column } = await renderInColumn(width, dir, <RecentSubmissions />);

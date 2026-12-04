@@ -180,7 +180,9 @@ function Detail({
 	children: React.ReactNode;
 }) {
 	return (
-		<div className={`grid min-w-0 content-start gap-0.5 [&_*]:max-w-full [&_*]:whitespace-normal ${className ?? ""}`}>
+		<div
+			className={`grid min-w-0 content-start gap-0.5 [&_*]:max-w-full [&_*]:whitespace-normal ${className ?? ""}`}
+		>
 			<dt className="text-xs leading-5 text-kumo-subtle">{label}</dt>
 			<dd className="flex min-w-0 flex-col items-start gap-1">{children}</dd>
 		</div>
