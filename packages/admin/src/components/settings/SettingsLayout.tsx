@@ -48,9 +48,9 @@ export function SettingsSection({
 	const headingId = React.useId();
 
 	return (
-		<section aria-labelledby={headingId}>
+		<section aria-labelledby={headingId} className="min-w-0">
 			<div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-				<div className="grid gap-1">
+				<div className="grid min-w-0 gap-1">
 					<h2 id={headingId} className="text-lg font-semibold leading-6 text-balance">
 						{title}
 					</h2>

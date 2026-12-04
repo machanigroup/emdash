@@ -4,9 +4,10 @@
 
 import { Badge, Banner, Button, Loader, useKumoToastManager } from "@cloudflare/kumo";
 import type { MessageDescriptor } from "@lingui/core";
-import { msg } from "@lingui/core/macro";
+import { msg, plural } from "@lingui/core/macro";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import * as React from "react";
 
 import { fetchSessions, revokeOtherSessions, revokeSession, type UserSession } from "../../lib/api";
 import { formatRelativeTime } from "../../lib/utils.js";
@@ -43,8 +44,12 @@ function match(table: Array<[RegExp, string]>, value: string): string | null {
 	return table.find(([pattern]) => pattern.test(value))?.[1] ?? null;
 }
 
+/** Sessions shown before "Show more"; the current one is always among them. */
+const SESSIONS_SHOWN = 5;
+
 export function SessionList() {
 	const { t, i18n } = useLingui();
+	const [showAll, setShowAll] = React.useState(false);
 	const queryClient = useQueryClient();
 	const toastManager = useKumoToastManager();
 	const { data, isLoading, error } = useQuery({ queryKey: ["sessions"], queryFn: fetchSessions });
@@ -81,6 +86,9 @@ export function SessionList() {
 	};
 
 	const others = data?.filter((session) => !session.current) ?? [];
+	const ordered = [...(data?.filter((session) => session.current) ?? []), ...others];
+	const shown = showAll ? ordered : ordered.slice(0, SESSIONS_SHOWN);
+	const hiddenCount = ordered.length - shown.length;
 
 	return (
 		<SettingsSection
@@ -105,9 +113,9 @@ export function SessionList() {
 				</SettingRow>
 			) : (
 				<>
-					{data?.map((session) => (
-						<SettingRow key={session.id}>
-							<div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+					{shown.map((session) => (
+						<SettingRow key={session.id} className="@container">
+							<div className="flex flex-col gap-2 @md:flex-row @md:items-center @md:justify-between">
 								<div className="min-w-0">
 									<div className="flex flex-wrap items-center gap-2 text-sm font-medium">
 										<span>{deviceLabel(session)}</span>
@@ -146,6 +154,16 @@ export function SessionList() {
 							</div>
 						</SettingRow>
 					))}
+					{hiddenCount > 0 && (
+						<SettingRow className="py-2">
+							<Button variant="ghost" size="sm" onClick={() => setShowAll(true)}>
+								{plural(hiddenCount, {
+									one: "Show # more session",
+									other: "Show # more sessions",
+								})}
+							</Button>
+						</SettingRow>
+					)}
 					{others.length > 0 && (
 						<SettingRow>
 							<div className="flex justify-end">

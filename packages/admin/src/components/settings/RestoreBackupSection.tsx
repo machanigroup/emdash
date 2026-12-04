@@ -175,6 +175,16 @@ export function RestoreBackupSection({
 				</SettingRow>
 			) : null}
 
+			{storageAvailable && !preview && !previewMutation.error ? (
+				<SettingRow>
+					<p className="text-sm text-kumo-subtle">
+						{previewMutation.isPending
+							? t`Reading the backup file...`
+							: t`No backup file chosen. Choose one to see what restoring it would change; nothing changes until you confirm.`}
+					</p>
+				</SettingRow>
+			) : null}
+
 			{previewMutation.error ? (
 				<SettingRow>
 					<Banner
