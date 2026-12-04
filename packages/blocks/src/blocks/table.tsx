@@ -79,16 +79,18 @@ export function TableBlockComponent({
 		return <p className="py-4 text-center text-sm text-kumo-subtle">{block.empty_text}</p>;
 	}
 
+	// Below 36rem the table can't fit its columns, so each row becomes a card that lists its
+	// cells under their column labels.
 	return (
-		<div className="overflow-x-auto">
-			<table className="w-full text-start text-sm">
-				<thead>
+		<div className="@container">
+			<table className="w-full text-start text-sm @max-xl:block">
+				<thead className="@max-xl:sr-only">
 					<tr className="border-b border-kumo-line">
 						{block.columns.map((col) => (
 							<th
 								key={col.key}
 								className={cn(
-									"px-3 py-2 text-start text-sm font-medium text-kumo-subtle",
+									"px-3 py-2 text-start text-sm font-medium whitespace-nowrap text-kumo-subtle",
 									col.sortable && "cursor-pointer select-none",
 									col.format === "element" && "text-end",
 								)}
@@ -104,15 +106,21 @@ export function TableBlockComponent({
 						))}
 					</tr>
 				</thead>
-				<tbody>
+				<tbody className="@max-xl:block">
 					{block.rows.map((row, i) => (
-						<tr key={i} className="border-b border-kumo-line last:border-0">
+						<tr
+							key={i}
+							className="border-b border-kumo-line last:border-0 @max-xl:grid @max-xl:gap-1.5 @max-xl:py-3"
+						>
 							{block.columns.map((col) => (
 								<td
 									key={col.key}
+									data-label={col.format === "element" ? undefined : col.label}
 									className={cn(
-										"px-3 py-2 text-kumo-default",
-										col.format === "element" && "text-end",
+										"min-w-0 px-3 py-2 wrap-anywhere text-kumo-default @max-xl:flex @max-xl:items-baseline @max-xl:gap-3 @max-xl:py-0",
+										col.format === "element" && "text-end @max-xl:text-start",
+										col.format !== "element" &&
+											"@max-xl:before:w-28 @max-xl:before:shrink-0 @max-xl:before:text-kumo-subtle @max-xl:before:content-[attr(data-label)]",
 									)}
 								>
 									{col.format === "element"

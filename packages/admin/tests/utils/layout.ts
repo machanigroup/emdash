@@ -18,9 +18,24 @@ function insideTruncation(element: Element, root: Element) {
 	return false;
 }
 
+/** Whether `element` or an ancestor below `root` is hidden for everyone but screen readers. */
+function visuallyHidden(element: Element, root: Element) {
+	for (let node: Element | null = element; node && node !== root; node = node.parentElement) {
+		if (getComputedStyle(node).clipPath === "inset(50%)") return true;
+	}
+	return false;
+}
+
+function hasOwnText(element: Element) {
+	return [...element.childNodes].some(
+		(node) => node.nodeType === Node.TEXT_NODE && (node.textContent ?? "").trim() !== "",
+	);
+}
+
 function describe(element: Element) {
 	const text = (element.textContent ?? "").trim().replace(/\s+/g, " ").slice(0, 40);
-	return `<${element.localName}>${text ? ` "${text}"` : ""}`;
+	const classes = String(element.getAttribute("class") ?? "").split(" ").slice(0, 3).join(".");
+	return `<${element.localName}${classes ? `.${classes}` : ""}>${text ? ` "${text}"` : ""}`;
 }
 
 /**
@@ -41,12 +56,14 @@ export function layoutOverflow(root: Element) {
 		if (element instanceof SVGElement && element.localName !== "svg") continue;
 		const rect = element.getBoundingClientRect();
 		if (rect.width <= 2 || rect.height <= 2) continue;
-		if (element.closest(".sr-only")) continue;
+		if (visuallyHidden(element, root)) continue;
 		if (insideTruncation(element, root)) continue;
 		const own = getComputedStyle(element);
 		if (element.scrollWidth > element.clientWidth + 1 && element.clientWidth > 0) {
 			if (/auto|scroll/.test(own.overflowX)) scrolling.push(describe(element));
-			else if (own.overflowX === "visible" && !truncates(element)) spilling.push(describe(element));
+			else if (own.overflowX === "visible" && !truncates(element) && hasOwnText(element)) {
+				spilling.push(describe(element));
+			}
 		}
 		if (element === root) continue;
 		if (rect.left < left || rect.right > right) {

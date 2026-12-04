@@ -767,7 +767,6 @@ async function buildSettingsPage(ctx: PluginContext, test?: TestOutcome) {
 					text: "Send notifications to external services when content changes.",
 				},
 				...(test ? [testBanner(test)] : []),
-				{ type: "divider" },
 				{
 					type: "form",
 					block_id: "webhook-settings",
@@ -810,19 +809,12 @@ async function buildSettingsPage(ctx: PluginContext, test?: TestOutcome) {
 					],
 					submit: { label: "Save Settings", action_id: "save_settings" },
 				},
-				{ type: "divider" },
-				{ type: "section", text: "**Payload Preview**" },
-				{ type: "section", text: "```json\n" + payloadPreview + "\n```" },
+				{ type: "header", text: "Payload preview" },
+				{ type: "context", text: "Each event is sent as a JSON body like this one." },
+				{ type: "code", code: payloadPreview, language: "jsonc" },
 				{
 					type: "actions",
-					elements: [
-						{
-							type: "button",
-							label: "Test Webhook",
-							action_id: "test_webhook",
-							style: "primary",
-						},
-					],
+					elements: [{ type: "button", label: "Test Webhook", action_id: "test_webhook" }],
 				},
 			],
 		};
