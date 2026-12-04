@@ -72,3 +72,10 @@ export const peopleListQuery = z.object({
 	limit: z.coerce.number().int().min(1).max(100).optional(),
 	search: z.string().trim().max(200).optional(),
 });
+
+/** Without any of these, the organizations list returns every organization, as before. */
+export const orgListQuery = z.object({
+	cursor: z.string().max(2048).optional(),
+	limit: z.coerce.number().int().min(1).max(100).optional(),
+	search: z.string().trim().max(200).optional(),
+});

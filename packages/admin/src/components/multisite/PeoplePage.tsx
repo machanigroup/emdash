@@ -5,35 +5,53 @@
  * of the organizations they administer.
  */
 
-import { Badge, Banner, Button, Input, Loader, useKumoToastManager } from "@cloudflare/kumo";
+import { Badge, Banner, Button, Input, useKumoToastManager } from "@cloudflare/kumo";
 import { plural } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
-import { useInfiniteQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { MagnifyingGlass } from "@phosphor-icons/react";
+import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import * as React from "react";
 
 import { endPersonSessions, fetchPeople, type PersonSummary } from "../../lib/api";
+import { cursorQuery, useCursorPages, useListUrlState } from "../../lib/list-url-state.js";
 import { formatRelativeTime } from "../../lib/utils.js";
 import { ConfirmDialog } from "../ConfirmDialog.js";
-import { SettingRow, SettingsFrame, SettingsSection } from "../settings/SettingsLayout.js";
+import { DetailsPanel } from "../DetailsPanel.js";
+import { PagedDataTable, type PagedColumn } from "../PagedDataTable.js";
+import { SettingsFrame } from "../settings/SettingsLayout.js";
 import { useRolesConfig } from "../users/useRolesConfig.js";
 
 const ROLE_ADMIN = 50;
+
+function personLabel(person: PersonSummary) {
+	return person.name || person.email;
+}
 
 export function PeoplePage() {
 	const { t, i18n } = useLingui();
 	const { getRoleLabel } = useRolesConfig();
 	const queryClient = useQueryClient();
 	const toastManager = useKumoToastManager();
-	const [search, setSearch] = React.useState("");
-	const [submitted, setSubmitted] = React.useState("");
+	const state = useListUrlState();
+	const submitted = state.get("q");
+	const [search, setSearch] = React.useState(submitted);
 	const [signingOut, setSigningOut] = React.useState<PersonSummary | null>(null);
+	const openId = state.get("person");
+	React.useEffect(() => setSearch(submitted), [submitted]);
 
-	const query = useInfiniteQuery({
-		queryKey: ["multisite", "people", submitted],
-		queryFn: ({ pageParam }) => fetchPeople({ cursor: pageParam, search: submitted || undefined }),
-		initialPageParam: undefined as string | undefined,
-		getNextPageParam: (page) => page.nextCursor,
+	const { cursor, limit } = cursorQuery(state);
+	const query = useQuery({
+		queryKey: ["multisite", "people", submitted, cursor, limit],
+		queryFn: () => fetchPeople({ cursor, limit, search: submitted || undefined }),
+		placeholderData: keepPreviousData,
+	});
+	const people = query.data?.items ?? [];
+	const pagination = useCursorPages({
+		state,
+		listKey: `people|${submitted}`,
+		nextCursor: query.data?.nextCursor,
+		shown: people.length,
 	});
 
 	const signOutMutation = useMutation({
@@ -47,39 +65,75 @@ export function PeoplePage() {
 
 	const title = t`People`;
 	const description = t`Everyone who can sign in to this admin, the organizations they belong to, and their roles.`;
-	const people = query.data?.pages.flatMap((page) => page.items) ?? [];
-	const signingOutName = signingOut?.name || signingOut?.email || "";
-	const canManageSessions = query.data?.pages[0]?.canManageSessions ?? false;
+	const signingOutName = signingOut ? personLabel(signingOut) : "";
+	const canManageSessions = query.data?.canManageSessions ?? false;
+	const open = openId ? people.find((person) => person.userId === openId) : undefined;
+	const lastSignIn = (person: PersonSummary) =>
+		person.lastLoginAt
+			? t`Last signed in ${formatRelativeTime(person.lastLoginAt, i18n.locale)}`
+			: t`Never signed in`;
+
+	const columns: PagedColumn<PersonSummary>[] = [
+		{
+			key: "person",
+			label: t`Person`,
+			render: (person) => (
+				<span className="flex min-w-0 items-center gap-2">
+					<span className="truncate">{person.name || <bdi dir="ltr">{person.email}</bdi>}</span>
+					{person.deploymentRole >= ROLE_ADMIN && (
+						<Badge variant="primary">{t`Deployment Admin`}</Badge>
+					)}
+					{person.disabled && <Badge variant="destructive">{t`Disabled`}</Badge>}
+				</span>
+			),
+			title: personLabel,
+		},
+		{
+			key: "email",
+			label: t`Email`,
+			render: (person) => <bdi dir="ltr">{person.email}</bdi>,
+			title: (person) => person.email,
+			hideable: true,
+		},
+		{
+			key: "organizations",
+			label: t`Organizations`,
+			render: (person) =>
+				person.organizations.length === 0 ? (
+					<span className="text-kumo-subtle">{t`No organization`}</span>
+				) : (
+					person.organizations
+						.map((org) => t`${org.orgName} (${getRoleLabel(org.role)})`)
+						.join(", ")
+				),
+			title: (person) => person.organizations.map((org) => org.orgName).join(", "),
+			hideable: true,
+		},
+		{
+			key: "lastLogin",
+			label: t`Last sign-in`,
+			width: "9rem",
+			render: (person) =>
+				person.lastLoginAt ? (
+					formatRelativeTime(person.lastLoginAt, i18n.locale)
+				) : (
+					<span className="text-kumo-subtle">{t`Never`}</span>
+				),
+			hideable: true,
+		},
+		{
+			key: "sessions",
+			label: t`Sessions`,
+			width: "6rem",
+			align: "end",
+			render: (person) => i18n.number(person.activeSessions),
+			hideable: true,
+		},
+	];
 
 	return (
 		<SettingsFrame title={title} description={description}>
-			<form
-				role="search"
-				className="mb-6 flex items-end gap-2"
-				onSubmit={(event) => {
-					event.preventDefault();
-					setSubmitted(search.trim());
-				}}
-			>
-				<div className="min-w-0 flex-1">
-					<Input
-						label={t`Search people`}
-						placeholder={t`Name or email`}
-						value={search}
-						onChange={(event) => setSearch(event.target.value)}
-					/>
-				</div>
-				<Button type="submit" variant="secondary">
-					{t`Search`}
-				</Button>
-			</form>
-
-			{query.isLoading ? (
-				<div role="status" className="flex items-center gap-2 text-sm text-kumo-subtle">
-					<Loader size="sm" />
-					<span>{t`Loading...`}</span>
-				</div>
-			) : query.error ? (
+			{query.error ? (
 				<Banner
 					variant="error"
 					title={t`Failed to load people`}
@@ -87,89 +141,114 @@ export function PeoplePage() {
 					role="alert"
 				/>
 			) : (
-				<SettingsSection title={plural(people.length, { one: "# person", other: "# people" })}>
-					{people.length === 0 ? (
-						<SettingRow className="py-8 text-center text-sm text-kumo-subtle">
-							{t`No one matches.`}
-						</SettingRow>
-					) : (
-						people.map((person) => (
-							<SettingRow key={person.userId} className="@container">
-								<div className="flex flex-col gap-3 @md:flex-row @md:items-start @md:justify-between">
-									<div className="grid min-w-0 gap-1">
-										<div className="flex flex-wrap items-center gap-2">
-											<span className="truncate text-sm font-medium">
-												{person.name || <bdi dir="ltr">{person.email}</bdi>}
-											</span>
-											{person.deploymentRole >= ROLE_ADMIN && (
-												<Badge variant="primary">{t`Deployment Admin`}</Badge>
-											)}
-											{person.disabled && <Badge variant="destructive">{t`Disabled`}</Badge>}
-										</div>
-										{person.name && (
-											<div className="truncate text-sm text-kumo-subtle">
-												<bdi dir="ltr">{person.email}</bdi>
-											</div>
-										)}
-										<ul className="grid min-w-0 gap-1.5" aria-label={t`Organizations`}>
-											{person.organizations.length === 0 ? (
-												<li className="text-sm text-kumo-subtle">{t`No organization`}</li>
-											) : (
-												person.organizations.map((org) => (
-													<li key={org.orgId} className="min-w-0 text-sm wrap-anywhere">
-														<Link
-															to="/organizations/$orgId"
-															params={{ orgId: org.orgId }}
-															className="me-2 hover:underline"
-														>
-															{org.orgName}
-														</Link>
-														<Badge variant="neutral">{getRoleLabel(org.role)}</Badge>
-														{org.siteRoles.map((siteRole) => (
-															<span
-																key={siteRole.siteId}
-																className="block text-xs text-kumo-subtle"
-															>
-																{t`${siteRole.siteName}: ${getRoleLabel(siteRole.role)}`}
-															</span>
-														))}
-													</li>
-												))
-											)}
-										</ul>
-										<div className="text-sm text-kumo-subtle">
-											{person.lastLoginAt
-												? t`Last signed in ${formatRelativeTime(person.lastLoginAt, i18n.locale)}`
-												: t`Never signed in`}
-											{" · "}
-											{plural(person.activeSessions, {
-												one: "# active session",
-												other: "# active sessions",
-											})}
-										</div>
-									</div>
-									{canManageSessions && person.activeSessions > 0 && (
-										<Button variant="secondary" size="sm" onClick={() => setSigningOut(person)}>
-											{t`Sign out everywhere`}
-										</Button>
-									)}
-								</div>
-							</SettingRow>
-						))
-					)}
-				</SettingsSection>
+				<PagedDataTable
+					fill
+					label={title}
+					columns={columns}
+					rows={people}
+					rowKey={(person) => person.userId}
+					loading={query.isFetching}
+					preferencesKey="people"
+					selectedKey={open?.userId ?? null}
+					onRowOpen={(person) => state.set({ person: person.userId })}
+					openLabel={(person) => t`Show ${personLabel(person)}`}
+					empty={t`No one matches.`}
+					pagination={pagination}
+					toolbar={
+						<form
+							role="search"
+							className="flex min-w-0 flex-1 items-center gap-2"
+							onSubmit={(event) => {
+								event.preventDefault();
+								state.set({ q: search.trim(), cursor: null });
+							}}
+						>
+							<Input
+								size="sm"
+								className="min-w-0 flex-1"
+								aria-label={t`Search people`}
+								placeholder={t`Name or email`}
+								value={search}
+								onChange={(event) => setSearch(event.target.value)}
+							/>
+							<Button type="submit" size="sm" variant="secondary" icon={<MagnifyingGlass />}>
+								{t`Search`}
+							</Button>
+						</form>
+					}
+				/>
 			)}
 
-			{query.hasNextPage && (
-				<div className="flex justify-center">
-					<Button
-						variant="secondary"
-						disabled={query.isFetchingNextPage}
-						onClick={() => void query.fetchNextPage()}
-					>
-						{query.isFetchingNextPage ? t`Loading...` : t`Load more`}
-					</Button>
-				</div>
+			{open && (
+				<DetailsPanel title={personLabel(open)} onClose={() => state.set({ person: null })}>
+					<dl className="grid gap-4 text-sm">
+						<div className="grid gap-1">
+							<dt className="text-kumo-subtle">{t`Email`}</dt>
+							<dd className="wrap-anywhere">
+								<bdi dir="ltr">{open.email}</bdi>
+							</dd>
+						</div>
+						{(open.deploymentRole >= ROLE_ADMIN || open.disabled) && (
+							<div className="flex flex-wrap gap-2">
+								{open.deploymentRole >= ROLE_ADMIN && (
+									<Badge variant="primary">{t`Deployment Admin`}</Badge>
+								)}
+								{open.disabled && <Badge variant="destructive">{t`Disabled`}</Badge>}
+							</div>
+						)}
+						<div className="grid gap-1">
+							<dt className="text-kumo-subtle">{t`Organizations`}</dt>
+							<dd>
+								<ul className="grid min-w-0 gap-1.5" aria-label={t`Organizations`}>
+									{open.organizations.length === 0 ? (
+										<li className="text-kumo-subtle">{t`No organization`}</li>
+									) : (
+										open.organizations.map((org) => (
+											<li key={org.orgId} className="min-w-0 wrap-anywhere">
+												<Link
+													to="/organizations/$orgId"
+													params={{ orgId: org.orgId }}
+													className="me-2 hover:underline"
+												>
+													{org.orgName}
+												</Link>
+												<Badge variant="neutral">{getRoleLabel(org.role)}</Badge>
+												{org.siteRoles.map((siteRole) => (
+													<span key={siteRole.siteId} className="block text-xs text-kumo-subtle">
+														{t`${siteRole.siteName}: ${getRoleLabel(siteRole.role)}`}
+													</span>
+												))}
+											</li>
+										))
+									)}
+								</ul>
+							</dd>
+						</div>
+						<div className="grid gap-1">
+							<dt className="text-kumo-subtle">{t`Sign-in`}</dt>
+							<dd>
+								{lastSignIn(open)}
+								{" · "}
+								{plural(open.activeSessions, {
+									one: "# active session",
+									other: "# active sessions",
+								})}
+							</dd>
+						</div>
+					</dl>
+					{canManageSessions && open.activeSessions > 0 && (
+						<Button
+							className="mt-6"
+							variant="secondary"
+							onClick={() => {
+								state.set({ person: null });
+								setSigningOut(open);
+							}}
+						>
+							{t`Sign out everywhere`}
+						</Button>
+					)}
+				</DetailsPanel>
 			)}
 
 			<ConfirmDialog

@@ -10,9 +10,11 @@ import { useQuery } from "@tanstack/react-query";
 import * as React from "react";
 
 import { fetchSiteHealth, type SiteHealth } from "../../lib/api/multisite-ops.js";
+import { useListUrlState, useLoadedPages } from "../../lib/list-url-state.js";
 import { formatDate, formatRelativeTime } from "../../lib/utils.js";
-import { DataTable, secondaryColumn, tertiaryColumn } from "../DataTable.js";
+import { DetailsPanel } from "../DetailsPanel.js";
 import { getMutationError } from "../DialogError.js";
+import { PagedDataTable, type CursorPagination, type PagedColumn } from "../PagedDataTable.js";
 
 /** Problems worth flagging on a site's row; empty when the site looks healthy. */
 export function siteHealthProblems(
@@ -169,97 +171,177 @@ function ScheduledCell({ site }: { site: SiteHealth }) {
 	);
 }
 
-/** One check under a site's name, for when the table is too narrow for its column. */
-function Detail({
-	label,
-	className,
-	children,
-}: {
-	label: string;
-	className?: string;
-	children: React.ReactNode;
-}) {
+function Detail({ label, children }: { label: string; children: React.ReactNode }) {
 	return (
-		<div
-			className={`grid min-w-0 content-start gap-0.5 [&_*]:max-w-full [&_*]:whitespace-normal ${className ?? ""}`}
-		>
+		<div className="grid min-w-0 content-start gap-1">
 			<dt className="text-xs leading-5 text-kumo-subtle">{label}</dt>
 			<dd className="flex min-w-0 flex-col items-start gap-1">{children}</dd>
 		</div>
 	);
 }
 
-export function SiteHealthTable({ items }: { items: SiteHealth[] }) {
+/** Every check of one site, for its details panel. */
+export function SiteHealthDetails({ site }: { site: SiteHealth }) {
 	const { t } = useLingui();
 	return (
-		<DataTable>
-			<thead>
-				<tr>
-					<th scope="col">{t`Site`}</th>
-					<th scope="col" {...secondaryColumn}>
-						{t`Database`}
-					</th>
-					<th scope="col" {...tertiaryColumn}>
-						{t`Last publish`}
-					</th>
-					<th scope="col" {...tertiaryColumn}>
-						{t`Last backup`}
-					</th>
-					<th scope="col" {...tertiaryColumn}>
-						{t`Media`}
-					</th>
-					<th scope="col" {...tertiaryColumn}>
-						{t`Scheduled`}
-					</th>
-				</tr>
-			</thead>
-			<tbody>
-				{items.map((site) => (
-					<tr key={site.siteId}>
-						<td className="min-w-48">
-							<span className="block text-sm font-medium leading-5 wrap-anywhere">
-								{site.siteName}
-							</span>
-							<span className="block text-xs leading-5 text-kumo-subtle wrap-anywhere">
-								{site.orgName}
-							</span>
-							<dl className="mt-3 grid gap-x-6 gap-y-3 @md:grid-cols-2 @2xl:hidden">
-								<Detail label={t`Database`} className="@md:hidden">
-									<DatabaseCell site={site} />
-								</Detail>
-								<Detail label={t`Last publish`}>
-									<PublishCell site={site} />
-								</Detail>
-								<Detail label={t`Last backup`}>
-									<BackupCell site={site} />
-								</Detail>
-								<Detail label={t`Media`}>
-									<MediaCell site={site} />
-								</Detail>
-								<Detail label={t`Scheduled`}>
-									<ScheduledCell site={site} />
-								</Detail>
-							</dl>
-						</td>
-						<td className="[&_*]:whitespace-normal" {...secondaryColumn}>
-							<DatabaseCell site={site} />
-						</td>
-						<td className="[&_*]:whitespace-normal" {...tertiaryColumn}>
-							<PublishCell site={site} />
-						</td>
-						<td className="[&_*]:whitespace-normal" {...tertiaryColumn}>
-							<BackupCell site={site} />
-						</td>
-						<td className="[&_*]:whitespace-normal" {...tertiaryColumn}>
-							<MediaCell site={site} />
-						</td>
-						<td className="[&_*]:whitespace-normal" {...tertiaryColumn}>
-							<ScheduledCell site={site} />
-						</td>
-					</tr>
-				))}
-			</tbody>
-		</DataTable>
+		<dl className="grid gap-4">
+			<Detail label={t`Organization`}>
+				<span className="text-sm wrap-anywhere">{site.orgName}</span>
+			</Detail>
+			<Detail label={t`Database`}>
+				<DatabaseCell site={site} />
+			</Detail>
+			<Detail label={t`Last publish`}>
+				<PublishCell site={site} />
+			</Detail>
+			<Detail label={t`Last backup`}>
+				<BackupCell site={site} />
+			</Detail>
+			<Detail label={t`Media`}>
+				<MediaCell site={site} />
+			</Detail>
+			<Detail label={t`Scheduled`}>
+				<ScheduledCell site={site} />
+			</Detail>
+		</dl>
+	);
+}
+
+/** A check's value, or nothing for a site that is disabled or can't be reached. */
+function active(site: SiteHealth, render: () => React.ReactNode) {
+	return site.status === "active" && site.database.reachable ? render() : null;
+}
+
+/** One line per site: each check's headline, with the rest in the site's details. */
+export function SiteHealthTable({
+	items,
+	pagination,
+	onOpen,
+	selectedKey,
+}: {
+	items: SiteHealth[];
+	pagination?: CursorPagination;
+	onOpen?: (site: SiteHealth) => void;
+	selectedKey?: string | null;
+}) {
+	const { t, i18n } = useLingui();
+	const columns: PagedColumn<SiteHealth>[] = [
+		{ key: "site", label: t`Site`, render: (site) => site.siteName },
+		{
+			key: "status",
+			label: t`Status`,
+			width: "9rem",
+			render: (site) => {
+				if (site.status !== "active") return <Badge variant="neutral">{t`Disabled`}</Badge>;
+				if (!site.database.reachable) return <Badge variant="error">{t`Unreachable`}</Badge>;
+				const problems = siteHealthProblems(site).length;
+				return problems > 0 ? (
+					<Badge variant="warning">
+						{plural(problems, { one: "# problem", other: "# problems" })}
+					</Badge>
+				) : (
+					<Badge variant="success">{t`Healthy`}</Badge>
+				);
+			},
+			title: (site) =>
+				site.database.reachable
+					? t`Database answered in ${site.database.latencyMs ?? 0} ms`
+					: undefined,
+		},
+		{
+			key: "organization",
+			label: t`Organization`,
+			render: (site) => site.orgName,
+			hideable: true,
+			hiddenByDefault: true,
+		},
+		{
+			key: "publish",
+			label: t`Last publish`,
+			hideable: true,
+			render: (site) =>
+				active(site, () =>
+					site.lastWebhook?.status === "failed" ? (
+						<Badge variant="error">{t`Webhook failed`}</Badge>
+					) : site.lastPublish ? (
+						<When at={site.lastPublish.at} />
+					) : (
+						<span className="text-kumo-subtle">{t`Never`}</span>
+					),
+				),
+		},
+		{
+			key: "backup",
+			label: t`Last backup`,
+			hideable: true,
+			render: (site) =>
+				active(site, () =>
+					!site.backup ? (
+						<span className="text-kumo-subtle">{t`Unknown`}</span>
+					) : site.backup.lastAt ? (
+						<When at={site.backup.lastAt} />
+					) : (
+						<Badge variant="warning">{t`No backups`}</Badge>
+					),
+				),
+		},
+		{
+			key: "media",
+			label: t`Media`,
+			hideable: true,
+			hiddenByDefault: true,
+			render: (site) =>
+				active(site, () =>
+					!site.media ? (
+						<span className="text-kumo-subtle">{t`Unknown`}</span>
+					) : site.media.unregisteredFiles ? (
+						<Badge variant="warning">
+							{plural(site.media.unregisteredFiles, {
+								one: "# unregistered",
+								other: "# unregistered",
+							})}
+						</Badge>
+					) : (
+						plural(site.media.count, { one: "# file", other: "# files" })
+					),
+				),
+		},
+		{
+			key: "scheduled",
+			label: t`Scheduled`,
+			hideable: true,
+			hiddenByDefault: true,
+			render: (site) =>
+				active(site, () =>
+					!site.scheduled ? (
+						<span className="text-kumo-subtle">{t`Unknown`}</span>
+					) : site.scheduled.overdue + site.scheduled.rejected > 0 ? (
+						<Badge variant="error">
+							{plural(site.scheduled.overdue + site.scheduled.rejected, {
+								one: "# not published",
+								other: "# not published",
+							})}
+						</Badge>
+					) : (
+						t`${i18n.number(site.scheduled.upcoming)} upcoming`
+					),
+				),
+		},
+	];
+	return (
+		<PagedDataTable
+			fill
+			label={t`Sites`}
+			columns={columns}
+			rows={items}
+			rowKey={(site) => site.siteId}
+			preferencesKey="site-health"
+			onRowOpen={onOpen}
+			openLabel={(site) => t`Show checks for ${site.siteName}`}
+			selectedKey={selectedKey}
+			pagination={pagination}
+			empty={t`No sites yet.`}
+		/>
 	);
 }
 
@@ -271,6 +353,16 @@ export function SiteHealthPage() {
 	});
 	const checkedAt = data ? formatDate(data.checkedAt, i18n.locale, { timeStyle: "short" }) : "";
 	const needsAttention = data?.items.filter((site) => siteHealthProblems(site).length > 0) ?? [];
+	const named = needsAttention
+		.slice(0, 3)
+		.map((site) => site.siteName)
+		.join(", ");
+	const more = i18n.number(needsAttention.length - 3);
+	const attentionSummary = needsAttention.length > 3 ? t`${named} and ${more} more` : named;
+	const state = useListUrlState();
+	const { rows, pagination } = useLoadedPages({ state, rows: data?.items ?? [] });
+	const openId = state.get("site");
+	const open = openId ? data?.items.find((site) => site.siteId === openId) : undefined;
 
 	return (
 		<div className="space-y-6 pb-6">
@@ -281,14 +373,19 @@ export function SiteHealthPage() {
 						{t`Each site's database, last publish and webhook call, last backup, media, and scheduled publishing.`}
 					</p>
 				</div>
-				<Button
-					variant="secondary"
-					icon={isFetching ? <Loader size="sm" /> : <ArrowClockwise />}
-					disabled={isFetching}
-					onClick={() => void refetch()}
-				>
-					{t`Check again`}
-				</Button>
+				<div className="flex items-center gap-3">
+					{data ? (
+						<span className="text-xs text-kumo-subtle">{t`Checked ${checkedAt}`}</span>
+					) : null}
+					<Button
+						variant="secondary"
+						icon={isFetching ? <Loader size="sm" /> : <ArrowClockwise />}
+						disabled={isFetching}
+						onClick={() => void refetch()}
+					>
+						{t`Check again`}
+					</Button>
+				</div>
 			</div>
 
 			{isLoading ? (
@@ -312,15 +409,20 @@ export function SiteHealthPage() {
 								one: "# site needs attention",
 								other: "# sites need attention",
 							})}
-							description={needsAttention.map((site) => site.siteName).join(", ")}
+							description={attentionSummary}
 						/>
 					) : null}
-					{data.items.length > 0 ? (
-						<SiteHealthTable items={data.items} />
-					) : (
-						<p className="text-sm text-kumo-subtle">{t`No sites yet.`}</p>
+					<SiteHealthTable
+						items={rows}
+						pagination={pagination}
+						selectedKey={open?.siteId ?? null}
+						onOpen={(site) => state.set({ site: site.siteId })}
+					/>
+					{open && (
+						<DetailsPanel title={open.siteName} onClose={() => state.set({ site: null })}>
+							<SiteHealthDetails site={open} />
+						</DetailsPanel>
 					)}
-					<p className="text-xs text-kumo-subtle">{t`Checked ${checkedAt}`}</p>
 				</>
 			)}
 		</div>

@@ -86,8 +86,9 @@ function auditSearch(filters: AuditFilters, extra: Record<string, string> = {}):
 export async function fetchAuditHistory(
 	filters: AuditFilters,
 	cursor?: string,
+	limit = 50,
 ): Promise<{ items: AuditEntry[]; nextCursor?: string }> {
-	const search = auditSearch(filters, { limit: "50", ...(cursor ? { cursor } : {}) });
+	const search = auditSearch(filters, { limit: String(limit), ...(cursor ? { cursor } : {}) });
 	const response = await apiFetch(`${BASE}/audit?${search.toString()}`);
 	return parseApiResponse(response, i18n._(msg`Failed to load audit history`));
 }
