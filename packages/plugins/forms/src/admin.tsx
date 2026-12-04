@@ -20,6 +20,8 @@ import {
 	Envelope,
 	ListBullets,
 	ArrowLeft,
+	ArrowUp,
+	ArrowDown,
 } from "@phosphor-icons/react";
 import type { PluginAdminExports } from "emdash";
 import { apiFetch as baseFetch, getErrorMessage, parseApiResponse } from "emdash/plugin-utils";
@@ -163,13 +165,47 @@ function EmptyState({
 }) {
 	return (
 		<div className="flex flex-col items-center justify-center py-16 text-center">
-			<Icon className="h-10 w-10 text-muted-foreground/50 mb-3" />
-			<h3 className="font-medium text-muted-foreground">{title}</h3>
-			<p className="text-sm text-muted-foreground/70 mt-1 max-w-sm">{description}</p>
+			<Icon className="h-10 w-10 text-kumo-subtle mb-3" />
+			<h3 className="font-medium text-kumo-subtle">{title}</h3>
+			<p className="text-sm text-kumo-subtle mt-1 max-w-sm">{description}</p>
 			{action && <div className="mt-4">{action}</div>}
 		</div>
 	);
 }
+
+/** A page's title, description and actions, laid out like EmDash's own pages. */
+function PageHeader({
+	title,
+	description,
+	actions,
+	back,
+}: {
+	title: string;
+	description?: React.ReactNode;
+	actions?: React.ReactNode;
+	back?: React.ReactNode;
+}) {
+	return (
+		<div className="flex flex-wrap items-start justify-between gap-3">
+			<div className="flex min-w-0 items-start gap-2">
+				{back}
+				<div className="min-w-0">
+					<h1 className="text-2xl leading-tight font-semibold text-balance wrap-anywhere">{title}</h1>
+					{description && (
+						<p className="mt-1.5 max-w-2xl text-sm leading-5 text-pretty wrap-anywhere text-kumo-subtle">
+							{description}
+						</p>
+					)}
+				</div>
+			</div>
+			{actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
+		</div>
+	);
+}
+
+const TABLE_TRAY = "@container overflow-hidden rounded-xl border border-kumo-line bg-kumo-base";
+const TH = "px-4 py-3 text-start font-normal whitespace-nowrap text-kumo-subtle";
+const TD = "px-4 py-3 align-middle";
 
 function formatDate(iso: string): string {
 	return new Date(iso).toLocaleDateString(undefined, {
@@ -304,28 +340,28 @@ function FormsListPage() {
 
 	if (error) {
 		return (
-			<div className="rounded-lg border border-destructive/50 bg-destructive/5 p-4 text-sm text-destructive">
+			<div className="rounded-lg border border-kumo-danger/50 bg-kumo-danger/5 p-4 text-sm text-kumo-danger">
 				{error}
 			</div>
 		);
 	}
 
 	return (
-		<div className="space-y-6">
-			<div className="flex items-center justify-between">
-				<div>
-					<h1 className="text-3xl font-bold">Forms</h1>
-					<p className="text-muted-foreground mt-1">Create and manage forms</p>
-				</div>
-				<Button icon={<Plus />} onClick={() => setCreating(true)}>
-					New Form
-				</Button>
-			</div>
+		<div className="@container space-y-6">
+			<PageHeader
+				title="Forms"
+				description="Create and manage forms"
+				actions={
+					<Button icon={<Plus />} onClick={() => setCreating(true)}>
+						New Form
+					</Button>
+				}
+			/>
 
 			{actionError && (
 				<div
 					role="alert"
-					className="rounded-lg border border-destructive/50 bg-destructive/5 p-4 text-sm text-destructive"
+					className="rounded-lg border border-kumo-danger/50 bg-kumo-danger/5 p-4 text-sm text-kumo-danger"
 				>
 					{actionError}
 				</div>
@@ -343,34 +379,54 @@ function FormsListPage() {
 					}
 				/>
 			) : (
-				<div className="border rounded-lg overflow-x-auto">
+				<div className={TABLE_TRAY}>
 					<table className="w-full text-sm">
 						<thead>
-							<tr className="border-b bg-muted/50">
-								<th className="text-start p-3 font-medium">Name</th>
-								<th className="text-start p-3 font-medium">Slug</th>
-								<th className="text-start p-3 font-medium">Status</th>
-								<th className="text-end p-3 font-medium">Submissions</th>
-								<th className="text-start p-3 font-medium">Last Submission</th>
-								<th className="text-end p-3 font-medium">Actions</th>
+							<tr className="bg-kumo-elevated">
+								<th className={TH}>Name</th>
+								<th className={`${TH} @max-2xl:hidden`}>Slug</th>
+								<th className={`${TH} @max-md:hidden`}>Status</th>
+								<th className={`${TH} text-end @max-2xl:hidden`}>Submissions</th>
+								<th className={`${TH} @max-2xl:hidden`}>Last Submission</th>
+								<th className={`${TH} text-end`}>
+									<span className="sr-only">Actions</span>
+								</th>
 							</tr>
 						</thead>
 						<tbody>
 							{forms.map((form) => (
-								<tr key={form.id} className="border-b last:border-0 hover:bg-muted/30">
-									<td className="p-3 font-medium">{form.name}</td>
-									<td className="p-3 text-muted-foreground font-mono text-xs">{form.slug}</td>
-									<td className="p-3">
+								<tr key={form.id} className="border-t border-kumo-line hover:bg-kumo-tint">
+									<td className={`${TD} min-w-0`}>
+										<span className="block font-medium wrap-anywhere">{form.name}</span>
+										<span className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-kumo-subtle @2xl:hidden">
+											<code className="font-mono text-xs wrap-anywhere">{form.slug}</code>
+											<span className="@md:hidden">
+												<Badge variant={form.status === "active" ? "success" : "warning"}>
+													{form.status === "active" ? "Active" : "Paused"}
+												</Badge>
+											</span>
+											<span>
+												{form.submissionCount} submissions ·{" "}
+												{form.lastSubmissionAt ? formatDate(form.lastSubmissionAt) : "Never"}
+											</span>
+										</span>
+									</td>
+									<td className={`${TD} font-mono text-xs text-kumo-subtle @max-2xl:hidden`}>
+										{form.slug}
+									</td>
+									<td className={`${TD} @max-md:hidden`}>
 										<Badge variant={form.status === "active" ? "success" : "warning"}>
-											{form.status}
+											{form.status === "active" ? "Active" : "Paused"}
 										</Badge>
 									</td>
-									<td className="p-3 text-end tabular-nums">{form.submissionCount}</td>
-									<td className="p-3 text-muted-foreground">
+									<td className={`${TD} text-end tabular-nums @max-2xl:hidden`}>
+										{form.submissionCount}
+									</td>
+									<td className={`${TD} whitespace-nowrap text-kumo-subtle @max-2xl:hidden`}>
 										{form.lastSubmissionAt ? formatDate(form.lastSubmissionAt) : "Never"}
 									</td>
-									<td className="p-3">
-										<div className="flex items-center justify-end gap-1">
+									<td className={`${TD} w-0`}>
+										<div className="flex items-center justify-end gap-1 @max-md:grid @max-md:grid-cols-[repeat(2,auto)]">
 											<Button
 												variant="ghost"
 												shape="square"
@@ -404,7 +460,7 @@ function FormsListPage() {
 												shape="square"
 												onClick={() => void handleDelete(form)}
 												aria-label="Delete"
-												className="text-destructive"
+												className="text-kumo-danger"
 											>
 												<Trash className="h-4 w-4" />
 											</Button>
@@ -440,7 +496,23 @@ const FIELD_TYPES = [
 	"hidden",
 ] as const;
 
-const FIELD_TYPE_ITEMS = FIELD_TYPES.map((t) => ({ label: t, value: t }));
+const FIELD_TYPE_LABELS: Record<string, string> = {
+	text: "Text",
+	email: "Email",
+	textarea: "Long text",
+	number: "Number",
+	tel: "Phone",
+	url: "URL",
+	date: "Date",
+	select: "Dropdown",
+	radio: "Radio buttons",
+	checkbox: "Checkbox",
+	"checkbox-group": "Checkboxes",
+	file: "File upload",
+	hidden: "Hidden",
+};
+
+const FIELD_TYPE_ITEMS = FIELD_TYPES.map((t) => ({ label: FIELD_TYPE_LABELS[t] ?? t, value: t }));
 
 const SPAM_ITEMS = [
 	{ label: "None", value: "none" },
@@ -637,25 +709,25 @@ function FormEditor({
 	};
 
 	return (
-		<div className="space-y-6">
-			<div className="flex items-center gap-3">
-				<Button variant="ghost" shape="square" onClick={onCancel} aria-label="Back">
-					<ArrowLeft className="h-5 w-5 rtl:-scale-x-100" />
-				</Button>
-				<div>
-					<h1 className="text-3xl font-bold">{form ? "Edit Form" : "New Form"}</h1>
-					{form && <p className="text-muted-foreground mt-0.5 text-sm">Editing: {form.name}</p>}
-				</div>
-			</div>
+		<div className="@container space-y-6">
+			<PageHeader
+				title={form ? "Edit Form" : "New Form"}
+				description={form ? `Editing: ${form.name}` : undefined}
+				back={
+					<Button variant="ghost" shape="square" onClick={onCancel} aria-label="Back">
+						<ArrowLeft className="h-5 w-5 rtl:-scale-x-100" />
+					</Button>
+				}
+			/>
 
 			{error && (
-				<div className="rounded-lg border border-destructive/50 bg-destructive/5 p-3 text-sm text-destructive">
+				<div className="rounded-lg border border-kumo-danger/50 bg-kumo-danger/5 p-3 text-sm text-kumo-danger">
 					{error}
 				</div>
 			)}
 
 			{/* Name & Slug */}
-			<div className="grid grid-cols-2 gap-4">
+			<div className="grid grid-cols-1 gap-4 @xl:grid-cols-2">
 				<Input
 					label="Name"
 					value={name}
@@ -680,7 +752,7 @@ function FormEditor({
 				</div>
 
 				{fields.length === 0 ? (
-					<div className="border border-dashed rounded-lg p-8 text-center text-sm text-muted-foreground">
+					<div className="rounded-xl border border-dashed border-kumo-line p-8 text-center text-sm text-kumo-subtle">
 						No fields yet. Click "Add Field" to get started.
 					</div>
 				) : (
@@ -704,7 +776,7 @@ function FormEditor({
 			{/* Settings */}
 			<div>
 				<h2 className="text-lg font-semibold mb-3">Settings</h2>
-				<div className="grid grid-cols-2 gap-4">
+				<div className="grid grid-cols-1 gap-4 @xl:grid-cols-2">
 					<Input
 						label="Confirmation Message"
 						value={settings.confirmationMessage ?? "Thank you for your submission."}
@@ -724,6 +796,7 @@ function FormEditor({
 						<Select
 							label="Spam Protection"
 							hideLabel={false}
+							className="w-full min-w-0"
 							value={spamProtection}
 							onValueChange={(v) =>
 								setSettings((s) => ({
@@ -897,80 +970,69 @@ function FieldRow({
 	};
 
 	return (
-		<div className="border rounded-lg p-3 space-y-3">
-			<div className="flex items-start gap-2">
-				<span className="text-xs text-muted-foreground font-mono w-6 text-center pt-8">
-					{index + 1}
-				</span>
-				<div className="flex-1 space-y-2">
-					<div className="grid grid-cols-2 gap-2">
-						<Input
-							label="Label"
-							value={field.label}
-							onChange={(e) => handleLabelChange(e.target.value)}
-						/>
-						<Input
-							label="Name"
-							value={field.name}
-							onChange={(e) => onChange({ name: e.target.value })}
-						/>
-					</div>
-					<div className="flex items-end gap-4">
-						<Select
-							label="Type"
-							hideLabel={false}
-							value={field.type}
-							onValueChange={(v) => onChange({ type: v ?? "text" })}
-							items={FIELD_TYPE_ITEMS}
-						/>
-						<Select
-							label="Width"
-							hideLabel={false}
-							value={field.width}
-							onValueChange={(v) => onChange({ width: v ?? "full" })}
-							items={WIDTH_ITEMS}
-						/>
-						<div className="flex h-9 items-center">
-							<Checkbox
-								label="Required"
-								checked={field.required}
-								onCheckedChange={(checked) => onChange({ required: checked })}
-							/>
-						</div>
-					</div>
-				</div>
-				<div className="flex items-center gap-0.5 pt-6">
+		<div className="space-y-3 rounded-xl border border-kumo-line bg-kumo-base p-4">
+			<div className="flex items-center justify-between gap-2">
+				<span className="text-sm font-medium text-kumo-subtle">Field {index + 1}</span>
+				<div className="flex items-center gap-0.5">
 					<Button
 						variant="ghost"
 						shape="square"
+						size="sm"
 						onClick={() => onMove(-1)}
 						disabled={index === 0}
 						aria-label="Move up"
 					>
-						&#9650;
+						<ArrowUp className="h-4 w-4" />
 					</Button>
 					<Button
 						variant="ghost"
 						shape="square"
+						size="sm"
 						onClick={() => onMove(1)}
 						disabled={index === total - 1}
 						aria-label="Move down"
 					>
-						&#9660;
+						<ArrowDown className="h-4 w-4" />
 					</Button>
 					<Button
 						variant="ghost"
 						shape="square"
+						size="sm"
 						onClick={onRemove}
 						aria-label="Remove"
-						className="text-destructive"
+						className="text-kumo-danger"
 					>
-						<Trash className="h-3.5 w-3.5" />
+						<Trash className="h-4 w-4" />
 					</Button>
 				</div>
 			</div>
-
-			<div className="ms-8 grid grid-cols-1 sm:grid-cols-2 gap-3">
+			<div className="grid grid-cols-1 gap-3 @xl:grid-cols-2">
+				<Input
+					label="Label"
+					value={field.label}
+					onChange={(e) => handleLabelChange(e.target.value)}
+				/>
+				<Input
+					label="Name"
+					value={field.name}
+					onChange={(e) => onChange({ name: e.target.value })}
+				/>
+				<Select
+					label="Type"
+					hideLabel={false}
+					className="w-full min-w-0"
+					value={field.type}
+					onValueChange={(v) => onChange({ type: v ?? "text" })}
+					items={FIELD_TYPE_ITEMS}
+				/>
+				<Select
+					label="Width"
+					hideLabel={false}
+					className="w-full min-w-0"
+					value={field.width}
+					onValueChange={(v) => onChange({ width: v ?? "full" })}
+					items={WIDTH_ITEMS}
+				/>
 				{(["text", "email", "textarea", "number", "tel", "url"].includes(field.type) ||
 					(field.type === "select" && field.required)) && (
 					<Input
@@ -994,10 +1056,16 @@ function FieldRow({
 					/>
 				)}
 			</div>
-			<div className="ms-8 grid grid-cols-1 sm:grid-cols-3 gap-3">
+			<Checkbox
+				label="Required"
+				checked={field.required}
+				onCheckedChange={(checked) => onChange({ required: checked })}
+			/>
+			<div className="grid grid-cols-1 gap-3 @xl:grid-cols-3">
 				<Select
 					label={i18n._("Show when field")}
 					hideLabel={false}
+					className="w-full min-w-0"
 					value={conditionValue}
 					items={conditionItems}
 					onValueChange={(value) => {
@@ -1022,6 +1090,7 @@ function FieldRow({
 						<Select
 							label={i18n._("Condition operator")}
 							hideLabel={false}
+							className="w-full min-w-0"
 							value={field.condition.op}
 							items={[
 								{ label: i18n._("Equals"), value: "eq" },
@@ -1080,8 +1149,8 @@ function OptionsEditor({
 	const removeOption = (index: number) => onChange(options.filter((_, i) => i !== index));
 
 	return (
-		<div className="ms-8 space-y-1">
-			<span className="text-xs text-muted-foreground">Options:</span>
+		<div className="space-y-1">
+			<span className="text-xs text-kumo-subtle">Options:</span>
 			{options.map((opt, i) => (
 				<div key={i} className="flex items-center gap-2">
 					<Input
@@ -1098,20 +1167,16 @@ function OptionsEditor({
 						variant="ghost"
 						shape="square"
 						onClick={() => removeOption(i)}
-						className="text-destructive"
+						className="text-kumo-danger"
 						aria-label="Remove option"
 					>
 						<Trash className="h-3 w-3" />
 					</Button>
 				</div>
 			))}
-			<button
-				type="button"
-				onClick={addOption}
-				className="text-xs text-muted-foreground hover:text-foreground"
-			>
-				+ Add option
-			</button>
+			<Button variant="ghost" size="sm" icon={<Plus />} onClick={addOption}>
+				Add option
+			</Button>
 		</div>
 	);
 }
@@ -1289,8 +1354,8 @@ function SubmissionsPage() {
 	if (error) {
 		return (
 			<div className="space-y-6">
-				<h1 className="text-3xl font-bold">Submissions</h1>
-				<div className="rounded-lg border border-destructive/50 bg-destructive/5 p-4 text-sm text-destructive">
+				<PageHeader title="Submissions" />
+				<div className="rounded-lg border border-kumo-danger/50 bg-kumo-danger/5 p-4 text-sm text-kumo-danger">
 					{error}
 				</div>
 			</div>
@@ -1300,7 +1365,7 @@ function SubmissionsPage() {
 	if (forms.length === 0) {
 		return (
 			<div className="space-y-6">
-				<h1 className="text-3xl font-bold">Submissions</h1>
+				<PageHeader title="Submissions" />
 				<EmptyState
 					icon={Envelope}
 					title="No forms yet"
@@ -1320,11 +1385,12 @@ function SubmissionsPage() {
 	];
 
 	return (
-		<div className="space-y-6">
-			<div className="flex items-center justify-between">
-				<h1 className="text-3xl font-bold">Submissions</h1>
-				{canManage && (
-					<div className="flex items-center gap-2">
+		<div className="@container space-y-6">
+			<PageHeader
+				title="Submissions"
+				actions={
+					canManage && (
+						<>
 						<Button
 							variant="outline"
 							icon={<Export />}
@@ -1341,23 +1407,25 @@ function SubmissionsPage() {
 						>
 							JSON
 						</Button>
-					</div>
-				)}
-			</div>
+						</>
+					)
+				}
+			/>
 
 			{actionError && (
 				<div
 					role="alert"
-					className="rounded-lg border border-destructive/50 bg-destructive/5 p-4 text-sm text-destructive"
+					className="rounded-lg border border-kumo-danger/50 bg-kumo-danger/5 p-4 text-sm text-kumo-danger"
 				>
 					{actionError}
 				</div>
 			)}
 
 			{/* Filters */}
-			<div className="flex items-center gap-3">
-				<div className="w-56">
+			<div className="flex flex-wrap items-center gap-3">
+				<div className="w-full min-w-0 @xl:w-80">
 					<Select
+						className="w-full min-w-0"
 						value={selectedFormId}
 						onValueChange={(v) => setSelectedFormId(v ?? "")}
 						items={formItems}
@@ -1366,6 +1434,7 @@ function SubmissionsPage() {
 				</div>
 				<div className="w-40">
 					<Select
+						className="w-full min-w-0"
 						value={statusFilter}
 						onValueChange={(v) => setStatusFilter(v ?? "")}
 						items={statusItems}
@@ -1373,13 +1442,13 @@ function SubmissionsPage() {
 					/>
 				</div>
 				{selectedForm && (
-					<span className="text-sm text-muted-foreground">
+					<span className="text-sm text-kumo-subtle">
 						{selectedForm.submissionCount} total
 					</span>
 				)}
 			</div>
 
-			<div className="flex gap-6">
+			<div className="flex flex-col gap-6 @4xl:flex-row">
 				{/* Submissions table */}
 				<div className="flex-1 min-w-0">
 					{subsLoading ? (
@@ -1389,7 +1458,7 @@ function SubmissionsPage() {
 					) : subsError ? (
 						<div
 							role="alert"
-							className="rounded-lg border border-destructive/50 bg-destructive/5 p-4 text-sm text-destructive"
+							className="rounded-lg border border-kumo-danger/50 bg-kumo-danger/5 p-4 text-sm text-kumo-danger"
 						>
 							{subsError}
 						</div>
@@ -1404,15 +1473,21 @@ function SubmissionsPage() {
 							}
 						/>
 					) : (
-						<div className="border rounded-lg overflow-x-auto">
-							<table className="w-full text-sm">
+						<div className={TABLE_TRAY}>
+							<table className="w-full table-fixed text-sm">
 								<thead>
-									<tr className="border-b bg-muted/50">
-										<th className="w-8 p-3" />
-										<th className="text-start p-3 font-medium">Date</th>
-										<th className="text-start p-3 font-medium">Preview</th>
-										<th className="text-start p-3 font-medium">Status</th>
-										{canManage && <th className="text-end p-3 font-medium">Actions</th>}
+									<tr className="bg-kumo-elevated">
+										<th className={`${TH} w-14`}>
+											<span className="sr-only">Starred</span>
+										</th>
+										<th className={`${TH} w-32 @max-xl:hidden`}>Date</th>
+										<th className={TH}>Preview</th>
+										<th className={`${TH} w-28 @max-xl:hidden`}>Status</th>
+										{canManage && (
+											<th className={`${TH} w-24`}>
+												<span className="sr-only">Actions</span>
+											</th>
+										)}
 									</tr>
 								</thead>
 								<tbody>
@@ -1426,29 +1501,29 @@ function SubmissionsPage() {
 										return (
 											<tr
 												key={sub.id}
-												className={`border-b last:border-0 hover:bg-muted/30 cursor-pointer ${
-													selectedSub?.id === sub.id ? "bg-muted/50" : ""
+												className={`cursor-pointer border-t border-kumo-line hover:bg-kumo-tint ${
+													selectedSub?.id === sub.id ? "bg-kumo-tint" : ""
 												}`}
 												onClick={() => setSelectedSub(sub)}
 											>
-												<td className="p-3">
+												<td className={TD}>
 													{canManage ? (
-														<button
-															type="button"
-															onClick={(e) => {
+														<Button
+															variant="ghost"
+															shape="square"
+															size="sm"
+															aria-label={sub.starred ? "Unstar" : "Star"}
+															aria-pressed={sub.starred}
+															className="text-kumo-warning"
+															onClick={(e: React.MouseEvent) => {
 																e.stopPropagation();
 																void handleToggleStar(sub);
 															}}
-															className="text-yellow-500 hover:text-yellow-600"
 														>
-															{sub.starred ? (
-																<StarIcon className="h-4 w-4" weight="fill" />
-															) : (
-																<StarIcon className="h-4 w-4" />
-															)}
-														</button>
+															<StarIcon className="h-4 w-4" weight={sub.starred ? "fill" : "regular"} />
+														</Button>
 													) : (
-														<span className="text-yellow-500" aria-hidden="true">
+														<span className="text-kumo-warning" aria-hidden="true">
 															<StarIcon
 																className="h-4 w-4"
 																weight={sub.starred ? "fill" : "regular"}
@@ -1456,15 +1531,29 @@ function SubmissionsPage() {
 														</span>
 													)}
 												</td>
-												<td className="p-3 text-muted-foreground whitespace-nowrap">
+												<td className={`${TD} whitespace-nowrap text-kumo-subtle @max-xl:hidden`}>
 													{formatDate(sub.createdAt)}
 												</td>
-												<td className="p-3 truncate max-w-xs">
-													{previewValues || (
-														<span className="text-muted-foreground italic">Empty</span>
-													)}
+												<td className={TD}>
+													<span className="block truncate">
+														{previewValues || <span className="text-kumo-subtle italic">Empty</span>}
+													</span>
+													<span className="mt-1 flex flex-wrap items-center gap-2 text-xs text-kumo-subtle @xl:hidden">
+														{formatDate(sub.createdAt)}
+														<Badge
+															variant={
+																sub.status === "new"
+																	? "success"
+																	: sub.status === "archived"
+																		? "default"
+																		: "warning"
+															}
+														>
+															{sub.status}
+														</Badge>
+													</span>
 												</td>
-												<td className="p-3">
+												<td className={`${TD} @max-xl:hidden`}>
 													<Badge
 														variant={
 															sub.status === "new"
@@ -1478,7 +1567,7 @@ function SubmissionsPage() {
 													</Badge>
 												</td>
 												{canManage && (
-													<td className="p-3 text-end">
+													<td className={`${TD} text-end`}>
 														<div className="flex items-center justify-end gap-1">
 															<Button
 																variant="ghost"
@@ -1494,7 +1583,7 @@ function SubmissionsPage() {
 															<Button
 																variant="ghost"
 																shape="square"
-																className="text-destructive"
+																className="text-kumo-danger"
 																onClick={(e: React.MouseEvent) => {
 																	e.stopPropagation();
 																	void handleDelete(sub);
@@ -1517,7 +1606,7 @@ function SubmissionsPage() {
 
 				{/* Detail panel */}
 				{selectedSub && (
-					<div className="w-80 shrink-0 border rounded-lg p-4 space-y-4 self-start sticky top-4">
+					<div className="w-full shrink-0 space-y-4 self-start rounded-xl border border-kumo-line bg-kumo-base p-4 @4xl:sticky @4xl:top-4 @4xl:w-80">
 						<div className="flex items-center justify-between">
 							<h3 className="font-semibold">Submission Detail</h3>
 							<Badge
@@ -1532,24 +1621,24 @@ function SubmissionsPage() {
 								{selectedSub.status}
 							</Badge>
 						</div>
-						<p className="text-xs text-muted-foreground">{formatDateTime(selectedSub.createdAt)}</p>
+						<p className="text-xs text-kumo-subtle">{formatDateTime(selectedSub.createdAt)}</p>
 
 						<dl className="space-y-2">
 							{Object.entries(selectedSub.data).map(([key, value]) => (
 								<div key={key}>
-									<dt className="text-xs font-medium text-muted-foreground">{key}</dt>
+									<dt className="text-xs font-medium text-kumo-subtle">{key}</dt>
 									<dd className="text-sm mt-0.5 break-words">{stringifyValue(value)}</dd>
 								</div>
 							))}
 						</dl>
 
 						{selectedSub.meta.country && (
-							<p className="text-xs text-muted-foreground">Country: {selectedSub.meta.country}</p>
+							<p className="text-xs text-kumo-subtle">Country: {selectedSub.meta.country}</p>
 						)}
 
 						{selectedSub.notes && (
 							<div>
-								<dt className="text-xs font-medium text-muted-foreground">Notes</dt>
+								<dt className="text-xs font-medium text-kumo-subtle">Notes</dt>
 								<dd className="text-sm mt-0.5">{selectedSub.notes}</dd>
 							</div>
 						)}
@@ -1615,23 +1704,23 @@ function RecentSubmissionsWidget() {
 	}
 
 	if (error) {
-		return <div className="text-center text-sm text-muted-foreground py-4">{error}</div>;
+		return <div className="text-center text-sm text-kumo-subtle py-4">{error}</div>;
 	}
 
 	if (forms.length === 0) {
 		return (
-			<div className="text-center text-sm text-muted-foreground py-4">No forms configured</div>
+			<div className="text-center text-sm text-kumo-subtle py-4">No forms configured</div>
 		);
 	}
 
 	if (submissions.length === 0) {
-		return <div className="text-center text-sm text-muted-foreground py-4">No submissions yet</div>;
+		return <div className="text-center text-sm text-kumo-subtle py-4">No submissions yet</div>;
 	}
 
 	const formMap = new Map(forms.map((f) => [f.id, f.name]));
 
 	return (
-		<div className="space-y-2">
+		<div className="divide-y divide-kumo-line">
 			{submissions.map((sub) => {
 				const preview = Object.values(sub.data)
 					.filter((v) => typeof v === "string" && v.length > 0)
@@ -1640,12 +1729,12 @@ function RecentSubmissionsWidget() {
 					.join("");
 
 				return (
-					<div key={sub.id} className="flex items-center justify-between text-xs">
-						<div className="flex items-center gap-2 min-w-0">
+					<div key={sub.id} className="flex items-center justify-between gap-3 py-2 text-sm">
+						<div className="flex min-w-0 items-center gap-2">
 							<Badge variant={sub.status === "new" ? "success" : "default"}>{sub.status}</Badge>
 							<span className="truncate">{preview || formMap.get(sub.formId) || "Submission"}</span>
 						</div>
-						<span className="text-muted-foreground whitespace-nowrap ms-2">
+						<span className="whitespace-nowrap text-kumo-subtle">
 							{formatDate(sub.createdAt)}
 						</span>
 					</div>
