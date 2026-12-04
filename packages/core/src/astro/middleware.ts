@@ -83,6 +83,7 @@ import {
 import { ADMIN_SITE_COOKIE } from "../multisite/ids.js";
 import { resolveControlPlaneGrant, type ControlPlaneGrant } from "../multisite/oauth.js";
 import { acceptOrgInvites, isOrgAdmin, listSitesForUser } from "../multisite/repository.js";
+import { createSiteServices, type SiteServices } from "../multisite/site-services.js";
 import { getLastContentWriteAt } from "../object-cache/index.js";
 import type { SandboxRunnerFactory } from "../plugins/sandbox/types.js";
 import type { ResolvedPlugin } from "../plugins/types.js";
@@ -1043,6 +1044,14 @@ function ensureSiteSweep(): void {
 	setSiteSweepTimer(timer);
 }
 
+/** The control-plane services of a multi-site site; none for the control plane itself. */
+function siteServicesFor(config: EmDashConfig, siteId: string): SiteServices | undefined {
+	if (siteId === CONTROL_PLANE_SITE_ID || !config.multiSite) return undefined;
+	if (typeof virtualCreateDialect !== "function") return undefined;
+	const router = getSiteRouter({ ...config, multiSite: config.multiSite }, virtualCreateDialect);
+	return createSiteServices(router, siteId, runOnSite, config.multiSite.adminUrl ?? null);
+}
+
 /**
  * Runs `fn` as the given site: with its id in the request context, its runtime
  * initialized, and its database in the request context, so every cache and
@@ -1060,9 +1069,13 @@ async function runAsSite(
 	const migrationMode = resolveConfiguredMigrationMode(siteConfig);
 	const parent = getRequestContext();
 	const siteLocales = options.siteLocales ?? undefined;
+	const siteServices = siteServicesFor(siteConfig, siteId);
+	// A site run inside another, as the admin host runs the selected site inside
+	// the control plane's, must not keep the outer run's connection: the site's
+	// runtime would read it as its own database.
 	const siteContext = parent
-		? { ...parent, siteId, siteOrgId, siteLocales }
-		: { editMode: false, siteId, siteOrgId, siteLocales };
+		? { ...parent, db: undefined, siteId, siteOrgId, siteLocales, siteServices }
+		: { editMode: false, siteId, siteOrgId, siteLocales, siteServices };
 	if (siteId !== CONTROL_PLANE_SITE_ID) {
 		recordSiteUse(siteId);
 		scheduleIdleSiteEviction(siteConfig, siteId);

@@ -46,6 +46,7 @@ import type { Database } from "../../database/types.js";
 import { validateIdentifier } from "../../database/validate.js";
 import { getI18nConfig, isI18nEnabled, resolveConfiguredLocale } from "../../i18n/config.js";
 import { interpolateUrlPattern } from "../../i18n/resolve.js";
+import { NotificationRepository } from "../../notifications/repository.js";
 import {
 	scheduledPolicyRejectionKey,
 	type ScheduledPolicyRejection,
@@ -2278,6 +2279,7 @@ export async function handleContentPermanentDelete(
 				await revisionRepo.deleteByEntry(collection, resolvedId);
 				await new EntryLockRepository(trx).releaseEntry(collection, resolvedId);
 				await new EditorialThreadRepository(trx).deleteForEntry(collection, resolvedId);
+				await new NotificationRepository(trx).deleteForEntry(collection, resolvedId);
 				// Credits belong to this row alone — no other row reads them, so they
 				// go with it whether or not the group survives.
 				await new BylineRepository(trx).deleteContentBylines(collection, resolvedId);

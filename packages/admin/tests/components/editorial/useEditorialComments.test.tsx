@@ -25,6 +25,12 @@ import {
 	type EditorialEntry,
 	type EditorialThread,
 } from "../../../src/lib/api/editorial-threads";
+import { markNotificationsRead } from "../../../src/lib/api/notifications";
+
+vi.mock("../../../src/lib/api/notifications.js", async (importOriginal) => ({
+	...(await importOriginal<typeof import("../../../src/lib/api/notifications.js")>()),
+	markNotificationsRead: vi.fn(async () => ({ updated: 1, unreadCount: 0 })),
+}));
 
 vi.mock("../../../src/lib/api/editorial-threads.js", async (importOriginal) => ({
 	...(await importOriginal<typeof import("../../../src/lib/api/editorial-threads.js")>()),
@@ -456,6 +462,17 @@ describe("useEditorialComments across entries", () => {
 		await update({ initialThreadId: "thread-2" });
 
 		expect(result.current.activeThreadId).toBe("thread-2");
+	});
+
+	it("reads the notifications about a thread a link opens", async () => {
+		const { update } = await renderLoaded(true, brownThread);
+		expect(vi.mocked(markNotificationsRead)).not.toHaveBeenCalled();
+
+		await update({ initialThreadId: "thread-2" });
+
+		await vi.waitFor(() =>
+			expect(vi.mocked(markNotificationsRead)).toHaveBeenCalledWith({ threadId: "thread-2" }),
+		);
 	});
 
 	it("files a comment saved after leaving under its own entry", async () => {

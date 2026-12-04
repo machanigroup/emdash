@@ -654,7 +654,7 @@ describe("OpenAPI document generation", () => {
 		expect(schemes).toHaveProperty("bearer");
 	});
 
-	it("tags all 14 domains", () => {
+	it("tags all 15 domains", () => {
 		const doc = generateOpenApiDocument();
 		const tagNames = (doc.tags ?? []).map((t: { name: string }) => t.name);
 
@@ -672,7 +672,8 @@ describe("OpenAPI document generation", () => {
 		expect(tagNames).toContain("Redirects");
 		expect(tagNames).toContain("Users");
 		expect(tagNames).toContain("Transfer");
-		expect(tagNames).toHaveLength(14);
+		expect(tagNames).toContain("Notifications");
+		expect(tagNames).toHaveLength(15);
 	});
 
 	it("produces valid JSON output", () => {

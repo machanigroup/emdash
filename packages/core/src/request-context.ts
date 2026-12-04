@@ -22,6 +22,7 @@ import { AsyncLocalStorage } from "node:async_hooks";
 import type { SessionCheck } from "./auth/user-sessions.js";
 import type { QueryRecorder } from "./database/instrumentation.js";
 import { createDeferredTaskTracker, type DeferredTaskTracker } from "./deferred-tasks.js";
+import type { SiteServices } from "./multisite/site-services.js";
 import type { SiteSettings } from "./settings/types.js";
 
 /**
@@ -134,6 +135,12 @@ export interface EmDashRequestContext {
 	 * of a deployment that signs people in on a shared admin host.
 	 */
 	refreshSiteAccount?: (userId: string) => Promise<number | null>;
+	/**
+	 * The control plane's people, access checks, admin host and fallback email
+	 * provider for `siteId`. Set whenever a multi-site deployment runs a
+	 * request as one of its sites.
+	 */
+	siteServices?: SiteServices;
 	/**
 	 * The shared admin host's check of the request's session. Admin-host
 	 * sessions are recorded in the control plane, while the auth middleware

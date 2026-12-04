@@ -849,6 +849,7 @@ export interface Database {
 	_emdash_room_updates: RoomUpdateTable;
 	_emdash_editorial_threads: EditorialThreadTable;
 	_emdash_editorial_comments: EditorialCommentTable;
+	_emdash_notifications: NotificationTable;
 	_emdash_transfer_operations: TransferOperationTable;
 	_emdash_transfer_identity_map: TransferIdentityMapTable;
 	_emdash_transfer_staged_files: TransferStagedFileTable;
@@ -1094,6 +1095,22 @@ export interface EditorialCommentTable {
 	created_at: string; // ISO 8601
 	edited_at: string | null;
 	deleted_at: string | null;
+}
+
+export interface NotificationTable {
+	id: string;
+	user_id: string; // the person the notification is for
+	kind: string; // 'mention' | 'reply', or a kind another feature adds
+	actor_id: string | null;
+	collection: string | null;
+	entry_id: string | null; // per-locale row ID in the ec_* table
+	thread_id: string | null;
+	comment_id: string | null;
+	subject: string; // the entry's title when the notification was written
+	excerpt: string | null;
+	data: string | null; // JSON, for kinds that need more than the columns above
+	created_at: string; // ISO 8601
+	read_at: string | null;
 }
 
 export interface EntryLockTable {

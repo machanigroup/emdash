@@ -9,12 +9,14 @@ import { apiFetch, fetchManifest } from "../lib/api/client";
 import { useCurrentUser } from "../lib/api/current-user";
 import { createSiteSignInLink } from "../lib/api/multisite";
 import { AdminBreadcrumbs } from "./AdminBreadcrumbs.js";
+import { NotificationsBell } from "./notifications/NotificationsBell.js";
 import { Sidebar } from "./Sidebar";
 import { ThemeToggle } from "./ThemeToggle";
 import { UserAvatar } from "./UserAvatar.js";
 
 export type { CurrentUser } from "../lib/api/current-user";
 
+const ROLE_CONTRIBUTOR = 20;
 const ROLE_ADMIN = 50;
 
 async function handleLogout() {
@@ -97,7 +99,7 @@ export function Header({ staging = false, basePath }: { staging?: boolean; baseP
 	return (
 		// h-[58px] is mirrored by ADMIN_HEADER_HEIGHT_PX in ContentEditor.tsx
 		// (the settings sheet offsets its body by it) — change both together.
-		<header className="sticky top-0 z-10 flex h-[58px] items-center gap-3 border-b bg-kumo-elevated px-4 md:ps-6">
+		<header className="sticky top-0 z-10 flex h-[58px] items-center gap-2 border-b bg-kumo-elevated px-3 sm:gap-3 sm:px-4 md:ps-6">
 			{/* The desktop trigger lives in the sidebar footer; mobile keeps it here so the closed sheet can reopen. */}
 			<Sidebar.Trigger className="shrink-0 cursor-pointer md:hidden rtl:rotate-180" />
 
@@ -105,7 +107,7 @@ export function Header({ staging = false, basePath }: { staging?: boolean; baseP
 				<AdminBreadcrumbs />
 			</div>
 
-			<div className="flex shrink-0 items-center gap-2">
+			<div className="flex shrink-0 items-center gap-1 sm:gap-2">
 				{staging &&
 					((user?.role ?? 0) >= ROLE_ADMIN ? (
 						<Link to="/settings/general" title={t`Hidden from search engines until you go live`}>
@@ -130,6 +132,8 @@ export function Header({ staging = false, basePath }: { staging?: boolean; baseP
 						<span className="hidden sm:inline">{t`View Site`}</span>
 					</LinkButton>
 				)}
+
+				{(user?.role ?? 0) >= ROLE_CONTRIBUTOR && <NotificationsBell />}
 
 				{/* Theme toggle */}
 				<ThemeToggle />
