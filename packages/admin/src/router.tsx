@@ -64,6 +64,8 @@ import { PeoplePage } from "./components/multisite/PeoplePage";
 import { RequireDeploymentAdmin } from "./components/multisite/RequireDeploymentAdmin";
 import { SiteContext } from "./components/multisite/SiteContext";
 import { SiteHealthPage } from "./components/multisite/SiteHealthPage";
+import { DeploymentPluginStorePage } from "./components/plugin-store/DeploymentPluginStorePage";
+import { SitePluginStorePage } from "./components/plugin-store/SitePluginStorePage";
 import { PluginManager } from "./components/PluginManager";
 import { PluginSettings } from "./components/PluginSettings";
 import { Redirects } from "./components/Redirects";
@@ -3750,6 +3752,28 @@ const auditHistoryRoute = createRoute({
 	staticData: { pageTitle: msg`Audit history`, breadcrumb: { parent: "/organizations" } },
 });
 
+const deploymentPluginStoreRoute = createRoute({
+	getParentRoute: () => adminLayoutRoute,
+	path: "/organizations/plugin-store",
+	component: () => (
+		<RequireDeploymentAdmin>
+			<DeploymentPluginStorePage />
+		</RequireDeploymentAdmin>
+	),
+	staticData: { pageTitle: msg`Plugin store`, breadcrumb: { parent: "/organizations" } },
+});
+
+const sitePluginStoreRoute = createRoute({
+	getParentRoute: () => adminLayoutRoute,
+	path: "/plugins/store",
+	component: () => (
+		<RequireAdmin>
+			<SitePluginStorePage />
+		</RequireAdmin>
+	),
+	staticData: { pageTitle: msg`Plugin store` },
+});
+
 const peopleRoute = createRoute({
 	getParentRoute: () => adminLayoutRoute,
 	path: "/people",
@@ -4289,6 +4313,7 @@ const adminRoutes = adminLayoutRoute.addChildren([
 	pluginManagerRoute,
 	pluginSettingsRoute,
 	marketplaceDetailRoute,
+	sitePluginStoreRoute,
 	registryBrowseRoute,
 	registryDetailRoute,
 	marketplaceBrowseRoute,
@@ -4299,6 +4324,7 @@ const adminRoutes = adminLayoutRoute.addChildren([
 	organizationsRoute,
 	siteHealthRoute,
 	auditHistoryRoute,
+	deploymentPluginStoreRoute,
 	peopleRoute,
 	organizationRoute,
 	sectionsListRoute,
