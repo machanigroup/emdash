@@ -141,6 +141,7 @@ interface BridgeContentItem {
 		image: string | null;
 		canonical: string | null;
 		noIndex: boolean;
+		noSitemap: boolean;
 	};
 	createdAt: string;
 	updatedAt: string;

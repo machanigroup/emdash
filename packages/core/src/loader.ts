@@ -78,6 +78,7 @@ const SEO_COLUMN_ALIASES: Record<string, string> = {
 	seo_image: "_emdash_seo_image",
 	seo_canonical: "_emdash_seo_canonical",
 	seo_no_index: "_emdash_seo_no_index",
+	seo_no_sitemap: "_emdash_seo_no_sitemap",
 };
 
 /** Aliased SEO result keys — excluded from generic field mapping. */
@@ -271,7 +272,7 @@ function foldedSeoSelect(db: Kysely<any>, type: string, outer: string) {
 	// onto SEO_COLUMN_ALIASES in JS, and keeping the keys matched to the
 	// underlying columns makes the SQL readable and the expansion 1-to-1.
 	const pairs =
-		"'seo_title', s.seo_title, 'seo_description', s.seo_description, 'seo_image', s.seo_image, 'seo_canonical', s.seo_canonical, 'seo_no_index', s.seo_no_index";
+		"'seo_title', s.seo_title, 'seo_description', s.seo_description, 'seo_image', s.seo_image, 'seo_canonical', s.seo_canonical, 'seo_no_index', s.seo_no_index, 'seo_no_sitemap', s.seo_no_sitemap";
 	const obj = pg ? sql.raw(`json_build_object(${pairs})`) : sql.raw(`json_object(${pairs})`);
 	return sql`(SELECT ${obj} FROM ${sql.ref("_emdash_seo")} AS s WHERE s.collection = ${type} AND s.content_id = ${o}.id LIMIT 1) AS ${sql.ref(SEO_FOLDED_COLUMN)}`;
 }
@@ -421,6 +422,7 @@ interface EntrySeo {
 	image: string | null;
 	canonical: string | null;
 	noIndex: boolean;
+	noSitemap: boolean;
 }
 
 /**
@@ -438,12 +440,14 @@ function extractSeo(row: Record<string, unknown>): EntrySeo | null {
 	const description = row[SEO_COLUMN_ALIASES.seo_description];
 	const image = row[SEO_COLUMN_ALIASES.seo_image];
 	const canonical = row[SEO_COLUMN_ALIASES.seo_canonical];
+	const noSitemap = row[SEO_COLUMN_ALIASES.seo_no_sitemap];
 	return {
 		title: typeof title === "string" ? title : null,
 		description: typeof description === "string" ? description : null,
 		image: typeof image === "string" ? image : null,
 		canonical: typeof canonical === "string" ? canonical : null,
 		noIndex: noIndex === 1,
+		noSitemap: noSitemap === 1,
 	};
 }
 
@@ -1418,6 +1422,8 @@ export interface TaxonomyPivotQueryOptions {
 	 * most of the collection.
 	 */
 	driveFromContent?: boolean;
+	/** Add each row's SEO panel values (see {@link foldedSeoSelect}). */
+	seo?: boolean;
 }
 
 /**
@@ -1510,6 +1516,7 @@ export function buildTaxonomyPivotQuery(
 		bylinesExist: bylinesExistSelect,
 	} = foldedHydrationSelects(db, collection, "r");
 	const booleanFieldsSelect = foldedBooleanFieldsSelect(db, collection);
+	const seoSelect = opts.seo ? sql`, ${foldedSeoSelect(db, collection, "r")}` : sql``;
 
 	// Authoritative re-check on the joined `ec_*` row.
 	const deletedR = deletedIsNull ? sql`r.deleted_at IS NULL` : sql`r.deleted_at IS NOT NULL`;
@@ -1557,7 +1564,7 @@ export function buildTaxonomyPivotQuery(
 				ORDER BY sortval ${dir}, r.id ${dir}
 				${limitClause}
 			)
-			SELECT r.*, ${termsSelect}, ${bylinesSelect}, ${bylinesExistSelect}, ${booleanFieldsSelect}
+			SELECT r.*, ${termsSelect}, ${bylinesSelect}, ${bylinesExistSelect}, ${booleanFieldsSelect}${seoSelect}
 			FROM picked JOIN ${sql.ref(tableName)} AS r ON r.id = picked.entry_id
 			WHERE ${deletedR} ${statusR} ${localeR}
 			ORDER BY picked.sortval ${dir}, picked.entry_id ${dir}
@@ -1581,7 +1588,7 @@ export function buildTaxonomyPivotQuery(
 				${residual}
 				${bylineCt}
 		)
-		SELECT r.*, ${termsSelect}, ${bylinesSelect}, ${bylinesExistSelect}, ${booleanFieldsSelect}
+		SELECT r.*, ${termsSelect}, ${bylinesSelect}, ${bylinesExistSelect}, ${booleanFieldsSelect}${seoSelect}
 		FROM picked JOIN ${sql.ref(tableName)} AS r ON r.id = picked.entry_id
 		WHERE ${deletedR} ${statusR} ${localeR}
 			${cursorCond}
@@ -1645,6 +1652,8 @@ export interface CollectionFilterBase {
 	 * When set, only returns content in this locale.
 	 */
 	locale?: string;
+	/** Add each entry's SEO panel values as `data.seo`. */
+	seo?: boolean;
 }
 
 /** Keyset-paginated collection filter. Cannot also carry an `offset`. */
@@ -1977,6 +1986,7 @@ export function emdashLoader(): LiveLoader<EntryData, EntryFilter, LoaderCollect
 						fetchLimit,
 						offset,
 						driveFromContent,
+						seo: filter?.seo,
 					}).execute(db);
 				} else {
 					// Taxonomy and byline filters are applied as correlated
@@ -2058,6 +2068,7 @@ export function emdashLoader(): LiveLoader<EntryData, EntryFilter, LoaderCollect
 						bylinesExist: bylinesExistSelect,
 					} = foldedHydrationSelects(db, type, tableName);
 					const booleanFieldsSelect = foldedBooleanFieldsSelect(db, type);
+					const seoSelect = filter?.seo ? sql`, ${foldedSeoSelect(db, type, tableName)}` : sql``;
 
 					// LIMIT/OFFSET clause. SQLite only accepts OFFSET when a
 					// LIMIT is present, so a bare offset uses `LIMIT -1`
@@ -2073,7 +2084,7 @@ export function emdashLoader(): LiveLoader<EntryData, EntryFilter, LoaderCollect
 							: sql`LIMIT -1 OFFSET ${offset}`;
 					}
 					result = await sql<Record<string, unknown>>`
-						SELECT *, ${termsSelect}, ${bylinesSelect}, ${bylinesExistSelect}, ${booleanFieldsSelect} FROM ${sql.ref(tableName)}
+						SELECT *, ${termsSelect}, ${bylinesSelect}, ${bylinesExistSelect}, ${booleanFieldsSelect}${seoSelect} FROM ${sql.ref(tableName)}
 						WHERE ${pin}deleted_at IS NULL
 						AND ${statusCondition}
 						${localeFilter}
@@ -2100,14 +2111,18 @@ export function emdashLoader(): LiveLoader<EntryData, EntryFilter, LoaderCollect
 				const booleanFields = parseFoldedBooleanFields(rows[0]);
 				const drafts = await loadDraftRevisions(db, rows, filter?.draftRevisions);
 				const entries = rows.map((row) => {
+					expandFoldedSeo(row);
+					const seo = extractSeo(row);
 					const draft = drafts.get(rowStr(row, "id"));
 					if (draft) {
 						const revEntry = revisionEntry(row, draft, booleanFields, sortColumn);
+						if (seo) revEntry.data.seo = seo;
 						stashFolded(revEntry.data, row);
 						return revEntry;
 					}
 					const id = entryIdForRow(row);
 					const data = mapRowToData(row, booleanFields, sortColumn);
+					if (seo) data.seo = seo;
 					stashFolded(data, row);
 					return {
 						id,

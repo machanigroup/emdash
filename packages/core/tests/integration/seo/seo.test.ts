@@ -87,6 +87,7 @@ describe("SEO", () => {
 				image: null,
 				canonical: null,
 				noIndex: false,
+				noSitemap: false,
 			});
 		});
 
@@ -738,6 +739,25 @@ describe("SEO", () => {
 			expect(meta.robots).toBe("noindex, nofollow");
 		});
 
+		it("should report whether the entry belongs in the sitemap", () => {
+			const seo = { title: null, description: null, image: null, canonical: null };
+			const listed = getSeoMeta(
+				createMockContent({ seo: { ...seo, noIndex: false, noSitemap: false } }),
+			);
+			const unlisted = getSeoMeta(
+				createMockContent({ seo: { ...seo, noIndex: false, noSitemap: true } }),
+			);
+			const hidden = getSeoMeta(
+				createMockContent({ seo: { ...seo, noIndex: true, noSitemap: false } }),
+			);
+
+			expect(listed.sitemap).toBe(true);
+			expect(unlisted.sitemap).toBe(false);
+			expect(unlisted.robots).toBeNull();
+			expect(hidden.sitemap).toBe(false);
+			expect(getSeoMeta({ data: { title: "No SEO row" } }).sitemap).toBe(true);
+		});
+
 		it("should return null robots when noIndex is false", () => {
 			const content = createMockContent({
 				seo: {
@@ -846,6 +866,7 @@ describe("SEO", () => {
 				image: null,
 				canonical: null,
 				noIndex: false,
+				noSitemap: false,
 			};
 			const content = createMockContent({ seo });
 
@@ -921,6 +942,34 @@ describe("SEO", () => {
 			const entries = flatEntries(result.data!);
 			expect(entries).toHaveLength(1);
 			expect(entries[0]!.slug).toBe("visible-post");
+		});
+
+		it("should exclude content left out of the sitemap but keep it indexable", async () => {
+			await repo.create({
+				type: "post",
+				slug: "listed-post",
+				data: { title: "Listed" },
+				status: "published",
+			});
+			const unlisted = await repo.create({
+				type: "post",
+				slug: "unlisted-post",
+				data: { title: "Unlisted" },
+				status: "published",
+			});
+
+			const seo = await seoRepo.upsert("post", unlisted.id, { noSitemap: true });
+			expect(seo.noSitemap).toBe(true);
+			expect(seo.noIndex).toBe(false);
+
+			const result = await handleSitemapData(db);
+			expect(flatEntries(result.data!).map((e) => e.slug)).toEqual(["listed-post"]);
+
+			await seoRepo.upsert("post", unlisted.id, { noSitemap: false });
+			const restored = await handleSitemapData(db);
+			expect(new Set(flatEntries(restored.data!).map((e) => e.slug))).toEqual(
+				new Set(["listed-post", "unlisted-post"]),
+			);
 		});
 
 		it("should exclude deleted content from sitemap", async () => {
@@ -1218,6 +1267,7 @@ function createMockContent(
 			image: string | null;
 			canonical: string | null;
 			noIndex: boolean;
+			noSitemap?: boolean;
 		};
 	}> = {},
 ): ContentItem {
@@ -1235,12 +1285,15 @@ function createMockContent(
 		liveRevisionId: null,
 		draftRevisionId: null,
 		version: 1,
-		seo: overrides.seo ?? {
-			title: null,
-			description: null,
-			image: null,
-			canonical: null,
-			noIndex: false,
-		},
+		seo: overrides.seo
+			? { noSitemap: false, ...overrides.seo }
+			: {
+					title: null,
+					description: null,
+					image: null,
+					canonical: null,
+					noIndex: false,
+					noSitemap: false,
+				},
 	};
 }

@@ -2,7 +2,7 @@
  * SEO Panel for Content Editor Sidebar
  *
  * Shows SEO metadata fields (OG image, title, description, canonical URL,
- * noIndex) when the collection has `hasSeo` enabled. Changes are sent
+ * noIndex, sitemap) when the collection has `hasSeo` enabled. Changes are sent
  * alongside content updates via the `seo` field on the update body.
  */
 
@@ -91,6 +91,7 @@ interface SeoDraft {
 	description: string;
 	canonical: string;
 	noIndex: boolean;
+	noSitemap: boolean;
 }
 
 function toDraft(seo?: ContentSeo): SeoDraft {
@@ -99,6 +100,7 @@ function toDraft(seo?: ContentSeo): SeoDraft {
 		description: seo?.description ?? "",
 		canonical: seo?.canonical ?? "",
 		noIndex: seo?.noIndex ?? false,
+		noSitemap: seo?.noSitemap ?? false,
 	};
 }
 
@@ -108,6 +110,7 @@ function toInput(draft: SeoDraft): ContentSeoInput {
 		description: draft.description || null,
 		canonical: draft.canonical || null,
 		noIndex: draft.noIndex,
+		noSitemap: draft.noSitemap,
 	};
 }
 
@@ -119,7 +122,7 @@ function withBridgeText(draft: SeoDraft, bridge: SeoTextBridge | undefined): Seo
 	return bridge ? { ...draft, ...bridge.text } : draft;
 }
 
-const DRAFT_KEYS = ["title", "description", "canonical", "noIndex"] as const;
+const DRAFT_KEYS = ["title", "description", "canonical", "noIndex", "noSitemap"] as const;
 
 function copyKey<K extends keyof SeoDraft>(target: SeoDraft, source: SeoDraft, key: K): void {
 	target[key] = source[key];
@@ -370,6 +373,27 @@ export function SeoPanel({
 					checked={draft.noIndex}
 					onCheckedChange={(checked) => {
 						emitChange(updateDraft({ noIndex: checked }));
+					}}
+				/>
+			</div>
+
+			<div className="flex items-center justify-between">
+				<FieldHelpLabel
+					help={
+						draft.noIndex
+							? t`Pages hidden from search engines are never listed in the sitemap`
+							: t`List this page in the sitemap, which search engines and feeds read to find pages`
+					}
+					helpLabel={t`Why is this important for the sitemap?`}
+				>
+					{t`Include in sitemap`}
+				</FieldHelpLabel>
+				<Switch
+					aria-label={t`Include in sitemap`}
+					checked={!draft.noIndex && !draft.noSitemap}
+					disabled={draft.noIndex}
+					onCheckedChange={(checked) => {
+						emitChange(updateDraft({ noSitemap: !checked }));
 					}}
 				/>
 			</div>

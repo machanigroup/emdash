@@ -46,6 +46,10 @@ export interface SeoSettings {
 	robotsTxt?: string;
 	/** Add rules to robots.txt that ask AI crawlers not to use the site for training. */
 	disallowAiTraining?: boolean;
+	/** Add rules to robots.txt that ask AI search and assistant crawlers not to fetch the site. */
+	disallowAiSearch?: boolean;
+	/** Custom llms.txt content. If unset, one is generated from the sitemap's entries. */
+	llmsTxt?: string;
 	/** Google Search Console verification meta tag content */
 	googleVerification?: string;
 	/** Bing Webmaster Tools verification meta tag content */

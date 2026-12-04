@@ -147,10 +147,10 @@ async function getSitemapCollections(
 }
 
 /**
- * Published, non-deleted rows with a slug that are not marked noindex.
- * Content without an SEO row is indexable by default.
+ * Published, non-deleted rows with a slug that are neither marked noindex
+ * nor left out of the sitemap. Content without an SEO row is listed.
  */
-function indexableRows(collection: string) {
+export function indexableRows(collection: string) {
 	return sql`
 		FROM ${sql.ref(`ec_${collection}`)} c
 		LEFT JOIN _emdash_seo s
@@ -161,6 +161,7 @@ function indexableRows(collection: string) {
 		AND c.slug IS NOT NULL
 		AND TRIM(c.slug) <> ''
 		AND (s.seo_no_index IS NULL OR s.seo_no_index = 0)
+		AND (s.seo_no_sitemap IS NULL OR s.seo_no_sitemap = 0)
 	`;
 }
 

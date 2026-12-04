@@ -35,6 +35,13 @@ import { getEntryTitleField } from "./title-field.js";
 
 export { getHreflangAlternates, getHreflangAlternatesWithDb } from "./hreflang.js";
 export type { HreflangAlternate, HreflangOptions } from "./hreflang.js";
+export {
+	AI_SEARCH_CRAWLERS,
+	AI_TRAINING_CRAWLERS,
+	buildAiCrawlerRules,
+	buildRobotsTxt,
+} from "./robots.js";
+export type { RobotsTxtOptions } from "./robots.js";
 
 const TRAILING_SLASH_RE = /\/$/;
 
@@ -69,6 +76,11 @@ export interface SeoMeta {
 	canonical: string | null;
 	/** Robots directive (e.g., "noindex, nofollow") or null if default */
 	robots: string | null;
+	/**
+	 * Whether the entry belongs in sitemaps and feeds: false when it is hidden
+	 * from search engines or left out of the sitemap in the SEO panel.
+	 */
+	sitemap: boolean;
 }
 
 /** Options for generating SEO meta from a content item */
@@ -119,6 +131,7 @@ export function getSeoMeta<T>(content: SeoContentInput<T>, options: SeoMetaOptio
 			image: null,
 			canonical: null,
 			noIndex: false,
+			noSitemap: false,
 		};
 
 	// Title: SEO panel title > caller default > collection's title field > content title
@@ -165,6 +178,7 @@ export function getSeoMeta<T>(content: SeoContentInput<T>, options: SeoMetaOptio
 		ogImage,
 		canonical,
 		robots,
+		sitemap: !seo.noIndex && !seo.noSitemap,
 	};
 }
 

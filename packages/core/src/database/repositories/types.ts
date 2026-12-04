@@ -54,6 +54,8 @@ export interface ContentSeo {
 	image: string | null;
 	canonical: string | null;
 	noIndex: boolean;
+	/** Left out of the sitemap while staying indexable. */
+	noSitemap: boolean;
 }
 
 /** Input for updating SEO fields on content */
@@ -63,6 +65,7 @@ export interface ContentSeoInput {
 	image?: string | null;
 	canonical?: string | null;
 	noIndex?: boolean;
+	noSitemap?: boolean;
 }
 
 export interface BylineSummary {

@@ -13,6 +13,7 @@ const SEO_DEFAULTS: ContentSeo = {
 	image: null,
 	canonical: null,
 	noIndex: false,
+	noSitemap: false,
 };
 
 /**
@@ -25,7 +26,8 @@ function hasAnyField(input: ContentSeoInput): boolean {
 		input.description !== undefined ||
 		input.image !== undefined ||
 		input.canonical !== undefined ||
-		input.noIndex !== undefined
+		input.noIndex !== undefined ||
+		input.noSitemap !== undefined
 	);
 }
 
@@ -73,6 +75,7 @@ export class SeoRepository {
 			image: row.seo_image ?? null,
 			canonical: row.seo_canonical ?? null,
 			noIndex: row.seo_no_index === 1,
+			noSitemap: row.seo_no_sitemap === 1,
 		};
 	}
 
@@ -110,6 +113,7 @@ export class SeoRepository {
 					image: row.seo_image ?? null,
 					canonical: row.seo_canonical ?? null,
 					noIndex: row.seo_no_index === 1,
+					noSitemap: row.seo_no_sitemap === 1,
 				});
 			}
 		}
@@ -137,18 +141,22 @@ export class SeoRepository {
 				sql`_emdash_seo.seo_canonical IS DISTINCT FROM excluded.seo_canonical`,
 			input.noIndex !== undefined &&
 				sql`_emdash_seo.seo_no_index IS DISTINCT FROM excluded.seo_no_index`,
+			input.noSitemap !== undefined &&
+				sql`_emdash_seo.seo_no_sitemap IS DISTINCT FROM excluded.seo_no_sitemap`,
 		].filter((condition) => condition !== false);
 		const hasNonDefaultValue =
 			input.title != null ||
 			input.description != null ||
 			input.image != null ||
 			input.canonical != null ||
-			input.noIndex === true;
+			input.noIndex === true ||
+			input.noSitemap === true;
 		const values = sql`
 			${collection}, ${contentId},
 			${input.title ?? null}, ${input.description ?? null},
 			${input.image ?? null}, ${input.canonical ?? null},
 			CAST(${input.noIndex ? 1 : 0} AS INTEGER),
+			CAST(${input.noSitemap ? 1 : 0} AS INTEGER),
 			${now}, ${now}
 		`;
 		const source = hasNonDefaultValue
@@ -166,7 +174,7 @@ export class SeoRepository {
 		await sql`
 			INSERT INTO _emdash_seo (
 				collection, content_id,
-				seo_title, seo_description, seo_image, seo_canonical, seo_no_index,
+				seo_title, seo_description, seo_image, seo_canonical, seo_no_index, seo_no_sitemap,
 				created_at, updated_at
 			) ${source}
 			ON CONFLICT (collection, content_id) DO UPDATE SET
@@ -175,6 +183,7 @@ export class SeoRepository {
 				seo_image = ${input.image !== undefined ? sql`${input.image}` : sql`_emdash_seo.seo_image`},
 				seo_canonical = ${input.canonical !== undefined ? sql`${input.canonical}` : sql`_emdash_seo.seo_canonical`},
 				seo_no_index = ${input.noIndex !== undefined ? sql`${input.noIndex ? 1 : 0}` : sql`_emdash_seo.seo_no_index`},
+				seo_no_sitemap = ${input.noSitemap !== undefined ? sql`${input.noSitemap ? 1 : 0}` : sql`_emdash_seo.seo_no_sitemap`},
 				updated_at = ${now}
 			WHERE ${sql.join(changed, sql` OR `)}
 		`.execute(this.db);
@@ -208,7 +217,8 @@ export class SeoRepository {
 			source.title !== null ||
 			source.description !== null ||
 			source.image !== null ||
-			source.noIndex
+			source.noIndex ||
+			source.noSitemap
 		) {
 			await this.upsert(collection, targetId, {
 				title: source.title,
@@ -216,6 +226,7 @@ export class SeoRepository {
 				image: source.image,
 				canonical: null, // Don't copy canonical — it pointed to the original
 				noIndex: source.noIndex,
+				noSitemap: source.noSitemap,
 			});
 		}
 	}

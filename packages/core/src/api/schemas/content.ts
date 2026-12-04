@@ -27,6 +27,10 @@ export const contentSeoInput = z
 		image: z.string().nullish(),
 		canonical: httpUrl.nullish(),
 		noIndex: z.boolean().optional(),
+		noSitemap: z
+			.boolean()
+			.optional()
+			.meta({ description: "Leave the entry out of the sitemap while keeping it indexable" }),
 	})
 	.meta({ id: "ContentSeoInput" });
 
@@ -425,6 +429,7 @@ export const contentSeoSchema = z
 		image: z.string().nullable(),
 		canonical: z.string().nullable(),
 		noIndex: z.boolean(),
+		noSitemap: z.boolean(),
 	})
 	.meta({ id: "ContentSeo" });
 

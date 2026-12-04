@@ -491,6 +491,7 @@ export interface SeoTable {
 	seo_image: string | null;
 	seo_canonical: string | null;
 	seo_no_index: number; // 0 or 1
+	seo_no_sitemap: Generated<number>; // 0 or 1
 	created_at: Generated<string>;
 	updated_at: Generated<string>;
 }

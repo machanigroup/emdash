@@ -215,6 +215,12 @@ export interface CollectionFilterBase {
 	 * @example "fr" — French entries only
 	 */
 	locale?: string;
+	/**
+	 * Add each entry's SEO panel values as `data.seo`, as `getEmDashEntry()`
+	 * does, so a list can be checked with `getSeoMeta(entry).sitemap` without
+	 * reading each entry again. Entries without SEO values have no `data.seo`.
+	 */
+	seo?: boolean;
 }
 
 /** Keyset-paginated query filter. Cannot also carry an `offset`. */
@@ -789,7 +795,7 @@ function collectionCacheKey(type: string, filter?: CollectionFilter): string {
 		filter.orderBy ? JSON.stringify(filter.orderBy) : "",
 		filter.locale === undefined ? "" : resolveConfiguredLocale(filter.locale),
 	];
-	return `collection:${type}:${parts.join("|")}`;
+	return `collection:${type}:${parts.join("|")}${filter.seo ? "|seo" : ""}`;
 }
 
 function stableStringify(value: Record<string, unknown>): string {
@@ -974,6 +980,7 @@ async function getEmDashCollectionUncached<T extends string, D = InferCollection
 		orderBy: filter?.orderBy,
 		locale: resolvedLocale,
 		draftRevisions,
+		...(filter?.seo && { seo: true }),
 	});
 
 	const { entries, error, cacheHint } = result;
