@@ -66,6 +66,11 @@ export interface PagedDataTableProps<Row> {
 	toolbar?: React.ReactNode;
 	/** Remembers density and hidden columns in this browser under this name. */
 	preferencesKey?: string;
+	/**
+	 * Grows a paged table to the bottom of the screen, so a page with a table fits one screen at
+	 * any height and taller screens show more rows. The rows keep at least 16rem.
+	 */
+	fill?: boolean;
 	className?: string;
 }
 
@@ -109,6 +114,43 @@ function usePreferences(key: string | undefined) {
 	return [preferences, update] as const;
 }
 
+/** Space left under a filling table for the page's bottom padding. */
+const FILL_GAP = 24;
+/** The least a filling table is: the 16rem of rows, plus room for its toolbar and pages. */
+const FILL_MIN = 352;
+
+/**
+ * Sets the element's height so it ends at the bottom of the screen. Its top is measured as if
+ * the page were scrolled to the start, so scrolling doesn't change the height, and it is
+ * measured again when the screen or what sits above the table changes size.
+ */
+function useFillHeight(enabled: boolean) {
+	const [element, setElement] = React.useState<HTMLElement | null>(null);
+	React.useLayoutEffect(() => {
+		if (!enabled || !element) return;
+		const scroller = element.closest("main");
+		const update = () => {
+			const top =
+				element.getBoundingClientRect().top + (scroller ? scroller.scrollTop : window.scrollY);
+			const padding = scroller
+				? Number.parseFloat(getComputedStyle(scroller).paddingBottom) || 0
+				: 0;
+			const height = Math.max(FILL_MIN, window.innerHeight - top - padding - FILL_GAP);
+			element.style.height = `${Math.floor(height)}px`;
+		};
+		update();
+		const observer = new ResizeObserver(update);
+		observer.observe(scroller?.firstElementChild ?? document.body);
+		window.addEventListener("resize", update);
+		return () => {
+			observer.disconnect();
+			window.removeEventListener("resize", update);
+			element.style.height = "";
+		};
+	}, [enabled, element]);
+	return setElement;
+}
+
 function cellText(node: React.ReactNode): string | undefined {
 	if (typeof node === "string" || typeof node === "number") return String(node);
 	return undefined;
@@ -134,8 +176,10 @@ export function PagedDataTable<Row>({
 	empty,
 	toolbar,
 	preferencesKey,
+	fill = false,
 	className,
 }: PagedDataTableProps<Row>) {
+	const fillRef = useFillHeight(fill && pagination !== undefined);
 	const { t } = useLingui();
 	const [preferences, setPreferences] = usePreferences(preferencesKey);
 	const hidden = new Set(
@@ -167,6 +211,7 @@ export function PagedDataTable<Row>({
 
 	return (
 		<section
+			ref={fillRef}
 			aria-label={label}
 			aria-busy={loading || undefined}
 			className={cn(
@@ -218,7 +263,11 @@ export function PagedDataTable<Row>({
 			<div
 				className={cn(
 					"relative overflow-y-auto",
-					pagination ? "h-[min(62dvh,36rem)] min-h-64" : "max-h-[min(62dvh,36rem)]",
+					fill && pagination
+						? "min-h-64 flex-1"
+						: pagination
+							? "h-[min(62dvh,36rem)] min-h-64"
+							: "max-h-[min(62dvh,36rem)]",
 					!pagination && rows.length === 0 && "min-h-32",
 				)}
 			>
