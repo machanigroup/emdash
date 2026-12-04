@@ -119,7 +119,7 @@ function cellText(node: React.ReactNode): string | undefined {
  * first, previous, next and last page controls, a Columns menu and a density switch. Rows open
  * their details through `onRowOpen`, so long content stays out of the row. Below 28rem of
  * width, rows become cards. The rows scroll inside a fixed height, so loading, empty and full
- * pages keep the same size.
+ * pages keep the same size; a table without pages is as tall as its rows, up to that height.
  */
 export function PagedDataTable<Row>({
 	label,
@@ -215,7 +215,13 @@ export function PagedDataTable<Row>({
 				</div>
 			</div>
 
-			<div className="relative h-[min(62dvh,36rem)] min-h-64 overflow-y-auto">
+			<div
+				className={cn(
+					"relative overflow-y-auto",
+					pagination ? "h-[min(62dvh,36rem)] min-h-64" : "max-h-[min(62dvh,36rem)]",
+					!pagination && rows.length === 0 && "min-h-32",
+				)}
+			>
 				{state ?? (
 					<>
 						<table className="w-full table-fixed border-separate border-spacing-0 text-sm @max-md:hidden">

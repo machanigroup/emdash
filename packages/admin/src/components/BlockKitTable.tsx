@@ -11,6 +11,28 @@ import { DEFAULT_PAGE_SIZES, PagedDataTable, type PagedColumn } from "./PagedDat
 
 type Row = Record<string, unknown>;
 
+const UNITS: Array<[Intl.RelativeTimeFormatUnit, number]> = [
+	["year", 365 * 24 * 3600],
+	["month", 30 * 24 * 3600],
+	["week", 7 * 24 * 3600],
+	["day", 24 * 3600],
+	["hour", 3600],
+	["minute", 60],
+];
+
+/** "12 minutes ago" in the admin's language, so it reads in order in Arabic too. */
+function relativeTime(value: unknown, locale: string): string {
+	if (typeof value !== "string") return "";
+	const date = new Date(value);
+	if (Number.isNaN(date.getTime())) return value;
+	const seconds = Math.round((date.getTime() - Date.now()) / 1000);
+	const format = new Intl.RelativeTimeFormat(locale, { numeric: "auto" });
+	for (const [unit, size] of UNITS) {
+		if (Math.abs(seconds) >= size) return format.format(Math.trunc(seconds / size), unit);
+	}
+	return format.format(0, "second");
+}
+
 function rowId(row: Row, key: string, index: number): string {
 	const value = row[key];
 	return typeof value === "string" || typeof value === "number" ? String(value) : String(index);
@@ -18,7 +40,7 @@ function rowId(row: Row, key: string, index: number): string {
 
 /** Draws a paginated or openable Block Kit table with the admin's paged table. */
 export function BlockKitTable({ block, onAction, resolveLinkTarget }: TableOverrideProps) {
-	const { t } = useLingui();
+	const { t, i18n } = useLingui();
 	const key = block.row_key ?? "id";
 	const indexed = block.rows.map((row, index) => ({ row, id: rowId(row, key, index) }));
 	const columns: PagedColumn<(typeof indexed)[number]>[] = block.columns.map((column) => ({
@@ -32,10 +54,16 @@ export function BlockKitTable({ block, onAction, resolveLinkTarget }: TableOverr
 			column.format === "element"
 				? row[column.key] != null &&
 					renderElement(row[column.key] as ActionElement, onAction, undefined, resolveLinkTarget)
-				: formatTableCell(row[column.key], column.format),
+				: column.format === "relative_time"
+					? relativeTime(row[column.key], i18n.locale)
+					: formatTableCell(row[column.key], column.format),
 		title: ({ row }) => {
 			const value = row[column.key];
-			return typeof value === "string" && column.format !== "relative_time" ? value : undefined;
+			if (column.format === "relative_time" && typeof value === "string") {
+				const date = new Date(value);
+				return Number.isNaN(date.getTime()) ? value : date.toLocaleString(i18n.locale);
+			}
+			return typeof value === "string" ? value : undefined;
 		},
 	}));
 	const pagination = block.pagination;
