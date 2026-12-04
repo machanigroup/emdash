@@ -9,6 +9,10 @@ name: Visual Regression
 #   - "Visual Regression — Apply" commits accepted baselines when a maintainer
 #     comments /accept-baselines on the PR.
 #
+# In the machanigroup fork the Apply workflow has no GitHub App credentials, so
+# accepted baselines are committed from this job's "visual-regression" artifact
+# (candidates/) by hand, on a PR whose only change is the baselines.
+#
 # Baselines are Linux/chromium PNGs regenerated here on the CI runner, so they
 # always match the environment they're diffed in. Contributors do NOT commit
 # baselines by hand (macOS PNGs would never match); the /accept-baselines flow
