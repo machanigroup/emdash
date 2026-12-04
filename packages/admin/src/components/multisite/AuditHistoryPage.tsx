@@ -302,7 +302,7 @@ export function AuditHistoryPage() {
 			<div className="@container">
 				<div className="grid grid-cols-1 gap-3 @lg:grid-cols-2 @3xl:grid-cols-4">
 				<Select
-					className="w-full"
+					className="w-full min-w-0"
 					label={t`Organization`}
 					value={orgId}
 					items={orgItems}
@@ -318,7 +318,7 @@ export function AuditHistoryPage() {
 					))}
 				</Select>
 				<Select
-					className="w-full"
+					className="w-full min-w-0"
 					label={t`Site`}
 					value={siteId}
 					items={siteItems}
@@ -331,7 +331,7 @@ export function AuditHistoryPage() {
 					))}
 				</Select>
 				<Select
-					className="w-full"
+					className="w-full min-w-0"
 					label={t`User`}
 					value={userId}
 					items={userItems}
@@ -344,7 +344,7 @@ export function AuditHistoryPage() {
 					))}
 				</Select>
 				<Select
-					className="w-full"
+					className="w-full min-w-0"
 					label={t`Action`}
 					value={action}
 					items={actionItems}
