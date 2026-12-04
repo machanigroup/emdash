@@ -76,7 +76,9 @@ describe("PeoplePage", () => {
 			</Toasty>,
 		);
 		await expect.element(screen.getByText("Ravi Kumar")).toBeInTheDocument();
-		await expect.element(screen.getByText("Azara: Editor")).toBeInTheDocument();
+		const azara = screen.getByRole("listitem").filter({ hasText: "Azara" });
+		await expect.element(azara.getByText("Azara", { exact: true })).toBeInTheDocument();
+		await expect.element(azara.getByText("Editor", { exact: true })).toBeInTheDocument();
 		await expect.element(screen.getByText("Beach House: Author")).toBeInTheDocument();
 		await expect.element(screen.getByText("Never signed in")).toBeInTheDocument();
 		await expect.element(screen.getByText("Deployment Admin")).toBeInTheDocument();
