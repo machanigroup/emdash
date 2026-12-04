@@ -27,7 +27,8 @@ const plugin = (overrides: Partial<PluginInfo>): PluginInfo => ({
 	hasDashboardWidgets: true,
 	hasHooks: true,
 	hasSettings: true,
-	description: "Tracks who changed what: content saves, publishing, scheduling, deletions and media uploads.",
+	description:
+		"Tracks who changed what: content saves, publishing, scheduling, deletions and media uploads.",
 	...overrides,
 });
 
@@ -35,7 +36,13 @@ vi.mock("../../src/lib/api", async () => ({
 	...(await vi.importActual<object>("../../src/lib/api")),
 	fetchPlugins: async () => [
 		plugin({}),
-		plugin({ id: "emdash-forms", name: "Forms", version: "0.2.15", enabled: false, status: "inactive" }),
+		plugin({
+			id: "emdash-forms",
+			name: "Forms",
+			version: "0.2.15",
+			enabled: false,
+			status: "inactive",
+		}),
 	],
 }));
 vi.mock("../../src/lib/api/marketplace", async () => ({
@@ -43,27 +50,31 @@ vi.mock("../../src/lib/api/marketplace", async () => ({
 	checkPluginUpdates: async () => [],
 }));
 vi.mock("../../src/lib/api/current-user.js", () => ({
-	useCurrentUser: () => ({ data: { id: "user-1", email: "user@example.com", role: 50 }, isLoading: false }),
+	useCurrentUser: () => ({
+		data: { id: "user-1", email: "user@example.com", role: 50 },
+		isLoading: false,
+	}),
 }));
 
 const { PluginManager } = await import("../../src/components/PluginManager");
 
 describe("PluginManager fits the admin's main column", () => {
-	it.each(MAIN_COLUMN_WIDTHS.flatMap((width) => (["ltr", "rtl"] as const).map((dir) => [width, dir] as const)))(
-		"at %ipx (%s)",
-		async (width, dir) => {
-			const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
-			const screen = await render(
-				<QueryClientProvider client={queryClient}>
-					<Toasty>
-						<div data-testid="column" dir={dir} style={{ width }}>
-							<PluginManager />
-						</div>
-					</Toasty>
-				</QueryClientProvider>,
-			);
-			await expect.element(screen.getByText("Audit Log")).toBeVisible();
-			expect(layoutOverflow(screen.getByTestId("column").element())).toEqual(FITS);
-		},
-	);
+	it.each(
+		MAIN_COLUMN_WIDTHS.flatMap((width) =>
+			(["ltr", "rtl"] as const).map((dir) => [width, dir] as const),
+		),
+	)("at %ipx (%s)", async (width, dir) => {
+		const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+		const screen = await render(
+			<QueryClientProvider client={queryClient}>
+				<Toasty>
+					<div data-testid="column" dir={dir} style={{ width }}>
+						<PluginManager />
+					</div>
+				</Toasty>
+			</QueryClientProvider>,
+		);
+		await expect.element(screen.getByText("Audit Log")).toBeVisible();
+		expect(layoutOverflow(screen.getByTestId("column").element())).toEqual(FITS);
+	});
 });

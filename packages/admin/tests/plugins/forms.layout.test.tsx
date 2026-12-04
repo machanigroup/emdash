@@ -40,7 +40,10 @@ const forms = [
 					{
 						...field("c", "select", "Which property are you interested in?", "property"),
 						options: [
-							{ label: "Svasa Homes, Phase 2, Tower B, three-bedroom apartments", value: "svasa-homes-phase-2" },
+							{
+								label: "Svasa Homes, Phase 2, Tower B, three-bedroom apartments",
+								value: "svasa-homes-phase-2",
+							},
 							{ label: "Azara Beach House", value: "azara" },
 						],
 					},
