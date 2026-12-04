@@ -266,8 +266,8 @@ export function PagedDataTable<Row>({
 											)}
 										>
 											{shown.map((column, index) => {
-												const content = column.render(row);
-												const title = column.title?.(row) ?? cellText(content);
+												const content = <bdi>{column.render(row)}</bdi>;
+												const title = column.title?.(row) ?? cellText(column.render(row));
 												return (
 													<td
 														key={column.key}
@@ -305,13 +305,13 @@ export function PagedDataTable<Row>({
 								const body = (
 									<>
 										<span className="block truncate font-medium text-kumo-default">
-											{primary?.render(row)}
+											<bdi>{primary?.render(row)}</bdi>
 										</span>
 										{rest.map((column) => (
 											<span key={column.key} className="flex min-w-0 gap-2 text-xs">
 												<span className="shrink-0 text-kumo-subtle">{column.label}</span>
 												<span className="min-w-0 truncate text-kumo-default">
-													{column.render(row)}
+													<bdi>{column.render(row)}</bdi>
 												</span>
 											</span>
 										))}
