@@ -45,7 +45,8 @@ test.describe("Registry fixture Block Kit", () => {
 			page.getByText("Every supported admin-page block and form element is represented here."),
 		).toBeVisible();
 		await expect(page.getByText("Locale")).toBeVisible();
-		await expect(page.getByText("ar", { exact: true })).toBeVisible();
+		// The locale field's value; the timeline block can also show "ar".
+		await expect(page.getByTitle("ar", { exact: true })).toBeVisible();
 		await expect(page.getByText("Direction")).toBeVisible();
 		await expect(page.getByText("rtl", { exact: true })).toBeVisible();
 		await expect(page.getByRole("tab", { name: "Context" })).toBeVisible();
