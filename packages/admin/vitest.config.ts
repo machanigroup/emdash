@@ -1,3 +1,5 @@
+import { fileURLToPath } from "node:url";
+
 import react from "@vitejs/plugin-react";
 import { playwright } from "@vitest/browser-playwright";
 import { configDefaults, defineConfig } from "vitest/config";
@@ -17,7 +19,15 @@ const schemaSafetyEnv = Object.fromEntries(
 );
 
 export default defineConfig({
-	resolve: { dedupe: ["react", "react-dom"] },
+	resolve: {
+		dedupe: ["react", "react-dom"],
+		// Plugin admin pages under test (tests/plugins) import `emdash/plugin-utils`, which this package
+		// doesn't depend on. Point it at core's source (browser-safe: types only besides fetch helpers),
+		// so Vite's dependency scan doesn't fail and reload the browser mid-run.
+		alias: {
+			"emdash/plugin-utils": fileURLToPath(new URL("../core/src/plugin-utils.ts", import.meta.url)),
+		},
+	},
 	optimizeDeps: {
 		include: [
 			"@cloudflare/kumo/primitives/scroll-area",
