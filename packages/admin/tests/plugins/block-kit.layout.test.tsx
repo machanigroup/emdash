@@ -54,7 +54,7 @@ const webhookSettings: Block[] = [
 		],
 		submit: { label: "Save Settings", action_id: "save_settings" },
 	},
-	{ type: "header", text: "Payload preview" },
+	{ type: "section", text: "Payload preview" },
 	{
 		type: "code",
 		language: "jsonc",
