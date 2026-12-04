@@ -3,7 +3,7 @@
 "@emdash-cms/admin": minor
 ---
 
-Adds a notifications bell to the admin header. A mention in an editorial comment, or a reply on a thread someone started or commented on, now also lands in that person's in-app notifications, with an unread count on the bell. Selecting a notification opens the entry with the thread selected and marks it read; **Mark all as read** clears the rest. The new `GET /_emdash/api/notifications`, `GET /_emdash/api/notifications/unread` and `POST /_emdash/api/notifications/read` routes serve the bell, and migration `105_notifications` adds the table they read.
+Adds a notifications bell to the admin header. A mention in an editorial comment, or a reply on a thread someone started or commented on, now also lands in that person's in-app notifications, with an unread count on the bell. Selecting a notification opens the entry with the thread selected and marks it read; **Mark all as read** clears the rest. The new `GET /_emdash/api/notifications`, `GET /_emdash/api/notifications/unread` and `POST /_emdash/api/notifications/read` routes serve the bell, and migration `106_notifications` adds the table they read.
 
 On a multi-site deployment, editorial comments now follow the site's organization:
 
