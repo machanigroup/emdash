@@ -749,7 +749,7 @@ msgid "{0}: {1}"
 msgstr ""
 
 #. placeholder {0}: draft.description.length
-#: packages/admin/src/components/SeoPanel.tsx:337
+#: packages/admin/src/components/SeoPanel.tsx:340
 msgid "{0}/160 characters"
 msgstr "{0}/160 tegn"
 
@@ -1564,6 +1564,10 @@ msgstr ""
 msgid "A full-width hero banner with heading, text, and CTA button"
 msgstr "Et hero banner i fuld bredde med overskrift, tekst og CTA knap"
 
+#: packages/admin/src/components/settings/SeoSettings.tsx:316
+msgid "A Markdown summary of the site for AI tools, served at /llms.txt and at the start of /llms-full.txt. Leave empty to list the pages in the sitemap."
+msgstr ""
+
 #: packages/admin/src/components/settings/transfer/labels.ts:139
 msgid "A media file is larger than this site accepts"
 msgstr "En mediefil er større, end dette websted accepterer"
@@ -2026,7 +2030,7 @@ msgstr "Tilføj ny"
 msgid "Add new folder"
 msgstr "Tilføj ny mappe"
 
-#: packages/admin/src/components/SeoPanel.tsx:363
+#: packages/admin/src/components/SeoPanel.tsx:366
 msgid "Add noindex meta tag"
 msgstr "Tilføj noindex meta tag"
 
@@ -2212,8 +2216,12 @@ msgstr "Yderligere data, der skal importeres."
 msgid "Additional details"
 msgstr "Yderligere oplysninger"
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:276
+#: packages/admin/src/components/settings/SeoSettings.tsx:278
 msgid "Adds rules to robots.txt that ask AI crawlers not to use this site for training. Search engines can still index it."
+msgstr ""
+
+#: packages/admin/src/components/settings/SeoSettings.tsx:294
+msgid "Adds rules to robots.txt that ask crawlers for AI search results and AI assistants, such as ChatGPT and Perplexity, not to fetch this site. Search engines can still index it."
 msgstr ""
 
 #: packages/admin/src/components/WordPressImport.tsx:1557
@@ -2522,9 +2530,9 @@ msgstr "En krypteret digital nøgle, som du låser op med dit fingeraftryk, dit 
 #: packages/admin/src/components/settings/SecuritySettings.tsx:57
 #: packages/admin/src/components/settings/SecuritySettings.tsx:73
 #: packages/admin/src/components/settings/SecuritySettings.tsx:130
-#: packages/admin/src/components/settings/SeoSettings.tsx:86
-#: packages/admin/src/components/settings/SeoSettings.tsx:148
-#: packages/admin/src/components/settings/SeoSettings.tsx:149
+#: packages/admin/src/components/settings/SeoSettings.tsx:88
+#: packages/admin/src/components/settings/SeoSettings.tsx:150
+#: packages/admin/src/components/settings/SeoSettings.tsx:151
 #: packages/admin/src/components/settings/SocialSettings.tsx:67
 #: packages/admin/src/components/settings/SocialSettings.tsx:111
 #: packages/admin/src/components/settings/SocialSettings.tsx:112
@@ -3090,7 +3098,7 @@ msgstr "Før du fortsætter:"
 msgid "Between {min} and {max}"
 msgstr "Mellem {min} og {max}"
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:253
+#: packages/admin/src/components/settings/SeoSettings.tsx:255
 msgid "Bing Verification"
 msgstr "Bing verifikation"
 
@@ -3161,7 +3169,7 @@ msgstr "Begge referencefelter, der er bundet til denne relation, deler disse gr�
 msgid "Breadcrumb"
 msgstr ""
 
-#: packages/admin/src/components/SeoPanel.tsx:317
+#: packages/admin/src/components/SeoPanel.tsx:320
 msgid "Brief summary shown below the title in search results"
 msgstr "Kort resumé, der vises under titlen i søgeresultater"
 
@@ -3415,8 +3423,8 @@ msgstr "Annullerer…"
 msgid "Cannot delete theme sections"
 msgstr "Temasektioner kan ikke slettes"
 
-#: packages/admin/src/components/SeoPanel.tsx:347
-#: packages/admin/src/components/SeoPanel.tsx:352
+#: packages/admin/src/components/SeoPanel.tsx:350
+#: packages/admin/src/components/SeoPanel.tsx:355
 msgid "Canonical URL"
 msgstr "Kanonisk URL"
 
@@ -3506,7 +3514,7 @@ msgstr ""
 msgid "Change how bylines fill in this detail."
 msgstr ""
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:213
+#: packages/admin/src/components/settings/SeoSettings.tsx:215
 msgid "Change Image"
 msgstr "Skift billede"
 
@@ -3626,7 +3634,7 @@ msgstr ""
 msgid "Changes were saved, but cached pages may still show old {pluralLower}. Retry the cache refresh."
 msgstr "Ændringerne blev gemt, men sider i cachen kan stadig vise de gamle {pluralLower}. Prøv at opdatere cachen igen."
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:177
+#: packages/admin/src/components/settings/SeoSettings.tsx:179
 msgid "Character between page title and site name (e.g., \"My Post | My Site\")"
 msgstr "Tegn mellem sidetitel og webstedsnavn (f.eks. \"Mit indlæg | Mit websted\")"
 
@@ -5216,7 +5224,7 @@ msgstr "Brugerdefineret"
 msgid "Custom Fields"
 msgstr "Brugerdefinerede felter"
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:269
+#: packages/admin/src/components/settings/SeoSettings.tsx:271
 msgid "Custom robots.txt content. Leave empty to use the default."
 msgstr "Brugerdefineret indhold til robots.txt. Lad feltet være tomt for at bruge standarden."
 
@@ -5326,12 +5334,12 @@ msgstr "Standardrolle"
 msgid "Default role:"
 msgstr "Standardrolle:"
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:191
+#: packages/admin/src/components/settings/SeoSettings.tsx:193
 msgid "Default social image"
 msgstr "Standardbillede til sociale medier"
 
 #: packages/admin/src/components/MediaUsedIn.tsx:46
-#: packages/admin/src/components/settings/SeoSettings.tsx:182
+#: packages/admin/src/components/settings/SeoSettings.tsx:184
 msgid "Default Social Image"
 msgstr "Standardbillede til sociale medier"
 
@@ -5850,8 +5858,13 @@ msgstr "Hvis du deaktiverer <0>{0}</0>, kan personen ikke logge ind, før kontoe
 msgid "Disabling..."
 msgstr "Deaktiverer..."
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:274
-#: packages/admin/src/components/settings/SeoSettings.tsx:284
+#: packages/admin/src/components/settings/SeoSettings.tsx:292
+#: packages/admin/src/components/settings/SeoSettings.tsx:302
+msgid "Disallow AI search and assistants"
+msgstr ""
+
+#: packages/admin/src/components/settings/SeoSettings.tsx:276
+#: packages/admin/src/components/settings/SeoSettings.tsx:286
 msgid "Disallow AI training"
 msgstr ""
 
@@ -7292,7 +7305,7 @@ msgstr ""
 msgid "Failed to change site role"
 msgstr ""
 
-#: packages/admin/src/lib/api/settings.ts:136
+#: packages/admin/src/lib/api/settings.ts:138
 msgid "Failed to change the domain"
 msgstr ""
 
@@ -7313,7 +7326,7 @@ msgstr ""
 msgid "Failed to communicate with plugin"
 msgstr "Kunne ikke kommunikere med plugin"
 
-#: packages/admin/src/lib/api/content.ts:611
+#: packages/admin/src/lib/api/content.ts:614
 msgid "Failed to compare revisions"
 msgstr ""
 
@@ -7335,7 +7348,7 @@ msgid "Failed to create {0}"
 msgstr "{0} kunne ikke oprettes"
 
 #: packages/admin/src/components/settings/GeneralSettings.tsx:226
-#: packages/admin/src/lib/api/settings.ts:113
+#: packages/admin/src/lib/api/settings.ts:115
 msgid "Failed to create a sign-in link"
 msgstr ""
 
@@ -7376,7 +7389,7 @@ msgstr ""
 msgid "Failed to create collection"
 msgstr ""
 
-#: packages/admin/src/lib/api/content.ts:312
+#: packages/admin/src/lib/api/content.ts:315
 msgid "Failed to create content"
 msgstr ""
 
@@ -7474,7 +7487,7 @@ msgstr "Samlingen kunne ikke slettes"
 msgid "Failed to delete comment"
 msgstr "Kommentaren kunne ikke slettes"
 
-#: packages/admin/src/lib/api/content.ts:355
+#: packages/admin/src/lib/api/content.ts:358
 msgid "Failed to delete content"
 msgstr "Indholdet kunne ikke slettes"
 
@@ -7559,7 +7572,7 @@ msgstr "Søgning kunne ikke deaktiveres"
 msgid "Failed to disable user"
 msgstr "Brugeren kunne ikke deaktiveres"
 
-#: packages/admin/src/lib/api/content.ts:590
+#: packages/admin/src/lib/api/content.ts:593
 msgid "Failed to discard draft"
 msgstr ""
 
@@ -7585,7 +7598,7 @@ msgstr "En pakkefil kunne ikke downloades"
 msgid "Failed to duplicate"
 msgstr "Kunne ikke duplikere"
 
-#: packages/admin/src/lib/api/content.ts:426
+#: packages/admin/src/lib/api/content.ts:429
 msgid "Failed to duplicate content"
 msgstr ""
 
@@ -7593,7 +7606,7 @@ msgstr ""
 msgid "Failed to edit the comment"
 msgstr ""
 
-#: packages/admin/src/lib/api/settings.ts:123
+#: packages/admin/src/lib/api/settings.ts:125
 msgid "Failed to email users"
 msgstr ""
 
@@ -7675,12 +7688,12 @@ msgstr ""
 msgid "Failed to fetch comments"
 msgstr ""
 
-#: packages/admin/src/lib/api/content.ts:242
-#: packages/admin/src/lib/api/content.ts:283
+#: packages/admin/src/lib/api/content.ts:245
+#: packages/admin/src/lib/api/content.ts:286
 msgid "Failed to fetch content"
 msgstr ""
 
-#: packages/admin/src/lib/api/content.ts:264
+#: packages/admin/src/lib/api/content.ts:267
 msgid "Failed to fetch content authors"
 msgstr ""
 
@@ -7786,16 +7799,16 @@ msgstr ""
 msgid "Failed to fetch relations"
 msgstr ""
 
-#: packages/admin/src/lib/api/content.ts:698
-#: packages/admin/src/lib/api/content.ts:703
+#: packages/admin/src/lib/api/content.ts:701
+#: packages/admin/src/lib/api/content.ts:706
 msgid "Failed to fetch revision"
 msgstr "Revisionen kunne ikke hentes"
 
-#: packages/admin/src/lib/api/content.ts:683
+#: packages/admin/src/lib/api/content.ts:686
 msgid "Failed to fetch revision editors"
 msgstr ""
 
-#: packages/admin/src/lib/api/content.ts:663
+#: packages/admin/src/lib/api/content.ts:666
 msgid "Failed to fetch revisions"
 msgstr ""
 
@@ -7807,7 +7820,7 @@ msgstr "Sektionen kunne ikke hentes"
 msgid "Failed to fetch sections"
 msgstr "Sektionerne kunne ikke hentes"
 
-#: packages/admin/src/lib/api/settings.ts:77
+#: packages/admin/src/lib/api/settings.ts:79
 msgid "Failed to fetch settings"
 msgstr "Indstillingerne kunne ikke hentes"
 
@@ -7828,7 +7841,7 @@ msgstr ""
 msgid "Failed to fetch terms"
 msgstr "Termerne kunne ikke hentes"
 
-#: packages/admin/src/lib/api/settings.ts:105
+#: packages/admin/src/lib/api/settings.ts:107
 msgid "Failed to fetch the site domain"
 msgstr ""
 
@@ -7836,11 +7849,11 @@ msgstr ""
 msgid "Failed to fetch theme"
 msgstr ""
 
-#: packages/admin/src/lib/api/content.ts:113
+#: packages/admin/src/lib/api/content.ts:115
 msgid "Failed to fetch translations"
 msgstr ""
 
-#: packages/admin/src/lib/api/content.ts:381
+#: packages/admin/src/lib/api/content.ts:384
 msgid "Failed to fetch trashed content"
 msgstr ""
 
@@ -8131,7 +8144,7 @@ msgstr ""
 msgid "Failed to perform bulk action"
 msgstr "Massehandlingen kunne ikke udføres"
 
-#: packages/admin/src/lib/api/content.ts:403
+#: packages/admin/src/lib/api/content.ts:406
 msgid "Failed to permanently delete content"
 msgstr "Indholdet kunne ikke slettes permanent"
 
@@ -8150,7 +8163,7 @@ msgstr ""
 msgid "Failed to publish"
 msgstr "Kunne ikke udgive"
 
-#: packages/admin/src/lib/api/content.ts:546
+#: packages/admin/src/lib/api/content.ts:549
 msgid "Failed to publish content"
 msgstr ""
 
@@ -8238,12 +8251,12 @@ msgstr ""
 msgid "Failed to restore"
 msgstr "Kunne ikke gendanne"
 
-#: packages/admin/src/lib/api/content.ts:392
+#: packages/admin/src/lib/api/content.ts:395
 msgid "Failed to restore content"
 msgstr "Indholdet kunne ikke gendannes"
 
-#: packages/admin/src/lib/api/content.ts:727
-#: packages/admin/src/lib/api/content.ts:732
+#: packages/admin/src/lib/api/content.ts:730
+#: packages/admin/src/lib/api/content.ts:735
 msgid "Failed to restore revision"
 msgstr "Revisionen kunne ikke gendannes"
 
@@ -8289,7 +8302,7 @@ msgstr ""
 #: packages/admin/src/components/PluginSettings.tsx:75
 #: packages/admin/src/components/settings/GeneralSettings.tsx:101
 #: packages/admin/src/components/settings/GeneralSettings.tsx:213
-#: packages/admin/src/components/settings/SeoSettings.tsx:85
+#: packages/admin/src/components/settings/SeoSettings.tsx:87
 #: packages/admin/src/components/settings/SocialSettings.tsx:66
 msgid "Failed to save settings"
 msgstr "Indstillingerne kunne ikke gemmes"
@@ -8307,7 +8320,7 @@ msgstr ""
 msgid "Failed to scan storage"
 msgstr ""
 
-#: packages/admin/src/lib/api/content.ts:450
+#: packages/admin/src/lib/api/content.ts:453
 msgid "Failed to schedule content"
 msgstr ""
 
@@ -8377,7 +8390,7 @@ msgstr "Pluginet kunne ikke afinstalleres"
 msgid "Failed to unpublish"
 msgstr "Kunne ikke fjerne udgivelse"
 
-#: packages/admin/src/lib/api/content.ts:569
+#: packages/admin/src/lib/api/content.ts:572
 msgid "Failed to unpublish content"
 msgstr ""
 
@@ -8386,7 +8399,7 @@ msgstr ""
 msgid "Failed to unschedule"
 msgstr "Kunne ikke fjerne planlægning"
 
-#: packages/admin/src/lib/api/content.ts:471
+#: packages/admin/src/lib/api/content.ts:474
 msgid "Failed to unschedule content"
 msgstr ""
 
@@ -8431,7 +8444,7 @@ msgstr ""
 msgid "Failed to update comment status"
 msgstr ""
 
-#: packages/admin/src/lib/api/content.ts:336
+#: packages/admin/src/lib/api/content.ts:339
 msgid "Failed to update content"
 msgstr ""
 
@@ -8481,7 +8494,7 @@ msgstr ""
 msgid "Failed to update section"
 msgstr "Sektionen kunne ikke opdateres"
 
-#: packages/admin/src/lib/api/settings.ts:90
+#: packages/admin/src/lib/api/settings.ts:92
 msgid "Failed to update settings"
 msgstr "Indstillingerne kunne ikke opdateres"
 
@@ -8996,7 +9009,7 @@ msgstr ""
 msgid "Goes live {countdown}"
 msgstr ""
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:244
+#: packages/admin/src/components/settings/SeoSettings.tsx:246
 msgid "Google Verification"
 msgstr "Google verificering"
 
@@ -9164,8 +9177,8 @@ msgstr ""
 msgid "Hide from navigation"
 msgstr "Skjul fra navigation"
 
-#: packages/admin/src/components/SeoPanel.tsx:366
 #: packages/admin/src/components/SeoPanel.tsx:369
+#: packages/admin/src/components/SeoPanel.tsx:372
 msgid "Hide from search engines"
 msgstr "Skjul for søgemaskiner"
 
@@ -9652,6 +9665,11 @@ msgstr "Inaktiv version"
 #: packages/admin/src/components/settings/transfer/ExportSection.tsx:116
 msgid "Include comments"
 msgstr "Inkluder kommentarer"
+
+#: packages/admin/src/components/SeoPanel.tsx:389
+#: packages/admin/src/components/SeoPanel.tsx:392
+msgid "Include in sitemap"
+msgstr ""
 
 #: packages/admin/src/components/BylineFilter.tsx:187
 #: packages/admin/src/components/BylineFilter.tsx:193
@@ -10406,6 +10424,10 @@ msgstr ""
 msgid "List each option only once."
 msgstr ""
 
+#: packages/admin/src/components/SeoPanel.tsx:385
+msgid "List this page in the sitemap, which search engines and feeds read to find pages"
+msgstr ""
+
 #: packages/admin/src/components/MediaLibrary.tsx:974
 #: packages/admin/src/components/MediaPickerModal.tsx:1348
 msgid "List view"
@@ -10434,6 +10456,11 @@ msgstr "Live version"
 #: packages/admin/src/components/ContentSettingsPanel.tsx:774
 msgid "Live View"
 msgstr "Live visning"
+
+#: packages/admin/src/components/settings/SeoSettings.tsx:308
+#: packages/admin/src/components/settings/SeoSettings.tsx:312
+msgid "llms.txt"
+msgstr ""
 
 #: packages/admin/src/components/ContentPickerModal.tsx:378
 #: packages/admin/src/components/MarketplaceBrowse.tsx:200
@@ -10583,7 +10610,7 @@ msgstr "Indlæser sektioner..."
 
 #: packages/admin/src/components/PluginSettings.tsx:121
 #: packages/admin/src/components/settings/GeneralSettings.tsx:322
-#: packages/admin/src/components/settings/SeoSettings.tsx:137
+#: packages/admin/src/components/settings/SeoSettings.tsx:139
 #: packages/admin/src/components/settings/SocialSettings.tsx:100
 #: packages/admin/src/components/settings/UploadSettings.tsx:124
 msgid "Loading settings..."
@@ -11114,17 +11141,17 @@ msgstr "Flet valgte celler"
 msgid "Message"
 msgstr ""
 
-#: packages/admin/src/components/SeoPanel.tsx:321
-#: packages/admin/src/components/SeoPanel.tsx:325
+#: packages/admin/src/components/SeoPanel.tsx:324
+#: packages/admin/src/components/SeoPanel.tsx:328
 #: packages/admin/src/lib/content-editor-draft.ts:124
 msgid "Meta Description"
 msgstr "Metabeskrivelse"
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:256
+#: packages/admin/src/components/settings/SeoSettings.tsx:258
 msgid "Meta tag content for Bing Webmaster Tools verification"
 msgstr "Meta tag indhold til verificering i Bing Webmaster Tools"
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:247
+#: packages/admin/src/components/settings/SeoSettings.tsx:249
 msgid "Meta tag content for Google Search Console verification"
 msgstr "Meta tag indhold til verificering i Google Search Console"
 
@@ -12692,7 +12719,7 @@ msgstr ""
 msgid "Overdue · {lateness}"
 msgstr ""
 
-#: packages/admin/src/components/SeoPanel.tsx:295
+#: packages/admin/src/components/SeoPanel.tsx:298
 msgid "Overrides the page title in search engine results"
 msgstr "Tilsidesætter sidetitlen i søgemaskineresultater"
 
@@ -12741,6 +12768,10 @@ msgstr "Sidestørrelse"
 #: packages/admin/src/components/WordPressImport.tsx:1401
 msgid "Pages"
 msgstr "Sider"
+
+#: packages/admin/src/components/SeoPanel.tsx:384
+msgid "Pages hidden from search engines are never listed in the sitemap"
+msgstr ""
 
 #: packages/admin/src/components/editor/blockTypes.ts:80
 #: packages/admin/src/components/PortableTextEditor.tsx:538
@@ -13213,7 +13244,7 @@ msgstr ""
 msgid "Point-in-Time Restore"
 msgstr "Gendannelse til et tidspunkt"
 
-#: packages/admin/src/components/SeoPanel.tsx:343
+#: packages/admin/src/components/SeoPanel.tsx:346
 msgid "Points search engines to the original version of this page, if it's duplicated from another URL"
 msgstr "Henviser søgemaskiner til den oprindelige version af denne side, hvis den er kopieret fra en anden URL"
 
@@ -13895,7 +13926,7 @@ msgstr ""
 #: packages/admin/src/components/settings/LandingPageSetting.tsx:97
 #: packages/admin/src/components/settings/PasskeyItem.tsx:160
 #: packages/admin/src/components/settings/PasskeyItem.tsx:182
-#: packages/admin/src/components/settings/SeoSettings.tsx:222
+#: packages/admin/src/components/settings/SeoSettings.tsx:224
 msgid "Remove"
 msgstr "Fjern"
 
@@ -14642,8 +14673,8 @@ msgstr "Gennemgå verificeret opdatering"
 msgid "Reviewing…"
 msgstr "Gennemgår…"
 
-#: packages/admin/src/lib/api/content.ts:696
-#: packages/admin/src/lib/api/content.ts:725
+#: packages/admin/src/lib/api/content.ts:699
+#: packages/admin/src/lib/api/content.ts:728
 msgid "Revision not found: {revisionId}"
 msgstr ""
 
@@ -14699,8 +14730,8 @@ msgstr "Højre"
 msgid "Risk score: {0}/100"
 msgstr "Risikoscore: {0}/100"
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:261
-#: packages/admin/src/components/settings/SeoSettings.tsx:265
+#: packages/admin/src/components/settings/SeoSettings.tsx:263
+#: packages/admin/src/components/settings/SeoSettings.tsx:267
 msgid "robots.txt"
 msgstr "robots.txt"
 
@@ -15204,16 +15235,16 @@ msgstr "Søg i kommentarer..."
 msgid "Search content..."
 msgstr "Søg i indhold..."
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:170
+#: packages/admin/src/components/settings/SeoSettings.tsx:172
 msgid "Search Engine Optimization"
 msgstr "Søgemaskineoptimering"
 
 #: packages/admin/src/components/Settings.tsx:76
-#: packages/admin/src/components/settings/SeoSettings.tsx:127
+#: packages/admin/src/components/settings/SeoSettings.tsx:129
 msgid "Search engine optimization and verification"
 msgstr "Søgemaskineoptimering og verificering"
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:240
+#: packages/admin/src/components/settings/SeoSettings.tsx:242
 msgid "Search Engine Verification"
 msgstr ""
 
@@ -15530,7 +15561,7 @@ msgstr "Vælg indhold"
 msgid "Select dark mode variant for {label}"
 msgstr "Vælg variant til mørk tilstand for {label}"
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:307
+#: packages/admin/src/components/settings/SeoSettings.tsx:338
 msgid "Select default social image"
 msgstr "Vælg standardbillede til sociale medier"
 
@@ -15560,7 +15591,7 @@ msgstr "Vælg galleribilleder"
 msgid "Select image"
 msgstr "Vælg billede"
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:233
+#: packages/admin/src/components/settings/SeoSettings.tsx:235
 msgid "Select Image"
 msgstr "Vælg billede"
 
@@ -15747,17 +15778,17 @@ msgstr "SEO"
 msgid "SEO settings"
 msgstr "SEO indstillinger"
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:126
+#: packages/admin/src/components/settings/SeoSettings.tsx:128
 #: packages/admin/src/router.tsx:3502
 msgid "SEO Settings"
 msgstr "SEO indstillinger"
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:81
+#: packages/admin/src/components/settings/SeoSettings.tsx:83
 msgid "SEO settings saved"
 msgstr "SEO indstillinger gemt"
 
-#: packages/admin/src/components/SeoPanel.tsx:299
-#: packages/admin/src/components/SeoPanel.tsx:304
+#: packages/admin/src/components/SeoPanel.tsx:302
+#: packages/admin/src/components/SeoPanel.tsx:307
 #: packages/admin/src/lib/content-editor-draft.ts:120
 msgid "SEO Title"
 msgstr "SEO Titel"
@@ -17347,7 +17378,7 @@ msgstr "Udgiverens identitet kan ikke verificeres."
 msgid "The range has more entries than the calendar can show."
 msgstr ""
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:202
+#: packages/admin/src/components/settings/SeoSettings.tsx:204
 msgid "The referenced image is no longer available. Pick a new one or remove the reference."
 msgstr "Det refererede billede er ikke længere tilgængeligt. Vælg et nyt, eller fjern referencen."
 
@@ -18159,7 +18190,7 @@ msgstr "Titel"
 msgid "Title (Tooltip)"
 msgstr "Titel (værktøjstip)"
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:173
+#: packages/admin/src/components/settings/SeoSettings.tsx:175
 msgid "Title Separator"
 msgstr "Titelseparator"
 
@@ -19116,7 +19147,7 @@ msgstr "Brug din enheds biometri, sikkerhedsnøgle eller pinkode til at logge in
 msgid "Use your registered passkey to sign in securely."
 msgstr "Brug din registrerede Passkey til at logge sikkert ind."
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:183
+#: packages/admin/src/components/settings/SeoSettings.tsx:185
 msgid "Used as the fallback Open Graph image when a page has none. Recommended size: 1200×630."
 msgstr "Bruges som fallback billede til Open Graph, når en side ikke har et. Anbefalet størrelse: 1200×630."
 
@@ -19613,25 +19644,29 @@ msgstr "Hvorfor kan dette ikke ændres?"
 msgid "Why English is used"
 msgstr "Hvorfor engelsk bruges"
 
-#: packages/admin/src/components/SeoPanel.tsx:344
+#: packages/admin/src/components/SeoPanel.tsx:347
 msgid "Why is this important for duplicate pages?"
 msgstr "Hvorfor er dette vigtigt for dublerede sider?"
 
-#: packages/admin/src/components/SeoPanel.tsx:318
+#: packages/admin/src/components/SeoPanel.tsx:321
 msgid "Why is this important for search result summaries?"
 msgstr "Hvorfor er dette vigtigt for resuméer i søgeresultater?"
 
-#: packages/admin/src/components/SeoPanel.tsx:296
+#: packages/admin/src/components/SeoPanel.tsx:299
 msgid "Why is this important for search result titles?"
 msgstr "Hvorfor er dette vigtigt for titler i søgeresultater?"
 
-#: packages/admin/src/components/SeoPanel.tsx:364
+#: packages/admin/src/components/SeoPanel.tsx:367
 msgid "Why is this important for search visibility?"
 msgstr "Hvorfor er dette vigtigt for synlighed i søgninger?"
 
 #: packages/admin/src/components/SeoImageField.tsx:137
 msgid "Why is this important for social sharing?"
 msgstr "Hvorfor er dette vigtigt for deling på sociale medier?"
+
+#: packages/admin/src/components/SeoPanel.tsx:387
+msgid "Why is this important for the sitemap?"
+msgstr ""
 
 #: packages/admin/src/components/MediaDetailPanel.tsx:545
 msgid "Why is this important?"

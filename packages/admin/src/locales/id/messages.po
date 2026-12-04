@@ -749,7 +749,7 @@ msgid "{0}: {1}"
 msgstr ""
 
 #. placeholder {0}: draft.description.length
-#: packages/admin/src/components/SeoPanel.tsx:337
+#: packages/admin/src/components/SeoPanel.tsx:340
 msgid "{0}/160 characters"
 msgstr "{0}/160 karakter"
 
@@ -1564,6 +1564,10 @@ msgstr ""
 msgid "A full-width hero banner with heading, text, and CTA button"
 msgstr "Spanduk hero lebar penuh dengan judul, teks, dan tombol CTA"
 
+#: packages/admin/src/components/settings/SeoSettings.tsx:316
+msgid "A Markdown summary of the site for AI tools, served at /llms.txt and at the start of /llms-full.txt. Leave empty to list the pages in the sitemap."
+msgstr ""
+
 #: packages/admin/src/components/settings/transfer/labels.ts:139
 msgid "A media file is larger than this site accepts"
 msgstr "Berkas media lebih besar dari yang diterima situs ini"
@@ -2026,7 +2030,7 @@ msgstr "Tambahkan Baru"
 msgid "Add new folder"
 msgstr "Tambahkan map baru"
 
-#: packages/admin/src/components/SeoPanel.tsx:363
+#: packages/admin/src/components/SeoPanel.tsx:366
 msgid "Add noindex meta tag"
 msgstr "Tambahkan tag meta noindex"
 
@@ -2212,9 +2216,13 @@ msgstr "Data tambahan untuk diimpor."
 msgid "Additional details"
 msgstr "Rincian tambahan"
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:276
+#: packages/admin/src/components/settings/SeoSettings.tsx:278
 msgid "Adds rules to robots.txt that ask AI crawlers not to use this site for training. Search engines can still index it."
 msgstr "Menambahkan aturan ke robots.txt yang meminta crawler AI untuk tidak menggunakan situs ini untuk pelatihan. Mesin pencari masih dapat mengindeksnya."
+
+#: packages/admin/src/components/settings/SeoSettings.tsx:294
+msgid "Adds rules to robots.txt that ask crawlers for AI search results and AI assistants, such as ChatGPT and Perplexity, not to fetch this site. Search engines can still index it."
+msgstr ""
 
 #: packages/admin/src/components/WordPressImport.tsx:1557
 msgid "admin"
@@ -2522,9 +2530,9 @@ msgstr "Kunci digital terenkripsi yang Anda buka menggunakan sidik jari, wajah, 
 #: packages/admin/src/components/settings/SecuritySettings.tsx:57
 #: packages/admin/src/components/settings/SecuritySettings.tsx:73
 #: packages/admin/src/components/settings/SecuritySettings.tsx:130
-#: packages/admin/src/components/settings/SeoSettings.tsx:86
-#: packages/admin/src/components/settings/SeoSettings.tsx:148
-#: packages/admin/src/components/settings/SeoSettings.tsx:149
+#: packages/admin/src/components/settings/SeoSettings.tsx:88
+#: packages/admin/src/components/settings/SeoSettings.tsx:150
+#: packages/admin/src/components/settings/SeoSettings.tsx:151
 #: packages/admin/src/components/settings/SocialSettings.tsx:67
 #: packages/admin/src/components/settings/SocialSettings.tsx:111
 #: packages/admin/src/components/settings/SocialSettings.tsx:112
@@ -3090,7 +3098,7 @@ msgstr "Sebelum Anda melanjutkan:"
 msgid "Between {min} and {max}"
 msgstr "Antara {min} dan {max}"
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:253
+#: packages/admin/src/components/settings/SeoSettings.tsx:255
 msgid "Bing Verification"
 msgstr "Verifikasi Bing"
 
@@ -3161,7 +3169,7 @@ msgstr "Kedua kolom referensi yang tersambung ke relasi ini berbagi batasan ini,
 msgid "Breadcrumb"
 msgstr "Breadcrumb"
 
-#: packages/admin/src/components/SeoPanel.tsx:317
+#: packages/admin/src/components/SeoPanel.tsx:320
 msgid "Brief summary shown below the title in search results"
 msgstr "Ringkasan singkat di bawah judul di hasil pencarian"
 
@@ -3415,8 +3423,8 @@ msgstr "Membatalkan…"
 msgid "Cannot delete theme sections"
 msgstr "Tidak dapat menghapus bagian tema"
 
-#: packages/admin/src/components/SeoPanel.tsx:347
-#: packages/admin/src/components/SeoPanel.tsx:352
+#: packages/admin/src/components/SeoPanel.tsx:350
+#: packages/admin/src/components/SeoPanel.tsx:355
 msgid "Canonical URL"
 msgstr "URL Kanonis"
 
@@ -3506,7 +3514,7 @@ msgstr ""
 msgid "Change how bylines fill in this detail."
 msgstr "Ubah bagaimana byline mengisi rincian ini."
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:213
+#: packages/admin/src/components/settings/SeoSettings.tsx:215
 msgid "Change Image"
 msgstr "Ubah Gambar"
 
@@ -3626,7 +3634,7 @@ msgstr "Perubahan di versi ini"
 msgid "Changes were saved, but cached pages may still show old {pluralLower}. Retry the cache refresh."
 msgstr "Perubahan telah disimpan, tetapi halaman yang disimpan mungkin masih menampilkan {pluralLower} yang lama. Coba lagi pemuatan ulang simpanan."
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:177
+#: packages/admin/src/components/settings/SeoSettings.tsx:179
 msgid "Character between page title and site name (e.g., \"My Post | My Site\")"
 msgstr "Karakter antara judul halaman dan nama situs (cth., \"Pos Saya | Situs Saya\")"
 
@@ -5216,7 +5224,7 @@ msgstr "Kustom"
 msgid "Custom Fields"
 msgstr "Kolom Kustom"
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:269
+#: packages/admin/src/components/settings/SeoSettings.tsx:271
 msgid "Custom robots.txt content. Leave empty to use the default."
 msgstr "Konten robots.txt kustom. Biarkan kosong untuk menggunakan bawaan."
 
@@ -5326,12 +5334,12 @@ msgstr "Peran Bawaan"
 msgid "Default role:"
 msgstr "Peran bawaan:"
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:191
+#: packages/admin/src/components/settings/SeoSettings.tsx:193
 msgid "Default social image"
 msgstr "Gambar sosial bawaan"
 
 #: packages/admin/src/components/MediaUsedIn.tsx:46
-#: packages/admin/src/components/settings/SeoSettings.tsx:182
+#: packages/admin/src/components/settings/SeoSettings.tsx:184
 msgid "Default Social Image"
 msgstr "Gambar Sosial Bawaan"
 
@@ -5850,8 +5858,13 @@ msgstr "Menonaktifkan <0>{0}</0> akan mencegah mereka masuk hingga diaktifkan ke
 msgid "Disabling..."
 msgstr "Menonaktifkan..."
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:274
-#: packages/admin/src/components/settings/SeoSettings.tsx:284
+#: packages/admin/src/components/settings/SeoSettings.tsx:292
+#: packages/admin/src/components/settings/SeoSettings.tsx:302
+msgid "Disallow AI search and assistants"
+msgstr ""
+
+#: packages/admin/src/components/settings/SeoSettings.tsx:276
+#: packages/admin/src/components/settings/SeoSettings.tsx:286
 msgid "Disallow AI training"
 msgstr "Tolak pelatihan AI"
 
@@ -7292,7 +7305,7 @@ msgstr ""
 msgid "Failed to change site role"
 msgstr ""
 
-#: packages/admin/src/lib/api/settings.ts:136
+#: packages/admin/src/lib/api/settings.ts:138
 msgid "Failed to change the domain"
 msgstr "Gagal mengubah domain"
 
@@ -7313,7 +7326,7 @@ msgstr ""
 msgid "Failed to communicate with plugin"
 msgstr "Gagal berkomunikasi dengan pengaya"
 
-#: packages/admin/src/lib/api/content.ts:611
+#: packages/admin/src/lib/api/content.ts:614
 msgid "Failed to compare revisions"
 msgstr "Gagal membandingkan revisi"
 
@@ -7335,7 +7348,7 @@ msgid "Failed to create {0}"
 msgstr "Gagal membuat {0}"
 
 #: packages/admin/src/components/settings/GeneralSettings.tsx:226
-#: packages/admin/src/lib/api/settings.ts:113
+#: packages/admin/src/lib/api/settings.ts:115
 msgid "Failed to create a sign-in link"
 msgstr "Gagal membuat tautan masuk"
 
@@ -7376,7 +7389,7 @@ msgstr "Gagal membuat terjemahan byline"
 msgid "Failed to create collection"
 msgstr "Gagal membuat koleksi"
 
-#: packages/admin/src/lib/api/content.ts:312
+#: packages/admin/src/lib/api/content.ts:315
 msgid "Failed to create content"
 msgstr "Gagal membuat konten"
 
@@ -7474,7 +7487,7 @@ msgstr "Gagal menghapus koleksi"
 msgid "Failed to delete comment"
 msgstr "Gagal menghapus komentar"
 
-#: packages/admin/src/lib/api/content.ts:355
+#: packages/admin/src/lib/api/content.ts:358
 msgid "Failed to delete content"
 msgstr "Gagal menghapus konten"
 
@@ -7559,7 +7572,7 @@ msgstr "Gagal menonaktifkan pencarian"
 msgid "Failed to disable user"
 msgstr "Gagal menonaktifkan pengguna"
 
-#: packages/admin/src/lib/api/content.ts:590
+#: packages/admin/src/lib/api/content.ts:593
 msgid "Failed to discard draft"
 msgstr "Gagal membuang draf"
 
@@ -7585,7 +7598,7 @@ msgstr "Gagal mengunduh berkas paket"
 msgid "Failed to duplicate"
 msgstr "Gagal menduplikasi"
 
-#: packages/admin/src/lib/api/content.ts:426
+#: packages/admin/src/lib/api/content.ts:429
 msgid "Failed to duplicate content"
 msgstr "Gagal menduplikasi konten"
 
@@ -7593,7 +7606,7 @@ msgstr "Gagal menduplikasi konten"
 msgid "Failed to edit the comment"
 msgstr "Gagal menyunting komentar"
 
-#: packages/admin/src/lib/api/settings.ts:123
+#: packages/admin/src/lib/api/settings.ts:125
 msgid "Failed to email users"
 msgstr "Gagal menyureli pengguna"
 
@@ -7675,12 +7688,12 @@ msgstr "Gagal mengambil jumlah komentar"
 msgid "Failed to fetch comments"
 msgstr "Gagal mengambil komentar"
 
-#: packages/admin/src/lib/api/content.ts:242
-#: packages/admin/src/lib/api/content.ts:283
+#: packages/admin/src/lib/api/content.ts:245
+#: packages/admin/src/lib/api/content.ts:286
 msgid "Failed to fetch content"
 msgstr "Gagal mengambil konten"
 
-#: packages/admin/src/lib/api/content.ts:264
+#: packages/admin/src/lib/api/content.ts:267
 msgid "Failed to fetch content authors"
 msgstr "Gagal mengambil penulis konten"
 
@@ -7786,16 +7799,16 @@ msgstr "Gagal mengambil relasi"
 msgid "Failed to fetch relations"
 msgstr "Gagal mengambil relasi"
 
-#: packages/admin/src/lib/api/content.ts:698
-#: packages/admin/src/lib/api/content.ts:703
+#: packages/admin/src/lib/api/content.ts:701
+#: packages/admin/src/lib/api/content.ts:706
 msgid "Failed to fetch revision"
 msgstr "Gagal mengambil revisi"
 
-#: packages/admin/src/lib/api/content.ts:683
+#: packages/admin/src/lib/api/content.ts:686
 msgid "Failed to fetch revision editors"
 msgstr "Gagal mengambil penyunting revisi"
 
-#: packages/admin/src/lib/api/content.ts:663
+#: packages/admin/src/lib/api/content.ts:666
 msgid "Failed to fetch revisions"
 msgstr "Gagal mengambil revisi"
 
@@ -7807,7 +7820,7 @@ msgstr "Gagal mengambil bagian"
 msgid "Failed to fetch sections"
 msgstr "Gagal mengambil bagian"
 
-#: packages/admin/src/lib/api/settings.ts:77
+#: packages/admin/src/lib/api/settings.ts:79
 msgid "Failed to fetch settings"
 msgstr "Gagal mengambil pengaturan"
 
@@ -7828,7 +7841,7 @@ msgstr "Gagal mengambil terjemahan istilah"
 msgid "Failed to fetch terms"
 msgstr "Gagal mengambil istilah"
 
-#: packages/admin/src/lib/api/settings.ts:105
+#: packages/admin/src/lib/api/settings.ts:107
 msgid "Failed to fetch the site domain"
 msgstr "Gagal mengambil domain situs"
 
@@ -7836,11 +7849,11 @@ msgstr "Gagal mengambil domain situs"
 msgid "Failed to fetch theme"
 msgstr "Gagal mengambil tema"
 
-#: packages/admin/src/lib/api/content.ts:113
+#: packages/admin/src/lib/api/content.ts:115
 msgid "Failed to fetch translations"
 msgstr "Gagal mengambil terjemahan"
 
-#: packages/admin/src/lib/api/content.ts:381
+#: packages/admin/src/lib/api/content.ts:384
 msgid "Failed to fetch trashed content"
 msgstr "Gagal mengambil konten yang dihapus"
 
@@ -8131,7 +8144,7 @@ msgstr ""
 msgid "Failed to perform bulk action"
 msgstr "Gagal menjalankan tindakan massal"
 
-#: packages/admin/src/lib/api/content.ts:403
+#: packages/admin/src/lib/api/content.ts:406
 msgid "Failed to permanently delete content"
 msgstr "Gagal menghapus konten permanen"
 
@@ -8150,7 +8163,7 @@ msgstr "Gagal menyelidiki URL"
 msgid "Failed to publish"
 msgstr "Gagal memublikasikan"
 
-#: packages/admin/src/lib/api/content.ts:546
+#: packages/admin/src/lib/api/content.ts:549
 msgid "Failed to publish content"
 msgstr "Gagal memublikasikan konten"
 
@@ -8238,12 +8251,12 @@ msgstr ""
 msgid "Failed to restore"
 msgstr "Gagal memulihkan"
 
-#: packages/admin/src/lib/api/content.ts:392
+#: packages/admin/src/lib/api/content.ts:395
 msgid "Failed to restore content"
 msgstr "Gagal memulihkan konten"
 
-#: packages/admin/src/lib/api/content.ts:727
-#: packages/admin/src/lib/api/content.ts:732
+#: packages/admin/src/lib/api/content.ts:730
+#: packages/admin/src/lib/api/content.ts:735
 msgid "Failed to restore revision"
 msgstr "Gagal memulihkan revisi"
 
@@ -8289,7 +8302,7 @@ msgstr "Gagal menyimpan pengaturan surel"
 #: packages/admin/src/components/PluginSettings.tsx:75
 #: packages/admin/src/components/settings/GeneralSettings.tsx:101
 #: packages/admin/src/components/settings/GeneralSettings.tsx:213
-#: packages/admin/src/components/settings/SeoSettings.tsx:85
+#: packages/admin/src/components/settings/SeoSettings.tsx:87
 #: packages/admin/src/components/settings/SocialSettings.tsx:66
 msgid "Failed to save settings"
 msgstr "Gagal menyimpan pengaturan"
@@ -8307,7 +8320,7 @@ msgstr ""
 msgid "Failed to scan storage"
 msgstr ""
 
-#: packages/admin/src/lib/api/content.ts:450
+#: packages/admin/src/lib/api/content.ts:453
 msgid "Failed to schedule content"
 msgstr "Gagal menjadwalkan konten"
 
@@ -8377,7 +8390,7 @@ msgstr "Gagal mencopot pengaya"
 msgid "Failed to unpublish"
 msgstr "Gagal membatalkan publikasi"
 
-#: packages/admin/src/lib/api/content.ts:569
+#: packages/admin/src/lib/api/content.ts:572
 msgid "Failed to unpublish content"
 msgstr "Gagal membatalkan publikasi konten"
 
@@ -8386,7 +8399,7 @@ msgstr "Gagal membatalkan publikasi konten"
 msgid "Failed to unschedule"
 msgstr "Gagal membatalkan penjadwalan"
 
-#: packages/admin/src/lib/api/content.ts:471
+#: packages/admin/src/lib/api/content.ts:474
 msgid "Failed to unschedule content"
 msgstr "Gagal membatalkan jadwal konten"
 
@@ -8431,7 +8444,7 @@ msgstr "Gagal memperbarui posisi komentar"
 msgid "Failed to update comment status"
 msgstr "Gagal memperbarui status komentar"
 
-#: packages/admin/src/lib/api/content.ts:336
+#: packages/admin/src/lib/api/content.ts:339
 msgid "Failed to update content"
 msgstr "Gagal memperbarui konten"
 
@@ -8481,7 +8494,7 @@ msgstr "Gagal memperbarui relasi"
 msgid "Failed to update section"
 msgstr "Gagal memperbarui bagian"
 
-#: packages/admin/src/lib/api/settings.ts:90
+#: packages/admin/src/lib/api/settings.ts:92
 msgid "Failed to update settings"
 msgstr "Gagal memperbarui pengaturan"
 
@@ -8996,7 +9009,7 @@ msgstr "Sudah tayang"
 msgid "Goes live {countdown}"
 msgstr "Sudah tayang {countdown}"
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:244
+#: packages/admin/src/components/settings/SeoSettings.tsx:246
 msgid "Google Verification"
 msgstr "Verifikasi Google"
 
@@ -9164,8 +9177,8 @@ msgstr ""
 msgid "Hide from navigation"
 msgstr "Sembunyikan dari navigasi"
 
-#: packages/admin/src/components/SeoPanel.tsx:366
 #: packages/admin/src/components/SeoPanel.tsx:369
+#: packages/admin/src/components/SeoPanel.tsx:372
 msgid "Hide from search engines"
 msgstr "Sembunyikan dari mesin pencarian"
 
@@ -9652,6 +9665,11 @@ msgstr "Versi tidak aktif"
 #: packages/admin/src/components/settings/transfer/ExportSection.tsx:116
 msgid "Include comments"
 msgstr "Sertakan komentar"
+
+#: packages/admin/src/components/SeoPanel.tsx:389
+#: packages/admin/src/components/SeoPanel.tsx:392
+msgid "Include in sitemap"
+msgstr ""
 
 #: packages/admin/src/components/BylineFilter.tsx:187
 #: packages/admin/src/components/BylineFilter.tsx:193
@@ -10406,6 +10424,10 @@ msgstr "Daftar"
 msgid "List each option only once."
 msgstr "Cantumkan setiap opsi hanya sekali."
 
+#: packages/admin/src/components/SeoPanel.tsx:385
+msgid "List this page in the sitemap, which search engines and feeds read to find pages"
+msgstr ""
+
 #: packages/admin/src/components/MediaLibrary.tsx:974
 #: packages/admin/src/components/MediaPickerModal.tsx:1348
 msgid "List view"
@@ -10434,6 +10456,11 @@ msgstr "Versi langsung"
 #: packages/admin/src/components/ContentSettingsPanel.tsx:774
 msgid "Live View"
 msgstr "Tampilan Langsung"
+
+#: packages/admin/src/components/settings/SeoSettings.tsx:308
+#: packages/admin/src/components/settings/SeoSettings.tsx:312
+msgid "llms.txt"
+msgstr ""
 
 #: packages/admin/src/components/ContentPickerModal.tsx:378
 #: packages/admin/src/components/MarketplaceBrowse.tsx:200
@@ -10583,7 +10610,7 @@ msgstr "Memuat bagian..."
 
 #: packages/admin/src/components/PluginSettings.tsx:121
 #: packages/admin/src/components/settings/GeneralSettings.tsx:322
-#: packages/admin/src/components/settings/SeoSettings.tsx:137
+#: packages/admin/src/components/settings/SeoSettings.tsx:139
 #: packages/admin/src/components/settings/SocialSettings.tsx:100
 #: packages/admin/src/components/settings/UploadSettings.tsx:124
 msgid "Loading settings..."
@@ -11114,17 +11141,17 @@ msgstr "Gabungkan sel yang dipilih"
 msgid "Message"
 msgstr ""
 
-#: packages/admin/src/components/SeoPanel.tsx:321
-#: packages/admin/src/components/SeoPanel.tsx:325
+#: packages/admin/src/components/SeoPanel.tsx:324
+#: packages/admin/src/components/SeoPanel.tsx:328
 #: packages/admin/src/lib/content-editor-draft.ts:124
 msgid "Meta Description"
 msgstr "Deskripsi Meta"
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:256
+#: packages/admin/src/components/settings/SeoSettings.tsx:258
 msgid "Meta tag content for Bing Webmaster Tools verification"
 msgstr "Konten tag meta untuk verifikasi Bing Webmaster Tools"
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:247
+#: packages/admin/src/components/settings/SeoSettings.tsx:249
 msgid "Meta tag content for Google Search Console verification"
 msgstr "Konten tag meta untuk verifikasi Google Search Console"
 
@@ -12692,7 +12719,7 @@ msgstr "Terlambat"
 msgid "Overdue · {lateness}"
 msgstr "Terlambat · {lateness}"
 
-#: packages/admin/src/components/SeoPanel.tsx:295
+#: packages/admin/src/components/SeoPanel.tsx:298
 msgid "Overrides the page title in search engine results"
 msgstr "Menimpa judul halaman di hasil mesin pencarian"
 
@@ -12741,6 +12768,10 @@ msgstr "Ukuran halaman"
 #: packages/admin/src/components/WordPressImport.tsx:1401
 msgid "Pages"
 msgstr "Halaman"
+
+#: packages/admin/src/components/SeoPanel.tsx:384
+msgid "Pages hidden from search engines are never listed in the sitemap"
+msgstr ""
 
 #: packages/admin/src/components/editor/blockTypes.ts:80
 #: packages/admin/src/components/PortableTextEditor.tsx:538
@@ -13213,7 +13244,7 @@ msgstr "Arahkan domain pada situs ini. Di Cloudflare, buka Worker Anda di Worker
 msgid "Point-in-Time Restore"
 msgstr "Pemulihan Titik Waktu"
 
-#: packages/admin/src/components/SeoPanel.tsx:343
+#: packages/admin/src/components/SeoPanel.tsx:346
 msgid "Points search engines to the original version of this page, if it's duplicated from another URL"
 msgstr "Arahkan mesin pencari ke versi asli halaman ini, jika diduplikasi dari URL lain"
 
@@ -13895,7 +13926,7 @@ msgstr "Hapus"
 #: packages/admin/src/components/settings/LandingPageSetting.tsx:97
 #: packages/admin/src/components/settings/PasskeyItem.tsx:160
 #: packages/admin/src/components/settings/PasskeyItem.tsx:182
-#: packages/admin/src/components/settings/SeoSettings.tsx:222
+#: packages/admin/src/components/settings/SeoSettings.tsx:224
 msgid "Remove"
 msgstr "Hapus"
 
@@ -14642,8 +14673,8 @@ msgstr "Tinjau Pembaruan Terverifikasi"
 msgid "Reviewing…"
 msgstr "Meninjau…"
 
-#: packages/admin/src/lib/api/content.ts:696
-#: packages/admin/src/lib/api/content.ts:725
+#: packages/admin/src/lib/api/content.ts:699
+#: packages/admin/src/lib/api/content.ts:728
 msgid "Revision not found: {revisionId}"
 msgstr "Revisi tidak ditemukan: {revisionId}"
 
@@ -14699,8 +14730,8 @@ msgstr "Kanan"
 msgid "Risk score: {0}/100"
 msgstr "Skor risiko: {0}/100"
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:261
-#: packages/admin/src/components/settings/SeoSettings.tsx:265
+#: packages/admin/src/components/settings/SeoSettings.tsx:263
+#: packages/admin/src/components/settings/SeoSettings.tsx:267
 msgid "robots.txt"
 msgstr "robots.txt"
 
@@ -15204,16 +15235,16 @@ msgstr "Cari komentar..."
 msgid "Search content..."
 msgstr "Cari konten..."
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:170
+#: packages/admin/src/components/settings/SeoSettings.tsx:172
 msgid "Search Engine Optimization"
 msgstr "Optimisasi Mesin Pencari"
 
 #: packages/admin/src/components/Settings.tsx:76
-#: packages/admin/src/components/settings/SeoSettings.tsx:127
+#: packages/admin/src/components/settings/SeoSettings.tsx:129
 msgid "Search engine optimization and verification"
 msgstr "Optimisasi dan verifikasi mesin pencarian"
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:240
+#: packages/admin/src/components/settings/SeoSettings.tsx:242
 msgid "Search Engine Verification"
 msgstr "Verifikasi Mesin Pencarian"
 
@@ -15530,7 +15561,7 @@ msgstr "Pilih konten"
 msgid "Select dark mode variant for {label}"
 msgstr "Pilih varian mode gelap untuk {label}"
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:307
+#: packages/admin/src/components/settings/SeoSettings.tsx:338
 msgid "Select default social image"
 msgstr "Pilih gambar sosial bawaan"
 
@@ -15560,7 +15591,7 @@ msgstr "Pilih gambar galeri"
 msgid "Select image"
 msgstr "Pilih gambar"
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:233
+#: packages/admin/src/components/settings/SeoSettings.tsx:235
 msgid "Select Image"
 msgstr "Pilih Gambar"
 
@@ -15747,17 +15778,17 @@ msgstr "SEO"
 msgid "SEO settings"
 msgstr "Pengaturan SEO"
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:126
+#: packages/admin/src/components/settings/SeoSettings.tsx:128
 #: packages/admin/src/router.tsx:3502
 msgid "SEO Settings"
 msgstr "Pengaturan SEO"
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:81
+#: packages/admin/src/components/settings/SeoSettings.tsx:83
 msgid "SEO settings saved"
 msgstr "Pengaturan SEO disimpan"
 
-#: packages/admin/src/components/SeoPanel.tsx:299
-#: packages/admin/src/components/SeoPanel.tsx:304
+#: packages/admin/src/components/SeoPanel.tsx:302
+#: packages/admin/src/components/SeoPanel.tsx:307
 #: packages/admin/src/lib/content-editor-draft.ts:120
 msgid "SEO Title"
 msgstr "Judul SEO"
@@ -17347,7 +17378,7 @@ msgstr "Identitas penerbit tidak dapat diverifikasi."
 msgid "The range has more entries than the calendar can show."
 msgstr "Rentang memiliki lebih banyak entri dari yang dapat ditampilkan kalender."
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:202
+#: packages/admin/src/components/settings/SeoSettings.tsx:204
 msgid "The referenced image is no longer available. Pick a new one or remove the reference."
 msgstr "Gambar yang dirujuk tidak lagi tersedia. Pilih yang baru atau hapus referensi."
 
@@ -18159,7 +18190,7 @@ msgstr "Judul"
 msgid "Title (Tooltip)"
 msgstr "Judul (Tooltip)"
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:173
+#: packages/admin/src/components/settings/SeoSettings.tsx:175
 msgid "Title Separator"
 msgstr "Pemisah Judul"
 
@@ -19116,7 +19147,7 @@ msgstr "Gunakan otentikasi biometrik, kunci keamanan, atau PIN perangkat Anda un
 msgid "Use your registered passkey to sign in securely."
 msgstr "Gunakan kunci sandi terdaftar Anda untuk masuk dengan aman."
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:183
+#: packages/admin/src/components/settings/SeoSettings.tsx:185
 msgid "Used as the fallback Open Graph image when a page has none. Recommended size: 1200×630."
 msgstr "Digunakan sebagai gambar Open Graph cadangan saat halaman tidak memilikinya. Ukuran yang direkomendasikan: 1200×630."
 
@@ -19613,25 +19644,29 @@ msgstr "Kenapa ini tidak bisa diubah?"
 msgid "Why English is used"
 msgstr "Kenapa Inggris digunakan"
 
-#: packages/admin/src/components/SeoPanel.tsx:344
+#: packages/admin/src/components/SeoPanel.tsx:347
 msgid "Why is this important for duplicate pages?"
 msgstr "Kenapa ini penting untuk halaman duplikat?"
 
-#: packages/admin/src/components/SeoPanel.tsx:318
+#: packages/admin/src/components/SeoPanel.tsx:321
 msgid "Why is this important for search result summaries?"
 msgstr "Kenapa ini penting untuk ringkasan hasil pencarian?"
 
-#: packages/admin/src/components/SeoPanel.tsx:296
+#: packages/admin/src/components/SeoPanel.tsx:299
 msgid "Why is this important for search result titles?"
 msgstr "Kenapa ini penting untuk judul hasil pencarian?"
 
-#: packages/admin/src/components/SeoPanel.tsx:364
+#: packages/admin/src/components/SeoPanel.tsx:367
 msgid "Why is this important for search visibility?"
 msgstr "Kenapa ini penting untuk visibilitas pencarian?"
 
 #: packages/admin/src/components/SeoImageField.tsx:137
 msgid "Why is this important for social sharing?"
 msgstr "Kenapa ini penting untuk berbagi di media sosial?"
+
+#: packages/admin/src/components/SeoPanel.tsx:387
+msgid "Why is this important for the sitemap?"
+msgstr ""
 
 #: packages/admin/src/components/MediaDetailPanel.tsx:545
 msgid "Why is this important?"

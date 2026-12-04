@@ -749,7 +749,7 @@ msgid "{0}: {1}"
 msgstr ""
 
 #. placeholder {0}: draft.description.length
-#: packages/admin/src/components/SeoPanel.tsx:337
+#: packages/admin/src/components/SeoPanel.tsx:340
 msgid "{0}/160 characters"
 msgstr "{0}/160 अक्षर"
 
@@ -1564,6 +1564,10 @@ msgstr ""
 msgid "A full-width hero banner with heading, text, and CTA button"
 msgstr "शीर्षक, पाठ और सीटीए बटन के साथ एक पूर्ण-चौड़ाई वाला हीरो बैनर"
 
+#: packages/admin/src/components/settings/SeoSettings.tsx:316
+msgid "A Markdown summary of the site for AI tools, served at /llms.txt and at the start of /llms-full.txt. Leave empty to list the pages in the sitemap."
+msgstr ""
+
 #: packages/admin/src/components/settings/transfer/labels.ts:139
 msgid "A media file is larger than this site accepts"
 msgstr "एक मीडिया फ़ाइल का आकार इस साइट की सीमा से अधिक है"
@@ -2026,7 +2030,7 @@ msgstr "नया जोड़ो"
 msgid "Add new folder"
 msgstr "नया फ़ोल्डर जोड़ें"
 
-#: packages/admin/src/components/SeoPanel.tsx:363
+#: packages/admin/src/components/SeoPanel.tsx:366
 msgid "Add noindex meta tag"
 msgstr "नोइंडेक्स मेटा टैग जोड़ें"
 
@@ -2212,9 +2216,13 @@ msgstr "आयात करने के लिए अतिरिक्त ड�
 msgid "Additional details"
 msgstr "अधिक जानकारी"
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:276
+#: packages/admin/src/components/settings/SeoSettings.tsx:278
 msgid "Adds rules to robots.txt that ask AI crawlers not to use this site for training. Search engines can still index it."
 msgstr "robots.txt में ऐसे नियम जोड़ता है जो AI क्रॉलर से इस साइट को ट्रेनिंग के लिए इस्तेमाल न करने को कहते हैं। सर्च इंजन फिर भी इसे इंडेक्स कर सकते हैं।"
+
+#: packages/admin/src/components/settings/SeoSettings.tsx:294
+msgid "Adds rules to robots.txt that ask crawlers for AI search results and AI assistants, such as ChatGPT and Perplexity, not to fetch this site. Search engines can still index it."
+msgstr ""
 
 #: packages/admin/src/components/WordPressImport.tsx:1557
 msgid "admin"
@@ -2522,9 +2530,9 @@ msgstr "एक एन्क्रिप्टेड डिजिटल कुं
 #: packages/admin/src/components/settings/SecuritySettings.tsx:57
 #: packages/admin/src/components/settings/SecuritySettings.tsx:73
 #: packages/admin/src/components/settings/SecuritySettings.tsx:130
-#: packages/admin/src/components/settings/SeoSettings.tsx:86
-#: packages/admin/src/components/settings/SeoSettings.tsx:148
-#: packages/admin/src/components/settings/SeoSettings.tsx:149
+#: packages/admin/src/components/settings/SeoSettings.tsx:88
+#: packages/admin/src/components/settings/SeoSettings.tsx:150
+#: packages/admin/src/components/settings/SeoSettings.tsx:151
 #: packages/admin/src/components/settings/SocialSettings.tsx:67
 #: packages/admin/src/components/settings/SocialSettings.tsx:111
 #: packages/admin/src/components/settings/SocialSettings.tsx:112
@@ -3090,7 +3098,7 @@ msgstr "जारी रखने से पहले:"
 msgid "Between {min} and {max}"
 msgstr "{min} और {max} के बीच"
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:253
+#: packages/admin/src/components/settings/SeoSettings.tsx:255
 msgid "Bing Verification"
 msgstr "बिंग सत्यापन"
 
@@ -3161,7 +3169,7 @@ msgstr "इस रिलेशन से जुड़े दोनों सं�
 msgid "Breadcrumb"
 msgstr "ब्रेडक्रंब"
 
-#: packages/admin/src/components/SeoPanel.tsx:317
+#: packages/admin/src/components/SeoPanel.tsx:320
 msgid "Brief summary shown below the title in search results"
 msgstr "खोज परिणामों में शीर्षक के नीचे संक्षिप्त सारांश दिखाया गया है"
 
@@ -3415,8 +3423,8 @@ msgstr "रद्द किया जा रहा है…"
 msgid "Cannot delete theme sections"
 msgstr "थीम अनुभागों को हटाया नहीं जा सकता"
 
-#: packages/admin/src/components/SeoPanel.tsx:347
-#: packages/admin/src/components/SeoPanel.tsx:352
+#: packages/admin/src/components/SeoPanel.tsx:350
+#: packages/admin/src/components/SeoPanel.tsx:355
 msgid "Canonical URL"
 msgstr "कैनोनिकल URL"
 
@@ -3506,7 +3514,7 @@ msgstr ""
 msgid "Change how bylines fill in this detail."
 msgstr "बदलें कि बायलाइन इस जानकारी को कैसे भरती हैं।"
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:213
+#: packages/admin/src/components/settings/SeoSettings.tsx:215
 msgid "Change Image"
 msgstr "छवि बदलें"
 
@@ -3626,7 +3634,7 @@ msgstr "इस वर्शन में बदलाव"
 msgid "Changes were saved, but cached pages may still show old {pluralLower}. Retry the cache refresh."
 msgstr "परिवर्तन सहेजे गए, लेकिन कैश किए गए पेज अभी भी पुराने {pluralLower} दिखा सकते हैं। दोबारा कैश रिफ़्रेश करें."
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:177
+#: packages/admin/src/components/settings/SeoSettings.tsx:179
 msgid "Character between page title and site name (e.g., \"My Post | My Site\")"
 msgstr "पृष्ठ शीर्षक और साइट नाम के बीच वर्ण (उदाहरण के लिए, \"मेरी पोस्ट | मेरी साइट\")"
 
@@ -5216,7 +5224,7 @@ msgstr "रिवाज़"
 msgid "Custom Fields"
 msgstr "तटकर क्षेत्र"
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:269
+#: packages/admin/src/components/settings/SeoSettings.tsx:271
 msgid "Custom robots.txt content. Leave empty to use the default."
 msgstr "कस्टम robots.txt कंटेंट. डिफ़ॉल्ट का उपयोग करने के लिए खाली छोड़ दें."
 
@@ -5326,12 +5334,12 @@ msgstr "डिफ़ॉल्ट भूमिका"
 msgid "Default role:"
 msgstr "डिफ़ॉल्ट भूमिका:"
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:191
+#: packages/admin/src/components/settings/SeoSettings.tsx:193
 msgid "Default social image"
 msgstr "डिफ़ॉल्ट सामाजिक छवि"
 
 #: packages/admin/src/components/MediaUsedIn.tsx:46
-#: packages/admin/src/components/settings/SeoSettings.tsx:182
+#: packages/admin/src/components/settings/SeoSettings.tsx:184
 msgid "Default Social Image"
 msgstr "डिफ़ॉल्ट सामाजिक छवि"
 
@@ -5850,8 +5858,13 @@ msgstr "<0>{0}</0> को अक्षम करने से उन्हें
 msgid "Disabling..."
 msgstr "अक्षम किया जा रहा है..."
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:274
-#: packages/admin/src/components/settings/SeoSettings.tsx:284
+#: packages/admin/src/components/settings/SeoSettings.tsx:292
+#: packages/admin/src/components/settings/SeoSettings.tsx:302
+msgid "Disallow AI search and assistants"
+msgstr ""
+
+#: packages/admin/src/components/settings/SeoSettings.tsx:276
+#: packages/admin/src/components/settings/SeoSettings.tsx:286
 msgid "Disallow AI training"
 msgstr "AI ट्रेनिंग की अनुमति न दें"
 
@@ -7292,7 +7305,7 @@ msgstr ""
 msgid "Failed to change site role"
 msgstr ""
 
-#: packages/admin/src/lib/api/settings.ts:136
+#: packages/admin/src/lib/api/settings.ts:138
 msgid "Failed to change the domain"
 msgstr "डोमेन बदलने में असफल"
 
@@ -7313,7 +7326,7 @@ msgstr ""
 msgid "Failed to communicate with plugin"
 msgstr "प्लगइन से कम्युनिकेट करने में असफल"
 
-#: packages/admin/src/lib/api/content.ts:611
+#: packages/admin/src/lib/api/content.ts:614
 msgid "Failed to compare revisions"
 msgstr "रिविज़न की तुलना करने में असफल"
 
@@ -7335,7 +7348,7 @@ msgid "Failed to create {0}"
 msgstr "{0} बनाने में असफल"
 
 #: packages/admin/src/components/settings/GeneralSettings.tsx:226
-#: packages/admin/src/lib/api/settings.ts:113
+#: packages/admin/src/lib/api/settings.ts:115
 msgid "Failed to create a sign-in link"
 msgstr "साइन-इन लिंक बनाने में असफल"
 
@@ -7376,7 +7389,7 @@ msgstr "बायलाइन अनुवाद बनाने में अ�
 msgid "Failed to create collection"
 msgstr "कलेक्शन बनाने में असफल"
 
-#: packages/admin/src/lib/api/content.ts:312
+#: packages/admin/src/lib/api/content.ts:315
 msgid "Failed to create content"
 msgstr "कंटेंट बनाने में असफल"
 
@@ -7474,7 +7487,7 @@ msgstr "कलेक्शन हटाने में असफल"
 msgid "Failed to delete comment"
 msgstr "कमेंट हटाने में असफल"
 
-#: packages/admin/src/lib/api/content.ts:355
+#: packages/admin/src/lib/api/content.ts:358
 msgid "Failed to delete content"
 msgstr "कंटेंट हटाने में असफल"
 
@@ -7559,7 +7572,7 @@ msgstr "खोज बंद करने में असफल"
 msgid "Failed to disable user"
 msgstr "उपयोगकर्ता अकाउंट बंद करने में असफल"
 
-#: packages/admin/src/lib/api/content.ts:590
+#: packages/admin/src/lib/api/content.ts:593
 msgid "Failed to discard draft"
 msgstr "ड्राफ़्ट हटाने में असफल"
 
@@ -7585,7 +7598,7 @@ msgstr "पैकेज फ़ाइल डाउनलोड करने म�
 msgid "Failed to duplicate"
 msgstr "कॉपी बनाने में असफल"
 
-#: packages/admin/src/lib/api/content.ts:426
+#: packages/admin/src/lib/api/content.ts:429
 msgid "Failed to duplicate content"
 msgstr "कंटेंट की कॉपी बनाने में असफल"
 
@@ -7593,7 +7606,7 @@ msgstr "कंटेंट की कॉपी बनाने में अस�
 msgid "Failed to edit the comment"
 msgstr ""
 
-#: packages/admin/src/lib/api/settings.ts:123
+#: packages/admin/src/lib/api/settings.ts:125
 msgid "Failed to email users"
 msgstr "उपयोगकर्ता को ईमेल भेजने में असफल"
 
@@ -7675,12 +7688,12 @@ msgstr "कमेंट की संख्या लाने में अस�
 msgid "Failed to fetch comments"
 msgstr "कमेंट लाने में असफल"
 
-#: packages/admin/src/lib/api/content.ts:242
-#: packages/admin/src/lib/api/content.ts:283
+#: packages/admin/src/lib/api/content.ts:245
+#: packages/admin/src/lib/api/content.ts:286
 msgid "Failed to fetch content"
 msgstr "कंटेंट लाने में असफल"
 
-#: packages/admin/src/lib/api/content.ts:264
+#: packages/admin/src/lib/api/content.ts:267
 msgid "Failed to fetch content authors"
 msgstr "कंटेंट के लेखकों की जानकारी लाने में असफल"
 
@@ -7786,16 +7799,16 @@ msgstr "रिलेशन प्राप्त करने में अस�
 msgid "Failed to fetch relations"
 msgstr "रिलेशन प्राप्त करने में असफल"
 
-#: packages/admin/src/lib/api/content.ts:698
-#: packages/admin/src/lib/api/content.ts:703
+#: packages/admin/src/lib/api/content.ts:701
+#: packages/admin/src/lib/api/content.ts:706
 msgid "Failed to fetch revision"
 msgstr "पुनरीक्षण लाने में असफल"
 
-#: packages/admin/src/lib/api/content.ts:683
+#: packages/admin/src/lib/api/content.ts:686
 msgid "Failed to fetch revision editors"
 msgstr "रिविज़न के संपादक लाने में असफल"
 
-#: packages/admin/src/lib/api/content.ts:663
+#: packages/admin/src/lib/api/content.ts:666
 msgid "Failed to fetch revisions"
 msgstr "रिविज़न प्राप्त करने में असफल"
 
@@ -7807,7 +7820,7 @@ msgstr "अनुभाग लाने में असफल"
 msgid "Failed to fetch sections"
 msgstr "अनुभाग लाने में असफल"
 
-#: packages/admin/src/lib/api/settings.ts:77
+#: packages/admin/src/lib/api/settings.ts:79
 msgid "Failed to fetch settings"
 msgstr "सेटिंग लाने में असफल"
 
@@ -7828,7 +7841,7 @@ msgstr "टर्म के अनुवाद प्राप्त करन�
 msgid "Failed to fetch terms"
 msgstr "शर्तें लाने में असफल"
 
-#: packages/admin/src/lib/api/settings.ts:105
+#: packages/admin/src/lib/api/settings.ts:107
 msgid "Failed to fetch the site domain"
 msgstr "साइट डोमेन लाने में असफल"
 
@@ -7836,11 +7849,11 @@ msgstr "साइट डोमेन लाने में असफल"
 msgid "Failed to fetch theme"
 msgstr "थीम प्राप्त करने में असफल"
 
-#: packages/admin/src/lib/api/content.ts:113
+#: packages/admin/src/lib/api/content.ts:115
 msgid "Failed to fetch translations"
 msgstr "अनुवाद प्राप्त करने में असफल"
 
-#: packages/admin/src/lib/api/content.ts:381
+#: packages/admin/src/lib/api/content.ts:384
 msgid "Failed to fetch trashed content"
 msgstr "ट्रैश में मौजूद कंटेंट प्राप्त करने में असफल"
 
@@ -8131,7 +8144,7 @@ msgstr ""
 msgid "Failed to perform bulk action"
 msgstr "थोक कार्रवाई करने में असफल"
 
-#: packages/admin/src/lib/api/content.ts:403
+#: packages/admin/src/lib/api/content.ts:406
 msgid "Failed to permanently delete content"
 msgstr "कंटेंट को स्थायी रूप से हटाने में असफल"
 
@@ -8150,7 +8163,7 @@ msgstr "URL की जाँच करने में असफल"
 msgid "Failed to publish"
 msgstr "प्रकाशित करने में असफल"
 
-#: packages/admin/src/lib/api/content.ts:546
+#: packages/admin/src/lib/api/content.ts:549
 msgid "Failed to publish content"
 msgstr "कंटेंट प्रकाशित करने में असफल"
 
@@ -8238,12 +8251,12 @@ msgstr ""
 msgid "Failed to restore"
 msgstr "पुनर्स्थापित करने में असफल"
 
-#: packages/admin/src/lib/api/content.ts:392
+#: packages/admin/src/lib/api/content.ts:395
 msgid "Failed to restore content"
 msgstr "कंटेंट पुनर्स्थापित करने में असफल"
 
-#: packages/admin/src/lib/api/content.ts:727
-#: packages/admin/src/lib/api/content.ts:732
+#: packages/admin/src/lib/api/content.ts:730
+#: packages/admin/src/lib/api/content.ts:735
 msgid "Failed to restore revision"
 msgstr "पुनरीक्षण पुनर्स्थापित करने में असफल"
 
@@ -8289,7 +8302,7 @@ msgstr ""
 #: packages/admin/src/components/PluginSettings.tsx:75
 #: packages/admin/src/components/settings/GeneralSettings.tsx:101
 #: packages/admin/src/components/settings/GeneralSettings.tsx:213
-#: packages/admin/src/components/settings/SeoSettings.tsx:85
+#: packages/admin/src/components/settings/SeoSettings.tsx:87
 #: packages/admin/src/components/settings/SocialSettings.tsx:66
 msgid "Failed to save settings"
 msgstr "सेटिंग्स सहेजने में असफल"
@@ -8307,7 +8320,7 @@ msgstr ""
 msgid "Failed to scan storage"
 msgstr ""
 
-#: packages/admin/src/lib/api/content.ts:450
+#: packages/admin/src/lib/api/content.ts:453
 msgid "Failed to schedule content"
 msgstr "कंटेंट शेड्यूल करने में असफल"
 
@@ -8377,7 +8390,7 @@ msgstr "प्लगइन अनइंस्टॉल करने में �
 msgid "Failed to unpublish"
 msgstr "अप्रकाशित करने में असफल"
 
-#: packages/admin/src/lib/api/content.ts:569
+#: packages/admin/src/lib/api/content.ts:572
 msgid "Failed to unpublish content"
 msgstr "कंटेंट अप्रकाशित करने में असफल"
 
@@ -8386,7 +8399,7 @@ msgstr "कंटेंट अप्रकाशित करने में �
 msgid "Failed to unschedule"
 msgstr "शेड्यूल अनिर्धारित करने में असफल"
 
-#: packages/admin/src/lib/api/content.ts:471
+#: packages/admin/src/lib/api/content.ts:474
 msgid "Failed to unschedule content"
 msgstr "कंटेंट का शेड्यूल हटाने में असफल"
 
@@ -8431,7 +8444,7 @@ msgstr ""
 msgid "Failed to update comment status"
 msgstr "कमेंट की स्थिति अपडेट करने में असफल"
 
-#: packages/admin/src/lib/api/content.ts:336
+#: packages/admin/src/lib/api/content.ts:339
 msgid "Failed to update content"
 msgstr "कंटेंट अपडेट करने में असफल"
 
@@ -8481,7 +8494,7 @@ msgstr "रिलेशन अपडेट करने में असफल"
 msgid "Failed to update section"
 msgstr "अनुभाग अद्यतन करने में असफल"
 
-#: packages/admin/src/lib/api/settings.ts:90
+#: packages/admin/src/lib/api/settings.ts:92
 msgid "Failed to update settings"
 msgstr "सेटिंग्स अपडेट करने में असफल"
 
@@ -8996,7 +9009,7 @@ msgstr ""
 msgid "Goes live {countdown}"
 msgstr ""
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:244
+#: packages/admin/src/components/settings/SeoSettings.tsx:246
 msgid "Google Verification"
 msgstr "गूगल सत्यापन"
 
@@ -9164,8 +9177,8 @@ msgstr ""
 msgid "Hide from navigation"
 msgstr ""
 
-#: packages/admin/src/components/SeoPanel.tsx:366
 #: packages/admin/src/components/SeoPanel.tsx:369
+#: packages/admin/src/components/SeoPanel.tsx:372
 msgid "Hide from search engines"
 msgstr "खोज इंजनों से छिपाएँ"
 
@@ -9651,6 +9664,11 @@ msgstr ""
 
 #: packages/admin/src/components/settings/transfer/ExportSection.tsx:116
 msgid "Include comments"
+msgstr ""
+
+#: packages/admin/src/components/SeoPanel.tsx:389
+#: packages/admin/src/components/SeoPanel.tsx:392
+msgid "Include in sitemap"
 msgstr ""
 
 #: packages/admin/src/components/BylineFilter.tsx:187
@@ -10406,6 +10424,10 @@ msgstr ""
 msgid "List each option only once."
 msgstr ""
 
+#: packages/admin/src/components/SeoPanel.tsx:385
+msgid "List this page in the sitemap, which search engines and feeds read to find pages"
+msgstr ""
+
 #: packages/admin/src/components/MediaLibrary.tsx:974
 #: packages/admin/src/components/MediaPickerModal.tsx:1348
 msgid "List view"
@@ -10434,6 +10456,11 @@ msgstr ""
 #: packages/admin/src/components/ContentSettingsPanel.tsx:774
 msgid "Live View"
 msgstr "लाइव देखें"
+
+#: packages/admin/src/components/settings/SeoSettings.tsx:308
+#: packages/admin/src/components/settings/SeoSettings.tsx:312
+msgid "llms.txt"
+msgstr ""
 
 #: packages/admin/src/components/ContentPickerModal.tsx:378
 #: packages/admin/src/components/MarketplaceBrowse.tsx:200
@@ -10583,7 +10610,7 @@ msgstr "अनुभाग लोड हो रहे हैं..."
 
 #: packages/admin/src/components/PluginSettings.tsx:121
 #: packages/admin/src/components/settings/GeneralSettings.tsx:322
-#: packages/admin/src/components/settings/SeoSettings.tsx:137
+#: packages/admin/src/components/settings/SeoSettings.tsx:139
 #: packages/admin/src/components/settings/SocialSettings.tsx:100
 #: packages/admin/src/components/settings/UploadSettings.tsx:124
 msgid "Loading settings..."
@@ -11114,17 +11141,17 @@ msgstr ""
 msgid "Message"
 msgstr ""
 
-#: packages/admin/src/components/SeoPanel.tsx:321
-#: packages/admin/src/components/SeoPanel.tsx:325
+#: packages/admin/src/components/SeoPanel.tsx:324
+#: packages/admin/src/components/SeoPanel.tsx:328
 #: packages/admin/src/lib/content-editor-draft.ts:124
 msgid "Meta Description"
 msgstr "मेटा विवरण"
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:256
+#: packages/admin/src/components/settings/SeoSettings.tsx:258
 msgid "Meta tag content for Bing Webmaster Tools verification"
 msgstr "बिंग वेबमास्टर टूल्स सत्यापन के लिए मेटा टैग कंटेंट"
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:247
+#: packages/admin/src/components/settings/SeoSettings.tsx:249
 msgid "Meta tag content for Google Search Console verification"
 msgstr "Google खोज कंसोल सत्यापन के लिए मेटा टैग कंटेंट"
 
@@ -12692,7 +12719,7 @@ msgstr ""
 msgid "Overdue · {lateness}"
 msgstr ""
 
-#: packages/admin/src/components/SeoPanel.tsx:295
+#: packages/admin/src/components/SeoPanel.tsx:298
 msgid "Overrides the page title in search engine results"
 msgstr "खोज इंजन परिणामों में पृष्ठ शीर्षक को ओवरराइड करता है"
 
@@ -12741,6 +12768,10 @@ msgstr ""
 #: packages/admin/src/components/WordPressImport.tsx:1401
 msgid "Pages"
 msgstr "पृष्ठों"
+
+#: packages/admin/src/components/SeoPanel.tsx:384
+msgid "Pages hidden from search engines are never listed in the sitemap"
+msgstr ""
 
 #: packages/admin/src/components/editor/blockTypes.ts:80
 #: packages/admin/src/components/PortableTextEditor.tsx:538
@@ -13213,7 +13244,7 @@ msgstr "डोमेन को इस साइट पर पॉइंट कर
 msgid "Point-in-Time Restore"
 msgstr "प्वाइंट-इन-टाइम पुनर्स्थापना"
 
-#: packages/admin/src/components/SeoPanel.tsx:343
+#: packages/admin/src/components/SeoPanel.tsx:346
 msgid "Points search engines to the original version of this page, if it's duplicated from another URL"
 msgstr "यदि यह किसी अन्य URL से डुप्लिकेट किया गया है, तो खोज इंजन को इस पृष्ठ के मूल संस्करण की ओर इंगित करता है"
 
@@ -13895,7 +13926,7 @@ msgstr ""
 #: packages/admin/src/components/settings/LandingPageSetting.tsx:97
 #: packages/admin/src/components/settings/PasskeyItem.tsx:160
 #: packages/admin/src/components/settings/PasskeyItem.tsx:182
-#: packages/admin/src/components/settings/SeoSettings.tsx:222
+#: packages/admin/src/components/settings/SeoSettings.tsx:224
 msgid "Remove"
 msgstr "निकालना"
 
@@ -14642,8 +14673,8 @@ msgstr ""
 msgid "Reviewing…"
 msgstr ""
 
-#: packages/admin/src/lib/api/content.ts:696
-#: packages/admin/src/lib/api/content.ts:725
+#: packages/admin/src/lib/api/content.ts:699
+#: packages/admin/src/lib/api/content.ts:728
 msgid "Revision not found: {revisionId}"
 msgstr ""
 
@@ -14699,8 +14730,8 @@ msgstr "सही"
 msgid "Risk score: {0}/100"
 msgstr "जोखिम स्कोर: {0}/100"
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:261
-#: packages/admin/src/components/settings/SeoSettings.tsx:265
+#: packages/admin/src/components/settings/SeoSettings.tsx:263
+#: packages/admin/src/components/settings/SeoSettings.tsx:267
 msgid "robots.txt"
 msgstr ""
 
@@ -15204,16 +15235,16 @@ msgstr "टिप्पणियाँ खोजें..."
 msgid "Search content..."
 msgstr "कंटेंट खोजें..."
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:170
+#: packages/admin/src/components/settings/SeoSettings.tsx:172
 msgid "Search Engine Optimization"
 msgstr "सर्च इंजन अनुकूलन"
 
 #: packages/admin/src/components/Settings.tsx:76
-#: packages/admin/src/components/settings/SeoSettings.tsx:127
+#: packages/admin/src/components/settings/SeoSettings.tsx:129
 msgid "Search engine optimization and verification"
 msgstr "खोज इंजन अनुकूलन और सत्यापन"
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:240
+#: packages/admin/src/components/settings/SeoSettings.tsx:242
 msgid "Search Engine Verification"
 msgstr ""
 
@@ -15530,7 +15561,7 @@ msgstr ""
 msgid "Select dark mode variant for {label}"
 msgstr ""
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:307
+#: packages/admin/src/components/settings/SeoSettings.tsx:338
 msgid "Select default social image"
 msgstr ""
 
@@ -15560,7 +15591,7 @@ msgstr ""
 msgid "Select image"
 msgstr "छवि का चयन करें"
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:233
+#: packages/admin/src/components/settings/SeoSettings.tsx:235
 msgid "Select Image"
 msgstr "छवि का चयन करें"
 
@@ -15747,17 +15778,17 @@ msgstr "एसईओ"
 msgid "SEO settings"
 msgstr ""
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:126
+#: packages/admin/src/components/settings/SeoSettings.tsx:128
 #: packages/admin/src/router.tsx:3502
 msgid "SEO Settings"
 msgstr "एसईओ सेटिंग्स"
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:81
+#: packages/admin/src/components/settings/SeoSettings.tsx:83
 msgid "SEO settings saved"
 msgstr "SEO सेटिंग्स सहेजी गईं"
 
-#: packages/admin/src/components/SeoPanel.tsx:299
-#: packages/admin/src/components/SeoPanel.tsx:304
+#: packages/admin/src/components/SeoPanel.tsx:302
+#: packages/admin/src/components/SeoPanel.tsx:307
 #: packages/admin/src/lib/content-editor-draft.ts:120
 msgid "SEO Title"
 msgstr "एसईओ शीर्षक"
@@ -17347,7 +17378,7 @@ msgstr ""
 msgid "The range has more entries than the calendar can show."
 msgstr ""
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:202
+#: packages/admin/src/components/settings/SeoSettings.tsx:204
 msgid "The referenced image is no longer available. Pick a new one or remove the reference."
 msgstr "संदर्भित छवि अब उपलब्ध नहीं है. कोई नया चुनें या संदर्भ हटा दें."
 
@@ -18159,7 +18190,7 @@ msgstr "शीर्षक"
 msgid "Title (Tooltip)"
 msgstr "शीर्षक (टूलटिप)"
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:173
+#: packages/admin/src/components/settings/SeoSettings.tsx:175
 msgid "Title Separator"
 msgstr "शीर्षक विभाजक"
 
@@ -19116,7 +19147,7 @@ msgstr "साइन इन करने के लिए अपने डिव
 msgid "Use your registered passkey to sign in securely."
 msgstr "सुरक्षित रूप से साइन इन करने के लिए अपनी पंजीकृत पासकी का उपयोग करें।"
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:183
+#: packages/admin/src/components/settings/SeoSettings.tsx:185
 msgid "Used as the fallback Open Graph image when a page has none. Recommended size: 1200×630."
 msgstr "जब किसी पृष्ठ पर कोई नहीं हो तो फ़ॉलबैक ओपन ग्राफ़ छवि के रूप में उपयोग किया जाता है। अनुशंसित आकार: 1200×630।"
 
@@ -19613,25 +19644,29 @@ msgstr "इसे बदला क्यों नहीं जा सकता?
 msgid "Why English is used"
 msgstr ""
 
-#: packages/admin/src/components/SeoPanel.tsx:344
+#: packages/admin/src/components/SeoPanel.tsx:347
 msgid "Why is this important for duplicate pages?"
 msgstr "डुप्लिकेट पेजों के लिए यह क्यों महत्वपूर्ण है?"
 
-#: packages/admin/src/components/SeoPanel.tsx:318
+#: packages/admin/src/components/SeoPanel.tsx:321
 msgid "Why is this important for search result summaries?"
 msgstr "खोज परिणाम सारांशों के लिए यह क्यों महत्वपूर्ण है?"
 
-#: packages/admin/src/components/SeoPanel.tsx:296
+#: packages/admin/src/components/SeoPanel.tsx:299
 msgid "Why is this important for search result titles?"
 msgstr "खोज परिणाम शीर्षकों के लिए यह क्यों महत्वपूर्ण है?"
 
-#: packages/admin/src/components/SeoPanel.tsx:364
+#: packages/admin/src/components/SeoPanel.tsx:367
 msgid "Why is this important for search visibility?"
 msgstr "खोज दृश्यता के लिए यह क्यों महत्वपूर्ण है?"
 
 #: packages/admin/src/components/SeoImageField.tsx:137
 msgid "Why is this important for social sharing?"
 msgstr "सामाजिक साझाकरण के लिए यह महत्वपूर्ण क्यों है?"
+
+#: packages/admin/src/components/SeoPanel.tsx:387
+msgid "Why is this important for the sitemap?"
+msgstr ""
 
 #: packages/admin/src/components/MediaDetailPanel.tsx:545
 msgid "Why is this important?"

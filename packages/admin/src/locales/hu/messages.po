@@ -749,7 +749,7 @@ msgid "{0}: {1}"
 msgstr ""
 
 #. placeholder {0}: draft.description.length
-#: packages/admin/src/components/SeoPanel.tsx:337
+#: packages/admin/src/components/SeoPanel.tsx:340
 msgid "{0}/160 characters"
 msgstr "{0}/160 karakter"
 
@@ -1564,6 +1564,10 @@ msgstr ""
 msgid "A full-width hero banner with heading, text, and CTA button"
 msgstr "Teljes szélességű hero banner címsorral, szöveggel és CTA gombbal"
 
+#: packages/admin/src/components/settings/SeoSettings.tsx:316
+msgid "A Markdown summary of the site for AI tools, served at /llms.txt and at the start of /llms-full.txt. Leave empty to list the pages in the sitemap."
+msgstr ""
+
 #: packages/admin/src/components/settings/transfer/labels.ts:139
 msgid "A media file is larger than this site accepts"
 msgstr "Egy médiafájl nagyobb a weboldalon engedélyezett méretnél"
@@ -2026,7 +2030,7 @@ msgstr "Új hozzáadása"
 msgid "Add new folder"
 msgstr "Új mappa hozzáadása"
 
-#: packages/admin/src/components/SeoPanel.tsx:363
+#: packages/admin/src/components/SeoPanel.tsx:366
 msgid "Add noindex meta tag"
 msgstr "noindex meta tag hozzáadása"
 
@@ -2212,9 +2216,13 @@ msgstr "További importálandó adatok."
 msgid "Additional details"
 msgstr "További részletek"
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:276
+#: packages/admin/src/components/settings/SeoSettings.tsx:278
 msgid "Adds rules to robots.txt that ask AI crawlers not to use this site for training. Search engines can still index it."
 msgstr "Olyan szabályokat ad a robots.txt fájlhoz, amelyek arra kérik az MI-robotokat, hogy ne használják a weboldalt tanításhoz. A keresőmotorok továbbra is indexelhetik."
+
+#: packages/admin/src/components/settings/SeoSettings.tsx:294
+msgid "Adds rules to robots.txt that ask crawlers for AI search results and AI assistants, such as ChatGPT and Perplexity, not to fetch this site. Search engines can still index it."
+msgstr ""
 
 #: packages/admin/src/components/WordPressImport.tsx:1557
 msgid "admin"
@@ -2522,9 +2530,9 @@ msgstr "Titkosított digitális kulcs, amelyet ujjlenyomattal, arcfelismeréssel
 #: packages/admin/src/components/settings/SecuritySettings.tsx:57
 #: packages/admin/src/components/settings/SecuritySettings.tsx:73
 #: packages/admin/src/components/settings/SecuritySettings.tsx:130
-#: packages/admin/src/components/settings/SeoSettings.tsx:86
-#: packages/admin/src/components/settings/SeoSettings.tsx:148
-#: packages/admin/src/components/settings/SeoSettings.tsx:149
+#: packages/admin/src/components/settings/SeoSettings.tsx:88
+#: packages/admin/src/components/settings/SeoSettings.tsx:150
+#: packages/admin/src/components/settings/SeoSettings.tsx:151
 #: packages/admin/src/components/settings/SocialSettings.tsx:67
 #: packages/admin/src/components/settings/SocialSettings.tsx:111
 #: packages/admin/src/components/settings/SocialSettings.tsx:112
@@ -3090,7 +3098,7 @@ msgstr "Mielőtt folytatod:"
 msgid "Between {min} and {max}"
 msgstr "{min} és {max} között"
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:253
+#: packages/admin/src/components/settings/SeoSettings.tsx:255
 msgid "Bing Verification"
 msgstr "Bing Verification"
 
@@ -3161,7 +3169,7 @@ msgstr "A kapcsolathoz kötött mindkét hivatkozásmezőre ezek a korlátok ér
 msgid "Breadcrumb"
 msgstr ""
 
-#: packages/admin/src/components/SeoPanel.tsx:317
+#: packages/admin/src/components/SeoPanel.tsx:320
 msgid "Brief summary shown below the title in search results"
 msgstr "A keresési találatokban a cím alatt megjelenő rövid összefoglaló"
 
@@ -3415,8 +3423,8 @@ msgstr "Megszakítás…"
 msgid "Cannot delete theme sections"
 msgstr "A téma szakaszai nem törölhetők"
 
-#: packages/admin/src/components/SeoPanel.tsx:347
-#: packages/admin/src/components/SeoPanel.tsx:352
+#: packages/admin/src/components/SeoPanel.tsx:350
+#: packages/admin/src/components/SeoPanel.tsx:355
 msgid "Canonical URL"
 msgstr "Kanonikus URL"
 
@@ -3506,7 +3514,7 @@ msgstr ""
 msgid "Change how bylines fill in this detail."
 msgstr "Módosítsd, hogyan tölthető ki ez az adat a szerzőknél."
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:213
+#: packages/admin/src/components/settings/SeoSettings.tsx:215
 msgid "Change Image"
 msgstr "Kép módosítása"
 
@@ -3626,7 +3634,7 @@ msgstr "A verzió módosításai"
 msgid "Changes were saved, but cached pages may still show old {pluralLower}. Retry the cache refresh."
 msgstr "A módosítások mentve, de a gyorsítótárazott oldalakon még a régi {pluralLower} jelenhetnek meg. Próbáld újra frissíteni a gyorsítótárat."
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:177
+#: packages/admin/src/components/settings/SeoSettings.tsx:179
 msgid "Character between page title and site name (e.g., \"My Post | My Site\")"
 msgstr "Az oldal címe és a weboldal neve közötti karakter (pl. \"Saját bejegyzés | Saját weboldal\")"
 
@@ -5216,7 +5224,7 @@ msgstr "Egyéni"
 msgid "Custom Fields"
 msgstr "Egyéni mezők"
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:269
+#: packages/admin/src/components/settings/SeoSettings.tsx:271
 msgid "Custom robots.txt content. Leave empty to use the default."
 msgstr "Egyéni robots.txt tartalom. Hagyd üresen az alapértelmezett használatához."
 
@@ -5326,12 +5334,12 @@ msgstr "Alapértelmezett szerepkör"
 msgid "Default role:"
 msgstr "Alapértelmezett szerepkör:"
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:191
+#: packages/admin/src/components/settings/SeoSettings.tsx:193
 msgid "Default social image"
 msgstr "Alapértelmezett közösségi kép"
 
 #: packages/admin/src/components/MediaUsedIn.tsx:46
-#: packages/admin/src/components/settings/SeoSettings.tsx:182
+#: packages/admin/src/components/settings/SeoSettings.tsx:184
 msgid "Default Social Image"
 msgstr "Alapértelmezett közösségi kép"
 
@@ -5850,8 +5858,13 @@ msgstr "<0>{0}</0> letiltása megakadályozza a bejelentkezését az újbóli en
 msgid "Disabling..."
 msgstr "Letiltás..."
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:274
-#: packages/admin/src/components/settings/SeoSettings.tsx:284
+#: packages/admin/src/components/settings/SeoSettings.tsx:292
+#: packages/admin/src/components/settings/SeoSettings.tsx:302
+msgid "Disallow AI search and assistants"
+msgstr ""
+
+#: packages/admin/src/components/settings/SeoSettings.tsx:276
+#: packages/admin/src/components/settings/SeoSettings.tsx:286
 msgid "Disallow AI training"
 msgstr "MI-tanítás tiltása"
 
@@ -7292,7 +7305,7 @@ msgstr ""
 msgid "Failed to change site role"
 msgstr ""
 
-#: packages/admin/src/lib/api/settings.ts:136
+#: packages/admin/src/lib/api/settings.ts:138
 msgid "Failed to change the domain"
 msgstr "Nem sikerült módosítani a domaint"
 
@@ -7313,7 +7326,7 @@ msgstr ""
 msgid "Failed to communicate with plugin"
 msgstr "Nem sikerült kommunikálni a pluginnel"
 
-#: packages/admin/src/lib/api/content.ts:611
+#: packages/admin/src/lib/api/content.ts:614
 msgid "Failed to compare revisions"
 msgstr "Nem sikerült összehasonlítani a verziókat"
 
@@ -7335,7 +7348,7 @@ msgid "Failed to create {0}"
 msgstr "Nem sikerült létrehozni: {0}"
 
 #: packages/admin/src/components/settings/GeneralSettings.tsx:226
-#: packages/admin/src/lib/api/settings.ts:113
+#: packages/admin/src/lib/api/settings.ts:115
 msgid "Failed to create a sign-in link"
 msgstr "Nem sikerült létrehozni a bejelentkezési hivatkozást"
 
@@ -7376,7 +7389,7 @@ msgstr "Nem sikerült létrehozni a szerző fordítását"
 msgid "Failed to create collection"
 msgstr "Nem sikerült létrehozni a gyűjteményt"
 
-#: packages/admin/src/lib/api/content.ts:312
+#: packages/admin/src/lib/api/content.ts:315
 msgid "Failed to create content"
 msgstr "Nem sikerült létrehozni a tartalmat"
 
@@ -7474,7 +7487,7 @@ msgstr "Nem sikerült gyűjteményt törölni"
 msgid "Failed to delete comment"
 msgstr "Nem sikerült hozzászólást törölni"
 
-#: packages/admin/src/lib/api/content.ts:355
+#: packages/admin/src/lib/api/content.ts:358
 msgid "Failed to delete content"
 msgstr "Nem sikerült tartalmat törölni"
 
@@ -7559,7 +7572,7 @@ msgstr "Nem sikerült keresést letiltani"
 msgid "Failed to disable user"
 msgstr "Nem sikerült felhasználót letiltani"
 
-#: packages/admin/src/lib/api/content.ts:590
+#: packages/admin/src/lib/api/content.ts:593
 msgid "Failed to discard draft"
 msgstr "Nem sikerült elvetni a vázlatot"
 
@@ -7585,7 +7598,7 @@ msgstr "Nem sikerült letölteni a csomag egyik fájlját"
 msgid "Failed to duplicate"
 msgstr "Nem sikerült duplikálni"
 
-#: packages/admin/src/lib/api/content.ts:426
+#: packages/admin/src/lib/api/content.ts:429
 msgid "Failed to duplicate content"
 msgstr "Nem sikerült másolatot készíteni a tartalomról"
 
@@ -7593,7 +7606,7 @@ msgstr "Nem sikerült másolatot készíteni a tartalomról"
 msgid "Failed to edit the comment"
 msgstr ""
 
-#: packages/admin/src/lib/api/settings.ts:123
+#: packages/admin/src/lib/api/settings.ts:125
 msgid "Failed to email users"
 msgstr "Nem sikerült e-mailt küldeni a felhasználóknak"
 
@@ -7675,12 +7688,12 @@ msgstr "Nem sikerült lekérni a hozzászólások számát"
 msgid "Failed to fetch comments"
 msgstr "Nem sikerült lekérni a hozzászólásokat"
 
-#: packages/admin/src/lib/api/content.ts:242
-#: packages/admin/src/lib/api/content.ts:283
+#: packages/admin/src/lib/api/content.ts:245
+#: packages/admin/src/lib/api/content.ts:286
 msgid "Failed to fetch content"
 msgstr "Nem sikerült lekérni a tartalmat"
 
-#: packages/admin/src/lib/api/content.ts:264
+#: packages/admin/src/lib/api/content.ts:267
 msgid "Failed to fetch content authors"
 msgstr "Nem sikerült lekérni a tartalom szerzőit"
 
@@ -7786,16 +7799,16 @@ msgstr "Nem sikerült lekérni a kapcsolatot"
 msgid "Failed to fetch relations"
 msgstr "Nem sikerült lekérni a kapcsolatokat"
 
-#: packages/admin/src/lib/api/content.ts:698
-#: packages/admin/src/lib/api/content.ts:703
+#: packages/admin/src/lib/api/content.ts:701
+#: packages/admin/src/lib/api/content.ts:706
 msgid "Failed to fetch revision"
 msgstr "Nem sikerült verziót lekérni"
 
-#: packages/admin/src/lib/api/content.ts:683
+#: packages/admin/src/lib/api/content.ts:686
 msgid "Failed to fetch revision editors"
 msgstr "Nem sikerült lekérni a verzió szerkesztőit"
 
-#: packages/admin/src/lib/api/content.ts:663
+#: packages/admin/src/lib/api/content.ts:666
 msgid "Failed to fetch revisions"
 msgstr "Nem sikerült lekérni a verziókat"
 
@@ -7807,7 +7820,7 @@ msgstr "Nem sikerült szakaszt lekérni"
 msgid "Failed to fetch sections"
 msgstr "Nem sikerült szakaszokat lekérni"
 
-#: packages/admin/src/lib/api/settings.ts:77
+#: packages/admin/src/lib/api/settings.ts:79
 msgid "Failed to fetch settings"
 msgstr "Nem sikerült beállításokat lekérni"
 
@@ -7828,7 +7841,7 @@ msgstr "Nem sikerült lekérni a kifejezés fordításait"
 msgid "Failed to fetch terms"
 msgstr "Nem sikerült kifejezéseket lekérni"
 
-#: packages/admin/src/lib/api/settings.ts:105
+#: packages/admin/src/lib/api/settings.ts:107
 msgid "Failed to fetch the site domain"
 msgstr "Nem sikerült lekérni a weboldal domainjét"
 
@@ -7836,11 +7849,11 @@ msgstr "Nem sikerült lekérni a weboldal domainjét"
 msgid "Failed to fetch theme"
 msgstr "Nem sikerült lekérni a témát"
 
-#: packages/admin/src/lib/api/content.ts:113
+#: packages/admin/src/lib/api/content.ts:115
 msgid "Failed to fetch translations"
 msgstr "Nem sikerült lekérni a fordításokat"
 
-#: packages/admin/src/lib/api/content.ts:381
+#: packages/admin/src/lib/api/content.ts:384
 msgid "Failed to fetch trashed content"
 msgstr "Nem sikerült lekérni a lomtárba helyezett tartalmat"
 
@@ -8131,7 +8144,7 @@ msgstr ""
 msgid "Failed to perform bulk action"
 msgstr "Nem sikerült tömeges műveletet végrehajtani"
 
-#: packages/admin/src/lib/api/content.ts:403
+#: packages/admin/src/lib/api/content.ts:406
 msgid "Failed to permanently delete content"
 msgstr "Nem sikerült tartalmat véglegesen törölni"
 
@@ -8150,7 +8163,7 @@ msgstr "Nem sikerült ellenőrizni az URL-címet"
 msgid "Failed to publish"
 msgstr "Nem sikerült publikálni"
 
-#: packages/admin/src/lib/api/content.ts:546
+#: packages/admin/src/lib/api/content.ts:549
 msgid "Failed to publish content"
 msgstr "Nem sikerült publikálni a tartalmat"
 
@@ -8238,12 +8251,12 @@ msgstr ""
 msgid "Failed to restore"
 msgstr "A visszaállítás nem sikerült"
 
-#: packages/admin/src/lib/api/content.ts:392
+#: packages/admin/src/lib/api/content.ts:395
 msgid "Failed to restore content"
 msgstr "Nem sikerült a tartalom visszaállítása"
 
-#: packages/admin/src/lib/api/content.ts:727
-#: packages/admin/src/lib/api/content.ts:732
+#: packages/admin/src/lib/api/content.ts:730
+#: packages/admin/src/lib/api/content.ts:735
 msgid "Failed to restore revision"
 msgstr "Nem sikerült a verzió visszaállítása"
 
@@ -8289,7 +8302,7 @@ msgstr "Nem sikerült menteni az e-mail-beállításokat"
 #: packages/admin/src/components/PluginSettings.tsx:75
 #: packages/admin/src/components/settings/GeneralSettings.tsx:101
 #: packages/admin/src/components/settings/GeneralSettings.tsx:213
-#: packages/admin/src/components/settings/SeoSettings.tsx:85
+#: packages/admin/src/components/settings/SeoSettings.tsx:87
 #: packages/admin/src/components/settings/SocialSettings.tsx:66
 msgid "Failed to save settings"
 msgstr "Nem sikerült a beállítások mentése"
@@ -8307,7 +8320,7 @@ msgstr ""
 msgid "Failed to scan storage"
 msgstr ""
 
-#: packages/admin/src/lib/api/content.ts:450
+#: packages/admin/src/lib/api/content.ts:453
 msgid "Failed to schedule content"
 msgstr "Nem sikerült ütemezni a tartalmat"
 
@@ -8377,7 +8390,7 @@ msgstr "Nem sikerült a plugin eltávolítása"
 msgid "Failed to unpublish"
 msgstr "Nem sikerült a közzététel visszavonása"
 
-#: packages/admin/src/lib/api/content.ts:569
+#: packages/admin/src/lib/api/content.ts:572
 msgid "Failed to unpublish content"
 msgstr "Nem sikerült visszavonni a tartalom közzétételét"
 
@@ -8386,7 +8399,7 @@ msgstr "Nem sikerült visszavonni a tartalom közzétételét"
 msgid "Failed to unschedule"
 msgstr "Nem sikerült az ütemezés törlése"
 
-#: packages/admin/src/lib/api/content.ts:471
+#: packages/admin/src/lib/api/content.ts:474
 msgid "Failed to unschedule content"
 msgstr "Nem sikerült törölni a tartalom ütemezését"
 
@@ -8431,7 +8444,7 @@ msgstr ""
 msgid "Failed to update comment status"
 msgstr "Nem sikerült módosítani a hozzászólás állapotát"
 
-#: packages/admin/src/lib/api/content.ts:336
+#: packages/admin/src/lib/api/content.ts:339
 msgid "Failed to update content"
 msgstr "Nem sikerült frissíteni a tartalmat"
 
@@ -8481,7 +8494,7 @@ msgstr "Nem sikerült frissíteni a kapcsolatot"
 msgid "Failed to update section"
 msgstr "Nem sikerült a szakasz frissítése"
 
-#: packages/admin/src/lib/api/settings.ts:90
+#: packages/admin/src/lib/api/settings.ts:92
 msgid "Failed to update settings"
 msgstr "Nem sikerült frissíteni a beállításokat"
 
@@ -8996,7 +9009,7 @@ msgstr "Megjelenés"
 msgid "Goes live {countdown}"
 msgstr "Megjelenés {countdown}"
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:244
+#: packages/admin/src/components/settings/SeoSettings.tsx:246
 msgid "Google Verification"
 msgstr "Google ellenőrzés"
 
@@ -9164,8 +9177,8 @@ msgstr ""
 msgid "Hide from navigation"
 msgstr "Elrejtés a navigációból"
 
-#: packages/admin/src/components/SeoPanel.tsx:366
 #: packages/admin/src/components/SeoPanel.tsx:369
+#: packages/admin/src/components/SeoPanel.tsx:372
 msgid "Hide from search engines"
 msgstr "Elrejtés a keresők elől"
 
@@ -9652,6 +9665,11 @@ msgstr "Inaktív verzió"
 #: packages/admin/src/components/settings/transfer/ExportSection.tsx:116
 msgid "Include comments"
 msgstr "Hozzászólásokkal együtt"
+
+#: packages/admin/src/components/SeoPanel.tsx:389
+#: packages/admin/src/components/SeoPanel.tsx:392
+msgid "Include in sitemap"
+msgstr ""
 
 #: packages/admin/src/components/BylineFilter.tsx:187
 #: packages/admin/src/components/BylineFilter.tsx:193
@@ -10406,6 +10424,10 @@ msgstr "Lista"
 msgid "List each option only once."
 msgstr "Minden lehetőséget csak egyszer adj meg."
 
+#: packages/admin/src/components/SeoPanel.tsx:385
+msgid "List this page in the sitemap, which search engines and feeds read to find pages"
+msgstr ""
+
 #: packages/admin/src/components/MediaLibrary.tsx:974
 #: packages/admin/src/components/MediaPickerModal.tsx:1348
 msgid "List view"
@@ -10434,6 +10456,11 @@ msgstr "Éles verzió"
 #: packages/admin/src/components/ContentSettingsPanel.tsx:774
 msgid "Live View"
 msgstr "Élő nézet"
+
+#: packages/admin/src/components/settings/SeoSettings.tsx:308
+#: packages/admin/src/components/settings/SeoSettings.tsx:312
+msgid "llms.txt"
+msgstr ""
 
 #: packages/admin/src/components/ContentPickerModal.tsx:378
 #: packages/admin/src/components/MarketplaceBrowse.tsx:200
@@ -10583,7 +10610,7 @@ msgstr "Szakaszok betöltése..."
 
 #: packages/admin/src/components/PluginSettings.tsx:121
 #: packages/admin/src/components/settings/GeneralSettings.tsx:322
-#: packages/admin/src/components/settings/SeoSettings.tsx:137
+#: packages/admin/src/components/settings/SeoSettings.tsx:139
 #: packages/admin/src/components/settings/SocialSettings.tsx:100
 #: packages/admin/src/components/settings/UploadSettings.tsx:124
 msgid "Loading settings..."
@@ -11114,17 +11141,17 @@ msgstr "Kijelölt cellák egyesítése"
 msgid "Message"
 msgstr ""
 
-#: packages/admin/src/components/SeoPanel.tsx:321
-#: packages/admin/src/components/SeoPanel.tsx:325
+#: packages/admin/src/components/SeoPanel.tsx:324
+#: packages/admin/src/components/SeoPanel.tsx:328
 #: packages/admin/src/lib/content-editor-draft.ts:124
 msgid "Meta Description"
 msgstr "Meta leírás"
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:256
+#: packages/admin/src/components/settings/SeoSettings.tsx:258
 msgid "Meta tag content for Bing Webmaster Tools verification"
 msgstr "Meta tag tartalma a Bing Webmaster Tools ellenőrzéshez"
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:247
+#: packages/admin/src/components/settings/SeoSettings.tsx:249
 msgid "Meta tag content for Google Search Console verification"
 msgstr "Meta tag tartalma a Google Search Console ellenőrzéshez"
 
@@ -12692,7 +12719,7 @@ msgstr "Késésben"
 msgid "Overdue · {lateness}"
 msgstr "Késésben · {lateness}"
 
-#: packages/admin/src/components/SeoPanel.tsx:295
+#: packages/admin/src/components/SeoPanel.tsx:298
 msgid "Overrides the page title in search engine results"
 msgstr "Felülírja az oldal címét a keresési találatokban"
 
@@ -12741,6 +12768,10 @@ msgstr "Oldalméret"
 #: packages/admin/src/components/WordPressImport.tsx:1401
 msgid "Pages"
 msgstr "Oldalak"
+
+#: packages/admin/src/components/SeoPanel.tsx:384
+msgid "Pages hidden from search engines are never listed in the sitemap"
+msgstr ""
 
 #: packages/admin/src/components/editor/blockTypes.ts:80
 #: packages/admin/src/components/PortableTextEditor.tsx:538
@@ -13213,7 +13244,7 @@ msgstr "Irányítsd a domaint erre a weboldalra. A Cloudflare-ben nyisd meg a Wo
 msgid "Point-in-Time Restore"
 msgstr "Visszaállítás adott időpontra"
 
-#: packages/admin/src/components/SeoPanel.tsx:343
+#: packages/admin/src/components/SeoPanel.tsx:346
 msgid "Points search engines to the original version of this page, if it's duplicated from another URL"
 msgstr "A keresőmotorokat az oldal eredeti verziójára irányítja, ha az oldal egy másik URL-ről duplikált"
 
@@ -13895,7 +13926,7 @@ msgstr "Eltávolítás"
 #: packages/admin/src/components/settings/LandingPageSetting.tsx:97
 #: packages/admin/src/components/settings/PasskeyItem.tsx:160
 #: packages/admin/src/components/settings/PasskeyItem.tsx:182
-#: packages/admin/src/components/settings/SeoSettings.tsx:222
+#: packages/admin/src/components/settings/SeoSettings.tsx:224
 msgid "Remove"
 msgstr "Eltávolítás"
 
@@ -14642,8 +14673,8 @@ msgstr "Ellenőrzött frissítés áttekintése"
 msgid "Reviewing…"
 msgstr "Áttekintés…"
 
-#: packages/admin/src/lib/api/content.ts:696
-#: packages/admin/src/lib/api/content.ts:725
+#: packages/admin/src/lib/api/content.ts:699
+#: packages/admin/src/lib/api/content.ts:728
 msgid "Revision not found: {revisionId}"
 msgstr "A verzió nem található: {revisionId}"
 
@@ -14699,8 +14730,8 @@ msgstr "Jobb"
 msgid "Risk score: {0}/100"
 msgstr "Kockázati pontszám: {0}/100"
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:261
-#: packages/admin/src/components/settings/SeoSettings.tsx:265
+#: packages/admin/src/components/settings/SeoSettings.tsx:263
+#: packages/admin/src/components/settings/SeoSettings.tsx:267
 msgid "robots.txt"
 msgstr "robots.txt"
 
@@ -15204,16 +15235,16 @@ msgstr "Hozzászólás keresése..."
 msgid "Search content..."
 msgstr "Tartalom keresése..."
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:170
+#: packages/admin/src/components/settings/SeoSettings.tsx:172
 msgid "Search Engine Optimization"
 msgstr "Keresőoptimalizálás"
 
 #: packages/admin/src/components/Settings.tsx:76
-#: packages/admin/src/components/settings/SeoSettings.tsx:127
+#: packages/admin/src/components/settings/SeoSettings.tsx:129
 msgid "Search engine optimization and verification"
 msgstr "Keresőoptimalizálás és ellenőrzés"
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:240
+#: packages/admin/src/components/settings/SeoSettings.tsx:242
 msgid "Search Engine Verification"
 msgstr "Keresőmotoros tulajdonjog-ellenőrzés"
 
@@ -15530,7 +15561,7 @@ msgstr "Tartalom kiválasztása"
 msgid "Select dark mode variant for {label}"
 msgstr "{label} sötét módú változatának kiválasztása"
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:307
+#: packages/admin/src/components/settings/SeoSettings.tsx:338
 msgid "Select default social image"
 msgstr "Alapértelmezett közösségi kép kiválasztása"
 
@@ -15560,7 +15591,7 @@ msgstr "Galériaképek kiválasztása"
 msgid "Select image"
 msgstr "Kép kiválasztása"
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:233
+#: packages/admin/src/components/settings/SeoSettings.tsx:235
 msgid "Select Image"
 msgstr "Kép kiválasztása"
 
@@ -15747,17 +15778,17 @@ msgstr "SEO"
 msgid "SEO settings"
 msgstr "SEO-beállítások"
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:126
+#: packages/admin/src/components/settings/SeoSettings.tsx:128
 #: packages/admin/src/router.tsx:3502
 msgid "SEO Settings"
 msgstr "SEO beállítások"
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:81
+#: packages/admin/src/components/settings/SeoSettings.tsx:83
 msgid "SEO settings saved"
 msgstr "SEO beállítások mentve"
 
-#: packages/admin/src/components/SeoPanel.tsx:299
-#: packages/admin/src/components/SeoPanel.tsx:304
+#: packages/admin/src/components/SeoPanel.tsx:302
+#: packages/admin/src/components/SeoPanel.tsx:307
 #: packages/admin/src/lib/content-editor-draft.ts:120
 msgid "SEO Title"
 msgstr "SEO cím"
@@ -17347,7 +17378,7 @@ msgstr "A kiadó személyazonossága nem ellenőrizhető."
 msgid "The range has more entries than the calendar can show."
 msgstr "A tartomány több bejegyzést tartalmaz, mint amennyit a naptár meg tud jeleníteni."
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:202
+#: packages/admin/src/components/settings/SeoSettings.tsx:204
 msgid "The referenced image is no longer available. Pick a new one or remove the reference."
 msgstr "A hivatkozott kép már nem érhető el. Válassz újat, vagy távolítsd el a hivatkozást."
 
@@ -18159,7 +18190,7 @@ msgstr "Cím"
 msgid "Title (Tooltip)"
 msgstr "Cím (súgó)"
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:173
+#: packages/admin/src/components/settings/SeoSettings.tsx:175
 msgid "Title Separator"
 msgstr "Címelválasztó"
 
@@ -19116,7 +19147,7 @@ msgstr "A bejelentkezéshez használd az eszköz biometrikus azonosítását, bi
 msgid "Use your registered passkey to sign in securely."
 msgstr "Használd a regisztrált passkeyedet a biztonságos bejelentkezéshez."
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:183
+#: packages/admin/src/components/settings/SeoSettings.tsx:185
 msgid "Used as the fallback Open Graph image when a page has none. Recommended size: 1200×630."
 msgstr "Tartalék Open Graph képként használatos, ha az oldalhoz nincs kép megadva. Ajánlott méret: 1200×630."
 
@@ -19613,25 +19644,29 @@ msgstr "Miért nem módosítható ez?"
 msgid "Why English is used"
 msgstr "Miért az angol van használatban?"
 
-#: packages/admin/src/components/SeoPanel.tsx:344
+#: packages/admin/src/components/SeoPanel.tsx:347
 msgid "Why is this important for duplicate pages?"
 msgstr "Miért fontos ez az ismétlődő oldalaknál?"
 
-#: packages/admin/src/components/SeoPanel.tsx:318
+#: packages/admin/src/components/SeoPanel.tsx:321
 msgid "Why is this important for search result summaries?"
 msgstr "Miért fontos ez a keresési találatok összefoglalóinál?"
 
-#: packages/admin/src/components/SeoPanel.tsx:296
+#: packages/admin/src/components/SeoPanel.tsx:299
 msgid "Why is this important for search result titles?"
 msgstr "Miért fontos ez a keresési találatok címeinél?"
 
-#: packages/admin/src/components/SeoPanel.tsx:364
+#: packages/admin/src/components/SeoPanel.tsx:367
 msgid "Why is this important for search visibility?"
 msgstr "Miért fontos ez a keresőkben való láthatósághoz?"
 
 #: packages/admin/src/components/SeoImageField.tsx:137
 msgid "Why is this important for social sharing?"
 msgstr "Miért fontos ez a közösségi megosztáshoz?"
+
+#: packages/admin/src/components/SeoPanel.tsx:387
+msgid "Why is this important for the sitemap?"
+msgstr ""
 
 #: packages/admin/src/components/MediaDetailPanel.tsx:545
 msgid "Why is this important?"

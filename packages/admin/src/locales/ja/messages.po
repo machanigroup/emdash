@@ -749,7 +749,7 @@ msgid "{0}: {1}"
 msgstr ""
 
 #. placeholder {0}: draft.description.length
-#: packages/admin/src/components/SeoPanel.tsx:337
+#: packages/admin/src/components/SeoPanel.tsx:340
 msgid "{0}/160 characters"
 msgstr "{0}/160文字"
 
@@ -1564,6 +1564,10 @@ msgstr ""
 msgid "A full-width hero banner with heading, text, and CTA button"
 msgstr "見出し、本文、CTAボタンを配置した全幅のヒーローバナー"
 
+#: packages/admin/src/components/settings/SeoSettings.tsx:316
+msgid "A Markdown summary of the site for AI tools, served at /llms.txt and at the start of /llms-full.txt. Leave empty to list the pages in the sitemap."
+msgstr ""
+
 #: packages/admin/src/components/settings/transfer/labels.ts:139
 msgid "A media file is larger than this site accepts"
 msgstr "メディアファイルがこのサイトのサイズ上限を超えています"
@@ -2026,7 +2030,7 @@ msgstr "新規追加"
 msgid "Add new folder"
 msgstr "新しいフォルダーを追加"
 
-#: packages/admin/src/components/SeoPanel.tsx:363
+#: packages/admin/src/components/SeoPanel.tsx:366
 msgid "Add noindex meta tag"
 msgstr "noindexメタタグを追加"
 
@@ -2212,9 +2216,13 @@ msgstr "インポートする追加データ。"
 msgid "Additional details"
 msgstr "追加情報"
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:276
+#: packages/admin/src/components/settings/SeoSettings.tsx:278
 msgid "Adds rules to robots.txt that ask AI crawlers not to use this site for training. Search engines can still index it."
 msgstr "AIクローラーにこのサイトを学習に使用しないよう求めるルールをrobots.txtに追加します。検索エンジンによるインデックス登録は引き続き可能です。"
+
+#: packages/admin/src/components/settings/SeoSettings.tsx:294
+msgid "Adds rules to robots.txt that ask crawlers for AI search results and AI assistants, such as ChatGPT and Perplexity, not to fetch this site. Search engines can still index it."
+msgstr ""
 
 #: packages/admin/src/components/WordPressImport.tsx:1557
 msgid "admin"
@@ -2522,9 +2530,9 @@ msgstr "指紋、顔、PIN、またはデバイスのパスワードでロック
 #: packages/admin/src/components/settings/SecuritySettings.tsx:57
 #: packages/admin/src/components/settings/SecuritySettings.tsx:73
 #: packages/admin/src/components/settings/SecuritySettings.tsx:130
-#: packages/admin/src/components/settings/SeoSettings.tsx:86
-#: packages/admin/src/components/settings/SeoSettings.tsx:148
-#: packages/admin/src/components/settings/SeoSettings.tsx:149
+#: packages/admin/src/components/settings/SeoSettings.tsx:88
+#: packages/admin/src/components/settings/SeoSettings.tsx:150
+#: packages/admin/src/components/settings/SeoSettings.tsx:151
 #: packages/admin/src/components/settings/SocialSettings.tsx:67
 #: packages/admin/src/components/settings/SocialSettings.tsx:111
 #: packages/admin/src/components/settings/SocialSettings.tsx:112
@@ -3090,7 +3098,7 @@ msgstr "続行する前に、次の点を確認してください。"
 msgid "Between {min} and {max}"
 msgstr "{min}～{max}"
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:253
+#: packages/admin/src/components/settings/SeoSettings.tsx:255
 msgid "Bing Verification"
 msgstr "Bingの所有権確認"
 
@@ -3161,7 +3169,7 @@ msgstr "この関連付けを使う両側の参照フィールドで制限を共
 msgid "Breadcrumb"
 msgstr "パンくずリスト"
 
-#: packages/admin/src/components/SeoPanel.tsx:317
+#: packages/admin/src/components/SeoPanel.tsx:320
 msgid "Brief summary shown below the title in search results"
 msgstr "検索結果でタイトルの下に表示される概要"
 
@@ -3415,8 +3423,8 @@ msgstr "キャンセル中…"
 msgid "Cannot delete theme sections"
 msgstr "テーマセクションは削除できません"
 
-#: packages/admin/src/components/SeoPanel.tsx:347
-#: packages/admin/src/components/SeoPanel.tsx:352
+#: packages/admin/src/components/SeoPanel.tsx:350
+#: packages/admin/src/components/SeoPanel.tsx:355
 msgid "Canonical URL"
 msgstr "正規URL"
 
@@ -3506,7 +3514,7 @@ msgstr ""
 msgid "Change how bylines fill in this detail."
 msgstr "執筆者がこの項目に入力する方法を変更します。"
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:213
+#: packages/admin/src/components/settings/SeoSettings.tsx:215
 msgid "Change Image"
 msgstr "画像を変更"
 
@@ -3626,7 +3634,7 @@ msgstr "この版の変更内容"
 msgid "Changes were saved, but cached pages may still show old {pluralLower}. Retry the cache refresh."
 msgstr "変更は保存されましたが、キャッシュされたページには以前の{pluralLower}が表示される場合があります。キャッシュの更新を再試行してください。"
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:177
+#: packages/admin/src/components/settings/SeoSettings.tsx:179
 msgid "Character between page title and site name (e.g., \"My Post | My Site\")"
 msgstr "ページタイトルとサイト名の間に表示する文字（例：「記事タイトル | サイト名」）"
 
@@ -5216,7 +5224,7 @@ msgstr "カスタム"
 msgid "Custom Fields"
 msgstr "カスタムフィールド"
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:269
+#: packages/admin/src/components/settings/SeoSettings.tsx:271
 msgid "Custom robots.txt content. Leave empty to use the default."
 msgstr "独自のrobots.txtを設定できます。デフォルトを使用する場合は空欄にしてください。"
 
@@ -5326,12 +5334,12 @@ msgstr "デフォルトの権限"
 msgid "Default role:"
 msgstr "デフォルトの権限："
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:191
+#: packages/admin/src/components/settings/SeoSettings.tsx:193
 msgid "Default social image"
 msgstr "SNS共有用のデフォルト画像"
 
 #: packages/admin/src/components/MediaUsedIn.tsx:46
-#: packages/admin/src/components/settings/SeoSettings.tsx:182
+#: packages/admin/src/components/settings/SeoSettings.tsx:184
 msgid "Default Social Image"
 msgstr "SNS共有用のデフォルト画像"
 
@@ -5850,8 +5858,13 @@ msgstr "<0>{0}</0>を無効化すると、再度有効にするまでログイ�
 msgid "Disabling..."
 msgstr "無効化中…"
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:274
-#: packages/admin/src/components/settings/SeoSettings.tsx:284
+#: packages/admin/src/components/settings/SeoSettings.tsx:292
+#: packages/admin/src/components/settings/SeoSettings.tsx:302
+msgid "Disallow AI search and assistants"
+msgstr ""
+
+#: packages/admin/src/components/settings/SeoSettings.tsx:276
+#: packages/admin/src/components/settings/SeoSettings.tsx:286
 msgid "Disallow AI training"
 msgstr "AIの学習を許可しない"
 
@@ -7292,7 +7305,7 @@ msgstr ""
 msgid "Failed to change site role"
 msgstr ""
 
-#: packages/admin/src/lib/api/settings.ts:136
+#: packages/admin/src/lib/api/settings.ts:138
 msgid "Failed to change the domain"
 msgstr "ドメインの変更に失敗しました"
 
@@ -7313,7 +7326,7 @@ msgstr ""
 msgid "Failed to communicate with plugin"
 msgstr "プラグインとの通信に失敗しました"
 
-#: packages/admin/src/lib/api/content.ts:611
+#: packages/admin/src/lib/api/content.ts:614
 msgid "Failed to compare revisions"
 msgstr "版の比較に失敗しました"
 
@@ -7335,7 +7348,7 @@ msgid "Failed to create {0}"
 msgstr "{0}の作成に失敗しました"
 
 #: packages/admin/src/components/settings/GeneralSettings.tsx:226
-#: packages/admin/src/lib/api/settings.ts:113
+#: packages/admin/src/lib/api/settings.ts:115
 msgid "Failed to create a sign-in link"
 msgstr "ログインリンクの作成に失敗しました"
 
@@ -7376,7 +7389,7 @@ msgstr "執筆者の翻訳の作成に失敗しました"
 msgid "Failed to create collection"
 msgstr "コンテンツタイプの作成に失敗しました"
 
-#: packages/admin/src/lib/api/content.ts:312
+#: packages/admin/src/lib/api/content.ts:315
 msgid "Failed to create content"
 msgstr "コンテンツの作成に失敗しました"
 
@@ -7474,7 +7487,7 @@ msgstr "コンテンツタイプの削除に失敗しました"
 msgid "Failed to delete comment"
 msgstr "コメントの削除に失敗しました"
 
-#: packages/admin/src/lib/api/content.ts:355
+#: packages/admin/src/lib/api/content.ts:358
 msgid "Failed to delete content"
 msgstr "コンテンツの削除に失敗しました"
 
@@ -7559,7 +7572,7 @@ msgstr "検索の無効化に失敗しました"
 msgid "Failed to disable user"
 msgstr "ユーザーの無効化に失敗しました"
 
-#: packages/admin/src/lib/api/content.ts:590
+#: packages/admin/src/lib/api/content.ts:593
 msgid "Failed to discard draft"
 msgstr "下書きの破棄に失敗しました"
 
@@ -7585,7 +7598,7 @@ msgstr "パッケージ内のファイルのダウンロードに失敗しまし
 msgid "Failed to duplicate"
 msgstr "複製に失敗しました"
 
-#: packages/admin/src/lib/api/content.ts:426
+#: packages/admin/src/lib/api/content.ts:429
 msgid "Failed to duplicate content"
 msgstr "コンテンツの複製に失敗しました"
 
@@ -7593,7 +7606,7 @@ msgstr "コンテンツの複製に失敗しました"
 msgid "Failed to edit the comment"
 msgstr "コメントを編集できませんでした"
 
-#: packages/admin/src/lib/api/settings.ts:123
+#: packages/admin/src/lib/api/settings.ts:125
 msgid "Failed to email users"
 msgstr "ユーザーへのメール送信に失敗しました"
 
@@ -7675,12 +7688,12 @@ msgstr "コメント数の取得に失敗しました"
 msgid "Failed to fetch comments"
 msgstr "コメント一覧の取得に失敗しました"
 
-#: packages/admin/src/lib/api/content.ts:242
-#: packages/admin/src/lib/api/content.ts:283
+#: packages/admin/src/lib/api/content.ts:245
+#: packages/admin/src/lib/api/content.ts:286
 msgid "Failed to fetch content"
 msgstr "コンテンツの取得に失敗しました"
 
-#: packages/admin/src/lib/api/content.ts:264
+#: packages/admin/src/lib/api/content.ts:267
 msgid "Failed to fetch content authors"
 msgstr "コンテンツの投稿者の取得に失敗しました"
 
@@ -7786,16 +7799,16 @@ msgstr "関連付けの取得に失敗しました"
 msgid "Failed to fetch relations"
 msgstr "関連付け一覧の取得に失敗しました"
 
-#: packages/admin/src/lib/api/content.ts:698
-#: packages/admin/src/lib/api/content.ts:703
+#: packages/admin/src/lib/api/content.ts:701
+#: packages/admin/src/lib/api/content.ts:706
 msgid "Failed to fetch revision"
 msgstr "版の取得に失敗しました"
 
-#: packages/admin/src/lib/api/content.ts:683
+#: packages/admin/src/lib/api/content.ts:686
 msgid "Failed to fetch revision editors"
 msgstr "版の編集者の取得に失敗しました"
 
-#: packages/admin/src/lib/api/content.ts:663
+#: packages/admin/src/lib/api/content.ts:666
 msgid "Failed to fetch revisions"
 msgstr "変更履歴の取得に失敗しました"
 
@@ -7807,7 +7820,7 @@ msgstr "セクションの取得に失敗しました"
 msgid "Failed to fetch sections"
 msgstr "セクション一覧の取得に失敗しました"
 
-#: packages/admin/src/lib/api/settings.ts:77
+#: packages/admin/src/lib/api/settings.ts:79
 msgid "Failed to fetch settings"
 msgstr "設定の取得に失敗しました"
 
@@ -7828,7 +7841,7 @@ msgstr "分類項目の翻訳の取得に失敗しました"
 msgid "Failed to fetch terms"
 msgstr "分類項目の取得に失敗しました"
 
-#: packages/admin/src/lib/api/settings.ts:105
+#: packages/admin/src/lib/api/settings.ts:107
 msgid "Failed to fetch the site domain"
 msgstr "サイトのドメインの取得に失敗しました"
 
@@ -7836,11 +7849,11 @@ msgstr "サイトのドメインの取得に失敗しました"
 msgid "Failed to fetch theme"
 msgstr "テーマの取得に失敗しました"
 
-#: packages/admin/src/lib/api/content.ts:113
+#: packages/admin/src/lib/api/content.ts:115
 msgid "Failed to fetch translations"
 msgstr "翻訳の取得に失敗しました"
 
-#: packages/admin/src/lib/api/content.ts:381
+#: packages/admin/src/lib/api/content.ts:384
 msgid "Failed to fetch trashed content"
 msgstr "ゴミ箱のコンテンツの取得に失敗しました"
 
@@ -8131,7 +8144,7 @@ msgstr ""
 msgid "Failed to perform bulk action"
 msgstr "一括操作に失敗しました"
 
-#: packages/admin/src/lib/api/content.ts:403
+#: packages/admin/src/lib/api/content.ts:406
 msgid "Failed to permanently delete content"
 msgstr "コンテンツの完全削除に失敗しました"
 
@@ -8150,7 +8163,7 @@ msgstr "URLの確認に失敗しました"
 msgid "Failed to publish"
 msgstr "公開に失敗しました"
 
-#: packages/admin/src/lib/api/content.ts:546
+#: packages/admin/src/lib/api/content.ts:549
 msgid "Failed to publish content"
 msgstr "コンテンツの公開に失敗しました"
 
@@ -8238,12 +8251,12 @@ msgstr ""
 msgid "Failed to restore"
 msgstr "復元に失敗しました"
 
-#: packages/admin/src/lib/api/content.ts:392
+#: packages/admin/src/lib/api/content.ts:395
 msgid "Failed to restore content"
 msgstr "コンテンツの復元に失敗しました"
 
-#: packages/admin/src/lib/api/content.ts:727
-#: packages/admin/src/lib/api/content.ts:732
+#: packages/admin/src/lib/api/content.ts:730
+#: packages/admin/src/lib/api/content.ts:735
 msgid "Failed to restore revision"
 msgstr "版の復元に失敗しました"
 
@@ -8289,7 +8302,7 @@ msgstr "メール設定の保存に失敗しました"
 #: packages/admin/src/components/PluginSettings.tsx:75
 #: packages/admin/src/components/settings/GeneralSettings.tsx:101
 #: packages/admin/src/components/settings/GeneralSettings.tsx:213
-#: packages/admin/src/components/settings/SeoSettings.tsx:85
+#: packages/admin/src/components/settings/SeoSettings.tsx:87
 #: packages/admin/src/components/settings/SocialSettings.tsx:66
 msgid "Failed to save settings"
 msgstr "設定の保存に失敗しました"
@@ -8307,7 +8320,7 @@ msgstr ""
 msgid "Failed to scan storage"
 msgstr ""
 
-#: packages/admin/src/lib/api/content.ts:450
+#: packages/admin/src/lib/api/content.ts:453
 msgid "Failed to schedule content"
 msgstr "コンテンツの予約公開に失敗しました"
 
@@ -8377,7 +8390,7 @@ msgstr "プラグインのアンインストールに失敗しました"
 msgid "Failed to unpublish"
 msgstr "非公開化に失敗しました"
 
-#: packages/admin/src/lib/api/content.ts:569
+#: packages/admin/src/lib/api/content.ts:572
 msgid "Failed to unpublish content"
 msgstr "コンテンツの非公開化に失敗しました"
 
@@ -8386,7 +8399,7 @@ msgstr "コンテンツの非公開化に失敗しました"
 msgid "Failed to unschedule"
 msgstr "公開予約の解除に失敗しました"
 
-#: packages/admin/src/lib/api/content.ts:471
+#: packages/admin/src/lib/api/content.ts:474
 msgid "Failed to unschedule content"
 msgstr "コンテンツの公開予約の解除に失敗しました"
 
@@ -8431,7 +8444,7 @@ msgstr "コメントの位置を更新できませんでした"
 msgid "Failed to update comment status"
 msgstr "コメントのステータスの更新に失敗しました"
 
-#: packages/admin/src/lib/api/content.ts:336
+#: packages/admin/src/lib/api/content.ts:339
 msgid "Failed to update content"
 msgstr "コンテンツの更新に失敗しました"
 
@@ -8481,7 +8494,7 @@ msgstr "関連付けの更新に失敗しました"
 msgid "Failed to update section"
 msgstr "セクションの更新に失敗しました"
 
-#: packages/admin/src/lib/api/settings.ts:90
+#: packages/admin/src/lib/api/settings.ts:92
 msgid "Failed to update settings"
 msgstr "設定の更新に失敗しました"
 
@@ -8996,7 +9009,7 @@ msgstr "公開予定"
 msgid "Goes live {countdown}"
 msgstr "{countdown}に公開"
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:244
+#: packages/admin/src/components/settings/SeoSettings.tsx:246
 msgid "Google Verification"
 msgstr "Googleの所有権確認"
 
@@ -9164,8 +9177,8 @@ msgstr ""
 msgid "Hide from navigation"
 msgstr "ナビゲーションに表示しない"
 
-#: packages/admin/src/components/SeoPanel.tsx:366
 #: packages/admin/src/components/SeoPanel.tsx:369
+#: packages/admin/src/components/SeoPanel.tsx:372
 msgid "Hide from search engines"
 msgstr "検索エンジンから非表示"
 
@@ -9652,6 +9665,11 @@ msgstr "非アクティブなバージョン"
 #: packages/admin/src/components/settings/transfer/ExportSection.tsx:116
 msgid "Include comments"
 msgstr "コメントを含める"
+
+#: packages/admin/src/components/SeoPanel.tsx:389
+#: packages/admin/src/components/SeoPanel.tsx:392
+msgid "Include in sitemap"
+msgstr ""
 
 #: packages/admin/src/components/BylineFilter.tsx:187
 #: packages/admin/src/components/BylineFilter.tsx:193
@@ -10406,6 +10424,10 @@ msgstr "リスト"
 msgid "List each option only once."
 msgstr "選択肢が重複しないようにしてください。"
 
+#: packages/admin/src/components/SeoPanel.tsx:385
+msgid "List this page in the sitemap, which search engines and feeds read to find pages"
+msgstr ""
+
 #: packages/admin/src/components/MediaLibrary.tsx:974
 #: packages/admin/src/components/MediaPickerModal.tsx:1348
 msgid "List view"
@@ -10434,6 +10456,11 @@ msgstr "公開版"
 #: packages/admin/src/components/ContentSettingsPanel.tsx:774
 msgid "Live View"
 msgstr "ライブビュー"
+
+#: packages/admin/src/components/settings/SeoSettings.tsx:308
+#: packages/admin/src/components/settings/SeoSettings.tsx:312
+msgid "llms.txt"
+msgstr ""
 
 #: packages/admin/src/components/ContentPickerModal.tsx:378
 #: packages/admin/src/components/MarketplaceBrowse.tsx:200
@@ -10583,7 +10610,7 @@ msgstr "セクションを読み込み中…"
 
 #: packages/admin/src/components/PluginSettings.tsx:121
 #: packages/admin/src/components/settings/GeneralSettings.tsx:322
-#: packages/admin/src/components/settings/SeoSettings.tsx:137
+#: packages/admin/src/components/settings/SeoSettings.tsx:139
 #: packages/admin/src/components/settings/SocialSettings.tsx:100
 #: packages/admin/src/components/settings/UploadSettings.tsx:124
 msgid "Loading settings..."
@@ -11114,17 +11141,17 @@ msgstr "選択したセルを結合"
 msgid "Message"
 msgstr ""
 
-#: packages/admin/src/components/SeoPanel.tsx:321
-#: packages/admin/src/components/SeoPanel.tsx:325
+#: packages/admin/src/components/SeoPanel.tsx:324
+#: packages/admin/src/components/SeoPanel.tsx:328
 #: packages/admin/src/lib/content-editor-draft.ts:124
 msgid "Meta Description"
 msgstr "メタディスクリプション"
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:256
+#: packages/admin/src/components/settings/SeoSettings.tsx:258
 msgid "Meta tag content for Bing Webmaster Tools verification"
 msgstr "Bing Webmaster Tools に表示される所有権確認用のメタタグから、content属性の値を入力してください。"
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:247
+#: packages/admin/src/components/settings/SeoSettings.tsx:249
 msgid "Meta tag content for Google Search Console verification"
 msgstr "Google Search Console に表示される所有権確認用のメタタグから、content属性の値を入力してください。"
 
@@ -12692,7 +12719,7 @@ msgstr "公開予定時刻を超過"
 msgid "Overdue · {lateness}"
 msgstr "公開予定時刻を超過 · {lateness}"
 
-#: packages/admin/src/components/SeoPanel.tsx:295
+#: packages/admin/src/components/SeoPanel.tsx:298
 msgid "Overrides the page title in search engine results"
 msgstr "検索エンジンの結果でページタイトルを上書き"
 
@@ -12741,6 +12768,10 @@ msgstr "1ページあたりの表示件数"
 #: packages/admin/src/components/WordPressImport.tsx:1401
 msgid "Pages"
 msgstr "ページ"
+
+#: packages/admin/src/components/SeoPanel.tsx:384
+msgid "Pages hidden from search engines are never listed in the sitemap"
+msgstr ""
 
 #: packages/admin/src/components/editor/blockTypes.ts:80
 #: packages/admin/src/components/PortableTextEditor.tsx:538
@@ -13213,7 +13244,7 @@ msgstr "ドメインの接続先をこのサイトに設定してください。
 msgid "Point-in-Time Restore"
 msgstr "指定した時点への復元"
 
-#: packages/admin/src/components/SeoPanel.tsx:343
+#: packages/admin/src/components/SeoPanel.tsx:346
 msgid "Points search engines to the original version of this page, if it's duplicated from another URL"
 msgstr "このページが別のURLの複製の場合、検索エンジンにオリジナルのバージョンを示します"
 
@@ -13895,7 +13926,7 @@ msgstr "削除"
 #: packages/admin/src/components/settings/LandingPageSetting.tsx:97
 #: packages/admin/src/components/settings/PasskeyItem.tsx:160
 #: packages/admin/src/components/settings/PasskeyItem.tsx:182
-#: packages/admin/src/components/settings/SeoSettings.tsx:222
+#: packages/admin/src/components/settings/SeoSettings.tsx:224
 msgid "Remove"
 msgstr "削除"
 
@@ -14642,8 +14673,8 @@ msgstr "検証済み更新を確認"
 msgid "Reviewing…"
 msgstr "確認中…"
 
-#: packages/admin/src/lib/api/content.ts:696
-#: packages/admin/src/lib/api/content.ts:725
+#: packages/admin/src/lib/api/content.ts:699
+#: packages/admin/src/lib/api/content.ts:728
 msgid "Revision not found: {revisionId}"
 msgstr "リビジョンが見つかりません：{revisionId}"
 
@@ -14699,8 +14730,8 @@ msgstr "右"
 msgid "Risk score: {0}/100"
 msgstr "リスクスコア：{0}/100"
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:261
-#: packages/admin/src/components/settings/SeoSettings.tsx:265
+#: packages/admin/src/components/settings/SeoSettings.tsx:263
+#: packages/admin/src/components/settings/SeoSettings.tsx:267
 msgid "robots.txt"
 msgstr "robots.txt"
 
@@ -15204,16 +15235,16 @@ msgstr "コメントを検索…"
 msgid "Search content..."
 msgstr "コンテンツを検索…"
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:170
+#: packages/admin/src/components/settings/SeoSettings.tsx:172
 msgid "Search Engine Optimization"
 msgstr "検索エンジン最適化"
 
 #: packages/admin/src/components/Settings.tsx:76
-#: packages/admin/src/components/settings/SeoSettings.tsx:127
+#: packages/admin/src/components/settings/SeoSettings.tsx:129
 msgid "Search engine optimization and verification"
 msgstr "検索エンジン最適化と検証"
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:240
+#: packages/admin/src/components/settings/SeoSettings.tsx:242
 msgid "Search Engine Verification"
 msgstr "検索エンジンの所有権確認"
 
@@ -15530,7 +15561,7 @@ msgstr "コンテンツを選択"
 msgid "Select dark mode variant for {label}"
 msgstr "{label}のダークモード用の画像を選択"
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:307
+#: packages/admin/src/components/settings/SeoSettings.tsx:338
 msgid "Select default social image"
 msgstr "デフォルトのソーシャル画像を選択"
 
@@ -15560,7 +15591,7 @@ msgstr "ギャラリーの画像を選択"
 msgid "Select image"
 msgstr "画像を選択"
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:233
+#: packages/admin/src/components/settings/SeoSettings.tsx:235
 msgid "Select Image"
 msgstr "画像を選択"
 
@@ -15747,17 +15778,17 @@ msgstr "SEO"
 msgid "SEO settings"
 msgstr "SEO設定"
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:126
+#: packages/admin/src/components/settings/SeoSettings.tsx:128
 #: packages/admin/src/router.tsx:3502
 msgid "SEO Settings"
 msgstr "SEO設定"
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:81
+#: packages/admin/src/components/settings/SeoSettings.tsx:83
 msgid "SEO settings saved"
 msgstr "SEO設定を保存しました"
 
-#: packages/admin/src/components/SeoPanel.tsx:299
-#: packages/admin/src/components/SeoPanel.tsx:304
+#: packages/admin/src/components/SeoPanel.tsx:302
+#: packages/admin/src/components/SeoPanel.tsx:307
 #: packages/admin/src/lib/content-editor-draft.ts:120
 msgid "SEO Title"
 msgstr "SEOタイトル"
@@ -17347,7 +17378,7 @@ msgstr "公開者の識別情報を検証できません。"
 msgid "The range has more entries than the calendar can show."
 msgstr "この期間のコンテンツ数がカレンダーの表示上限を超えています。"
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:202
+#: packages/admin/src/components/settings/SeoSettings.tsx:204
 msgid "The referenced image is no longer available. Pick a new one or remove the reference."
 msgstr "設定されている画像は利用できません。別の画像を選択するか、現在の設定を解除してください。"
 
@@ -18159,7 +18190,7 @@ msgstr "タイトル"
 msgid "Title (Tooltip)"
 msgstr "タイトル（ツールチップ）"
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:173
+#: packages/admin/src/components/settings/SeoSettings.tsx:175
 msgid "Title Separator"
 msgstr "タイトルの区切り文字"
 
@@ -19116,7 +19147,7 @@ msgstr "デバイスの生体認証、セキュリティキー、またはPINで
 msgid "Use your registered passkey to sign in securely."
 msgstr "登録済みのパスキーで安全にログインできます。"
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:183
+#: packages/admin/src/components/settings/SeoSettings.tsx:185
 msgid "Used as the fallback Open Graph image when a page has none. Recommended size: 1200×630."
 msgstr "ページにSNS共有用の画像（Open Graph画像）が設定されていない場合、デフォルトの画像が使用されます。推奨サイズは1200×630pxです。"
 
@@ -19613,25 +19644,29 @@ msgstr "変更できない理由"
 msgid "Why English is used"
 msgstr "英語が使用される理由"
 
-#: packages/admin/src/components/SeoPanel.tsx:344
+#: packages/admin/src/components/SeoPanel.tsx:347
 msgid "Why is this important for duplicate pages?"
 msgstr "重複ページにとって重要な理由"
 
-#: packages/admin/src/components/SeoPanel.tsx:318
+#: packages/admin/src/components/SeoPanel.tsx:321
 msgid "Why is this important for search result summaries?"
 msgstr "検索結果の概要にとって重要な理由"
 
-#: packages/admin/src/components/SeoPanel.tsx:296
+#: packages/admin/src/components/SeoPanel.tsx:299
 msgid "Why is this important for search result titles?"
 msgstr "検索結果のタイトルにとって重要な理由"
 
-#: packages/admin/src/components/SeoPanel.tsx:364
+#: packages/admin/src/components/SeoPanel.tsx:367
 msgid "Why is this important for search visibility?"
 msgstr "検索での表示にとって重要な理由"
 
 #: packages/admin/src/components/SeoImageField.tsx:137
 msgid "Why is this important for social sharing?"
 msgstr "ソーシャル共有にとって重要な理由"
+
+#: packages/admin/src/components/SeoPanel.tsx:387
+msgid "Why is this important for the sitemap?"
+msgstr ""
 
 #: packages/admin/src/components/MediaDetailPanel.tsx:545
 msgid "Why is this important?"

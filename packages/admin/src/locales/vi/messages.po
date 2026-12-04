@@ -749,7 +749,7 @@ msgid "{0}: {1}"
 msgstr ""
 
 #. placeholder {0}: draft.description.length
-#: packages/admin/src/components/SeoPanel.tsx:337
+#: packages/admin/src/components/SeoPanel.tsx:340
 msgid "{0}/160 characters"
 msgstr "{0}/160 ký tự"
 
@@ -1564,6 +1564,10 @@ msgstr ""
 msgid "A full-width hero banner with heading, text, and CTA button"
 msgstr "Banner đầu trang tràn viền gồm tiêu đề, mô tả và nút kêu gọi hành động (CTA)"
 
+#: packages/admin/src/components/settings/SeoSettings.tsx:316
+msgid "A Markdown summary of the site for AI tools, served at /llms.txt and at the start of /llms-full.txt. Leave empty to list the pages in the sitemap."
+msgstr ""
+
 #: packages/admin/src/components/settings/transfer/labels.ts:139
 msgid "A media file is larger than this site accepts"
 msgstr "Có tệp hình ảnh/video lớn hơn giới hạn cho phép của trang web này"
@@ -2026,7 +2030,7 @@ msgstr "Thêm mới"
 msgid "Add new folder"
 msgstr "Thêm thư mục mới"
 
-#: packages/admin/src/components/SeoPanel.tsx:363
+#: packages/admin/src/components/SeoPanel.tsx:366
 msgid "Add noindex meta tag"
 msgstr "Thêm thẻ meta noindex"
 
@@ -2212,9 +2216,13 @@ msgstr "Dữ liệu bổ sung cần nhập."
 msgid "Additional details"
 msgstr "Chi tiết bổ sung"
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:276
+#: packages/admin/src/components/settings/SeoSettings.tsx:278
 msgid "Adds rules to robots.txt that ask AI crawlers not to use this site for training. Search engines can still index it."
 msgstr "Thêm quy tắc vào robots.txt để yêu cầu các trình thu thập dữ liệu AI không dùng trang web này để huấn luyện. Công cụ tìm kiếm vẫn có thể lập chỉ mục."
+
+#: packages/admin/src/components/settings/SeoSettings.tsx:294
+msgid "Adds rules to robots.txt that ask crawlers for AI search results and AI assistants, such as ChatGPT and Perplexity, not to fetch this site. Search engines can still index it."
+msgstr ""
 
 #: packages/admin/src/components/WordPressImport.tsx:1557
 msgid "admin"
@@ -2522,9 +2530,9 @@ msgstr "Một loại khoá kỹ thuật số được mã hoá dùng để mở 
 #: packages/admin/src/components/settings/SecuritySettings.tsx:57
 #: packages/admin/src/components/settings/SecuritySettings.tsx:73
 #: packages/admin/src/components/settings/SecuritySettings.tsx:130
-#: packages/admin/src/components/settings/SeoSettings.tsx:86
-#: packages/admin/src/components/settings/SeoSettings.tsx:148
-#: packages/admin/src/components/settings/SeoSettings.tsx:149
+#: packages/admin/src/components/settings/SeoSettings.tsx:88
+#: packages/admin/src/components/settings/SeoSettings.tsx:150
+#: packages/admin/src/components/settings/SeoSettings.tsx:151
 #: packages/admin/src/components/settings/SocialSettings.tsx:67
 #: packages/admin/src/components/settings/SocialSettings.tsx:111
 #: packages/admin/src/components/settings/SocialSettings.tsx:112
@@ -3090,7 +3098,7 @@ msgstr "Trước khi bạn tiếp tục:"
 msgid "Between {min} and {max}"
 msgstr "Từ {min} đến {max}"
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:253
+#: packages/admin/src/components/settings/SeoSettings.tsx:255
 msgid "Bing Verification"
 msgstr "Xác minh Bing"
 
@@ -3161,7 +3169,7 @@ msgstr "Cả hai trường tham chiếu thuộc quan hệ này đều dùng chun
 msgid "Breadcrumb"
 msgstr ""
 
-#: packages/admin/src/components/SeoPanel.tsx:317
+#: packages/admin/src/components/SeoPanel.tsx:320
 msgid "Brief summary shown below the title in search results"
 msgstr "Tóm tắt ngắn hiện dưới tiêu đề trong kết quả tìm kiếm"
 
@@ -3415,8 +3423,8 @@ msgstr "Đang huỷ…"
 msgid "Cannot delete theme sections"
 msgstr "Không thể xoá mẫu của giao diện"
 
-#: packages/admin/src/components/SeoPanel.tsx:347
-#: packages/admin/src/components/SeoPanel.tsx:352
+#: packages/admin/src/components/SeoPanel.tsx:350
+#: packages/admin/src/components/SeoPanel.tsx:355
 msgid "Canonical URL"
 msgstr "URL chuẩn"
 
@@ -3506,7 +3514,7 @@ msgstr ""
 msgid "Change how bylines fill in this detail."
 msgstr "Thay đổi cách tác giả điền chi tiết này."
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:213
+#: packages/admin/src/components/settings/SeoSettings.tsx:215
 msgid "Change Image"
 msgstr "Đổi ảnh"
 
@@ -3626,7 +3634,7 @@ msgstr "Thay đổi trong phiên bản này"
 msgid "Changes were saved, but cached pages may still show old {pluralLower}. Retry the cache refresh."
 msgstr "Các thay đổi đã được lưu, nhưng bộ nhớ đệm có thể vẫn hiển thị {pluralLower} cũ. Hãy thử làm mới lại bộ nhớ đệm."
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:177
+#: packages/admin/src/components/settings/SeoSettings.tsx:179
 msgid "Character between page title and site name (e.g., \"My Post | My Site\")"
 msgstr "Ký tự giữa tiêu đề trang và tên trang web (VD: \"Bài viết của tôi | Trang của tôi\")"
 
@@ -5216,7 +5224,7 @@ msgstr "Tuỳ chỉnh"
 msgid "Custom Fields"
 msgstr "Trường tuỳ chỉnh"
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:269
+#: packages/admin/src/components/settings/SeoSettings.tsx:271
 msgid "Custom robots.txt content. Leave empty to use the default."
 msgstr "Nội dung robots.txt tuỳ chỉnh. Để trống để dùng mặc định."
 
@@ -5326,12 +5334,12 @@ msgstr "Vai trò mặc định"
 msgid "Default role:"
 msgstr "Vai trò mặc định:"
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:191
+#: packages/admin/src/components/settings/SeoSettings.tsx:193
 msgid "Default social image"
 msgstr "Ảnh chia sẻ mặc định"
 
 #: packages/admin/src/components/MediaUsedIn.tsx:46
-#: packages/admin/src/components/settings/SeoSettings.tsx:182
+#: packages/admin/src/components/settings/SeoSettings.tsx:184
 msgid "Default Social Image"
 msgstr "Ảnh chia sẻ mặc định"
 
@@ -5850,8 +5858,13 @@ msgstr "Tắt <0>{0}</0> sẽ khiến họ không thể đăng nhập cho đến
 msgid "Disabling..."
 msgstr "Đang tắt..."
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:274
-#: packages/admin/src/components/settings/SeoSettings.tsx:284
+#: packages/admin/src/components/settings/SeoSettings.tsx:292
+#: packages/admin/src/components/settings/SeoSettings.tsx:302
+msgid "Disallow AI search and assistants"
+msgstr ""
+
+#: packages/admin/src/components/settings/SeoSettings.tsx:276
+#: packages/admin/src/components/settings/SeoSettings.tsx:286
 msgid "Disallow AI training"
 msgstr "Không cho phép huấn luyện AI"
 
@@ -7292,7 +7305,7 @@ msgstr ""
 msgid "Failed to change site role"
 msgstr ""
 
-#: packages/admin/src/lib/api/settings.ts:136
+#: packages/admin/src/lib/api/settings.ts:138
 msgid "Failed to change the domain"
 msgstr "Không thể đổi tên miền"
 
@@ -7313,7 +7326,7 @@ msgstr ""
 msgid "Failed to communicate with plugin"
 msgstr "Không thể giao tiếp với plugin"
 
-#: packages/admin/src/lib/api/content.ts:611
+#: packages/admin/src/lib/api/content.ts:614
 msgid "Failed to compare revisions"
 msgstr "Không thể so sánh các bản sửa đổi"
 
@@ -7335,7 +7348,7 @@ msgid "Failed to create {0}"
 msgstr "Không thể tạo {0}"
 
 #: packages/admin/src/components/settings/GeneralSettings.tsx:226
-#: packages/admin/src/lib/api/settings.ts:113
+#: packages/admin/src/lib/api/settings.ts:115
 msgid "Failed to create a sign-in link"
 msgstr "Không thể tạo liên kết đăng nhập"
 
@@ -7376,7 +7389,7 @@ msgstr "Không thể tạo bản dịch của tác giả"
 msgid "Failed to create collection"
 msgstr "Không thể tạo bộ sưu tập"
 
-#: packages/admin/src/lib/api/content.ts:312
+#: packages/admin/src/lib/api/content.ts:315
 msgid "Failed to create content"
 msgstr "Không thể tạo nội dung"
 
@@ -7474,7 +7487,7 @@ msgstr "Không thể xoá bộ sưu tập"
 msgid "Failed to delete comment"
 msgstr "Không thể xoá bình luận"
 
-#: packages/admin/src/lib/api/content.ts:355
+#: packages/admin/src/lib/api/content.ts:358
 msgid "Failed to delete content"
 msgstr "Không thể xoá nội dung"
 
@@ -7559,7 +7572,7 @@ msgstr "Không thể tắt tìm kiếm"
 msgid "Failed to disable user"
 msgstr "Không thể vô hiệu hoá tài khoản"
 
-#: packages/admin/src/lib/api/content.ts:590
+#: packages/admin/src/lib/api/content.ts:593
 msgid "Failed to discard draft"
 msgstr "Không thể bỏ bản nháp"
 
@@ -7585,7 +7598,7 @@ msgstr "Không thể tải về một tệp của gói"
 msgid "Failed to duplicate"
 msgstr "Không thể nhân bản"
 
-#: packages/admin/src/lib/api/content.ts:426
+#: packages/admin/src/lib/api/content.ts:429
 msgid "Failed to duplicate content"
 msgstr "Không thể nhân bản nội dung"
 
@@ -7593,7 +7606,7 @@ msgstr "Không thể nhân bản nội dung"
 msgid "Failed to edit the comment"
 msgstr ""
 
-#: packages/admin/src/lib/api/settings.ts:123
+#: packages/admin/src/lib/api/settings.ts:125
 msgid "Failed to email users"
 msgstr "Không thể gửi email cho các tài khoản"
 
@@ -7675,12 +7688,12 @@ msgstr "Không thể tải số lượng bình luận"
 msgid "Failed to fetch comments"
 msgstr "Không thể tải các bình luận"
 
-#: packages/admin/src/lib/api/content.ts:242
-#: packages/admin/src/lib/api/content.ts:283
+#: packages/admin/src/lib/api/content.ts:245
+#: packages/admin/src/lib/api/content.ts:286
 msgid "Failed to fetch content"
 msgstr "Không thể tải nội dung"
 
-#: packages/admin/src/lib/api/content.ts:264
+#: packages/admin/src/lib/api/content.ts:267
 msgid "Failed to fetch content authors"
 msgstr "Không thể tải danh sách tác giả của nội dung"
 
@@ -7786,16 +7799,16 @@ msgstr "Không thể tải quan hệ"
 msgid "Failed to fetch relations"
 msgstr "Không thể tải các quan hệ"
 
-#: packages/admin/src/lib/api/content.ts:698
-#: packages/admin/src/lib/api/content.ts:703
+#: packages/admin/src/lib/api/content.ts:701
+#: packages/admin/src/lib/api/content.ts:706
 msgid "Failed to fetch revision"
 msgstr "Không thể tải bản sửa đổi"
 
-#: packages/admin/src/lib/api/content.ts:683
+#: packages/admin/src/lib/api/content.ts:686
 msgid "Failed to fetch revision editors"
 msgstr ""
 
-#: packages/admin/src/lib/api/content.ts:663
+#: packages/admin/src/lib/api/content.ts:666
 msgid "Failed to fetch revisions"
 msgstr "Không thể tải các bản sửa đổi"
 
@@ -7807,7 +7820,7 @@ msgstr "Không thể tải mẫu"
 msgid "Failed to fetch sections"
 msgstr "Không thể tải các mẫu"
 
-#: packages/admin/src/lib/api/settings.ts:77
+#: packages/admin/src/lib/api/settings.ts:79
 msgid "Failed to fetch settings"
 msgstr "Không thể tải cài đặt"
 
@@ -7828,7 +7841,7 @@ msgstr "Không thể tải các bản dịch của mục này"
 msgid "Failed to fetch terms"
 msgstr "Không thể lấy các thuật ngữ"
 
-#: packages/admin/src/lib/api/settings.ts:105
+#: packages/admin/src/lib/api/settings.ts:107
 msgid "Failed to fetch the site domain"
 msgstr "Không thể tải tên miền của trang web"
 
@@ -7836,11 +7849,11 @@ msgstr "Không thể tải tên miền của trang web"
 msgid "Failed to fetch theme"
 msgstr "Không thể tải giao diện"
 
-#: packages/admin/src/lib/api/content.ts:113
+#: packages/admin/src/lib/api/content.ts:115
 msgid "Failed to fetch translations"
 msgstr "Không thể tải các bản dịch"
 
-#: packages/admin/src/lib/api/content.ts:381
+#: packages/admin/src/lib/api/content.ts:384
 msgid "Failed to fetch trashed content"
 msgstr "Không thể tải nội dung trong thùng rác"
 
@@ -8131,7 +8144,7 @@ msgstr ""
 msgid "Failed to perform bulk action"
 msgstr "Không thể thực hiện thao tác hàng loạt"
 
-#: packages/admin/src/lib/api/content.ts:403
+#: packages/admin/src/lib/api/content.ts:406
 msgid "Failed to permanently delete content"
 msgstr "Không thể xoá vĩnh viễn nội dung"
 
@@ -8150,7 +8163,7 @@ msgstr "Không thể kiểm tra URL"
 msgid "Failed to publish"
 msgstr "Không thể xuất bản"
 
-#: packages/admin/src/lib/api/content.ts:546
+#: packages/admin/src/lib/api/content.ts:549
 msgid "Failed to publish content"
 msgstr "Không thể xuất bản nội dung"
 
@@ -8238,12 +8251,12 @@ msgstr ""
 msgid "Failed to restore"
 msgstr "Không thể khôi phục"
 
-#: packages/admin/src/lib/api/content.ts:392
+#: packages/admin/src/lib/api/content.ts:395
 msgid "Failed to restore content"
 msgstr "Không thể khôi phục nội dung"
 
-#: packages/admin/src/lib/api/content.ts:727
-#: packages/admin/src/lib/api/content.ts:732
+#: packages/admin/src/lib/api/content.ts:730
+#: packages/admin/src/lib/api/content.ts:735
 msgid "Failed to restore revision"
 msgstr "Không thể khôi phục bản sửa đổi"
 
@@ -8289,7 +8302,7 @@ msgstr "Không thể lưu cài đặt email"
 #: packages/admin/src/components/PluginSettings.tsx:75
 #: packages/admin/src/components/settings/GeneralSettings.tsx:101
 #: packages/admin/src/components/settings/GeneralSettings.tsx:213
-#: packages/admin/src/components/settings/SeoSettings.tsx:85
+#: packages/admin/src/components/settings/SeoSettings.tsx:87
 #: packages/admin/src/components/settings/SocialSettings.tsx:66
 msgid "Failed to save settings"
 msgstr "Không thể lưu cài đặt"
@@ -8307,7 +8320,7 @@ msgstr ""
 msgid "Failed to scan storage"
 msgstr ""
 
-#: packages/admin/src/lib/api/content.ts:450
+#: packages/admin/src/lib/api/content.ts:453
 msgid "Failed to schedule content"
 msgstr "Không thể đặt lịch cho nội dung"
 
@@ -8377,7 +8390,7 @@ msgstr "Không thể gỡ cài đặt plugin"
 msgid "Failed to unpublish"
 msgstr "Không thể huỷ xuất bản"
 
-#: packages/admin/src/lib/api/content.ts:569
+#: packages/admin/src/lib/api/content.ts:572
 msgid "Failed to unpublish content"
 msgstr "Không thể huỷ xuất bản nội dung"
 
@@ -8386,7 +8399,7 @@ msgstr "Không thể huỷ xuất bản nội dung"
 msgid "Failed to unschedule"
 msgstr "Không thể huỷ đặt lịch"
 
-#: packages/admin/src/lib/api/content.ts:471
+#: packages/admin/src/lib/api/content.ts:474
 msgid "Failed to unschedule content"
 msgstr "Không thể huỷ đặt lịch cho nội dung"
 
@@ -8431,7 +8444,7 @@ msgstr ""
 msgid "Failed to update comment status"
 msgstr "Không thể cập nhật trạng thái bình luận"
 
-#: packages/admin/src/lib/api/content.ts:336
+#: packages/admin/src/lib/api/content.ts:339
 msgid "Failed to update content"
 msgstr "Không thể cập nhật nội dung"
 
@@ -8481,7 +8494,7 @@ msgstr "Không thể cập nhật quan hệ"
 msgid "Failed to update section"
 msgstr "Không thể cập nhật mẫu"
 
-#: packages/admin/src/lib/api/settings.ts:90
+#: packages/admin/src/lib/api/settings.ts:92
 msgid "Failed to update settings"
 msgstr "Không thể cập nhật cài đặt"
 
@@ -8996,7 +9009,7 @@ msgstr "Thời điểm xuất bản"
 msgid "Goes live {countdown}"
 msgstr "Xuất bản {countdown}"
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:244
+#: packages/admin/src/components/settings/SeoSettings.tsx:246
 msgid "Google Verification"
 msgstr "Xác minh Google"
 
@@ -9164,8 +9177,8 @@ msgstr ""
 msgid "Hide from navigation"
 msgstr "Ẩn khỏi điều hướng"
 
-#: packages/admin/src/components/SeoPanel.tsx:366
 #: packages/admin/src/components/SeoPanel.tsx:369
+#: packages/admin/src/components/SeoPanel.tsx:372
 msgid "Hide from search engines"
 msgstr "Ẩn khỏi công cụ tìm kiếm"
 
@@ -9652,6 +9665,11 @@ msgstr "Phiên bản không hoạt động"
 #: packages/admin/src/components/settings/transfer/ExportSection.tsx:116
 msgid "Include comments"
 msgstr "Kèm bình luận"
+
+#: packages/admin/src/components/SeoPanel.tsx:389
+#: packages/admin/src/components/SeoPanel.tsx:392
+msgid "Include in sitemap"
+msgstr ""
 
 #: packages/admin/src/components/BylineFilter.tsx:187
 #: packages/admin/src/components/BylineFilter.tsx:193
@@ -10406,6 +10424,10 @@ msgstr "Danh sách"
 msgid "List each option only once."
 msgstr "Mỗi lựa chọn chỉ liệt kê một lần."
 
+#: packages/admin/src/components/SeoPanel.tsx:385
+msgid "List this page in the sitemap, which search engines and feeds read to find pages"
+msgstr ""
+
 #: packages/admin/src/components/MediaLibrary.tsx:974
 #: packages/admin/src/components/MediaPickerModal.tsx:1348
 msgid "List view"
@@ -10434,6 +10456,11 @@ msgstr "Phiên bản live"
 #: packages/admin/src/components/ContentSettingsPanel.tsx:774
 msgid "Live View"
 msgstr "Xem bản live"
+
+#: packages/admin/src/components/settings/SeoSettings.tsx:308
+#: packages/admin/src/components/settings/SeoSettings.tsx:312
+msgid "llms.txt"
+msgstr ""
 
 #: packages/admin/src/components/ContentPickerModal.tsx:378
 #: packages/admin/src/components/MarketplaceBrowse.tsx:200
@@ -10583,7 +10610,7 @@ msgstr "Đang tải mẫu..."
 
 #: packages/admin/src/components/PluginSettings.tsx:121
 #: packages/admin/src/components/settings/GeneralSettings.tsx:322
-#: packages/admin/src/components/settings/SeoSettings.tsx:137
+#: packages/admin/src/components/settings/SeoSettings.tsx:139
 #: packages/admin/src/components/settings/SocialSettings.tsx:100
 #: packages/admin/src/components/settings/UploadSettings.tsx:124
 msgid "Loading settings..."
@@ -11114,17 +11141,17 @@ msgstr "Gộp các ô đã chọn"
 msgid "Message"
 msgstr ""
 
-#: packages/admin/src/components/SeoPanel.tsx:321
-#: packages/admin/src/components/SeoPanel.tsx:325
+#: packages/admin/src/components/SeoPanel.tsx:324
+#: packages/admin/src/components/SeoPanel.tsx:328
 #: packages/admin/src/lib/content-editor-draft.ts:124
 msgid "Meta Description"
 msgstr "Mô tả cho công cụ tìm kiếm"
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:256
+#: packages/admin/src/components/settings/SeoSettings.tsx:258
 msgid "Meta tag content for Bing Webmaster Tools verification"
 msgstr "Nội dung thẻ meta để xác minh Bing Webmaster Tools"
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:247
+#: packages/admin/src/components/settings/SeoSettings.tsx:249
 msgid "Meta tag content for Google Search Console verification"
 msgstr "Nội dung thẻ meta để xác minh Google Search Console"
 
@@ -12692,7 +12719,7 @@ msgstr "Quá hạn"
 msgid "Overdue · {lateness}"
 msgstr "Quá hạn · {lateness}"
 
-#: packages/admin/src/components/SeoPanel.tsx:295
+#: packages/admin/src/components/SeoPanel.tsx:298
 msgid "Overrides the page title in search engine results"
 msgstr "Thay tiêu đề trang trong kết quả của công cụ tìm kiếm"
 
@@ -12741,6 +12768,10 @@ msgstr "Số mục mỗi trang"
 #: packages/admin/src/components/WordPressImport.tsx:1401
 msgid "Pages"
 msgstr "Trang"
+
+#: packages/admin/src/components/SeoPanel.tsx:384
+msgid "Pages hidden from search engines are never listed in the sitemap"
+msgstr ""
 
 #: packages/admin/src/components/editor/blockTypes.ts:80
 #: packages/admin/src/components/PortableTextEditor.tsx:538
@@ -13213,7 +13244,7 @@ msgstr "Trỏ tên miền về trang web này. Trên Cloudflare, mở Worker c�
 msgid "Point-in-Time Restore"
 msgstr "Khôi phục theo thời điểm"
 
-#: packages/admin/src/components/SeoPanel.tsx:343
+#: packages/admin/src/components/SeoPanel.tsx:346
 msgid "Points search engines to the original version of this page, if it's duplicated from another URL"
 msgstr "Trỏ công cụ tìm kiếm tới phiên bản gốc của trang này, nếu trang được sao chép từ URL khác"
 
@@ -13895,7 +13926,7 @@ msgstr "Xoá"
 #: packages/admin/src/components/settings/LandingPageSetting.tsx:97
 #: packages/admin/src/components/settings/PasskeyItem.tsx:160
 #: packages/admin/src/components/settings/PasskeyItem.tsx:182
-#: packages/admin/src/components/settings/SeoSettings.tsx:222
+#: packages/admin/src/components/settings/SeoSettings.tsx:224
 msgid "Remove"
 msgstr "Xoá"
 
@@ -14642,8 +14673,8 @@ msgstr "Xem xét bản cập nhật đã xác minh"
 msgid "Reviewing…"
 msgstr "Đang xem lại…"
 
-#: packages/admin/src/lib/api/content.ts:696
-#: packages/admin/src/lib/api/content.ts:725
+#: packages/admin/src/lib/api/content.ts:699
+#: packages/admin/src/lib/api/content.ts:728
 msgid "Revision not found: {revisionId}"
 msgstr "Không tìm thấy bản sửa đổi: {revisionId}"
 
@@ -14699,8 +14730,8 @@ msgstr "Phải"
 msgid "Risk score: {0}/100"
 msgstr "Điểm rủi ro: {0}/100"
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:261
-#: packages/admin/src/components/settings/SeoSettings.tsx:265
+#: packages/admin/src/components/settings/SeoSettings.tsx:263
+#: packages/admin/src/components/settings/SeoSettings.tsx:267
 msgid "robots.txt"
 msgstr "robots.txt"
 
@@ -15204,16 +15235,16 @@ msgstr "Tìm bình luận..."
 msgid "Search content..."
 msgstr "Tìm nội dung..."
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:170
+#: packages/admin/src/components/settings/SeoSettings.tsx:172
 msgid "Search Engine Optimization"
 msgstr "Tối ưu hoá công cụ tìm kiếm"
 
 #: packages/admin/src/components/Settings.tsx:76
-#: packages/admin/src/components/settings/SeoSettings.tsx:127
+#: packages/admin/src/components/settings/SeoSettings.tsx:129
 msgid "Search engine optimization and verification"
 msgstr "Tối ưu hoá công cụ tìm kiếm và xác minh"
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:240
+#: packages/admin/src/components/settings/SeoSettings.tsx:242
 msgid "Search Engine Verification"
 msgstr "Xác minh công cụ tìm kiếm"
 
@@ -15530,7 +15561,7 @@ msgstr "Chọn nội dung"
 msgid "Select dark mode variant for {label}"
 msgstr "Chọn biến thể chế độ tối cho {label}"
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:307
+#: packages/admin/src/components/settings/SeoSettings.tsx:338
 msgid "Select default social image"
 msgstr "Chọn ảnh mạng xã hội mặc định"
 
@@ -15560,7 +15591,7 @@ msgstr "Chọn ảnh cho thư viện ảnh"
 msgid "Select image"
 msgstr "Chọn ảnh"
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:233
+#: packages/admin/src/components/settings/SeoSettings.tsx:235
 msgid "Select Image"
 msgstr "Chọn ảnh"
 
@@ -15747,17 +15778,17 @@ msgstr "SEO"
 msgid "SEO settings"
 msgstr "Cài đặt SEO"
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:126
+#: packages/admin/src/components/settings/SeoSettings.tsx:128
 #: packages/admin/src/router.tsx:3502
 msgid "SEO Settings"
 msgstr "Cài đặt SEO"
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:81
+#: packages/admin/src/components/settings/SeoSettings.tsx:83
 msgid "SEO settings saved"
 msgstr "Đã lưu cài đặt SEO"
 
-#: packages/admin/src/components/SeoPanel.tsx:299
-#: packages/admin/src/components/SeoPanel.tsx:304
+#: packages/admin/src/components/SeoPanel.tsx:302
+#: packages/admin/src/components/SeoPanel.tsx:307
 #: packages/admin/src/lib/content-editor-draft.ts:120
 msgid "SEO Title"
 msgstr "Tiêu đề SEO"
@@ -17347,7 +17378,7 @@ msgstr "Không thể xác minh danh tính nhà phát hành."
 msgid "The range has more entries than the calendar can show."
 msgstr "Khoảng thời gian này có quá nhiều mục để hiển thị trên lịch."
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:202
+#: packages/admin/src/components/settings/SeoSettings.tsx:204
 msgid "The referenced image is no longer available. Pick a new one or remove the reference."
 msgstr "Ảnh được tham chiếu không còn khả dụng. Hãy chọn ảnh mới hoặc xoá tham chiếu."
 
@@ -18159,7 +18190,7 @@ msgstr "Tiêu đề"
 msgid "Title (Tooltip)"
 msgstr "Tiêu đề (chú giải)"
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:173
+#: packages/admin/src/components/settings/SeoSettings.tsx:175
 msgid "Title Separator"
 msgstr "Dấu phân tách tiêu đề"
 
@@ -19116,7 +19147,7 @@ msgstr "Dùng xác thực sinh trắc học, khoá bảo mật hoặc mã PIN c�
 msgid "Use your registered passkey to sign in securely."
 msgstr "Dùng khoá truy cập đã đăng ký để đăng nhập an toàn."
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:183
+#: packages/admin/src/components/settings/SeoSettings.tsx:185
 msgid "Used as the fallback Open Graph image when a page has none. Recommended size: 1200×630."
 msgstr "Được sử dụng làm ảnh Open Graph mặc định khi bài viết hoặc trang chưa có ảnh đại diện. Kích thước khuyến nghị: 1200×630."
 
@@ -19613,25 +19644,29 @@ msgstr "Vì sao không thể đổi?"
 msgid "Why English is used"
 msgstr "Vì sao dùng tiếng Anh"
 
-#: packages/admin/src/components/SeoPanel.tsx:344
+#: packages/admin/src/components/SeoPanel.tsx:347
 msgid "Why is this important for duplicate pages?"
 msgstr "Vì sao điều này quan trọng với các trang trùng lặp?"
 
-#: packages/admin/src/components/SeoPanel.tsx:318
+#: packages/admin/src/components/SeoPanel.tsx:321
 msgid "Why is this important for search result summaries?"
 msgstr "Vì sao điều này quan trọng với phần tóm tắt trong kết quả tìm kiếm?"
 
-#: packages/admin/src/components/SeoPanel.tsx:296
+#: packages/admin/src/components/SeoPanel.tsx:299
 msgid "Why is this important for search result titles?"
 msgstr "Vì sao điều này quan trọng với tiêu đề trong kết quả tìm kiếm?"
 
-#: packages/admin/src/components/SeoPanel.tsx:364
+#: packages/admin/src/components/SeoPanel.tsx:367
 msgid "Why is this important for search visibility?"
 msgstr "Vì sao điều này quan trọng với khả năng hiển thị trên công cụ tìm kiếm?"
 
 #: packages/admin/src/components/SeoImageField.tsx:137
 msgid "Why is this important for social sharing?"
 msgstr "Vì sao điều này quan trọng khi chia sẻ lên mạng xã hội?"
+
+#: packages/admin/src/components/SeoPanel.tsx:387
+msgid "Why is this important for the sitemap?"
+msgstr ""
 
 #: packages/admin/src/components/MediaDetailPanel.tsx:545
 msgid "Why is this important?"
