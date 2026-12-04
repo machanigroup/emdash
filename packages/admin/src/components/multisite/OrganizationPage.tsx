@@ -134,7 +134,7 @@ function useOpenSite() {
 }
 
 export function OrganizationPage({ orgId }: { orgId: string }) {
-	const { t, i18n } = useLingui();
+	const { t } = useLingui();
 	const state = useListUrlState();
 	const queryKey = useOrgQueryKey(orgId);
 	const {
@@ -184,24 +184,34 @@ export function OrganizationPage({ orgId }: { orgId: string }) {
 				) : undefined
 			}
 		>
-			<Tabs
-				variant="underline"
-				className="mb-4"
-				value={tab}
-				onValueChange={(value) =>
-					state.set(
-						{ tab: value === "sites" ? null : String(value), q: null, page: null },
-						{ push: true },
-					)
-				}
-				tabs={[
-					{ value: "sites", label: t`Sites (${i18n.number(org.sites.length)})` },
-					{ value: "members", label: t`Members (${i18n.number(org.members.length)})` },
-					...(showInvites
-						? [{ value: "invites", label: t`Invitations (${i18n.number(org.invites.length)})` }]
-						: []),
-				]}
-			/>
+			<div className="@container">
+				<Tabs
+					variant="underline"
+					className="mb-4"
+					value={tab}
+					onValueChange={(value) =>
+						state.set(
+							{ tab: value === "sites" ? null : String(value), q: null, page: null },
+							{ push: true },
+						)
+					}
+					tabs={[
+						{ value: "sites", label: <TabLabel name={t`Sites`} count={org.sites.length} /> },
+						{
+							value: "members",
+							label: <TabLabel name={t`Members`} count={org.members.length} />,
+						},
+						...(showInvites
+							? [
+									{
+										value: "invites",
+										label: <TabLabel name={t`Invitations`} count={org.invites.length} />,
+									},
+								]
+							: []),
+					]}
+				/>
+			</div>
 			{tab === "members" ? (
 				<MembersSection org={org} state={state} />
 			) : tab === "invites" ? (
@@ -285,6 +295,20 @@ function RenameDialog({
 function matches(query: string, ...values: Array<string | null | undefined>) {
 	const needle = query.trim().toLowerCase();
 	return !needle || values.some((value) => value?.toLowerCase().includes(needle));
+}
+
+/**
+ * A tab's name and its count. Where the tabs have less than 24rem (a phone), the count is only
+ * read out, so the three tabs fit without scrolling sideways.
+ */
+function TabLabel({ name, count }: { name: string; count: number }) {
+	const { i18n } = useLingui();
+	return (
+		<>
+			{name}
+			<span className="@max-sm:sr-only"> ({i18n.number(count)})</span>
+		</>
+	);
 }
 
 /** Search and the section's main action, above a tab's table. */
