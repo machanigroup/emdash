@@ -131,8 +131,8 @@ export function OrganizationsPage() {
 			<SettingsSection title={t`Your organizations`}>
 				{data.items.length > 0 ? (
 					data.items.map((org) => (
-						<SettingRow key={org.id}>
-							<div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+						<SettingRow key={org.id} className="@container">
+							<div className="flex flex-col gap-2 @md:flex-row @md:items-center @md:justify-between">
 								<div className="min-w-0">
 									<Link
 										to="/organizations/$orgId"

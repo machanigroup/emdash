@@ -11,7 +11,7 @@ import * as React from "react";
 
 import { fetchSiteHealth, type SiteHealth } from "../../lib/api/multisite-ops.js";
 import { formatDate, formatRelativeTime } from "../../lib/utils.js";
-import { DataTable } from "../DataTable.js";
+import { DataTable, secondaryColumn, tertiaryColumn } from "../DataTable.js";
 import { getMutationError } from "../DialogError.js";
 
 /** Problems worth flagging on a site's row; empty when the site looks healthy. */
@@ -65,7 +65,7 @@ function PublishCell({ site }: { site: SiteHealth }) {
 	const httpStatus = webhook?.httpStatus;
 	return (
 		<>
-			<span className="block text-sm leading-5">
+			<span className="block text-sm leading-5 whitespace-nowrap">
 				{site.lastPublish ? <When at={site.lastPublish.at} /> : t`Nothing published`}
 			</span>
 			{webhook ? (
@@ -89,7 +89,7 @@ function BackupCell({ site }: { site: SiteHealth }) {
 	return (
 		<>
 			{site.backup.lastAt ? (
-				<span className="block text-sm leading-5">
+				<span className="block text-sm leading-5 whitespace-nowrap">
 					<When at={site.backup.lastAt} />
 				</span>
 			) : (
@@ -106,7 +106,7 @@ function MediaCell({ site }: { site: SiteHealth }) {
 	const { count, unregisteredFiles, scanComplete } = site.media;
 	return (
 		<>
-			<span className="block text-sm leading-5 tabular-nums">
+			<span className="block text-sm leading-5 whitespace-nowrap tabular-nums">
 				{plural(count, { one: "# file", other: "# files" })}
 			</span>
 			{unregisteredFiles === null ? (
@@ -138,7 +138,7 @@ function ScheduledCell({ site }: { site: SiteHealth }) {
 	if (!scheduled) return <Muted>{t`Unknown`}</Muted>;
 	return (
 		<div className="flex flex-col items-start gap-1">
-			<span className="text-sm leading-5 tabular-nums">
+			<span className="text-sm leading-5 whitespace-nowrap tabular-nums">
 				{plural(scheduled.upcoming, { one: "# upcoming", other: "# upcoming" })}
 			</span>
 			{scheduled.overdue > 0 && (
@@ -169,6 +169,24 @@ function ScheduledCell({ site }: { site: SiteHealth }) {
 	);
 }
 
+/** One check under a site's name, for when the table is too narrow for its column. */
+function Detail({
+	label,
+	className,
+	children,
+}: {
+	label: string;
+	className?: string;
+	children: React.ReactNode;
+}) {
+	return (
+		<div className={`grid min-w-0 content-start gap-0.5 [&_*]:max-w-full [&_*]:whitespace-normal ${className ?? ""}`}>
+			<dt className="text-xs leading-5 text-kumo-subtle">{label}</dt>
+			<dd className="flex min-w-0 flex-col items-start gap-1">{children}</dd>
+		</div>
+	);
+}
+
 export function SiteHealthTable({ items }: { items: SiteHealth[] }) {
 	const { t } = useLingui();
 	return (
@@ -176,33 +194,64 @@ export function SiteHealthTable({ items }: { items: SiteHealth[] }) {
 			<thead>
 				<tr>
 					<th scope="col">{t`Site`}</th>
-					<th scope="col">{t`Database`}</th>
-					<th scope="col">{t`Last publish`}</th>
-					<th scope="col">{t`Last backup`}</th>
-					<th scope="col">{t`Media`}</th>
-					<th scope="col">{t`Scheduled`}</th>
+					<th scope="col" {...secondaryColumn}>
+						{t`Database`}
+					</th>
+					<th scope="col" {...tertiaryColumn}>
+						{t`Last publish`}
+					</th>
+					<th scope="col" {...tertiaryColumn}>
+						{t`Last backup`}
+					</th>
+					<th scope="col" {...tertiaryColumn}>
+						{t`Media`}
+					</th>
+					<th scope="col" {...tertiaryColumn}>
+						{t`Scheduled`}
+					</th>
 				</tr>
 			</thead>
 			<tbody>
 				{items.map((site) => (
 					<tr key={site.siteId}>
-						<th scope="row" className="text-start font-normal">
-							<span className="block text-sm font-medium leading-5">{site.siteName}</span>
-							<Muted>{site.orgName}</Muted>
-						</th>
-						<td>
+						<td className="min-w-48">
+							<span className="block text-sm font-medium leading-5 wrap-anywhere">
+								{site.siteName}
+							</span>
+							<span className="block text-xs leading-5 text-kumo-subtle wrap-anywhere">
+								{site.orgName}
+							</span>
+							<dl className="mt-3 grid gap-x-6 gap-y-3 @md:grid-cols-2 @2xl:hidden">
+								<Detail label={t`Database`} className="@md:hidden">
+									<DatabaseCell site={site} />
+								</Detail>
+								<Detail label={t`Last publish`}>
+									<PublishCell site={site} />
+								</Detail>
+								<Detail label={t`Last backup`}>
+									<BackupCell site={site} />
+								</Detail>
+								<Detail label={t`Media`}>
+									<MediaCell site={site} />
+								</Detail>
+								<Detail label={t`Scheduled`}>
+									<ScheduledCell site={site} />
+								</Detail>
+							</dl>
+						</td>
+						<td className="[&_*]:whitespace-normal" {...secondaryColumn}>
 							<DatabaseCell site={site} />
 						</td>
-						<td>
+						<td className="[&_*]:whitespace-normal" {...tertiaryColumn}>
 							<PublishCell site={site} />
 						</td>
-						<td>
+						<td className="[&_*]:whitespace-normal" {...tertiaryColumn}>
 							<BackupCell site={site} />
 						</td>
-						<td>
+						<td className="[&_*]:whitespace-normal" {...tertiaryColumn}>
 							<MediaCell site={site} />
 						</td>
-						<td>
+						<td className="[&_*]:whitespace-normal" {...tertiaryColumn}>
 							<ScheduledCell site={site} />
 						</td>
 					</tr>

@@ -81,21 +81,23 @@ describe("SiteHealthPage", () => {
 		expect(rows.elements()).toHaveLength(4);
 	});
 
+	// Each check also sits, hidden at this width, under the site's name for narrow tables, so the
+	// visible one is the last match.
 	it("flags a failed webhook, missing backups, unregistered files and a missed schedule", async () => {
 		const screen = await render(<SiteHealthPage />);
 		const row = screen.getByRole("row", { name: /Svasa Life/ });
-		await expect.element(row.getByText("Webhook failed (HTTP 502)")).toBeVisible();
-		await expect.element(row.getByText("No backups")).toBeVisible();
-		await expect.element(row.getByText("3 unregistered files")).toBeVisible();
-		await expect.element(row.getByText("1 not published on time")).toBeVisible();
+		await expect.element(row.getByText("Webhook failed (HTTP 502)").last()).toBeVisible();
+		await expect.element(row.getByText("No backups").last()).toBeVisible();
+		await expect.element(row.getByText("3 unregistered files").last()).toBeVisible();
+		await expect.element(row.getByText("1 not published on time").last()).toBeVisible();
 	});
 
 	it("reports a site whose database can't be reached", async () => {
 		const screen = await render(<SiteHealthPage />);
 		const row = screen.getByRole("row", { name: /Azara Beach/ });
-		await expect.element(row.getByText("Unreachable")).toBeVisible();
+		await expect.element(row.getByText("Unreachable").last()).toBeVisible();
 		const healthyRow = screen.getByRole("row", { name: /Machani Group/ });
-		await expect.element(healthyRow.getByText("Reachable")).toBeVisible();
-		await expect.element(healthyRow.getByText("Webhook delivered")).toBeVisible();
+		await expect.element(healthyRow.getByText("Reachable").last()).toBeVisible();
+		await expect.element(healthyRow.getByText("Webhook delivered").last()).toBeVisible();
 	});
 });

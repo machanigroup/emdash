@@ -252,18 +252,18 @@ export function HostnamesField({
 	};
 
 	return (
-		<div className="grid gap-2">
+		<div className="grid grid-cols-1 gap-2">
 			<label htmlFor={inputId} className="text-sm font-medium">
 				{t`Hostnames`}
 			</label>
 			{value.length > 0 ? (
-				<ul className="grid divide-y divide-kumo-line rounded-lg border border-kumo-line">
+				<ul className="grid grid-cols-1 divide-y divide-kumo-line rounded-lg border border-kumo-line">
 					{value.map((hostname, index) => {
 						const conflict = conflicts.find((candidate) => candidate.hostname === hostname);
 						return (
 							<li key={hostname} className="flex items-center gap-2 px-3 py-2">
 								<div className="flex min-w-0 flex-1 flex-wrap items-center gap-2">
-									<bdi dir="ltr" className="truncate text-sm">
+									<bdi dir="ltr" className="block min-w-0 max-w-full truncate text-sm">
 										{hostname}
 									</bdi>
 									{index === 0 && <Badge variant="primary">{t`Primary`}</Badge>}
