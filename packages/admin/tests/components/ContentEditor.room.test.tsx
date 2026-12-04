@@ -1493,6 +1493,8 @@ describe("ContentEditor's editor-draft plugins in a room", () => {
 				const body = JSON.parse(typeof init?.body === "string" ? init.body : "{}") as {
 					draft: Record<string, unknown>;
 				};
+				// Other requests the editor makes, such as its review status, aren't the plugin's.
+				if (!body.draft) return Response.json({ error: { code: "NOT_FOUND" } }, { status: 404 });
 				requests.push(body);
 				await answered;
 				const { draft } = body;

@@ -71,6 +71,7 @@ import { RegistryBrowse } from "./components/RegistryBrowse";
 import { RegistryPluginDetail } from "./components/RegistryPluginDetail";
 import { RelationList } from "./components/RelationList";
 import { RequireAdmin } from "./components/RequireAdmin.js";
+import { ReviewQueue } from "./components/review/ReviewQueue";
 import { RevisionRollbackDialog } from "./components/revisions/RevisionRollbackDialog.js";
 import { SandboxedPluginPage } from "./components/SandboxedPluginPage";
 import { SectionEditor } from "./components/SectionEditor";
@@ -82,6 +83,7 @@ import { BackupSettings } from "./components/settings/BackupSettings";
 import { EmailSettings } from "./components/settings/EmailSettings";
 import { GeneralSettings } from "./components/settings/GeneralSettings";
 import { MediaUsageSettings } from "./components/settings/MediaUsageSettings";
+import { ReviewSettings } from "./components/settings/ReviewSettings";
 import { SecuritySettings } from "./components/settings/SecuritySettings";
 import { SeoSettings } from "./components/settings/SeoSettings";
 import { SidebarsSettings } from "./components/settings/SidebarsSettings";
@@ -626,6 +628,13 @@ const calendarRoute = createRoute({
 	component: CalendarPage,
 	staticData: { fullBleed: true, pageTitle: msg`Calendar` },
 	validateSearch: parseCalendarSearch,
+});
+
+const reviewQueueRoute = createRoute({
+	getParentRoute: () => adminLayoutRoute,
+	path: "/reviews",
+	component: ReviewQueue,
+	staticData: { pageTitle: msg`Needs my review` },
 });
 
 // Content list route
@@ -3346,6 +3355,20 @@ const uploadSettingsRoute = createRoute({
 	},
 });
 
+const reviewSettingsRoute = createRoute({
+	getParentRoute: () => adminLayoutRoute,
+	path: "/settings/review",
+	component: () => (
+		<RequireAdmin>
+			<ReviewSettings />
+		</RequireAdmin>
+	),
+	staticData: {
+		pageTitle: msg`Reviews`,
+		breadcrumb: { parent: "/settings", label: msg`Reviews` },
+	},
+});
+
 // Security settings route
 const securitySettingsRoute = createRoute({
 	getParentRoute: () => adminLayoutRoute,
@@ -4251,6 +4274,7 @@ const notFoundRoute = createRoute({
 const adminRoutes = adminLayoutRoute.addChildren([
 	dashboardRoute,
 	calendarRoute,
+	reviewQueueRoute,
 	contentListRoute,
 	contentNewRoute,
 	contentEditRoute,
@@ -4287,6 +4311,7 @@ const adminRoutes = adminLayoutRoute.addChildren([
 	settingsRoute,
 	mediaUsageSettingsRoute,
 	uploadSettingsRoute,
+	reviewSettingsRoute,
 	generalSettingsRoute,
 	socialSettingsRoute,
 	seoSettingsRoute,

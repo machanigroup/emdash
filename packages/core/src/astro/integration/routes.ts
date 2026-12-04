@@ -234,6 +234,31 @@ export function injectCoreRoutes(
 	});
 
 	injectRoute({
+		pattern: "/_emdash/api/content/[collection]/[id]/review",
+		entrypoint: resolveRoute("api/content/[collection]/[id]/review/index.ts"),
+	});
+
+	injectRoute({
+		pattern: "/_emdash/api/content/[collection]/[id]/review/submit",
+		entrypoint: resolveRoute("api/content/[collection]/[id]/review/submit.ts"),
+	});
+
+	injectRoute({
+		pattern: "/_emdash/api/content/[collection]/[id]/review/approve",
+		entrypoint: resolveRoute("api/content/[collection]/[id]/review/approve.ts"),
+	});
+
+	injectRoute({
+		pattern: "/_emdash/api/content/[collection]/[id]/review/request-changes",
+		entrypoint: resolveRoute("api/content/[collection]/[id]/review/request-changes.ts"),
+	});
+
+	injectRoute({
+		pattern: "/_emdash/api/reviews",
+		entrypoint: resolveRoute("api/reviews.ts"),
+	});
+
+	injectRoute({
 		pattern: "/_emdash/api/content/[collection]/[id]/threads",
 		entrypoint: resolveRoute("api/content/[collection]/[id]/threads/index.ts"),
 	});
@@ -546,6 +571,11 @@ export function injectCoreRoutes(
 	injectRoute({
 		pattern: "/_emdash/api/settings/email",
 		entrypoint: resolveRoute("api/settings/email.ts"),
+	});
+
+	injectRoute({
+		pattern: "/_emdash/api/settings/review",
+		entrypoint: resolveRoute("api/settings/review.ts"),
 	});
 
 	injectRoute({
