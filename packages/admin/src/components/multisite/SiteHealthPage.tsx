@@ -10,25 +10,12 @@ import { useQuery } from "@tanstack/react-query";
 import * as React from "react";
 
 import { fetchSiteHealth, type SiteHealth } from "../../lib/api/multisite-ops.js";
+import { siteHealthProblems } from "../../lib/site-health.js";
 import { formatDate, formatRelativeTime } from "../../lib/utils.js";
 import { DataTable, secondaryColumn, tertiaryColumn } from "../DataTable.js";
 import { getMutationError } from "../DialogError.js";
 
-/** Problems worth flagging on a site's row; empty when the site looks healthy. */
-export function siteHealthProblems(
-	site: SiteHealth,
-): Array<"database" | "webhook" | "backup" | "media" | "scheduled"> {
-	if (site.status !== "active") return [];
-	if (!site.database.reachable) return ["database"];
-	const problems: Array<"database" | "webhook" | "backup" | "media" | "scheduled"> = [];
-	if (site.lastWebhook?.status === "failed") problems.push("webhook");
-	if (site.backup && !site.backup.lastAt) problems.push("backup");
-	if (site.media?.unregisteredFiles) problems.push("media");
-	if (site.scheduled && (site.scheduled.overdue > 0 || site.scheduled.rejected > 0)) {
-		problems.push("scheduled");
-	}
-	return problems;
-}
+export { siteHealthProblems };
 
 function Muted({ children }: { children: React.ReactNode }) {
 	return <span className="block text-xs leading-5 text-kumo-subtle">{children}</span>;

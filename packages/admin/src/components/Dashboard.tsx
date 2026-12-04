@@ -1,4 +1,12 @@
-import { Badge, Banner, Button, DropdownMenu, LayerCard, SkeletonLine } from "@cloudflare/kumo";
+import {
+	Badge,
+	Banner,
+	Button,
+	DropdownMenu,
+	LayerCard,
+	SkeletonLine,
+	Tabs,
+} from "@cloudflare/kumo";
 import { plural } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
 import {
@@ -14,11 +22,20 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import * as React from "react";
 
-import type { AdminManifest } from "../lib/api";
+import { fetchOrganizations, type AdminManifest } from "../lib/api";
 import { fetchCalendarPage } from "../lib/api/calendar.js";
 import { useCurrentUser } from "../lib/api/current-user.js";
 import type { CollectionStats, DashboardStats, RecentItem } from "../lib/api/dashboard";
 import { dismissScheduledPolicyRejection, fetchDashboardStats } from "../lib/api/dashboard";
+import {
+	DASHBOARD_FEATURES,
+	fetchDashboardOverview,
+	fetchReviewSummary,
+	fetchUnreadSummary,
+	lastVisitKey,
+	readLastVisit,
+	writeLastVisit,
+} from "../lib/api/dashboard-overview.js";
 import { fetchTransferCapabilities, TRANSFER_CAPABILITIES_QUERY_KEY } from "../lib/api/transfer.js";
 import { getEntryTitle } from "../lib/entryTitle.js";
 import { useLandingPage } from "../lib/landing-page.js";
@@ -29,8 +46,21 @@ import { getCollectionNavIcon } from "./admin-navigation-icons.js";
 import { ArrowNext } from "./ArrowIcons";
 import { ContentStatusIcon, type ContentStatusState } from "./ContentStatusBadge.js";
 import { CoreUpdateBanner } from "./CoreUpdateBanner.js";
+import { AllCompanies } from "./dashboard/AllCompanies.js";
+import { DashboardGreeting } from "./dashboard/DashboardGreeting.js";
+import {
+	attentionTotal,
+	Leads,
+	NeedsAttention,
+	Publishing,
+	SiteHealthCard,
+	siteHealthProblems,
+	TeamActivity,
+	type AttentionCounts,
+} from "./dashboard/OpsWidgets.js";
 import { getMutationError } from "./DialogError.js";
 import { MarketplaceMigrationBanner } from "./MarketplaceMigrationBanner.js";
+import { useCurrentSite } from "./multisite/SiteContext.js";
 import { RouterLinkButton } from "./RouterLinkButton";
 import { SandboxedPluginWidget } from "./SandboxedPluginWidget";
 import {
@@ -66,11 +96,13 @@ export interface DashboardProps {
 }
 
 /**
- * Admin dashboard — quick actions, status, collections, recent activity.
+ * Admin dashboard: a greeting, what needs attention, the site's operations at a
+ * glance, and for Deployment Admins every company of the group.
  */
 export function Dashboard({ manifest }: DashboardProps) {
 	const { t } = useLingui();
 	const { data: user } = useCurrentUser();
+	const role = user?.role ?? 0;
 	const {
 		data: stats,
 		isLoading,
@@ -86,80 +118,231 @@ export function Dashboard({ manifest }: DashboardProps) {
 	const mainWidgets = widgets.filter((widget) => widget.size !== "third");
 	const sideWidgets = widgets.filter((widget) => widget.size === "third");
 
+	const multiSite = manifest.multiSite ?? null;
+	const site = useCurrentSite();
+	const ops = useOpsOverview(manifest, user, site?.id ?? multiSite?.siteId ?? null);
+	const { data: orgs } = useQuery({
+		queryKey: ["multisite", "orgs"],
+		queryFn: fetchOrganizations,
+		enabled: multiSite !== null && role >= ROLE_ADMIN,
+		retry: false,
+	});
+	const canMonitor = orgs?.canMonitor === true;
+	const [view, setView] = React.useState<"site" | "all">("site");
+
+	const scheduledProblems =
+		stats && hasAdminPermission(user, "content:read_drafts")
+			? stats.collections.reduce((sum, c) => sum + (c.overdueScheduled ?? 0), 0) +
+				(stats.policyRejectedScheduled ?? 0)
+			: null;
+	const attention: AttentionCounts = {
+		reviews: ops.reviews ? ops.reviews.count : null,
+		unread: ops.unread ? ops.unread.count : null,
+		failingChecks: ops.overview.data?.health
+			? siteHealthProblems(ops.overview.data.health).length
+			: null,
+		scheduledProblems,
+	};
+	const showAttention = role >= ROLE_CONTRIBUTOR;
+	const attentionKnown = showAttention && !ops.overview.isLoading && !isLoading;
+
+	const context = site
+		? [site.orgName, site.name].filter((part, index, all) => part && all.indexOf(part) === index)
+		: [manifest.admin?.siteName ?? manifest.siteTitle ?? ""].filter(Boolean);
+
 	return (
-		<div className="space-y-6">
-			{manifest.marketplace && (user?.role ?? 0) >= ROLE_ADMIN && <MarketplaceMigrationBanner />}
-			<div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-				<h1 className="shrink-0 text-2xl font-semibold leading-tight">{t`Dashboard`}</h1>
+		<div className="@container space-y-6">
+			{manifest.marketplace && role >= ROLE_ADMIN && <MarketplaceMigrationBanner />}
+			<div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+				<DashboardGreeting
+					user={user}
+					context={context}
+					attention={attentionKnown ? attentionTotal(attention) : undefined}
+				/>
 				{manifest.admin?.quickActions !== false && <QuickActions manifest={manifest} />}
 			</div>
 
-			<LandingPageCard manifest={manifest} />
-
-			<CoreUpdateBanner />
-
-			{isError && <DashboardDataError />}
-
-			{showDashboardData && stats && (user?.role ?? 0) >= ROLE_ADMIN && (
-				<SiteImportHint stats={stats} />
+			{canMonitor && (
+				<Tabs
+					value={view}
+					onValueChange={(value) => setView(value === "all" ? "all" : "site")}
+					tabs={[
+						{ value: "site", label: t`This site` },
+						{ value: "all", label: t`All companies` },
+					]}
+					className="w-full max-w-full sm:w-fit"
+					listClassName="w-full"
+				/>
 			)}
-			{showDashboardData && stats && (
-				<SchedulerWarning stats={stats} canDismissPolicy={(user?.role ?? 0) >= ROLE_EDITOR} />
-			)}
 
-			<div
-				className={cn(
-					"grid grid-cols-1 items-start gap-6 xl:grid-cols-3",
-					mainWidgets.length > 0 && "xl:grid-rows-[auto_1fr]",
-				)}
-			>
-				{showDashboardData && (
-					<div className="min-w-0 space-y-6 xl:col-span-2">
-						<SummaryMetrics
-							stats={stats}
-							loading={isLoading}
-							linkCalendar={
-								(user?.role ?? 0) >= ROLE_CONTRIBUTOR &&
-								!manifest.admin?.hiddenNavItems?.includes("calendar")
-							}
-						/>
-						<RecentActivity
-							items={stats?.recentItems ?? []}
-							loading={isLoading}
-							multipleCollections={visibleCollectionEntries(manifest.collections).length > 1}
-						/>
-						{stats &&
-							(user?.role ?? 0) >= ROLE_CONTRIBUTOR &&
-							stats.collections.some((collection) => collection.scheduled > 0) && (
-								<UpcomingScheduled manifest={manifest} />
-							)}
-					</div>
-				)}
-				{(showDashboardData || sideWidgets.length > 0) && (
+			{view === "all" && canMonitor ? (
+				<AllCompanies orgs={orgs?.items ?? []} />
+			) : (
+				<>
+					<LandingPageCard manifest={manifest} />
+
+					<CoreUpdateBanner />
+
+					{isError && <DashboardDataError />}
+
+					{showDashboardData && stats && role >= ROLE_ADMIN && <SiteImportHint stats={stats} />}
+					{showDashboardData && stats && (
+						<SchedulerWarning stats={stats} canDismissPolicy={role >= ROLE_EDITOR} />
+					)}
+
+					{showAttention && (
+						<div
+							data-testid="dashboard-ops"
+							className="grid grid-cols-1 items-start gap-6 @xl:grid-cols-2 @4xl:grid-cols-3"
+						>
+							<div className={OPS_STACK_CLASSES}>
+								<NeedsAttention counts={attention} loading={!attentionKnown} />
+								{ops.showLeads && (
+									<Leads
+										data={ops.overview.data?.leads}
+										loading={ops.overview.isLoading}
+										error={ops.overview.isError}
+									/>
+								)}
+							</div>
+							<div className={OPS_STACK_CLASSES}>
+								<Publishing
+									data={ops.overview.data?.publishing}
+									loading={ops.overview.isLoading}
+									error={ops.overview.isError}
+									showCalendar={!manifest.admin?.hiddenNavItems?.includes("calendar")}
+								/>
+							</div>
+							<div className={OPS_STACK_CLASSES}>
+								{ops.showHealth && (
+									<SiteHealthCard
+										data={ops.overview.data?.health}
+										loading={ops.overview.isLoading}
+										error={ops.overview.isError}
+									/>
+								)}
+								{ops.showActivity && (
+									<TeamActivity
+										items={ops.overview.data?.activity?.items}
+										loading={ops.overview.isLoading}
+										error={ops.overview.isError}
+									/>
+								)}
+							</div>
+						</div>
+					)}
+
 					<div
 						className={cn(
-							"min-w-0 space-y-6 xl:col-start-3 xl:row-start-1",
-							mainWidgets.length > 0 && "xl:row-span-2",
+							"grid grid-cols-1 items-start gap-6 xl:grid-cols-3",
+							mainWidgets.length > 0 && "xl:grid-rows-[auto_1fr]",
 						)}
 					>
 						{showDashboardData && (
-							<CollectionList
-								collections={stats?.collections ?? []}
-								manifest={manifest}
-								loading={isLoading}
-							/>
+							<div className="min-w-0 space-y-6 xl:col-span-2">
+								<SummaryMetrics
+									stats={stats}
+									loading={isLoading}
+									linkCalendar={
+										role >= ROLE_CONTRIBUTOR &&
+										!manifest.admin?.hiddenNavItems?.includes("calendar")
+									}
+								/>
+								<RecentActivity
+									items={stats?.recentItems ?? []}
+									loading={isLoading}
+									multipleCollections={visibleCollectionEntries(manifest.collections).length > 1}
+								/>
+								{stats &&
+									role >= ROLE_CONTRIBUTOR &&
+									stats.collections.some((collection) => collection.scheduled > 0) && (
+										<UpcomingScheduled manifest={manifest} />
+									)}
+							</div>
 						)}
-						<PluginWidgetCards widgets={sideWidgets} />
+						{(showDashboardData || sideWidgets.length > 0) && (
+							<div
+								className={cn(
+									"min-w-0 space-y-6 xl:col-start-3 xl:row-start-1",
+									mainWidgets.length > 0 && "xl:row-span-2",
+								)}
+							>
+								{showDashboardData && (
+									<CollectionList
+										collections={stats?.collections ?? []}
+										manifest={manifest}
+										loading={isLoading}
+									/>
+								)}
+								<PluginWidgetCards widgets={sideWidgets} />
+							</div>
+						)}
+						{mainWidgets.length > 0 && (
+							<div className="min-w-0 space-y-6 xl:col-span-2 xl:col-start-1">
+								<PluginWidgetCards widgets={mainWidgets} />
+							</div>
+						)}
 					</div>
-				)}
-				{mainWidgets.length > 0 && (
-					<div className="min-w-0 space-y-6 xl:col-span-2 xl:col-start-1">
-						<PluginWidgetCards widgets={mainWidgets} />
-					</div>
-				)}
-			</div>
+				</>
+			)}
 		</div>
 	);
+}
+
+const FORMS_PLUGIN_ID = "emdash-forms";
+
+/** In a column narrower than @4xl the stacks dissolve, so their cards flow through the two-column grid. */
+const OPS_STACK_CLASSES = "contents @4xl:flex @4xl:min-w-0 @4xl:flex-col @4xl:gap-6";
+
+/**
+ * The operations overview and the optional sources behind Needs attention, all
+ * requested together. Sections the user's role can't see are never requested.
+ */
+function useOpsOverview(
+	manifest: AdminManifest,
+	user: { id?: string; role: number } | undefined,
+	siteId: string | null,
+) {
+	const role = user?.role ?? 0;
+	const userId = user?.id ?? null;
+	const visitKey = userId ? lastVisitKey(userId, siteId) : null;
+	const since = React.useMemo(() => (visitKey ? readLastVisit(visitKey) : null), [visitKey]);
+	React.useEffect(() => {
+		if (visitKey) writeLastVisit(visitKey, new Date());
+	}, [visitKey]);
+
+	const enabled = role >= ROLE_CONTRIBUTOR && user !== undefined;
+	const overview = useQuery({
+		queryKey: ["dashboard-overview", siteId, since],
+		queryFn: () => fetchDashboardOverview(since),
+		enabled,
+		refetchOnWindowFocus: true,
+	});
+	const reviews = useQuery({
+		queryKey: ["dashboard", "reviews"],
+		queryFn: fetchReviewSummary,
+		enabled:
+			enabled && DASHBOARD_FEATURES.reviews && hasAdminPermission(user, "content:read_drafts"),
+		retry: false,
+	});
+	const unread = useQuery({
+		queryKey: ["dashboard", "notifications"],
+		queryFn: fetchUnreadSummary,
+		enabled: enabled && DASHBOARD_FEATURES.notifications,
+		retry: false,
+	});
+	const formsPlugin = manifest.plugins?.[FORMS_PLUGIN_ID];
+	return {
+		overview,
+		reviews: reviews.data ?? null,
+		unread: unread.data ?? null,
+		showHealth: hasAdminPermission(user, "settings:manage"),
+		showLeads:
+			hasAdminPermission(user, "plugins:read") &&
+			formsPlugin !== undefined &&
+			formsPlugin.enabled !== false,
+		showActivity: hasAdminPermission(user, "content:edit_any"),
+	};
 }
 
 /**
