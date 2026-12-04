@@ -486,7 +486,7 @@ msgid "{0, plural, one {Add # image} other {Add # images}}"
 msgstr "{0, plural, one {Lägg till # bild} other {Lägg till # bilder}}"
 
 #. placeholder {0}: parsed.valid.length
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:965
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1019
 msgid "{0, plural, one {Add # member} other {Add # members}}"
 msgstr ""
 
@@ -494,6 +494,11 @@ msgstr ""
 #: packages/admin/src/components/MediaPickerModal.tsx:929
 msgid "{0, plural, one {Add # video} other {Add # videos}}"
 msgstr "{0, plural, one {Lägg till # video} other {Lägg till # videor}}"
+
+#. placeholder {0}: parsed.valid.length
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1015
+msgid "{0, plural, one {Add and email # person} other {Add and email # people}}"
+msgstr ""
 
 #. placeholder {0}: bounds.min
 #: packages/admin/src/components/ContentEditor.tsx:5206
@@ -506,7 +511,7 @@ msgid "{0, plural, one {Column deleted} other {# columns deleted}}"
 msgstr "{0, plural, one {Kolumn borttagen} other {# kolumner borttagna}}"
 
 #. placeholder {0}: member.siteRoles.length
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:686
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:698
 msgid "{0, plural, one {Different role on # site} other {Different role on # sites}}"
 msgstr ""
 
@@ -636,7 +641,7 @@ msgstr "{0} objekt kommer att importeras"
 
 #. placeholder {0}: removing?.name || removing?.email || ""
 #. placeholder {1}: org.name
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:742
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:754
 msgid "{0} loses access to every site in {1}, including any API tokens they created there."
 msgstr ""
 
@@ -895,6 +900,22 @@ msgstr "{host} pekar inte på någon offentlig adress"
 #: packages/admin/src/components/MediaImportSummary.tsx:9
 msgid "{importedFiles, plural, one {<count>#</count> file imported} other {<count>#</count> files imported}}"
 msgstr "{importedFiles, plural, one {<count>#</count> fil importerad} other {<count>#</count> filer importerade}}"
+
+#: packages/admin/src/locales/emails.ts:140
+msgid "{inviterName} added you to {organizationName} on {brandName}."
+msgstr ""
+
+#: packages/admin/src/locales/emails.ts:126
+msgid "{inviterName} invited you to {organizationName}"
+msgstr ""
+
+#: packages/admin/src/locales/emails.ts:134
+msgid "{inviterName} invited you to help manage {organizationName} on {brandName}."
+msgstr ""
+
+#: packages/admin/src/locales/emails.ts:144
+msgid "{inviterName} invited you to help manage {organizationName}."
+msgstr ""
 
 #: packages/admin/src/components/LocaleSwitcher.tsx:117
 msgid "{label} — no translation"
@@ -1244,11 +1265,11 @@ msgstr ""
 msgid "{signingOutName} will be signed out of the admin and every site address. They can sign in again if they still have access."
 msgstr ""
 
-#: packages/admin/src/locales/emails.ts:72
+#: packages/admin/src/locales/emails.ts:115
 msgid "{siteName} has moved to {siteHost}"
 msgstr "{siteName} har flyttat till {siteHost}"
 
-#: packages/admin/src/locales/emails.ts:73
+#: packages/admin/src/locales/emails.ts:116
 msgid "{siteName} is now at {siteHost}. Sign in there from now on."
 msgstr "{siteName} finns nu på {siteHost}. Logga in där i fortsättningen."
 
@@ -1551,7 +1572,7 @@ msgstr "En mediefil är större än vad webbplatsen accepterar"
 msgid "A media file is missing from the package"
 msgstr "En mediefil saknas i paketet"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:155
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:167
 msgid "A member's role here applies to every site in the organization, unless a site gives them a different role."
 msgstr ""
 
@@ -1598,7 +1619,7 @@ msgstr "En relation anger hur två innehållstyper länkas samman. Referensfält
 msgid "A short description of your site"
 msgstr "En kort beskrivning av din webbplats"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:563
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:575
 msgid "A site that isn't online answers every request with \"Site not found\", and nobody can manage it until it is back online."
 msgstr ""
 
@@ -1669,12 +1690,13 @@ msgstr "Acceptera och installera"
 msgid "Accept & Update"
 msgstr "Acceptera och uppdatera"
 
+#: packages/admin/src/locales/emails.ts:152
 #: packages/admin/src/router.tsx:538
 msgid "Accept invitation"
 msgstr "Acceptera inbjudan"
 
 #: packages/admin/src/components/InviteAcceptPage.tsx:271
-#: packages/admin/src/locales/emails.ts:58
+#: packages/admin/src/locales/emails.ts:101
 msgid "Accept Invite"
 msgstr "Acceptera inbjudan"
 
@@ -1978,11 +2000,11 @@ msgstr "Lägg till länk"
 msgid "Add links to build your navigation menu"
 msgstr "Lägg till länkar för att bygga din navigeringsmeny"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:667
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:679
 msgid "Add member"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:832
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:879
 msgid "Add members"
 msgstr ""
 
@@ -1990,7 +2012,7 @@ msgstr ""
 msgid "Add MIME type or extension"
 msgstr "Lägg till MIME-typ eller filändelse"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:953
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1002
 msgid "Add more"
 msgstr ""
 
@@ -2009,7 +2031,12 @@ msgid "Add noindex meta tag"
 msgstr "Lägg till noindex-metatagg"
 
 #. placeholder {0}: org.name
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:836
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:889
+msgid "Add one address or many. Each person gets their own invitation email; people without an account are invited to create one and join {0}."
+msgstr ""
+
+#. placeholder {0}: org.name
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:890
 msgid "Add one address or many. People without an account are invited to create one and join {0}."
 msgstr ""
 
@@ -2052,9 +2079,9 @@ msgstr "Lägg till valda"
 msgid "Add SEO metadata fields (title, description, image) and include in sitemap"
 msgstr "Lägg till SEO-metadatafält (titel, beskrivning, bild) och inkludera i webbplatskartan"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:254
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:386
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:457
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:266
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:398
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:469
 msgid "Add site"
 msgstr ""
 
@@ -2084,7 +2111,7 @@ msgid "Add your social media profiles. These are available to your site's theme 
 msgstr "Lägg till dina profiler för sociala medier. De är tillgängliga för webbplatsens tema och kan visas i sidhuvuden, sidfötter eller författarbiografier."
 
 #: packages/admin/src/components/BulkTagDialog.tsx:66
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:824
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1062
 #: packages/admin/src/components/settings/RestoreBackupSection.tsx:84
 msgid "Added"
 msgstr "Tillagd"
@@ -2092,6 +2119,10 @@ msgstr "Tillagd"
 #: packages/admin/src/components/revisions/change-labels.ts:133
 msgid "Added “{snippet}”"
 msgstr "Lade till ”{snippet}”"
+
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1051
+msgid "Added (email sent)"
+msgstr ""
 
 #: packages/admin/src/components/revisions/change-labels.ts:121
 msgid "Added {label}"
@@ -2155,10 +2186,16 @@ msgstr "Lade till en bild"
 msgid "Added:"
 msgstr "Tillagt:"
 
+#. placeholder {0}: progress.done + 1
+#. placeholder {1}: progress.total
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:984
+msgid "Adding {0} of {1}..."
+msgstr ""
+
 #: packages/admin/src/components/MediaStorageImportDialog.tsx:267
 #: packages/admin/src/components/MenuEditor.tsx:670
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:457
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:964
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:469
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1013
 #: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:384
 msgid "Adding..."
 msgstr "Lägger till …"
@@ -3306,10 +3343,10 @@ msgstr "Kan inte nå EmDash"
 #: packages/admin/src/components/MenuEditor.tsx:664
 #: packages/admin/src/components/MenuEditor.tsx:895
 #: packages/admin/src/components/MenuList.tsx:238
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:228
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:455
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:584
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:957
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:240
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:467
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:596
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1006
 #: packages/admin/src/components/multisite/OrganizationsPage.tsx:196
 #: packages/admin/src/components/multisite/SiteSettingsFields.tsx:216
 #: packages/admin/src/components/PortableTextEditor.tsx:1459
@@ -3350,7 +3387,7 @@ msgstr "Avbryt {0}"
 msgid "Cancel import"
 msgstr "Avbryt import"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1074
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1337
 msgid "Cancel invitation"
 msgstr ""
 
@@ -3933,11 +3970,11 @@ msgstr "Rensa lagrat värde för {fieldKey}"
 msgid "Cleared {label}"
 msgstr "Rensade {label}"
 
-#: packages/admin/src/locales/emails.ts:57
+#: packages/admin/src/locales/emails.ts:100
 msgid "Click the button below to create your account:"
 msgstr "Klicka på knappen nedan för att skapa ditt konto:"
 
-#: packages/admin/src/locales/emails.ts:65
+#: packages/admin/src/locales/emails.ts:108
 msgid "Click the button below to sign in:"
 msgstr "Klicka på knappen nedan för att logga in:"
 
@@ -3949,11 +3986,11 @@ msgstr "Klicka på länken i e-postmeddelandet för att fortsätta konfigurera d
 msgid "Click the link in the email to sign in."
 msgstr "Klicka på länken i e-postmeddelandet för att logga in."
 
-#: packages/admin/src/locales/emails.ts:56
+#: packages/admin/src/locales/emails.ts:99
 msgid "Click this link to create your account:"
 msgstr "Klicka på den här länken för att skapa ditt konto:"
 
-#: packages/admin/src/locales/emails.ts:64
+#: packages/admin/src/locales/emails.ts:107
 msgid "Click this link to sign in to {siteName}:"
 msgstr "Klicka på den här länken för att logga in på {siteName}:"
 
@@ -4557,8 +4594,9 @@ msgstr "Bidragsgivare"
 #: packages/admin/src/components/co-editing/SyncStatus.tsx:240
 #: packages/admin/src/components/editor/CodeBlockNode.tsx:254
 #: packages/admin/src/components/editor/CodeBlockNode.tsx:278
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:868
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:904
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:925
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1087
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1355
 #: packages/admin/src/components/settings/transfer/CopyableDigest.tsx:43
 #: packages/admin/src/components/settings/transfer/ImportSection.tsx:576
 msgid "Copied"
@@ -4590,11 +4628,12 @@ msgstr "Kopieringen misslyckades"
 msgid "Copy invite link"
 msgstr "Kopiera inbjudningslänk"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:868
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1087
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1355
 msgid "Copy link"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:904
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:925
 msgid "Copy message"
 msgstr ""
 
@@ -4709,7 +4748,7 @@ msgstr "Kunde inte verifiera att den här webbplatsen finns på {origin}"
 msgid "Couldn’t add the menu item"
 msgstr "Kunde inte lägga till menyobjektet"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:788
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:827
 msgid "Couldn't add this address"
 msgstr ""
 
@@ -5221,7 +5260,7 @@ msgstr "Variant för mörkt läge"
 msgid "Dashboard"
 msgstr "Översikt"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:429
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:441
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:179
 msgid "Database"
 msgstr ""
@@ -5743,7 +5782,7 @@ msgstr "Enhetsbunden"
 msgid "Device-bound passkey"
 msgstr "Enhetsbunden passkey"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:569
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:581
 msgid "Did this site have its own accounts before it joined? Import them so those people can sign in here, with the roles they had on the site."
 msgstr ""
 
@@ -5788,7 +5827,7 @@ msgstr "Inaktivera användare"
 msgid "Disable User?"
 msgstr "Inaktivera användare?"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:266
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:278
 #: packages/admin/src/components/multisite/PeoplePage.tsx:107
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:51
 #: packages/admin/src/components/PluginManager.tsx:475
@@ -5973,8 +6012,8 @@ msgstr "Koppla inte"
 #: packages/admin/src/components/BylineCreditsEditor.tsx:777
 #: packages/admin/src/components/ContentList.tsx:1284
 #: packages/admin/src/components/MediaUploadDialog.tsx:498
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:943
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1031
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:991
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1237
 #: packages/admin/src/components/users/InviteUserModal.tsx:225
 #: packages/admin/src/components/WordPressImport.tsx:2195
 msgid "Done"
@@ -6223,6 +6262,10 @@ msgstr "Varje {linkingSideName} länkar till"
 msgid "Each path segment can contain at most one placeholder, e.g. {0}"
 msgstr "Varje del av sökvägen får innehålla högst en platshållare, t.ex. {0}"
 
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:884
+msgid "Each person got their own email with a link to accept. They sign in using the address it was sent to."
+msgstr ""
+
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:230
 msgid "Each site's database, last publish and webhook call, last backup, media, and scheduled publishing."
 msgstr ""
@@ -6257,8 +6300,8 @@ msgstr "Redigera"
 #. placeholder {0}: collection.label
 #. placeholder {0}: domain.domain
 #: packages/admin/src/components/ContentTypeList.tsx:384
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:298
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:529
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:310
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:541
 #: packages/admin/src/components/PortableTextEditor.tsx:1401
 #: packages/admin/src/components/RelationFormPanel.tsx:128
 #: packages/admin/src/components/RelationList.tsx:183
@@ -6552,7 +6595,7 @@ msgstr "E-post"
 msgid "Email address"
 msgstr "E-postadress"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:923
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:944
 msgid "Email addresses"
 msgstr ""
 
@@ -7097,14 +7140,14 @@ msgstr "Fäll ut alla"
 msgid "Expand details"
 msgstr "Visa detaljer"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1062
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1314
 #: packages/admin/src/components/settings/transfer/ExportSection.tsx:303
 #: packages/admin/src/components/settings/transfer/ExportSection.tsx:307
 msgid "Expired"
 msgstr "Utgången"
 
 #. placeholder {0}: expiryDate.format(new Date(invite.expiresAt))
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1064
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1316
 msgid "Expires {0}"
 msgstr ""
 
@@ -7195,7 +7238,7 @@ msgstr "Det gick inte att aktivera blocktypsversionen"
 msgid "Failed to add domain"
 msgstr "Det gick inte att lägga till domänen"
 
-#: packages/admin/src/lib/api/multisite.ts:211
+#: packages/admin/src/lib/api/multisite.ts:242
 msgid "Failed to add member"
 msgstr ""
 
@@ -7203,7 +7246,7 @@ msgstr ""
 msgid "Failed to add passkey"
 msgstr "Det gick inte att lägga till passkey"
 
-#: packages/admin/src/lib/api/multisite.ts:161
+#: packages/admin/src/lib/api/multisite.ts:192
 msgid "Failed to add site"
 msgstr ""
 
@@ -7236,16 +7279,16 @@ msgstr "Det gick inte att godkänna förfrågan"
 msgid "Failed to cancel import"
 msgstr "Det gick inte att avbryta importen"
 
-#: packages/admin/src/lib/api/multisite.ts:235
+#: packages/admin/src/lib/api/multisite.ts:266
 msgid "Failed to cancel invitation"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:647
-#: packages/admin/src/lib/api/multisite.ts:219
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:659
+#: packages/admin/src/lib/api/multisite.ts:250
 msgid "Failed to change role"
 msgstr ""
 
-#: packages/admin/src/lib/api/multisite.ts:246
+#: packages/admin/src/lib/api/multisite.ts:311
 msgid "Failed to change site role"
 msgstr ""
 
@@ -7253,7 +7296,7 @@ msgstr ""
 msgid "Failed to change the domain"
 msgstr "Det gick inte att byta domän"
 
-#: packages/admin/src/lib/api/multisite.ts:183
+#: packages/admin/src/lib/api/multisite.ts:214
 msgid "Failed to change the logo"
 msgstr ""
 
@@ -7357,7 +7400,7 @@ msgstr "Det gick inte att skapa menyobjektet"
 msgid "Failed to create menu translation"
 msgstr "Det gick inte att skapa översättningen av menyn"
 
-#: packages/admin/src/lib/api/multisite.ts:135
+#: packages/admin/src/lib/api/multisite.ts:166
 msgid "Failed to create organization"
 msgstr ""
 
@@ -7520,7 +7563,7 @@ msgstr "Det gick inte att inaktivera användaren"
 msgid "Failed to discard draft"
 msgstr "Det gick inte att kassera utkastet"
 
-#: packages/admin/src/lib/api/multisite.ts:345
+#: packages/admin/src/lib/api/multisite.ts:410
 msgid "Failed to disconnect the application"
 msgstr ""
 
@@ -7857,7 +7900,7 @@ msgstr "Det gick inte att hämta uppladdnings-URL"
 msgid "Failed to import"
 msgstr "Det gick inte att importera"
 
-#: packages/admin/src/lib/api/multisite.ts:261
+#: packages/admin/src/lib/api/multisite.ts:326
 msgid "Failed to import accounts"
 msgstr ""
 
@@ -7924,7 +7967,7 @@ msgstr "Det gick inte att läsa in skribenter: {0}"
 msgid "Failed to load comments"
 msgstr ""
 
-#: packages/admin/src/lib/api/multisite.ts:338
+#: packages/admin/src/lib/api/multisite.ts:403
 msgid "Failed to load connected applications"
 msgstr ""
 
@@ -7967,13 +8010,13 @@ msgstr "Det gick inte att läsa in importer"
 msgid "visualEditing.mediaLoadFailed"
 msgstr "Det gick inte att läsa in media"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:145
-#: packages/admin/src/lib/api/multisite.ts:140
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:157
+#: packages/admin/src/lib/api/multisite.ts:171
 msgid "Failed to load organization"
 msgstr ""
 
 #: packages/admin/src/components/multisite/OrganizationsPage.tsx:75
-#: packages/admin/src/lib/api/multisite.ts:127
+#: packages/admin/src/lib/api/multisite.ts:158
 msgid "Failed to load organizations"
 msgstr ""
 
@@ -7986,7 +8029,7 @@ msgid "Failed to load passkeys"
 msgstr "Det gick inte att läsa in passkeys"
 
 #: packages/admin/src/components/multisite/PeoplePage.tsx:85
-#: packages/admin/src/lib/api/multisite.ts:305
+#: packages/admin/src/lib/api/multisite.ts:370
 msgid "Failed to load people"
 msgstr ""
 
@@ -8016,17 +8059,22 @@ msgstr ""
 msgid "Failed to load setup"
 msgstr "Det gick inte att läsa in konfigurationen"
 
-#: packages/admin/src/lib/api/multisite.ts:153
+#: packages/admin/src/lib/api/multisite.ts:184
 msgid "Failed to load site storage options"
 msgstr ""
 
-#: packages/admin/src/lib/api/multisite.ts:115
+#: packages/admin/src/lib/api/multisite.ts:146
 msgid "Failed to load sites"
 msgstr ""
 
 #: packages/admin/src/lib/api/calendar.ts:49
 msgid "Failed to load the calendar"
 msgstr "Det gick inte att läsa in kalendern"
+
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1151
+#: packages/admin/src/lib/api/multisite.ts:288
+msgid "Failed to load the email preview"
+msgstr ""
 
 #: packages/admin/src/lib/api/publish-webhook.ts:41
 msgid "Failed to load the live site's answer"
@@ -8073,8 +8121,8 @@ msgstr "Det gick inte att låsa posten"
 msgid "Failed to notify the live site"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:110
-#: packages/admin/src/lib/api/multisite.ts:270
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:122
+#: packages/admin/src/lib/api/multisite.ts:335
 msgid "Failed to open the site"
 msgstr ""
 
@@ -8126,7 +8174,7 @@ msgstr "Det gick inte att registrera den oregistrerade tabellen"
 msgid "Failed to release the entry lock"
 msgstr "Det gick inte att låsa upp posten"
 
-#: packages/admin/src/lib/api/multisite.ts:227
+#: packages/admin/src/lib/api/multisite.ts:258
 msgid "Failed to remove member"
 msgstr ""
 
@@ -8139,7 +8187,7 @@ msgstr "Det gick inte att ta bort passkey"
 msgid "Failed to rename media folder"
 msgstr "Det gick inte att byta namn på mediemappen"
 
-#: packages/admin/src/lib/api/multisite.ts:148
+#: packages/admin/src/lib/api/multisite.ts:179
 msgid "Failed to rename organization"
 msgstr ""
 
@@ -8179,6 +8227,11 @@ msgstr "Det gick inte att ersätta bilden"
 
 #: packages/admin/src/lib/api/editorial-threads.ts:133
 msgid "Failed to reply"
+msgstr ""
+
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1290
+#: packages/admin/src/lib/api/multisite.ts:275
+msgid "Failed to resend the invitation"
 msgstr ""
 
 #: packages/admin/src/router.tsx:771
@@ -8272,6 +8325,10 @@ msgstr "Det gick inte att skicka återställningslänk"
 msgid "Failed to send test email"
 msgstr "Det gick inte att skicka testmejlet"
 
+#: packages/admin/src/lib/api/multisite.ts:300
+msgid "Failed to send the test email"
+msgstr ""
+
 #: packages/admin/src/components/SignupPage.tsx:376
 msgid "Failed to send verification email"
 msgstr "Det gick inte att skicka bekräftelsemejlet"
@@ -8290,7 +8347,7 @@ msgstr ""
 msgid "Failed to sign out the session"
 msgstr ""
 
-#: packages/admin/src/lib/api/multisite.ts:314
+#: packages/admin/src/lib/api/multisite.ts:379
 msgid "Failed to sign the person out"
 msgstr ""
 
@@ -8428,7 +8485,7 @@ msgstr "Det gick inte att uppdatera sektionen"
 msgid "Failed to update settings"
 msgstr "Det gick inte att uppdatera inställningar"
 
-#: packages/admin/src/lib/api/multisite.ts:169
+#: packages/admin/src/lib/api/multisite.ts:200
 msgid "Failed to update site"
 msgstr ""
 
@@ -8464,7 +8521,7 @@ msgstr "Det gick inte att ladda upp filen"
 msgid "Failed to upload media"
 msgstr "Det gick inte att ladda upp media"
 
-#: packages/admin/src/lib/api/multisite.ts:198
+#: packages/admin/src/lib/api/multisite.ts:229
 msgid "Failed to upload the logo"
 msgstr ""
 
@@ -8878,7 +8935,7 @@ msgstr "Kom igång"
 msgid "GitHub"
 msgstr "GitHub"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1003
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1209
 msgid "Give {label} a different role on a site, or keep their organization role."
 msgstr ""
 
@@ -8919,7 +8976,7 @@ msgstr ""
 msgid "Go to Dashboard"
 msgstr "Gå till översikten"
 
-#: packages/admin/src/locales/emails.ts:75
+#: packages/admin/src/locales/emails.ts:118
 msgid "Go to sign-in"
 msgstr "Gå till inloggningen"
 
@@ -9061,7 +9118,7 @@ msgid "Height"
 msgstr "Höjd"
 
 #. placeholder {0}: org.name
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:798
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:840
 msgid ""
 "Hello,\n"
 "\n"
@@ -9098,6 +9155,10 @@ msgstr ""
 #: packages/admin/src/components/calendar/CalendarAgenda.tsx:119
 msgid "Hide earlier entries"
 msgstr "Dölj tidigare poster"
+
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:969
+msgid "Hide email preview"
+msgstr ""
 
 #: packages/admin/src/components/ContentTypeEditor.tsx:611
 msgid "Hide from navigation"
@@ -9185,7 +9246,7 @@ msgstr "Värd"
 msgid "Host and user are required."
 msgstr "Värd och användare krävs."
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:421
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:433
 #: packages/admin/src/components/multisite/SiteSettingsFields.tsx:257
 msgid "Hostnames"
 msgstr ""
@@ -9284,11 +9345,15 @@ msgstr "ID"
 msgid "If an account exists for <0>{email}</0>, we've sent a sign-in link."
 msgstr "Om det finns ett konto för <0>{email}</0> har vi skickat en inloggningslänk."
 
+#: packages/admin/src/locales/emails.ts:157
+msgid "If the button doesn't work, copy this link into your browser:"
+msgstr ""
+
 #: packages/admin/src/components/settings/ChangeDomainDialog.tsx:188
 msgid "If the site can't be reached from the internet yet, for example on localhost or behind a login, you can use the address without the check."
 msgstr "Om webbplatsen inte kan nås från internet ännu, till exempel på localhost eller bakom en inloggning, kan du använda adressen utan kontrollen."
 
-#: packages/admin/src/locales/emails.ts:68
+#: packages/admin/src/locales/emails.ts:111
 msgid "If you didn't request this, you can safely ignore this email."
 msgstr "Om du inte har begärt det kan du bortse från det här e-postmeddelandet."
 
@@ -9429,7 +9494,7 @@ msgstr "Importera ett webbplatspaket"
 msgid "Import a site package into this site while it is empty, overwriting its initial setup. Admin includes this; choose it instead of Admin to give an agent narrower access."
 msgstr "Importera ett webbplatspaket till den här webbplatsen medan den är tom. Paketet skriver över den ursprungliga konfigurationen. Ingår i Administratör. Välj den här i stället för Administratör om du vill ge en agent mer begränsad åtkomst."
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:577
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:589
 msgid "Import accounts"
 msgstr ""
 
@@ -9509,7 +9574,7 @@ msgstr "Importera via EmDash Exporter"
 msgid "Imported"
 msgstr "Importerad"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:487
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:499
 msgid "Imported {imported} accounts, {linked} already here"
 msgstr ""
 
@@ -9564,7 +9629,7 @@ msgstr "Importerar återanvändbara block …"
 msgid "Importing terms and bylines"
 msgstr "Importerar termer och skribenter"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:577
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:589
 msgid "Importing..."
 msgstr ""
 
@@ -9791,9 +9856,30 @@ msgstr "Ogiltig länk"
 msgid "Invalid port"
 msgstr "Ogiltig port"
 
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1160
+msgid "Invitation email preview"
+msgstr ""
+
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1282
+msgid "Invitation renewed until {until}"
+msgstr ""
+
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1272
+msgid "Invitation renewed, but the email wasn't sent"
+msgstr ""
+
+#. placeholder {0}: result.email
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1265
+msgid "Invitation sent to {0}"
+msgstr ""
+
 #: packages/admin/src/routes/users.tsx:157
 msgid "Invitation sent to {email}"
 msgstr "Inbjudan har skickats till {email}"
+
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:879
+msgid "Invitations sent"
+msgstr ""
 
 #: packages/admin/src/components/InviteAcceptPage.tsx:272
 msgid "Invite Error"
@@ -9820,7 +9906,7 @@ msgstr "Det gick inte att validera inbjudan"
 msgid "Invite your first team member"
 msgstr "Bjud in din första teammedlem"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:824
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1062
 msgid "Invited"
 msgstr ""
 
@@ -9851,6 +9937,10 @@ msgstr "Ändringen har formatering som redigeraren inte kan behålla."
 #: packages/admin/src/components/auth/PasskeyRegistration.tsx:507
 msgid "It is stored by the authenticator or credential manager you selected in the secure system prompt."
 msgstr "Den lagras av den autentiserare eller lösenordshanterare som du valde i systemets säkra dialogruta."
+
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1266
+msgid "It now expires {until}."
+msgstr ""
 
 #: packages/admin/src/components/settings/transfer/ImportReview.tsx:459
 msgid "It was started somewhere else, so its plan can no longer be changed. Its progress will appear here."
@@ -9927,6 +10017,14 @@ msgstr "job_title"
 #: packages/admin/src/components/EntryLockNotice.tsx:148
 msgid "Join"
 msgstr "Gå med"
+
+#: packages/admin/src/locales/emails.ts:131
+msgid "Join {organizationName} as {role}."
+msgstr ""
+
+#: packages/admin/src/locales/emails.ts:130
+msgid "Join {organizationName} on {brandName} as {role}."
+msgstr ""
 
 #: packages/admin/src/components/EntryLockNotice.tsx:167
 msgid "Join them to edit it together, or open it read-only."
@@ -10461,6 +10559,10 @@ msgstr "Läser in tillägg …"
 msgid "Loading preview"
 msgstr ""
 
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1146
+msgid "Loading preview..."
+msgstr ""
+
 #: packages/admin/src/components/Redirects.tsx:804
 msgid "Loading redirects..."
 msgstr "Läser in omdirigeringar …"
@@ -10525,7 +10627,7 @@ msgstr "Läser in widgetar …"
 #: packages/admin/src/components/MediaLibrary.tsx:1352
 #: packages/admin/src/components/MediaUsedIn.tsx:245
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:354
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:137
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:149
 #: packages/admin/src/components/multisite/OrganizationsPage.tsx:64
 #: packages/admin/src/components/multisite/PeoplePage.tsx:80
 #: packages/admin/src/components/multisite/PeoplePage.tsx:168
@@ -10660,7 +10762,7 @@ msgstr "Huvudsidofält"
 msgid "Make primary"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:280
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:292
 #: packages/admin/src/components/Sidebar.tsx:468
 msgid "Manage"
 msgstr "Hantera"
@@ -10886,7 +10988,7 @@ msgstr "Läsa media"
 msgid "Media results"
 msgstr "Medieresultat"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:441
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:453
 msgid "Media storage"
 msgstr ""
 
@@ -10928,7 +11030,7 @@ msgstr "Redigera media"
 msgid "Medium section heading"
 msgstr "Medelstor sektionsrubrik"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:663
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:675
 msgid "Members"
 msgstr ""
 
@@ -11008,7 +11110,7 @@ msgstr "Hantera menyer"
 msgid "Merge selected cells"
 msgstr "Sammanfoga markerade celler"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:883
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:904
 msgid "Message"
 msgstr ""
 
@@ -11373,9 +11475,9 @@ msgstr "Min fantastiska blogg"
 #: packages/admin/src/components/MediaFolderDialog.tsx:169
 #: packages/admin/src/components/MenuList.tsx:220
 #: packages/admin/src/components/MenuList.tsx:223
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:220
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:401
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:542
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:232
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:413
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:554
 #: packages/admin/src/components/multisite/OrganizationsPage.tsx:174
 #: packages/admin/src/components/TaxonomyManager.tsx:726
 #: packages/admin/src/components/TaxonomyManager.tsx:977
@@ -11726,7 +11828,7 @@ msgstr "Ingen beskrivning ännu"
 msgid "No detailed description available."
 msgstr "Ingen detaljerad beskrivning tillgänglig."
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:272
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:284
 #: packages/admin/src/components/multisite/SiteSwitcher.tsx:57
 msgid "No domain yet"
 msgstr ""
@@ -12047,11 +12149,11 @@ msgstr ""
 msgid "No sites yet."
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:312
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:324
 msgid "No sites yet. A deployment Admin can add them."
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:311
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:323
 msgid "No sites yet. Add one to start publishing."
 msgstr ""
 
@@ -12126,7 +12228,7 @@ msgid "noreply@example.com"
 msgstr "noreply@example.com"
 
 #. placeholder {0}: parsed.invalid.join(", ")
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:931
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:952
 msgid "Not an email address: {0}"
 msgstr ""
 
@@ -12160,6 +12262,10 @@ msgstr "Inte sparad"
 #: packages/admin/src/components/ContentEditor.tsx:3625
 msgid "Not saved yet"
 msgstr "Inte sparad ännu"
+
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1057
+msgid "Not sent"
+msgstr ""
 
 #: packages/admin/src/components/ContentList.tsx:1714
 #: packages/admin/src/components/PluginSettings.tsx:330
@@ -12290,7 +12396,7 @@ msgstr "En"
 msgid "One MIME type per line, such as image/png. End a line with a slash, such as video/, to allow every type in that group."
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:924
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:945
 msgid "One per line, or separated by commas."
 msgstr ""
 
@@ -12348,6 +12454,10 @@ msgstr "Öppna"
 msgid "Open {0} in a new tab"
 msgstr "Öppna {0} i en ny flik"
 
+#: packages/admin/src/locales/emails.ts:153
+msgid "Open {brandName}"
+msgstr ""
+
 #. placeholder {0}: folder.name
 #: packages/admin/src/components/media/MediaBrowserItems.tsx:204
 #: packages/admin/src/components/MediaLibrary.tsx:1467
@@ -12364,11 +12474,11 @@ msgstr "Öppna i administrationen"
 msgid "Open in editor"
 msgstr "Öppna i redigeraren"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:898
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:919
 msgid "Open in email app"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:895
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:916
 msgid "Open in Gmail"
 msgstr ""
 
@@ -12403,7 +12513,7 @@ msgstr "Öppna konfigurationen"
 msgid "Open the dashboard"
 msgstr "Öppna översikten"
 
-#: packages/admin/src/locales/emails.ts:74
+#: packages/admin/src/locales/emails.ts:117
 msgid "Open the sign-in page at the new address:"
 msgstr "Öppna inloggningssidan på den nya adressen:"
 
@@ -12451,7 +12561,7 @@ msgstr "Valfri text som visas när du hovrar"
 msgid "Optional tooltip on hover"
 msgstr "Valfritt verktygstips när du hovrar"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:422
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:434
 msgid "Optional. One per line; the first is the site's main address. Point each domain at this deployment."
 msgstr ""
 
@@ -12500,7 +12610,7 @@ msgid "Ordered page-building blocks"
 msgstr "Block i ordning för att bygga sidor"
 
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:280
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:131
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:143
 #: packages/admin/src/router.tsx:3749
 msgid "Organization"
 msgstr ""
@@ -12509,8 +12619,8 @@ msgstr ""
 msgid "Organization created"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:610
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:622
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:634
 msgid "Organization role"
 msgstr ""
 
@@ -12651,7 +12761,7 @@ msgid "Parent"
 msgstr "Överordnad"
 
 #. placeholder {0}: org.name
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:530
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:542
 msgid "Part of {0}."
 msgstr ""
 
@@ -12715,7 +12825,7 @@ msgstr "Passkeys ({0})"
 msgid "Passkeys are a secure, passwordless way to sign in to your account. You can register multiple passkeys for different devices."
 msgstr "Passkeys är ett säkert, lösenordsfritt sätt att logga in på ditt konto. Du kan registrera flera passkeys för olika enheter."
 
-#: packages/admin/src/locales/emails.ts:76
+#: packages/admin/src/locales/emails.ts:119
 msgid "Passkeys from the old address don't work there. Sign in with an email link, then add a passkey in Security settings."
 msgstr "Passkeys från den gamla adressen fungerar inte där. Logga in med en e-postlänk och lägg sedan till en passkey i säkerhetsinställningarna."
 
@@ -12816,7 +12926,7 @@ msgstr "Väntande"
 msgid "Pending changes"
 msgstr "Väntande ändringar"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1049
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1301
 msgid "Pending invitations"
 msgstr ""
 
@@ -13203,6 +13313,10 @@ msgstr "Förhandsgranska innehåll innan publicering"
 msgid "Preview draft"
 msgstr "Förhandsgranska utkast"
 
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:969
+msgid "Preview email"
+msgstr ""
+
 #. placeholder {0}: section.title
 #: packages/admin/src/components/Sections.tsx:455
 msgid "Preview of {0}"
@@ -13348,11 +13462,6 @@ msgstr "Publicera nu?"
 msgid "Publish, unpublish, schedule, and unschedule content"
 msgstr "Publicera, avpublicera, schemalägga och avboka schemaläggning av innehåll"
 
-#. js-lingui-explicit-id
-#: packages/admin/src/locales/server.ts:91
-msgid "visualEditing.published"
-msgstr "Publicerad"
-
 #: packages/admin/src/components/calendar/CalendarEntry.tsx:43
 #: packages/admin/src/components/calendar/CalendarEntryPanel.tsx:228
 #: packages/admin/src/components/ContentList.tsx:1076
@@ -13365,6 +13474,11 @@ msgstr "Publicerad"
 #: packages/admin/src/components/revisions/RevisionViewBar.tsx:177
 #: packages/admin/src/router.tsx:2029
 msgid "Published"
+msgstr "Publicerad"
+
+#. js-lingui-explicit-id
+#: packages/admin/src/locales/server.ts:91
+msgid "visualEditing.published"
 msgstr "Publicerad"
 
 #. placeholder {0}: isolate(formatDate(latest.publishedAt, i18n.locale))
@@ -13773,7 +13887,7 @@ msgstr "Ta bort"
 #: packages/admin/src/components/ImageFieldRenderer.tsx:605
 #: packages/admin/src/components/ImageFieldRenderer.tsx:846
 #: packages/admin/src/components/media/MediaBrowserItems.tsx:246
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:743
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:755
 #: packages/admin/src/components/multisite/SiteSettingsFields.tsx:110
 #: packages/admin/src/components/PortableTextEditor.tsx:5543
 #: packages/admin/src/components/settings/GeneralSettings.tsx:482
@@ -13813,7 +13927,7 @@ msgstr ""
 #: packages/admin/src/components/ContentEditor.tsx:5609
 #: packages/admin/src/components/ContentEditor.tsx:5675
 #: packages/admin/src/components/ImageFieldRenderer.tsx:833
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:717
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:729
 #: packages/admin/src/components/SeoImageField.tsx:206
 #: packages/admin/src/components/SeoImageField.tsx:207
 msgid "Remove {label}"
@@ -13871,7 +13985,7 @@ msgstr ""
 msgid "Remove link"
 msgstr "Ta bort länk"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:741
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:753
 msgid "Remove member?"
 msgstr ""
 
@@ -13988,13 +14102,13 @@ msgid "Removing starter content"
 msgstr "Tar bort startinnehåll"
 
 #: packages/admin/src/components/editor/ImageDetailPanel.tsx:360
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:744
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:756
 #: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:441
 #: packages/admin/src/components/settings/PasskeyItem.tsx:183
 msgid "Removing..."
 msgstr "Tar bort …"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:159
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:171
 #: packages/admin/src/components/settings/PasskeyItem.tsx:149
 msgid "Rename"
 msgstr "Byt namn"
@@ -14009,7 +14123,7 @@ msgstr "Byt namn på {0}"
 msgid "Rename menu"
 msgstr "Byt namn på menyn"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:208
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:220
 msgid "Rename organization"
 msgstr ""
 
@@ -14234,6 +14348,10 @@ msgstr "Skicka e-post igen"
 msgid "Resend in {resendCooldown}s"
 msgstr "Skicka igen om {resendCooldown} s"
 
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1329
+msgid "Resend invitation"
+msgstr ""
+
 #: packages/admin/src/components/editor/ImageDetailPanel.tsx:444
 #: packages/admin/src/components/MediaDetailPanel.tsx:1722
 #: packages/admin/src/components/MediaDetailPanel.tsx:1772
@@ -14395,7 +14513,7 @@ msgid "Restoring…"
 msgstr "Återställer …"
 
 #: packages/admin/src/components/BulkTagDialog.tsx:446
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:841
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1065
 msgid "Results"
 msgstr "Resultat"
 
@@ -14586,8 +14704,8 @@ msgstr "Riskpoäng: {0}/100"
 msgid "robots.txt"
 msgstr "robots.txt"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:936
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:937
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:957
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:958
 #: packages/admin/src/components/users/InviteUserModal.tsx:200
 #: packages/admin/src/components/users/InviteUserModal.tsx:203
 #: packages/admin/src/components/users/UserDetail.tsx:173
@@ -14600,12 +14718,12 @@ msgstr "Roll"
 msgid "Role {role}"
 msgstr "Roll {role}"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:697
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:709
 msgid "Role of {label}"
 msgstr ""
 
 #. placeholder {0}: site.name
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1013
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1219
 msgid "Role on {0}"
 msgstr ""
 
@@ -14720,8 +14838,8 @@ msgstr "Exempelinnehåll"
 #: packages/admin/src/components/MediaFolderDialog.tsx:207
 #: packages/admin/src/components/MenuEditor.tsx:571
 #: packages/admin/src/components/MenuEditor.tsx:897
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:234
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:586
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:246
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:598
 #: packages/admin/src/components/PortableTextEditor.tsx:1461
 #: packages/admin/src/components/Redirects.tsx:313
 #: packages/admin/src/components/SaveButton.tsx:51
@@ -14839,8 +14957,8 @@ msgstr "När du sparar skapas ett utkast som inte visas på webbplatsen. Du kan 
 #: packages/admin/src/components/MediaFolderDialog.tsx:207
 #: packages/admin/src/components/MenuEditor.tsx:571
 #: packages/admin/src/components/MenuEditor.tsx:897
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:234
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:586
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:246
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:598
 #: packages/admin/src/components/PluginSettings.tsx:154
 #: packages/admin/src/components/PluginSettings.tsx:197
 #: packages/admin/src/components/Redirects.tsx:310
@@ -15561,6 +15679,10 @@ msgstr "Skicka inbjudan"
 msgid "Send magic link"
 msgstr "Skicka magisk länk"
 
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1173
+msgid "Send me a test"
+msgstr ""
+
 #: packages/admin/src/components/users/UserDetail.tsx:342
 msgid "Send Recovery Link"
 msgstr "Skicka återställningslänk"
@@ -15573,7 +15695,7 @@ msgstr "Skicka test"
 msgid "Send Test Email"
 msgstr "Skicka testmejl"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:832
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:879
 msgid "Send the invitation"
 msgstr ""
 
@@ -15590,6 +15712,8 @@ msgid "Sender name (optional)"
 msgstr "Avsändarnamn (valfritt)"
 
 #: packages/admin/src/components/LoginPage.tsx:153
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1173
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1328
 #: packages/admin/src/components/settings/EmailSettings.tsx:410
 #: packages/admin/src/components/settings/GeneralSettings.tsx:672
 #: packages/admin/src/components/SignupPage.tsx:109
@@ -15598,6 +15722,16 @@ msgstr "Avsändarnamn (valfritt)"
 #: packages/admin/src/components/users/UserDetail.tsx:342
 msgid "Sending..."
 msgstr "Skickar …"
+
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1051
+msgid "Sent"
+msgstr ""
+
+#. placeholder {0}: progress.done
+#. placeholder {1}: progress.total
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:983
+msgid "Sent {0} of {1}. Waiting a minute to stay within the email limit..."
+msgstr ""
 
 #: packages/admin/src/components/ContentSettingsPanel.tsx:1294
 #: packages/admin/src/components/ContentTypeEditor.tsx:689
@@ -15859,7 +15993,7 @@ msgstr "Sidofält"
 
 #: packages/admin/src/components/LoginPage.tsx:262
 #: packages/admin/src/components/SignupPage.tsx:466
-#: packages/admin/src/locales/emails.ts:66
+#: packages/admin/src/locales/emails.ts:109
 #: packages/auth-atproto/src/admin.tsx:112
 #: packages/auth-atproto/src/admin.tsx:201
 msgid "Sign in"
@@ -15874,7 +16008,7 @@ msgstr "Logga in"
 msgid "Sign in instead"
 msgstr "Logga in istället"
 
-#: packages/admin/src/locales/emails.ts:63
+#: packages/admin/src/locales/emails.ts:106
 msgid "Sign in to {siteName}"
 msgstr "Logga in på {siteName}"
 
@@ -15886,12 +16020,20 @@ msgstr ""
 msgid "Sign in to your site"
 msgstr "Logga in på din webbplats"
 
+#: packages/admin/src/locales/emails.ts:155
+msgid "Sign in using {email}."
+msgstr ""
+
 #. placeholder {0}: activeProviderEntry.label ?? activeProvider
 #. placeholder {0}: provider.label
 #: packages/admin/src/components/LoginPage.tsx:280
 #: packages/admin/src/components/SetupWizard.tsx:334
 msgid "Sign in with {0}"
 msgstr "Logga in med {0}"
+
+#: packages/admin/src/locales/emails.ts:154
+msgid "Sign in with {provider} using {email}."
+msgstr ""
 
 #: packages/admin/src/components/LoginPage.tsx:278
 #: packages/admin/src/components/MagicLinkConfirmPage.tsx:63
@@ -16001,7 +16143,7 @@ msgstr "Enradig textinmatning"
 msgid "Site"
 msgstr "Webbplats"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:360
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:372
 msgid "Site added"
 msgstr ""
 
@@ -16048,7 +16190,7 @@ msgstr "Importera webbplats"
 msgid "Site Import Analysis"
 msgstr "Analysera webbplatsimport"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:560
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:572
 msgid "Site is online"
 msgstr ""
 
@@ -16056,8 +16198,8 @@ msgstr ""
 msgid "Site Name"
 msgstr "Webbplatsnamn"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:708
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1001
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:720
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1207
 msgid "Site roles of {label}"
 msgstr ""
 
@@ -16112,7 +16254,7 @@ msgstr "Webbplats-URL satt till {url}"
 msgid "Sitemaps and absolute URLs in search and social metadata will use the new domain. Links in emails and plugins keep using {configuredUrl}, set by the deployment configuration."
 msgstr "Webbplatskartor och absoluta URL:er i metadata för sökmotorer och sociala medier använder sedan den nya domänen. Länkar i e-post och tillägg fortsätter att använda {configuredUrl} från driftsättningens konfiguration."
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:250
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:262
 msgid "Sites"
 msgstr ""
 
@@ -16146,7 +16288,7 @@ msgid "Skipped"
 msgstr "Överhoppad"
 
 #. placeholder {0}: conflicts.join(", ")
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:490
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:502
 msgid "Skipped because another account uses the email: {0}"
 msgstr ""
 
@@ -16168,7 +16310,7 @@ msgstr ""
 #: packages/admin/src/components/FieldEditor.tsx:1666
 #: packages/admin/src/components/FieldEditor.tsx:1669
 #: packages/admin/src/components/FieldEditor.tsx:1672
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:411
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:423
 #: packages/admin/src/components/multisite/OrganizationsPage.tsx:184
 #: packages/admin/src/components/RelationForm.tsx:435
 #: packages/admin/src/components/RelationForm.tsx:440
@@ -16276,6 +16418,10 @@ msgstr "En del innehåll kommer att sakna författare"
 #: packages/admin/src/components/settings/transfer/labels.ts:175
 msgid "Some decimal numbers will be rounded"
 msgstr "Vissa decimaltal avrundas"
+
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:886
+msgid "Some emails didn't go out. Send those people the invitation from your own email, or resend it later from Pending invitations."
+msgstr ""
 
 #: packages/admin/src/components/settings/transfer/labels.ts:223
 msgid "Some files listed in the manifest are not in this package."
@@ -16531,8 +16677,12 @@ msgstr "Underfältens slugs kan inte ändras när de har skapats."
 msgid "Sub-Fields"
 msgstr "Underfält"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:878
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:899
 msgid "Subject"
+msgstr ""
+
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1156
+msgid "Subject:"
 msgstr ""
 
 #: packages/admin/src/components/users/roleDefinitions.ts:18
@@ -16759,9 +16909,14 @@ msgstr "Term uppdaterad"
 msgid "Terms"
 msgstr "Termer"
 
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1122
 #: packages/admin/src/components/settings/EmailSettings.tsx:99
 msgid "Test email sent to {to}"
 msgstr "Testmejl skickat till {to}"
+
+#: packages/admin/src/locales/emails.ts:129
+msgid "Test: {subject}"
+msgstr ""
 
 #: packages/admin/src/components/settings/EmailSettings.tsx:399
 msgid "test@example.com"
@@ -16914,6 +17069,15 @@ msgstr ""
 msgid "The download stopped"
 msgstr "Nedladdningen stoppades"
 
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1044
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1127
+msgid "The email provider refused it."
+msgstr ""
+
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1275
+msgid "The email provider refused it. Copy the link and send it yourself."
+msgstr ""
+
 #: packages/admin/src/components/WordPressImport.tsx:1929
 msgid "The existing collection has fields with incompatible types."
 msgstr "Den befintliga samlingen har fält med inkompatibla typer."
@@ -17044,6 +17208,14 @@ msgstr "Namnet på din webbplats, används i sidhuvudet och metadata"
 #: packages/admin/src/components/FieldEditor.tsx:1446
 msgid "The order controls how block types appear in the picker."
 msgstr "Ordningen styr hur blocktyperna visas i väljaren."
+
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1276
+msgid "The organization has reached its email limit. Try again later, or copy the link and send it yourself."
+msgstr ""
+
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1128
+msgid "The organization has reached its email limit. Try again later."
+msgstr ""
 
 #: packages/admin/src/components/settings/transfer/labels.ts:198
 msgid "The package changed. Choose it again before importing."
@@ -17224,7 +17396,7 @@ msgstr "Utgivarens signerade poster och paketet är giltiga. Uppgifter om bygget
 msgid "The site as it was before is saved as {safetyBackup}."
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:388
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:400
 msgid "The site gets its own content and media, kept in the database and storage you choose. You can add its domain now or later."
 msgstr ""
 
@@ -17259,6 +17431,11 @@ msgstr "Startinnehållet ovan tas bort och ersätts med paketets innehåll. Impo
 #: packages/admin/src/components/NonListFieldValue.tsx:26
 msgid "The stored value doesn't match this field's type"
 msgstr "Det lagrade värdet matchar inte fältets typ"
+
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1124
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1135
+msgid "The test email wasn't sent"
+msgstr ""
 
 #: packages/admin/src/components/ThemeMarketplaceBrowse.tsx:153
 msgid "The theme marketplace is empty. Check back later."
@@ -17374,8 +17551,8 @@ msgstr "De här posterna är lösenordsskyddade i WordPress. EmDash har inga lö
 msgid "These may not be the latest comments."
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1050
-msgid "These people join when they first sign in with the invited email. Invitations expire after 7 days; invite someone again to renew theirs."
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1302
+msgid "These people join when they first sign in with the invited email. Invitations expire after 7 days; resend one to renew it for 7 more days."
 msgstr ""
 
 #: packages/admin/src/components/CapabilityConsentDialog.tsx:295
@@ -17489,6 +17666,14 @@ msgstr "Det här ser inte ut som en giltig migreringsnyckel. Generera en ny i ti
 #: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:134
 msgid "This domain is already in the list. Enter a different one."
 msgstr "Domänen finns redan i listan. Ange en annan."
+
+#: packages/admin/src/locales/emails.ts:158
+msgid "This email was sent to {email} because of an invitation to {brandName}. If you weren't expecting it, you can ignore it."
+msgstr ""
+
+#: packages/admin/src/locales/emails.ts:162
+msgid "This email was sent to {email} because you were added to {organizationName} on {brandName}."
+msgstr ""
 
 #: packages/admin/src/components/ContentEditor.tsx:3266
 msgid "This entry changed somewhere else after you opened it."
@@ -17625,6 +17810,10 @@ msgstr "Bilden kunde inte läsas in för beskärning."
 msgid "This import has already started"
 msgstr "Importen har redan startat"
 
+#: packages/admin/src/locales/emails.ts:156
+msgid "This invitation expires on {expiryDate}."
+msgstr ""
+
 #: packages/admin/src/components/LoginPage.tsx:200
 msgid "This invitation link has expired or was already used. If your invitation is still pending, sign in below; otherwise ask for a new one."
 msgstr ""
@@ -17653,7 +17842,7 @@ msgstr ""
 msgid "This link can't be used. Enter a web address, such as https://example.com."
 msgstr "Länken går inte att använda. Ange en webbadress, till exempel https://example.com."
 
-#: packages/admin/src/locales/emails.ts:67
+#: packages/admin/src/locales/emails.ts:110
 msgid "This link expires in 15 minutes."
 msgstr "Länken går ut om 15 minuter."
 
@@ -17661,7 +17850,7 @@ msgstr "Länken går ut om 15 minuter."
 msgid "This link expires in 7 days and can only be used once."
 msgstr "Länken går ut om 7 dagar och kan bara användas en gång."
 
-#: packages/admin/src/locales/emails.ts:59
+#: packages/admin/src/locales/emails.ts:102
 msgid "This link expires in 7 days."
 msgstr "Länken går ut om 7 dagar."
 
@@ -18001,6 +18190,10 @@ msgstr "för att välja"
 msgid "Today"
 msgstr "I dag"
 
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1041
+msgid "Today's email limit is reached. Resend the invitation tomorrow."
+msgstr ""
+
 #: packages/admin/src/components/TaxonomySidebar.tsx:630
 msgid "Toggle"
 msgstr "Markera/avmarkera"
@@ -18038,6 +18231,14 @@ msgstr "TOML"
 #: packages/admin/src/components/calendar/CalendarAgenda.tsx:193
 msgid "Tomorrow"
 msgstr "I morgon"
+
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1043
+msgid "Too many emails this minute. Resend the invitation in a minute."
+msgstr ""
+
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1293
+msgid "Too many emails this minute. Try again in a minute."
+msgstr ""
 
 #: packages/admin/src/components/editor/ImageDetailPanel.tsx:537
 msgid "Tooltip text"
@@ -18359,6 +18560,7 @@ msgstr "Unik identifierare (ULID)"
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:138
 #: packages/admin/src/components/settings/EmailSettings.tsx:463
 #: packages/admin/src/components/users/useRolesConfig.ts:7
+#: packages/admin/src/locales/emails.ts:168
 msgid "Unknown"
 msgstr "Okänd"
 
@@ -19123,7 +19325,7 @@ msgid "Video upload failed. Try again."
 msgstr "Det gick inte att ladda upp videon. Försök igen."
 
 #. placeholder {0}: site.name
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:286
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:298
 msgid "View {0}"
 msgstr ""
 
@@ -19560,7 +19762,7 @@ msgstr "Skriv HTML …"
 msgid "Write JavaScript…"
 msgstr "Skriv JavaScript …"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:835
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:887
 msgid "Write the invitation once and send it to everyone from your own email. Each person signs in with Google using the address it was sent to."
 msgstr ""
 
@@ -19726,9 +19928,18 @@ msgstr "Du kommer att omdirigeras till WordPress för att auktorisera anslutning
 msgid "You'll be signing up as <0>{roleName}</0>"
 msgstr "Du registrerar dig som <0>{roleName}</0>"
 
+#: packages/admin/src/locales/emails.ts:151
+msgid "You'll work on"
+msgstr ""
+
 #. placeholder {0}: org.name
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:796
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:838
 msgid "You're invited to {0}'s website"
+msgstr ""
+
+#: packages/admin/src/locales/emails.ts:127
+#: packages/admin/src/locales/emails.ts:132
+msgid "You're invited to {organizationName}"
 msgstr ""
 
 #: packages/admin/src/components/co-editing/SyncStatus.tsx:156
@@ -19744,11 +19955,28 @@ msgstr "Du är inloggad på {0}"
 msgid "You're signed in via Cloudflare Access"
 msgstr "Du är inloggad via Cloudflare Access"
 
-#: packages/admin/src/locales/emails.ts:54
+#: packages/admin/src/locales/emails.ts:128
+#: packages/admin/src/locales/emails.ts:133
+msgid "You've been added to {organizationName}"
+msgstr ""
+
+#: packages/admin/src/locales/emails.ts:143
+msgid "You've been added to {organizationName} on {brandName}."
+msgstr ""
+
+#: packages/admin/src/locales/emails.ts:97
 msgid "You've been invited to {siteName}"
 msgstr "Du har bjudits in till {siteName}"
 
-#: packages/admin/src/locales/emails.ts:55
+#: packages/admin/src/locales/emails.ts:137
+msgid "You've been invited to help manage {organizationName} on {brandName}."
+msgstr ""
+
+#: packages/admin/src/locales/emails.ts:147
+msgid "You've been invited to help manage {organizationName}."
+msgstr ""
+
+#: packages/admin/src/locales/emails.ts:98
 msgid "You've been invited to join {siteName}."
 msgstr "Du har bjudits in att gå med i {siteName}."
 
@@ -19881,6 +20109,10 @@ msgstr "Ditt namn (valfritt)"
 
 #: packages/admin/src/components/multisite/OrganizationsPage.tsx:131
 msgid "Your organizations"
+msgstr ""
+
+#: packages/admin/src/locales/emails.ts:150
+msgid "Your role"
 msgstr ""
 
 #: packages/admin/src/components/WelcomeModal.tsx:49

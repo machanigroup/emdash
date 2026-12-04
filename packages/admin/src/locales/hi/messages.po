@@ -486,7 +486,7 @@ msgid "{0, plural, one {Add # image} other {Add # images}}"
 msgstr "{0, plural, one {# छवि जोड़ें} other {# छवियाँ जोड़ें}}"
 
 #. placeholder {0}: parsed.valid.length
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:965
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1019
 msgid "{0, plural, one {Add # member} other {Add # members}}"
 msgstr ""
 
@@ -494,6 +494,11 @@ msgstr ""
 #: packages/admin/src/components/MediaPickerModal.tsx:929
 msgid "{0, plural, one {Add # video} other {Add # videos}}"
 msgstr "{0, plural, one {# वीडियो जोड़ें} other {# वीडियो जोड़ें}}"
+
+#. placeholder {0}: parsed.valid.length
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1015
+msgid "{0, plural, one {Add and email # person} other {Add and email # people}}"
+msgstr ""
 
 #. placeholder {0}: bounds.min
 #: packages/admin/src/components/ContentEditor.tsx:5206
@@ -506,7 +511,7 @@ msgid "{0, plural, one {Column deleted} other {# columns deleted}}"
 msgstr "{0, plural, one {कॉलम हटा दिया गया} other {# कॉलम हटा दिए गए}}"
 
 #. placeholder {0}: member.siteRoles.length
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:686
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:698
 msgid "{0, plural, one {Different role on # site} other {Different role on # sites}}"
 msgstr ""
 
@@ -636,7 +641,7 @@ msgstr "{0} आइटम आयात किए जाएंगे"
 
 #. placeholder {0}: removing?.name || removing?.email || ""
 #. placeholder {1}: org.name
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:742
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:754
 msgid "{0} loses access to every site in {1}, including any API tokens they created there."
 msgstr ""
 
@@ -895,6 +900,22 @@ msgstr "{host} किसी पब्लिक एड्रेस पर रि�
 #: packages/admin/src/components/MediaImportSummary.tsx:9
 msgid "{importedFiles, plural, one {<count>#</count> file imported} other {<count>#</count> files imported}}"
 msgstr "{importedFiles, plural, one {<count>#</count> फ़ाइल आयात की गई} other {<count>#</count> फ़ाइलें आयात की गईं}}"
+
+#: packages/admin/src/locales/emails.ts:140
+msgid "{inviterName} added you to {organizationName} on {brandName}."
+msgstr ""
+
+#: packages/admin/src/locales/emails.ts:126
+msgid "{inviterName} invited you to {organizationName}"
+msgstr ""
+
+#: packages/admin/src/locales/emails.ts:134
+msgid "{inviterName} invited you to help manage {organizationName} on {brandName}."
+msgstr ""
+
+#: packages/admin/src/locales/emails.ts:144
+msgid "{inviterName} invited you to help manage {organizationName}."
+msgstr ""
 
 #: packages/admin/src/components/LocaleSwitcher.tsx:117
 msgid "{label} — no translation"
@@ -1244,11 +1265,11 @@ msgstr ""
 msgid "{signingOutName} will be signed out of the admin and every site address. They can sign in again if they still have access."
 msgstr ""
 
-#: packages/admin/src/locales/emails.ts:72
+#: packages/admin/src/locales/emails.ts:115
 msgid "{siteName} has moved to {siteHost}"
 msgstr "{siteName} {siteHost} पर स्थानांतरित हो गया है"
 
-#: packages/admin/src/locales/emails.ts:73
+#: packages/admin/src/locales/emails.ts:116
 msgid "{siteName} is now at {siteHost}. Sign in there from now on."
 msgstr "{siteName} अब {siteHost} पर है। अब से वहीं साइन इन करें।"
 
@@ -1551,7 +1572,7 @@ msgstr "एक मीडिया फ़ाइल का आकार इस स
 msgid "A media file is missing from the package"
 msgstr "पैकेज में एक मीडिया फ़ाइल गायब है"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:155
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:167
 msgid "A member's role here applies to every site in the organization, unless a site gives them a different role."
 msgstr ""
 
@@ -1598,7 +1619,7 @@ msgstr "संबंध तय करता है कि दो कंटें
 msgid "A short description of your site"
 msgstr "आपकी साइट का संक्षिप्त विवरण"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:563
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:575
 msgid "A site that isn't online answers every request with \"Site not found\", and nobody can manage it until it is back online."
 msgstr ""
 
@@ -1669,12 +1690,13 @@ msgstr "स्वीकार करें और इंस्टॉल कर�
 msgid "Accept & Update"
 msgstr "स्वीकार करें और अपडेट करें"
 
+#: packages/admin/src/locales/emails.ts:152
 #: packages/admin/src/router.tsx:538
 msgid "Accept invitation"
 msgstr "आमंत्रण स्वीकार करें"
 
 #: packages/admin/src/components/InviteAcceptPage.tsx:271
-#: packages/admin/src/locales/emails.ts:58
+#: packages/admin/src/locales/emails.ts:101
 msgid "Accept Invite"
 msgstr "आमंत्रण स्वीकार करें"
 
@@ -1978,11 +2000,11 @@ msgstr "लिंक जोड़ें"
 msgid "Add links to build your navigation menu"
 msgstr "अपना नेविगेशन मेनू बनाने के लिए लिंक जोड़ें"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:667
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:679
 msgid "Add member"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:832
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:879
 msgid "Add members"
 msgstr ""
 
@@ -1990,7 +2012,7 @@ msgstr ""
 msgid "Add MIME type or extension"
 msgstr "MIME प्रकार या एक्सटेंशन जोड़ें"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:953
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1002
 msgid "Add more"
 msgstr ""
 
@@ -2009,7 +2031,12 @@ msgid "Add noindex meta tag"
 msgstr "नोइंडेक्स मेटा टैग जोड़ें"
 
 #. placeholder {0}: org.name
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:836
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:889
+msgid "Add one address or many. Each person gets their own invitation email; people without an account are invited to create one and join {0}."
+msgstr ""
+
+#. placeholder {0}: org.name
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:890
 msgid "Add one address or many. People without an account are invited to create one and join {0}."
 msgstr ""
 
@@ -2052,9 +2079,9 @@ msgstr "चयनित जोड़ें"
 msgid "Add SEO metadata fields (title, description, image) and include in sitemap"
 msgstr "SEO मेटाडेटा फ़ील्ड (शीर्षक, विवरण, छवि) जोड़ें और साइटमैप में शामिल करें"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:254
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:386
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:457
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:266
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:398
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:469
 msgid "Add site"
 msgstr ""
 
@@ -2084,7 +2111,7 @@ msgid "Add your social media profiles. These are available to your site's theme 
 msgstr "अपनी सोशल मीडिया प्रोफ़ाइल जोड़ें. ये आपकी साइट की थीम के लिए उपलब्ध हैं और इन्हें हेडर, फ़ूटर या लेखक बायोस में प्रदर्शित किया जा सकता है।"
 
 #: packages/admin/src/components/BulkTagDialog.tsx:66
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:824
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1062
 #: packages/admin/src/components/settings/RestoreBackupSection.tsx:84
 msgid "Added"
 msgstr "जोड़ा गया"
@@ -2092,6 +2119,10 @@ msgstr "जोड़ा गया"
 #: packages/admin/src/components/revisions/change-labels.ts:133
 msgid "Added “{snippet}”"
 msgstr "“{snippet}” जोड़ा गया"
+
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1051
+msgid "Added (email sent)"
+msgstr ""
 
 #: packages/admin/src/components/revisions/change-labels.ts:121
 msgid "Added {label}"
@@ -2155,10 +2186,16 @@ msgstr "इमेज जोड़ी गई"
 msgid "Added:"
 msgstr "जोड़ा गया:"
 
+#. placeholder {0}: progress.done + 1
+#. placeholder {1}: progress.total
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:984
+msgid "Adding {0} of {1}..."
+msgstr ""
+
 #: packages/admin/src/components/MediaStorageImportDialog.tsx:267
 #: packages/admin/src/components/MenuEditor.tsx:670
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:457
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:964
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:469
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1013
 #: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:384
 msgid "Adding..."
 msgstr "जोड़ा जा रहा है..."
@@ -3306,10 +3343,10 @@ msgstr "EmDash तक नहीं पहुँचा जा सका"
 #: packages/admin/src/components/MenuEditor.tsx:664
 #: packages/admin/src/components/MenuEditor.tsx:895
 #: packages/admin/src/components/MenuList.tsx:238
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:228
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:455
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:584
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:957
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:240
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:467
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:596
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1006
 #: packages/admin/src/components/multisite/OrganizationsPage.tsx:196
 #: packages/admin/src/components/multisite/SiteSettingsFields.tsx:216
 #: packages/admin/src/components/PortableTextEditor.tsx:1459
@@ -3350,7 +3387,7 @@ msgstr "{0} रद्द करें"
 msgid "Cancel import"
 msgstr "आयात रद्द करें"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1074
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1337
 msgid "Cancel invitation"
 msgstr ""
 
@@ -3933,11 +3970,11 @@ msgstr "{fieldKey} के लिए संग्रहीत मान साफ
 msgid "Cleared {label}"
 msgstr "{label} साफ़ किया गया"
 
-#: packages/admin/src/locales/emails.ts:57
+#: packages/admin/src/locales/emails.ts:100
 msgid "Click the button below to create your account:"
 msgstr "अपना खाता बनाने के लिए नीचे दिए बटन पर क्लिक करें:"
 
-#: packages/admin/src/locales/emails.ts:65
+#: packages/admin/src/locales/emails.ts:108
 msgid "Click the button below to sign in:"
 msgstr "साइन इन करने के लिए नीचे दिए बटन पर क्लिक करें:"
 
@@ -3949,11 +3986,11 @@ msgstr "अपना खाता सेट करना जारी रखन�
 msgid "Click the link in the email to sign in."
 msgstr "साइन इन करने के लिए ईमेल में दिए गए लिंक पर क्लिक करें।"
 
-#: packages/admin/src/locales/emails.ts:56
+#: packages/admin/src/locales/emails.ts:99
 msgid "Click this link to create your account:"
 msgstr "अपना खाता बनाने के लिए इस लिंक पर क्लिक करें:"
 
-#: packages/admin/src/locales/emails.ts:64
+#: packages/admin/src/locales/emails.ts:107
 msgid "Click this link to sign in to {siteName}:"
 msgstr "{siteName} में साइन इन करने के लिए इस लिंक पर क्लिक करें:"
 
@@ -4557,8 +4594,9 @@ msgstr "योगदानकर्ता"
 #: packages/admin/src/components/co-editing/SyncStatus.tsx:240
 #: packages/admin/src/components/editor/CodeBlockNode.tsx:254
 #: packages/admin/src/components/editor/CodeBlockNode.tsx:278
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:868
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:904
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:925
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1087
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1355
 #: packages/admin/src/components/settings/transfer/CopyableDigest.tsx:43
 #: packages/admin/src/components/settings/transfer/ImportSection.tsx:576
 msgid "Copied"
@@ -4590,11 +4628,12 @@ msgstr "कॉपी करना असफल रहा"
 msgid "Copy invite link"
 msgstr "आमंत्रण लिंक कॉपी करें"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:868
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1087
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1355
 msgid "Copy link"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:904
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:925
 msgid "Copy message"
 msgstr ""
 
@@ -4709,7 +4748,7 @@ msgstr "पुष्टि नहीं हो सकी कि {origin} इस 
 msgid "Couldn’t add the menu item"
 msgstr "मेनू आइटम नहीं जोड़ा जा सका"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:788
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:827
 msgid "Couldn't add this address"
 msgstr ""
 
@@ -5221,7 +5260,7 @@ msgstr "डार्क मोड वेरिएंट"
 msgid "Dashboard"
 msgstr "डैशबोर्ड"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:429
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:441
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:179
 msgid "Database"
 msgstr ""
@@ -5743,7 +5782,7 @@ msgstr "डिवाइस-बाध्य"
 msgid "Device-bound passkey"
 msgstr "डिवाइस-बाउंड पासकी"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:569
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:581
 msgid "Did this site have its own accounts before it joined? Import them so those people can sign in here, with the roles they had on the site."
 msgstr ""
 
@@ -5788,7 +5827,7 @@ msgstr "उपयोगकर्ता को अक्षम करें"
 msgid "Disable User?"
 msgstr "उपयोगकर्ता को अक्षम करें?"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:266
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:278
 #: packages/admin/src/components/multisite/PeoplePage.tsx:107
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:51
 #: packages/admin/src/components/PluginManager.tsx:475
@@ -5973,8 +6012,8 @@ msgstr "मैप न करें"
 #: packages/admin/src/components/BylineCreditsEditor.tsx:777
 #: packages/admin/src/components/ContentList.tsx:1284
 #: packages/admin/src/components/MediaUploadDialog.tsx:498
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:943
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1031
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:991
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1237
 #: packages/admin/src/components/users/InviteUserModal.tsx:225
 #: packages/admin/src/components/WordPressImport.tsx:2195
 msgid "Done"
@@ -6223,6 +6262,10 @@ msgstr "प्रत्येक {linkingSideName} से लिंक"
 msgid "Each path segment can contain at most one placeholder, e.g. {0}"
 msgstr "पथ के प्रत्येक सेगमेंट में अधिकतम एक प्लेसहोल्डर हो सकता है, जैसे {0}"
 
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:884
+msgid "Each person got their own email with a link to accept. They sign in using the address it was sent to."
+msgstr ""
+
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:230
 msgid "Each site's database, last publish and webhook call, last backup, media, and scheduled publishing."
 msgstr ""
@@ -6257,8 +6300,8 @@ msgstr "संपादन करना"
 #. placeholder {0}: collection.label
 #. placeholder {0}: domain.domain
 #: packages/admin/src/components/ContentTypeList.tsx:384
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:298
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:529
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:310
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:541
 #: packages/admin/src/components/PortableTextEditor.tsx:1401
 #: packages/admin/src/components/RelationFormPanel.tsx:128
 #: packages/admin/src/components/RelationList.tsx:183
@@ -6552,7 +6595,7 @@ msgstr "ईमेल"
 msgid "Email address"
 msgstr "मेल पता"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:923
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:944
 msgid "Email addresses"
 msgstr ""
 
@@ -7097,14 +7140,14 @@ msgstr "सभी को फैलाएँ"
 msgid "Expand details"
 msgstr "विवरण विस्तृत करें"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1062
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1314
 #: packages/admin/src/components/settings/transfer/ExportSection.tsx:303
 #: packages/admin/src/components/settings/transfer/ExportSection.tsx:307
 msgid "Expired"
 msgstr "समाप्त हो गया"
 
 #. placeholder {0}: expiryDate.format(new Date(invite.expiresAt))
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1064
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1316
 msgid "Expires {0}"
 msgstr ""
 
@@ -7195,7 +7238,7 @@ msgstr "ब्लॉक टाइप का वर्शन एक्टिव�
 msgid "Failed to add domain"
 msgstr "डोमेन जोड़ने में असफल"
 
-#: packages/admin/src/lib/api/multisite.ts:211
+#: packages/admin/src/lib/api/multisite.ts:242
 msgid "Failed to add member"
 msgstr ""
 
@@ -7203,7 +7246,7 @@ msgstr ""
 msgid "Failed to add passkey"
 msgstr "पासकी जोड़ने में असफल"
 
-#: packages/admin/src/lib/api/multisite.ts:161
+#: packages/admin/src/lib/api/multisite.ts:192
 msgid "Failed to add site"
 msgstr ""
 
@@ -7236,16 +7279,16 @@ msgstr "रिक्वेस्ट मंज़ूर करने में �
 msgid "Failed to cancel import"
 msgstr "इम्पोर्ट रद्द करने में असफल"
 
-#: packages/admin/src/lib/api/multisite.ts:235
+#: packages/admin/src/lib/api/multisite.ts:266
 msgid "Failed to cancel invitation"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:647
-#: packages/admin/src/lib/api/multisite.ts:219
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:659
+#: packages/admin/src/lib/api/multisite.ts:250
 msgid "Failed to change role"
 msgstr ""
 
-#: packages/admin/src/lib/api/multisite.ts:246
+#: packages/admin/src/lib/api/multisite.ts:311
 msgid "Failed to change site role"
 msgstr ""
 
@@ -7253,7 +7296,7 @@ msgstr ""
 msgid "Failed to change the domain"
 msgstr "डोमेन बदलने में असफल"
 
-#: packages/admin/src/lib/api/multisite.ts:183
+#: packages/admin/src/lib/api/multisite.ts:214
 msgid "Failed to change the logo"
 msgstr ""
 
@@ -7357,7 +7400,7 @@ msgstr "मेनू आइटम बनाने में असफल"
 msgid "Failed to create menu translation"
 msgstr "मेनू अनुवाद बनाने में असफल"
 
-#: packages/admin/src/lib/api/multisite.ts:135
+#: packages/admin/src/lib/api/multisite.ts:166
 msgid "Failed to create organization"
 msgstr ""
 
@@ -7520,7 +7563,7 @@ msgstr "उपयोगकर्ता अकाउंट बंद करने
 msgid "Failed to discard draft"
 msgstr "ड्राफ़्ट हटाने में असफल"
 
-#: packages/admin/src/lib/api/multisite.ts:345
+#: packages/admin/src/lib/api/multisite.ts:410
 msgid "Failed to disconnect the application"
 msgstr ""
 
@@ -7857,7 +7900,7 @@ msgstr "अपलोड URL प्राप्त करने में अस�
 msgid "Failed to import"
 msgstr "इम्पोर्ट करने में असफल"
 
-#: packages/admin/src/lib/api/multisite.ts:261
+#: packages/admin/src/lib/api/multisite.ts:326
 msgid "Failed to import accounts"
 msgstr ""
 
@@ -7924,7 +7967,7 @@ msgstr "बायलाइन लोड करने में असफल: {0}
 msgid "Failed to load comments"
 msgstr ""
 
-#: packages/admin/src/lib/api/multisite.ts:338
+#: packages/admin/src/lib/api/multisite.ts:403
 msgid "Failed to load connected applications"
 msgstr ""
 
@@ -7967,13 +8010,13 @@ msgstr "इम्पोर्ट लोड करने में असफल"
 msgid "visualEditing.mediaLoadFailed"
 msgstr "मीडिया लोड करने में असफल"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:145
-#: packages/admin/src/lib/api/multisite.ts:140
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:157
+#: packages/admin/src/lib/api/multisite.ts:171
 msgid "Failed to load organization"
 msgstr ""
 
 #: packages/admin/src/components/multisite/OrganizationsPage.tsx:75
-#: packages/admin/src/lib/api/multisite.ts:127
+#: packages/admin/src/lib/api/multisite.ts:158
 msgid "Failed to load organizations"
 msgstr ""
 
@@ -7986,7 +8029,7 @@ msgid "Failed to load passkeys"
 msgstr "पासकीज़ लोड करने में असफल"
 
 #: packages/admin/src/components/multisite/PeoplePage.tsx:85
-#: packages/admin/src/lib/api/multisite.ts:305
+#: packages/admin/src/lib/api/multisite.ts:370
 msgid "Failed to load people"
 msgstr ""
 
@@ -8016,17 +8059,22 @@ msgstr ""
 msgid "Failed to load setup"
 msgstr "सेटअप लोड करने में असफल"
 
-#: packages/admin/src/lib/api/multisite.ts:153
+#: packages/admin/src/lib/api/multisite.ts:184
 msgid "Failed to load site storage options"
 msgstr ""
 
-#: packages/admin/src/lib/api/multisite.ts:115
+#: packages/admin/src/lib/api/multisite.ts:146
 msgid "Failed to load sites"
 msgstr ""
 
 #: packages/admin/src/lib/api/calendar.ts:49
 msgid "Failed to load the calendar"
 msgstr "कैलेंडर लोड करने में असफल"
+
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1151
+#: packages/admin/src/lib/api/multisite.ts:288
+msgid "Failed to load the email preview"
+msgstr ""
 
 #: packages/admin/src/lib/api/publish-webhook.ts:41
 msgid "Failed to load the live site's answer"
@@ -8073,8 +8121,8 @@ msgstr "एंट्री लॉक करने में असफल"
 msgid "Failed to notify the live site"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:110
-#: packages/admin/src/lib/api/multisite.ts:270
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:122
+#: packages/admin/src/lib/api/multisite.ts:335
 msgid "Failed to open the site"
 msgstr ""
 
@@ -8126,7 +8174,7 @@ msgstr "ऑर्फ़न टेबल रजिस्टर करने म�
 msgid "Failed to release the entry lock"
 msgstr "एंट्री का लॉक हटाने में असफल"
 
-#: packages/admin/src/lib/api/multisite.ts:227
+#: packages/admin/src/lib/api/multisite.ts:258
 msgid "Failed to remove member"
 msgstr ""
 
@@ -8139,7 +8187,7 @@ msgstr "पासकी निकालने में असफल"
 msgid "Failed to rename media folder"
 msgstr "मीडिया फ़ोल्डर का नाम बदलने में असफल"
 
-#: packages/admin/src/lib/api/multisite.ts:148
+#: packages/admin/src/lib/api/multisite.ts:179
 msgid "Failed to rename organization"
 msgstr ""
 
@@ -8179,6 +8227,11 @@ msgstr "मीडिया इमेज बदलने में असफल"
 
 #: packages/admin/src/lib/api/editorial-threads.ts:133
 msgid "Failed to reply"
+msgstr ""
+
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1290
+#: packages/admin/src/lib/api/multisite.ts:275
+msgid "Failed to resend the invitation"
 msgstr ""
 
 #: packages/admin/src/router.tsx:771
@@ -8272,6 +8325,10 @@ msgstr "पुनर्प्राप्ति लिंक भेजने म
 msgid "Failed to send test email"
 msgstr "परीक्षण ईमेल भेजने में असफल"
 
+#: packages/admin/src/lib/api/multisite.ts:300
+msgid "Failed to send the test email"
+msgstr ""
+
 #: packages/admin/src/components/SignupPage.tsx:376
 msgid "Failed to send verification email"
 msgstr "सत्यापन ईमेल भेजने में असफल"
@@ -8290,7 +8347,7 @@ msgstr ""
 msgid "Failed to sign out the session"
 msgstr ""
 
-#: packages/admin/src/lib/api/multisite.ts:314
+#: packages/admin/src/lib/api/multisite.ts:379
 msgid "Failed to sign the person out"
 msgstr ""
 
@@ -8428,7 +8485,7 @@ msgstr "अनुभाग अद्यतन करने में असफ�
 msgid "Failed to update settings"
 msgstr "सेटिंग्स अपडेट करने में असफल"
 
-#: packages/admin/src/lib/api/multisite.ts:169
+#: packages/admin/src/lib/api/multisite.ts:200
 msgid "Failed to update site"
 msgstr ""
 
@@ -8464,7 +8521,7 @@ msgstr "फ़ाइल अपलोड करने में असफल"
 msgid "Failed to upload media"
 msgstr "मीडिया अपलोड करने में असफल"
 
-#: packages/admin/src/lib/api/multisite.ts:198
+#: packages/admin/src/lib/api/multisite.ts:229
 msgid "Failed to upload the logo"
 msgstr ""
 
@@ -8878,7 +8935,7 @@ msgstr "शुरू हो जाओ"
 msgid "GitHub"
 msgstr "GitHub"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1003
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1209
 msgid "Give {label} a different role on a site, or keep their organization role."
 msgstr ""
 
@@ -8919,7 +8976,7 @@ msgstr ""
 msgid "Go to Dashboard"
 msgstr "डैशबोर्ड पर जाएँ"
 
-#: packages/admin/src/locales/emails.ts:75
+#: packages/admin/src/locales/emails.ts:118
 msgid "Go to sign-in"
 msgstr ""
 
@@ -9061,7 +9118,7 @@ msgid "Height"
 msgstr "ऊंचाई"
 
 #. placeholder {0}: org.name
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:798
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:840
 msgid ""
 "Hello,\n"
 "\n"
@@ -9097,6 +9154,10 @@ msgstr ""
 
 #: packages/admin/src/components/calendar/CalendarAgenda.tsx:119
 msgid "Hide earlier entries"
+msgstr ""
+
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:969
+msgid "Hide email preview"
 msgstr ""
 
 #: packages/admin/src/components/ContentTypeEditor.tsx:611
@@ -9185,7 +9246,7 @@ msgstr ""
 msgid "Host and user are required."
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:421
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:433
 #: packages/admin/src/components/multisite/SiteSettingsFields.tsx:257
 msgid "Hostnames"
 msgstr ""
@@ -9284,11 +9345,15 @@ msgstr "पहचान"
 msgid "If an account exists for <0>{email}</0>, we've sent a sign-in link."
 msgstr "यदि कोई खाता <0>{email}</0> के लिए मौजूद है, तो हमने एक साइन-इन लिंक भेजा है।"
 
+#: packages/admin/src/locales/emails.ts:157
+msgid "If the button doesn't work, copy this link into your browser:"
+msgstr ""
+
 #: packages/admin/src/components/settings/ChangeDomainDialog.tsx:188
 msgid "If the site can't be reached from the internet yet, for example on localhost or behind a login, you can use the address without the check."
 msgstr ""
 
-#: packages/admin/src/locales/emails.ts:68
+#: packages/admin/src/locales/emails.ts:111
 msgid "If you didn't request this, you can safely ignore this email."
 msgstr ""
 
@@ -9429,7 +9494,7 @@ msgstr ""
 msgid "Import a site package into this site while it is empty, overwriting its initial setup. Admin includes this; choose it instead of Admin to give an agent narrower access."
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:577
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:589
 msgid "Import accounts"
 msgstr ""
 
@@ -9509,7 +9574,7 @@ msgstr "EmDash निर्यातक के माध्यम से आय�
 msgid "Imported"
 msgstr "आयातित"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:487
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:499
 msgid "Imported {imported} accounts, {linked} already here"
 msgstr ""
 
@@ -9564,7 +9629,7 @@ msgstr ""
 msgid "Importing terms and bylines"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:577
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:589
 msgid "Importing..."
 msgstr ""
 
@@ -9791,8 +9856,29 @@ msgstr "अमान्य लिंक"
 msgid "Invalid port"
 msgstr ""
 
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1160
+msgid "Invitation email preview"
+msgstr ""
+
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1282
+msgid "Invitation renewed until {until}"
+msgstr ""
+
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1272
+msgid "Invitation renewed, but the email wasn't sent"
+msgstr ""
+
+#. placeholder {0}: result.email
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1265
+msgid "Invitation sent to {0}"
+msgstr ""
+
 #: packages/admin/src/routes/users.tsx:157
 msgid "Invitation sent to {email}"
+msgstr ""
+
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:879
+msgid "Invitations sent"
 msgstr ""
 
 #: packages/admin/src/components/InviteAcceptPage.tsx:272
@@ -9820,7 +9906,7 @@ msgstr ""
 msgid "Invite your first team member"
 msgstr "अपने पहले टीम सदस्य को आमंत्रित करें"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:824
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1062
 msgid "Invited"
 msgstr ""
 
@@ -9850,6 +9936,10 @@ msgstr ""
 
 #: packages/admin/src/components/auth/PasskeyRegistration.tsx:507
 msgid "It is stored by the authenticator or credential manager you selected in the secure system prompt."
+msgstr ""
+
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1266
+msgid "It now expires {until}."
 msgstr ""
 
 #: packages/admin/src/components/settings/transfer/ImportReview.tsx:459
@@ -9926,6 +10016,14 @@ msgstr "नौकरी_शीर्षक"
 
 #: packages/admin/src/components/EntryLockNotice.tsx:148
 msgid "Join"
+msgstr ""
+
+#: packages/admin/src/locales/emails.ts:131
+msgid "Join {organizationName} as {role}."
+msgstr ""
+
+#: packages/admin/src/locales/emails.ts:130
+msgid "Join {organizationName} on {brandName} as {role}."
 msgstr ""
 
 #: packages/admin/src/components/EntryLockNotice.tsx:167
@@ -10461,6 +10559,10 @@ msgstr "प्लगइन लोड हो रहा है..."
 msgid "Loading preview"
 msgstr ""
 
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1146
+msgid "Loading preview..."
+msgstr ""
+
 #: packages/admin/src/components/Redirects.tsx:804
 msgid "Loading redirects..."
 msgstr "रीडायरेक्ट लोड हो रहे हैं..."
@@ -10525,7 +10627,7 @@ msgstr "विजेट लोड हो रहे हैं..."
 #: packages/admin/src/components/MediaLibrary.tsx:1352
 #: packages/admin/src/components/MediaUsedIn.tsx:245
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:354
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:137
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:149
 #: packages/admin/src/components/multisite/OrganizationsPage.tsx:64
 #: packages/admin/src/components/multisite/PeoplePage.tsx:80
 #: packages/admin/src/components/multisite/PeoplePage.tsx:168
@@ -10660,7 +10762,7 @@ msgstr "मुख्य साइडबार"
 msgid "Make primary"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:280
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:292
 #: packages/admin/src/components/Sidebar.tsx:468
 msgid "Manage"
 msgstr "प्रबंधित करना"
@@ -10886,7 +10988,7 @@ msgstr "मीडिया पढ़ें"
 msgid "Media results"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:441
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:453
 msgid "Media storage"
 msgstr ""
 
@@ -10928,7 +11030,7 @@ msgstr "मीडिया लिखें"
 msgid "Medium section heading"
 msgstr "मध्यम अनुभाग शीर्षक"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:663
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:675
 msgid "Members"
 msgstr ""
 
@@ -11008,7 +11110,7 @@ msgstr "मेनू प्रबंधित करें"
 msgid "Merge selected cells"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:883
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:904
 msgid "Message"
 msgstr ""
 
@@ -11373,9 +11475,9 @@ msgstr "मेरा अद्भुत ब्लॉग"
 #: packages/admin/src/components/MediaFolderDialog.tsx:169
 #: packages/admin/src/components/MenuList.tsx:220
 #: packages/admin/src/components/MenuList.tsx:223
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:220
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:401
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:542
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:232
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:413
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:554
 #: packages/admin/src/components/multisite/OrganizationsPage.tsx:174
 #: packages/admin/src/components/TaxonomyManager.tsx:726
 #: packages/admin/src/components/TaxonomyManager.tsx:977
@@ -11726,7 +11828,7 @@ msgstr ""
 msgid "No detailed description available."
 msgstr "कोई विस्तृत विवरण उपलब्ध नहीं है."
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:272
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:284
 #: packages/admin/src/components/multisite/SiteSwitcher.tsx:57
 msgid "No domain yet"
 msgstr ""
@@ -12047,11 +12149,11 @@ msgstr ""
 msgid "No sites yet."
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:312
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:324
 msgid "No sites yet. A deployment Admin can add them."
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:311
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:323
 msgid "No sites yet. Add one to start publishing."
 msgstr ""
 
@@ -12126,7 +12228,7 @@ msgid "noreply@example.com"
 msgstr ""
 
 #. placeholder {0}: parsed.invalid.join(", ")
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:931
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:952
 msgid "Not an email address: {0}"
 msgstr ""
 
@@ -12159,6 +12261,10 @@ msgstr ""
 
 #: packages/admin/src/components/ContentEditor.tsx:3625
 msgid "Not saved yet"
+msgstr ""
+
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1057
+msgid "Not sent"
 msgstr ""
 
 #: packages/admin/src/components/ContentList.tsx:1714
@@ -12290,7 +12396,7 @@ msgstr ""
 msgid "One MIME type per line, such as image/png. End a line with a slash, such as video/, to allow every type in that group."
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:924
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:945
 msgid "One per line, or separated by commas."
 msgstr ""
 
@@ -12348,6 +12454,10 @@ msgstr ""
 msgid "Open {0} in a new tab"
 msgstr ""
 
+#: packages/admin/src/locales/emails.ts:153
+msgid "Open {brandName}"
+msgstr ""
+
 #. placeholder {0}: folder.name
 #: packages/admin/src/components/media/MediaBrowserItems.tsx:204
 #: packages/admin/src/components/MediaLibrary.tsx:1467
@@ -12364,11 +12474,11 @@ msgstr ""
 msgid "Open in editor"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:898
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:919
 msgid "Open in email app"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:895
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:916
 msgid "Open in Gmail"
 msgstr ""
 
@@ -12403,7 +12513,7 @@ msgstr ""
 msgid "Open the dashboard"
 msgstr ""
 
-#: packages/admin/src/locales/emails.ts:74
+#: packages/admin/src/locales/emails.ts:117
 msgid "Open the sign-in page at the new address:"
 msgstr ""
 
@@ -12451,7 +12561,7 @@ msgstr ""
 msgid "Optional tooltip on hover"
 msgstr "होवर पर वैकल्पिक टूलटिप"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:422
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:434
 msgid "Optional. One per line; the first is the site's main address. Point each domain at this deployment."
 msgstr ""
 
@@ -12500,7 +12610,7 @@ msgid "Ordered page-building blocks"
 msgstr ""
 
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:280
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:131
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:143
 #: packages/admin/src/router.tsx:3749
 msgid "Organization"
 msgstr ""
@@ -12509,8 +12619,8 @@ msgstr ""
 msgid "Organization created"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:610
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:622
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:634
 msgid "Organization role"
 msgstr ""
 
@@ -12651,7 +12761,7 @@ msgid "Parent"
 msgstr "माता-पिता"
 
 #. placeholder {0}: org.name
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:530
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:542
 msgid "Part of {0}."
 msgstr ""
 
@@ -12715,7 +12825,7 @@ msgstr "पासकीज़ ({0})"
 msgid "Passkeys are a secure, passwordless way to sign in to your account. You can register multiple passkeys for different devices."
 msgstr "पासकीज़ आपके खाते में साइन इन करने का एक सुरक्षित, पासवर्ड रहित तरीका है। आप विभिन्न उपकरणों के लिए एकाधिक पासकी पंजीकृत कर सकते हैं।"
 
-#: packages/admin/src/locales/emails.ts:76
+#: packages/admin/src/locales/emails.ts:119
 msgid "Passkeys from the old address don't work there. Sign in with an email link, then add a passkey in Security settings."
 msgstr ""
 
@@ -12816,7 +12926,7 @@ msgstr "लंबित"
 msgid "Pending changes"
 msgstr "लंबित परिवर्तन"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1049
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1301
 msgid "Pending invitations"
 msgstr ""
 
@@ -13203,6 +13313,10 @@ msgstr "प्रकाशन से पहले कंटेंट का प�
 msgid "Preview draft"
 msgstr "ड्राफ्ट का पूर्वावलोकन करें"
 
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:969
+msgid "Preview email"
+msgstr ""
+
 #. placeholder {0}: section.title
 #: packages/admin/src/components/Sections.tsx:455
 msgid "Preview of {0}"
@@ -13348,11 +13462,6 @@ msgstr ""
 msgid "Publish, unpublish, schedule, and unschedule content"
 msgstr ""
 
-#. js-lingui-explicit-id
-#: packages/admin/src/locales/server.ts:91
-msgid "visualEditing.published"
-msgstr ""
-
 #: packages/admin/src/components/calendar/CalendarEntry.tsx:43
 #: packages/admin/src/components/calendar/CalendarEntryPanel.tsx:228
 #: packages/admin/src/components/ContentList.tsx:1076
@@ -13366,6 +13475,11 @@ msgstr ""
 #: packages/admin/src/router.tsx:2029
 msgid "Published"
 msgstr "प्रकाशित"
+
+#. js-lingui-explicit-id
+#: packages/admin/src/locales/server.ts:91
+msgid "visualEditing.published"
+msgstr ""
 
 #. placeholder {0}: isolate(formatDate(latest.publishedAt, i18n.locale))
 #: packages/admin/src/components/MarketplacePluginDetail.tsx:348
@@ -13773,7 +13887,7 @@ msgstr ""
 #: packages/admin/src/components/ImageFieldRenderer.tsx:605
 #: packages/admin/src/components/ImageFieldRenderer.tsx:846
 #: packages/admin/src/components/media/MediaBrowserItems.tsx:246
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:743
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:755
 #: packages/admin/src/components/multisite/SiteSettingsFields.tsx:110
 #: packages/admin/src/components/PortableTextEditor.tsx:5543
 #: packages/admin/src/components/settings/GeneralSettings.tsx:482
@@ -13813,7 +13927,7 @@ msgstr ""
 #: packages/admin/src/components/ContentEditor.tsx:5609
 #: packages/admin/src/components/ContentEditor.tsx:5675
 #: packages/admin/src/components/ImageFieldRenderer.tsx:833
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:717
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:729
 #: packages/admin/src/components/SeoImageField.tsx:206
 #: packages/admin/src/components/SeoImageField.tsx:207
 msgid "Remove {label}"
@@ -13871,7 +13985,7 @@ msgstr ""
 msgid "Remove link"
 msgstr "लिंक हटाएँ"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:741
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:753
 msgid "Remove member?"
 msgstr ""
 
@@ -13988,13 +14102,13 @@ msgid "Removing starter content"
 msgstr ""
 
 #: packages/admin/src/components/editor/ImageDetailPanel.tsx:360
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:744
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:756
 #: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:441
 #: packages/admin/src/components/settings/PasskeyItem.tsx:183
 msgid "Removing..."
 msgstr "हटाया जा रहा है..."
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:159
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:171
 #: packages/admin/src/components/settings/PasskeyItem.tsx:149
 msgid "Rename"
 msgstr "नाम बदलें"
@@ -14009,7 +14123,7 @@ msgstr "नाम बदलें{0}"
 msgid "Rename menu"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:208
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:220
 msgid "Rename organization"
 msgstr ""
 
@@ -14234,6 +14348,10 @@ msgstr "ईमेल दुबारा भेजें"
 msgid "Resend in {resendCooldown}s"
 msgstr "{resendCooldown}s में पुनः भेजें"
 
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1329
+msgid "Resend invitation"
+msgstr ""
+
 #: packages/admin/src/components/editor/ImageDetailPanel.tsx:444
 #: packages/admin/src/components/MediaDetailPanel.tsx:1722
 #: packages/admin/src/components/MediaDetailPanel.tsx:1772
@@ -14395,7 +14513,7 @@ msgid "Restoring…"
 msgstr ""
 
 #: packages/admin/src/components/BulkTagDialog.tsx:446
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:841
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1065
 msgid "Results"
 msgstr ""
 
@@ -14586,8 +14704,8 @@ msgstr "जोखिम स्कोर: {0}/100"
 msgid "robots.txt"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:936
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:937
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:957
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:958
 #: packages/admin/src/components/users/InviteUserModal.tsx:200
 #: packages/admin/src/components/users/InviteUserModal.tsx:203
 #: packages/admin/src/components/users/UserDetail.tsx:173
@@ -14600,12 +14718,12 @@ msgstr "भूमिका"
 msgid "Role {role}"
 msgstr "भूमिका {role}"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:697
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:709
 msgid "Role of {label}"
 msgstr ""
 
 #. placeholder {0}: site.name
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1013
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1219
 msgid "Role on {0}"
 msgstr ""
 
@@ -14720,8 +14838,8 @@ msgstr ""
 #: packages/admin/src/components/MediaFolderDialog.tsx:207
 #: packages/admin/src/components/MenuEditor.tsx:571
 #: packages/admin/src/components/MenuEditor.tsx:897
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:234
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:586
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:246
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:598
 #: packages/admin/src/components/PortableTextEditor.tsx:1461
 #: packages/admin/src/components/Redirects.tsx:313
 #: packages/admin/src/components/SaveButton.tsx:51
@@ -14839,8 +14957,8 @@ msgstr ""
 #: packages/admin/src/components/MediaFolderDialog.tsx:207
 #: packages/admin/src/components/MenuEditor.tsx:571
 #: packages/admin/src/components/MenuEditor.tsx:897
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:234
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:586
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:246
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:598
 #: packages/admin/src/components/PluginSettings.tsx:154
 #: packages/admin/src/components/PluginSettings.tsx:197
 #: packages/admin/src/components/Redirects.tsx:310
@@ -15561,6 +15679,10 @@ msgstr "आमंत्रण भेजो"
 msgid "Send magic link"
 msgstr "जादुई लिंक भेजें"
 
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1173
+msgid "Send me a test"
+msgstr ""
+
 #: packages/admin/src/components/users/UserDetail.tsx:342
 msgid "Send Recovery Link"
 msgstr "पुनर्प्राप्ति लिंक भेजें"
@@ -15573,7 +15695,7 @@ msgstr "परीक्षण भेजें"
 msgid "Send Test Email"
 msgstr "परीक्षण ईमेल भेजें"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:832
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:879
 msgid "Send the invitation"
 msgstr ""
 
@@ -15590,6 +15712,8 @@ msgid "Sender name (optional)"
 msgstr ""
 
 #: packages/admin/src/components/LoginPage.tsx:153
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1173
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1328
 #: packages/admin/src/components/settings/EmailSettings.tsx:410
 #: packages/admin/src/components/settings/GeneralSettings.tsx:672
 #: packages/admin/src/components/SignupPage.tsx:109
@@ -15598,6 +15722,16 @@ msgstr ""
 #: packages/admin/src/components/users/UserDetail.tsx:342
 msgid "Sending..."
 msgstr "भेजा जा रहा है..."
+
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1051
+msgid "Sent"
+msgstr ""
+
+#. placeholder {0}: progress.done
+#. placeholder {1}: progress.total
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:983
+msgid "Sent {0} of {1}. Waiting a minute to stay within the email limit..."
+msgstr ""
 
 #: packages/admin/src/components/ContentSettingsPanel.tsx:1294
 #: packages/admin/src/components/ContentTypeEditor.tsx:689
@@ -15859,7 +15993,7 @@ msgstr ""
 
 #: packages/admin/src/components/LoginPage.tsx:262
 #: packages/admin/src/components/SignupPage.tsx:466
-#: packages/admin/src/locales/emails.ts:66
+#: packages/admin/src/locales/emails.ts:109
 #: packages/auth-atproto/src/admin.tsx:112
 #: packages/auth-atproto/src/admin.tsx:201
 msgid "Sign in"
@@ -15874,7 +16008,7 @@ msgstr "दाखिल करना"
 msgid "Sign in instead"
 msgstr "इसके बजाय साइन इन करें"
 
-#: packages/admin/src/locales/emails.ts:63
+#: packages/admin/src/locales/emails.ts:106
 msgid "Sign in to {siteName}"
 msgstr ""
 
@@ -15886,12 +16020,20 @@ msgstr ""
 msgid "Sign in to your site"
 msgstr "अपनी साइट पर साइन इन करें"
 
+#: packages/admin/src/locales/emails.ts:155
+msgid "Sign in using {email}."
+msgstr ""
+
 #. placeholder {0}: activeProviderEntry.label ?? activeProvider
 #. placeholder {0}: provider.label
 #: packages/admin/src/components/LoginPage.tsx:280
 #: packages/admin/src/components/SetupWizard.tsx:334
 msgid "Sign in with {0}"
 msgstr "{0} से साइन इन करें"
+
+#: packages/admin/src/locales/emails.ts:154
+msgid "Sign in with {provider} using {email}."
+msgstr ""
 
 #: packages/admin/src/components/LoginPage.tsx:278
 #: packages/admin/src/components/MagicLinkConfirmPage.tsx:63
@@ -16001,7 +16143,7 @@ msgstr "सिंगल लाइन टेक्स्ट इनपुट"
 msgid "Site"
 msgstr "साइट"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:360
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:372
 msgid "Site added"
 msgstr ""
 
@@ -16048,7 +16190,7 @@ msgstr ""
 msgid "Site Import Analysis"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:560
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:572
 msgid "Site is online"
 msgstr ""
 
@@ -16056,8 +16198,8 @@ msgstr ""
 msgid "Site Name"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:708
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1001
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:720
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1207
 msgid "Site roles of {label}"
 msgstr ""
 
@@ -16112,7 +16254,7 @@ msgstr ""
 msgid "Sitemaps and absolute URLs in search and social metadata will use the new domain. Links in emails and plugins keep using {configuredUrl}, set by the deployment configuration."
 msgstr "साइटमैप और सर्च व सोशल मेटाडेटा के एब्सोल्यूट URL नए डोमेन का उपयोग करेंगे। ईमेल और प्लगइन के लिंक {configuredUrl} का ही उपयोग करते रहेंगे, जो डिप्लॉयमेंट कॉन्फ़िगरेशन में सेट है।"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:250
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:262
 msgid "Sites"
 msgstr ""
 
@@ -16146,7 +16288,7 @@ msgid "Skipped"
 msgstr "छोड़ा गया"
 
 #. placeholder {0}: conflicts.join(", ")
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:490
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:502
 msgid "Skipped because another account uses the email: {0}"
 msgstr ""
 
@@ -16168,7 +16310,7 @@ msgstr ""
 #: packages/admin/src/components/FieldEditor.tsx:1666
 #: packages/admin/src/components/FieldEditor.tsx:1669
 #: packages/admin/src/components/FieldEditor.tsx:1672
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:411
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:423
 #: packages/admin/src/components/multisite/OrganizationsPage.tsx:184
 #: packages/admin/src/components/RelationForm.tsx:435
 #: packages/admin/src/components/RelationForm.tsx:440
@@ -16275,6 +16417,10 @@ msgstr ""
 
 #: packages/admin/src/components/settings/transfer/labels.ts:175
 msgid "Some decimal numbers will be rounded"
+msgstr ""
+
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:886
+msgid "Some emails didn't go out. Send those people the invitation from your own email, or resend it later from Pending invitations."
 msgstr ""
 
 #: packages/admin/src/components/settings/transfer/labels.ts:223
@@ -16531,8 +16677,12 @@ msgstr ""
 msgid "Sub-Fields"
 msgstr "उप क्षेत्रों"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:878
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:899
 msgid "Subject"
+msgstr ""
+
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1156
+msgid "Subject:"
 msgstr ""
 
 #: packages/admin/src/components/users/roleDefinitions.ts:18
@@ -16759,8 +16909,13 @@ msgstr ""
 msgid "Terms"
 msgstr ""
 
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1122
 #: packages/admin/src/components/settings/EmailSettings.tsx:99
 msgid "Test email sent to {to}"
+msgstr ""
+
+#: packages/admin/src/locales/emails.ts:129
+msgid "Test: {subject}"
 msgstr ""
 
 #: packages/admin/src/components/settings/EmailSettings.tsx:399
@@ -16914,6 +17069,15 @@ msgstr ""
 msgid "The download stopped"
 msgstr ""
 
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1044
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1127
+msgid "The email provider refused it."
+msgstr ""
+
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1275
+msgid "The email provider refused it. Copy the link and send it yourself."
+msgstr ""
+
 #: packages/admin/src/components/WordPressImport.tsx:1929
 msgid "The existing collection has fields with incompatible types."
 msgstr "मौजूदा कलेक्शन में असंगत प्रकार वाले फ़ील्ड हैं।"
@@ -17043,6 +17207,14 @@ msgstr "आपकी साइट का नाम, हेडर और मे�
 
 #: packages/admin/src/components/FieldEditor.tsx:1446
 msgid "The order controls how block types appear in the picker."
+msgstr ""
+
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1276
+msgid "The organization has reached its email limit. Try again later, or copy the link and send it yourself."
+msgstr ""
+
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1128
+msgid "The organization has reached its email limit. Try again later."
 msgstr ""
 
 #: packages/admin/src/components/settings/transfer/labels.ts:198
@@ -17224,7 +17396,7 @@ msgstr ""
 msgid "The site as it was before is saved as {safetyBackup}."
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:388
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:400
 msgid "The site gets its own content and media, kept in the database and storage you choose. You can add its domain now or later."
 msgstr ""
 
@@ -17258,6 +17430,11 @@ msgstr ""
 
 #: packages/admin/src/components/NonListFieldValue.tsx:26
 msgid "The stored value doesn't match this field's type"
+msgstr ""
+
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1124
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1135
+msgid "The test email wasn't sent"
 msgstr ""
 
 #: packages/admin/src/components/ThemeMarketplaceBrowse.tsx:153
@@ -17374,8 +17551,8 @@ msgstr ""
 msgid "These may not be the latest comments."
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1050
-msgid "These people join when they first sign in with the invited email. Invitations expire after 7 days; invite someone again to renew theirs."
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1302
+msgid "These people join when they first sign in with the invited email. Invitations expire after 7 days; resend one to renew it for 7 more days."
 msgstr ""
 
 #: packages/admin/src/components/CapabilityConsentDialog.tsx:295
@@ -17488,6 +17665,14 @@ msgstr "यह वैध माइग्रेशन कुंजी की त�
 
 #: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:134
 msgid "This domain is already in the list. Enter a different one."
+msgstr ""
+
+#: packages/admin/src/locales/emails.ts:158
+msgid "This email was sent to {email} because of an invitation to {brandName}. If you weren't expecting it, you can ignore it."
+msgstr ""
+
+#: packages/admin/src/locales/emails.ts:162
+msgid "This email was sent to {email} because you were added to {organizationName} on {brandName}."
 msgstr ""
 
 #: packages/admin/src/components/ContentEditor.tsx:3266
@@ -17625,6 +17810,10 @@ msgstr ""
 msgid "This import has already started"
 msgstr ""
 
+#: packages/admin/src/locales/emails.ts:156
+msgid "This invitation expires on {expiryDate}."
+msgstr ""
+
 #: packages/admin/src/components/LoginPage.tsx:200
 msgid "This invitation link has expired or was already used. If your invitation is still pending, sign in below; otherwise ask for a new one."
 msgstr ""
@@ -17653,7 +17842,7 @@ msgstr ""
 msgid "This link can't be used. Enter a web address, such as https://example.com."
 msgstr ""
 
-#: packages/admin/src/locales/emails.ts:67
+#: packages/admin/src/locales/emails.ts:110
 msgid "This link expires in 15 minutes."
 msgstr ""
 
@@ -17661,7 +17850,7 @@ msgstr ""
 msgid "This link expires in 7 days and can only be used once."
 msgstr "यह लिंक 7 दिनों में समाप्त हो जाता है और इसका उपयोग केवल एक बार किया जा सकता है।"
 
-#: packages/admin/src/locales/emails.ts:59
+#: packages/admin/src/locales/emails.ts:102
 msgid "This link expires in 7 days."
 msgstr ""
 
@@ -18001,6 +18190,10 @@ msgstr "चयन करना"
 msgid "Today"
 msgstr ""
 
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1041
+msgid "Today's email limit is reached. Resend the invitation tomorrow."
+msgstr ""
+
 #: packages/admin/src/components/TaxonomySidebar.tsx:630
 msgid "Toggle"
 msgstr ""
@@ -18037,6 +18230,14 @@ msgstr "TOML"
 
 #: packages/admin/src/components/calendar/CalendarAgenda.tsx:193
 msgid "Tomorrow"
+msgstr ""
+
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1043
+msgid "Too many emails this minute. Resend the invitation in a minute."
+msgstr ""
+
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1293
+msgid "Too many emails this minute. Try again in a minute."
 msgstr ""
 
 #: packages/admin/src/components/editor/ImageDetailPanel.tsx:537
@@ -18359,6 +18560,7 @@ msgstr "विशिष्ट पहचानकर्ता (यूएलआई
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:138
 #: packages/admin/src/components/settings/EmailSettings.tsx:463
 #: packages/admin/src/components/users/useRolesConfig.ts:7
+#: packages/admin/src/locales/emails.ts:168
 msgid "Unknown"
 msgstr "अज्ञात"
 
@@ -19123,7 +19325,7 @@ msgid "Video upload failed. Try again."
 msgstr ""
 
 #. placeholder {0}: site.name
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:286
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:298
 msgid "View {0}"
 msgstr ""
 
@@ -19560,7 +19762,7 @@ msgstr ""
 msgid "Write JavaScript…"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:835
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:887
 msgid "Write the invitation once and send it to everyone from your own email. Each person signs in with Google using the address it was sent to."
 msgstr ""
 
@@ -19726,9 +19928,18 @@ msgstr "कनेक्शन को अधिकृत करने के ल�
 msgid "You'll be signing up as <0>{roleName}</0>"
 msgstr ""
 
+#: packages/admin/src/locales/emails.ts:151
+msgid "You'll work on"
+msgstr ""
+
 #. placeholder {0}: org.name
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:796
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:838
 msgid "You're invited to {0}'s website"
+msgstr ""
+
+#: packages/admin/src/locales/emails.ts:127
+#: packages/admin/src/locales/emails.ts:132
+msgid "You're invited to {organizationName}"
 msgstr ""
 
 #: packages/admin/src/components/co-editing/SyncStatus.tsx:156
@@ -19744,11 +19955,28 @@ msgstr ""
 msgid "You're signed in via Cloudflare Access"
 msgstr "आप क्लाउडफ़ेयर एक्सेस के माध्यम से साइन इन हैं"
 
-#: packages/admin/src/locales/emails.ts:54
+#: packages/admin/src/locales/emails.ts:128
+#: packages/admin/src/locales/emails.ts:133
+msgid "You've been added to {organizationName}"
+msgstr ""
+
+#: packages/admin/src/locales/emails.ts:143
+msgid "You've been added to {organizationName} on {brandName}."
+msgstr ""
+
+#: packages/admin/src/locales/emails.ts:97
 msgid "You've been invited to {siteName}"
 msgstr ""
 
-#: packages/admin/src/locales/emails.ts:55
+#: packages/admin/src/locales/emails.ts:137
+msgid "You've been invited to help manage {organizationName} on {brandName}."
+msgstr ""
+
+#: packages/admin/src/locales/emails.ts:147
+msgid "You've been invited to help manage {organizationName}."
+msgstr ""
+
+#: packages/admin/src/locales/emails.ts:98
 msgid "You've been invited to join {siteName}."
 msgstr ""
 
@@ -19881,6 +20109,10 @@ msgstr "आपका नाम (वैकल्पिक)"
 
 #: packages/admin/src/components/multisite/OrganizationsPage.tsx:131
 msgid "Your organizations"
+msgstr ""
+
+#: packages/admin/src/locales/emails.ts:150
+msgid "Your role"
 msgstr ""
 
 #: packages/admin/src/components/WelcomeModal.tsx:49
