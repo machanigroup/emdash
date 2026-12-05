@@ -94,6 +94,14 @@ export interface EmDashRequestContext {
 	 * on renders with a valid preview token when the site turns on `clickToEdit`.
 	 */
 	previewAnnotations?: boolean;
+	/**
+	 * A content release being previewed: the entries, by collection, whose
+	 * drafts the request sees in place of their published versions.
+	 */
+	release?: {
+		id: string;
+		entries: Record<string, string[]>;
+	};
 	/** Current locale from Astro's i18n routing (when configured) */
 	locale?: string;
 	/**

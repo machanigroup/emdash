@@ -863,6 +863,8 @@ export interface Database {
 	_emdash_editorial_comments: EditorialCommentTable;
 	_emdash_review_requests: ReviewRequestTable;
 	_emdash_review_approvals: ReviewApprovalTable;
+	_emdash_releases: ReleaseTable;
+	_emdash_release_items: ReleaseItemTable;
 	_emdash_notifications: NotificationTable;
 	_emdash_transfer_operations: TransferOperationTable;
 	_emdash_transfer_identity_map: TransferIdentityMapTable;
@@ -1105,6 +1107,34 @@ export interface ReviewApprovalTable {
 	revision_key: string; // the draft that was approved
 	approver_id: string;
 	created_at: string; // ISO 8601
+}
+
+export interface ReleaseTable {
+	id: string;
+	name: string;
+	description: string | null;
+	release_type: string; // 'asap' | 'scheduled' | 'undecided'
+	scheduled_at: string | null; // ISO 8601
+	status: string; // 'open' | 'scheduled' | 'publishing' | 'published' | 'reverted'
+	last_error: string | null; // JSON ReleaseFailure
+	created_by: string | null;
+	created_at: string; // ISO 8601
+	updated_at: string; // ISO 8601
+	published_at: string | null;
+	published_by: string | null;
+	reverted_at: string | null;
+	reverted_by: string | null;
+}
+
+export interface ReleaseItemTable {
+	release_id: string;
+	collection: string;
+	entry_id: string; // per-locale row ID in the ec_* table
+	added_by: string | null;
+	added_at: string; // ISO 8601
+	previous_status: string | null; // entry status before the release published it
+	previous_live_revision_id: string | null;
+	published_revision_id: string | null;
 }
 
 export interface EditorialThreadTable {

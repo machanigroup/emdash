@@ -317,6 +317,8 @@ export interface PublishingScheduleDialogProps {
 	scheduledAt?: string | null;
 	isLive: boolean;
 	isPending?: boolean;
+	/** Replaces the description written for a single entry. */
+	description?: string;
 	onOpenChange: (open: boolean) => void;
 	onSchedule?: (scheduledAt: string) => void | Promise<void>;
 }
@@ -422,6 +424,7 @@ export function PublishingScheduleDialog({
 	scheduledAt = null,
 	isLive,
 	isPending,
+	description,
 	onOpenChange,
 	onSchedule,
 }: PublishingScheduleDialogProps) {
@@ -520,9 +523,10 @@ export function PublishingScheduleDialog({
 			<PublishingDateTimeDialogContent
 				title={title}
 				description={
-					isLive
+					description ??
+					(isLive
 						? t`Choose when the unpublished changes go live.`
-						: t`Choose when this entry is published.`
+						: t`Choose when this entry is published.`)
 				}
 				date={date}
 				time={time}

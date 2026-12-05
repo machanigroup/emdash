@@ -264,6 +264,46 @@ export function injectCoreRoutes(
 	});
 
 	injectRoute({
+		pattern: "/_emdash/api/content/[collection]/[id]/release",
+		entrypoint: resolveRoute("api/content/[collection]/[id]/release.ts"),
+	});
+
+	injectRoute({
+		pattern: "/_emdash/api/releases",
+		entrypoint: resolveRoute("api/releases/index.ts"),
+	});
+
+	injectRoute({
+		pattern: "/_emdash/api/releases/[id]",
+		entrypoint: resolveRoute("api/releases/[id]/index.ts"),
+	});
+
+	injectRoute({
+		pattern: "/_emdash/api/releases/[id]/entries",
+		entrypoint: resolveRoute("api/releases/[id]/entries.ts"),
+	});
+
+	injectRoute({
+		pattern: "/_emdash/api/releases/[id]/publish",
+		entrypoint: resolveRoute("api/releases/[id]/publish.ts"),
+	});
+
+	injectRoute({
+		pattern: "/_emdash/api/releases/[id]/schedule",
+		entrypoint: resolveRoute("api/releases/[id]/schedule.ts"),
+	});
+
+	injectRoute({
+		pattern: "/_emdash/api/releases/[id]/revert",
+		entrypoint: resolveRoute("api/releases/[id]/revert.ts"),
+	});
+
+	injectRoute({
+		pattern: "/_emdash/api/releases/[id]/preview-url",
+		entrypoint: resolveRoute("api/releases/[id]/preview-url.ts"),
+	});
+
+	injectRoute({
 		pattern: "/_emdash/api/content/[collection]/[id]/threads",
 		entrypoint: resolveRoute("api/content/[collection]/[id]/threads/index.ts"),
 	});

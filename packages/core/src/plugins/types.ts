@@ -1500,6 +1500,23 @@ export interface ContentRevisionRestoreEvent extends ContentStateChangeEvent {
 	rollback?: ContentRollbackInfo;
 }
 
+/**
+ * Set as `content.release` in `content:afterPublish` and
+ * `content:afterUnpublish` events when the change is part of publishing or
+ * reverting a content release. A release changes its entries one by one;
+ * a plugin that should act once per release (a site rebuild webhook, say)
+ * can skip events until `last` is true.
+ */
+export interface ContentReleaseInfo {
+	id: string;
+	name: string;
+	action: "publish" | "revert";
+	/** True on the release's last change. */
+	last: boolean;
+	/** On the last change only: every entry the release changed. */
+	entries?: Array<{ collection: string; id: string }>;
+}
+
 /** A rollback to an earlier version, as `content:afterRevisionRestore` reports it. */
 export interface ContentRollbackInfo {
 	/** The version the rollback replaced: the live one, or the draft for a rollback to a draft. */

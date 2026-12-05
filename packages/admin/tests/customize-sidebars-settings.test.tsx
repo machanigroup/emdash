@@ -303,6 +303,7 @@ describe("Settings → Sidebars", () => {
 			layout({
 				order: [
 					"/calendar",
+					"/releases",
 					"/media",
 					"folder:Blog",
 					"/content/posts",
@@ -321,13 +322,13 @@ describe("Settings → Sidebars", () => {
 		(handle.element() as HTMLElement).focus();
 		await userEvent.keyboard(" ");
 		await expect
-			.element(screen.getByText("Picked up Calendar, position 2 of 2.", { exact: true }))
+			.element(screen.getByText("Picked up Calendar, position 2 of 3.", { exact: true }))
 			.toBeInTheDocument();
 		expect(document.body.textContent).not.toContain("Calendar moved to position");
 
 		await userEvent.keyboard("{Escape}");
 		await expect
-			.element(screen.getByText("Cancelled. Calendar is back at position 2 of 2.", { exact: true }))
+			.element(screen.getByText("Cancelled. Calendar is back at position 2 of 3.", { exact: true }))
 			.toBeInTheDocument();
 	});
 

@@ -6,7 +6,8 @@
  * object cache must be fenced off during a route-cache render.
  *
  * Handles:
- * - Preview tokens: _preview query param with signed HMAC token
+ * - Preview tokens: _preview query param with signed HMAC token, for one entry
+ *   or, through a cookie the first visit sets, for a whole content release
  * - Edit mode: emdash-edit-mode cookie (for visual editing)
  * - Toolbar injection: floating pill for authenticated editors
  * - Client toolbar mode (`toolbar: "client"`): cache-identical HTML with a
@@ -26,6 +27,11 @@ import { resolveSecretsCached } from "#config/secrets.js";
 
 import type { Database } from "../../database/types.js";
 import { matchInternalMediaKey } from "../../media/image-endpoint.js";
+import {
+	RELEASE_PREVIEW_COOKIE,
+	resolveReleasePreview,
+	type ReleasePreview,
+} from "../../preview/release-preview.js";
 import { verifyPreviewToken, parseContentId } from "../../preview/tokens.js";
 import { getRequestContext, runWithContext } from "../../request-context.js";
 import { generateVisualEditingActionToken } from "../../visual-editing/action-token.js";
@@ -305,7 +311,9 @@ export const onRequest = defineMiddleware(async (context, next) => {
 
 	// Fast path: check for CMS signals before doing any work
 	const hasEditCookie = !context.isPrerendered && cookies.get("emdash-edit-mode")?.value === "true";
-	const hasPreviewToken = url.searchParams.has("_preview");
+	const hasPreviewToken =
+		url.searchParams.has("_preview") ||
+		(!context.isPrerendered && cookies.get(RELEASE_PREVIEW_COOKIE) !== undefined);
 	// `_edit` requests a fresh (never cached) editor render; only meaningful in
 	// client toolbar mode where public HTML is otherwise identical for everyone.
 	const hasEditParam = toolbarMode === "client" && url.searchParams.has(EDIT_PARAM);
@@ -355,10 +363,15 @@ export const onRequest = defineMiddleware(async (context, next) => {
 	// missing after a runtime-init failure and on signed-out requests to the
 	// image endpoint EmDash installs, which skip runtime init.
 	let preview: { collection: string; id: string } | undefined;
+	let release: ReleasePreview | undefined;
 	if (hasPreviewToken) {
 		const db = context.locals.emdash?.db;
 		if (db) {
-			preview = await verifyPreview(db, url);
+			preview = url.searchParams.has("_preview") ? await verifyPreview(db, url) : undefined;
+			if (!preview) {
+				const { previewSecret } = await resolveSecretsCached(db);
+				release = await resolveReleasePreview(db, previewSecret, url, cookies);
+			}
 		} else {
 			console.warn(
 				"[emdash] Preview token present but EmDash runtime not initialized; preview disabled.",
@@ -377,11 +390,12 @@ export const onRequest = defineMiddleware(async (context, next) => {
 		const parent = getRequestContext();
 		const previewAnnotations = clickToEdit && !!preview;
 		return runWithContext(
-			{ ...parent, editMode, preview, locale, previewAnnotations },
+			{ ...parent, editMode, preview, release, locale, previewAnnotations },
 			async () => {
 				let response = keepDraftsUncached(await next(), {
 					hasPreviewToken,
-					servesDrafts: !!preview || (editMode && !isStoredMediaImageRequest(context)),
+					servesDrafts:
+						!!preview || !!release || (editMode && !isStoredMediaImageRequest(context)),
 					routeCache,
 				});
 				if (previewAnnotations) response = await injectPreviewBridge(response);
@@ -393,14 +407,14 @@ export const onRequest = defineMiddleware(async (context, next) => {
 				if (isEditor && toolbarMode !== false) {
 					return injectToolbar(
 						response,
-						() => renderEditorToolbar(context, { editMode, isPreview: !!preview }),
+						() => renderEditorToolbar(context, { editMode, isPreview: !!preview || !!release }),
 						routeCache,
 					);
 				}
 
 				// Stale edit cookie without a session (client mode): still serve the
 				// shareable bootstrap variant.
-				if (toolbarMode === "client" && !isEditor && !preview) {
+				if (toolbarMode === "client" && !isEditor && !preview && !release) {
 					return injectBootstrap(response);
 				}
 

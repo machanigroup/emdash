@@ -16,6 +16,7 @@ import { CalendarAgenda } from "../components/calendar/CalendarAgenda.js";
 import { CalendarEntryPanel } from "../components/calendar/CalendarEntryPanel.js";
 import { CalendarFilters } from "../components/calendar/CalendarFilters.js";
 import { CalendarMonth } from "../components/calendar/CalendarMonth.js";
+import { CalendarReleases } from "../components/calendar/CalendarReleases.js";
 import { CalendarToolbar } from "../components/calendar/CalendarToolbar.js";
 import { visibleCollectionEntries } from "../components/Sidebar.js";
 import { CALENDAR_MAX_ENTRIES, calendarQueryOptions } from "../lib/api/calendar.js";
@@ -332,6 +333,11 @@ function Calendar({ manifest }: { manifest: AdminManifest }) {
 						}
 					/>
 				)}
+
+				<CalendarReleases
+					releases={calendar.data?.releases ?? []}
+					collections={manifest.collections}
+				/>
 
 				{!(error && !calendar.data) &&
 					(view === "month" ? (

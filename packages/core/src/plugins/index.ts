@@ -237,6 +237,7 @@ export type {
 	ContentDeleteEvent,
 	ContentPublishStateChangeEvent,
 	ContentRestoreStateChangeEvent,
+	ContentReleaseInfo,
 	ContentRevisionRestoreEvent,
 	ContentRollbackInfo,
 	ContentScheduleStateChangeEvent,

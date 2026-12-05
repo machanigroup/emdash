@@ -3,6 +3,7 @@ import type { QueryClient } from "@tanstack/react-query";
 const CONTENT_VIEW_PREFIXES = [
 	"dashboard-stats",
 	"calendar",
+	"releases",
 	"translations",
 	"content-picker",
 	"command-palette-search",
