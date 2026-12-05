@@ -1318,6 +1318,22 @@ export function injectMultiSiteRoutes(injectRoute: InjectRoute): void {
 		["/_emdash/api/multisite/media-sources", "api/multisite/media-sources.ts"],
 		["/_emdash/api/multisite/health", "api/multisite/health.ts"],
 		["/_emdash/api/multisite/audit", "api/multisite/audit.ts"],
+		["/_emdash/api/multisite/plugin-store", "api/multisite/plugin-store/index.ts"],
+		["/_emdash/api/multisite/plugin-store/token", "api/multisite/plugin-store/token.ts"],
+		["/_emdash/api/multisite/plugin-store/repos", "api/multisite/plugin-store/repos.ts"],
+		["/_emdash/api/multisite/plugin-store/check", "api/multisite/plugin-store/check.ts"],
+		[
+			"/_emdash/api/multisite/plugin-store/listings/[slug]",
+			"api/multisite/plugin-store/listings/[slug].ts",
+		],
+		[
+			"/_emdash/api/multisite/plugin-store/sites/[siteId]",
+			"api/multisite/plugin-store/sites/[siteId]/index.ts",
+		],
+		[
+			"/_emdash/api/multisite/plugin-store/sites/[siteId]/[slug]",
+			"api/multisite/plugin-store/sites/[siteId]/[slug].ts",
+		],
 		["/_emdash/api/multisite/connections", "api/multisite/connections/index.ts"],
 		["/_emdash/api/multisite/connections/[id]", "api/multisite/connections/[id].ts"],
 		["/_emdash/api/multisite/refs", "api/multisite/refs.ts"],

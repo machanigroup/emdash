@@ -60,8 +60,48 @@ export interface OrgInviteTable {
 	expires_at: string | null;
 }
 
+/** A plugin store setting, such as the encrypted GitHub token. */
+export interface PluginStoreSettingTable {
+	name: string;
+	value: string;
+	updated_by: string | null;
+	updated_at: string;
+}
+
+/** A GitHub repository (`owner/name`) the plugin store may read releases from. */
+export interface PluginStoreRepoTable {
+	repo: string;
+	added_by: string | null;
+	added_at: string;
+}
+
+/** A plugin found in an allowed repository's releases, keyed by its plugin ID (slug). */
+export interface PluginStoreListingTable {
+	slug: string;
+	repo: string;
+	name: string | null;
+	description: string | null;
+	latest_version: string | null;
+	tag: string | null;
+	release_url: string | null;
+	release_notes: string | null;
+	published_at: string | null;
+	/** JSON array of the capabilities the latest release's manifest declares. */
+	capabilities: string | null;
+	bundle_sha256: string | null;
+	/** Why the latest release couldn't be read, or null. */
+	error: string | null;
+	approved: number;
+	approved_by: string | null;
+	approved_at: string | null;
+	checked_at: string | null;
+}
+
 /** Tables in the control-plane database, which is separate from every site database. */
 export interface ControlPlaneDatabase {
+	_emdash_plugin_store_settings: PluginStoreSettingTable;
+	_emdash_plugin_store_repos: PluginStoreRepoTable;
+	_emdash_plugin_store_listings: PluginStoreListingTable;
 	_emdash_site_handoffs: SiteHandoffTable;
 	_emdash_org_invites: OrgInviteTable;
 	_emdash_orgs: OrganizationTable;
