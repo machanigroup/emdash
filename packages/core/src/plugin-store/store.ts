@@ -271,6 +271,54 @@ export async function setApproval(
 	return Number(result.numUpdatedRows) > 0;
 }
 
+// ── Installing a release on a site ──────────────────────────────
+
+export class StoreBundleError extends Error {
+	constructor(
+		readonly code: "NO_RELEASE" | "BUNDLE_MISSING" | "BUNDLE_CHANGED",
+		message: string,
+	) {
+		super(message);
+		this.name = "StoreBundleError";
+	}
+}
+
+/**
+ * Downloads the bundle of the release a listing was last read from, and checks
+ * it is byte for byte the bundle the store read when the listing was approved.
+ */
+export async function downloadListedBundle(
+	db: Kysely<ControlPlaneDatabase>,
+	client: GitHubReleasesClient,
+	slug: string,
+): Promise<{ bytes: Uint8Array; version: string }> {
+	const row = await db
+		.selectFrom("_emdash_plugin_store_listings")
+		.select(["repo", "tag", "latest_version", "bundle_sha256"])
+		.where("slug", "=", slug)
+		.executeTakeFirst();
+	if (!row?.tag || !row.latest_version || !row.bundle_sha256) {
+		throw new StoreBundleError("NO_RELEASE", "The store has no readable release of this plugin.");
+	}
+	const release = (await client.listReleases(row.repo)).find(
+		(candidate) => candidate.tagName === row.tag,
+	);
+	const asset = release?.assets.find(
+		(candidate) => candidate.name === `${slug}-${row.latest_version}.tar.gz`,
+	);
+	if (!asset) {
+		throw new StoreBundleError("BUNDLE_MISSING", "The release no longer has its plugin bundle.");
+	}
+	const bytes = await client.downloadAsset(row.repo, asset.id);
+	if ((await sha256Hex(bytes)) !== row.bundle_sha256) {
+		throw new StoreBundleError(
+			"BUNDLE_CHANGED",
+			"The plugin bundle changed since the store read it. Check for releases and try again.",
+		);
+	}
+	return { bytes, version: row.latest_version };
+}
+
 // ── Checking GitHub ─────────────────────────────────────────────
 
 interface LatestRelease {

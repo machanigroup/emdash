@@ -85,9 +85,6 @@ export function StoreAvailabilityBadges({ item }: { item: StoreItem }) {
 	const { t } = useLingui();
 	return (
 		<>
-			{item.availability === "not-in-build" && (
-				<Badge variant="warning">{t`Needs a CMS release`}</Badge>
-			)}
 			{item.updateNeedsCmsRelease && <Badge variant="info">{t`Update available`}</Badge>}
 			{item.error && <Badge variant="error">{t`Release unreadable`}</Badge>}
 		</>
@@ -124,7 +121,7 @@ export function StorePluginDetails({ item }: { item: StoreItem }) {
 			)}
 			{item.availability === "not-in-build" && (
 				<p className="text-sm leading-5 text-pretty text-kumo-subtle">
-					{t`This plugin isn't built into the CMS yet. Ask the deployment admin to add it in a CMS release.`}
+					{t`Installs from its release without a CMS release, and runs in the sandbox only on the sites that install it.`}
 				</p>
 			)}
 			{item.releaseNotes && (

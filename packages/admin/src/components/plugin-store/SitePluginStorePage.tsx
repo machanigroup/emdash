@@ -69,7 +69,7 @@ function StoreItemCard({
 		},
 	});
 
-	const canInstall = item.availability === "built-in" && !item.error;
+	const canInstall = !item.error;
 
 	return (
 		<li className="@container grid min-w-0 gap-4 p-4">

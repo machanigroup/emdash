@@ -175,7 +175,9 @@ describe("SitePluginStorePage", () => {
 		await expect.element(screen.getByText("Running v0.3.0")).toBeVisible();
 		await expect.element(screen.getByText("Update available")).toBeVisible();
 		await expect.element(screen.getByText("content:revisions:read").first()).toBeVisible();
-		await expect.element(screen.getByText("Needs a CMS release")).toBeVisible();
+		await expect
+			.element(screen.getByText(/Installs from its release without a CMS release/))
+			.toBeVisible();
 		expect(api.fetchSiteStore).toHaveBeenCalledWith("site-1");
 		await expect
 			.element(
@@ -184,7 +186,7 @@ describe("SitePluginStorePage", () => {
 					.filter({ hasText: "Forms" })
 					.getByRole("button", { name: "Install" }),
 			)
-			.toBeDisabled();
+			.toBeEnabled();
 	});
 
 	it("installs on this site, and asks before removing", async () => {

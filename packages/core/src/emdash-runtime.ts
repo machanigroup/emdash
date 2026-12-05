@@ -259,7 +259,7 @@ import {
 	handleContentCompare,
 	handleContentTranslations,
 } from "./api/handlers/content.js";
-import { loadBundleFromR2 } from "./api/handlers/marketplace.js";
+import { loadBundleFromR2, type PluginBundleSource } from "./api/handlers/marketplace.js";
 import {
 	handleMediaList,
 	handleMediaGet,
@@ -885,6 +885,7 @@ type MarketplaceManifestEntry = Map<
 			settingsSchema?: Record<string, SettingField>;
 			editorPanels?: PluginManifest["admin"]["editorPanels"];
 			editorActions?: PluginManifest["admin"]["editorActions"];
+			portableTextBlocks?: PluginManifest["admin"]["portableTextBlocks"];
 		};
 		mcp?: PluginMcpManifestConfig;
 		storage?: PluginManifest["storage"];
@@ -909,6 +910,7 @@ interface PluginCaches {
 	 */
 	marketplacePluginKeys: Set<string>;
 	registryPluginKeys: Set<string>;
+	storePluginKeys: Set<string>;
 	/**
 	 * Manifest metadata for runtime-installed sandboxed plugins (marketplace
 	 * and registry both). Keyed by `pluginId`; readers don't care which
@@ -926,6 +928,7 @@ function createPluginCaches(): PluginCaches {
 		sandboxedManifestCache: new Map(),
 		marketplacePluginKeys: new Set(),
 		registryPluginKeys: new Set(),
+		storePluginKeys: new Set(),
 		marketplaceManifestCache: new Map(),
 		sandboxedRouteMetaCache: new Map(),
 		sandboxRunner: null,
@@ -934,6 +937,16 @@ function createPluginCaches(): PluginCaches {
 
 const defaultPluginCaches = createPluginCaches();
 const sitePluginCaches = new Map<string, PluginCaches>();
+
+function installedBundleSource(source: PluginState["source"]): PluginBundleSource {
+	return source === "registry" || source === "store" ? source : "marketplace";
+}
+
+function installedPluginKeys(caches: PluginCaches, source: PluginBundleSource): Set<string> {
+	if (source === "registry") return caches.registryPluginKeys;
+	if (source === "store") return caches.storePluginKeys;
+	return caches.marketplacePluginKeys;
+}
 
 function pluginCachesFor(siteId: string | undefined): PluginCaches {
 	if (siteId === undefined) return defaultPluginCaches;
@@ -1656,6 +1669,7 @@ export class EmDashRuntime {
 		this.pluginCaches.marketplaceManifestCache.clear();
 		this.pluginCaches.marketplacePluginKeys.clear();
 		this.pluginCaches.registryPluginKeys.clear();
+		this.pluginCaches.storePluginKeys.clear();
 	}
 
 	/**
@@ -1760,6 +1774,7 @@ export class EmDashRuntime {
 					for (const key of [
 						...this.pluginCaches.registryPluginKeys,
 						...this.pluginCaches.marketplacePluginKeys,
+						...this.pluginCaches.storePluginKeys,
 					]) {
 						if (key.slice(0, key.lastIndexOf(":")) === pluginId) {
 							await this.discardRuntimePlugin(key, isCurrentClaim);
@@ -1902,6 +1917,7 @@ export class EmDashRuntime {
 							for (const key of [
 								...this.pluginCaches.registryPluginKeys,
 								...this.pluginCaches.marketplacePluginKeys,
+								...this.pluginCaches.storePluginKeys,
 							]) {
 								if (key.slice(0, key.lastIndexOf(":")) === pluginId)
 									await this.discardRuntimePlugin(key, current);
@@ -2103,6 +2119,11 @@ export class EmDashRuntime {
 		await this.syncPluginState();
 	}
 
+	/** Reconcile plugins the site installed from the internal plugin store. */
+	async syncStorePlugins(): Promise<void> {
+		await this.syncPluginState();
+	}
+
 	/** Reconcile locally committed registry mutations through the shared state lock. */
 	async syncRegistryPlugins(): Promise<void> {
 		if (!getRegistryConfigInput(this.config.registry)) return;
@@ -2144,7 +2165,12 @@ export class EmDashRuntime {
 	mayNeedInstalledPluginRefresh(pluginId: string): boolean {
 		if (this.runtimeDeps.sandboxBypassed || !this.storage || !this.installedPluginSandboxAvailable)
 			return false;
-		if (!this.config.marketplace && !getRegistryConfigInput(this.config.registry)) return false;
+		if (
+			!this.config.marketplace &&
+			!getRegistryConfigInput(this.config.registry) &&
+			!this.pluginStateSnapshot?.states.some((state) => state.source === "store")
+		)
+			return false;
 		return !(
 			this.sandboxedPluginEntries.some((entry) => entry.id === pluginId) ||
 			(this.configuredPlugins.some((plugin) => plugin.id === pluginId) &&
@@ -2224,7 +2250,8 @@ export class EmDashRuntime {
 	private isRuntimePluginState(state: PluginState): boolean {
 		return (
 			(state.source === "marketplace" && !!this.config.marketplace) ||
-			(state.source === "registry" && !!getRegistryConfigInput(this.config.registry))
+			(state.source === "registry" && !!getRegistryConfigInput(this.config.registry)) ||
+			(state.source === "store" && !this.runtimeDeps.sandboxBypassed)
 		);
 	}
 
@@ -2308,10 +2335,15 @@ export class EmDashRuntime {
 		for (const key of [
 			...this.pluginCaches.registryPluginKeys,
 			...this.pluginCaches.marketplacePluginKeys,
+			...this.pluginCaches.storePluginKeys,
 		]) {
 			const pluginId = key.slice(0, key.lastIndexOf(":"));
 			const desired = states.get(pluginId);
-			const source = this.pluginCaches.registryPluginKeys.has(key) ? "registry" : "marketplace";
+			const source = this.pluginCaches.registryPluginKeys.has(key)
+				? "registry"
+				: this.pluginCaches.storePluginKeys.has(key)
+					? "store"
+					: "marketplace";
 			if (
 				desired?.status === "active" &&
 				this.isRuntimePluginState(desired) &&
@@ -2337,6 +2369,7 @@ export class EmDashRuntime {
 		this.sandboxedPlugins.delete(key);
 		this.pluginCaches.registryPluginKeys.delete(key);
 		this.pluginCaches.marketplacePluginKeys.delete(key);
+		this.pluginCaches.storePluginKeys.delete(key);
 		this.pluginCaches.sandboxedRouteMetaCache.delete(pluginId);
 		this.pluginCaches.marketplaceManifestCache.delete(pluginId);
 		this.removePluginFromLists(pluginId);
@@ -2372,7 +2405,7 @@ export class EmDashRuntime {
 					this.storage,
 					pluginId,
 					version,
-					state.source === "registry" ? "registry" : "marketplace",
+					installedBundleSource(state.source),
 				);
 				if (!isCurrentClaim()) throw new Error("Plugin synchronization was superseded");
 				if (!bundle) throw new Error(`Plugin bundle unavailable: ${pluginId}@${version}`);
@@ -2387,6 +2420,7 @@ export class EmDashRuntime {
 				for (const previous of [
 					...this.pluginCaches.registryPluginKeys,
 					...this.pluginCaches.marketplacePluginKeys,
+					...this.pluginCaches.storePluginKeys,
 				]) {
 					if (previous !== key && previous.slice(0, previous.lastIndexOf(":")) === pluginId) {
 						await this.discardRuntimePlugin(previous, isCurrentClaim);
@@ -2397,10 +2431,7 @@ export class EmDashRuntime {
 				this.pluginCaches.sandboxedManifestCache.set(key, bundle.manifest);
 				this.sandboxedPlugins.set(key, loaded);
 				this.allPipelinePlugins.push(createSandboxedPluginProxy(bundle.manifest, loaded));
-				(state.source === "registry"
-					? this.pluginCaches.registryPluginKeys
-					: this.pluginCaches.marketplacePluginKeys
-				).add(key);
+				installedPluginKeys(this.pluginCaches, installedBundleSource(state.source)).add(key);
 				this.pluginRefreshFailures.delete(pluginId);
 				this.pluginPipelineDirty = true;
 				this.pluginCaches.marketplaceManifestCache.set(pluginId, {
@@ -2744,7 +2775,10 @@ export class EmDashRuntime {
 						reads.pluginStatesRead = true;
 						reads.pluginStateSnapshot = snapshot;
 						reads.installedPluginStates = snapshot.states.filter(
-							(state) => state.source === "marketplace" || state.source === "registry",
+							(state) =>
+								state.source === "marketplace" ||
+								state.source === "registry" ||
+								state.source === "store",
 						);
 					} catch (error) {
 						captureMissingManualSchema(error);
@@ -3132,6 +3166,27 @@ export class EmDashRuntime {
 				phase("rt.market", "Marketplace plugins", () =>
 					EmDashRuntime.loadInstalledSandboxedPlugins(
 						"marketplace",
+						db,
+						storage,
+						deps,
+						sandboxedPluginPool,
+						installedPluginStates,
+						siteInfo,
+					),
+				),
+			);
+		}
+
+		// Cold-start: load plugins a site installed from the internal plugin store
+		if (
+			storage &&
+			!deps.sandboxBypassed &&
+			installedPluginStates.some((state) => state.source === "store")
+		) {
+			installedTierPhases.push(
+				phase("rt.store", "Plugin store plugins", () =>
+					EmDashRuntime.loadInstalledSandboxedPlugins(
+						"store",
 						db,
 						storage,
 						deps,
@@ -3912,7 +3967,7 @@ export class EmDashRuntime {
 	 * `_plugin_state` rows read in the cold-start batch.
 	 */
 	private static async loadInstalledSandboxedPlugins(
-		source: "marketplace" | "registry",
+		source: PluginBundleSource,
 		db: Kysely<Database>,
 		storage: Storage,
 		deps: RuntimeDependencies,
@@ -3959,10 +4014,7 @@ export class EmDashRuntime {
 			return false;
 		}
 
-		const keySet =
-			source === "marketplace"
-				? pluginCaches.marketplacePluginKeys
-				: pluginCaches.registryPluginKeys;
+		const keySet = installedPluginKeys(pluginCaches, source);
 
 		for (const plugin of states.filter((state) => state.source === source)) {
 			if (plugin.status !== "active") continue;
@@ -4337,6 +4389,7 @@ export class EmDashRuntime {
 				adminMode: hasAdminPages || hasWidgets || hasEditorExtensions ? "blocks" : "none",
 				adminPages: pages ?? [],
 				dashboardWidgets: widgets ?? [],
+				portableTextBlocks: meta.admin?.portableTextBlocks,
 				editorPanels: meta.admin?.editorPanels,
 				editorActions: meta.admin?.editorActions,
 			};
