@@ -23,6 +23,7 @@ import type { SessionCheck } from "./auth/user-sessions.js";
 import type { QueryRecorder } from "./database/instrumentation.js";
 import { createDeferredTaskTracker, type DeferredTaskTracker } from "./deferred-tasks.js";
 import type { CustomAccess } from "./multisite/custom-access.js";
+import type { ResourceAccess } from "./multisite/fga/enforce.js";
 import type { SiteServices } from "./multisite/site-services.js";
 import type { SiteSettings } from "./settings/types.js";
 
@@ -155,6 +156,12 @@ export interface EmDashRequestContext {
 	 * Requests run with the role narrowed to what the custom role grants.
 	 */
 	customAccessFor?: (userId: string) => CustomAccess | null;
+	/**
+	 * Resource access (relationship tuples) for this site, when the deployment
+	 * turns on `multiSite.resourceAccess`. Tuples can only add access to a
+	 * request, never take it away.
+	 */
+	resourceAccess?: ResourceAccess;
 	/**
 	 * The control plane's people, access checks, admin host and fallback email
 	 * provider for `siteId`. Set whenever a multi-site deployment runs a

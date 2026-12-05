@@ -1,0 +1,153 @@
+import { Role, type RoleLevel } from "@emdash-cms/auth";
+
+import {
+	type CollectionRequest,
+	collectionRequest,
+	MCP_COLLECTION_TOOLS,
+	safeDecode,
+} from "../custom-access.js";
+import type { FgaEvaluator } from "./evaluator.js";
+import { type FgaObject, isObjectId } from "./model.js";
+
+/** The relation each kind of content request needs on its entry or collection. */
+export const REQUEST_RELATIONS: Readonly<Record<CollectionRequest, string>> = {
+	view: "viewer",
+	create: "editor",
+	write: "editor",
+	edit: "editor",
+	publish: "publisher",
+	delete: "publisher",
+	approve: "approver",
+};
+
+/** A content request on one resource: the entry when the request names one, otherwise its collection. */
+export interface ResourceRequest {
+	object: FgaObject;
+	collection: FgaObject;
+	request: CollectionRequest;
+}
+
+const API_PREFIX = "/_emdash/api/";
+const COLLECTION_SLUG = /^[a-z][a-z0-9_]{0,62}$/;
+/** Segments after the collection that aren't entry ids. */
+const COLLECTION_ROUTES = new Set(["trash", "authors"]);
+
+/** The resource for a content request on one collection, and one entry when `entryId` is set. */
+export function resourceFor(
+	siteId: string,
+	collection: string,
+	entryId: string | null,
+	request: CollectionRequest,
+): ResourceRequest | null {
+	if (!COLLECTION_SLUG.test(collection)) return null;
+	const collectionObject: FgaObject = { type: "collection", id: `${siteId}/${collection}` };
+	if (!isObjectId("collection", collectionObject.id)) return null;
+	// Creating is done in a collection, even when copying an entry.
+	if (!entryId || request === "create") {
+		return { object: collectionObject, collection: collectionObject, request };
+	}
+	const entry: FgaObject = { type: "entry", id: `${siteId}/${collection}/${entryId}` };
+	if (!isObjectId("entry", entry.id)) return null;
+	return { object: entry, collection: collectionObject, request };
+}
+
+/** The resource a REST request on a site acts on, or null when it isn't a content request. */
+export function resourceForRequest(
+	siteId: string,
+	pathname: string,
+	method: string,
+): ResourceRequest | null {
+	if (!pathname.startsWith(API_PREFIX)) return null;
+	const [area, collection, ...rest] = pathname
+		.slice(API_PREFIX.length)
+		.split("/")
+		.filter(Boolean)
+		.map(safeDecode);
+	if (area !== "content" || !collection) return null;
+	const [first] = rest;
+	const entryId = first && !COLLECTION_ROUTES.has(first) ? first : null;
+	return resourceFor(siteId, collection, entryId, collectionRequest(rest, method.toUpperCase()));
+}
+
+/** The resource an MCP content tool acts on, or null for other tools. */
+export function resourceForMcpTool(
+	siteId: string,
+	tool: string,
+	args: unknown,
+): ResourceRequest | null {
+	const request = MCP_COLLECTION_TOOLS[tool];
+	if (!request || !args || typeof args !== "object") return null;
+	const collection =
+		"collection" in args && typeof args.collection === "string" ? args.collection : null;
+	if (!collection) return null;
+	const id = "id" in args && typeof args.id === "string" ? args.id : null;
+	return resourceFor(siteId, collection, id, request);
+}
+
+/**
+ * The built-in level a person's tuples give them for a content request, or
+ * null when the tuples don't allow it. As with custom roles, routes then
+ * check their usual permissions against the level, so it never allows more
+ * than the relation: viewing runs as Contributor, creating as Contributor
+ * unless the person may also publish in the collection, and everything else
+ * as Editor, which only reaches the one entry or collection checked.
+ */
+export async function resourceLevel(
+	evaluator: FgaEvaluator,
+	userId: string,
+	target: ResourceRequest,
+): Promise<RoleLevel | null> {
+	const relation = REQUEST_RELATIONS[target.request];
+	if (!(await evaluator.check(userId, relation, target.object))) return null;
+	if (target.request === "view") return Role.CONTRIBUTOR;
+	if (target.request === "create") {
+		return (await evaluator.check(userId, "publisher", target.collection))
+			? Role.EDITOR
+			: Role.CONTRIBUTOR;
+	}
+	return Role.EDITOR;
+}
+
+/**
+ * Combines what a person's role allows for a request with what their tuples
+ * allow: the higher level, or null when neither allows it. Tuples only ever
+ * add access.
+ */
+export function widenLevel(
+	roleLevel: RoleLevel | null,
+	tupleLevel: RoleLevel | null,
+): RoleLevel | null {
+	if (roleLevel === null) return tupleLevel;
+	if (tupleLevel === null) return roleLevel;
+	return tupleLevel > roleLevel ? tupleLevel : roleLevel;
+}
+
+/** The evaluator for a site's requests, when resource access is on. */
+export interface ResourceAccess {
+	siteId: string;
+	evaluator: () => FgaEvaluator;
+}
+
+/**
+ * The level a person's tuples add for a request, or null when they add
+ * nothing: resource access is off, the request isn't on content, the role
+ * already runs as Editor or above, the tuples don't allow it, or reading the
+ * tuples failed.
+ */
+export async function tupleLevelFor(
+	access: ResourceAccess | undefined,
+	userId: string,
+	roleLevel: RoleLevel | null,
+	target: (siteId: string) => ResourceRequest | null,
+): Promise<RoleLevel | null> {
+	if (!access) return null;
+	if (roleLevel !== null && roleLevel >= Role.EDITOR) return null;
+	const resource = target(access.siteId);
+	if (!resource) return null;
+	try {
+		return await resourceLevel(access.evaluator(), userId, resource);
+	} catch (error) {
+		console.error("[emdash:multisite] checking resource access failed:", error);
+		return null;
+	}
+}

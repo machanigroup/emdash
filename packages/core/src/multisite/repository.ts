@@ -4,6 +4,7 @@ import { ulid } from "ulidx";
 
 import { removeOrgRoleAssignments } from "./custom-roles.js";
 import { MultiSiteError } from "./errors.js";
+import { removeOrgTuplesForUser } from "./fga/tuples.js";
 import { requireHostname } from "./hosts.js";
 import { parseSiteLocales } from "./locales.js";
 import { removeFromOrgTeams } from "./teams.js";
@@ -105,7 +106,7 @@ export async function setOrgMember(
 		.execute();
 }
 
-/** Removes a member, the member's role overrides on the organization's sites, and their places in its teams. */
+/** Removes a member, the member's role overrides on the organization's sites, their places in its teams, and their custom roles and resource grants. */
 export async function removeOrgMember(
 	db: Kysely<ControlPlaneDatabase>,
 	orgId: string,
@@ -123,6 +124,7 @@ export async function removeOrgMember(
 			.execute();
 		await removeFromOrgTeams(trx, orgId, userId);
 		await removeOrgRoleAssignments(trx, orgId, userId);
+		await removeOrgTuplesForUser(trx, orgId, userId);
 		await trx
 			.deleteFrom("_emdash_org_members")
 			.where("org_id", "=", orgId)

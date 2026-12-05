@@ -909,6 +909,15 @@ export interface MultiSiteConfig {
 	 * the background, in milliseconds. Defaults to 30 seconds.
 	 */
 	hostRefreshMs?: number;
+	/**
+	 * Resource-based access: relationship tuples, granted on the admin host's
+	 * Access screens, that let a member of a site's organization view, edit,
+	 * publish or approve particular collections and entries beyond their
+	 * role. Tuples only add access, and with none stored nothing changes.
+	 *
+	 * @default false
+	 */
+	resourceAccess?: boolean;
 }
 
 const STORED_CONFIG_KEY = Symbol.for("emdash:stored-config");

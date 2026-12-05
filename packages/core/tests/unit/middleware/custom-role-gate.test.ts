@@ -11,14 +11,23 @@ vi.mock("../../../src/api/handlers/api-tokens.js", () => ({
 	resolveOAuthToken: vi.fn(async () => null),
 }));
 
+const userRole = vi.hoisted(() => ({ current: 40 }));
+
 vi.mock("@emdash-cms/auth/adapters/kysely", () => ({
 	createKyselyAdapter: vi.fn(() => ({
-		getUserById: vi.fn(async (id: string) => ({ id, role: 40, disabled: false })),
+		getUserById: vi.fn(async (id: string) => ({ id, role: userRole.current, disabled: false })),
 		getUserByEmail: vi.fn(),
 	})),
 }));
 
 import type { CustomAccess } from "../../../src/multisite/custom-access.js";
+import { FgaEvaluator } from "../../../src/multisite/fga/evaluator.js";
+import {
+	formatObject,
+	parseObject,
+	parseSubject,
+	type FgaTuple,
+} from "../../../src/multisite/fga/model.js";
 import { runWithContext } from "../../../src/request-context.js";
 
 type AuthMiddlewareModule = typeof import("../../../src/astro/middleware/auth.js");
@@ -36,16 +45,26 @@ const careersEditor: CustomAccess = {
 	settings: "none",
 };
 
-async function request(method: string, pathname: string, custom: CustomAccess | null) {
+async function request(
+	method: string,
+	pathname: string,
+	custom: CustomAccess | null,
+	tuples?: FgaTuple[],
+	role = 40,
+) {
 	const url = new URL(pathname, "https://homes.example.com");
 	const locals: Record<string, unknown> = { emdash: { db: {}, config: {} } };
+	userRole.current = role;
 	const next = vi.fn(async () => new Response("ok"));
 	const response = await runWithContext(
 		{
 			editMode: false,
 			siteId: "site-homes",
-			refreshSiteAccount: async () => 40,
+			refreshSiteAccount: async () => role,
 			customAccessFor: () => custom,
+			...(tuples
+				? { resourceAccess: { siteId: "site-homes", evaluator: () => evaluatorFor(tuples) } }
+				: {}),
 		},
 		() =>
 			onRequest(
@@ -101,5 +120,86 @@ describe("custom roles on a site's requests", () => {
 		const { next, locals } = await request("GET", "/_emdash/api/content/stories", null);
 		expect(next).toHaveBeenCalledOnce();
 		expect(locals.user).toMatchObject({ role: 40 });
+	});
+});
+
+function makeTuple(object: string, relation: string, subject: string): FgaTuple {
+	const o = parseObject(object);
+	const s = parseSubject(subject);
+	if (!o || !s) throw new Error("bad tuple");
+	return { object: o, relation, subject: s };
+}
+
+function evaluatorFor(tuples: FgaTuple[]): FgaEvaluator {
+	return new FgaEvaluator({
+		objectTuples: async (object) =>
+			tuples.filter((t) => formatObject(t.object) === formatObject(object)),
+		siteOrganization: async () => "org1",
+		teamMembers: async () => [],
+		objectsOfType: async () => [],
+	});
+}
+
+describe("resource access on a site's requests", () => {
+	const tuples = [
+		makeTuple("entry:site-homes/stories/01E", "editor", "user:user-1"),
+		makeTuple("collection:site-homes/news", "approver", "user:user-1"),
+	];
+
+	it("raises a Subscriber to Editor to save the one entry they edit", async () => {
+		const { next, locals } = await request(
+			"PUT",
+			"/_emdash/api/content/stories/01E",
+			null,
+			tuples,
+			10,
+		);
+		expect(next).toHaveBeenCalledOnce();
+		expect(locals.user).toMatchObject({ role: 40 });
+	});
+
+	it("changes nothing for other entries, other actions, or without tuples", async () => {
+		const other = await request("PUT", "/_emdash/api/content/stories/02F", null, tuples, 10);
+		expect(other.locals.user).toMatchObject({ role: 10 });
+		const publish = await request(
+			"POST",
+			"/_emdash/api/content/stories/01E/publish",
+			null,
+			tuples,
+			10,
+		);
+		expect(publish.locals.user).toMatchObject({ role: 10 });
+		const none = await request("PUT", "/_emdash/api/content/stories/01E", null, [], 10);
+		expect(none.locals.user).toMatchObject({ role: 10 });
+		const off = await request("PUT", "/_emdash/api/content/stories/01E", null, undefined, 10);
+		expect(off.locals.user).toMatchObject({ role: 10 });
+	});
+
+	it("never lowers a built-in role", async () => {
+		const { locals } = await request(
+			"DELETE",
+			"/_emdash/api/content/stories/01E",
+			null,
+			tuples,
+			40,
+		);
+		expect(locals.user).toMatchObject({ role: 40 });
+	});
+
+	it("lets tuples allow what a custom role refuses", async () => {
+		const refused = await request(
+			"POST",
+			"/_emdash/api/content/news/01E/review/approve",
+			careersEditor,
+		);
+		expect(refused.response.status).toBe(403);
+		const allowed = await request(
+			"POST",
+			"/_emdash/api/content/news/01E/review/approve",
+			careersEditor,
+			tuples,
+		);
+		expect(allowed.next).toHaveBeenCalledOnce();
+		expect(allowed.locals.user).toMatchObject({ role: 40 });
 	});
 });
