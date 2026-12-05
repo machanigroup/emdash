@@ -223,10 +223,20 @@ msgstr ""
 msgid "{0, plural, one {# byline} other {# bylines}}"
 msgstr "{0, plural, one {# crédito} other {# créditos}}"
 
+#. placeholder {0}: problems.length
+#: packages/admin/src/components/dashboard/OpsWidgets.tsx:426
+msgid "{0, plural, one {# check failing} other {# checks failing}}"
+msgstr ""
+
 #. placeholder {0}: seedInfo.collections
 #: packages/admin/src/components/SetupWizard.tsx:226
 msgid "{0, plural, one {# collection} other {# collections}}"
 msgstr "{0, plural, one {# coleção} other {# coleções}}"
+
+#. placeholder {0}: data.scheduled.upcoming
+#: packages/admin/src/components/dashboard/OpsWidgets.tsx:511
+msgid "{0, plural, one {# coming up} other {# coming up}}"
+msgstr ""
 
 #. placeholder {0}: result.comments.imported
 #: packages/admin/src/components/WordPressImport.tsx:2340
@@ -312,6 +322,11 @@ msgstr "{0, plural, one {# pasta carregada} other {# pastas carregadas}}"
 msgid "{0, plural, one {# hit} other {# hits}}"
 msgstr ""
 
+#. placeholder {0}: data.scheduled.overdue + data.scheduled.rejected
+#: packages/admin/src/components/dashboard/OpsWidgets.tsx:499
+msgid "{0, plural, one {# item didn't publish} other {# items didn't publish}}"
+msgstr ""
+
 #. placeholder {0}: menu.itemCount ?? 0
 #: packages/admin/src/components/MenuCard.tsx:46
 msgid "{0, plural, one {# item} other {# items}}"
@@ -367,7 +382,7 @@ msgid "{0, plural, one {# menu will be imported} other {# menus will be imported
 msgstr "{0, plural, one {# menu será importado} other {# menus serão importados}}"
 
 #. placeholder {0}: scheduled.overdue
-#: packages/admin/src/components/multisite/SiteHealthPage.tsx:146
+#: packages/admin/src/components/multisite/SiteHealthPage.tsx:133
 msgid "{0, plural, one {# not published on time} other {# not published on time}}"
 msgstr ""
 
@@ -392,6 +407,11 @@ msgstr "{0, plural, one {# permissão} other {# permissões}}"
 msgid "{0, plural, one {# person} other {# people}}"
 msgstr ""
 
+#. placeholder {0}: store.data.updates
+#: packages/admin/src/components/dashboard/AllCompanies.tsx:207
+msgid "{0, plural, one {# plugin update available} other {# plugin updates available}}"
+msgstr ""
+
 #. placeholder {0}: plugins?.length ?? 0
 #: packages/admin/src/components/PluginManager.tsx:227
 msgid "{0, plural, one {# plugin} other {# plugins}}"
@@ -413,7 +433,7 @@ msgid "{0, plural, one {# reference} other {# references}}"
 msgstr "{0, plural, one {# referência} other {# referências}}"
 
 #. placeholder {0}: scheduled.rejected
-#: packages/admin/src/components/multisite/SiteHealthPage.tsx:154
+#: packages/admin/src/components/multisite/SiteHealthPage.tsx:141
 msgid "{0, plural, one {# refused by a policy} other {# refused by a policy}}"
 msgstr ""
 
@@ -437,9 +457,16 @@ msgstr ""
 msgid "{0, plural, one {# row} other {# rows}} × {1, plural, one {# column} other {# columns}} selected"
 msgstr "{0, plural, one {# linha} other {# linhas}} × {1, plural, one {# coluna} other {# colunas}} selecionadas"
 
+#. placeholder {0}: company.needingAttention
 #. placeholder {0}: needsAttention.length
-#: packages/admin/src/components/multisite/SiteHealthPage.tsx:311
+#: packages/admin/src/components/dashboard/AllCompanies.tsx:115
+#: packages/admin/src/components/multisite/SiteHealthPage.tsx:298
 msgid "{0, plural, one {# site needs attention} other {# sites need attention}}"
+msgstr ""
+
+#. placeholder {0}: company.missingBackups
+#: packages/admin/src/components/dashboard/AllCompanies.tsx:158
+msgid "{0, plural, one {# site without one} other {# sites without one}}"
 msgstr ""
 
 #. placeholder {0}: org.siteCount
@@ -468,7 +495,7 @@ msgid "{0, plural, one {# taxonomy term added or changed} other {# taxonomy term
 msgstr ""
 
 #. placeholder {0}: scheduled.upcoming
-#: packages/admin/src/components/multisite/SiteHealthPage.tsx:142
+#: packages/admin/src/components/multisite/SiteHealthPage.tsx:129
 msgid "{0, plural, one {# upcoming} other {# upcoming}}"
 msgstr ""
 
@@ -529,18 +556,28 @@ msgstr "{0, plural, one {Coluna eliminada} other {# colunas eliminadas}}"
 msgid "{0, plural, one {Different role on # site} other {Different role on # sites}}"
 msgstr ""
 
+#. placeholder {0}: data.draftCount
+#: packages/admin/src/components/dashboard/OpsWidgets.tsx:278
+msgid "{0, plural, one {Drafts in progress (#)} other {Drafts in progress (#)}}"
+msgstr ""
+
 #. placeholder {0}: fields.length
 #: packages/admin/src/components/ContentTypeEditor.tsx:802
 msgid "{0, plural, one {field} other {fields}}"
 msgstr "{0, plural, one {campo} other {campos}}"
 
 #. placeholder {0}: stats.mediaCount
-#: packages/admin/src/components/Dashboard.tsx:582
+#: packages/admin/src/components/Dashboard.tsx:765
 msgid "{0, plural, one {Media file} other {Media files}}"
 msgstr "{0, plural, one {Ficheiro multimédia} other {Ficheiros multimédia}}"
 
+#. placeholder {0}: data.total
+#: packages/admin/src/components/dashboard/OpsWidgets.tsx:342
+msgid "{0, plural, one {new submission since your last visit} other {new submissions since your last visit}}"
+msgstr ""
+
 #. placeholder {0}: policyRejected - policyRejections.length
-#: packages/admin/src/components/Dashboard.tsx:319
+#: packages/admin/src/components/Dashboard.tsx:502
 msgid "{0, plural, one {One more entry is not shown.} other {# more entries are not shown.}}"
 msgstr ""
 
@@ -570,7 +607,7 @@ msgid "{0, plural, one {The draft changed after an approval, so that approval no
 msgstr ""
 
 #. placeholder {0}: stats.userCount
-#: packages/admin/src/components/Dashboard.tsx:590
+#: packages/admin/src/components/Dashboard.tsx:773
 msgid "{0, plural, one {User} other {Users}}"
 msgstr "{0, plural, one {Utilizador} other {Utilizadores}}"
 
@@ -798,6 +835,10 @@ msgstr ""
 msgid "{0}/160 characters"
 msgstr "{0}/160 caracteres"
 
+#: packages/admin/src/components/dashboard/AllCompanies.tsx:135
+msgid "{activeSites} of {totalSites} active"
+msgstr ""
+
 #: packages/admin/src/components/BulkTagDialog.tsx:429
 msgid "{added} posts updated"
 msgstr "{added} artigos atualizados"
@@ -806,6 +847,14 @@ msgstr "{added} artigos atualizados"
 #: packages/admin/src/components/BulkTagDialog.tsx:426
 msgid "{added} updated · {0} failed"
 msgstr "{added} atualizados · {0} com falha"
+
+#: packages/admin/src/components/dashboard/AllCompanies.tsx:198
+msgid "{attention, plural, one {One site across the group needs attention.} other {# sites across the group need attention.}}"
+msgstr ""
+
+#: packages/admin/src/components/dashboard/DashboardGreeting.tsx:75
+msgid "{attention, plural, one {One thing needs your attention.} other {# things need your attention.}}"
+msgstr ""
 
 #. placeholder {0}: allowedHosts.join(", ")
 #: packages/admin/src/lib/api/marketplace.ts:477
@@ -859,7 +908,7 @@ msgstr ""
 msgid "{count, plural, one {# entry} other {# entries}}"
 msgstr ""
 
-#: packages/admin/src/components/multisite/SiteHealthPage.tsx:110
+#: packages/admin/src/components/multisite/SiteHealthPage.tsx:97
 #: packages/admin/src/components/WordPressImport.tsx:2139
 msgid "{count, plural, one {# file} other {# files}}"
 msgstr "{count, plural, one {# ficheiro} other {# ficheiros}}"
@@ -934,7 +983,7 @@ msgstr "{hidden, plural, one {+# outra} other {+# outras}}"
 msgid "{hidden, plural, one {and # more change} other {and # more changes}}"
 msgstr ""
 
-#: packages/admin/src/components/Dashboard.tsx:735
+#: packages/admin/src/components/Dashboard.tsx:918
 msgid "{hiddenCount, plural, one {Show # more collection} other {Show # more collections}}"
 msgstr ""
 
@@ -946,7 +995,7 @@ msgstr ""
 msgid "{hiddenCount, plural, one {Show # more} other {Show # more}}"
 msgstr ""
 
-#: packages/admin/src/components/Dashboard.tsx:306
+#: packages/admin/src/components/Dashboard.tsx:489
 msgid "{hiddenRejectionCount, plural, one {Show # more entry} other {Show # more entries}}"
 msgstr ""
 
@@ -1036,7 +1085,7 @@ msgstr ""
 msgid "{label}: {value}"
 msgstr ""
 
-#: packages/admin/src/components/multisite/SiteHealthPage.tsx:57
+#: packages/admin/src/components/multisite/SiteHealthPage.tsx:44
 msgid "{latency} ms"
 msgstr ""
 
@@ -1198,11 +1247,11 @@ msgstr ""
 msgid "{others, plural, one {# other person} other {# other people}}"
 msgstr ""
 
-#: packages/admin/src/components/Dashboard.tsx:240
+#: packages/admin/src/components/Dashboard.tsx:423
 msgid "{overdueCount, plural, one {One scheduled item is overdue and the scheduler heartbeat is stale. Run `npx emdash doctor` and verify the deployed Cron Trigger.} other {# scheduled items are overdue and the scheduler heartbeat is stale. Run `npx emdash doctor` and verify the deployed Cron Trigger.}}"
 msgstr "{overdueCount, plural, one {Um item agendado está atrasado e o sinal de vida do agendador está desatualizado. Execute `npx emdash doctor` e verifique o Cron Trigger implementado.} other {# itens agendados estão atrasados e o sinal de vida do agendador está desatualizado. Execute `npx emdash doctor` e verifique o Cron Trigger implementado.}}"
 
-#: packages/admin/src/components/Dashboard.tsx:235
+#: packages/admin/src/components/Dashboard.tsx:418
 msgid "{overdueCount, plural, one {One scheduled item is overdue, but no scheduler run has completed. Run `npx emdash doctor` and verify the deployed Cron Trigger.} other {# scheduled items are overdue, but no scheduler run has completed. Run `npx emdash doctor` and verify the deployed Cron Trigger.}}"
 msgstr "{overdueCount, plural, one {Um item agendado está atrasado, mas nenhuma execução do agendador foi concluída. Execute `npx emdash doctor` e verifique o Cron Trigger implementado.} other {# itens agendados estão atrasados, mas nenhuma execução do agendador foi concluída. Execute `npx emdash doctor` e verifique o Cron Trigger implementado.}}"
 
@@ -1228,7 +1277,7 @@ msgstr "Definições de {pluginName}"
 msgid "{plural} go live now; draft edits stay unpublished."
 msgstr "{plural}: as alterações ficam publicadas de imediato; as edições em rascunho continuam por publicar."
 
-#: packages/admin/src/components/Dashboard.tsx:254
+#: packages/admin/src/components/Dashboard.tsx:437
 msgid "{policyRejected, plural, one {Open the affected entry, fix the reason shown, and schedule it again. A successful schedule or publish clears this notice.} other {Open the affected entries, fix the reasons shown, and schedule them again. A successful schedule or publish clears each notice.}}"
 msgstr ""
 
@@ -1386,19 +1435,19 @@ msgstr ""
 msgid "{total, plural, one {# item} other {# items}}"
 msgstr "{total, plural, one {# item} other {# itens}}"
 
-#: packages/admin/src/components/Dashboard.tsx:566
+#: packages/admin/src/components/Dashboard.tsx:749
 msgid "{totalDrafts, plural, one {Draft} other {Drafts}}"
 msgstr "{totalDrafts, plural, one {Rascunho} other {Rascunhos}}"
 
-#: packages/admin/src/components/Dashboard.tsx:572
+#: packages/admin/src/components/Dashboard.tsx:755
 msgid "{totalScheduled, plural, one {Scheduled} other {Scheduled}}"
 msgstr "{totalScheduled, plural, one {Agendado} other {Agendados}}"
 
-#: packages/admin/src/components/multisite/SiteHealthPage.tsx:117
+#: packages/admin/src/components/multisite/SiteHealthPage.tsx:104
 msgid "{unregisteredFiles, plural, one {# unregistered file} other {# unregistered files}}"
 msgstr ""
 
-#: packages/admin/src/components/multisite/SiteHealthPage.tsx:121
+#: packages/admin/src/components/multisite/SiteHealthPage.tsx:108
 msgid "{unregisteredFiles, plural, one {At least # unregistered file} other {At least # unregistered files}}"
 msgstr ""
 
@@ -1422,6 +1471,18 @@ msgstr ""
 msgid "{when}, Published, {author}"
 msgstr ""
 
+#: packages/admin/src/components/dashboard/OpsWidgets.tsx:530
+msgid "{who} created {what}"
+msgstr ""
+
+#: packages/admin/src/components/dashboard/OpsWidgets.tsx:539
+msgid "{who} deleted {what}"
+msgstr ""
+
+#: packages/admin/src/components/dashboard/OpsWidgets.tsx:547
+msgid "{who} edited {what}"
+msgstr ""
+
 #: packages/admin/src/components/notifications/NotificationsBell.tsx:39
 msgid "{who} mentioned you on {what}"
 msgstr ""
@@ -1430,8 +1491,28 @@ msgstr ""
 msgid "{who} on {what}"
 msgstr ""
 
+#: packages/admin/src/components/dashboard/OpsWidgets.tsx:532
+msgid "{who} published {what}"
+msgstr ""
+
 #: packages/admin/src/components/notifications/NotificationsBell.tsx:46
 msgid "{who} replied on {what}"
+msgstr ""
+
+#: packages/admin/src/components/dashboard/OpsWidgets.tsx:543
+msgid "{who} restored {what}"
+msgstr ""
+
+#: packages/admin/src/components/dashboard/OpsWidgets.tsx:536
+msgid "{who} scheduled {what}"
+msgstr ""
+
+#: packages/admin/src/components/dashboard/OpsWidgets.tsx:534
+msgid "{who} unpublished {what}"
+msgstr ""
+
+#: packages/admin/src/components/dashboard/OpsWidgets.tsx:545
+msgid "{who} uploaded {what}"
 msgstr ""
 
 #: packages/admin/src/components/settings/transfer/labels.ts:275
@@ -1621,6 +1702,10 @@ msgstr "Uma breve descrição deste tipo de conteúdo"
 msgid "A field that lists its own file types can accept only the types that are also allowed here."
 msgstr ""
 
+#: packages/admin/src/components/dashboard/OpsWidgets.tsx:527
+msgid "a file"
+msgstr ""
+
 #: packages/admin/src/components/settings/transfer/labels.ts:191
 msgid "A file does not match the package manifest. The package may be damaged."
 msgstr "Um ficheiro não corresponde ao manifesto do pacote. O pacote pode estar danificado."
@@ -1645,6 +1730,7 @@ msgstr ""
 msgid "A fine-grained GitHub token with read-only access to Contents on the plugin repositories. It's stored encrypted, only the server uses it, and it's never shown again."
 msgstr ""
 
+#: packages/admin/src/components/dashboard/OpsWidgets.tsx:526
 #: packages/admin/src/components/review/EntryReviewBar.tsx:188
 msgid "A former member"
 msgstr ""
@@ -1955,6 +2041,10 @@ msgstr "Adicione uma pessoa ou equipa a creditar no seu conteúdo."
 
 #: packages/admin/src/components/plugin-store/DeploymentPluginStorePage.tsx:206
 msgid "Add a repository"
+msgstr ""
+
+#: packages/admin/src/components/dashboard/AllCompanies.tsx:128
+msgid "Add a site to this company to see its health here."
 msgstr ""
 
 #: packages/admin/src/components/settings/UploadSettings.tsx:260
@@ -2445,6 +2535,14 @@ msgstr "Todos os créditos"
 msgid "All capabilities"
 msgstr "Todas as capacidades"
 
+#: packages/admin/src/components/dashboard/OpsWidgets.tsx:423
+msgid "All checks pass"
+msgstr ""
+
+#: packages/admin/src/components/dashboard/OpsWidgets.tsx:163
+msgid "All clear"
+msgstr ""
+
 #: packages/admin/src/components/comments/CommentInbox.tsx:184
 msgid "All collections"
 msgstr "Todas as coleções"
@@ -2452,6 +2550,15 @@ msgstr "Todas as coleções"
 #: packages/admin/src/components/ContentTypeEditor.tsx:85
 msgid "All comments require approval"
 msgstr "Todos os comentários exigem aprovação"
+
+#: packages/admin/src/components/Dashboard.tsx:171
+#: packages/admin/src/components/dashboard/AllCompanies.tsx:234
+msgid "All companies"
+msgstr ""
+
+#: packages/admin/src/components/dashboard/AllCompanies.tsx:121
+msgid "All healthy"
+msgstr ""
 
 #: packages/admin/src/components/WordPressImport.tsx:2627
 msgid "All imported content will be unassigned. You can reassign authors later from the content editor."
@@ -2611,6 +2718,10 @@ msgstr "Uma importação anterior deste pacote escreveu neste site antes de ser 
 #: packages/admin/src/components/auth/PasskeyRegistration.tsx:236
 msgid "An encrypted digital key you unlock using your fingerprint, face, PIN, or device password."
 msgstr "Uma chave digital encriptada que desbloqueia com a impressão digital, o rosto, o PIN ou a palavra-passe do dispositivo."
+
+#: packages/admin/src/components/dashboard/OpsWidgets.tsx:527
+msgid "an entry"
+msgstr ""
 
 #: packages/admin/src/components/DialogError.tsx:15
 #: packages/admin/src/components/MarketplaceBrowse.tsx:135
@@ -3443,6 +3554,7 @@ msgstr "C++"
 
 #: packages/admin/src/components/AdminCommandPalette.tsx:143
 #: packages/admin/src/components/ContentTypeEditor.tsx:586
+#: packages/admin/src/components/dashboard/OpsWidgets.tsx:258
 #: packages/admin/src/components/Sidebar.tsx:490
 #: packages/admin/src/router.tsx:631
 #: packages/admin/src/routes/calendar.tsx:286
@@ -3785,7 +3897,7 @@ msgstr "As alterações foram guardadas, mas as páginas em cache podem ainda mo
 msgid "Character between page title and site name (e.g., \"My Post | My Site\")"
 msgstr "Caráter entre o título da página e o nome do site (ex.: \"O meu artigo | O meu site\")"
 
-#: packages/admin/src/components/multisite/SiteHealthPage.tsx:290
+#: packages/admin/src/components/multisite/SiteHealthPage.tsx:277
 msgid "Check again"
 msgstr ""
 
@@ -3837,7 +3949,8 @@ msgstr "Verifique a ligação e tente novamente."
 msgid "Check your email"
 msgstr "Verifique o seu email"
 
-#: packages/admin/src/components/multisite/SiteHealthPage.tsx:323
+#: packages/admin/src/components/dashboard/AllCompanies.tsx:216
+#: packages/admin/src/components/multisite/SiteHealthPage.tsx:310
 msgid "Checked {checkedAt}"
 msgstr ""
 
@@ -3852,6 +3965,10 @@ msgstr "A verificar a autenticação..."
 #: packages/admin/src/components/DeviceAuthorizePage.tsx:428
 msgid "Checking code..."
 msgstr "A verificar o código..."
+
+#: packages/admin/src/components/dashboard/AllCompanies.tsx:202
+msgid "Checking every site…"
+msgstr ""
 
 #. placeholder {0}: deletingField.label
 #: packages/admin/src/routes/byline-schema.tsx:343
@@ -3874,7 +3991,7 @@ msgstr "A verificar registos"
 msgid "Checking references"
 msgstr "A verificar referências"
 
-#: packages/admin/src/components/multisite/SiteHealthPage.tsx:297
+#: packages/admin/src/components/multisite/SiteHealthPage.tsx:284
 msgid "Checking sites..."
 msgstr ""
 
@@ -4337,7 +4454,7 @@ msgstr "Colunas"
 msgid "Columns distributed evenly"
 msgstr "Colunas distribuídas uniformemente"
 
-#: packages/admin/src/components/Dashboard.tsx:791
+#: packages/admin/src/components/Dashboard.tsx:974
 msgid "Coming up"
 msgstr ""
 
@@ -4589,7 +4706,7 @@ msgstr "conteúdo"
 #: packages/admin/src/components/AdminCommandPalette.tsx:403
 #: packages/admin/src/components/comments/CommentDetail.tsx:106
 #: packages/admin/src/components/comments/CommentInbox.tsx:359
-#: packages/admin/src/components/Dashboard.tsx:692
+#: packages/admin/src/components/Dashboard.tsx:875
 #: packages/admin/src/components/SectionEditor.tsx:197
 #: packages/admin/src/components/Sidebar.tsx:470
 #: packages/admin/src/components/Widgets.tsx:986
@@ -4841,6 +4958,14 @@ msgstr "A copiar multimédia"
 msgid "Could not add {singularLower}"
 msgstr "Não foi possível adicionar {singularLower}"
 
+#: packages/admin/src/components/dashboard/OpsWidgets.tsx:435
+msgid "Could not check the site's health"
+msgstr ""
+
+#: packages/admin/src/components/dashboard/AllCompanies.tsx:222
+msgid "Could not check the sites"
+msgstr ""
+
 #: packages/admin/src/components/DeviceAuthorizePage.tsx:188
 msgid "Could not check this code"
 msgstr "Não foi possível verificar este código"
@@ -4865,9 +4990,13 @@ msgstr "Não foi possível inserir a secção"
 msgid "Could not load {pluralLower}."
 msgstr "Não foi possível carregar {pluralLower}."
 
-#: packages/admin/src/components/Dashboard.tsx:415
+#: packages/admin/src/components/Dashboard.tsx:598
 msgid "Could not load dashboard data"
 msgstr "Não foi possível carregar os dados do painel"
+
+#: packages/admin/src/components/dashboard/OpsWidgets.tsx:330
+msgid "Could not load form submissions"
+msgstr ""
 
 #: packages/admin/src/components/MediaPickerModal.tsx:731
 msgid "Could not load image from URL"
@@ -4877,11 +5006,19 @@ msgstr "Não foi possível carregar a imagem a partir do URL"
 msgid "Could not load media."
 msgstr "Não foi possível carregar os ficheiros multimédia."
 
+#: packages/admin/src/components/dashboard/OpsWidgets.tsx:263
+msgid "Could not load publishing activity"
+msgstr ""
+
+#: packages/admin/src/components/dashboard/OpsWidgets.tsx:568
+msgid "Could not load team activity"
+msgstr ""
+
 #: packages/admin/src/routes/calendar.tsx:315
 msgid "Could not load the calendar"
 msgstr "Não foi possível carregar o calendário"
 
-#: packages/admin/src/components/Dashboard.tsx:797
+#: packages/admin/src/components/Dashboard.tsx:980
 msgid "Could not load the publishing calendar"
 msgstr ""
 
@@ -5097,6 +5234,10 @@ msgstr "Crie um tipo de bloco antes de adicionar um campo de blocos."
 msgid "Create a bullet list"
 msgstr "Criar uma lista com marcas"
 
+#: packages/admin/src/components/dashboard/OpsWidgets.tsx:333
+msgid "Create a form in Forms and add it to a page to start collecting leads."
+msgstr ""
+
 #. placeholder {0}: inlineLabel(taxonomyDef.labelSingular || t`Term`, lingui.locale)
 #: packages/admin/src/components/TaxonomyManager.tsx:721
 msgid "Create a new {0}"
@@ -5117,6 +5258,10 @@ msgstr "Crie um perfil para alguém creditado no seu conteúdo."
 #: packages/admin/src/components/SignupPage.tsx:426
 msgid "Create an account"
 msgstr "Criar conta"
+
+#: packages/admin/src/components/dashboard/AllCompanies.tsx:236
+msgid "Create an organization in Organizations to manage its sites from here."
+msgstr ""
 
 #: packages/admin/src/components/BylineCreditsEditor.tsx:628
 msgid "Create and add"
@@ -5420,11 +5565,13 @@ msgstr ""
 msgid "Daily automatic backups"
 msgstr "Cópias de segurança automáticas diárias"
 
-#: packages/admin/src/components/multisite/SiteHealthPage.tsx:98
+#: packages/admin/src/components/dashboard/OpsWidgets.tsx:482
+#: packages/admin/src/components/multisite/SiteHealthPage.tsx:85
 msgid "Daily backups off"
 msgstr ""
 
-#: packages/admin/src/components/multisite/SiteHealthPage.tsx:98
+#: packages/admin/src/components/dashboard/OpsWidgets.tsx:481
+#: packages/admin/src/components/multisite/SiteHealthPage.tsx:85
 msgid "Daily backups on"
 msgstr ""
 
@@ -5436,16 +5583,17 @@ msgstr "Variante para modo escuro"
 
 #: packages/admin/src/components/AdminCommandPalette.tsx:136
 #: packages/admin/src/components/ContentTypeList.tsx:413
-#: packages/admin/src/components/Dashboard.tsx:93
+#: packages/admin/src/components/dashboard/DashboardGreeting.tsx:49
 #: packages/admin/src/components/Shell.tsx:93
 #: packages/admin/src/components/Sidebar.tsx:487
 #: packages/admin/src/router.tsx:607
 msgid "Dashboard"
 msgstr "Painel"
 
+#: packages/admin/src/components/dashboard/OpsWidgets.tsx:438
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:444
-#: packages/admin/src/components/multisite/SiteHealthPage.tsx:200
-#: packages/admin/src/components/multisite/SiteHealthPage.tsx:227
+#: packages/admin/src/components/multisite/SiteHealthPage.tsx:187
+#: packages/admin/src/components/multisite/SiteHealthPage.tsx:214
 msgid "Database"
 msgstr ""
 
@@ -5861,6 +6009,10 @@ msgstr ""
 msgid "Deliver all email your site sends"
 msgstr "Entregar todos os emails enviados pelo site"
 
+#: packages/admin/src/components/dashboard/OpsWidgets.tsx:457
+msgid "Delivered"
+msgstr ""
+
 #: packages/admin/src/components/ThemeMarketplaceBrowse.tsx:254
 #: packages/admin/src/components/ThemeMarketplaceDetail.tsx:147
 msgid "Demo"
@@ -5981,6 +6133,14 @@ msgstr "Chave de acesso associada ao dispositivo"
 msgid "Did this site have its own accounts before it joined? Import them so those people can sign in here, with the roles they had on the site."
 msgstr ""
 
+#: packages/admin/src/components/dashboard/AllCompanies.tsx:138
+msgid "Didn't publish"
+msgstr ""
+
+#: packages/admin/src/components/dashboard/OpsWidgets.tsx:149
+msgid "Didn't publish on schedule"
+msgstr ""
+
 #: packages/admin/src/components/SignupPage.tsx:163
 msgid "Didn't receive the email?"
 msgstr "Não recebeu o email?"
@@ -6024,7 +6184,7 @@ msgstr "Desativar utilizador?"
 
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:281
 #: packages/admin/src/components/multisite/PeoplePage.tsx:107
-#: packages/admin/src/components/multisite/SiteHealthPage.tsx:51
+#: packages/admin/src/components/multisite/SiteHealthPage.tsx:38
 #: packages/admin/src/components/plugin-store/DeploymentPluginStorePage.tsx:265
 #: packages/admin/src/components/PluginManager.tsx:475
 #: packages/admin/src/components/Redirects.tsx:722
@@ -6097,7 +6257,7 @@ msgid "Disconnecting..."
 msgstr ""
 
 #: packages/admin/src/components/CoreUpdateBanner.tsx:76
-#: packages/admin/src/components/Dashboard.tsx:298
+#: packages/admin/src/components/Dashboard.tsx:481
 #: packages/admin/src/components/editor/ImageUploadExtension.ts:117
 #: packages/admin/src/components/editorial/MarginComments.tsx:543
 #: packages/admin/src/components/settings/ApiTokenSettings.tsx:282
@@ -6109,7 +6269,7 @@ msgstr "Dispensar"
 msgid "Dismiss completed {0}"
 msgstr "Dispensar {0} concluído"
 
-#: packages/admin/src/components/Dashboard.tsx:399
+#: packages/admin/src/components/Dashboard.tsx:582
 msgid "Dismiss import suggestion"
 msgstr "Dispensar sugestão de importação"
 
@@ -6325,13 +6485,17 @@ msgid "draft, published, or archived"
 msgstr "rascunho, publicado ou arquivado"
 
 #: packages/admin/src/components/ContentTypeEditor.tsx:93
-#: packages/admin/src/components/Dashboard.tsx:724
+#: packages/admin/src/components/Dashboard.tsx:907
 msgid "Drafts"
 msgstr "Rascunhos"
 
 #: packages/admin/src/components/WordPressImport.tsx:1235
 msgid "Drafts & Private"
 msgstr "Rascunhos e privados"
+
+#: packages/admin/src/components/dashboard/OpsWidgets.tsx:276
+msgid "Drafts in progress"
+msgstr ""
 
 #: packages/admin/src/components/MediaUploadDialog.tsx:388
 msgid "Drag and drop files here"
@@ -6469,7 +6633,7 @@ msgstr "Cada segmento do caminho pode conter no máximo um marcador, p. ex. {0}"
 msgid "Each person got their own email with a link to accept. They sign in using the address it was sent to."
 msgstr ""
 
-#: packages/admin/src/components/multisite/SiteHealthPage.tsx:281
+#: packages/admin/src/components/multisite/SiteHealthPage.tsx:268
 msgid "Each site's database, last publish and webhook call, last backup, media, and scheduled publishing."
 msgstr ""
 
@@ -6617,7 +6781,7 @@ msgstr "Editar imagem"
 msgid "Edit image {0}"
 msgstr "Editar imagem {0}"
 
-#: packages/admin/src/components/Dashboard.tsx:457
+#: packages/admin/src/components/Dashboard.tsx:640
 msgid "Edit landing page"
 msgstr ""
 
@@ -6887,6 +7051,10 @@ msgstr "Conteúdo incorporado"
 #: packages/admin/src/components/PortableTextEditor.tsx:510
 msgid "Embeds"
 msgstr "Incorporações"
+
+#: packages/admin/src/components/dashboard/OpsWidgets.tsx:526
+msgid "EmDash"
+msgstr ""
 
 #. placeholder {0}: plan.origin.createdByEmDashVersion
 #: packages/admin/src/components/settings/transfer/ImportReview.tsx:269
@@ -7238,6 +7406,10 @@ msgstr "Entradas a que esta liga"
 msgid "Entries waiting for your approval. Open one to read it, then approve it or request changes."
 msgstr ""
 
+#: packages/admin/src/components/dashboard/OpsWidgets.tsx:270
+msgid "Entries you publish show up here."
+msgstr ""
+
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:176
 msgid "Entry"
 msgstr ""
@@ -7434,10 +7606,20 @@ msgid "Fail"
 msgstr "Reprovado"
 
 #: packages/admin/src/components/BulkTagDialog.tsx:70
+#: packages/admin/src/components/dashboard/OpsWidgets.tsx:460
 #: packages/admin/src/components/settings/transfer/ExportSection.tsx:306
 #: packages/admin/src/components/WordPressImport.tsx:2197
 msgid "Failed"
 msgstr "Falhou"
+
+#. placeholder {0}: data.lastWebhook.httpStatus
+#: packages/admin/src/components/dashboard/OpsWidgets.tsx:459
+msgid "Failed (HTTP {0})"
+msgstr ""
+
+#: packages/admin/src/components/dashboard/AllCompanies.tsx:145
+msgid "Failed publish notices"
+msgstr ""
 
 #: packages/admin/src/components/MarketplacePluginDetail.tsx:210
 msgid "Failed security audit"
@@ -7538,7 +7720,7 @@ msgstr ""
 msgid "Failed to check for updates"
 msgstr ""
 
-#: packages/admin/src/components/multisite/SiteHealthPage.tsx:303
+#: packages/admin/src/components/multisite/SiteHealthPage.tsx:290
 #: packages/admin/src/lib/api/multisite-ops.ts:39
 msgid "Failed to check site health"
 msgstr ""
@@ -7809,7 +7991,7 @@ msgstr ""
 msgid "Failed to disconnect the application"
 msgstr ""
 
-#: packages/admin/src/components/Dashboard.tsx:328
+#: packages/admin/src/components/Dashboard.tsx:511
 #: packages/admin/src/lib/api/dashboard.ts:76
 msgid "Failed to dismiss scheduled publication rejection"
 msgstr "Não foi possível dispensar a rejeição da publicação agendada"
@@ -8331,6 +8513,14 @@ msgstr ""
 msgid "Failed to load the calendar"
 msgstr "Não foi possível carregar o calendário"
 
+#: packages/admin/src/lib/api/dashboard-overview.ts:94
+msgid "Failed to load the dashboard"
+msgstr ""
+
+#: packages/admin/src/lib/api/dashboard-overview.ts:75
+msgid "Failed to load the dashboard overview"
+msgstr ""
+
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:1186
 #: packages/admin/src/lib/api/multisite.ts:351
 msgid "Failed to load the email preview"
@@ -8851,6 +9041,10 @@ msgstr "Não foi possível verificar o plugin"
 msgid "Failed to verify registration"
 msgstr "Não foi possível verificar o registo"
 
+#: packages/admin/src/components/dashboard/OpsWidgets.tsx:141
+msgid "Failing site checks"
+msgstr ""
+
 #: packages/admin/src/components/RegistryPluginDetail.tsx:916
 msgid "FAQ"
 msgstr "Perguntas frequentes"
@@ -9309,6 +9503,30 @@ msgstr "Publicação"
 #: packages/admin/src/components/calendar/CalendarEntryPanel.tsx:425
 msgid "Goes live {countdown}"
 msgstr "Publicação {countdown}"
+
+#: packages/admin/src/components/dashboard/DashboardGreeting.tsx:43
+msgid "Good afternoon"
+msgstr ""
+
+#: packages/admin/src/components/dashboard/DashboardGreeting.tsx:38
+msgid "Good afternoon, {name}"
+msgstr ""
+
+#: packages/admin/src/components/dashboard/DashboardGreeting.tsx:44
+msgid "Good evening"
+msgstr ""
+
+#: packages/admin/src/components/dashboard/DashboardGreeting.tsx:39
+msgid "Good evening, {name}"
+msgstr ""
+
+#: packages/admin/src/components/dashboard/DashboardGreeting.tsx:41
+msgid "Good morning"
+msgstr ""
+
+#: packages/admin/src/components/dashboard/DashboardGreeting.tsx:36
+msgid "Good morning, {name}"
+msgstr ""
 
 #: packages/admin/src/components/settings/SeoSettings.tsx:246
 msgid "Google Verification"
@@ -9804,7 +10022,7 @@ msgstr "Importar"
 msgid "Import {0}"
 msgstr "Importar {0}"
 
-#: packages/admin/src/components/Dashboard.tsx:391
+#: packages/admin/src/components/Dashboard.tsx:574
 msgid "Import a site package"
 msgstr "Importar um pacote de site"
 
@@ -10491,7 +10709,7 @@ msgstr "Rótulo (plural)"
 msgid "Label (Singular)"
 msgstr "Rótulo (singular)"
 
-#: packages/admin/src/components/Dashboard.tsx:442
+#: packages/admin/src/components/Dashboard.tsx:625
 #: packages/admin/src/components/settings/LandingPageSetting.tsx:51
 #: packages/admin/src/components/Sidebar.tsx:512
 msgid "Landing page"
@@ -10521,8 +10739,9 @@ msgstr "Título de secção grande"
 msgid "Last active {0}"
 msgstr ""
 
-#: packages/admin/src/components/multisite/SiteHealthPage.tsx:206
-#: packages/admin/src/components/multisite/SiteHealthPage.tsx:233
+#: packages/admin/src/components/dashboard/OpsWidgets.tsx:465
+#: packages/admin/src/components/multisite/SiteHealthPage.tsx:193
+#: packages/admin/src/components/multisite/SiteHealthPage.tsx:220
 msgid "Last backup"
 msgstr ""
 
@@ -10551,8 +10770,10 @@ msgstr "Último início de sessão"
 msgid "Last page"
 msgstr "Última página"
 
-#: packages/admin/src/components/multisite/SiteHealthPage.tsx:203
-#: packages/admin/src/components/multisite/SiteHealthPage.tsx:230
+#: packages/admin/src/components/dashboard/AllCompanies.tsx:152
+#: packages/admin/src/components/dashboard/OpsWidgets.tsx:440
+#: packages/admin/src/components/multisite/SiteHealthPage.tsx:190
+#: packages/admin/src/components/multisite/SiteHealthPage.tsx:217
 msgid "Last publish"
 msgstr ""
 
@@ -10843,6 +11064,7 @@ msgstr "Carregar pré-visualização"
 
 #: packages/admin/src/components/calendar/CalendarToolbar.tsx:113
 #: packages/admin/src/components/ContentEditor.tsx:3311
+#: packages/admin/src/components/dashboard/AllCompanies.tsx:228
 #: packages/admin/src/router.tsx:4393
 msgid "Loading"
 msgstr "A carregar"
@@ -11298,8 +11520,8 @@ msgstr "Máximo de etiquetas"
 msgid "MDX"
 msgstr "MDX"
 
-#: packages/admin/src/components/multisite/SiteHealthPage.tsx:209
-#: packages/admin/src/components/multisite/SiteHealthPage.tsx:236
+#: packages/admin/src/components/multisite/SiteHealthPage.tsx:196
+#: packages/admin/src/components/multisite/SiteHealthPage.tsx:223
 #: packages/admin/src/components/PortableTextEditor.tsx:508
 #: packages/admin/src/components/Settings.tsx:89
 #: packages/admin/src/components/settings/transfer/labels.ts:17
@@ -11601,7 +11823,7 @@ msgstr "Mensal"
 msgid "Monthly/yearly archives"
 msgstr "Arquivos mensais/anuais"
 
-#: packages/admin/src/components/Dashboard.tsx:500
+#: packages/admin/src/components/Dashboard.tsx:683
 msgid "More"
 msgstr ""
 
@@ -11845,7 +12067,7 @@ msgstr "A mover {label} para a posição {0} de {1}."
 msgid "Moving {label} was cancelled."
 msgstr "A movimentação de {label} foi cancelada."
 
-#: packages/admin/src/components/Dashboard.tsx:381
+#: packages/admin/src/components/Dashboard.tsx:564
 msgid "Moving from another EmDash site?"
 msgstr "Vem de outro site EmDash?"
 
@@ -11930,6 +12152,7 @@ msgstr ""
 msgid "Needs a CMS release"
 msgstr ""
 
+#: packages/admin/src/components/dashboard/OpsWidgets.tsx:157
 #: packages/admin/src/components/settings/MediaUsageSettings.tsx:458
 #: packages/admin/src/components/settings/MediaUsageSettings.tsx:462
 #: packages/admin/src/components/settings/MediaUsageSettings.tsx:467
@@ -11947,6 +12170,7 @@ msgstr "Requer atenção"
 msgid "Needs my review"
 msgstr ""
 
+#: packages/admin/src/components/dashboard/AllCompanies.tsx:153
 #: packages/admin/src/components/users/UserDetail.tsx:240
 #: packages/admin/src/components/users/UserList.tsx:192
 msgid "Never"
@@ -12004,7 +12228,7 @@ msgstr "Novo tipo de conteúdo"
 msgid "New domain"
 msgstr ""
 
-#: packages/admin/src/components/Dashboard.tsx:508
+#: packages/admin/src/components/Dashboard.tsx:691
 msgid "New entry"
 msgstr ""
 
@@ -12015,6 +12239,10 @@ msgstr "Novo campo"
 #: packages/admin/src/components/MediaLibrary.tsx:875
 msgid "New folder"
 msgstr "Nova pasta"
+
+#: packages/admin/src/components/dashboard/OpsWidgets.tsx:314
+msgid "New leads"
+msgstr ""
 
 #: packages/admin/src/components/multisite/OrganizationsPage.tsx:124
 #: packages/admin/src/components/multisite/OrganizationsPage.tsx:167
@@ -12138,6 +12366,10 @@ msgstr "Nenhum resultado em {label}."
 msgid "No 404 errors recorded yet."
 msgstr "Ainda não foram registados erros 404."
 
+#: packages/admin/src/components/dashboard/OpsWidgets.tsx:570
+msgid "No activity yet"
+msgstr ""
+
 #: packages/admin/src/components/media/MediaBrowserItems.tsx:69
 #: packages/admin/src/components/MediaLibrary.tsx:1863
 msgid "No alt text"
@@ -12159,7 +12391,8 @@ msgstr "Ainda não há comentários aprovados."
 msgid "No backup file chosen. Choose one to see what restoring it would change; nothing changes until you confirm."
 msgstr ""
 
-#: packages/admin/src/components/multisite/SiteHealthPage.tsx:96
+#: packages/admin/src/components/dashboard/OpsWidgets.tsx:475
+#: packages/admin/src/components/multisite/SiteHealthPage.tsx:83
 msgid "No backups"
 msgstr ""
 
@@ -12212,7 +12445,7 @@ msgstr ""
 msgid "No changes match these filters."
 msgstr ""
 
-#: packages/admin/src/components/Dashboard.tsx:697
+#: packages/admin/src/components/Dashboard.tsx:880
 msgid "No collections configured"
 msgstr "Nenhuma coleção configurada"
 
@@ -12227,6 +12460,10 @@ msgstr "Não há comentários a aguardar moderação."
 #: packages/admin/src/components/comments/CommentInbox.tsx:637
 msgid "No comments match your filters."
 msgstr "Nenhum comentário corresponde aos filtros."
+
+#: packages/admin/src/components/dashboard/AllCompanies.tsx:235
+msgid "No companies yet"
+msgstr ""
 
 #: packages/admin/src/components/SandboxedPluginWidget.tsx:102
 msgid "No content"
@@ -12269,6 +12506,10 @@ msgstr ""
 msgid "No domains configured. Users must be invited individually."
 msgstr "Não há domínios configurados. Os utilizadores têm de ser convidados individualmente."
 
+#: packages/admin/src/components/dashboard/OpsWidgets.tsx:284
+msgid "No drafts in progress"
+msgstr ""
+
 #: packages/admin/src/components/editor/PluginBlockNode.tsx:310
 msgid "No editor is available for this block type. Its content is preserved."
 msgstr ""
@@ -12289,7 +12530,7 @@ msgstr "Nenhum fornecedor de email configurado. Partilhe esta ligação manualme
 msgid "No EmDash users found"
 msgstr "Nenhum utilizador do EmDash encontrado"
 
-#: packages/admin/src/components/Dashboard.tsx:716
+#: packages/admin/src/components/Dashboard.tsx:899
 msgid "No entries"
 msgstr ""
 
@@ -12327,6 +12568,10 @@ msgstr "Nenhum ficheiro adicionado"
 #: packages/admin/src/components/MediaDetailPanel.tsx:1555
 msgid "No folders found"
 msgstr "Nenhuma pasta encontrada"
+
+#: packages/admin/src/components/dashboard/OpsWidgets.tsx:332
+msgid "No forms yet"
+msgstr ""
 
 #: packages/admin/src/components/Redirects.tsx:500
 msgid "No group"
@@ -12459,6 +12704,10 @@ msgstr "Sem mínimo"
 msgid "No moderation (auto-approve all)"
 msgstr "Sem moderação (aprovar tudo automaticamente)"
 
+#: packages/admin/src/components/dashboard/OpsWidgets.tsx:353
+msgid "No new submissions"
+msgstr ""
+
 #: packages/admin/src/components/multisite/TeamsSection.tsx:325
 msgid "No one is in this team yet."
 msgstr ""
@@ -12524,7 +12773,7 @@ msgstr "Nenhum plugin corresponde a \"{debouncedQuery}\"."
 msgid "No public URL available"
 msgstr "Nenhum URL público disponível"
 
-#: packages/admin/src/components/Dashboard.tsx:860
+#: packages/admin/src/components/Dashboard.tsx:1043
 msgid "No recent activity"
 msgstr "Sem atividade recente"
 
@@ -12589,7 +12838,11 @@ msgstr ""
 msgid "No site"
 msgstr ""
 
-#: packages/admin/src/components/multisite/SiteHealthPage.tsx:321
+#: packages/admin/src/components/dashboard/AllCompanies.tsx:127
+msgid "No sites yet"
+msgstr ""
+
+#: packages/admin/src/components/multisite/SiteHealthPage.tsx:308
 msgid "No sites yet."
 msgstr ""
 
@@ -12608,6 +12861,10 @@ msgstr ""
 #: packages/admin/src/components/comments/CommentInbox.tsx:629
 msgid "No spam comments."
 msgstr "Não há comentários de spam."
+
+#: packages/admin/src/components/dashboard/OpsWidgets.tsx:473
+msgid "No storage"
+msgstr ""
 
 #: packages/admin/src/components/multisite/TeamsSection.tsx:127
 msgid "No teams yet."
@@ -12629,11 +12886,11 @@ msgstr ""
 msgid "No tracked references found"
 msgstr "Não foram encontradas referências registadas"
 
-#: packages/admin/src/components/multisite/SiteHealthPage.tsx:128
+#: packages/admin/src/components/multisite/SiteHealthPage.tsx:115
 msgid "No unregistered files"
 msgstr ""
 
-#: packages/admin/src/components/multisite/SiteHealthPage.tsx:128
+#: packages/admin/src/components/multisite/SiteHealthPage.tsx:115
 msgid "No unregistered files found so far"
 msgstr ""
 
@@ -12653,7 +12910,7 @@ msgstr "Ainda não há utilizadores."
 msgid "No versions yet"
 msgstr ""
 
-#: packages/admin/src/components/multisite/SiteHealthPage.tsx:80
+#: packages/admin/src/components/multisite/SiteHealthPage.tsx:67
 msgid "No webhook calls"
 msgstr ""
 
@@ -12669,6 +12926,7 @@ msgstr "Não foi encontrado nenhum autenticador Windows Hello"
 msgid "Non-guest"
 msgstr "Não convidados"
 
+#: packages/admin/src/components/dashboard/AllCompanies.tsx:166
 #: packages/admin/src/components/editor/ImageDetailPanel.tsx:275
 #: packages/admin/src/components/PortableTextEditor.tsx:4402
 msgid "None"
@@ -12678,6 +12936,10 @@ msgstr "Nenhum"
 #: packages/admin/src/components/TaxonomyManager.tsx:777
 msgid "None (top level)"
 msgstr "Nenhum (nível superior)"
+
+#: packages/admin/src/components/dashboard/OpsWidgets.tsx:455
+msgid "None sent"
+msgstr ""
 
 #: packages/admin/src/components/settings/ReviewSettings.tsx:126
 msgid "None: publish without review"
@@ -12717,6 +12979,10 @@ msgstr "Sem correspondência"
 msgid "Not recorded in this version"
 msgstr ""
 
+#: packages/admin/src/components/dashboard/OpsWidgets.tsx:507
+msgid "Not run yet"
+msgstr ""
+
 #: packages/admin/src/components/ContentEditor.tsx:3632
 #: packages/admin/src/components/SaveButton.tsx:56
 #: packages/admin/src/components/SaveButton.tsx:57
@@ -12750,12 +13016,24 @@ msgstr "Não há mais nada agendado este mês."
 msgid "Nothing from this entry is live now."
 msgstr ""
 
-#: packages/admin/src/components/Dashboard.tsx:801
+#: packages/admin/src/components/dashboard/OpsWidgets.tsx:354
+msgid "Nothing has come in since {since}."
+msgstr ""
+
+#: packages/admin/src/components/Dashboard.tsx:984
 msgid "Nothing is due to publish in the next two months"
+msgstr ""
+
+#: packages/admin/src/components/dashboard/OpsWidgets.tsx:164
+msgid "Nothing is waiting for you. New reviews, mentions and failing checks show up here."
 msgstr ""
 
 #: packages/admin/src/components/review/ReviewQueue.tsx:57
 msgid "Nothing is waiting for your review."
+msgstr ""
+
+#: packages/admin/src/components/dashboard/DashboardGreeting.tsx:74
+msgid "Nothing needs your attention right now."
 msgstr ""
 
 #: packages/admin/src/components/calendar/CalendarMonth.tsx:547
@@ -12766,7 +13044,7 @@ msgstr "Nada neste dia."
 msgid "Nothing on this site changed."
 msgstr "Nada foi alterado neste site."
 
-#: packages/admin/src/components/multisite/SiteHealthPage.tsx:69
+#: packages/admin/src/components/multisite/SiteHealthPage.tsx:56
 msgid "Nothing published"
 msgstr ""
 
@@ -12774,10 +13052,18 @@ msgstr ""
 msgid "Nothing published or scheduled in {monthTitle}"
 msgstr "Nada publicado nem agendado em {monthTitle}"
 
+#: packages/admin/src/components/dashboard/OpsWidgets.tsx:269
+msgid "Nothing published yet"
+msgstr ""
+
 #: packages/admin/src/components/editor/HtmlBlockPreview.tsx:111
 #: packages/admin/src/components/editor/IframeBlockNode.tsx:234
 msgid "Nothing to preview yet."
 msgstr "Ainda não há nada para pré-visualizar."
+
+#: packages/admin/src/components/dashboard/OpsWidgets.tsx:442
+msgid "Nothing yet"
+msgstr ""
 
 #: packages/admin/src/components/EntryLockNotice.tsx:197
 msgid "Nothing you change here will be saved."
@@ -12836,6 +13122,10 @@ msgstr "Imagem OG"
 
 #: packages/admin/src/components/revisions/RevisionViewBar.tsx:194
 msgid "Older version"
+msgstr ""
+
+#: packages/admin/src/components/dashboard/AllCompanies.tsx:155
+msgid "Oldest backup"
 msgstr ""
 
 #: packages/admin/src/components/revisions/RevisionFieldValue.tsx:425
@@ -12988,6 +13278,10 @@ msgstr "Abrir só de leitura"
 #: packages/admin/src/components/MediaLibrary.tsx:908
 msgid "Open setup"
 msgstr "Abrir configuração"
+
+#: packages/admin/src/components/dashboard/AllCompanies.tsx:214
+msgid "Open site health"
+msgstr ""
 
 #: packages/admin/src/components/InviteAcceptPage.tsx:113
 #: packages/admin/src/components/SetupWizard.tsx:363
@@ -13182,7 +13476,7 @@ msgstr "Em atraso · {lateness}"
 msgid "Overrides the page title in search engine results"
 msgstr "Substitui o título da página nos resultados dos motores de pesquisa"
 
-#: packages/admin/src/components/Dashboard.tsx:599
+#: packages/admin/src/components/Dashboard.tsx:782
 msgid "Overview"
 msgstr ""
 
@@ -13966,6 +14260,10 @@ msgstr "Não foi possível publicar. Verifique as suas permissões e tente novam
 msgid "Publish it straight away, replacing what's live now"
 msgstr ""
 
+#: packages/admin/src/components/dashboard/OpsWidgets.tsx:445
+msgid "Publish notices"
+msgstr ""
+
 #: packages/admin/src/components/calendar/CalendarEntryPanel.tsx:458
 #: packages/admin/src/components/ContentSettingsPanel.tsx:551
 msgid "Publish now"
@@ -13990,7 +14288,7 @@ msgstr ""
 #: packages/admin/src/components/ContentList.tsx:1087
 #: packages/admin/src/components/ContentStatusBadge.tsx:59
 #: packages/admin/src/components/ContentTypeEditor.tsx:666
-#: packages/admin/src/components/Dashboard.tsx:722
+#: packages/admin/src/components/Dashboard.tsx:905
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:33
 #: packages/admin/src/components/review/EntryReviewBar.tsx:100
 #: packages/admin/src/components/revisions/RevisionList.tsx:271
@@ -14037,6 +14335,7 @@ msgid "Publisher release policy"
 msgstr "Política de versões do autor"
 
 #: packages/admin/src/components/calendar/CalendarEntryPanel.tsx:405
+#: packages/admin/src/components/dashboard/OpsWidgets.tsx:256
 msgid "Publishing"
 msgstr "Publicação"
 
@@ -14089,7 +14388,8 @@ msgstr "Citação"
 msgid "Raw meta"
 msgstr "Metadados em bruto"
 
-#: packages/admin/src/components/multisite/SiteHealthPage.tsx:56
+#: packages/admin/src/components/dashboard/OpsWidgets.tsx:438
+#: packages/admin/src/components/multisite/SiteHealthPage.tsx:43
 msgid "Reachable"
 msgstr ""
 
@@ -14209,7 +14509,7 @@ msgstr "A reconstruir a pesquisa e as caches"
 msgid "Receipt digest"
 msgstr "Hash do recibo"
 
-#: packages/admin/src/components/Dashboard.tsx:855
+#: packages/admin/src/components/Dashboard.tsx:1038
 msgid "Recent Activity"
 msgstr "Atividade recente"
 
@@ -14220,6 +14520,11 @@ msgstr "Exportações recentes"
 #: packages/admin/src/components/Widgets.tsx:141
 msgid "Recent Posts"
 msgstr "Artigos recentes"
+
+#: packages/admin/src/components/dashboard/OpsWidgets.tsx:266
+#: packages/admin/src/components/dashboard/OpsWidgets.tsx:267
+msgid "Recently published"
+msgstr ""
 
 #: packages/admin/src/components/MarketplaceBrowse.tsx:43
 #: packages/admin/src/components/ThemeMarketplaceBrowse.tsx:35
@@ -14307,7 +14612,11 @@ msgstr "Atualizar estado"
 msgid "Refresh status before continuing."
 msgstr "Atualize o estado antes de continuar."
 
-#: packages/admin/src/components/Dashboard.tsx:416
+#: packages/admin/src/components/dashboard/AllCompanies.tsx:223
+msgid "Refresh the page or open Site health."
+msgstr ""
+
+#: packages/admin/src/components/Dashboard.tsx:599
 msgid "Refresh the page or try again."
 msgstr "Atualize a página ou tente novamente."
 
@@ -15407,6 +15716,10 @@ msgstr "Ruby"
 msgid "Run preview"
 msgstr "Executar pré-visualização"
 
+#: packages/admin/src/components/dashboard/OpsWidgets.tsx:506
+msgid "Running"
+msgstr ""
+
 #: packages/admin/src/components/plugin-store/StorePlugin.tsx:75
 msgid "Running v{installedVersion}"
 msgstr ""
@@ -15655,9 +15968,10 @@ msgstr "Agendamento removido"
 #: packages/admin/src/components/calendar/CalendarEntryPanel.tsx:424
 #: packages/admin/src/components/ContentList.tsx:1078
 #: packages/admin/src/components/ContentStatusBadge.tsx:63
+#: packages/admin/src/components/dashboard/AllCompanies.tsx:137
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:35
-#: packages/admin/src/components/multisite/SiteHealthPage.tsx:212
-#: packages/admin/src/components/multisite/SiteHealthPage.tsx:239
+#: packages/admin/src/components/multisite/SiteHealthPage.tsx:199
+#: packages/admin/src/components/multisite/SiteHealthPage.tsx:226
 #: packages/admin/src/router.tsx:2138
 msgid "Scheduled"
 msgstr "Agendado"
@@ -15666,7 +15980,7 @@ msgstr "Agendado"
 msgid "Scheduled changes"
 msgstr "Alterações agendadas"
 
-#: packages/admin/src/components/Dashboard.tsx:253
+#: packages/admin/src/components/Dashboard.tsx:436
 msgid "Scheduled content was not published"
 msgstr ""
 
@@ -15684,16 +15998,24 @@ msgstr ""
 msgid "Scheduled publication"
 msgstr "Publicação agendada"
 
-#: packages/admin/src/components/Dashboard.tsx:336
+#: packages/admin/src/components/dashboard/OpsWidgets.tsx:487
+msgid "Scheduled publishing"
+msgstr ""
+
+#: packages/admin/src/components/Dashboard.tsx:519
 msgid "Scheduled publishing needs attention"
 msgstr "A publicação agendada precisa de atenção"
 
-#: packages/admin/src/components/multisite/SiteHealthPage.tsx:164
+#: packages/admin/src/components/multisite/SiteHealthPage.tsx:151
 msgid "Scheduler hasn't run recently"
 msgstr ""
 
-#: packages/admin/src/components/multisite/SiteHealthPage.tsx:165
+#: packages/admin/src/components/multisite/SiteHealthPage.tsx:152
 msgid "Scheduler hasn't run yet"
+msgstr ""
+
+#: packages/admin/src/components/dashboard/OpsWidgets.tsx:504
+msgid "Scheduler stopped"
 msgstr ""
 
 #: packages/admin/src/components/WordPressImport.tsx:2399
@@ -16769,7 +17091,7 @@ msgstr "Campo de texto de uma linha"
 
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:329
 #: packages/admin/src/components/multisite/ConnectedApplications.tsx:68
-#: packages/admin/src/components/multisite/SiteHealthPage.tsx:198
+#: packages/admin/src/components/multisite/SiteHealthPage.tsx:185
 #: packages/admin/src/components/Settings.tsx:60
 #: packages/admin/src/components/SetupWizard.tsx:415
 msgid "Site"
@@ -16791,8 +17113,9 @@ msgstr ""
 msgid "Site Export"
 msgstr "Exportação do site"
 
+#: packages/admin/src/components/dashboard/OpsWidgets.tsx:417
 #: packages/admin/src/components/multisite/OrganizationsPage.tsx:111
-#: packages/admin/src/components/multisite/SiteHealthPage.tsx:279
+#: packages/admin/src/components/multisite/SiteHealthPage.tsx:266
 #: packages/admin/src/router.tsx:3741
 msgid "Site health"
 msgstr ""
@@ -16886,6 +17209,7 @@ msgstr ""
 msgid "Sitemaps and absolute URLs in search and social metadata will use the new domain. Links in emails and plugins keep using {configuredUrl}, set by the deployment configuration."
 msgstr ""
 
+#: packages/admin/src/components/dashboard/AllCompanies.tsx:132
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:265
 msgid "Sites"
 msgstr ""
@@ -17178,6 +17502,10 @@ msgstr ""
 msgid "Start a new import"
 msgstr "Iniciar uma nova importação"
 
+#: packages/admin/src/components/dashboard/OpsWidgets.tsx:285
+msgid "Start an entry with the buttons above and save it as a draft."
+msgstr ""
+
 #: packages/admin/src/components/settings/transfer/ImportReview.tsx:503
 #: packages/admin/src/components/settings/transfer/ImportReview.tsx:521
 msgid "Start import"
@@ -17254,7 +17582,7 @@ msgstr "Estado"
 msgid "Status code"
 msgstr "Código de estado"
 
-#: packages/admin/src/components/Dashboard.tsx:927
+#: packages/admin/src/components/Dashboard.tsx:1110
 msgid "Status: {status}"
 msgstr "Estado: {status}"
 
@@ -17271,7 +17599,7 @@ msgstr "Parar"
 msgid "Stopping the import"
 msgstr "A parar a importação"
 
-#: packages/admin/src/components/multisite/SiteHealthPage.tsx:113
+#: packages/admin/src/components/multisite/SiteHealthPage.tsx:100
 msgid "Storage not checked"
 msgstr ""
 
@@ -17323,6 +17651,10 @@ msgstr ""
 
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:1191
 msgid "Subject:"
+msgstr ""
+
+#: packages/admin/src/components/dashboard/OpsWidgets.tsx:322
+msgid "Submissions"
 msgstr ""
 
 #: packages/admin/src/components/review/EntryReviewBar.tsx:309
@@ -17502,6 +17834,10 @@ msgstr "Termos de taxonomia"
 #: packages/admin/src/components/TaxonomyManager.tsx:505
 msgid "Taxonomy: {taxonomyName}"
 msgstr "Taxonomia: {taxonomyName}"
+
+#: packages/admin/src/components/dashboard/OpsWidgets.tsx:564
+msgid "Team activity"
+msgstr ""
 
 #: packages/admin/src/components/multisite/TeamsSection.tsx:297
 msgid "Team members"
@@ -18670,6 +19006,10 @@ msgstr "Esta ligação de início de sessão expirou. Peça uma nova na página 
 msgid "This sign-in link is invalid or has already been used. Request a new one from the login page."
 msgstr "Esta ligação de início de sessão é inválida ou já foi utilizada. Peça uma nova na página de início de sessão."
 
+#: packages/admin/src/components/Dashboard.tsx:170
+msgid "This site"
+msgstr ""
+
 #: packages/admin/src/components/multisite/SiteSettingsFields.tsx:246
 msgid "This site already has {hostname}."
 msgstr ""
@@ -18699,7 +19039,7 @@ msgstr "Este site não pode receber uma importação"
 msgid "This site has no content yet, so it can receive an import. Choose a .emdash package file. It is checked in your browser and uploaded in parts; nothing on this site changes until you review and confirm the import."
 msgstr "Este site ainda não tem conteúdo, por isso pode receber uma importação. Escolha um ficheiro de pacote .emdash. O ficheiro é verificado no navegador e carregado por partes; nada neste site muda até rever e confirmar a importação."
 
-#: packages/admin/src/components/Dashboard.tsx:382
+#: packages/admin/src/components/Dashboard.tsx:565
 msgid "This site has no content yet, so you can import a .emdash package exported from another EmDash site."
 msgstr "Este site ainda não tem conteúdo, por isso pode importar um pacote .emdash exportado de outro site EmDash."
 
@@ -19245,9 +19585,10 @@ msgstr "Único"
 msgid "Unique identifier (ULID)"
 msgstr "Identificador único (ULID)"
 
-#: packages/admin/src/components/multisite/SiteHealthPage.tsx:88
-#: packages/admin/src/components/multisite/SiteHealthPage.tsx:105
-#: packages/admin/src/components/multisite/SiteHealthPage.tsx:138
+#: packages/admin/src/components/dashboard/OpsWidgets.tsx:497
+#: packages/admin/src/components/multisite/SiteHealthPage.tsx:75
+#: packages/admin/src/components/multisite/SiteHealthPage.tsx:92
+#: packages/admin/src/components/multisite/SiteHealthPage.tsx:125
 #: packages/admin/src/components/settings/EmailSettings.tsx:463
 #: packages/admin/src/components/users/useRolesConfig.ts:7
 #: packages/admin/src/locales/emails.ts:168
@@ -19333,12 +19674,16 @@ msgstr "Despublicado"
 msgid "visualEditing.unpublishedChanges"
 msgstr ""
 
-#: packages/admin/src/components/multisite/SiteHealthPage.tsx:52
+#: packages/admin/src/components/multisite/SiteHealthPage.tsx:39
 msgid "Unreachable"
 msgstr ""
 
 #: packages/admin/src/components/notifications/NotificationsBell.tsx:90
 msgid "Unread"
+msgstr ""
+
+#: packages/admin/src/components/dashboard/OpsWidgets.tsx:133
+msgid "Unread notifications and mentions"
 msgstr ""
 
 #: packages/admin/src/components/ContentTypeList.tsx:171
@@ -19384,8 +19729,9 @@ msgid "Until {0}"
 msgstr "Até {0}"
 
 #: packages/admin/src/components/BlockListField.tsx:401
-#: packages/admin/src/components/Dashboard.tsx:815
-#: packages/admin/src/components/Dashboard.tsx:869
+#: packages/admin/src/components/Dashboard.tsx:998
+#: packages/admin/src/components/Dashboard.tsx:1052
+#: packages/admin/src/components/dashboard/OpsWidgets.tsx:205
 #: packages/admin/src/components/MediaUsedIn.tsx:320
 msgid "Untitled"
 msgstr "Sem título"
@@ -19575,7 +19921,7 @@ msgstr ""
 msgid "Upload images, videos, and documents to keep reusable assets in one place."
 msgstr "Carregue imagens, vídeos e documentos para manter os recursos reutilizáveis num só lugar."
 
-#: packages/admin/src/components/Dashboard.tsx:537
+#: packages/admin/src/components/Dashboard.tsx:720
 msgid "Upload Media"
 msgstr "Carregar multimédia"
 
@@ -20121,6 +20467,10 @@ msgstr "Vue"
 msgid "Wait for updates already in progress to finish."
 msgstr "Aguarde que as atualizações já em curso terminem."
 
+#: packages/admin/src/components/dashboard/OpsWidgets.tsx:124
+msgid "Waiting for my review"
+msgstr ""
+
 #: packages/admin/src/components/auth/PasskeyLogin.tsx:177
 #: packages/admin/src/components/auth/PasskeyRegistration.tsx:340
 msgid "Waiting for passkey..."
@@ -20173,15 +20523,15 @@ msgstr "Endereço web"
 msgid "WebAuthn is not supported in this browser"
 msgstr "O WebAuthn não é suportado neste navegador"
 
-#: packages/admin/src/components/multisite/SiteHealthPage.tsx:73
+#: packages/admin/src/components/multisite/SiteHealthPage.tsx:60
 msgid "Webhook delivered"
 msgstr ""
 
-#: packages/admin/src/components/multisite/SiteHealthPage.tsx:76
+#: packages/admin/src/components/multisite/SiteHealthPage.tsx:63
 msgid "Webhook failed"
 msgstr ""
 
-#: packages/admin/src/components/multisite/SiteHealthPage.tsx:76
+#: packages/admin/src/components/multisite/SiteHealthPage.tsx:63
 msgid "Webhook failed (HTTP {httpStatus})"
 msgstr ""
 
@@ -20283,6 +20633,10 @@ msgstr "Quando a entrada foi modificada pela última vez"
 #: packages/admin/src/components/ContentTypeEditor.tsx:159
 msgid "When the entry was published"
 msgstr "Quando a entrada foi publicada"
+
+#: packages/admin/src/components/dashboard/OpsWidgets.tsx:571
+msgid "When your team edits or publishes, you'll see who changed what here."
+msgstr ""
 
 #: packages/admin/src/components/auth/PasskeyRegistration.tsx:246
 msgid "Where is it saved?"
@@ -20925,6 +21279,10 @@ msgstr "A sua exportação do WordPress contém {0} ficheiros multimédia."
 #: packages/admin/src/components/settings/SocialSettings.tsx:188
 msgid "Your YouTube channel ID or handle"
 msgstr "ID ou identificador do canal do YouTube"
+
+#: packages/admin/src/components/dashboard/OpsWidgets.tsx:288
+msgid "Yours"
+msgstr ""
 
 #: packages/admin/src/components/settings/SocialSettings.tsx:185
 msgid "YouTube"
