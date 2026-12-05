@@ -69,6 +69,7 @@ test.describe("Editor image toolbar", () => {
 
 		await admin.goToEditContent("posts", id);
 		await admin.waitForLoading();
+		await admin.waitForEntryEditable();
 		const editor = page.locator(EDITOR);
 		await editor.getByRole("img", { name: "editor-toolbar.png" }).click();
 
@@ -84,6 +85,7 @@ test.describe("Editor image toolbar", () => {
 			.toEqual({ alt: "A grey test card", caption: "Seen from the harbour" });
 
 		await page.reload();
+		await admin.waitForEntryEditable();
 		const reloaded = page.locator(EDITOR);
 		await expect(reloaded.getByRole("textbox", { name: "Caption" })).toHaveValue(
 			"Seen from the harbour",

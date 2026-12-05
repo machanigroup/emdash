@@ -218,6 +218,18 @@ export class AdminPage {
 	}
 
 	/**
+	 * Wait until the open entry takes edits: its co-editing room is live, or it opened without one.
+	 * While it joins, the editor is read-only, and the room's document replaces the editor's state
+	 * when it arrives, so a selection or a click made before then is lost.
+	 */
+	async waitForEntryEditable(timeout = 60_000): Promise<void> {
+		await this.page.locator('form:has([id^="field-"])').first().waitFor({ timeout });
+		await expect(this.page.getByRole("status").filter({ hasText: "Joining…" })).toHaveCount(0, {
+			timeout,
+		});
+	}
+
+	/**
 	 * Navigate to media library
 	 */
 	async goToMedia(): Promise<void> {

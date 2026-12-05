@@ -29,6 +29,8 @@ async function api<T>(serverInfo: ServerInfo, path: string, init: RequestInit = 
 async function uploadWideImage(serverInfo: ServerInfo, filename: string) {
 	const form = new FormData();
 	form.append("file", new Blob([WIDE_PNG], { type: "image/png" }), filename);
+	// Every run uploads the same bytes; a deduplicated upload would keep an earlier run's filename.
+	form.append("deduplicate", "false");
 	const data = await api<{ item: { id: string } }>(serverInfo, "/_emdash/api/media", {
 		method: "POST",
 		headers: headers(serverInfo),
@@ -60,6 +62,7 @@ test.describe("Per-use image crop", () => {
 		await admin.devBypassAuth();
 		await admin.goToEditContent("posts", postId);
 		await admin.waitForLoading();
+		await admin.waitForEntryEditable();
 
 		const field = page.locator("#field-featured_image");
 		await field.getByRole("button", { name: "Crop for this use" }).click();
