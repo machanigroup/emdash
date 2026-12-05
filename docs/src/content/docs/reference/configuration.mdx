@@ -773,6 +773,18 @@ Notes on `"client"` mode:
 
 In every mode, the toolbar can be dismissed in the browser via its × button (per-browser, until the next time an editor opens the admin). Preview and edit-mode responses always render server-side with `Cache-Control: private, no-store`.
 
+### `clickToEdit`
+
+**Optional.** Turns on click-to-edit in the preview beside the content editor. Defaults to `false`.
+
+```js
+emdash({
+	clickToEdit: true,
+});
+```
+
+On renders with a valid `_preview` token only, entries' `edit` annotations are emitted and a small inline bridge script is injected before `</body>`. In the editor's preview, clicking an annotated element focuses its field, typed text shows before it is saved, and sections annotated with `editSection()` can be dragged to reorder them. Public responses are unchanged. See [Click to edit in the editor's preview](/guides/preview/#click-to-edit-in-the-editors-preview).
+
 ### `multiSite`
 
 **Optional.** Serves several sites from this deployment, each chosen by request hostname and kept in its own database and media storage. Organizations, sites, hostnames, and the accounts people sign in with live in a separate control-plane database. See [Multiple sites](/guides/multi-site/).
