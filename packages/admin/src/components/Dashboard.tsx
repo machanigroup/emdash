@@ -1083,7 +1083,7 @@ function SummaryMetrics({
 								</dt>
 								<dd
 									data-testid="dashboard-metric-value"
-									className="text-2xl leading-none font-semibold tabular-nums"
+									className="text-2xl leading-tight font-semibold tabular-nums"
 								>
 									{i18n.number(metric.value)}
 								</dd>

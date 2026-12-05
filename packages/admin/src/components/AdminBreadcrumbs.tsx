@@ -85,7 +85,11 @@ export function AdminBreadcrumbs() {
 				crumb.href === undefined ? (
 					<Breadcrumbs.Current key="current" loading={crumb.label === undefined}>
 						{/* Truncates inside the isolate so a name in the other direction keeps its start. */}
-						<span dir="auto" className="block truncate">
+						<span
+							dir="auto"
+							className="block truncate"
+							title={typeof crumb.label === "string" ? crumb.label : undefined}
+						>
 							{crumb.label}
 						</span>
 					</Breadcrumbs.Current>

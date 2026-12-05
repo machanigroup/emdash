@@ -3101,6 +3101,8 @@ export function ContentEditor({
 					variant="ghost"
 					shape="square"
 					size="sm"
+					// As big as the bar's other buttons on touch phones, so its target reaches 40px.
+					className="max-md:pointer-coarse:size-8"
 					icon={<ArrowPrev className="size-4" />}
 				/>
 				{/* As tall as an avatar, so the row keeps its height when people arrive. */}

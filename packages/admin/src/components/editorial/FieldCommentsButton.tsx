@@ -48,6 +48,7 @@ export function FieldCommentsButton({
 				type="button"
 				aria-label={t`Comment on ${label}`}
 				title={t`Comment on ${label}`}
+				data-field-comments=""
 				className="absolute end-0 top-0 z-10 opacity-0 group-focus-within/field:opacity-100 group-hover/field:opacity-100 focus-visible:opacity-100 pointer-coarse:opacity-100"
 				onClick={onStart}
 			>
@@ -69,6 +70,7 @@ export function FieldCommentsButton({
 			aria-pressed={active}
 			aria-label={description}
 			title={t`Show comments`}
+			data-field-comments=""
 			className="absolute end-0 top-0 z-10 gap-1 px-1.5"
 			onClick={() => onOpen(first.id)}
 		>
