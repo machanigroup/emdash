@@ -85,7 +85,7 @@ function org(overrides: Partial<OrganizationDetail> = {}): OrganizationDetail {
 	};
 }
 
-async function renderPage(tab?: "members" | "invites") {
+async function renderPage(tab?: "members" | "invites" | "teams") {
 	window.history.replaceState(null, "", tab ? `/?tab=${tab}` : "/");
 	const queryClient = new QueryClient({
 		defaultOptions: { queries: { retry: false }, mutations: { retry: false } },
@@ -605,14 +605,14 @@ describe("OrganizationPage teams", () => {
 	});
 
 	it("lists each team with its handle and members", async () => {
-		const screen = await renderPage();
+		const screen = await renderPage("teams");
 		await expect.element(screen.getByRole("heading", { name: "Teams" })).toBeInTheDocument();
 		await expect.element(screen.getByText("@brand")).toBeInTheDocument();
 		await expect.element(screen.getByText("1 member")).toBeInTheDocument();
 	});
 
 	it("creates a team with a slug taken from its name", async () => {
-		const screen = await renderPage();
+		const screen = await renderPage("teams");
 		await screen.getByRole("button", { name: "Create team" }).click();
 		await userEvent.fill(screen.getByRole("dialog").getByLabelText("Name"), "Legal and Compliance");
 		await screen.getByRole("dialog").getByRole("button", { name: "Create team" }).click();
@@ -625,7 +625,7 @@ describe("OrganizationPage teams", () => {
 	});
 
 	it("sends only what changed when a team is renamed", async () => {
-		const screen = await renderPage();
+		const screen = await renderPage("teams");
 		await screen.getByRole("button", { name: "Edit Brand", exact: true }).click();
 		await userEvent.fill(screen.getByRole("dialog").getByLabelText("Name"), "Brand and design");
 		await screen.getByRole("dialog").getByRole("button", { name: "Save" }).click();
@@ -637,7 +637,7 @@ describe("OrganizationPage teams", () => {
 	});
 
 	it("adds an organization member to a team and takes another out", async () => {
-		const screen = await renderPage();
+		const screen = await renderPage("teams");
 		await screen.getByRole("button", { name: "Members", exact: true }).click();
 		const dialog = screen.getByRole("dialog");
 		await expect.element(dialog.getByRole("list", { name: "Team members" })).toBeInTheDocument();
@@ -655,7 +655,7 @@ describe("OrganizationPage teams", () => {
 	});
 
 	it("deletes a team after confirming", async () => {
-		const screen = await renderPage();
+		const screen = await renderPage("teams");
 		await screen.getByRole("button", { name: "Delete Brand" }).click();
 		await expect.element(screen.getByRole("heading", { name: "Delete team?" })).toBeInTheDocument();
 		await screen.getByRole("button", { name: "Delete", exact: true }).click();
@@ -663,7 +663,7 @@ describe("OrganizationPage teams", () => {
 	});
 
 	it("invites people straight into the teams chosen in Add member", async () => {
-		const screen = await renderPage();
+		const screen = await renderPage("members");
 		await screen.getByRole("button", { name: "Add member" }).click();
 		const dialog = screen.getByRole("dialog");
 		await userEvent.fill(dialog.getByLabelText("Email addresses"), "sam@example.com");
@@ -692,8 +692,8 @@ describe("OrganizationPage teams", () => {
 				],
 			}),
 		);
-		const screen = await renderPage();
-		await expect.element(screen.getByText("Joins Brand")).toBeInTheDocument();
+		const screen = await renderPage("invites");
+		await expect.element(screen.getByRole("cell", { name: "Joins Brand" })).toBeInTheDocument();
 	});
 
 	it("shows teams without controls to members who can't manage the organization", async () => {
@@ -706,7 +706,7 @@ describe("OrganizationPage teams", () => {
 				teams: [brand],
 			}),
 		);
-		const screen = await renderPage();
+		const screen = await renderPage("teams");
 		await expect.element(screen.getByText("@brand")).toBeInTheDocument();
 		expect(screen.getByRole("button", { name: "Create team" }).elements()).toHaveLength(0);
 		expect(screen.getByRole("button", { name: "Delete Brand" }).elements()).toHaveLength(0);

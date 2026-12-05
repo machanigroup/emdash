@@ -1550,6 +1550,18 @@ function InvitesSection({ org, state }: { org: OrganizationDetail; state: ListUr
 			render: (invite) => getRoleLabel(invite.role),
 			hideable: true,
 		},
+		...(org.teams && org.teams.length > 0
+			? [
+					{
+						key: "teams",
+						label: t`Teams`,
+						width: "10rem",
+						render: (invite: OrganizationInvite) =>
+							invite.teamIds && invite.teamIds.length > 0 ? t`Joins ${teamNames(invite.teamIds)}` : null,
+						hideable: true,
+					} satisfies PagedColumn<OrganizationInvite>,
+				]
+			: []),
 		{ key: "expires", label: t`Expires`, width: "9rem", render: expiry, hideable: true },
 		{
 			key: "actions",
