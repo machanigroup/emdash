@@ -97,9 +97,9 @@ export const IT_DASHBOARD_PRESET = {
 	expiryDays: 30,
 } as const;
 
-/** Whether creating a token failed because the server wants a fresh passkey confirmation first. */
-export function needsPasskeyConfirmation(error: unknown): boolean {
-	return error instanceof ApiResponseError && error.code === "PASSKEY_CONFIRMATION_REQUIRED";
+/** Whether creating a token failed because the server wants a fresh sign-in first. */
+export function needsReauthentication(error: unknown): boolean {
+	return error instanceof ApiResponseError && error.code === "REAUTHENTICATION_REQUIRED";
 }
 
 export function isDeploymentTokenScope(scope: string): boolean {

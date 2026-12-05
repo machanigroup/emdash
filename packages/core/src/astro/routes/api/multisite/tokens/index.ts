@@ -4,8 +4,9 @@
  *
  * Tokens made here are stored with the control plane's accounts, where the
  * multi-site routes look them up. Only a Deployment Admin, signed in with a
- * session they confirmed with a passkey in the last few minutes, may create
- * one, and it must expire within 90 days. Creating one is audited.
+ * session they started in the last few minutes (with a passkey, the sign-in
+ * provider or a magic link), may create one, and it must expire within 90
+ * days. Creating one is audited.
  */
 
 import { Role } from "@emdash-cms/auth";
@@ -20,8 +21,8 @@ import { DEPLOYMENT_SCOPES } from "#auth/api-tokens.js";
 import {
 	auditDeploymentToken,
 	isPrintableTokenName,
-	passkeyConfirmationRequired,
-	passkeyConfirmedRecently,
+	reauthenticationRequired,
+	signedInRecently,
 } from "#auth/deployment-token-guard.js";
 import { deploymentTokenExpiryError } from "#auth/deployment-tokens.js";
 
@@ -73,8 +74,8 @@ export const POST: APIRoute = async ({ locals, request, session }) => {
 		if (isParseError(body)) return body;
 		const expiryError = deploymentTokenExpiryError(body.scopes, body.expiresAt);
 		if (expiryError) return apiError("VALIDATION_ERROR", expiryError, 400);
-		if (!(await passkeyConfirmedRecently(admin.accounts, session, admin.userId))) {
-			return passkeyConfirmationRequired();
+		if (!(await signedInRecently(admin.accounts, session, admin.userId))) {
+			return reauthenticationRequired();
 		}
 		const result = await handleApiTokenCreate(admin.db, admin.userId, body);
 		if (result.success) {

@@ -20,7 +20,7 @@ import {
 	API_TOKEN_SCOPES,
 	IT_DASHBOARD_PRESET,
 	isDeploymentTokenScope,
-	needsPasskeyConfirmation,
+	needsReauthentication,
 	type ApiTokenCreateResult,
 	type CreateApiTokenInput,
 	type ApiTokenScopeValue,
@@ -29,7 +29,7 @@ import { fetchPlugins } from "../../lib/api/plugins.js";
 import { parseTimestamp } from "../../lib/utils.js";
 import { ConfirmDialog } from "../ConfirmDialog.js";
 import { ItDashboardTokens } from "./ItDashboardTokens.js";
-import { PasskeyStepUpDialog } from "./PasskeyStepUpDialog.js";
+import { ReauthenticateDialog } from "./ReauthenticateDialog.js";
 import { SettingRow, SettingsFrame, SettingsSection } from "./SettingsLayout.js";
 
 // =============================================================================
@@ -207,7 +207,7 @@ export function ApiTokenSettings() {
 	const [tokenVisible, setTokenVisible] = React.useState(false);
 	const [copied, setCopied] = React.useState(false);
 	const [revokeConfirmId, setRevokeConfirmId] = React.useState<string | null>(null);
-	const [awaitingPasskey, setAwaitingPasskey] = React.useState<CreateApiTokenInput | null>(null);
+	const [awaitingSignIn, setAwaitingSignIn] = React.useState<CreateApiTokenInput | null>(null);
 
 	const {
 		data: tokens,
@@ -230,7 +230,7 @@ export function ApiTokenSettings() {
 	const createMutation = useMutation({
 		mutationFn: createApiToken,
 		onError: (error, input) => {
-			if (needsPasskeyConfirmation(error)) setAwaitingPasskey(input);
+			if (needsReauthentication(error)) setAwaitingSignIn(input);
 		},
 		onSuccess: (result) => {
 			setNewToken(result);
@@ -404,7 +404,7 @@ export function ApiTokenSettings() {
 								expirySelectItems={expirySelectItems}
 								isCreating={createMutation.isPending}
 								error={
-									createMutation.error && !needsPasskeyConfirmation(createMutation.error)
+									createMutation.error && !needsReauthentication(createMutation.error)
 										? createMutation.error.message
 										: null
 								}
@@ -503,15 +503,15 @@ export function ApiTokenSettings() {
 				</SettingsSection>
 
 				{multiSite && <ItDashboardTokens scopeLabel={scopeLabel} />}
-				<PasskeyStepUpDialog
-					open={awaitingPasskey !== null}
+				<ReauthenticateDialog
+					open={awaitingSignIn !== null}
 					onClose={() => {
-						setAwaitingPasskey(null);
+						setAwaitingSignIn(null);
 						createMutation.reset();
 					}}
 					onConfirmed={() => {
-						const input = awaitingPasskey;
-						setAwaitingPasskey(null);
+						const input = awaitingSignIn;
+						setAwaitingSignIn(null);
 						if (input) createMutation.mutate(input);
 					}}
 				/>

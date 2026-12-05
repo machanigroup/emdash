@@ -1,7 +1,7 @@
 /**
  * What creating or revoking an IT dashboard token (one with deployment scopes)
- * needs besides an Admin session: a fresh passkey confirmation to create one,
- * and an audit entry for each.
+ * needs besides an Admin session: a fresh sign-in to create one, and an audit
+ * entry for each.
  */
 
 import type { Kysely } from "kysely";
@@ -13,10 +13,18 @@ import type { Database } from "../database/types.js";
 import { getClientIp } from "./rate-limit.js";
 import { getTrustedProxyHeaders } from "./trusted-proxy.js";
 
-/** How long after signing in with a passkey that sign-in counts as a fresh confirmation. */
-export const PASSKEY_CONFIRMATION_MAX_AGE_MS = 5 * 60 * 1000;
+/** How long a sign-in counts as fresh enough to create an IT dashboard token. */
+export const FRESH_SIGN_IN_MAX_AGE_MS = 5 * 60 * 1000;
 
-export const PASSKEY_CONFIRMATION_REQUIRED = "PASSKEY_CONFIRMATION_REQUIRED";
+export const REAUTHENTICATION_REQUIRED = "REAUTHENTICATION_REQUIRED";
+
+/**
+ * The ways of signing in that prove the person is present: a passkey, the
+ * sign-in provider (`oauth`), or a magic link. A handoff from the admin
+ * host, an external provider's per-request header and an adopted legacy
+ * session don't.
+ */
+const FRESH_SIGN_IN_METHODS: ReadonlySet<string> = new Set(["passkey", "oauth", "magic_link"]);
 
 /** Control characters and line or paragraph separators. */
 const UNPRINTABLE = /[\p{Cc}\p{Zl}\p{Zp}]/u;
@@ -31,11 +39,12 @@ interface SessionReader {
 }
 
 /**
- * Whether the request's session started with a passkey sign-in by `userId` in
- * the last `PASSKEY_CONFIRMATION_MAX_AGE_MS`. Confirming with a passkey
- * (`/auth/passkey/verify`) starts such a session.
+ * Whether the request's session started with a sign-in by `userId`, by a
+ * passkey, the sign-in provider or a magic link, in the last
+ * `FRESH_SIGN_IN_MAX_AGE_MS`. Signing in again (`/auth/passkey/verify`, the
+ * provider's callback, or `/auth/magic-link/verify`) starts such a session.
  */
-export async function passkeyConfirmedRecently(
+export async function signedInRecently(
 	db: Kysely<Database>,
 	session: SessionReader | undefined,
 	userId: string,
@@ -49,16 +58,17 @@ export async function passkeyConfirmedRecently(
 		.where("id", "=", sessionUser.sid)
 		.executeTakeFirst()
 		.catch(() => undefined);
-	if (!row || row.user_id !== userId || row.revoked_at || row.method !== "passkey") return false;
+	if (!row || row.user_id !== userId || row.revoked_at) return false;
+	if (!FRESH_SIGN_IN_METHODS.has(row.method)) return false;
 	const age = now - Date.parse(row.created_at);
-	return age >= 0 && age <= PASSKEY_CONFIRMATION_MAX_AGE_MS;
+	return age >= 0 && age <= FRESH_SIGN_IN_MAX_AGE_MS;
 }
 
-/** The response asking the admin to confirm with their passkey first. */
-export function passkeyConfirmationRequired(): Response {
+/** The response asking the admin to sign in again first. */
+export function reauthenticationRequired(): Response {
 	return apiError(
-		PASSKEY_CONFIRMATION_REQUIRED,
-		"Confirm it's you with your passkey to create an IT dashboard token",
+		REAUTHENTICATION_REQUIRED,
+		"Sign in again, with your passkey or your sign-in provider, to create an IT dashboard token",
 		403,
 	);
 }

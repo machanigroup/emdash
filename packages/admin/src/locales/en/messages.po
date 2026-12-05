@@ -5146,7 +5146,7 @@ msgid "Confirm"
 msgstr "Confirm"
 
 #: packages/admin/src/components/auth/SecondFactorGate.tsx:38
-#: packages/admin/src/components/settings/PasskeyStepUpDialog.tsx:36
+#: packages/admin/src/components/settings/ReauthenticateDialog.tsx:43
 msgid "Confirm it's you"
 msgstr "Confirm it's you"
 
@@ -5381,6 +5381,7 @@ msgid "Continue with {0}."
 msgstr "Continue with {0}."
 
 #: packages/admin/src/components/multisite/ProviderSignIn.tsx:31
+#: packages/admin/src/components/settings/ReauthenticateDialog.tsx:69
 msgid "Continue with {name}"
 msgstr "Continue with {name}"
 
@@ -5389,7 +5390,7 @@ msgid "Continue with another device"
 msgstr "Continue with another device"
 
 #: packages/admin/src/components/auth/SecondFactorGate.tsx:68
-#: packages/admin/src/components/settings/PasskeyStepUpDialog.tsx:53
+#: packages/admin/src/components/settings/ReauthenticateDialog.tsx:61
 msgid "Continue with passkey"
 msgstr "Continue with passkey"
 
@@ -6025,9 +6026,9 @@ msgstr "Created and updated"
 msgid "Created At"
 msgstr "Created At"
 
-#: packages/admin/src/components/settings/PasskeyStepUpDialog.tsx:39
-msgid "Creating an IT dashboard token needs a passkey confirmation from the last few minutes."
-msgstr "Creating an IT dashboard token needs a passkey confirmation from the last few minutes."
+#: packages/admin/src/components/settings/ReauthenticateDialog.tsx:46
+msgid "Creating an IT dashboard token needs a sign-in from the last 5 minutes."
+msgstr "Creating an IT dashboard token needs a sign-in from the last 5 minutes."
 
 #: packages/admin/src/components/settings/transfer/labels.ts:58
 msgid "Creating collections and fields"
@@ -18901,6 +18902,10 @@ msgstr "Sign out"
 msgid "Sign out all other sessions"
 msgstr "Sign out all other sessions"
 
+#: packages/admin/src/components/settings/ReauthenticateDialog.tsx:78
+msgid "Sign out and sign in again, then create the token within 5 minutes."
+msgstr "Sign out and sign in again, then create the token within 5 minutes."
+
 #: packages/admin/src/components/multisite/PeoplePage.tsx:248
 #: packages/admin/src/components/multisite/PeoplePage.tsx:262
 msgid "Sign out everywhere"
@@ -18951,6 +18956,10 @@ msgstr "Signed-in sessions"
 #: packages/admin/src/components/MagicLinkConfirmPage.tsx:56
 msgid "Signing in failed. Please try again."
 msgstr "Signing in failed. Please try again."
+
+#: packages/admin/src/components/settings/ReauthenticateDialog.tsx:72
+msgid "Signing in with a provider takes you back to the dashboard. Return to Settings, API tokens and create the token within 5 minutes."
+msgstr "Signing in with a provider takes you back to the dashboard. Return to Settings, API tokens and create the token within 5 minutes."
 
 #: packages/admin/src/components/multisite/PeoplePage.tsx:263
 msgid "Signing out..."

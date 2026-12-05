@@ -14,7 +14,7 @@ import { DELETE as revokeSiteToken } from "../../../src/astro/routes/api/admin/a
 import { POST as createSiteToken } from "../../../src/astro/routes/api/admin/api-tokens/index.js";
 import { DELETE as revokeDeploymentToken } from "../../../src/astro/routes/api/multisite/tokens/[id].js";
 import { POST as createDeploymentToken } from "../../../src/astro/routes/api/multisite/tokens/index.js";
-import { PASSKEY_CONFIRMATION_MAX_AGE_MS } from "../../../src/auth/deployment-token-guard.js";
+import { FRESH_SIGN_IN_MAX_AGE_MS } from "../../../src/auth/deployment-token-guard.js";
 import {
 	deploymentTokenExpiryError,
 	deploymentTokenUsable,
@@ -363,29 +363,34 @@ describe("issuing IT dashboard tokens", () => {
 		expect((await createDeploymentToken(post(body(inDays(120)), locals))).status).toBe(400);
 	});
 
-	it("needs a passkey confirmation from the last few minutes", async () => {
+	it("needs a sign-in from the last few minutes", async () => {
 		const locals = adminHost("admin-1", Role.ADMIN);
 		const refused = async () => {
 			const response = await createDeploymentToken(post(body(inDays(30)), locals));
 			expect(response.status).toBe(403);
-			expect(await code(response)).toBe("PASSKEY_CONFIRMATION_REQUIRED");
+			expect(await code(response)).toBe("REAUTHENTICATION_REQUIRED");
 		};
 
 		session = undefined;
 		await refused();
-		session = await signedIn("admin-1", "magic_link");
-		await refused();
-		session = await signedIn("admin-1", "passkey", PASSKEY_CONFIRMATION_MAX_AGE_MS + 60_000);
-		await refused();
+		for (const method of ["handoff", "external", "legacy"]) {
+			session = await signedIn("admin-1", method);
+			await refused();
+		}
+		for (const method of ["passkey", "oauth", "magic_link"]) {
+			session = await signedIn("admin-1", method, FRESH_SIGN_IN_MAX_AGE_MS + 60_000);
+			await refused();
+		}
 		const editorSession = await signedIn("editor-1", "passkey");
-		session = await signedIn("admin-1", "magic_link");
+		session = await signedIn("admin-1", "legacy");
 		session.get.mockResolvedValue({ id: "admin-1", sid: (await editorSession.get())!.sid });
 		await refused();
-		session = await signedIn("admin-1", "oauth");
-		await refused();
-
 		expect(await auditEntries()).toEqual([]);
-		session = await signedIn("admin-1", "passkey", 60_000);
+	});
+
+	it.each(["passkey", "oauth", "magic_link"])("accepts a fresh sign-in with %s", async (method) => {
+		session = await signedIn("admin-1", method, 60_000);
+		const locals = adminHost("admin-1", Role.ADMIN);
 		await createdToken(await createDeploymentToken(post(body(inDays(30)), locals)));
 	});
 
@@ -422,13 +427,13 @@ describe("issuing IT dashboard tokens", () => {
 		);
 	});
 
-	it("on a single site, needs a passkey confirmation and audits creating and revoking", async () => {
+	it("on a single site, needs a fresh sign-in and audits creating and revoking", async () => {
 		const admin = singleSite("admin-1", Role.ADMIN);
-		session = await signedIn("admin-1", "magic_link");
+		session = await signedIn("admin-1", "oauth", FRESH_SIGN_IN_MAX_AGE_MS + 60_000);
 		const refused = await createSiteToken(post(body(inDays(30)), admin));
-		expect(await code(refused)).toBe("PASSKEY_CONFIRMATION_REQUIRED");
+		expect(await code(refused)).toBe("REAUTHENTICATION_REQUIRED");
 
-		session = await signedIn("admin-1", "passkey");
+		session = await signedIn("admin-1", "oauth");
 		const { info } = await createdToken(await createSiteToken(post(body(inDays(30)), admin)));
 		expect((await revokeSiteToken(remove(info.id, admin))).status).toBe(200);
 		expect(

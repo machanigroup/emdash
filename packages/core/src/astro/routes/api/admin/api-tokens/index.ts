@@ -16,8 +16,8 @@ import { isPersonalTokenScope } from "#auth/api-tokens.js";
 import {
 	auditDeploymentToken,
 	isPrintableTokenName,
-	passkeyConfirmationRequired,
-	passkeyConfirmedRecently,
+	reauthenticationRequired,
+	signedInRecently,
 } from "#auth/deployment-token-guard.js";
 import { deploymentTokenExpiryError, holdsDeploymentScope } from "#auth/deployment-tokens.js";
 
@@ -91,8 +91,8 @@ export const POST: APIRoute = async ({ request, locals, session }) => {
 			}
 			const expiryError = deploymentTokenExpiryError(body.scopes, body.expiresAt);
 			if (expiryError) return apiError("VALIDATION_ERROR", expiryError, 400);
-			if (!(await passkeyConfirmedRecently(emdash.db, session, user.id))) {
-				return passkeyConfirmationRequired();
+			if (!(await signedInRecently(emdash.db, session, user.id))) {
+				return reauthenticationRequired();
 			}
 		}
 

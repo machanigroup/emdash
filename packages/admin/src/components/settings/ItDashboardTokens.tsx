@@ -14,14 +14,14 @@ import {
 	createDeploymentToken,
 	fetchDeploymentTokens,
 	IT_DASHBOARD_PRESET,
-	needsPasskeyConfirmation,
+	needsReauthentication,
 	revokeDeploymentToken,
 	type ApiTokenCreateResult,
 	type CreateApiTokenInput,
 } from "../../lib/api/api-tokens.js";
 import { parseTimestamp } from "../../lib/utils.js";
 import { ConfirmDialog } from "../ConfirmDialog.js";
-import { PasskeyStepUpDialog } from "./PasskeyStepUpDialog.js";
+import { ReauthenticateDialog } from "./ReauthenticateDialog.js";
 import { SettingRow, SettingsSection } from "./SettingsLayout.js";
 
 const QUERY_KEY = ["multisite", "tokens"];
@@ -48,14 +48,15 @@ export function ItDashboardTokens({ scopeLabel }: ItDashboardTokensProps) {
 	const [visible, setVisible] = React.useState(false);
 	const [copied, setCopied] = React.useState(false);
 	const [revokeId, setRevokeId] = React.useState<string | null>(null);
-	const [awaitingPasskey, setAwaitingPasskey] =
-		React.useState<Required<CreateApiTokenInput> | null>(null);
+	const [awaitingSignIn, setAwaitingSignIn] = React.useState<Required<CreateApiTokenInput> | null>(
+		null,
+	);
 
 	const tokens = useQuery({ queryKey: QUERY_KEY, queryFn: fetchDeploymentTokens, retry: false });
 	const create = useMutation({
 		mutationFn: createDeploymentToken,
 		onError: (error, input) => {
-			if (needsPasskeyConfirmation(error)) setAwaitingPasskey(input);
+			if (needsReauthentication(error)) setAwaitingSignIn(input);
 		},
 		onSuccess: (result) => {
 			setCreated(result);
@@ -187,7 +188,7 @@ export function ItDashboardTokens({ scopeLabel }: ItDashboardTokensProps) {
 							});
 						}}
 					>
-						{create.error && !needsPasskeyConfirmation(create.error) && (
+						{create.error && !needsReauthentication(create.error) && (
 							<Banner
 								variant="error"
 								title={t`An error occurred`}
@@ -273,15 +274,15 @@ export function ItDashboardTokens({ scopeLabel }: ItDashboardTokensProps) {
 					</SettingRow>
 				))
 			)}
-			<PasskeyStepUpDialog
-				open={awaitingPasskey !== null}
+			<ReauthenticateDialog
+				open={awaitingSignIn !== null}
 				onClose={() => {
-					setAwaitingPasskey(null);
+					setAwaitingSignIn(null);
 					create.reset();
 				}}
 				onConfirmed={() => {
-					const input = awaitingPasskey;
-					setAwaitingPasskey(null);
+					const input = awaitingSignIn;
+					setAwaitingSignIn(null);
 					if (input) create.mutate(input);
 				}}
 			/>
