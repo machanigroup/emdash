@@ -88,6 +88,14 @@ export interface EmDashRequestContext {
 		collection: string;
 		id: string;
 	};
+	/**
+	 * A content release being previewed: the entries, by collection, whose
+	 * drafts the request sees in place of their published versions.
+	 */
+	release?: {
+		id: string;
+		entries: Record<string, string[]>;
+	};
 	/** Current locale from Astro's i18n routing (when configured) */
 	locale?: string;
 	/**

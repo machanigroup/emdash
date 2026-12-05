@@ -478,6 +478,7 @@ import {
 	type BlockSidebarPanel,
 	type PortableTextEditorProps,
 } from "./PortableTextEditor";
+import { EntryReleaseBar, useEntryRelease } from "./releases/EntryReleaseBar.js";
 import { EntryReviewBar, reviewBlocksPublishing, useEntryReview } from "./review/EntryReviewBar.js";
 
 export interface FieldDescriptor {
@@ -2917,7 +2918,8 @@ export function ContentEditor({
 		[collection, isNew, item?.id, entryLocale],
 	);
 	const { data: review } = useEntryReview(reviewEntry, item?._rev);
-	const reviewBlocksPublish = reviewBlocksPublishing(review);
+	const { data: entryRelease } = useEntryRelease(reviewEntry);
+	const reviewBlocksPublish = reviewBlocksPublishing(review) || Boolean(entryRelease);
 
 	// Draft revision status (only meaningful when supportsDrafts is on)
 	const draftStatus = item ? getDraftStatus(item) : "unpublished";
@@ -3157,6 +3159,15 @@ export function ContentEditor({
 					{settingsPanel.toggle && <SettingsPanelToggle {...settingsPanel.toggle} />}
 				</div>
 			</div>
+			{reviewEntry ? (
+				<EntryReleaseBar
+					entry={reviewEntry}
+					release={entryRelease}
+					hasPendingChanges={!isLive || hasPendingChanges}
+					scheduled={Boolean(item?.scheduledAt)}
+					disabled={readOnly || isViewing}
+				/>
+			) : null}
 			{reviewEntry && review ? (
 				<EntryReviewBar
 					entry={reviewEntry}

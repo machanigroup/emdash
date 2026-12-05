@@ -87,6 +87,7 @@ import { createSiteServices, type SiteServices } from "../multisite/site-service
 import { getLastContentWriteAt } from "../object-cache/index.js";
 import type { SandboxRunnerFactory } from "../plugins/sandbox/types.js";
 import type { ResolvedPlugin } from "../plugins/types.js";
+import { RELEASE_PREVIEW_COOKIE } from "../preview/release-preview.js";
 import { invalidateUrlPatternCache } from "../query.js";
 import {
 	createRequestMetrics,
@@ -992,7 +993,9 @@ function getPublicPageSignals(context: APIContext) {
 		isPublicRuntimeRoute:
 			PUBLIC_RUNTIME_ROUTES.has(publicPath) || isCollectionSitemapPath(publicPath),
 		hasEditCookie: !context.isPrerendered && cookies.get("emdash-edit-mode")?.value === "true",
-		hasPreviewToken: url.searchParams.has("_preview"),
+		hasPreviewToken:
+			url.searchParams.has("_preview") ||
+			(!context.isPrerendered && cookies.get(RELEASE_PREVIEW_COOKIE) !== undefined),
 		hasSessionCookie:
 			!context.isPrerendered &&
 			cookies.get(virtualConfig?.sessionCookieName ?? "astro-session") !== undefined,
@@ -1019,7 +1022,7 @@ function canReuseAnonymousRender(context: APIContext): boolean {
 	const parent = getRequestContext();
 	if (!original || !parent) return false;
 	if (context.request.method !== original.method) return false;
-	if (context.locals.user || parent.editMode || parent.preview) return false;
+	if (context.locals.user || parent.editMode || parent.preview || parent.release) return false;
 	if (parent.db !== original.db || parent.metrics !== original.metrics) return false;
 	if (context.request.headers.has("authorization")) return false;
 	const signals = getPublicPageSignals(context);
@@ -2260,6 +2263,7 @@ export const onRequest = defineMiddleware(async (context, next) => {
 					handleRevisionEditors: runtime.handleRevisionEditors.bind(runtime),
 					handleRevisionGet: runtime.handleRevisionGet.bind(runtime),
 					handleRevisionRestore: runtime.handleRevisionRestore.bind(runtime),
+					releaseSite: runtime,
 
 					// Plugin routes
 					handlePluginApiRoute: runtime.handlePluginApiRoute.bind(runtime),

@@ -628,6 +628,9 @@ export interface EmDashHandlers {
 		options?: { rollback?: ContentRollbackInfo },
 	) => Promise<HandlerResponse>;
 
+	/** The site's runtime as content releases use it: publishing, reverting and checking their entries. */
+	releaseSite?: import("../api/handlers/releases.js").ReleaseSite;
+
 	// Plugin API route handler. `user` is the authenticated caller for
 	// private routes, exposed to plugin handlers as `ctx.user`.
 	handlePluginApiRoute: (

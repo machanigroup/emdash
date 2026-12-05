@@ -689,13 +689,14 @@ async function loadDraftRevisions(
 	for (const row of rows) {
 		const draftId = rowStr(row, "draft_revision_id");
 		if (!draftId) continue;
-		if (
-			scope !== "all" &&
-			scope.id !== rowStr(row, "id") &&
-			scope.id !== rowStr(row, "slug") &&
-			scope.id !== entryIdForRow(row)
-		) {
-			continue;
+		if (scope !== "all") {
+			const matches =
+				"ids" in scope
+					? scope.ids.includes(rowStr(row, "id"))
+					: scope.id === rowStr(row, "id") ||
+						scope.id === rowStr(row, "slug") ||
+						scope.id === entryIdForRow(row);
+			if (!matches) continue;
 		}
 		wanted.set(draftId, rowStr(row, "id"));
 	}
@@ -1693,9 +1694,13 @@ export type CollectionFilter = CursorCollectionFilter | OffsetCollectionFilter;
  * entry). Set by `getEmDashCollection` from the request context; not part of
  * the public filter.
  */
-type DraftRevisionScope = "all" | { id: string };
+type DraftRevisionScope = "all" | { id: string } | { ids: string[] };
 
-type LoaderCollectionFilter = CollectionFilter & { draftRevisions?: DraftRevisionScope };
+type LoaderCollectionFilter = CollectionFilter & {
+	draftRevisions?: DraftRevisionScope;
+	/** Entry IDs listed whatever their status, for a content release preview. */
+	alsoInclude?: string[];
+};
 
 /**
  * Filter for loadEntry - type and id are required
@@ -2011,9 +2016,14 @@ export function emdashLoader(): LiveLoader<EntryData, EntryFilter, LoaderCollect
 					const idPinned =
 						!isPostgres(db) && Array.isArray(fieldFilters.id) && fieldFilters.id.length > 0;
 					const pin = idPinned ? sql`+` : sql``;
-					const statusCondition = idPinned
+					const baseStatusCondition = idPinned
 						? sql`+${sql.ref("status")} = ${status}`
 						: buildStatusCondition(db, status);
+					const alsoInclude = status === "published" ? filter?.alsoInclude : undefined;
+					const statusCondition =
+						alsoInclude && alsoInclude.length > 0
+							? sql`(${baseStatusCondition} OR ${sql.ref("id")} IN (${sql.join(alsoInclude.slice(0, SQL_BATCH_SIZE))}))`
+							: baseStatusCondition;
 					const localeFilter = locale ? sql`AND ${pin}${localeMatches("locale", locale)}` : sql``;
 					const cursorCond = cursorCondition ? sql`AND ${cursorCondition}` : sql``;
 					const taxonomySlugsAsJson =

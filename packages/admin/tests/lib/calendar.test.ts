@@ -299,6 +299,6 @@ describe("fetchCalendarRange", () => {
 		const result = await fetchCalendarRange("2026-09-26T10:00:00.000Z", "2026-11-01T14:00:00.000Z");
 
 		expect(fetchSpy).toHaveBeenCalledTimes(1);
-		expect(result).toEqual({ items: [entry("only")], truncated: false });
+		expect(result).toEqual({ items: [entry("only")], releases: [], truncated: false });
 	});
 });

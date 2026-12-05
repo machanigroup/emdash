@@ -493,11 +493,17 @@ describe("buildNavGroups", () => {
 		]);
 	});
 
-	it("puts Dashboard and Calendar in the top group, Calendar behind its role and hiddenNavItems", () => {
+	it("puts Dashboard, Calendar and Releases in the top group, behind their role and hiddenNavItems", () => {
 		expect(itemIds(group(build({ role: ROLE_SUBSCRIBER }), "top"))).toEqual(["/"]);
-		expect(itemIds(group(build({ role: ROLE_CONTRIBUTOR }), "top"))).toEqual(["/", "/calendar"]);
+		expect(itemIds(group(build({ role: ROLE_CONTRIBUTOR }), "top"))).toEqual([
+			"/",
+			"/calendar",
+			"/releases",
+		]);
 		expect(
-			itemIds(group(build({ manifest: { admin: { hiddenNavItems: ["calendar"] } } }), "top")),
+			itemIds(
+				group(build({ manifest: { admin: { hiddenNavItems: ["calendar", "releases"] } } }), "top"),
+			),
 		).toEqual(["/"]);
 	});
 
@@ -634,7 +640,7 @@ describe("navigation by role on a multi-site site", () => {
 
 	it("shows an Admin every area, including users, plugins, the plugin store, import and organizations", () => {
 		expect(visibleIds(ROLE_ADMIN)).toEqual({
-			top: ["/", "/calendar"],
+			top: ["/", "/calendar", "/releases"],
 			content,
 			manage: [
 				"/comments",
@@ -661,7 +667,7 @@ describe("navigation by role on a multi-site site", () => {
 
 	it("shows an Editor content, site structure and their own settings, but no admin areas", () => {
 		expect(visibleIds(ROLE_EDITOR)).toEqual({
-			top: ["/", "/calendar"],
+			top: ["/", "/calendar", "/releases"],
 			content,
 			manage: ["/comments", "/menus", "/widgets", "/sections", "/taxonomies/category", "/bylines"],
 			admin: ["/settings"],
@@ -673,7 +679,7 @@ describe("navigation by role on a multi-site site", () => {
 		["Contributor", ROLE_CONTRIBUTOR],
 	])("shows the %s role only content, media and their own settings", (_name, role) => {
 		expect(visibleIds(role)).toEqual({
-			top: ["/", "/calendar"],
+			top: ["/", "/calendar", "/releases"],
 			content,
 			admin: ["/settings"],
 		});

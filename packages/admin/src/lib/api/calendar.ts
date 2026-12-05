@@ -20,13 +20,26 @@ export interface CalendarEntry {
 	at: string;
 }
 
+/** A content release, one event at its scheduled or publish time. */
+export interface CalendarRelease {
+	id: string;
+	name: string;
+	status: string;
+	kind: "published" | "scheduled";
+	at: string;
+	entryCount: number;
+	entries: Array<{ collection: string; id: string }>;
+}
+
 export interface CalendarPage {
 	items: CalendarEntry[];
 	nextCursor?: string;
+	releases?: CalendarRelease[];
 }
 
 export interface CalendarRange {
 	items: CalendarEntry[];
+	releases: CalendarRelease[];
 	/** More events exist than the page cap allows the calendar to load. */
 	truncated: boolean;
 }
@@ -63,11 +76,13 @@ export async function fetchCalendarRange(
 	signal?: AbortSignal,
 ): Promise<CalendarRange> {
 	const items: CalendarEntry[] = [];
+	let releases: CalendarRelease[] = [];
 	const seen = new Set<string>();
 	let cursor: string | undefined;
 	for (let page = 0; page < MAX_PAGES; page++) {
 		// oxlint-disable-next-line no-await-in-loop -- each page needs the previous cursor
 		const result = await fetchCalendarPage({ from, to, cursor }, signal);
+		if (result.releases) releases = result.releases;
 		for (const item of result.items) {
 			const key = calendarEntryKey(item);
 			if (seen.has(key)) continue;
@@ -75,9 +90,9 @@ export async function fetchCalendarRange(
 			items.push(item);
 		}
 		cursor = result.nextCursor;
-		if (!cursor) return { items, truncated: false };
+		if (!cursor) return { items, releases, truncated: false };
 	}
-	return { items, truncated: true };
+	return { items, releases, truncated: true };
 }
 
 export function calendarQueryOptions(from: string, to: string) {

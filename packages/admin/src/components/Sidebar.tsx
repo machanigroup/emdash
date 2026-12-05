@@ -492,6 +492,13 @@ export function buildNavGroups(input: NavBuildInput): NavGroup[] {
 			minRole: PERMISSION_MIN_ROLE["content:read_drafts"],
 			navId: "calendar",
 		},
+		{
+			to: "/releases",
+			label: translate(msg`Releases`),
+			icon: ADMIN_NAV_ICONS.releases,
+			minRole: PERMISSION_MIN_ROLE["releases:read"],
+			navId: "releases",
+		},
 	];
 	if (input.reviewQueue) {
 		topItems.push({

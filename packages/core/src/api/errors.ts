@@ -53,6 +53,17 @@ export const ErrorCode = {
 	/** The author or submitter tried to approve their own work while the site forbids it. */
 	REVIEW_SELF_APPROVAL: "REVIEW_SELF_APPROVAL",
 	REVIEW_ERROR: "REVIEW_ERROR",
+	/** A content release holds the entry's pending changes, so it publishes with the release. */
+	ENTRY_IN_RELEASE: "ENTRY_IN_RELEASE",
+	/** The entry is scheduled on its own; unschedule it before adding it to a release. */
+	ENTRY_SCHEDULED: "ENTRY_SCHEDULED",
+	/** The release can't do this in its current state (published, reverted, or publishing). */
+	RELEASE_STATE: "RELEASE_STATE",
+	/** The release has no entries to publish. */
+	RELEASE_EMPTY: "RELEASE_EMPTY",
+	/** One or more entries can't publish; `details.problems` lists them. Nothing was published. */
+	RELEASE_INVALID: "RELEASE_INVALID",
+	RELEASE_ERROR: "RELEASE_ERROR",
 	CONTENT_HOOK_ERROR: "CONTENT_HOOK_ERROR",
 	CONTENT_DELETE_ERROR: "CONTENT_DELETE_ERROR",
 	CONTENT_LIST_ERROR: "CONTENT_LIST_ERROR",
@@ -582,6 +593,10 @@ export function mapErrorStatus(code: string | undefined): number {
 		case ErrorCode.REVIEW_DISABLED:
 		case ErrorCode.REVIEW_NOTHING_PENDING:
 		case ErrorCode.REVIEW_NOT_SUBMITTED:
+		case ErrorCode.ENTRY_IN_RELEASE:
+		case ErrorCode.ENTRY_SCHEDULED:
+		case ErrorCode.RELEASE_STATE:
+		case ErrorCode.RELEASE_EMPTY:
 			return 409;
 
 		// 413 Payload Too Large
@@ -598,6 +613,7 @@ export function mapErrorStatus(code: string | undefined): number {
 		case ErrorCode.SCHEDULE_REJECTED:
 		case ErrorCode.UNPUBLISH_REJECTED:
 		case ErrorCode.REVIEW_REQUIRED:
+		case ErrorCode.RELEASE_INVALID:
 		case ErrorCode.CHECKSUM_MISMATCH:
 		case ErrorCode.INVALID_BUNDLE:
 		case ErrorCode.BUNDLE_EXTRACT_FAILED:

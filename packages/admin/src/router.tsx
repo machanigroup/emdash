@@ -72,6 +72,7 @@ import { Redirects } from "./components/Redirects";
 import { RegistryBrowse } from "./components/RegistryBrowse";
 import { RegistryPluginDetail } from "./components/RegistryPluginDetail";
 import { RelationList } from "./components/RelationList";
+import { parseReleasesSearch, ReleasesPage } from "./components/releases/ReleasesPage";
 import { RequireAdmin } from "./components/RequireAdmin.js";
 import { ReviewQueue } from "./components/review/ReviewQueue";
 import { RevisionRollbackDialog } from "./components/revisions/RevisionRollbackDialog.js";
@@ -630,6 +631,14 @@ const calendarRoute = createRoute({
 	component: CalendarPage,
 	staticData: { fullBleed: true, pageTitle: msg`Calendar` },
 	validateSearch: parseCalendarSearch,
+});
+
+const releasesRoute = createRoute({
+	getParentRoute: () => adminLayoutRoute,
+	path: "/releases",
+	component: ReleasesPage,
+	staticData: { fullBleed: true, pageTitle: msg`Releases` },
+	validateSearch: parseReleasesSearch,
 });
 
 const reviewQueueRoute = createRoute({
@@ -4298,6 +4307,7 @@ const notFoundRoute = createRoute({
 const adminRoutes = adminLayoutRoute.addChildren([
 	dashboardRoute,
 	calendarRoute,
+	releasesRoute,
 	reviewQueueRoute,
 	contentListRoute,
 	contentNewRoute,

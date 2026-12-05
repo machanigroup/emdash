@@ -31,6 +31,7 @@ import {
 	type MediaUploadInput,
 } from "./api/handlers/media-upload.js";
 import { resolveReferenceSelection } from "./api/handlers/relations.js";
+import { findNextScheduledRelease, publishDueReleases } from "./api/handlers/releases.js";
 import { handleRevisionEditors } from "./api/handlers/revision.js";
 import {
 	liveReferenceData,
@@ -81,6 +82,7 @@ import { CommentRepository } from "./database/repositories/comment.js";
 import type { CommentStatus } from "./database/repositories/comment.js";
 import { ContentRepository } from "./database/repositories/content.js";
 import { MediaRepository } from "./database/repositories/media.js";
+import { ReleaseRepository } from "./database/repositories/releases.js";
 import { ReviewRepository } from "./database/repositories/review.js";
 import {
 	RevisionRepository,
@@ -136,6 +138,7 @@ import type {
 import type {
 	ActorInfo,
 	ContentRevisionRestoreEvent,
+	ContentReleaseInfo,
 	ContentRollbackInfo,
 	ContentActionOrigin,
 	ContentSaveHookDetails,
@@ -383,6 +386,8 @@ interface ContentPolicyMutationOptions {
 	actor?: ActorInfo;
 	origin?: ContentActionOrigin;
 	pluginInvocationId?: string;
+	/** Set when a content release makes the change; passed to after-hooks as `content.release`. */
+	release?: ContentReleaseInfo;
 }
 
 /** An operation the entry's room refused or couldn't hold for. */
@@ -393,6 +398,8 @@ type RoomOperationFailure = {
 };
 
 interface PublishOptions extends ContentPolicyMutationOptions {
+	/** Reverting a release puts back versions that were approved when they first went live. */
+	skipReviewGate?: boolean;
 	publishedAt?: string;
 	requireScheduledDue?: boolean;
 	expectedScheduledAt?: string;
@@ -726,6 +733,13 @@ function revisionCredit(input: {
  */
 function contentItemToRecord(item: ContentItemInternal): Record<string, unknown> {
 	return { ...item };
+}
+
+function withReleaseInfo(
+	record: Record<string, unknown>,
+	release: ContentReleaseInfo | undefined,
+): Record<string, unknown> {
+	return release ? { ...record, release } : record;
 }
 
 function toPluginContentItem(item: ContentItemInternal): PluginContentItem {
@@ -1157,21 +1171,37 @@ export class EmDashRuntime {
 	): Promise<ScheduledSweepResult> {
 		const recordWrite = await assertSiteWriteAllowed(this.db);
 		const invalidate = this.pluginContentCacheInvalidator;
+		const notifyPublished =
+			onPublished ??
+			(invalidate
+				? (refs: PublishedRef[]) =>
+						invalidate([...new Set(refs.flatMap(({ collection, id }) => [collection, id]))])
+				: undefined);
+		const fromReleases = await publishDueReleases(this, currentTime);
+		if (fromReleases.length > 0 && notifyPublished) {
+			try {
+				await notifyPublished(fromReleases);
+			} catch (error) {
+				console.error("[scheduled-publish] onPublished failed after releases:", error);
+			}
+		}
 		const result = await sweepScheduledContent(this.db, {
 			publish: (collection, id, options) =>
 				this.handleContentPublish(collection, id, {
 					...options,
 					origin: { source: "scheduler" },
 				}),
-			onPublished:
-				onPublished ??
-				(invalidate
-					? (refs) =>
-							invalidate([...new Set(refs.flatMap(({ collection, id }) => [collection, id]))])
-					: undefined),
+			onPublished: notifyPublished,
 			currentTime,
 			upcomingUntil,
 		});
+		if (fromReleases.length > 0) result.published.unshift(...fromReleases);
+		if (upcomingUntil) {
+			const nextRelease = await findNextScheduledRelease(this.db, currentTime, upcomingUntil);
+			if (nextRelease && (!result.nextScheduledAt || nextRelease < result.nextScheduledAt)) {
+				result.nextScheduledAt = nextRelease;
+			}
+		}
 		if (result.published.length > 0) await recordWrite();
 		return result;
 	}
@@ -5932,6 +5962,8 @@ export class EmDashRuntime {
 	}
 
 	private async publishEntry(collection: string, id: string, options: PublishOptions) {
+		const held = options.release ? null : await this.releaseHoldingEntry(collection, id);
+		if (held) return { success: false as const, error: held };
 		const policy = await this.checkContentPolicy(
 			"content:beforePublish",
 			collection,
@@ -5952,7 +5984,9 @@ export class EmDashRuntime {
 			}
 			return { success: false as const, error: policy.error };
 		}
-		const review = await checkReviewGate(this.db, collection, id);
+		const review = options.skipReviewGate
+			? { required: 0, approverIds: [], refusal: null }
+			: await checkReviewGate(this.db, collection, id);
 		if (review.refusal) {
 			if (options.origin?.source === "scheduler") {
 				await this.unscheduleRefusedPublish(collection, id, policy.revision, review.refusal);
@@ -5996,7 +6030,7 @@ export class EmDashRuntime {
 		// Run afterPublish hooks (fire-and-forget)
 		if (result.success && result.data) {
 			this.runAfterPublishHooks(
-				contentItemToRecord(result.data.item),
+				withReleaseInfo(contentItemToRecord(result.data.item), options.release),
 				collection,
 				options.origin?.source === "plugin" ? options.origin.pluginId : undefined,
 				options.pluginInvocationId,
@@ -6005,6 +6039,50 @@ export class EmDashRuntime {
 		}
 
 		return result;
+	}
+
+	/**
+	 * Refuses publishing or scheduling an entry on its own while a release holds
+	 * its pending changes, so they go live with the release.
+	 */
+	private async releaseHoldingEntry(
+		collection: string,
+		id: string,
+	): Promise<{ code: string; message: string; details: Record<string, unknown> } | null> {
+		let release;
+		try {
+			release = await new ReleaseRepository(this.db).findActiveForEntry(collection, id);
+		} catch (error) {
+			if (isMissingTableError(error)) return null;
+			throw error;
+		}
+		if (!release) return null;
+		return {
+			code: ErrorCode.ENTRY_IN_RELEASE,
+			message: `This entry is part of the release "${release.name}" and publishes with it. Remove it from the release to publish it on its own.`,
+			details: { releaseId: release.id, releaseName: release.name },
+		};
+	}
+
+	/**
+	 * Runs the site's `content:beforePublish` policy for an entry without
+	 * publishing it, so a release can refuse up front instead of stopping
+	 * part of the way through.
+	 */
+	async checkPublishPolicy(
+		collection: string,
+		id: string,
+		actor?: ActorInfo,
+	): Promise<{ code: string; message: string } | null> {
+		const policy = await this.checkContentPolicy(
+			"content:beforePublish",
+			collection,
+			id,
+			{ actor },
+			"PUBLISH_REJECTED",
+			"CONTENT_PUBLISH_ERROR",
+		);
+		return policy.allowed ? null : policy.error;
 	}
 
 	/** Ends a published entry's review cycle and records who approved what went live. */
@@ -6069,7 +6147,7 @@ export class EmDashRuntime {
 		// Run afterUnpublish hooks (deferred past the response via after())
 		if (result.success && result.data) {
 			this.runAfterUnpublishHooks(
-				contentItemToRecord(result.data.item),
+				withReleaseInfo(contentItemToRecord(result.data.item), options.release),
 				collection,
 				options.origin?.source === "plugin" ? options.origin.pluginId : undefined,
 				options.pluginInvocationId,
@@ -6107,6 +6185,8 @@ export class EmDashRuntime {
 			scheduledAt,
 		);
 		if (!policy.allowed) return { success: false as const, error: policy.error };
+		const held = await this.releaseHoldingEntry(collection, id);
+		if (held) return { success: false as const, error: held };
 		const review = await checkReviewGate(this.db, collection, id);
 		if (review.refusal) return { success: false as const, error: review.refusal };
 		const policyRejectionRevision = await this.getScheduledPolicyRejectionRevision(collection, id);

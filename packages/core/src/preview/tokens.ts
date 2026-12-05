@@ -142,15 +142,7 @@ export async function generatePreviewToken(options: GeneratePreviewTokenOptions)
 		iat: now,
 	};
 
-	// Encode payload
-	const payloadJson = JSON.stringify(payload);
-	const encodedPayload = encodeBase64url(new TextEncoder().encode(payloadJson));
-
-	// Sign it
-	const signature = await createSignature(encodedPayload, secret);
-	const encodedSignature = encodeBase64url(signature);
-
-	return `${encodedPayload}.${encodedSignature}`;
+	return signPayload(payload, secret);
 }
 
 /**
@@ -172,6 +164,72 @@ export type VerifyPreviewTokenOptions = {
 			/** Preview token string (can be null) */ token: string | null | undefined;
 	  }
 );
+
+type SignedTokenResult =
+	| { valid: true; payload: Record<string, unknown> }
+	| { valid: false; error: "invalid" | "expired" | "malformed" | "none" };
+
+/** Checks a token's signature and expiry and returns its payload. */
+async function verifySignedToken(
+	token: string | null | undefined,
+	secret: string,
+): Promise<SignedTokenResult> {
+	if (!secret) {
+		throw new Error("Preview secret is required");
+	}
+	if (!token) {
+		return { valid: false, error: "none" };
+	}
+
+	const parts = token.split(".");
+	if (parts.length !== 2) {
+		return { valid: false, error: "malformed" };
+	}
+	const [encodedPayload, encodedSignature] = parts;
+
+	let signature: Uint8Array;
+	try {
+		signature = decodeBase64url(encodedSignature);
+	} catch {
+		return { valid: false, error: "malformed" };
+	}
+
+	const isValid = await verifySignature(encodedPayload, signature, secret);
+	if (!isValid) {
+		return { valid: false, error: "invalid" };
+	}
+
+	let payload: unknown;
+	try {
+		const payloadBytes = decodeBase64url(encodedPayload);
+		payload = JSON.parse(new TextDecoder().decode(payloadBytes));
+	} catch {
+		return { valid: false, error: "malformed" };
+	}
+	if (
+		!payload ||
+		typeof payload !== "object" ||
+		Array.isArray(payload) ||
+		!("exp" in payload) ||
+		typeof payload.exp !== "number" ||
+		!("iat" in payload) ||
+		typeof payload.iat !== "number"
+	) {
+		return { valid: false, error: "malformed" };
+	}
+
+	const now = Math.floor(Date.now() / 1000);
+	if (payload.exp < now) {
+		return { valid: false, error: "expired" };
+	}
+	return { valid: true, payload: { ...payload } };
+}
+
+async function signPayload(payload: object, secret: string): Promise<string> {
+	const encodedPayload = encodeBase64url(new TextEncoder().encode(JSON.stringify(payload)));
+	const signature = await createSignature(encodedPayload, secret);
+	return `${encodedPayload}.${encodeBase64url(signature)}`;
+}
 
 /**
  * Verify a preview token and return the payload
@@ -198,67 +256,72 @@ export type VerifyPreviewTokenOptions = {
 export async function verifyPreviewToken(
 	options: VerifyPreviewTokenOptions,
 ): Promise<VerifyPreviewTokenResult> {
-	const { secret } = options;
+	const token = "url" in options ? options.url.searchParams.get("_preview") : options.token;
+	const result = await verifySignedToken(token, options.secret);
+	if (!result.valid) return result;
+	const { cid, exp, iat } = result.payload;
+	if (typeof cid !== "string" || typeof exp !== "number" || typeof iat !== "number") {
+		return { valid: false, error: "malformed" };
+	}
+	return { valid: true, payload: { cid, exp, iat } };
+}
 
+/**
+ * Release preview token payload. A release token lets its holder see every
+ * entry of one content release as it will look once the release publishes.
+ */
+export interface ReleasePreviewTokenPayload {
+	/** Release ID */
+	rel: string;
+	/** Expiry timestamp (seconds since epoch) */
+	exp: number;
+	/** Issued at timestamp (seconds since epoch) */
+	iat: number;
+}
+
+export interface GenerateReleasePreviewTokenOptions {
+	releaseId: string;
+	/** How long the token is valid. Accepts "1h", "30m", "1d", or seconds as number. Default: "1h" */
+	expiresIn?: string | number;
+	secret: string;
+}
+
+/** Generate a preview token for a whole content release. */
+export async function generateReleasePreviewToken(
+	options: GenerateReleasePreviewTokenOptions,
+): Promise<string> {
+	const { releaseId, expiresIn = "1h", secret } = options;
 	if (!secret) {
 		throw new Error("Preview secret is required");
 	}
-
-	// Extract token from URL or use provided token
-	const token = "url" in options ? options.url.searchParams.get("_preview") : options.token;
-
-	// Handle null/undefined token
-	if (!token) {
-		return { valid: false, error: "none" };
+	if (!releaseId) {
+		throw new Error("Release ID is required");
 	}
-
-	// Split token into payload and signature
-	const parts = token.split(".");
-	if (parts.length !== 2) {
-		return { valid: false, error: "malformed" };
-	}
-
-	const [encodedPayload, encodedSignature] = parts;
-
-	// Verify signature
-	let signature: Uint8Array;
-	try {
-		signature = decodeBase64url(encodedSignature);
-	} catch {
-		return { valid: false, error: "malformed" };
-	}
-
-	const isValid = await verifySignature(encodedPayload, signature, secret);
-	if (!isValid) {
-		return { valid: false, error: "invalid" };
-	}
-
-	// Decode and parse payload
-	let payload: PreviewTokenPayload;
-	try {
-		const payloadBytes = decodeBase64url(encodedPayload);
-		const payloadJson = new TextDecoder().decode(payloadBytes);
-		payload = JSON.parse(payloadJson);
-	} catch {
-		return { valid: false, error: "malformed" };
-	}
-
-	// Check required fields
-	if (
-		typeof payload.cid !== "string" ||
-		typeof payload.exp !== "number" ||
-		typeof payload.iat !== "number"
-	) {
-		return { valid: false, error: "malformed" };
-	}
-
-	// Check expiry
 	const now = Math.floor(Date.now() / 1000);
-	if (payload.exp < now) {
-		return { valid: false, error: "expired" };
-	}
+	const payload: ReleasePreviewTokenPayload = {
+		rel: releaseId,
+		exp: now + parseDuration(expiresIn),
+		iat: now,
+	};
+	return signPayload(payload, secret);
+}
 
-	return { valid: true, payload };
+export type VerifyReleasePreviewTokenResult =
+	| { valid: true; payload: ReleasePreviewTokenPayload }
+	| { valid: false; error: "invalid" | "expired" | "malformed" | "none" };
+
+/** Verify a release preview token. Entry preview tokens are rejected as malformed. */
+export async function verifyReleasePreviewToken(options: {
+	token: string | null | undefined;
+	secret: string;
+}): Promise<VerifyReleasePreviewTokenResult> {
+	const result = await verifySignedToken(options.token, options.secret);
+	if (!result.valid) return result;
+	const { rel, exp, iat } = result.payload;
+	if (typeof rel !== "string" || !rel || typeof exp !== "number" || typeof iat !== "number") {
+		return { valid: false, error: "malformed" };
+	}
+	return { valid: true, payload: { rel, exp, iat } };
 }
 
 /**
