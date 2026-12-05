@@ -102,7 +102,7 @@ test.describe("Byline custom fields", () => {
 		await admin.goto("/bylines");
 		await admin.waitForLoading();
 
-		await page.getByRole("button", { name: "New" }).click();
+		await page.getByRole("button", { name: "New byline" }).click();
 		await page.getByLabel("Display name").fill(bylineDisplayName);
 		await page.getByLabel("Slug", { exact: true }).fill(bylineSlug);
 		// Guest byline keeps the form simple — no user-link side quest.
