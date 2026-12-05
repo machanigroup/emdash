@@ -85,6 +85,7 @@ test.describe("Accessibility Audit", () => {
 			await admin.waitForLoading();
 
 			const metricCards = admin.page.getByTestId("dashboard-metric");
+			await admin.showDashboardCard(metricCards);
 			await expect.poll(() => metricCards.count()).toBeGreaterThanOrEqual(3);
 
 			const layout = await admin.page.locator("main").evaluate((main) => {
@@ -102,12 +103,13 @@ test.describe("Accessibility Audit", () => {
 					const rect = card.getBoundingClientRect();
 					return getComputedStyle(card).direction === "rtl" ? rect.right : rect.left;
 				};
-				const contentHeading = [...main.querySelectorAll("h2")].find(
-					(heading) => heading.textContent?.trim() === "Content",
+				// Overview holds the metrics, so its heading is on the same dashboard page.
+				const overviewHeading = [...main.querySelectorAll("h2")].find(
+					(heading) => heading.textContent?.trim() === "Overview",
 				);
-				const contentCard = contentHeading?.parentElement?.parentElement;
-				if (!contentHeading || !contentCard) throw new Error("Content card heading is missing");
-				const headingInset = Math.abs(textStart(contentHeading) - cardStart(contentCard));
+				const overviewCard = overviewHeading?.parentElement?.parentElement;
+				if (!overviewHeading || !overviewCard) throw new Error("Overview card heading is missing");
+				const headingInset = Math.abs(textStart(overviewHeading) - cardStart(overviewCard));
 
 				const metrics = Array.from(
 					main.querySelectorAll('[data-testid="dashboard-metric"]'),
@@ -137,6 +139,7 @@ test.describe("Accessibility Audit", () => {
 		}) => {
 			await admin.goToDashboard();
 			await admin.waitForLoading();
+			await admin.showDashboardCard(admin.page.getByTestId("dashboard-metric-value"));
 			await expect(admin.page.getByTestId("dashboard-metric-value").first()).toBeVisible();
 
 			const trackingByLocale = await admin.page.locator("main").evaluate((main) => {

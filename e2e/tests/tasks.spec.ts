@@ -125,6 +125,8 @@ test.describe("Tasks", () => {
 		const tasks = page.getByTestId("dashboard-tasks");
 		await expect(tasks.getByText("1 overdue").first()).toBeVisible();
 		await expect(tasks.getByText("Unassigned")).toBeVisible();
+		// Insights is low in the dashboard's priority, so on a short screen it is on the More tab.
+		await admin.showDashboardCard(page.getByTestId("content-insights"));
 		await expect(page.getByTestId("content-insights")).toBeVisible();
 		await expect(page.getByTestId("published-chart")).toBeVisible();
 	});

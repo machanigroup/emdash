@@ -16,9 +16,12 @@ test.describe("Sandboxed plugin admin surfaces", () => {
 	test("renders dashboard widgets from the sandbox", async ({ admin, page }) => {
 		await admin.goto("/");
 		await admin.waitForLoading();
-		await expect(page.getByRole("heading", { name: "Capability status" })).toBeVisible();
-		await expect(page.getByRole("heading", { name: "Granted authority" })).toBeVisible();
-		await expect(page.getByRole("heading", { name: "Registry diagnostics" }).first()).toBeVisible();
+		// Widgets that don't fit the screen move to the dashboard's More tab, one page per check.
+		for (const name of ["Capability status", "Granted authority", "Registry diagnostics"]) {
+			const heading = page.getByRole("heading", { name }).first();
+			await admin.showDashboardCard(heading);
+			await expect(heading).toBeVisible();
+		}
 	});
 
 	test("saves every generated settings shape and keeps the secret write-only", async ({
