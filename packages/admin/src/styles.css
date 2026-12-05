@@ -2080,3 +2080,38 @@ div:has(> [role="listbox"] > .emdash-block-option)[data-open] {
 .ProseMirror .emdash-editorial-block.is-empty:dir(rtl) {
 	box-shadow: inset -3px 0 0 var(--emdash-editorial-line);
 }
+
+/*
+ * Phones are touch screens: every control in the admin takes at least a 40px square there, so
+ * header buttons, toolbar filters, tabs, row actions and pagination are easy to hit. The visual
+ * stays Kumo's; only the box grows.
+ */
+@media (pointer: coarse) and (width < 48rem) {
+	:is(
+		button,
+		a[href]:not(:is(p, li > span) a),
+		select,
+		input:not([type="checkbox"], [type="radio"], [type="hidden"], [type="range"]),
+		[role="button"],
+		[role="tab"],
+		[role="switch"],
+		[role="combobox"]
+	):not([aria-hidden="true"], [data-emdash-editor-bar] *, .ProseMirror *, .cm-editor *) {
+		min-block-size: 2.5rem;
+		min-inline-size: 2.5rem;
+	}
+
+	/* A checkbox keeps its size; its target grows outward to 40px around it. */
+	[role="checkbox"]:not([aria-hidden="true"]) {
+		position: relative;
+	}
+
+	[role="checkbox"]:not([aria-hidden="true"])::before {
+		position: absolute;
+		inset: 50% auto auto 50%;
+		width: 2.5rem;
+		height: 2.5rem;
+		translate: -50% -50%;
+		content: "";
+	}
+}
