@@ -26,6 +26,8 @@ import { AdminPage, expect, test, type ServerInfo } from "../fixtures";
  * - default (smoke): every route at 375x667 (LTR, light) and 1280x800 (RTL, dark),
  * - LAYOUT_SUITE=full: every route at all six sizes, in both directions and both themes,
  * - LAYOUT_SUITE_ROUTES=/settings,/content/$collection: only these router paths,
+ * - LAYOUT_SUITE_ROUTES=chunk:2/4: the second of four even slices of the router's paths, in
+ *   router order, so parallel CI jobs can split the full mode by route (see "Sharding" below),
  * - LAYOUT_SUITE_SCREENSHOTS=1: attach a screenshot of every screen to the report, as the
  *   reference for visual review (a failing screen always attaches one),
  * - LAYOUT_SUITE_DEBUG=1: print every screen's problems, passing or not; a file path instead of 1
@@ -34,7 +36,15 @@ import { AdminPage, expect, test, type ServerInfo } from "../fixtures";
  * Phones run as touch devices (isMobile, hasTouch) and tablets with touch, so coarse-pointer
  * styles apply as they do on a device. Run the admin's CSS build first (pnpm build, or the admin
  * package's test script, which rebuilds dist/styles.css).
- * Every combination is its own test, so playwright's --shard splits the suite evenly.
+ *
+ * Sharding: every combination is its own test and the file runs in parallel mode, so
+ * playwright's --shard splits the suite evenly across jobs, and --workers across processes (each
+ * worker seeds the server once; the seed is idempotent). For the full mode (about 1,400 tests,
+ * close to an hour on one worker), split it across jobs either way, and rebuild the admin CSS in
+ * each job first:
+ *
+ *   LAYOUT_SUITE=full pnpm exec playwright test admin-layout-suite --shard=1/4
+ *   LAYOUT_SUITE=full LAYOUT_SUITE_ROUTES=chunk:1/4 pnpm exec playwright test admin-layout-suite
  *
  * The routes come from packages/admin/src/router.tsx: a route added there without a way to open
  * it here fails "every admin route is covered".
@@ -86,7 +96,21 @@ type Screen = (typeof SCREENS)[number];
 type Variant = { screen: Screen; dir: "ltr" | "rtl"; theme: "light" | "dark" };
 
 const FULL = process.env.LAYOUT_SUITE === "full";
-const ONLY = process.env.LAYOUT_SUITE_ROUTES?.split(",").map((path) => path.trim());
+const ROUTES = process.env.LAYOUT_SUITE_ROUTES?.trim();
+const CHUNK = ROUTES?.match(/^chunk:(\d+)\/(\d+)$/);
+const ONLY = CHUNK ? undefined : ROUTES?.split(",").map((path) => path.trim());
+
+/** The paths of LAYOUT_SUITE_ROUTES=chunk:k/n: the k-th of n even slices, in router order. */
+function chunkOf(paths: string[]): string[] {
+	if (!CHUNK) return paths;
+	const index = Number(CHUNK[1]);
+	const total = Number(CHUNK[2]);
+	if (total < 1 || index < 1 || index > total) {
+		throw new Error("LAYOUT_SUITE_ROUTES=chunk:k/n needs 1 <= k <= n, got " + ROUTES);
+	}
+	const size = Math.ceil(paths.length / total);
+	return paths.slice((index - 1) * size, index * size);
+}
 const SCREENSHOTS = process.env.LAYOUT_SUITE_SCREENSHOTS === "1";
 
 const VARIANTS: Variant[] = FULL
@@ -110,11 +134,6 @@ const KNOWN_FAILURES: Record<string, { checks: Check[]; only?: Device; why: stri
 		checks: ["overlap"],
 		only: "tablets",
 		why: "tablets: a Recent activity link overlaps the For me link and the Open tasks heading (machanigroup/cms#156)",
-	},
-	"/content/$collection/$id": {
-		checks: ["alignment"],
-		only: "phones",
-		why: "phones: the editor bar's action grid has uneven gaps around the save button (machanigroup/cms#156)",
 	},
 };
 
@@ -572,7 +591,7 @@ function measure(page: Page, phone: boolean) {
 	}, phone);
 }
 
-test.describe.configure({ mode: "default" });
+test.describe.configure({ mode: "parallel" });
 
 let params: Params | undefined;
 
@@ -608,8 +627,8 @@ test.describe("admin layout suite", () => {
 		expect(unknown, "router paths this suite can't open: add them to urlFor").toEqual([]);
 	});
 
-	const paths = routerPaths().filter(
-		(path) => !(path in NOT_IN_SHELL) && (!ONLY || ONLY.includes(path)),
+	const paths = chunkOf(
+		routerPaths().filter((path) => !(path in NOT_IN_SHELL) && (!ONLY || ONLY.includes(path))),
 	);
 
 	for (const path of paths) {

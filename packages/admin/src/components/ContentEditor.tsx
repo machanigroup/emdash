@@ -3243,7 +3243,7 @@ export function ContentEditor({
 							onClick={() => setCommentsOpen(!showComments)}
 							aria-label={showComments ? t`Hide comments` : t`Show comments`}
 							title={showComments ? t`Hide comments` : t`Show comments`}
-							className="gap-1 px-2"
+							className="gap-1 px-2 max-sm:w-full"
 						>
 							<ChatCircleText className="h-4 w-4" aria-hidden="true" />
 							{editorial.openCount > 0 && (

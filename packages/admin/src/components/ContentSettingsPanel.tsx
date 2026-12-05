@@ -737,13 +737,8 @@ export function EditorActions({
 			type={sync ? "button" : "submit"}
 			size="sm"
 			variant={saveVariant}
-			className={cn(
-				"min-w-0 max-sm:w-full",
-				!savesFirstDraft && compactBarButtonClassName,
-				isNew && "max-sm:col-span-2",
-				!showMobileSave && sync === undefined && "max-sm:hidden",
-			)}
-			labelClassName={savesFirstDraft ? undefined : "@max-2xl/editor-bar:hidden"}
+			className={cn("min-w-0 max-sm:w-full", !savesFirstDraft && compactBarButtonClassName)}
+			labelClassName={savesFirstDraft ? undefined : "@max-2xl/editor-bar:sm:hidden"}
 			isDirty={isDirty}
 			isSaving={busy}
 			sync={sync === undefined ? undefined : (sync?.kind ?? null)}
@@ -752,14 +747,44 @@ export function EditorActions({
 		/>
 	);
 
+	// On phones the save control takes the action grid's whole width: the status on its own line,
+	// then the button full width beneath it. The button's label says the state to screen readers.
+	const saveStatus =
+		sync?.kind === "joining"
+			? t`Joining…`
+			: sync?.kind === "offline"
+				? t`Offline`
+				: sync?.kind === "not-saved" || sync?.kind === "not-kept"
+					? t`Not saved`
+					: busy
+						? t`Saving...`
+						: isDirty
+							? t`Unsaved changes`
+							: t`All changes saved`;
+	const showSaveControl =
+		sync !== undefined ? true : showSave && (showMobileSave ? true : "desktop-only");
+
 	return (
 		<div className="flex min-w-0 flex-wrap items-center justify-end gap-1.5 max-sm:contents">
-			{sync !== undefined ? (
-				<SyncStatus problem={sync} readOnly={readOnly} onCopyEdits={onCopyEdits}>
-					{saveButton}
-				</SyncStatus>
-			) : (
-				showSave && saveButton
+			{showSaveControl && (
+				<div
+					data-emdash-editor-save=""
+					className={cn(
+						"contents max-sm:col-span-full max-sm:flex max-sm:flex-col max-sm:gap-1.5",
+						showSaveControl === "desktop-only" && "max-sm:hidden",
+					)}
+				>
+					<p aria-hidden="true" className="text-sm text-kumo-subtle sm:hidden">
+						{saveStatus}
+					</p>
+					{sync !== undefined ? (
+						<SyncStatus problem={sync} readOnly={readOnly} onCopyEdits={onCopyEdits}>
+							{saveButton}
+						</SyncStatus>
+					) : (
+						saveButton
+					)}
+				</div>
 			)}
 			<fieldset disabled={readOnly} className="contents">
 				{liveViewUrl && (
