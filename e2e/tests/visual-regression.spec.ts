@@ -172,6 +172,31 @@ async function installTimestampNormalizer(
 	}
 }
 
+/**
+ * The dashboard's Site health card says "Running" once the scheduler has
+ * completed a run and "Not run yet" before that, which depends on whether the
+ * dev server's cron fired before the screenshot. Pin it to "not run yet".
+ */
+async function pinSchedulerStatus(admin: AdminPage): Promise<void> {
+	await admin.page.route("**/_emdash/api/dashboard/overview**", async (route) => {
+		if (route.request().method() !== "GET") return route.fallback();
+		const response = await route.fetch();
+		const contentType = response.headers()["content-type"] ?? "";
+		if (!contentType.includes("application/json")) {
+			await route.fulfill({ response });
+			return;
+		}
+		type Overview = { health?: { scheduled?: { scheduler?: Record<string, unknown> } | null } };
+		const body = (await response.json()) as Overview & { data?: Overview };
+		const scheduler = (body.data ?? body).health?.scheduled?.scheduler;
+		if (scheduler) {
+			scheduler.status = "unknown";
+			scheduler.lastCompletedAt = null;
+		}
+		await route.fulfill({ response, json: body });
+	});
+}
+
 async function pinCurrentUserId(admin: AdminPage): Promise<void> {
 	await admin.page.route("**/_emdash/api/auth/me", async (route) => {
 		if (route.request().method() !== "GET") return route.fallback();
@@ -283,6 +308,7 @@ test.describe("visual regression", () => {
 		await admin.devBypassAuth();
 		await admin.page.clock.setFixedTime(FIXED_VISUAL_TIME);
 		await pinCurrentUserId(admin);
+		await pinSchedulerStatus(admin);
 	});
 
 	test.afterEach(async ({ admin }) => {
