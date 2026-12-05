@@ -216,6 +216,17 @@ Private review threads on an entry. Every operation needs the `content:read_draf
 | `POST` | `/_emdash/api/notifications/read` | `markNotificationsRead` | Mark my notifications read |
 | `GET` | `/_emdash/api/notifications/unread` | `countUnreadNotifications` | Count my unread notifications |
 
+### Tasks
+
+| Method | Path | Operation | Summary |
+| --- | --- | --- | --- |
+| `GET` | `/_emdash/api/tasks` | `listTasks` | List tasks |
+| `POST` | `/_emdash/api/tasks` | `createTask` | Create a task |
+| `GET` | `/_emdash/api/tasks/summary` | `summarizeTasks` | Open tasks by person |
+| `GET` | `/_emdash/api/tasks/{id}` | `getTask` | Get a task |
+| `PATCH` | `/_emdash/api/tasks/{id}` | `updateTask` | Update a task |
+| `DELETE` | `/_emdash/api/tasks/{id}` | `deleteTask` | Delete a task |
+
 ### Sections
 
 | Method | Path | Operation | Summary |

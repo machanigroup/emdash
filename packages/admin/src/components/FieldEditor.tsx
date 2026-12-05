@@ -39,6 +39,7 @@ import * as React from "react";
 import { fetchCollections, fetchRelations } from "../lib/api";
 import type { FieldType, CreateFieldInput, SchemaField } from "../lib/api";
 import { ApiResponseError } from "../lib/api/client.js";
+import { useCropPresets } from "../lib/api/crop-presets.js";
 import type {
 	CreateRelationInput,
 	RelationDef,
@@ -200,6 +201,8 @@ interface FieldFormState {
 	targetCollection: string;
 	allowMultiple: boolean;
 	darkVariant: boolean;
+	/** Crop shapes (preset ids) offered for an image; empty offers every shape. */
+	cropPresets: string[];
 	/** Relation slug to bind to, `""` for "create a new one" on an existing
 	 * field, or `CREATE_RELATION` for a new field on its way to making one. */
 	relation: string;
@@ -254,6 +257,9 @@ function getInitialFormState(field?: SchemaField): FieldFormState {
 			// both read a missing one as single, so the switch must not say otherwise.
 			allowMultiple: field.validation?.multiple ?? false,
 			darkVariant: field.options?.darkVariant === true,
+			cropPresets: Array.isArray(field.options?.cropPresets)
+				? field.options.cropPresets.filter((id): id is string => typeof id === "string")
+				: [],
 			relation: field.validation?.relation ?? "",
 			relationSide: field.validation?.relationSide ?? "parent",
 			labelEdited: true,
@@ -284,6 +290,7 @@ function getInitialFormState(field?: SchemaField): FieldFormState {
 		targetCollection: "",
 		allowMultiple: false,
 		darkVariant: false,
+		cropPresets: [],
 		relation: "",
 		relationSide: "parent",
 		labelEdited: false,
@@ -993,6 +1000,8 @@ export function FieldEditor({
 			const widgetOptions: Record<string, unknown> = { ...field?.options };
 			delete widgetOptions.darkVariant;
 			if (formState.darkVariant) widgetOptions.darkVariant = true;
+			delete widgetOptions.cropPresets;
+			if (formState.cropPresets.length > 0) widgetOptions.cropPresets = formState.cropPresets;
 			input.options = widgetOptions;
 		}
 
@@ -1805,6 +1814,13 @@ export function FieldEditor({
 									aria-label={t`Dark mode variant`}
 								/>
 							)}
+
+							{selectedType === "image" && (
+								<CropShapesPicker
+									value={formState.cropPresets}
+									onChange={(next) => setField("cropPresets", next)}
+								/>
+							)}
 						</form>
 					)}
 
@@ -1889,5 +1905,41 @@ function SideTooltip() {
 			help={t`Picking entries this one links to lets editors drag them into an order. The other direction lists whatever points at the entry and cannot be reordered.`}
 			ariaLabel={t`What the direction changes`}
 		/>
+	);
+}
+
+/** Which crop shapes an image field's crop dialog offers. None ticked offers every shape. */
+function CropShapesPicker({
+	value,
+	onChange,
+}: {
+	value: string[];
+	onChange: (next: string[]) => void;
+}) {
+	const { t } = useLingui();
+	const { presets, isLoading } = useCropPresets();
+	if (isLoading || presets.length === 0) return null;
+	return (
+		<DialogSection
+			title={t`Crop shapes`}
+			description={t`The shapes editors can crop this image to, with a preview of each. Leave all unticked to offer every shape.`}
+		>
+			<div role="group" aria-label={t`Crop shapes`} className="grid gap-2">
+				{presets.map((preset) => (
+					<Checkbox
+						key={preset.id}
+						checked={value.includes(preset.id)}
+						onCheckedChange={(checked) =>
+							onChange(checked ? [...value, preset.id] : value.filter((id) => id !== preset.id))
+						}
+						label={
+							<span className="text-base font-normal">
+								{preset.label} <bdi dir="ltr">{`${preset.ratioWidth}:${preset.ratioHeight}`}</bdi>
+							</span>
+						}
+					/>
+				))}
+			</div>
+		</DialogSection>
 	);
 }

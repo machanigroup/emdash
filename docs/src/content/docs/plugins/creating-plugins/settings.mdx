@@ -184,6 +184,26 @@ The submitted values omit the secret until the user edits it, and may contain an
 
 [Block Kit](/plugins/creating-plugins/block-kit/) is the canonical reference for interactions, blocks, form elements, builders, and conditional fields.
 
+## A secret for each item
+
+When a plugin stores a secret for each item it manages, such as a signing secret for each webhook endpoint, declare a family of secret settings with a key that ends in `*`. Every key that starts with the text before `*` is then encrypted:
+
+```jsonc title="emdash-plugin.jsonc"
+"admin": {
+	"settingsSchema": {
+		"endpointSecret:*": { "type": "secret", "label": "Endpoint secret" }
+	}
+}
+```
+
+```typescript
+await ctx.settings.set(`endpointSecret:${endpoint.id}`, secret);
+const secret = await ctx.settings.get<string>(`endpointSecret:${endpoint.id}`);
+await ctx.settings.delete(`endpointSecret:${endpoint.id}`);
+```
+
+The generated settings form leaves families out, because the plugin's own pages create and name their keys. A plugin whose schema has only families shows no settings form in the Plugins list.
+
 ## Secret values
 
 <Aside type="caution" title="Keep the encryption key with your backups">

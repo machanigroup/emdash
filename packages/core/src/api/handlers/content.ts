@@ -23,6 +23,7 @@ import { RedirectRepository, redirectPathVariants } from "../../database/reposit
 import { RelationRepository } from "../../database/repositories/relation.js";
 import { RevisionRepository } from "../../database/repositories/revision.js";
 import { SeoRepository } from "../../database/repositories/seo.js";
+import { TaskRepository } from "../../database/repositories/tasks.js";
 import { TaxonomyRepository } from "../../database/repositories/taxonomy.js";
 import {
 	ContentCollectionNotFoundError,
@@ -2281,6 +2282,7 @@ export async function handleContentPermanentDelete(
 				await new EntryLockRepository(trx).releaseEntry(collection, resolvedId);
 				await new EditorialThreadRepository(trx).deleteForEntry(collection, resolvedId);
 				await new NotificationRepository(trx).deleteForEntry(collection, resolvedId);
+				await new TaskRepository(trx).unlinkEntry(collection, resolvedId);
 				// Credits belong to this row alone — no other row reads them, so they
 				// go with it whether or not the group survives.
 				await new BylineRepository(trx).deleteContentBylines(collection, resolvedId);

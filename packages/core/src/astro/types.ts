@@ -192,7 +192,12 @@ export interface EmDashManifest {
 	 * site the admin is managing and `orgId` its organization, both null when
 	 * it shows the control plane.
 	 */
-	multiSite?: { siteId: string | null; orgId: string | null };
+	multiSite?: {
+		siteId: string | null;
+		orgId: string | null;
+		/** Whether the deployment has a Group library every site can pick from. */
+		groupLibrary?: boolean;
+	};
 	/** Whether the site is in staging (hidden from search engines). */
 	staging?: boolean;
 	/** The entry the admin's Landing page item opens, when the site has chosen one. */
@@ -627,6 +632,9 @@ export interface EmDashHandlers {
 		role?: import("@emdash-cms/auth").RoleLevel,
 		options?: { rollback?: ContentRollbackInfo },
 	) => Promise<HandlerResponse>;
+
+	/** The site's runtime as content releases use it: publishing, reverting and checking their entries. */
+	releaseSite?: import("../api/handlers/releases.js").ReleaseSite;
 
 	// Plugin API route handler. `user` is the authenticated caller for
 	// private routes, exposed to plugin handlers as `ctx.user`.

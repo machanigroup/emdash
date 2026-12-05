@@ -32,7 +32,7 @@ test.describe("Bylines", () => {
 		await admin.waitForShell();
 		await admin.waitForLoading();
 
-		await page.getByRole("button", { name: "New" }).click();
+		await page.getByRole("button", { name: "New byline" }).click();
 		await page.getByLabel("Display name").fill(initialName);
 		await page.getByLabel("Slug", { exact: true }).fill(`guest-byline-${unique}`);
 		await page.getByRole("switch", { name: "Guest byline" }).click();

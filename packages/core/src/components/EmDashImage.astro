@@ -39,6 +39,7 @@ import {
 	responsiveWidths,
 } from "../media/responsive.js";
 import { focalPointToObjectPosition } from "../media/focal-point.js";
+import { cropFrameStyles, normalizeImageCrop } from "../media/crop.js";
 import { cssColor } from "../utils/css-value.js";
 
 interface Props extends Omit<
@@ -148,6 +149,8 @@ interface ResolvedImage {
 	generatedStyle: string;
 	/** Per-format `<source>` data when this render needs a `<picture>`. */
 	sources: { type: string; srcset: string; sizes?: string }[];
+	/** Inline styles for this use's crop: the clipping frame and the image inside it. */
+	crop?: { frame: string; image: string };
 }
 
 /**
@@ -277,9 +280,16 @@ async function resolveImage(img: MediaValue): Promise<ResolvedImage> {
 		placeholderStyle = `background-color: ${dominantColor};`;
 	}
 
+	const crop = normalizeImageCrop(img.crop);
+	const cropStyles =
+		crop && img.width && img.height ? cropFrameStyles(crop, img.width, img.height) : undefined;
+
 	// The focal point travels with the media value, so the dark variant gets
-	// its own object-position rather than inheriting the light image's.
-	const objectPosition = focalPointToObjectPosition(img.focalX, img.focalY);
+	// its own object-position rather than inheriting the light image's. A
+	// cropped image fills its frame exactly, so it needs none.
+	const objectPosition = cropStyles
+		? undefined
+		: focalPointToObjectPosition(img.focalX, img.focalY);
 	const normalizedPlaceholder =
 		placeholderStyle && !placeholderStyle.endsWith(";")
 			? `${placeholderStyle};`
@@ -287,6 +297,7 @@ async function resolveImage(img: MediaValue): Promise<ResolvedImage> {
 	const generatedStyle = [
 		normalizedPlaceholder,
 		objectPosition ? `object-position: ${objectPosition};` : "",
+		cropStyles ? `${cropStyles.image};` : "",
 	]
 		.filter(Boolean)
 		.join(" ");
@@ -300,6 +311,14 @@ async function resolveImage(img: MediaValue): Promise<ResolvedImage> {
 		height: finalHeight,
 		generatedStyle,
 		sources,
+		...(cropStyles
+			? {
+					crop: {
+						frame: width ? `${cropStyles.frame}; max-width: ${width}px` : cropStyles.frame,
+						image: cropStyles.image,
+					},
+				}
+			: {}),
 	};
 }
 
@@ -311,6 +330,14 @@ const finalAlt = alt ?? img?.alt ?? "";
 
 const resolved = img ? await resolveImage(img) : null;
 const resolvedDark = dark ? await resolveImage(dark) : null;
+
+/**
+ * A cropped image sits in a clipping frame that carries the caller's class,
+ * so layout styles size the frame and the image stays in step with the crop.
+ */
+function ownClass(r: ResolvedImage): string | undefined {
+	return r.crop ? undefined : (className ?? undefined);
+}
 
 function imgProps(
 	r: ResolvedImage,
@@ -329,7 +356,7 @@ function imgProps(
 		fetchpriority: priority ? "high" : undefined,
 		decoding: "async",
 		style: r.generatedStyle || undefined,
-		class: ["emdash-image-media", variantClass, className].filter(Boolean).join(" "),
+		class: ["emdash-image-media", variantClass, ownClass(r)].filter(Boolean).join(" "),
 		...attrs,
 	};
 }
@@ -338,115 +365,80 @@ const lightClass = resolvedDark ? "emdash-image--light" : undefined;
 // Both variants render into the same document, so a caller-supplied `id` would
 // otherwise appear on two elements.
 const darkId = id ? `${id}--dark` : undefined;
-const astroClass = (variantClass: string | undefined) =>
-	[variantClass, className].filter(Boolean).join(" ") || undefined;
+const astroClass = (r: ResolvedImage, variantClass: string | undefined) =>
+	[variantClass, ownClass(r)].filter(Boolean).join(" ") || undefined;
+
+const variants = [
+	{ r: resolved, variantClass: lightClass, elementId: id },
+	{ r: resolvedDark, variantClass: "emdash-image--dark", elementId: darkId },
+].filter(
+	(variant): variant is { r: ResolvedImage; variantClass: string | undefined; elementId: string | undefined } =>
+		variant.r !== null && Boolean(variant.r.astroImageSrc || variant.r.src)
+);
 ---
 
 {
-	resolved && resolved.astroImageSrc ? (
-		sourceFormats.length ? (
-			<AstroPicture
-				id={id}
-				src={resolved.astroImageSrc}
-				alt={finalAlt}
-				width={resolved.width}
-				height={resolved.height}
-				sizes={responsiveSizes(resolved.width)}
-				quality={quality}
-				priority={priority}
-				layout="constrained"
-				formats={sourceFormats}
-				fallbackFormat={imgFormat}
-				pictureAttributes={{ class: lightClass }}
-				loading={priority ? "eager" : "lazy"}
-				decoding="async"
-				class={astroClass(lightClass)}
-				style={resolved.generatedStyle || undefined}
-				{...attrs}
-			/>
-		) : (
-			<AstroImage
-				id={id}
-				src={resolved.astroImageSrc}
-				alt={finalAlt}
-				width={resolved.width}
-				height={resolved.height}
-				quality={quality}
-				priority={priority}
-				layout="constrained"
-				format={imgFormat}
-				loading={priority ? "eager" : "lazy"}
-				decoding="async"
-				class={astroClass(lightClass)}
-				style={resolved.generatedStyle || undefined}
-				{...attrs}
-			/>
-		)
-	) : resolved && resolved.src ? (
-		resolved.sources.length ? (
-			<picture class={lightClass}>
-				{resolved.sources.map((source) => (
+	variants.map(({ r, variantClass, elementId }) => {
+		const media = r.astroImageSrc ? (
+			sourceFormats.length ? (
+				<AstroPicture
+					id={elementId}
+					src={r.astroImageSrc}
+					alt={finalAlt}
+					width={r.width}
+					height={r.height}
+					sizes={responsiveSizes(r.width)}
+					quality={quality}
+					priority={priority}
+					layout="constrained"
+					formats={sourceFormats}
+					fallbackFormat={imgFormat}
+					pictureAttributes={{ class: variantClass }}
+					loading={priority ? "eager" : "lazy"}
+					decoding="async"
+					class={astroClass(r, variantClass)}
+					style={r.generatedStyle || undefined}
+					{...attrs}
+				/>
+			) : (
+				<AstroImage
+					id={elementId}
+					src={r.astroImageSrc}
+					alt={finalAlt}
+					width={r.width}
+					height={r.height}
+					quality={quality}
+					priority={priority}
+					layout="constrained"
+					format={imgFormat}
+					loading={priority ? "eager" : "lazy"}
+					decoding="async"
+					class={astroClass(r, variantClass)}
+					style={r.generatedStyle || undefined}
+					{...attrs}
+				/>
+			)
+		) : r.sources.length ? (
+			<picture class={variantClass}>
+				{r.sources.map((source) => (
 					<source type={source.type} srcset={source.srcset} sizes={source.sizes} />
 				))}
-				<img {...imgProps(resolved, lightClass, id)} />
+				<img {...imgProps(r, variantClass, elementId)} />
 			</picture>
 		) : (
-			<img {...imgProps(resolved, lightClass, id)} />
-		)
-	) : null
-}
-{
-	resolvedDark && resolvedDark.astroImageSrc ? (
-		sourceFormats.length ? (
-			<AstroPicture
-				id={darkId}
-				src={resolvedDark.astroImageSrc}
-				alt={finalAlt}
-				width={resolvedDark.width}
-				height={resolvedDark.height}
-				sizes={responsiveSizes(resolvedDark.width)}
-				quality={quality}
-				priority={priority}
-				layout="constrained"
-				formats={sourceFormats}
-				fallbackFormat={imgFormat}
-				pictureAttributes={{ class: "emdash-image--dark" }}
-				loading={priority ? "eager" : "lazy"}
-				decoding="async"
-				class={astroClass("emdash-image--dark")}
-				style={resolvedDark.generatedStyle || undefined}
-				{...attrs}
-			/>
+			<img {...imgProps(r, variantClass, elementId)} />
+		);
+		return r.crop ? (
+			<span
+				class={["emdash-image-crop", variantClass, className].filter(Boolean).join(" ")}
+				style={r.crop.frame}
+			>
+				{media}
+			</span>
 		) : (
-			<AstroImage
-				id={darkId}
-				src={resolvedDark.astroImageSrc}
-				alt={finalAlt}
-				width={resolvedDark.width}
-				height={resolvedDark.height}
-				quality={quality}
-				priority={priority}
-				layout="constrained"
-				format={imgFormat}
-				loading={priority ? "eager" : "lazy"}
-				decoding="async"
-				class={astroClass("emdash-image--dark")}
-				style={resolvedDark.generatedStyle || undefined}
-				{...attrs}
-			/>
-		)
-	) : resolvedDark && resolvedDark.src ? (
-		resolvedDark.sources.length ? (
-			<picture class="emdash-image--dark">
-				{resolvedDark.sources.map((source) => (
-					<source type={source.type} srcset={source.srcset} sizes={source.sizes} />
-				))}
-				<img {...imgProps(resolvedDark, "emdash-image--dark", darkId)} />
-			</picture>
-		) : (
-			<img {...imgProps(resolvedDark, "emdash-image--dark", darkId)} />
-		)
-	) : null
+			media
+		);
+	})
 }
 
 <style>

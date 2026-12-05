@@ -116,6 +116,7 @@ export default defineConfig({
 			registry: registryUrl,
 			sandboxRunner: "@emdash-cms/sandbox-workerd",
 			coEditing: true,
+			clickToEdit: true,
 		}),
 	],
 	i18n: {

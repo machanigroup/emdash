@@ -30,9 +30,22 @@ export type LinkTarget =
 			/** With `revision`, asks to roll the entry back to that version, after a confirmation. */
 			rollback?: boolean;
 	  }
-	| { kind: "plugin-page"; path: string }
+	| {
+			kind: "plugin-page";
+			path: string;
+			/** Query parameters for the page, as `page_load` receives them in `query`. */
+			query?: PageQuery;
+	  }
 	| { kind: "plugin-settings" }
+	/**
+	 * A screen of the admin itself, such as `/organizations/audit`. The host hides the link from
+	 * users who can't open that screen.
+	 */
+	| { kind: "admin"; path: string; query?: PageQuery }
 	| { kind: "external"; url: string };
+
+/** A page's URL query: up to 20 parameters with short names and string values. */
+export type PageQuery = Record<string, string>;
 
 /** Host-resolved navigation that never dispatches a block action. */
 export interface LinkElement {
@@ -225,6 +238,12 @@ export type FormField = (
 export interface TableColumn {
 	key: string;
 	label: string;
+	/** Whether the user can hide the column from the table's Columns menu. */
+	hideable?: boolean;
+	/** Hidden until the user shows it from the Columns menu. */
+	hidden_by_default?: boolean;
+	/** A fixed width in rem, such as `"8rem"`; other columns share the rest. */
+	width?: string;
 	/** `element`: each row holds a button, link, or menu element under this column's key. */
 	format?: "text" | "badge" | "relative_time" | "number" | "code" | "element";
 	sortable?: boolean;
@@ -304,6 +323,23 @@ export interface FieldsBlock extends BlockBase {
 	fields: Array<{ label: string; value: string }>;
 }
 
+/**
+ * Server-side pages for a table. Each cursor enables its control; `""` means the first page.
+ * A control sends `page_action_id` with `{ cursor, page_size }`; choosing a page size sends
+ * the first page's cursor with the new size.
+ */
+export interface TablePagination {
+	page_size: number;
+	/** Defaults to 25, 50 and 100. */
+	page_sizes?: number[];
+	first?: string;
+	previous?: string;
+	next?: string;
+	last?: string;
+	/** Where the page is, such as "51–100 of 1,203". */
+	summary?: string;
+}
+
 export interface TableBlock extends BlockBase {
 	type: "table";
 	columns: TableColumn[];
@@ -311,6 +347,22 @@ export interface TableBlock extends BlockBase {
 	next_cursor?: string;
 	page_action_id: string;
 	empty_text?: string;
+	/** The table's accessible name. */
+	label?: string;
+	/** Pages with first, previous, next and last controls and a page size, in place of Load more. */
+	pagination?: TablePagination;
+	/**
+	 * Makes each row open: clicking it sends a `block_action` with this ID and `{ id }`, the
+	 * value of the row's `row_key` cell (`id` by default). Answer with a `panel`.
+	 */
+	row_action_id?: string;
+	row_key?: string;
+	/** The selected row's key, highlighted while its panel is open. */
+	selected_row?: string;
+	/** Filters shown in the table's toolbar, in a row. */
+	filters?: FormBlock;
+	/** Buttons, links and menus at the end of the table's toolbar, such as Export or Add. */
+	actions?: ActionElement[];
 }
 
 export interface ActionsBlock extends BlockBase {
@@ -327,6 +379,8 @@ export interface FormBlock extends BlockBase {
 	type: "form";
 	fields: FormField[];
 	submit: { label: string; action_id: string };
+	/** `inline` lays the fields out in a wrapping row, as filters above a table. */
+	layout?: "stack" | "inline";
 }
 
 export interface ImageBlock extends BlockBase {
@@ -400,6 +454,47 @@ export interface AccordionBlock extends BlockBase {
 	default_open?: boolean;
 }
 
+/** One field of a timeline item's change, shown as its value before and after. */
+export interface TimelineChange {
+	label: string;
+	before?: string;
+	after?: string;
+}
+
+export interface TimelineItem {
+	id: string;
+	/** ISO 8601 time. Items are grouped under the day it falls on in the viewer's timezone. */
+	timestamp: string;
+	/** Who did it. Without `avatar_url`, the avatar shows the name's initials. */
+	actor?: { name: string; avatar_url?: string };
+	/** What happened, as a sentence: "Priya published Annual report in Stories". */
+	text: string;
+	badge?: { label: string; variant?: "default" | "success" | "warning" | "danger" };
+	/** A line under the sentence, such as the collection or the endpoint. */
+	context?: string;
+	/** Field-by-field changes, folded under `changes_label`. */
+	changes?: TimelineChange[];
+	/** The disclosure's label, such as "3 fields changed". Defaults to the number of changes. */
+	changes_label?: string;
+	/** Links, buttons and menus for the item. */
+	actions?: ActionElement[];
+}
+
+/**
+ * A history of events grouped by day, newest first, with an avatar and a sentence for each.
+ * With `page_action_id` and `next_cursor`, a button below the list dispatches `page_action_id`
+ * with `{ cursor: next_cursor }`.
+ */
+export interface TimelineBlock extends BlockBase {
+	type: "timeline";
+	items: TimelineItem[];
+	page_action_id?: string;
+	next_cursor?: string;
+	/** The button's label. Defaults to "Show older". */
+	more_label?: string;
+	empty_text?: string;
+}
+
 export type Block =
 	| HeaderBlock
 	| SectionBlock
@@ -418,7 +513,8 @@ export type Block =
 	| CodeBlock
 	| TabBlock
 	| EmptyBlock
-	| AccordionBlock;
+	| AccordionBlock
+	| TimelineBlock;
 
 // ── Interactions ─────────────────────────────────────────────────────────────
 
@@ -429,6 +525,8 @@ export interface BlockAction {
 	value?: unknown;
 	/** Admin page or widget that originated the interaction. */
 	page?: string;
+	/** The admin page's URL query when the interaction happened. */
+	query?: PageQuery;
 }
 
 export interface FormSubmit {
@@ -438,11 +536,15 @@ export interface FormSubmit {
 	values: Record<string, unknown>;
 	/** Admin page or widget that originated the interaction. */
 	page?: string;
+	/** The admin page's URL query when the interaction happened. */
+	query?: PageQuery;
 }
 
 export interface PageLoad {
 	type: "page_load";
 	page: string;
+	/** The admin page's URL query, such as filters a previous response set with `query`. */
+	query?: PageQuery;
 }
 
 interface PluginUiContextBase {
@@ -533,6 +635,22 @@ export interface BlockResponse {
 	patch?: EditorDraftPatchEffect;
 	refresh?: true;
 	navigate?: LinkTarget;
+	/**
+	 * Replaces the admin page's URL query without reloading, so the page's state (filters, the
+	 * selected item) can be shared and survives a reload. An empty object clears it.
+	 */
+	query?: PageQuery;
+	/**
+	 * Opens a side panel with these blocks, such as a row's details. Closing it sends a
+	 * `block_action` with `close_action_id`. A response without `panel` closes it.
+	 */
+	panel?: { title: string; blocks: Block[]; close_action_id: string };
+	/**
+	 * Downloads a file: the host requests the plugin's `route` with `GET` and this query, and
+	 * saves what it returns, named by its `Content-Disposition`. Use a route with
+	 * `response: "raw"`.
+	 */
+	download?: { route: string; query?: PageQuery };
 }
 
 /** Bounded host effects returned by a content-editor action route. */

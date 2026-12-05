@@ -22,6 +22,8 @@ declare module "virtual:emdash/config" {
 		authProviders?: AuthProviderDescriptor[];
 		i18n?: I18nConfig | null;
 		toolbar?: "server" | "client" | false;
+		/** Click-to-edit annotations and bridge on preview renders. */
+		clickToEdit?: boolean;
 		/** Whether an object-cache adapter was configured at build time. */
 		objectCacheEnabled?: boolean;
 		updateCheck?: boolean | { minimumReleaseAge?: string | number };
@@ -39,6 +41,7 @@ declare module "virtual:emdash/config" {
 			controlPlane: Record<string, unknown>;
 			databases: Record<string, Record<string, unknown>>;
 			storages?: Record<string, Record<string, unknown>>;
+			groupLibrary?: { storage: string };
 			hostRefreshMs?: number;
 			adminUrl?: string;
 			signInDomains?: string[];

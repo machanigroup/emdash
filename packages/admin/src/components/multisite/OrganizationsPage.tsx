@@ -3,32 +3,42 @@
  * organization for a deployment Admin.
  */
 
-import {
-	Badge,
-	Banner,
-	Button,
-	Input,
-	LayerDialog,
-	Loader,
-	useKumoToastManager,
-} from "@cloudflare/kumo";
-import { plural } from "@lingui/core/macro";
+import { Badge, Banner, Button, Input, LayerDialog, useKumoToastManager } from "@cloudflare/kumo";
 import { useLingui } from "@lingui/react/macro";
-import { ClockCounterClockwise, Heartbeat, Plus } from "@phosphor-icons/react";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Link, useNavigate } from "@tanstack/react-router";
+import {
+	ClockCounterClockwise,
+	Heartbeat,
+	ImagesSquare,
+	MagnifyingGlass,
+	Plus,
+} from "@phosphor-icons/react";
+import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useNavigate } from "@tanstack/react-router";
 import * as React from "react";
 
-import { createOrganization, fetchOrganizations } from "../../lib/api";
+import {
+	createOrganization,
+	fetchManifest,
+	fetchOrganizationsPage,
+	type OrganizationSummary,
+} from "../../lib/api";
+import { cursorQuery, useCursorPages, useListUrlState } from "../../lib/list-url-state.js";
 import { DialogError, getMutationError } from "../DialogError.js";
+import { PagedDataTable, type PagedColumn } from "../PagedDataTable.js";
 import { RouterLinkButton } from "../RouterLinkButton.js";
-import { SettingRow, SettingsFrame, SettingsSection } from "../settings/SettingsLayout.js";
+import { SettingsFrame } from "../settings/SettingsLayout.js";
 import { useRolesConfig } from "../users/useRolesConfig.js";
 import { slugFromName } from "./slug.js";
 
 export function OrganizationsPage() {
-	const { t } = useLingui();
+	const { t, i18n } = useLingui();
+	const { data: manifest } = useQuery({ queryKey: ["manifest"], queryFn: fetchManifest });
+	const groupLibrary = manifest?.multiSite?.groupLibrary === true;
 	const { getRoleLabel } = useRolesConfig();
+	const state = useListUrlState();
+	const submitted = state.get("q");
+	const [search, setSearch] = React.useState(submitted);
+	React.useEffect(() => setSearch(submitted), [submitted]);
 	const queryClient = useQueryClient();
 	const navigate = useNavigate();
 	const toastManager = useKumoToastManager();
@@ -38,9 +48,17 @@ export function OrganizationsPage() {
 	const [slugEdited, setSlugEdited] = React.useState(false);
 	const formId = React.useId();
 
-	const { data, isLoading, error } = useQuery({
-		queryKey: ["multisite", "orgs"],
-		queryFn: fetchOrganizations,
+	const { cursor, limit } = cursorQuery(state);
+	const { data, isFetching, error } = useQuery({
+		queryKey: ["multisite", "orgs", "page", submitted, cursor, limit],
+		queryFn: () => fetchOrganizationsPage({ cursor, limit, search: submitted || undefined }),
+		placeholderData: keepPreviousData,
+	});
+	const pagination = useCursorPages({
+		state,
+		listKey: `orgs|${submitted}`,
+		nextCursor: data?.nextCursor,
+		shown: data?.items.length ?? 0,
 	});
 
 	const createMutation = useMutation({
@@ -56,18 +74,7 @@ export function OrganizationsPage() {
 	const title = t`Organizations`;
 	const description = t`Organizations group sites and the people who work on them. A member's role in an organization applies to all of its sites.`;
 
-	if (isLoading) {
-		return (
-			<SettingsFrame title={title} description={description}>
-				<div role="status" className="flex items-center gap-2 text-sm text-kumo-subtle">
-					<Loader size="sm" />
-					<span>{t`Loading...`}</span>
-				</div>
-			</SettingsFrame>
-		);
-	}
-
-	if (error || !data) {
+	if (error) {
 		return (
 			<SettingsFrame title={title} description={description}>
 				<Banner
@@ -88,6 +95,44 @@ export function OrganizationsPage() {
 		setCreating(true);
 	};
 
+	const openOrganization = (org: OrganizationSummary) =>
+		void navigate({ to: "/organizations/$orgId", params: { orgId: org.id } });
+
+	const columns: PagedColumn<OrganizationSummary>[] = [
+		{ key: "name", label: t`Name`, render: (org) => org.name },
+		{
+			key: "slug",
+			label: t`Slug`,
+			render: (org) => <bdi dir="ltr">{org.slug}</bdi>,
+			title: (org) => org.slug,
+			hideable: true,
+		},
+		{
+			key: "sites",
+			label: t`Sites`,
+			width: "6rem",
+			align: "end",
+			render: (org) => i18n.number(org.siteCount),
+		},
+		{
+			key: "members",
+			label: t`Members`,
+			width: "7rem",
+			align: "end",
+			render: (org) => i18n.number(org.memberCount),
+			hideable: true,
+		},
+		{
+			key: "role",
+			label: t`Your role`,
+			width: "9rem",
+			render: (org) =>
+				org.role !== null ? <Badge variant="neutral">{getRoleLabel(org.role)}</Badge> : null,
+			title: (org) => (org.role !== null ? getRoleLabel(org.role) : undefined),
+			hideable: true,
+		},
+	];
+
 	const handleCreate = (event: React.FormEvent<HTMLFormElement>) => {
 		event.preventDefault();
 		if (!name.trim() || !slug || createMutation.isPending) return;
@@ -99,9 +144,18 @@ export function OrganizationsPage() {
 			title={title}
 			description={description}
 			actions={
-				data.canCreate || data.canMonitor ? (
+				data?.canCreate || data?.canMonitor || groupLibrary ? (
 					<div className="flex flex-wrap gap-2">
-						{data.canMonitor && (
+						{groupLibrary && (
+							<RouterLinkButton
+								to="/organizations/group-library"
+								variant="secondary"
+								icon={<ImagesSquare />}
+							>
+								{t`Group library`}
+							</RouterLinkButton>
+						)}
+						{data?.canMonitor && (
 							<>
 								<RouterLinkButton
 									to="/organizations/health"
@@ -119,7 +173,7 @@ export function OrganizationsPage() {
 								</RouterLinkButton>
 							</>
 						)}
-						{data.canCreate && (
+						{data?.canCreate && (
 							<Button icon={<Plus />} onClick={openCreate}>
 								{t`New organization`}
 							</Button>
@@ -128,36 +182,47 @@ export function OrganizationsPage() {
 				) : undefined
 			}
 		>
-			<SettingsSection title={t`Your organizations`}>
-				{data.items.length > 0 ? (
-					data.items.map((org) => (
-						<SettingRow key={org.id} className="@container">
-							<div className="flex flex-col gap-2 @md:flex-row @md:items-center @md:justify-between">
-								<div className="min-w-0">
-									<Link
-										to="/organizations/$orgId"
-										params={{ orgId: org.id }}
-										className="text-sm font-medium hover:underline"
-									>
-										{org.name}
-									</Link>
-									<div className="flex gap-3 text-sm text-kumo-subtle">
-										<span>{plural(org.siteCount, { one: "# site", other: "# sites" })}</span>
-										<span>{plural(org.memberCount, { one: "# member", other: "# members" })}</span>
-									</div>
-								</div>
-								{org.role !== null && <Badge variant="neutral">{getRoleLabel(org.role)}</Badge>}
-							</div>
-						</SettingRow>
-					))
-				) : (
-					<SettingRow className="py-8 text-center text-sm text-kumo-subtle">
-						{data.canCreate
+			<PagedDataTable
+				fill
+				label={t`Your organizations`}
+				columns={columns}
+				rows={data?.items ?? []}
+				rowKey={(org) => org.id}
+				loading={isFetching}
+				preferencesKey="organizations"
+				onRowOpen={openOrganization}
+				openLabel={(org) => t`Open ${org.name}`}
+				pagination={pagination}
+				empty={
+					submitted
+						? t`No organizations match.`
+						: data?.canCreate
 							? t`No organizations yet. Create one to add sites and members.`
-							: t`You aren't a member of any organization yet. Ask an organization Admin to add you.`}
-					</SettingRow>
-				)}
-			</SettingsSection>
+							: t`You aren't a member of any organization yet. Ask an organization Admin to add you.`
+				}
+				toolbar={
+					<form
+						role="search"
+						className="flex min-w-0 flex-1 items-center gap-2"
+						onSubmit={(event) => {
+							event.preventDefault();
+							state.set({ q: search.trim(), cursor: null });
+						}}
+					>
+						<Input
+							size="sm"
+							className="min-w-0 flex-1"
+							aria-label={t`Search organizations`}
+							placeholder={t`Name or slug`}
+							value={search}
+							onChange={(event) => setSearch(event.target.value)}
+						/>
+						<Button type="submit" size="sm" variant="secondary" icon={<MagnifyingGlass />}>
+							{t`Search`}
+						</Button>
+					</form>
+				}
+			/>
 
 			<LayerDialog.Root
 				open={creating}

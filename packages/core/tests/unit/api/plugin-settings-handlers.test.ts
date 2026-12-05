@@ -260,3 +260,33 @@ describe("plugin settings handlers", () => {
 		expect(result.error.code).toBe("VALIDATION_ERROR");
 	});
 });
+
+describe("plugin settings handlers with setting families", () => {
+	let db: Kysely<Database>;
+
+	beforeEach(async () => {
+		db = await setupTestDatabase();
+	});
+
+	afterEach(async () => {
+		await teardownTestDatabase(db);
+	});
+
+	it("leaves families out of the generated form and refuses to write them", async () => {
+		const schema: Record<string, SettingField> = {
+			enabled: { type: "boolean", label: "Enabled", default: true },
+			"endpointSecret:*": { type: "secret", label: "Endpoint secret" },
+		};
+		const read = await handlePluginSettingsGet(db, PLUGIN_ID, schema);
+		expect(read.success && read.data).toEqual({
+			schema: { enabled: schema.enabled },
+			values: { enabled: true },
+			secretsSet: {},
+		});
+
+		for (const key of ["endpointSecret:*", "endpointSecret:01K5A"]) {
+			const write = await handlePluginSettingsUpdate(db, PLUGIN_ID, schema, { [key]: "x" });
+			expect(write).toMatchObject({ success: false, error: { code: "VALIDATION_ERROR" } });
+		}
+	});
+});

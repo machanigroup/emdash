@@ -6,7 +6,8 @@
  * object cache must be fenced off during a route-cache render.
  *
  * Handles:
- * - Preview tokens: _preview query param with signed HMAC token
+ * - Preview tokens: _preview query param with signed HMAC token, for one entry
+ *   or, through a cookie the first visit sets, for a whole content release
  * - Edit mode: emdash-edit-mode cookie (for visual editing)
  * - Toolbar injection: floating pill for authenticated editors
  * - Client toolbar mode (`toolbar: "client"`): cache-identical HTML with a
@@ -26,15 +27,22 @@ import { resolveSecretsCached } from "#config/secrets.js";
 
 import type { Database } from "../../database/types.js";
 import { matchInternalMediaKey } from "../../media/image-endpoint.js";
+import {
+	RELEASE_PREVIEW_COOKIE,
+	resolveReleasePreview,
+	type ReleasePreview,
+} from "../../preview/release-preview.js";
 import { verifyPreviewToken, parseContentId } from "../../preview/tokens.js";
 import { getRequestContext, runWithContext } from "../../request-context.js";
 import { generateVisualEditingActionToken } from "../../visual-editing/action-token.js";
+import { PREVIEW_BRIDGE_MARKER, renderPreviewBridge } from "../../visual-editing/preview-bridge.js";
 import { EDIT_PARAM, renderToolbarBootstrap } from "../../visual-editing/toolbar-bootstrap.js";
 import { renderToolbar } from "../../visual-editing/toolbar.js";
 
 type ToolbarMode = "server" | "client" | false;
 
 const toolbarMode: ToolbarMode = virtualConfig?.toolbar ?? "server";
+const clickToEdit: boolean = virtualConfig?.clickToEdit === true;
 
 /**
  * Astro's route-cache handle. Astro defines `context.cache` only on requests
@@ -213,6 +221,17 @@ async function injectBootstrap(response: Response): Promise<Response> {
 }
 
 /**
+ * Inject the click-to-edit bridge into a preview render. The response is
+ * already `private, no-store` and out of the route cache, as every response
+ * that serves a draft is.
+ */
+async function injectPreviewBridge(response: Response): Promise<Response> {
+	const adminUrl = virtualConfig?.multiSite?.adminUrl;
+	const html = renderPreviewBridge({ adminOrigins: adminUrl ? [adminUrl] : [] });
+	return (await injectBeforeBodyEnd(response, html, PREVIEW_BRIDGE_MARKER)).response;
+}
+
+/**
  * Redirect an `_edit` URL to its canonical form (same URL without the param).
  * Applied when the requester is not an authenticated editor, so a shared
  * `?_edit` link degrades gracefully for everyone else.
@@ -292,7 +311,9 @@ export const onRequest = defineMiddleware(async (context, next) => {
 
 	// Fast path: check for CMS signals before doing any work
 	const hasEditCookie = !context.isPrerendered && cookies.get("emdash-edit-mode")?.value === "true";
-	const hasPreviewToken = url.searchParams.has("_preview");
+	const hasPreviewToken =
+		url.searchParams.has("_preview") ||
+		(!context.isPrerendered && cookies.get(RELEASE_PREVIEW_COOKIE) !== undefined);
 	// `_edit` requests a fresh (never cached) editor render; only meaningful in
 	// client toolbar mode where public HTML is otherwise identical for everyone.
 	const hasEditParam = toolbarMode === "client" && url.searchParams.has(EDIT_PARAM);
@@ -342,10 +363,15 @@ export const onRequest = defineMiddleware(async (context, next) => {
 	// missing after a runtime-init failure and on signed-out requests to the
 	// image endpoint EmDash installs, which skip runtime init.
 	let preview: { collection: string; id: string } | undefined;
+	let release: ReleasePreview | undefined;
 	if (hasPreviewToken) {
 		const db = context.locals.emdash?.db;
 		if (db) {
-			preview = await verifyPreview(db, url);
+			preview = url.searchParams.has("_preview") ? await verifyPreview(db, url) : undefined;
+			if (!preview) {
+				const { previewSecret } = await resolveSecretsCached(db);
+				release = await resolveReleasePreview(db, previewSecret, url, cookies);
+			}
 		} else {
 			console.warn(
 				"[emdash] Preview token present but EmDash runtime not initialized; preview disabled.",
@@ -362,33 +388,38 @@ export const onRequest = defineMiddleware(async (context, next) => {
 		// wholesale, so without the spread the outer `db` would be lost and
 		// loaders would fall back to the singleton non-session dialect.
 		const parent = getRequestContext();
-		return runWithContext({ ...parent, editMode, preview, locale }, async () => {
-			const response = keepDraftsUncached(await next(), {
-				hasPreviewToken,
-				servesDrafts: !!preview || (editMode && !isStoredMediaImageRequest(context)),
-				routeCache,
-			});
-
-			// Inject toolbar for authenticated editors. Preview and edit-mode
-			// responses are session-specific (`private, no-store` + route-cache
-			// opt-out) in every toolbar mode, so the server toolbar is safe to
-			// inject here even in client mode.
-			if (isEditor && toolbarMode !== false) {
-				return injectToolbar(
-					response,
-					() => renderEditorToolbar(context, { editMode, isPreview: !!preview }),
+		const previewAnnotations = clickToEdit && !!preview;
+		return runWithContext(
+			{ ...parent, editMode, preview, release, locale, previewAnnotations },
+			async () => {
+				let response = keepDraftsUncached(await next(), {
+					hasPreviewToken,
+					servesDrafts: !!preview || !!release || (editMode && !isStoredMediaImageRequest(context)),
 					routeCache,
-				);
-			}
+				});
+				if (previewAnnotations) response = await injectPreviewBridge(response);
 
-			// Stale edit cookie without a session (client mode): still serve the
-			// shareable bootstrap variant.
-			if (toolbarMode === "client" && !isEditor && !preview) {
-				return injectBootstrap(response);
-			}
+				// Inject toolbar for authenticated editors. Preview and edit-mode
+				// responses are session-specific (`private, no-store` + route-cache
+				// opt-out) in every toolbar mode, so the server toolbar is safe to
+				// inject here even in client mode.
+				if (isEditor && toolbarMode !== false) {
+					return injectToolbar(
+						response,
+						() => renderEditorToolbar(context, { editMode, isPreview: !!preview || !!release }),
+						routeCache,
+					);
+				}
 
-			return response;
-		});
+				// Stale edit cookie without a session (client mode): still serve the
+				// shareable bootstrap variant.
+				if (toolbarMode === "client" && !isEditor && !preview && !release) {
+					return injectBootstrap(response);
+				}
+
+				return response;
+			},
+		);
 	}
 
 	// Editor without preview/edit-mode signals.

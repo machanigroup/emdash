@@ -542,9 +542,16 @@ function canExposeRevisionMetadata(
 ): boolean {
 	const ctx = getRequestContext();
 	if (ctx?.editMode) return true;
-	if (ctx?.preview?.collection !== collection) return false;
 	const dbId = entryDatabaseId(entry);
+	if (releaseEntryIds(collection)?.includes(dbId)) return true;
+	if (ctx?.preview?.collection !== collection) return false;
 	return ctx.preview.id === dbId || ctx.preview.id === entry.id;
+}
+
+/** The entries of `collection` a content release preview shows as drafts. */
+function releaseEntryIds(collection: string): string[] | undefined {
+	const ids = getRequestContext()?.release?.entries[collection];
+	return ids && ids.length > 0 ? ids : undefined;
 }
 
 /**
@@ -598,7 +605,8 @@ export async function getEmDashCollection<T extends string, D = InferCollectionD
 	// reason (see its `serveDrafts` branch). The request-scoped cache still
 	// collapses duplicate queries within the render.
 	const ctx = getRequestContext();
-	const serveDrafts = ctx?.editMode === true || ctx?.preview !== undefined;
+	const serveDrafts =
+		ctx?.editMode === true || ctx?.preview !== undefined || ctx?.release !== undefined;
 
 	const cached = await requestCached(collectionCacheKey(type, bucketed.fetchFilter), () =>
 		serveDrafts
@@ -966,11 +974,15 @@ async function getEmDashCollectionUncached<T extends string, D = InferCollection
 				: {};
 	// Same draft access as `getEmDashEntry`: editors see every entry's draft,
 	// a preview token only the draft of the entry it was issued for.
+	// A release preview also lists the release's entries that aren't published yet.
+	const releaseIds = ctx?.editMode ? undefined : releaseEntryIds(type);
 	const draftRevisions = ctx?.editMode
 		? "all"
 		: ctx?.preview?.collection === type
 			? { id: ctx.preview.id }
-			: undefined;
+			: releaseIds
+				? { ids: releaseIds }
+				: undefined;
 	const result = await getLiveCollection(COLLECTION_NAME, {
 		type,
 		status: filter?.status,
@@ -980,6 +992,7 @@ async function getEmDashCollectionUncached<T extends string, D = InferCollection
 		orderBy: filter?.orderBy,
 		locale: resolvedLocale,
 		draftRevisions,
+		...(releaseIds && { alsoInclude: releaseIds }),
 		...(filter?.seo && { seo: true }),
 	});
 
@@ -997,6 +1010,7 @@ async function getEmDashCollectionUncached<T extends string, D = InferCollection
 	const hasMoreResult = requestedLimit != null && requestedLimit > 0 ? hasMore : undefined;
 
 	const isEditMode = ctx?.editMode ?? false;
+	const annotate = isEditMode || ctx?.previewAnnotations === true;
 	const portableTextFields =
 		isEditMode && pageEntries.length > 0 ? await getPortableTextFieldSlugs(type) : undefined;
 	const entriesWithEdit = pageEntries.map((entry: ContentEntry<D>) => {
@@ -1009,7 +1023,7 @@ async function getEmDashCollectionUncached<T extends string, D = InferCollection
 		}
 		return {
 			...entry,
-			edit: isEditMode ? createEditable(type, dbId, entryEditOptions(entry)) : createNoop(),
+			edit: annotate ? createEditable(type, dbId, entryEditOptions(entry)) : createNoop(),
 		};
 	});
 
@@ -1080,6 +1094,7 @@ export async function getEmDashEntry<
 		ctx?.editMode ?? false,
 		ctx?.preview?.collection ?? null,
 		ctx?.preview?.id ?? null,
+		ctx?.release?.id ?? null,
 	])}`;
 	// eslint-disable-next-line typescript/no-unsafe-type-assertion -- the resolver returns one page per field the selection named, which is what SelectedReferences picks out
 	return requestCached(key, () => resolveEmDashEntry<T, D>(type, id, options)) as Promise<
@@ -1197,7 +1212,9 @@ function wrapReferencedEntry<D = Record<string, unknown>>(
 	collection: string,
 	child: { id: string; data: Record<string, unknown> },
 ): ContentEntry<D> {
-	const isEditMode = getRequestContext()?.editMode ?? false;
+	const ctx = getRequestContext();
+	const isEditMode = ctx?.editMode ?? false;
+	const annotate = isEditMode || ctx?.previewAnnotations === true;
 	const dbId = entryDatabaseId(child);
 	if (isEditMode) tagEditableFields(child.data, collection, dbId);
 	if (!canExposeRevisionMetadata(child, collection)) stripRevisionMetadata(child);
@@ -1205,7 +1222,7 @@ function wrapReferencedEntry<D = Record<string, unknown>>(
 		id: child.id,
 		// eslint-disable-next-line typescript/no-unsafe-type-assertion -- row data is shaped by the target collection, which only generated types know
 		data: child.data as D,
-		edit: isEditMode ? createEditable(collection, dbId, entryEditOptions(child)) : createNoop(),
+		edit: annotate ? createEditable(collection, dbId, entryEditOptions(child)) : createNoop(),
 	};
 }
 
@@ -1221,9 +1238,11 @@ async function resolveEmDashEntry<T extends string, D = InferCollectionData<T>>(
 	const ctx = getRequestContext();
 	const preview = ctx?.preview;
 	const isEditMode = ctx?.editMode ?? false;
+	const annotate = isEditMode || ctx?.previewAnnotations === true;
 	const isPreviewMode = !!preview && preview.collection === type;
+	const releaseIds = releaseEntryIds(type);
 	// Edit mode implies preview — editors should see draft content
-	const serveDrafts = isPreviewMode || isEditMode;
+	const serveDrafts = isPreviewMode || isEditMode || !!releaseIds;
 
 	// Resolve locale: explicit option > ALS context > undefined (no filter)
 	const rawLocale = options?.locale ?? ctx?.locale;
@@ -1239,7 +1258,7 @@ async function resolveEmDashEntry<T extends string, D = InferCollectionData<T>>(
 		}
 		return {
 			...raw,
-			edit: isEditMode ? createEditable(type, dbId, entryEditOptions(raw)) : createNoop(),
+			edit: annotate ? createEditable(type, dbId, entryEditOptions(raw)) : createNoop(),
 		};
 	}
 
@@ -1379,10 +1398,14 @@ async function resolveEmDashEntry<T extends string, D = InferCollectionData<T>>(
 			if (!baseEntry) continue; // Try next locale in chain
 
 			// Preview tokens are item-scoped: verify the resolved entry matches.
-			// Edit mode (authenticated editors) has collection-wide draft access.
-			if (isPreviewMode && !isEditMode) {
+			// A release preview covers the release's entries. Edit mode
+			// (authenticated editors) has collection-wide draft access.
+			if ((isPreviewMode || releaseIds) && !isEditMode) {
 				const dbId = entryDatabaseId(baseEntry);
-				if (preview.id !== dbId && preview.id !== id) {
+				const granted =
+					(isPreviewMode && (preview.id === dbId || preview.id === id)) ||
+					!!releaseIds?.includes(dbId);
+				if (!granted) {
 					// Token doesn't match — serve only if publicly visible, without draft access
 					if (isVisible(baseEntry)) {
 						return successResult(wrapEntry(baseEntry), {

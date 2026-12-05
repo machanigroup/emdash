@@ -115,6 +115,29 @@ const mediaFolderNameSchema = z.string().refine(
 	{ message: "Folder name must be between 1 and 200 characters" },
 );
 
+const cropRatioPart = z.number().int().min(1).max(100);
+
+export const cropPresetsBody = z
+	.object({
+		items: z
+			.array(
+				z.object({
+					id: z
+						.string()
+						.trim()
+						.min(1)
+						.max(64)
+						.regex(/^[A-Za-z0-9_-]+$/)
+						.optional(),
+					label: z.string().trim().min(1).max(60),
+					ratioWidth: cropRatioPart,
+					ratioHeight: cropRatioPart,
+				}),
+			)
+			.max(20),
+	})
+	.meta({ id: "CropPresetsBody" });
+
 export const mediaFolderBody = z
 	.object({ name: mediaFolderNameSchema })
 	.meta({ id: "MediaFolderBody" });

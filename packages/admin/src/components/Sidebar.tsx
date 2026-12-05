@@ -486,11 +486,25 @@ export function buildNavGroups(input: NavBuildInput): NavGroup[] {
 	const topItems: NavItem[] = [
 		{ to: "/", label: translate(msg`Dashboard`), icon: ADMIN_NAV_ICONS.dashboard },
 		{
+			to: "/for-me",
+			label: translate(msg`For me`),
+			icon: ADMIN_NAV_ICONS.forMe,
+			minRole: PERMISSION_MIN_ROLE["content:read_drafts"],
+			navId: "for-me",
+		},
+		{
 			to: "/calendar",
 			label: translate(msg`Calendar`),
 			icon: ADMIN_NAV_ICONS.calendar,
 			minRole: PERMISSION_MIN_ROLE["content:read_drafts"],
 			navId: "calendar",
+		},
+		{
+			to: "/releases",
+			label: translate(msg`Releases`),
+			icon: ADMIN_NAV_ICONS.releases,
+			minRole: PERMISSION_MIN_ROLE["releases:read"],
+			navId: "releases",
 		},
 	];
 	if (input.reviewQueue) {

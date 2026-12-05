@@ -264,6 +264,46 @@ export function injectCoreRoutes(
 	});
 
 	injectRoute({
+		pattern: "/_emdash/api/content/[collection]/[id]/release",
+		entrypoint: resolveRoute("api/content/[collection]/[id]/release.ts"),
+	});
+
+	injectRoute({
+		pattern: "/_emdash/api/releases",
+		entrypoint: resolveRoute("api/releases/index.ts"),
+	});
+
+	injectRoute({
+		pattern: "/_emdash/api/releases/[id]",
+		entrypoint: resolveRoute("api/releases/[id]/index.ts"),
+	});
+
+	injectRoute({
+		pattern: "/_emdash/api/releases/[id]/entries",
+		entrypoint: resolveRoute("api/releases/[id]/entries.ts"),
+	});
+
+	injectRoute({
+		pattern: "/_emdash/api/releases/[id]/publish",
+		entrypoint: resolveRoute("api/releases/[id]/publish.ts"),
+	});
+
+	injectRoute({
+		pattern: "/_emdash/api/releases/[id]/schedule",
+		entrypoint: resolveRoute("api/releases/[id]/schedule.ts"),
+	});
+
+	injectRoute({
+		pattern: "/_emdash/api/releases/[id]/revert",
+		entrypoint: resolveRoute("api/releases/[id]/revert.ts"),
+	});
+
+	injectRoute({
+		pattern: "/_emdash/api/releases/[id]/preview-url",
+		entrypoint: resolveRoute("api/releases/[id]/preview-url.ts"),
+	});
+
+	injectRoute({
 		pattern: "/_emdash/api/content/[collection]/[id]/threads",
 		entrypoint: resolveRoute("api/content/[collection]/[id]/threads/index.ts"),
 	});
@@ -281,6 +321,36 @@ export function injectCoreRoutes(
 	injectRoute({
 		pattern: "/_emdash/api/notifications/read",
 		entrypoint: resolveRoute("api/notifications/read.ts"),
+	});
+
+	injectRoute({
+		pattern: "/_emdash/api/tasks",
+		entrypoint: resolveRoute("api/tasks/index.ts"),
+	});
+
+	injectRoute({
+		pattern: "/_emdash/api/tasks/summary",
+		entrypoint: resolveRoute("api/tasks/summary.ts"),
+	});
+
+	injectRoute({
+		pattern: "/_emdash/api/tasks/assignees",
+		entrypoint: resolveRoute("api/tasks/assignees.ts"),
+	});
+
+	injectRoute({
+		pattern: "/_emdash/api/tasks/[id]",
+		entrypoint: resolveRoute("api/tasks/[id].ts"),
+	});
+
+	injectRoute({
+		pattern: "/_emdash/api/for-me",
+		entrypoint: resolveRoute("api/for-me.ts"),
+	});
+
+	injectRoute({
+		pattern: "/_emdash/api/dashboard/insights",
+		entrypoint: resolveRoute("api/dashboard/insights.ts"),
 	});
 
 	injectRoute({
@@ -373,6 +443,11 @@ export function injectCoreRoutes(
 	injectRoute({
 		pattern: "/_emdash/api/media/asset/[id]/[filename]",
 		entrypoint: resolveRoute("api/media/asset/[id]/[filename].ts"),
+	});
+
+	injectRoute({
+		pattern: "/_emdash/api/media/crop-presets",
+		entrypoint: resolveRoute("api/media/crop-presets.ts"),
 	});
 
 	injectRoute({
@@ -1322,8 +1397,25 @@ export function injectMultiSiteRoutes(injectRoute: InjectRoute): void {
 			"api/multisite/sites/[siteId]/revisions/[revisionId]/rollback.ts",
 		],
 		["/_emdash/api/multisite/media-sources", "api/multisite/media-sources.ts"],
+		["/_emdash/api/multisite/group-media", "api/multisite/group-media/index.ts"],
+		["/_emdash/api/multisite/group-media/overview", "api/multisite/group-media/overview.ts"],
+		["/_emdash/api/multisite/group-media/bulk", "api/multisite/group-media/bulk.ts"],
+		["/_emdash/api/multisite/group-media/admins", "api/multisite/group-media/admins.ts"],
+		[
+			"/_emdash/api/multisite/group-media/brand-kit/[orgId]",
+			"api/multisite/group-media/brand-kit/[orgId].ts",
+		],
+		[
+			"/_emdash/api/multisite/group-media/file/[...key]",
+			"api/multisite/group-media/file/[...key].ts",
+		],
+		["/_emdash/api/multisite/group-media/[id]", "api/multisite/group-media/[id]/index.ts"],
+		["/_emdash/api/multisite/group-media/[id]/usage", "api/multisite/group-media/[id]/usage.ts"],
+		["/_emdash/api/multisite/group-media/[id]/file", "api/multisite/group-media/[id]/file.ts"],
 		["/_emdash/api/multisite/health", "api/multisite/health.ts"],
 		["/_emdash/api/multisite/audit", "api/multisite/audit.ts"],
+		["/_emdash/api/multisite/for-me", "api/multisite/for-me.ts"],
+		["/_emdash/api/multisite/insights", "api/multisite/insights.ts"],
 		["/_emdash/api/multisite/plugin-store", "api/multisite/plugin-store/index.ts"],
 		["/_emdash/api/multisite/plugin-store/token", "api/multisite/plugin-store/token.ts"],
 		["/_emdash/api/multisite/plugin-store/repos", "api/multisite/plugin-store/repos.ts"],

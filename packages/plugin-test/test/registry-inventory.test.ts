@@ -154,6 +154,7 @@ const BLOCK_DECISIONS = {
 	empty: "components",
 	accordion: "components",
 	tab: "components",
+	timeline: "components",
 } as const satisfies Record<Block["type"], "components">;
 
 const ELEMENT_DECISIONS = {

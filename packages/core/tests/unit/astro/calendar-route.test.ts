@@ -35,7 +35,10 @@ describe("GET /_emdash/api/calendar", () => {
 		const response = await GET(context(Role.CONTRIBUTOR, march));
 
 		expect(response.status).toBe(200);
-		await expect(response.json()).resolves.toEqual({ success: true, data: { items: [] } });
+		await expect(response.json()).resolves.toEqual({
+			success: true,
+			data: { items: [], releases: [] },
+		});
 	});
 
 	it("reads bounds with an offset as instants", async () => {

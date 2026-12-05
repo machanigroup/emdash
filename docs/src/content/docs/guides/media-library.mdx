@@ -156,6 +156,43 @@ the changed image.
 External-provider images and file fields offer **Replace** and **Remove** but do not open the local
 asset editor.
 
+## Crop an image for one use
+
+**Crop** on an image field chooses the part of the image that this use shows, without changing the
+Media Library item or making a copy. The same photo can show a wide crop as a hero and a square one
+as a card, and the library still holds one image.
+
+<Steps>
+1. Select an image in an image field, then select **Crop**.
+
+2. Choose **Freeform** or one of the site's crop shapes, such as **Landscape 16:9**, and move or
+   resize the frame.
+
+3. Select **Focus point** and place the marker on the part to keep in view when a layout trims the
+   crop further.
+
+4. Check **How each layout shows it**: one preview per crop shape, updated as you edit. Select
+   **Apply**, then save the entry.
+</Steps>
+
+**Reset** in the dialog removes this use's crop and focus point. The field shows
+**Cropped for this use** while a crop is set. Choosing another image with **Replace** starts without a
+crop.
+
+The crop is saved on the field's value as `crop`: the fraction of the original image trimmed from
+each edge (`top`, `left`, `bottom` and `right`, from 0 to 1). The focus point stays in `focalX`
+and `focalY`, so entries saved before crops existed render as they did. Edit asset > **Crop**, which
+creates a cropped copy or replaces the original, is still available when a new library item is what
+you want.
+
+### Crop shapes
+
+Admins manage the shapes under **Settings > Crop shapes**: a name and a width-to-height ratio for each,
+in the order editors see them. A site starts with **Landscape** (16:9), **Square** (1:1) and
+**Portrait** (4:5). In the content type editor, an image field's **Crop shapes** choose which of them
+its crop dialog offers; with none ticked, it offers all of them. Removing a shape keeps crops already
+saved with it.
+
 ## Replace a local image
 
 **Replace image** uploads new bytes behind an existing Media Library item. Use it when every place
@@ -338,6 +375,31 @@ if (!post) return Astro.rewrite("/404");
   <Image image={post.data.featured_image} width={1200} height={675} priority />
 )}
 ```
+
+When the value has a per-use crop, `Image` shows only the cropped part: it wraps the image in a
+`<span class="emdash-image-crop">` with the crop's aspect ratio, and the `class` you pass goes on
+that span, so layout styles size the crop. Values without a crop render exactly as before.
+
+To crop on the image server instead, build the URL with `cloudflareImageUrl()` from `emdash`. It
+returns a Cloudflare image resizing URL (`/cdn-cgi/image/...`) that trims the crop, fills the size you
+ask for around the focus point, and lets Cloudflare pick the format:
+
+```ts
+import { cloudflareImageUrl } from "emdash";
+
+const hero = post.data.featured_image;
+const src = cloudflareImageUrl(hero.src ?? "", {
+	width: 1200,
+	height: 675,
+	crop: hero.crop,
+	focalX: hero.focalX,
+	focalY: hero.focalY,
+	sourceWidth: hero.width,
+	sourceHeight: hero.height,
+});
+```
+
+The zone serving the image must have image resizing enabled.
 
 Use `priority` only for the main image visible at the top of the page. It requests eager loading and
 gives the browser a high fetch-priority hint. Other images should retain the component's lazy-loading

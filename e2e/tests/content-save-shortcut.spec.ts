@@ -8,6 +8,7 @@ test("Ctrl+S saves focused Portable Text and prevents the browser save dialog", 
 	await admin.dismissOnboardingModal();
 	await admin.goToEditContent("posts", serverInfo.contentIds.posts[2]!);
 	await admin.waitForLoading();
+	await admin.waitForEntryEditable();
 
 	const editor = admin.page.locator('#field-body [contenteditable="true"]');
 	await expect(editor).toBeVisible();
@@ -31,5 +32,6 @@ test("Ctrl+S saves focused Portable Text and prevents the browser save dialog", 
 	await expect(admin.page.getByRole("status").filter({ hasText: "Saved" })).toHaveText("Saved");
 
 	await admin.page.reload();
+	await admin.waitForEntryEditable();
 	await expect(editor).toHaveText("Shortcut reproduction edit");
 });

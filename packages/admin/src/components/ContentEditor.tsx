@@ -45,12 +45,14 @@ import type {
 	TranslationSummary,
 } from "../lib/api";
 import {
+	fetchContent,
 	fetchReferenceChildren,
 	fetchReferenceParents,
 	getPreviewUrl,
 	getDraftStatus,
 } from "../lib/api";
 import { WEBHOOK_PLUGIN_ID } from "../lib/api/publish-webhook.js";
+import { isStoredBlockValue, moveBlockByKey } from "../lib/block-field-state.js";
 import {
 	blockIssueElementId,
 	type BlockValueIssue,
@@ -78,8 +80,9 @@ import { fromDatetimeLocalInputValue, toDatetimeLocalInputValue } from "../lib/d
 import { getEntryTitle } from "../lib/entryTitle.js";
 import { getFieldLabel } from "../lib/field-label.js";
 import { useStableCallback } from "../lib/hooks.js";
-import { readJsonShape, type JsonShape } from "../lib/json-shape.js";
+import { inferJsonShape, readJsonShape, type JsonShape } from "../lib/json-shape.js";
 import { formatFileSize, getFileIcon, localMediaFileUrl } from "../lib/media-utils";
+import { hasAdminPermission } from "../lib/permissions.js";
 import { usePluginAdmins, type PluginAdmins } from "../lib/plugin-context.js";
 import {
 	resolveSandboxedEditorActions,
@@ -108,6 +111,7 @@ import { BlockKitFieldWidget } from "./BlockKitFieldWidget.js";
 import {
 	blockKeyOf,
 	type BlockReveal,
+	type BlockSelection,
 	BlocksField,
 	type FieldChrome,
 	issuesInViewOrder,
@@ -122,7 +126,14 @@ import {
 } from "./ContentSettingsPanel.js";
 import { focusDocumentStart } from "./editor/BlockCommands.js";
 import { EditorDraftPatchPreview } from "./EditorDraftPatchPreview.js";
-import { EditorPreviewPane, PreviewPaneToggle, usePreviewPane } from "./EditorPreviewPane.js";
+import {
+	EditorPreviewPane,
+	type PreviewMessage,
+	type PreviewBridgeProps,
+	type PreviewEntryTarget,
+	PreviewPaneToggle,
+	usePreviewPane,
+} from "./EditorPreviewPane.js";
 import { ImageFieldRenderer, type ImageFieldValue } from "./ImageFieldRenderer.js";
 import { JsonShapeField } from "./JsonShapeField.js";
 import { NonListFieldValue, isNonListValue } from "./NonListFieldValue.js";
@@ -467,6 +478,12 @@ function resolveEditorBylines(item?: ContentItem | null): {
 
 import type { ContentSeoInput } from "../lib/api";
 import { findUnsupportedPortableTextMarks } from "../lib/portable-text-marks.js";
+import {
+	fieldPathOf,
+	matchUrlPattern,
+	previewTextValues,
+	reorderBlocks,
+} from "../lib/preview-bridge.js";
 import { openBlankPreviewWindow, openPreviewWindow } from "../lib/preview-window.js";
 import { FieldCommentsButton, fieldThreadsByName } from "./editorial/FieldCommentsButton.js";
 import { MarginComments } from "./editorial/MarginComments.js";
@@ -478,7 +495,9 @@ import {
 	type BlockSidebarPanel,
 	type PortableTextEditorProps,
 } from "./PortableTextEditor";
+import { EntryReleaseBar, useEntryRelease } from "./releases/EntryReleaseBar.js";
 import { EntryReviewBar, reviewBlocksPublishing, useEntryReview } from "./review/EntryReviewBar.js";
+import { EntryTasksButton } from "./tasks/EntryTasksButton.js";
 
 export interface FieldDescriptor {
 	id?: string;
@@ -653,6 +672,7 @@ function buildReferencesPayload(
  * commenting needs: someone who can't edit the entry may still comment on it.
  */
 const EDITORIAL_COMMENT_MIN_ROLE = 20;
+const ROLE_ADMIN = 50;
 /** Narrower than this, the comments margin and the settings panel leave too little room to write. */
 const MARGIN_AND_SETTINGS_QUERY = "(min-width: 1680px)";
 
@@ -681,6 +701,10 @@ export interface CurrentUserInfo {
 export interface ContentEditorProps {
 	focusField?: string;
 	onFieldFocused?: () => void;
+	/** Focuses a field by its `?field=` link path, as a click in the preview asks. */
+	onRequestFieldFocus?: (field: string) => void;
+	/** Opens another entry's editor, as the preview offers for a link or another entry's part. */
+	onOpenEntry?: (target: PreviewEntryTarget) => void;
 	/** A saved version to open read-only, compared with the current version, once the entry loads. */
 	openRevisionId?: string;
 	onRevisionOpened?: () => void;
@@ -972,6 +996,8 @@ export function ContentEditor({
 	sendReferencesRef,
 	focusField,
 	onFieldFocused,
+	onRequestFieldFocus,
+	onOpenEntry,
 	openRevisionId,
 	onRevisionOpened,
 }: ContentEditorProps) {
@@ -1234,6 +1260,7 @@ export function ContentEditor({
 	// default content settings sections.
 	const [blockSidebarPanel, setBlockSidebarPanel] = React.useState<BlockSidebarPanel | null>(null);
 	const canComment = !isNew && !!item && (currentUser?.role ?? 0) >= EDITORIAL_COMMENT_MIN_ROLE;
+	const canEditJson = (currentUser?.role ?? 0) >= ROLE_ADMIN;
 	const [commentsOpen, setCommentsOpen] = React.useState(Boolean(initialThreadId));
 	const threadLink = initialThreadId ? `${editorIdentity}:${initialThreadId}` : null;
 	const [shownThreadLink, setShownThreadLink] = React.useState(threadLink);
@@ -2768,6 +2795,26 @@ export function ContentEditor({
 		[slugTouched, markDirty, titleField, room],
 	);
 
+	const [blockSelection, setBlockSelection] = React.useState<BlockSelection>({ key: "", token: 0 });
+	const handlePreviewMessage = React.useCallback(
+		(message: PreviewMessage) => {
+			if (message.type === "emdash:preview:select-section") {
+				setBlockSelection((current) => ({ key: message.key, token: current.token + 1 }));
+				return;
+			}
+			if (readOnly) return;
+			const data = readBlockData();
+			for (const [name, field] of Object.entries(fields)) {
+				if (field.kind !== "blocks") continue;
+				const blocks = Array.isArray(data[name]) ? data[name].filter(isStoredBlockValue) : [];
+				if (!blocks.some((block) => block._key === message.key)) continue;
+				handleFieldChange(name, moveBlockByKey(blocks, message.key, message.to));
+				return;
+			}
+		},
+		[fields, handleFieldChange, readBlockData, readOnly],
+	);
+
 	const handleSlugChange = React.useCallback(
 		(value: string) => {
 			if (room) {
@@ -2917,7 +2964,8 @@ export function ContentEditor({
 		[collection, isNew, item?.id, entryLocale],
 	);
 	const { data: review } = useEntryReview(reviewEntry, item?._rev);
-	const reviewBlocksPublish = reviewBlocksPublishing(review);
+	const { data: entryRelease } = useEntryRelease(reviewEntry);
+	const reviewBlocksPublish = reviewBlocksPublishing(review) || Boolean(entryRelease);
 
 	// Draft revision status (only meaningful when supportsDrafts is on)
 	const draftStatus = item ? getDraftStatus(item) : "unpublished";
@@ -2944,6 +2992,53 @@ export function ContentEditor({
 		if (!result?.url) throw new Error("No preview URL for this entry");
 		return onSiteOrigin(result.url, siteOrigin);
 	}, [collection, previewEntryId, siteOrigin]);
+
+	const [previewHighlight, setPreviewHighlight] = React.useState<string | null>(null);
+	const previewPaneShown = canShowPreviewPane && previewPane.open;
+	const previewTexts = usePreviewTextValues(fields, room, formData, previewPaneShown);
+	const handlePreviewReorder = useStableCallback((field: string, keys: string[]) => {
+		if (readOnly || isViewing || fields[field]?.kind !== "blocks") return;
+		const current = room ? room.fields.get(field) : formDataRef.current[field];
+		const next = reorderBlocks(current, keys);
+		if (next) handleFieldChange(field, next);
+	});
+	const resolvePreviewPath = useStableCallback(
+		async (path: string): Promise<PreviewEntryTarget | null> => {
+			for (const [name, config] of Object.entries(manifest?.collections ?? {})) {
+				const entrySlug = config.urlPattern ? matchUrlPattern(config.urlPattern, path) : null;
+				if (!entrySlug) continue;
+				// oxlint-disable-next-line no-await-in-loop -- the first collection that has the entry wins
+				const found = await fetchContent(name, entrySlug, {
+					locale: item?.locale ?? entryLocale ?? undefined,
+				}).catch(() => null);
+				if (!found) continue;
+				const titleKey = config.titleField ?? "title";
+				const title = found.data?.[titleKey];
+				return {
+					collection: name,
+					id: found.id,
+					label: typeof title === "string" && title ? title : undefined,
+				};
+			}
+			return null;
+		},
+	);
+	const handlePreviewSelect = useStableCallback((field: string) => onRequestFieldFocus?.(field));
+	const handlePreviewOpenEntry = useStableCallback((target: PreviewEntryTarget) =>
+		onOpenEntry?.(target),
+	);
+	const previewBridge: PreviewBridgeProps | undefined =
+		previewEntryId && onRequestFieldFocus
+			? {
+					entry: { collection, id: previewEntryId },
+					textValues: previewTexts,
+					highlightField: previewHighlight,
+					onSelectField: handlePreviewSelect,
+					onReorder: handlePreviewReorder,
+					resolvePath: resolvePreviewPath,
+					onOpenEntry: handlePreviewOpenEntry,
+				}
+			: undefined;
 
 	// Scheduling — keyed off scheduledAt rather than status, since published
 	// posts can now have a pending schedule without changing status.
@@ -3154,9 +3249,29 @@ export function ContentEditor({
 							)}
 						</Button>
 					)}
+					{canComment && item && (
+						<EntryTasksButton
+							entry={{
+								collection,
+								id: item.id,
+								locale: item.locale ?? null,
+								title: tabEntryTitle,
+							}}
+							canCreate={hasAdminPermission(currentUser, "tasks:create")}
+						/>
+					)}
 					{settingsPanel.toggle && <SettingsPanelToggle {...settingsPanel.toggle} />}
 				</div>
 			</div>
+			{reviewEntry ? (
+				<EntryReleaseBar
+					entry={reviewEntry}
+					release={entryRelease}
+					hasPendingChanges={!isLive || hasPendingChanges}
+					scheduled={Boolean(item?.scheduledAt)}
+					disabled={readOnly || isViewing}
+				/>
+			) : null}
 			{reviewEntry && review ? (
 				<EntryReviewBar
 					entry={reviewEntry}
@@ -3225,7 +3340,12 @@ export function ContentEditor({
 				<div className="flex min-h-0 flex-1">
 					{/* The scrollbar is drawn over the canvas rather than beside it, so the page
 					    keeps its width, centered, whether or not it scrolls. */}
-					<ScrollArea.Root className="relative min-w-0 flex-1">
+					<ScrollArea.Root
+						className={cn(
+							"relative min-w-0 flex-1",
+							canShowPreviewPane && previewPane.open && "min-w-80",
+						)}
+					>
 						<ScrollArea.Viewport
 							ref={canvasRef}
 							data-emdash-editor-canvas=""
@@ -3299,6 +3419,11 @@ export function ContentEditor({
 											)}
 											<div
 												ref={fieldsRef}
+												onFocus={
+													previewPaneShown
+														? (event) => setPreviewHighlight(fieldPathOf(event.target))
+														: undefined
+												}
 												className="space-y-6 [&_input]:text-base [&_input]:font-normal [&_textarea]:text-base [&_textarea]:font-normal [&_[role=combobox]]:text-base"
 												style={
 													fieldsLoading && roomFieldsHeightRef.current !== null
@@ -3348,6 +3473,8 @@ export function ContentEditor({
 														blockReveal: field.kind === "blocks" ? blockReveal : undefined,
 														focusField: field.kind === "blocks" ? focusField : undefined,
 														onFieldFocused: field.kind === "blocks" ? onFieldFocused : undefined,
+														canEditJson: field.kind === "json" && canEditJson,
+														selectBlock: field.kind === "blocks" ? blockSelection : undefined,
 														referenceState,
 														onReferenceChange: handleReferenceCurrentChange,
 														onLoadMoreReferences: handleLoadMoreReferences,
@@ -3483,7 +3610,9 @@ export function ContentEditor({
 							resolveUrl={resolvePanePreviewUrl}
 							version={roomSaveState?.rev ?? lastSavedData}
 							onClose={previewPane.close}
-							className="w-[45%] max-w-[56rem] min-w-80 shrink-0"
+							onMessage={handlePreviewMessage}
+							bridge={previewBridge}
+							className="w-[45%] max-w-[56rem] min-w-72 shrink"
 						/>
 					)}
 
@@ -4000,6 +4129,10 @@ interface FieldRendererProps {
 	blockReveal?: BlockReveal;
 	focusField?: string;
 	onFieldFocused?: () => void;
+	/** A json field offers its stored JSON under Advanced. For admins. */
+	canEditJson?: boolean;
+	/** For a blocks field: the section last clicked in the preview, which it opens. */
+	selectBlock?: BlockSelection;
 }
 
 function quietControlProps(chrome: FieldChrome, required: boolean | undefined) {
@@ -4128,6 +4261,8 @@ function FieldRenderer({
 	blockReveal,
 	focusField,
 	onFieldFocused,
+	canEditJson,
+	selectBlock,
 }: FieldRendererProps) {
 	const { t } = useLingui();
 	const pluginAdmins = usePluginAdmins();
@@ -4580,6 +4715,13 @@ function FieldRenderer({
 					blockVersion={field.blockVersion}
 					variant={name === "featured_image" ? "featured" : "default"}
 					darkVariant={!Array.isArray(field.options) && field.options?.darkVariant === true}
+					cropPresetIds={
+						!Array.isArray(field.options) && Array.isArray(field.options?.cropPresets)
+							? field.options.cropPresets.filter(
+									(presetId): presetId is string => typeof presetId === "string",
+								)
+							: undefined
+					}
 					labelledBy={chrome?.labelledBy}
 					describedBy={chrome?.describedBy}
 					invalid={chrome?.emptyIssue}
@@ -4718,6 +4860,7 @@ function FieldRenderer({
 					reveal={blockReveal}
 					focusField={focusField}
 					onFieldFocused={onFieldFocused}
+					selectBlock={selectBlock}
 					renderField={({
 						name: nestedName,
 						field: nestedField,
@@ -4744,33 +4887,19 @@ function FieldRenderer({
 			);
 		}
 
-		case "json": {
-			const shape = readJsonShape(field.validation?.shape);
-			if (shape) {
-				return (
-					<StructuredJsonField
-						id={id}
-						label={label}
-						shape={shape}
-						value={value}
-						onChange={handleChange}
-						required={field.required}
-						readOnly={readOnly}
-					/>
-				);
-			}
-			const jsonString =
-				typeof value === "string" ? value : value != null ? JSON.stringify(value, null, 2) : "";
+		case "json":
 			return (
-				<JsonFieldEditor
-					label={label}
+				<JsonFormField
 					id={id}
-					value={jsonString}
+					label={label}
+					shape={readJsonShape(field.validation?.shape)}
+					value={value}
 					onChange={handleChange}
 					required={field.required}
+					readOnly={readOnly}
+					canEditJson={canEditJson}
 				/>
 			);
-		}
 
 		case "url":
 			return (
@@ -5344,9 +5473,10 @@ function UrlFieldEditor({
 }
 
 /**
- * JSON field editor with syntax validation
+ * A json field as a form: from its shape, or, with none, from the value it holds.
+ * Only an admin can edit the stored JSON, under Advanced.
  */
-function StructuredJsonField({
+function JsonFormField({
 	id,
 	label,
 	shape,
@@ -5354,41 +5484,104 @@ function StructuredJsonField({
 	onChange,
 	required,
 	readOnly,
+	canEditJson = false,
 }: {
 	id: string;
 	label: string;
-	shape: JsonShape;
+	shape: JsonShape | null;
 	value: unknown;
 	onChange: (value: unknown) => void;
 	required?: boolean;
 	readOnly?: boolean;
+	canEditJson?: boolean;
 }) {
 	const { t } = useLingui();
+	const [advancedOpen, setAdvancedOpen] = React.useState(false);
 	const [raw, setRaw] = React.useState(false);
+	// Inferred once, so a text that grows past a line doesn't swap its input while it's typed in.
+	const [inferred] = React.useState(() => (value == null ? null : inferJsonShape(value)));
+	const advancedId = `${id}-advanced`;
+	const showRaw = canEditJson && raw;
+	const formShape = shape ?? inferred;
+
 	return (
-		<div className="grid gap-2">
-			<div className="flex justify-end">
-				<Button variant="ghost" size="sm" onClick={() => setRaw((current) => !current)}>
-					{raw ? t`Edit as form` : t`Edit as JSON`}
-				</Button>
-			</div>
-			{raw ? (
+		<div className="grid min-w-0 gap-2">
+			{showRaw ? (
 				<JsonFieldEditor
 					label={label}
 					id={id}
-					value={value != null ? JSON.stringify(value, null, 2) : ""}
+					value={
+						typeof value === "string" && !shape
+							? value
+							: value != null
+								? JSON.stringify(value, null, 2)
+								: ""
+					}
 					onChange={onChange}
 					required={required}
 				/>
+			) : formShape ? (
+				<>
+					{!shape && (
+						<p className="text-xs leading-4 text-kumo-subtle">
+							{t`No structure is defined for this field, so its form follows what it holds.`}
+						</p>
+					)}
+					<JsonShapeField
+						id={id}
+						label={label}
+						shape={formShape}
+						value={value}
+						onChange={onChange}
+						readOnly={readOnly}
+					/>
+				</>
 			) : (
-				<JsonShapeField
-					id={id}
-					label={label}
-					shape={shape}
-					value={value}
-					onChange={onChange}
-					readOnly={readOnly}
-				/>
+				<div id={id} role="group" aria-label={label} className="grid min-w-0 gap-1">
+					<Label>{label}</Label>
+					<p className="text-sm text-kumo-subtle">
+						{t`This field has no structure yet, so there is nothing to fill in. An admin can give it one.`}
+					</p>
+				</div>
+			)}
+			{canEditJson && (
+				<div className="grid min-w-0 justify-items-start gap-2">
+					<Button
+						type="button"
+						variant="ghost"
+						size="sm"
+						aria-expanded={advancedOpen}
+						aria-controls={advancedId}
+						onClick={() => setAdvancedOpen((current) => !current)}
+						icon={
+							<CaretDown
+								aria-hidden="true"
+								className={cn(
+									"transition-transform duration-150 motion-reduce:transition-none",
+									!advancedOpen && "-rotate-90 rtl:rotate-90",
+								)}
+							/>
+						}
+					>
+						{t`Advanced`}
+					</Button>
+					{advancedOpen && (
+						<div
+							id={advancedId}
+							className="grid w-full min-w-0 gap-1 rounded-lg border border-kumo-line p-3"
+						>
+							<Switch
+								checked={raw}
+								disabled={readOnly}
+								onCheckedChange={setRaw}
+								label={<span className="text-base">{t`Edit as JSON`}</span>}
+							/>
+							<p className="text-xs leading-4 text-kumo-subtle">
+								{t`For admins: edit the stored value directly, including keys the form doesn’t show. Editors only see the form.`}
+							</p>
+						</div>
+					)}
+				</div>
 			)}
 		</div>
 	);
@@ -5719,4 +5912,40 @@ function FileFieldRenderer({
 			)}
 		</div>
 	);
+}
+
+/**
+ * The form's text values by field path, for live text in the preview. In a room they follow
+ * every client's edits.
+ */
+function usePreviewTextValues(
+	fields: Record<string, FieldDescriptor>,
+	room:
+		| {
+				fields: {
+					subscribe(field: string, listener: () => void): () => void;
+					read(fields: readonly string[]): Record<string, unknown>;
+				};
+		  }
+		| null
+		| undefined,
+	formData: Record<string, unknown>,
+	enabled: boolean,
+): Record<string, string> {
+	const [roomChanges, setRoomChanges] = React.useState(0);
+	React.useEffect(() => {
+		if (!enabled || !room) return;
+		const bump = () => setRoomChanges((count) => count + 1);
+		const unsubscribes = Object.keys(fields).map((name) => room.fields.subscribe(name, bump));
+		return () => {
+			for (const unsubscribe of unsubscribes) unsubscribe();
+		};
+	}, [enabled, room, fields]);
+	return React.useMemo(() => {
+		if (!enabled) return {};
+		const values = room ? room.fields.read(Object.keys(fields)) : formData;
+		return previewTextValues(fields, values);
+		// roomChanges re-reads the room after each change.
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [enabled, room, fields, formData, roomChanges]);
 }

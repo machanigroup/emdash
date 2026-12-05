@@ -140,6 +140,7 @@ export const GET: APIRoute = async ({ locals }) => {
 			? {
 					siteId: managedSite ? siteId : null,
 					orgId: managedSite ? (requestContext?.siteOrgId ?? null) : null,
+					groupLibrary: Boolean(emdash?.config.multiSite?.groupLibrary?.storage),
 				}
 			: undefined;
 

@@ -146,6 +146,14 @@ export function buildNavItems(
 			minRole: ROLE_CONTRIBUTOR,
 			keywords: ["schedule", "scheduled", "publishing", "agenda"],
 		},
+		{
+			id: "releases",
+			title: msg`Releases`,
+			to: "/releases",
+			icon: ADMIN_NAV_ICONS.releases,
+			minRole: ROLE_CONTRIBUTOR,
+			keywords: ["release", "campaign", "launch", "bundle", "publish together"],
+		},
 	];
 
 	// Add collection links

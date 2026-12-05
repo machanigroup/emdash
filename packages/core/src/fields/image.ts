@@ -15,6 +15,9 @@ const mediaSchema = z.object({
 	dominantColor: z.string().optional(),
 	focalX: z.number().optional(),
 	focalY: z.number().optional(),
+	crop: z
+		.object({ top: z.number(), left: z.number(), bottom: z.number(), right: z.number() })
+		.optional(),
 	provider: z.string().optional(),
 	previewUrl: z.string().optional(),
 	meta: z.record(z.string(), z.unknown()).optional(),

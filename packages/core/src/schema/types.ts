@@ -243,6 +243,7 @@ export interface FieldWidgetOptions {
 	rows?: number; // For textarea
 	showPreview?: boolean; // For image/file
 	darkVariant?: boolean; // For image: offer a second slot for a dark-color-scheme counterpart
+	cropPresets?: string[]; // For image: crop shapes (preset ids) the crop dialog offers; all when unset
 	collection?: string; // For reference - which collection to reference
 	allowMultiple?: boolean; // For reference
 	[key: string]: unknown;

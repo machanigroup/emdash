@@ -4,7 +4,7 @@
  * Provides a clean API for interacting with the EmDash admin UI.
  */
 
-import { type Page, expect } from "@playwright/test";
+import { type Locator, type Page, expect } from "@playwright/test";
 
 // Regex patterns
 const ADMIN_URL_PATTERN = /\/_emdash\/admin/;
@@ -194,6 +194,26 @@ export class AdminPage {
 	}
 
 	/**
+	 * Opens the dashboard page (Main or More) that holds `card`. Cards that don't fit the screen at
+	 * their minimum height move to a More tab, so a card can't be assumed to be on the first page.
+	 * Pages change while the dashboard's queries load, so this retries until the card shows.
+	 */
+	async showDashboardCard(card: Locator, timeout = 15_000): Promise<void> {
+		const target = card.first();
+		const tabs = this.page.getByTestId("dashboard-pages").getByRole("tab");
+		await expect(this.page.getByTestId("dashboard-grid")).toBeVisible();
+		await expect(async () => {
+			if (await target.isVisible()) return;
+			const count = await tabs.count();
+			for (let index = 0; index < count; index++) {
+				await tabs.nth(index).click();
+				if (await target.isVisible()) return;
+			}
+			throw new Error("The card isn't on any dashboard page yet");
+		}).toPass({ timeout });
+	}
+
+	/**
 	 * Navigate to content list for a collection
 	 */
 	async goToContent(collection: string): Promise<void> {
@@ -215,6 +235,18 @@ export class AdminPage {
 	async goToEditContent(collection: string, id: string): Promise<void> {
 		await this.goto(`/content/${collection}/${id}`);
 		await this.waitForShell();
+	}
+
+	/**
+	 * Wait until the open entry takes edits: its co-editing room is live, or it opened without one.
+	 * While it joins, the editor is read-only, and the room's document replaces the editor's state
+	 * when it arrives, so a selection or a click made before then is lost.
+	 */
+	async waitForEntryEditable(timeout = 60_000): Promise<void> {
+		await this.page.locator('form:has([id^="field-"])').first().waitFor({ timeout });
+		await expect(this.page.getByRole("status").filter({ hasText: "Joining…" })).toHaveCount(0, {
+			timeout,
+		});
 	}
 
 	/**

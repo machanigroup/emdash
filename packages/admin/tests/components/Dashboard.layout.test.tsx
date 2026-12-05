@@ -32,7 +32,8 @@ vi.mock("../../src/lib/api/current-user", async (importOriginal) => ({
 	useCurrentUser: () => ({ data: { role: 50 } }),
 }));
 
-const { Dashboard } = await import("../../src/components/Dashboard");
+const { Dashboard, dashboardPages, MAX_CARDS_PER_COLUMN, placeCards } =
+	await import("../../src/components/Dashboard");
 
 const manifest: AdminManifest = {
 	version: "1.0.0",
@@ -110,7 +111,7 @@ describe("Dashboard layout", () => {
 		expect(overflowing.map((element) => element.outerHTML.slice(0, 80))).toEqual([]);
 	});
 
-	it("places plugin widgets by size, keeping Content above them on narrow screens", async () => {
+	it("spreads widgets over balanced columns, keeping Content above plugin widgets", async () => {
 		mockFetchDashboardStats.mockResolvedValue({
 			collections: [
 				{
@@ -140,25 +141,97 @@ describe("Dashboard layout", () => {
 		};
 		const card = (name: string) =>
 			screen.getByRole("heading", { name }).element().parentElement!.parentElement!;
-		const left = (name: string) => card(name).getBoundingClientRect().left;
 		const top = (name: string) => card(name).getBoundingClientRect().top;
 
 		await page.viewport(1440, 900);
+		// The admin shell gives the dashboard the screen's height.
 		const screen = await render(
-			<PluginAdminProvider
-				pluginAdmins={{ forms: { widgets: { submissions: () => null, status: () => null } } }}
-			>
-				<Dashboard manifest={withWidgets} />
-			</PluginAdminProvider>,
+			<div style={{ height: "100vh" }}>
+				<PluginAdminProvider
+					pluginAdmins={{ forms: { widgets: { submissions: () => null, status: () => null } } }}
+				>
+					<Dashboard manifest={withWidgets} />
+				</PluginAdminProvider>
+			</div>,
 		);
+		await expect
+			.element(screen.getByRole("heading", { name: "Needs attention" }))
+			.toBeInTheDocument();
+
+		const columns = () =>
+			screen.getByTestId("dashboard-grid").element().getAttribute("data-columns");
+		const lefts = () =>
+			new Set(
+				Array.from(
+					screen.getByTestId("dashboard-grid").element().querySelectorAll("h2"),
+					(heading) => Math.round(heading.getBoundingClientRect().left),
+				),
+			).size;
+		await expect.poll(columns).toBe("3");
+		expect(lefts()).toBe(3);
+		// Twelve cards don't fit at their minimum height: the last ones wait on the More page.
+		const grid = () => screen.getByTestId("dashboard-grid").element();
+		expect(Number(grid().getAttribute("data-pages"))).toBeGreaterThan(1);
+		for (const cell of grid().querySelectorAll("[data-dashboard-card]")) {
+			expect(cell.getBoundingClientRect().height).toBeGreaterThanOrEqual(176);
+		}
+		expect(grid().querySelectorAll(":scope > div").length).toBe(3);
+		for (const column of grid().querySelectorAll(":scope > div")) {
+			expect(column.children.length).toBeLessThanOrEqual(MAX_CARDS_PER_COLUMN);
+		}
+		await screen.getByRole("tab", { name: /^More/ }).click();
 		await expect.element(screen.getByRole("heading", { name: "Submissions" })).toBeInTheDocument();
 
-		expect(left("Submissions")).toBeCloseTo(left("Overview"), 0);
-		expect(left("Status")).toBeCloseTo(left("Content"), 0);
-		expect(left("Content")).toBeGreaterThan(left("Overview"));
+		await page.viewport(600, 900);
+		await expect.poll(columns).toBe("2");
+		expect(lefts()).toBe(2);
 
-		await page.viewport(900, 900);
-		await expect.poll(() => left("Content")).toBeCloseTo(left("Overview"), 0);
-		expect(top("Content")).toBeLessThan(top("Submissions"));
+		await page.viewport(400, 900);
+		await expect.poll(columns).toBe("1");
+		expect(lefts()).toBe(1);
+		// One column: the dashboard scrolls as a region, so every card is on one page.
+		expect(grid().getAttribute("data-pages")).toBe("1");
+		await expect.element(screen.getByRole("heading", { name: "Submissions" })).toBeInTheDocument();
+		expect(top("Content")).toBeLessThan(top("Status"));
+		expect(top("Status")).toBeLessThan(top("Submissions"));
+	});
+
+	it("pages cards in priority order so each keeps its minimum height", () => {
+		const cards = Array.from({ length: 12 }, (_, index) => ({ key: String(index), weight: 1 }));
+		const keys = (pages: Array<Array<Array<{ key: string }>>>) =>
+			pages.map((columns) => columns.map((column) => column.map((card) => card.key)));
+		// 11rem cards with 1rem gaps: three fit a 35rem column, never more than three.
+		expect(keys(dashboardPages(cards.slice(0, 9), { columns: 3, heightRem: 35 }))).toEqual([
+			[
+				["0", "3", "6"],
+				["1", "4", "7"],
+				["2", "5", "8"],
+			],
+		]);
+		expect(placeCards(cards, 3, 200).placed).toBe(3 * MAX_CARDS_PER_COLUMN);
+		// Too many: the first page keeps the first cards, and the page tabs take some height.
+		const pages = keys(dashboardPages(cards, { columns: 3, heightRem: 30 }));
+		expect(pages[0]).toEqual([
+			["0", "3"],
+			["1", "4"],
+			["2", "5"],
+		]);
+		expect(
+			pages.map((columns) =>
+				columns
+					.flat()
+					.map(Number)
+					.toSorted((a, b) => a - b),
+			),
+		).toEqual([
+			[0, 1, 2, 3, 4, 5],
+			[6, 7, 8, 9, 10, 11],
+		]);
+		// A taller card counts its own minimum height, and a card never jumps ahead of another.
+		const tall = [{ key: "a", minRem: 17 }, ...cards.slice(0, 5)];
+		const [first] = keys(dashboardPages(tall, { columns: 2, heightRem: 30 }));
+		expect(first).toEqual([["a"], ["0", "1"]]);
+		// Phones: one column, one page that scrolls as a region.
+		expect(dashboardPages(cards, { columns: 1, heightRem: 30 })).toEqual([[cards]]);
 	});
 });

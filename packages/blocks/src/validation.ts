@@ -19,6 +19,7 @@ const BLOCK_TYPES = new Set([
 	"empty",
 	"accordion",
 	"tab",
+	"timeline",
 ]);
 
 const EMPTY_SIZES = new Set(["sm", "base", "lg"]);
@@ -60,6 +61,13 @@ const TREND_VALUES = new Set(["up", "down", "neutral"]);
 const BANNER_VARIANTS = new Set(["default", "alert", "error"]);
 const TRAILING_DOT_PATTERN = /\.$/;
 const PLUGIN_PAGE_PATH_PATTERN = /^\/[a-z0-9][a-z0-9/_-]*$/i;
+const ADMIN_PATH_PATTERN = /^\/[a-z0-9][a-z0-9/_-]*$/i;
+const PLUGIN_ROUTE_PATTERN = /^[a-z0-9][a-z0-9/_.-]*$/i;
+const PAGE_QUERY_KEY_PATTERN = /^[a-z][a-z0-9_]{0,31}$/i;
+const PAGE_QUERY_MAX_KEYS = 20;
+const PAGE_QUERY_MAX_VALUE_LENGTH = 512;
+const COLUMN_WIDTH_PATTERN = /^\d{1,2}(\.\d{1,2})?rem$/;
+const TIMELINE_BADGE_VARIANTS = new Set(["default", "success", "warning", "danger"]);
 const EDITOR_DRAFT_FIELD_PATTERN = /^[a-z][a-z0-9_]{0,62}$/;
 const TEXT_ENCODER = new TextEncoder();
 
@@ -383,6 +391,31 @@ function validateChartResources(
 	}
 }
 
+function validatePageQuery(value: unknown, path: string, errors: ValidationError[]): void {
+	if (!isRecord(value)) {
+		errors.push({ path, message: "Query must be an object of strings" });
+		return;
+	}
+	const entries = Object.entries(value);
+	if (entries.length > PAGE_QUERY_MAX_KEYS) {
+		errors.push({ path, message: `Query must have at most ${PAGE_QUERY_MAX_KEYS} parameters` });
+	}
+	for (const [key, item] of entries) {
+		if (!PAGE_QUERY_KEY_PATTERN.test(key)) {
+			errors.push({
+				path: `${path}.${key}`,
+				message: "Query parameter names start with a letter and use letters, digits and _",
+			});
+		}
+		if (typeof item !== "string" || item.length > PAGE_QUERY_MAX_VALUE_LENGTH) {
+			errors.push({
+				path: `${path}.${key}`,
+				message: `Query values must be strings of at most ${PAGE_QUERY_MAX_VALUE_LENGTH} characters`,
+			});
+		}
+	}
+}
+
 function validateLinkTarget(
 	value: unknown,
 	path: string,
@@ -434,9 +467,20 @@ function validateLinkTarget(
 					message: `Plugin page '${pagePath}' is not declared by this plugin`,
 				});
 			}
+			if (value.query !== undefined) validatePageQuery(value.query, `${path}.query`, errors);
 			break;
 		}
 		case "plugin-settings":
+			break;
+		case "admin":
+			if (
+				typeof value.path !== "string" ||
+				!ADMIN_PATH_PATTERN.test(value.path) ||
+				value.path.includes("//")
+			) {
+				errors.push({ path: `${path}.path`, message: "Admin path must be a safe absolute path" });
+			}
+			if (value.query !== undefined) validatePageQuery(value.query, `${path}.query`, errors);
 			break;
 		case "external": {
 			if (typeof value.url !== "string") {
@@ -1326,6 +1370,23 @@ function validateBlock(
 							message: `Field 'format' must be one of: ${[...COLUMN_FORMATS].join(", ")}`,
 						});
 					}
+					for (const key of ["hideable", "hidden_by_default"]) {
+						if (col[key] !== undefined && typeof col[key] !== "boolean") {
+							errors.push({
+								path: `${path}.columns[${i}].${key}`,
+								message: `Field '${key}' must be a boolean`,
+							});
+						}
+					}
+					if (
+						col.width !== undefined &&
+						(typeof col.width !== "string" || !COLUMN_WIDTH_PATTERN.test(col.width))
+					) {
+						errors.push({
+							path: `${path}.columns[${i}].width`,
+							message: "Field 'width' must be a width in rem, such as \"8rem\"",
+						});
+					}
 					if (col.sortable !== undefined && typeof col.sortable !== "boolean") {
 						errors.push({
 							path: `${path}.columns[${i}].sortable`,
@@ -1392,6 +1453,44 @@ function validateBlock(
 					path: `${path}.empty_text`,
 					message: "Field 'empty_text' must be a string if provided",
 				});
+			}
+			for (const key of ["label", "row_action_id", "row_key", "selected_row"]) {
+				if (value[key] !== undefined && typeof value[key] !== "string") {
+					errors.push({
+						path: `${path}.${key}`,
+						message: `Field '${key}' must be a string if provided`,
+					});
+				}
+			}
+			if (value.pagination !== undefined)
+				validateTablePagination(value.pagination, `${path}.pagination`, errors);
+			if (value.filters !== undefined) {
+				if (!isRecord(value.filters) || value.filters.type !== "form") {
+					errors.push({ path: `${path}.filters`, message: "Field 'filters' must be a form block" });
+				} else {
+					validateBlock(value.filters, `${path}.filters`, errors, policy);
+				}
+			}
+			if (value.actions !== undefined) {
+				if (!Array.isArray(value.actions)) {
+					errors.push({ path: `${path}.actions`, message: "Field 'actions' must be an array" });
+				} else {
+					for (let i = 0; i < value.actions.length; i++) {
+						const element = value.actions[i] as unknown;
+						if (
+							!isRecord(element) ||
+							typeof element.type !== "string" ||
+							!TABLE_CELL_ELEMENT_TYPES.has(element.type)
+						) {
+							errors.push({
+								path: `${path}.actions[${i}]`,
+								message: `Table actions must be one of: ${[...TABLE_CELL_ELEMENT_TYPES].join(", ")}`,
+							});
+							continue;
+						}
+						validateElement(element, `${path}.actions[${i}]`, errors, policy);
+					}
+				}
 			}
 			break;
 		}
@@ -1484,6 +1583,12 @@ function validateBlock(
 						message: "Required field 'action_id' must be a string",
 					});
 				}
+			}
+			if (value.layout !== undefined && value.layout !== "stack" && value.layout !== "inline") {
+				errors.push({
+					path: `${path}.layout`,
+					message: 'Field \'layout\' must be "stack" or "inline"',
+				});
 			}
 			break;
 		}
@@ -1740,6 +1845,172 @@ function validateBlock(
 			}
 			break;
 		}
+		case "timeline":
+			validateTimeline(value, path, errors, policy);
+			break;
+	}
+}
+
+function isPageSize(size: unknown): boolean {
+	return typeof size === "number" && Number.isInteger(size) && size >= 1 && size <= 100;
+}
+
+function validateTablePagination(value: unknown, path: string, errors: ValidationError[]): void {
+	if (!isRecord(value)) {
+		errors.push({ path, message: "Pagination must be an object" });
+		return;
+	}
+	if (!isPageSize(value.page_size)) {
+		errors.push({
+			path: `${path}.page_size`,
+			message: "Page size must be a whole number from 1 to 100",
+		});
+	}
+	if (
+		value.page_sizes !== undefined &&
+		(!Array.isArray(value.page_sizes) ||
+			value.page_sizes.length === 0 ||
+			value.page_sizes.length > 10 ||
+			!value.page_sizes.every(isPageSize))
+	) {
+		errors.push({
+			path: `${path}.page_sizes`,
+			message: "Page sizes must be up to 10 whole numbers from 1 to 100",
+		});
+	}
+	for (const key of ["first", "previous", "next", "last", "summary"]) {
+		if (value[key] !== undefined && typeof value[key] !== "string") {
+			errors.push({
+				path: `${path}.${key}`,
+				message: `Field '${key}' must be a string if provided`,
+			});
+		}
+	}
+}
+
+function validateTimeline(
+	value: Record<string, unknown>,
+	path: string,
+	errors: ValidationError[],
+	policy?: BlockValidationPolicy,
+): void {
+	for (const key of ["page_action_id", "next_cursor", "more_label", "empty_text"]) {
+		if (value[key] !== undefined && typeof value[key] !== "string") {
+			errors.push({
+				path: `${path}.${key}`,
+				message: `Field '${key}' must be a string if provided`,
+			});
+		}
+	}
+	if (value.next_cursor !== undefined && value.page_action_id === undefined) {
+		errors.push({
+			path: `${path}.page_action_id`,
+			message: "Field 'page_action_id' is required with 'next_cursor'",
+		});
+	}
+	if (!Array.isArray(value.items)) {
+		errors.push({ path: `${path}.items`, message: "Required field 'items' must be an array" });
+		return;
+	}
+	for (let i = 0; i < value.items.length; i++) {
+		const item = value.items[i] as unknown;
+		const itemPath = `${path}.items[${i}]`;
+		if (!isRecord(item)) {
+			errors.push({ path: itemPath, message: "Timeline item must be an object" });
+			continue;
+		}
+		for (const key of ["id", "timestamp", "text"]) {
+			if (typeof item[key] !== "string") {
+				errors.push({
+					path: `${itemPath}.${key}`,
+					message: `Required field '${key}' must be a string`,
+				});
+			}
+		}
+		if (typeof item.timestamp === "string" && Number.isNaN(Date.parse(item.timestamp))) {
+			errors.push({ path: `${itemPath}.timestamp`, message: "Timestamp must be an ISO 8601 date" });
+		}
+		for (const key of ["context", "changes_label"]) {
+			if (item[key] !== undefined && typeof item[key] !== "string") {
+				errors.push({
+					path: `${itemPath}.${key}`,
+					message: `Field '${key}' must be a string if provided`,
+				});
+			}
+		}
+		if (item.actor !== undefined) {
+			const actor = item.actor;
+			if (!isRecord(actor) || typeof actor.name !== "string") {
+				errors.push({ path: `${itemPath}.actor`, message: "Actor must have a name" });
+			} else if (actor.avatar_url !== undefined) {
+				if (typeof actor.avatar_url !== "string") {
+					errors.push({
+						path: `${itemPath}.actor.avatar_url`,
+						message: "Avatar URL must be a string",
+					});
+				} else if (policy) {
+					validateImageUrl(actor.avatar_url, `${itemPath}.actor.avatar_url`, errors, policy);
+				}
+			}
+		}
+		if (item.badge !== undefined) {
+			const badge = item.badge;
+			if (!isRecord(badge) || typeof badge.label !== "string") {
+				errors.push({ path: `${itemPath}.badge`, message: "Badge must have a label" });
+			} else if (
+				badge.variant !== undefined &&
+				(typeof badge.variant !== "string" || !TIMELINE_BADGE_VARIANTS.has(badge.variant))
+			) {
+				errors.push({
+					path: `${itemPath}.badge.variant`,
+					message: `Badge variant must be one of: ${[...TIMELINE_BADGE_VARIANTS].join(", ")}`,
+				});
+			}
+		}
+		if (item.changes !== undefined) {
+			if (!Array.isArray(item.changes)) {
+				errors.push({ path: `${itemPath}.changes`, message: "Field 'changes' must be an array" });
+			} else {
+				for (let j = 0; j < item.changes.length; j++) {
+					const change = item.changes[j] as unknown;
+					const changePath = `${itemPath}.changes[${j}]`;
+					if (!isRecord(change) || typeof change.label !== "string") {
+						errors.push({ path: changePath, message: "Change must have a label" });
+						continue;
+					}
+					for (const key of ["before", "after"]) {
+						if (change[key] !== undefined && typeof change[key] !== "string") {
+							errors.push({
+								path: `${changePath}.${key}`,
+								message: `Field '${key}' must be a string if provided`,
+							});
+						}
+					}
+				}
+			}
+		}
+		if (item.actions !== undefined) {
+			if (!Array.isArray(item.actions)) {
+				errors.push({ path: `${itemPath}.actions`, message: "Field 'actions' must be an array" });
+			} else {
+				for (let j = 0; j < item.actions.length; j++) {
+					const action = item.actions[j] as unknown;
+					const actionPath = `${itemPath}.actions[${j}]`;
+					if (
+						!isRecord(action) ||
+						typeof action.type !== "string" ||
+						!TABLE_CELL_ELEMENT_TYPES.has(action.type)
+					) {
+						errors.push({
+							path: actionPath,
+							message: `Timeline actions must be one of: ${[...TABLE_CELL_ELEMENT_TYPES].join(", ")}`,
+						});
+						continue;
+					}
+					validateElement(action, actionPath, errors, policy);
+				}
+			}
+		}
 	}
 }
 
@@ -1777,7 +2048,16 @@ export function validateBlockResponse(
 	const result = validateBlocks(response.blocks, policy);
 	const errors: ValidationError[] = new ValidationErrors();
 	errors.push(...result.errors);
-	const allowedKeys = new Set(["blocks", "toast", "refresh", "navigate", "patch"]);
+	const allowedKeys = new Set([
+		"blocks",
+		"toast",
+		"refresh",
+		"navigate",
+		"patch",
+		"query",
+		"download",
+		"panel",
+	]);
 	for (const key of Object.keys(response)) {
 		if (!allowedKeys.has(key)) {
 			errors.push({ path: `response.${key}`, message: `Unknown panel response field '${key}'` });
@@ -1785,6 +2065,41 @@ export function validateBlockResponse(
 	}
 	if (response.toast !== undefined) {
 		validateToast(response.toast, "toast", errors);
+	}
+	if (response.query !== undefined) validatePageQuery(response.query, "query", errors);
+	if (response.panel !== undefined) {
+		const panel = response.panel;
+		if (
+			!isRecord(panel) ||
+			typeof panel.title !== "string" ||
+			typeof panel.close_action_id !== "string" ||
+			!Array.isArray(panel.blocks)
+		) {
+			errors.push({
+				path: "panel",
+				message: "Panel must have a title, blocks and a close_action_id",
+			});
+		} else {
+			for (let i = 0; i < panel.blocks.length; i++) {
+				validateBlock(panel.blocks[i], `panel.blocks[${i}]`, errors, policy);
+			}
+		}
+	}
+	if (response.download !== undefined) {
+		const download = response.download;
+		if (
+			!isRecord(download) ||
+			typeof download.route !== "string" ||
+			!PLUGIN_ROUTE_PATTERN.test(download.route) ||
+			download.route.includes("..")
+		) {
+			errors.push({
+				path: "download.route",
+				message: "Download route must be a plugin route name",
+			});
+		} else if (download.query !== undefined) {
+			validatePageQuery(download.query, "download.query", errors);
+		}
 	}
 	validateEditorTerminalEffects(response, policy, errors);
 

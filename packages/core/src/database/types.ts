@@ -100,6 +100,16 @@ export interface MediaTable {
 	folder_id: Generated<string | null>;
 }
 
+/** A named shape editors can crop an image to for one use, such as 16:9. */
+export interface ImageCropPresetTable {
+	id: string;
+	label: string;
+	ratio_width: number;
+	ratio_height: number;
+	sort_order: Generated<number>;
+	created_at: Generated<string>;
+}
+
 export interface MediaFolderTable {
 	id: string;
 	name: string;
@@ -789,6 +799,7 @@ export interface Database {
 	_emdash_taxonomy_def_groups: TaxonomyDefGroupTable;
 	media: MediaTable;
 	media_folders: MediaFolderTable;
+	_emdash_image_crop_presets: ImageCropPresetTable;
 	_emdash_media_upload_attempts: MediaUploadAttemptTable;
 	_emdash_media_usage_sources: MediaUsageSourceTable;
 	_emdash_media_usage: MediaUsageTable;
@@ -852,7 +863,10 @@ export interface Database {
 	_emdash_editorial_comments: EditorialCommentTable;
 	_emdash_review_requests: ReviewRequestTable;
 	_emdash_review_approvals: ReviewApprovalTable;
+	_emdash_releases: ReleaseTable;
+	_emdash_release_items: ReleaseItemTable;
 	_emdash_notifications: NotificationTable;
+	_emdash_tasks: TaskTable;
 	_emdash_transfer_operations: TransferOperationTable;
 	_emdash_transfer_identity_map: TransferIdentityMapTable;
 	_emdash_transfer_staged_files: TransferStagedFileTable;
@@ -1096,6 +1110,34 @@ export interface ReviewApprovalTable {
 	created_at: string; // ISO 8601
 }
 
+export interface ReleaseTable {
+	id: string;
+	name: string;
+	description: string | null;
+	release_type: string; // 'asap' | 'scheduled' | 'undecided'
+	scheduled_at: string | null; // ISO 8601
+	status: string; // 'open' | 'scheduled' | 'publishing' | 'published' | 'reverted'
+	last_error: string | null; // JSON ReleaseFailure
+	created_by: string | null;
+	created_at: string; // ISO 8601
+	updated_at: string; // ISO 8601
+	published_at: string | null;
+	published_by: string | null;
+	reverted_at: string | null;
+	reverted_by: string | null;
+}
+
+export interface ReleaseItemTable {
+	release_id: string;
+	collection: string;
+	entry_id: string; // per-locale row ID in the ec_* table
+	added_by: string | null;
+	added_at: string; // ISO 8601
+	previous_status: string | null; // entry status before the release published it
+	previous_live_revision_id: string | null;
+	published_revision_id: string | null;
+}
+
 export interface EditorialThreadTable {
 	id: string;
 	collection: string;
@@ -1134,6 +1176,25 @@ export interface NotificationTable {
 	data: string | null; // JSON, for kinds that need more than the columns above
 	created_at: string; // ISO 8601
 	read_at: string | null;
+}
+
+export interface TaskTable {
+	id: string;
+	title: string;
+	description: string | null;
+	status: string; // 'open' | 'done'
+	assignee_id: string | null;
+	created_by: string | null;
+	due_date: string | null; // YYYY-MM-DD
+	collection: string | null;
+	entry_id: string | null; // per-locale row ID in the ec_* table
+	locale: string | null;
+	created_at: string; // ISO 8601
+	updated_at: string;
+	completed_at: string | null;
+	completed_by: string | null;
+	due_reminded_at: string | null;
+	overdue_reminded_at: string | null;
 }
 
 export interface EntryLockTable {

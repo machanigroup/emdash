@@ -773,6 +773,18 @@ Notes on `"client"` mode:
 
 In every mode, the toolbar can be dismissed in the browser via its × button (per-browser, until the next time an editor opens the admin). Preview and edit-mode responses always render server-side with `Cache-Control: private, no-store`.
 
+### `clickToEdit`
+
+**Optional.** Turns on click-to-edit in the preview beside the content editor. Defaults to `false`.
+
+```js
+emdash({
+	clickToEdit: true,
+});
+```
+
+On renders with a valid `_preview` token only, entries' `edit` annotations are emitted and a small inline bridge script is injected before `</body>`. In the editor's preview, clicking an annotated element focuses its field, typed text shows before it is saved, and sections annotated with `editSection()` can be dragged to reorder them. Public responses are unchanged. See [Click to edit in the editor's preview](/guides/preview/#click-to-edit-in-the-editors-preview).
+
 ### `multiSite`
 
 **Optional.** Serves several sites from this deployment, each chosen by request hostname and kept in its own database and media storage. Organizations, sites, hostnames, and the accounts people sign in with live in a separate control-plane database. See [Multiple sites](/guides/multi-site/).
@@ -795,6 +807,7 @@ emdash({
 | `controlPlane` | `object` | required | Options merged over `database`'s options to open the control-plane database. It must differ from every site's database. |
 | `databases` | `Record<string, object>` | required | Site databases by name, as options merged over `database`'s options. `default` names `database` unchanged. |
 | `storages` | `Record<string, object>` | — | Site media storage by name, as options merged over `storage`'s options. `default` names `storage` unchanged. |
+| `groupLibrary` | `{ storage: string }` | — | The Group library every site can pick from. `storage` names an entry in `storages`. See [Group library](/guides/multi-site/#group-library). |
 | `adminUrl` | `string` | — | Origin of the shared admin host. When set, people sign in there and manage every site they can reach; site hostnames redirect `/_emdash/admin` to it. |
 | `signInDomains` | `string[]` | — | Email domains that can sign in on the admin host without an invitation, through a sign-in provider only. The first administrator must use one of them. |
 | `idleSiteTtlMs` | `number` | 10 minutes on serverless hosts, `0` on Node.js | Release a site's runtime and caches after this long without requests. `0` keeps every site loaded. |

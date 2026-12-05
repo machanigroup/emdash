@@ -12,7 +12,7 @@ interface WebhookPayload {
 	timestamp: string;
 	collection?: string;
 	resourceId: string;
-	resourceType: "content" | "media";
+	resourceType: "content" | "media" | "release";
 	data?: Record<string, unknown>;
 	metadata?: Record<string, unknown>;
 }
@@ -254,6 +254,43 @@ function stateChangePayload(
 	};
 }
 
+interface ReleaseChange {
+	id: string;
+	name: string;
+	action: "publish" | "revert";
+	last: boolean;
+	entries: Array<{ collection: string; id: string }>;
+}
+
+/** The content release a publish or unpublish is part of, as the host sets it on `content.release`. */
+function releaseOf(content: Record<string, unknown>): ReleaseChange | null {
+	const release = content.release;
+	if (!isRecord(release) || typeof release.id !== "string") return null;
+	return {
+		id: release.id,
+		name: typeof release.name === "string" ? release.name : "",
+		action: release.action === "revert" ? "revert" : "publish",
+		last: release.last === true,
+		entries: Array.isArray(release.entries)
+			? release.entries.filter(isRecord).map((entry) => ({
+					collection: String(entry.collection),
+					id: String(entry.id),
+				}))
+			: [],
+	};
+}
+
+/** One delivery per content release, sent with its last change, so the site rebuilds once. */
+function releasePayload(release: ReleaseChange): WebhookPayload {
+	return {
+		event: release.action === "revert" ? "release:revert" : "release:publish",
+		timestamp: new Date().toISOString(),
+		resourceId: release.id,
+		resourceType: "release",
+		metadata: { name: release.name, entries: release.entries },
+	};
+}
+
 async function sendStateChange(
 	name: "content:publish" | "content:unpublish",
 	event: { content: Record<string, unknown>; collection: string },
@@ -261,6 +298,11 @@ async function sendStateChange(
 ): Promise<void> {
 	const config = await getConfig(ctx);
 	if (!sendsStateChanges(config)) return;
+	const release = releaseOf(event.content);
+	if (release) {
+		if (release.last) await deliver(ctx, config.url, config.token, releasePayload(release));
+		return;
+	}
 	const payload = stateChangePayload(name, event.collection, event.content, config.includeData);
 	await deliver(ctx, config.url, config.token, payload);
 }

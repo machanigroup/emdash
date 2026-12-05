@@ -417,6 +417,52 @@ entry for good.
 
 Notifications belong to a site: each site's bell lists only that site's notifications.
 
+## Tasks
+
+A task is work you assign to someone on the site: a title, an optional note, an assignee and a due
+date, and optionally the entry it is about. Anyone who can edit content can create one:
+
+- **New task** in the admin header, from any screen.
+- The tasks button beside **Publish** in the entry editor, which also shows how many open tasks the
+  entry has. **Add task** there links the new task to the entry.
+
+The assignee can be anyone who can edit the site's content. They get a notification in the bell and,
+when the site can send email, an email with a link to the task. The day before a task is due, and
+once it is overdue, the assignee gets a reminder, each once. Marking a task done tells its creator.
+
+The task's creator, its assignee, and Editors can change or close a task. Its creator and Editors can
+delete it. Deleting an entry for good keeps its tasks without the link to it.
+
+### For me
+
+**For me** in the sidebar lists what needs your attention:
+
+- **Tasks** assigned to you, overdue first. **Open** and **Done** switch between open tasks and the
+  ones you've closed.
+- **Mentions** in editorial comments you haven't read.
+- **Reviews** waiting for your approval, when the site reviews entries before publishing.
+- **Drafts** you wrote that aren't published yet.
+
+The dashboard's **Open tasks** card shows everyone's open tasks on the site by person, with how many
+are overdue.
+
+## Insights
+
+The dashboard's **Insights** section shows what's stuck and what's stale on the site:
+
+| Insight | Counts |
+| --- | --- |
+| Drafts idle for 14+ days | Drafts nobody saved in the last 14 days, with their author |
+| In review | Entries waiting for review |
+| Published per week | Entries published in each of the last 12 weeks, Monday to Sunday (UTC) |
+| Not updated for 6+ months | Published entries nobody saved in the last 182 days |
+| Scheduled this week | Entries scheduled to publish in the next 7 days |
+| Missing SEO description | Published entries without an SEO description, in collections with SEO fields |
+| Images without alt text | Images in the media library with no alt text that aren't marked decorative |
+
+Each list opens the entry. **In review** opens the review queue, **Scheduled this week** the
+calendar, and **Images without alt text** the media library.
+
 ### Comment from the site
 
 When **Edit mode** is on in the toolbar on your site, each part of the page that the site binds to an
@@ -465,6 +511,69 @@ the API and MCP can set, can go live up to a minute late. Cloudflare Workers req
 Cloudflare starter templates include it; existing deployments can follow
 [Scheduled publishing](/deployment/cloudflare/#scheduled-publishing) to verify the trigger.
 
+## Publish several entries together
+
+A release groups the pending changes of several entries, such as a landing page, three offers and a
+story for one campaign, so they can be previewed together and go live in one step. Releases belong to
+one site. Contributors and higher roles can open **Releases** from the sidebar or the command palette
+and add entries they can edit; Editors and higher roles create, publish, schedule, revert and delete
+releases.
+
+To build a release:
+
+1. Select **New release**, enter a name and an optional description, and choose **When**:
+   **As soon as it's ready** or **Undecided**.
+2. Add entries. In the release panel, select **Add entries** and pick them, or open an entry in the
+   editor and choose the release under **Add to release**.
+3. Edit the entries as usual. Their drafts are their versions in the release.
+
+An entry can be in one open or scheduled release at a time. While it is, the editor says which
+release holds it, and **Publish** and **Schedule** for that entry are off, so its changes go out with
+the release. Select **Remove from release** to publish it on its own again. An entry already
+scheduled on its own has to be unscheduled before it can join a release.
+
+The release panel lists each entry with what would change: **New, not yet published**, or the fields
+that differ from the live version. It also shows who last edited the entry, its review status when
+the site requires approvals, and anything that would stop it from publishing, such as a missing
+required field.
+
+### Preview a release
+
+Select **Preview site** to open the site with every entry of the release in place of its published
+version. The link is valid for a day. The preview follows you from page to page, including lists
+such as a blog index, while visitors still see the published site. To leave the preview, open any
+page with `?_preview=exit` at the end of its address.
+
+> [!NOTE]
+> The preview reads content through EmDash's query functions. A site that caches pages at the edge
+> must skip the cache for requests that carry the `emdash-release-preview` cookie, as it does for
+> `_preview` links.
+
+### Publish, schedule, or revert a release
+
+- **Publish now** checks every entry first: field validation, publishing rules from plugins, and the
+  site's required approvals. If one entry fails, nothing is published and the panel lists what to
+  fix. If a write fails part of the way through, the entries already published by that attempt are
+  put back.
+- **Schedule** runs the same checks, then publishes the release at the chosen time in the
+  scheduled-publishing sweep, before entries scheduled on their own. The checks run again at that
+  time; if one fails, the release stays open and shows why.
+- **Unschedule** keeps the release open without a time.
+- **Revert release** puts each entry back to the version that was live before the release, and
+  unpublishes entries the release published for the first time. An entry with unpublished changes
+  has to be published or have its draft discarded before the release can be reverted.
+
+When the site requires approvals, every entry in the release needs its approvals before the release
+can be published or scheduled. Reverting a release puts back versions that were approved when they
+first went live, so it doesn't ask for approvals again.
+
+A release changes its entries one by one, and plugins see a `content:afterPublish` or
+`content:afterUnpublish` event for each, with `content.release` set. The webhook notifier sends one
+`release:publish` or `release:revert` delivery per release instead of one per entry, so a site that
+rebuilds on each webhook rebuilds once.
+
+Menus, widgets and site settings aren't entries, so they can't be part of a release.
+
 ## Review the publishing calendar
 
 The calendar shows what was published and what is scheduled across your collections. Contributors
@@ -509,6 +618,10 @@ The calendar shows:
 
 A schedule that is more than two minutes past its time is marked **Overdue**. This usually means the
 scheduled-publishing sweep is not running; see [Publish or schedule changes](#publish-or-schedule-changes).
+
+Releases scheduled or published in the month appear above the calendar, each as one item with its
+time. Expand one to see how many entries of each collection it holds, or select **Open release**.
+Entries a release published for the first time are shown inside the release instead of on their own.
 
 The calendar leaves out drafts without a schedule, entries in Trash, and collections hidden from the
 sidebar. The dashboard's **Scheduled** count covers every month and includes hidden collections, so

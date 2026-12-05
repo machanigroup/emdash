@@ -101,12 +101,20 @@ const configShape = {
 	toolbar: z.union([z.enum(["server", "client"]), z.literal(false)], {
 		error: 'Expected "server", "client" or `false`',
 	}),
+	clickToEdit: z.boolean(),
 	astroVersion: z.string(),
 	robotsTxtOverridden: z.boolean(),
 	multiSite: z.object({
 		controlPlane: z.record(z.string(), z.unknown()),
 		databases: z.record(z.string(), z.record(z.string(), z.unknown())),
 		storages: z.record(z.string(), z.record(z.string(), z.unknown())).optional(),
+		groupLibrary: z
+			.object({
+				storage: z
+					.string()
+					.min(1, { error: "Expected the name of an entry in multiSite.storages" }),
+			})
+			.optional(),
 		hostRefreshMs: z.number({ error: "Expected a number of milliseconds" }).positive().optional(),
 		adminUrl: z.url({ protocol: /^https?$/, error: "Expected an http or https URL" }).optional(),
 		signInDomains: z.array(z.string().min(1)).optional(),

@@ -7,28 +7,78 @@
 
 import { Loader } from "@cloudflare/kumo";
 import { BlockRenderer } from "@emdash-cms/blocks";
-import type { Block, BlockInteraction, BlockResponse } from "@emdash-cms/blocks";
+import type { Block, BlockInteraction, BlockResponse, PageQuery } from "@emdash-cms/blocks";
 import { useLingui } from "@lingui/react/macro";
 import { WarningCircle } from "@phosphor-icons/react";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { apiFetch, API_BASE } from "../lib/api/client.js";
-import { resolvePluginLinkTarget } from "../lib/plugin-links.js";
+import { downloadPluginFile, PluginDownloadError } from "../lib/plugin-download.js";
+import { usePluginLinkResolver } from "../lib/plugin-link-resolver.js";
+import { BlockKitTable } from "./BlockKitTable.js";
+import { DetailsPanel } from "./DetailsPanel.js";
 
 interface SandboxedPluginPageProps {
 	pluginId: string;
 	page: string;
+	/** The page's URL query string, without `?`. */
+	search?: string;
+	/** Replaces the page's URL query string when the plugin sets `query` in a response. */
+	onSearchChange?: (search: string) => void;
 }
 
-export function SandboxedPluginPage({ pluginId, page }: SandboxedPluginPageProps) {
+const BLOCK_OVERRIDES = { table: BlockKitTable };
+
+function parseQuery(search: string): PageQuery {
+	return Object.fromEntries(new URLSearchParams(search));
+}
+
+function serializeQuery(query: PageQuery): string {
+	return new URLSearchParams(query).toString();
+}
+
+export function SandboxedPluginPage({
+	pluginId,
+	page,
+	search = "",
+	onSearchChange,
+}: SandboxedPluginPageProps) {
 	const { t } = useLingui();
+	const searchStr = serializeQuery(parseQuery(search));
 	const [blocks, setBlocks] = useState<Block[]>([]);
 	const [loading, setLoading] = useState(true);
 	const [pending, setPending] = useState(false);
 	const [error, setError] = useState<string | null>(null);
 	const [toast, setToast] = useState<BlockResponse["toast"] | null>(null);
+	const [panel, setPanel] = useState<BlockResponse["panel"] | null>(null);
 	const requestGeneration = useRef(0);
 	const toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+	// The query the current blocks were drawn for, so a query the plugin set itself doesn't reload the page.
+	const drawnQuery = useRef<string | null>(null);
+	const currentQuery = useRef(searchStr);
+	currentQuery.current = searchStr;
+	const linkedBlocks = useMemo(
+		() => (panel ? [...blocks, ...panel.blocks] : blocks),
+		[blocks, panel],
+	);
+	const resolveLinkTarget = usePluginLinkResolver(pluginId, linkedBlocks);
+
+	const showToast = useCallback((next: NonNullable<BlockResponse["toast"]>, generation: number) => {
+		setToast(next);
+		toastTimer.current = setTimeout(() => {
+			if (generation === requestGeneration.current) setToast(null);
+			toastTimer.current = null;
+		}, 4000);
+	}, []);
+
+	const replaceQuery = useCallback(
+		(query: PageQuery) => {
+			const next = serializeQuery(query);
+			drawnQuery.current = next;
+			if (next !== currentQuery.current) onSearchChange?.(next);
+		},
+		[onSearchChange],
+	);
 
 	// Send an interaction to the plugin admin route
 	const sendInteraction = useCallback(
@@ -43,9 +93,13 @@ export function SandboxedPluginPage({ pluginId, page }: SandboxedPluginPageProps
 			} else {
 				setPending(true);
 			}
+			const query = parseQuery(currentQuery.current);
 			try {
+				const withQuery = Object.keys(query).length > 0 ? { query } : {};
 				const requestInteraction =
-					interaction.type === "page_load" ? interaction : { ...interaction, page };
+					interaction.type === "page_load"
+						? { ...interaction, ...withQuery }
+						: { ...interaction, page, ...withQuery };
 				const response = await apiFetch(`${API_BASE}/plugins/${pluginId}/admin`, {
 					method: "POST",
 					headers: { "Content-Type": "application/json" },
@@ -64,14 +118,28 @@ export function SandboxedPluginPage({ pluginId, page }: SandboxedPluginPageProps
 				if (generation !== requestGeneration.current) return;
 				const data = body.data;
 				setBlocks(data.blocks);
+				setPanel(data.panel ?? null);
 				setError(null);
+				drawnQuery.current = serializeQuery(query);
+				if (data.query) replaceQuery(data.query);
 
-				if (data.toast) {
-					setToast(data.toast);
-					toastTimer.current = setTimeout(() => {
-						if (generation === requestGeneration.current) setToast(null);
-						toastTimer.current = null;
-					}, 4000);
+				if (data.toast) showToast(data.toast, generation);
+				if (data.download) {
+					try {
+						await downloadPluginFile(pluginId, data.download);
+					} catch (downloadError) {
+						if (generation !== requestGeneration.current) return;
+						const status = downloadError instanceof PluginDownloadError ? downloadError.status : 0;
+						showToast(
+							{
+								type: "error",
+								message: status
+									? t`The download failed (${status}).`
+									: t`The download failed. Check your connection and try again.`,
+							},
+							generation,
+						);
+					}
 				}
 			} catch (err) {
 				if (generation === requestGeneration.current) {
@@ -84,17 +152,23 @@ export function SandboxedPluginPage({ pluginId, page }: SandboxedPluginPageProps
 				}
 			}
 		},
-		[page, pluginId, t],
+		[page, pluginId, replaceQuery, showToast, t],
 	);
 
-	// Initial page load
+	// Load the page, and again when its query changes from outside, such as a link or Back.
 	useEffect(() => {
-		void sendInteraction({ type: "page_load", page }, true);
-		return () => {
+		if (drawnQuery.current === searchStr) return;
+		void sendInteraction({ type: "page_load", page }, drawnQuery.current === null);
+	}, [sendInteraction, page, searchStr]);
+
+	useEffect(
+		() => () => {
 			requestGeneration.current++;
+			drawnQuery.current = null;
 			if (toastTimer.current) clearTimeout(toastTimer.current);
-		};
-	}, [sendInteraction, page]);
+		},
+		[page, pluginId],
+	);
 
 	// Handle block actions
 	const handleAction = useCallback(
@@ -150,7 +224,8 @@ export function SandboxedPluginPage({ pluginId, page }: SandboxedPluginPageProps
 				<BlockRenderer
 					blocks={blocks}
 					onAction={handleAction}
-					resolveLinkTarget={(target) => resolvePluginLinkTarget(pluginId, target)}
+					resolveLinkTarget={resolveLinkTarget}
+					overrides={BLOCK_OVERRIDES}
 				/>
 			</div>
 			{pending && (
@@ -164,6 +239,22 @@ export function SandboxedPluginPage({ pluginId, page }: SandboxedPluginPageProps
 			<span role="status" className="sr-only">
 				{pending ? t`Updating...` : ""}
 			</span>
+			{panel && (
+				<DetailsPanel
+					title={panel.title}
+					onClose={() => {
+						setPanel(null);
+						void sendInteraction({ type: "block_action", action_id: panel.close_action_id });
+					}}
+				>
+					<BlockRenderer
+						blocks={panel.blocks}
+						onAction={handleAction}
+						resolveLinkTarget={resolveLinkTarget}
+						overrides={BLOCK_OVERRIDES}
+					/>
+				</DetailsPanel>
+			)}
 		</div>
 	);
 }

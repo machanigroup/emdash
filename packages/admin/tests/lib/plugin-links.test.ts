@@ -33,3 +33,32 @@ describe("resolvePluginLinkTarget", () => {
 		).toBe("/_emdash/admin/content/posts/post_1");
 	});
 });
+
+describe("plugin page queries and admin screens", () => {
+	it("opens a plugin page with its query", () => {
+		expect(
+			resolvePluginLinkTarget("webhook-notifier", {
+				kind: "plugin-page",
+				path: "/deliveries",
+				query: { endpoint: "01K5 EP", status: "failed" },
+			}),
+		).toBe("/_emdash/admin/plugins/webhook-notifier/deliveries?endpoint=01K5+EP&status=failed");
+	});
+
+	it("opens an admin screen the user can open, and hides one they can't", () => {
+		const target = {
+			kind: "admin",
+			path: "/organizations/audit",
+			query: { action: "publish" },
+		} as const;
+		expect(resolvePluginLinkTarget("audit-log", target)).toBe(
+			"/_emdash/admin/organizations/audit?action=publish",
+		);
+		expect(
+			resolvePluginLinkTarget("audit-log", target, { canOpenAdminPath: () => false }),
+		).toBeNull();
+		expect(
+			resolvePluginLinkTarget("audit-log", { kind: "admin", path: "//evil.example" }),
+		).toBeNull();
+	});
+});

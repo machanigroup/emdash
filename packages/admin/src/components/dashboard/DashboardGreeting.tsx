@@ -50,7 +50,7 @@ export function DashboardGreeting({
 			<p
 				dir="auto"
 				data-testid="dashboard-greeting-text"
-				className="text-2xl leading-tight font-semibold text-balance"
+				className="text-xl leading-tight font-semibold text-balance @md:text-2xl"
 			>
 				{greeting}
 			</p>

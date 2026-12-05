@@ -25,6 +25,8 @@ import {
 	useNavigate,
 	useSearch,
 	useMatches,
+	useLocation,
+	useRouter,
 	Navigate,
 } from "@tanstack/react-router";
 import * as React from "react";
@@ -58,6 +60,7 @@ import { MenuEditor } from "./components/MenuEditor";
 import { MenuList } from "./components/MenuList";
 import { AuditHistoryPage } from "./components/multisite/AuditHistoryPage";
 import { ConnectedApplications } from "./components/multisite/ConnectedApplications";
+import { GroupLibraryPage } from "./components/multisite/GroupLibraryPage";
 import { OrganizationPage } from "./components/multisite/OrganizationPage";
 import { OrganizationsPage } from "./components/multisite/OrganizationsPage";
 import { PeoplePage } from "./components/multisite/PeoplePage";
@@ -67,11 +70,13 @@ import { SiteHealthPage } from "./components/multisite/SiteHealthPage";
 import { DeploymentPluginStorePage } from "./components/plugin-store/DeploymentPluginStorePage";
 import { SitePluginStorePage } from "./components/plugin-store/SitePluginStorePage";
 import { PluginManager } from "./components/PluginManager";
+import { PluginSectionNav } from "./components/PluginSectionNav";
 import { PluginSettings } from "./components/PluginSettings";
 import { Redirects } from "./components/Redirects";
 import { RegistryBrowse } from "./components/RegistryBrowse";
 import { RegistryPluginDetail } from "./components/RegistryPluginDetail";
 import { RelationList } from "./components/RelationList";
+import { parseReleasesSearch, ReleasesPage } from "./components/releases/ReleasesPage";
 import { RequireAdmin } from "./components/RequireAdmin.js";
 import { ReviewQueue } from "./components/review/ReviewQueue";
 import { RevisionRollbackDialog } from "./components/revisions/RevisionRollbackDialog.js";
@@ -82,6 +87,7 @@ import { Settings } from "./components/Settings";
 import { AllowedDomainsSettings } from "./components/settings/AllowedDomainsSettings";
 import { ApiTokenSettings } from "./components/settings/ApiTokenSettings";
 import { BackupSettings } from "./components/settings/BackupSettings";
+import { CropPresetSettings } from "./components/settings/CropPresetSettings";
 import { EmailSettings } from "./components/settings/EmailSettings";
 import { GeneralSettings } from "./components/settings/GeneralSettings";
 import { MediaUsageSettings } from "./components/settings/MediaUsageSettings";
@@ -95,6 +101,7 @@ import { UploadSettings } from "./components/settings/UploadSettings";
 import { SetupWizard } from "./components/SetupWizard";
 import { Shell } from "./components/Shell";
 import { SignupPage } from "./components/SignupPage";
+import { ForMePage, parseForMeSearch } from "./components/tasks/ForMePage.js";
 import { TaxonomyManager } from "./components/TaxonomyManager";
 import { Widgets } from "./components/Widgets";
 import { WordPressImport } from "./components/WordPressImport";
@@ -201,7 +208,7 @@ import {
 } from "./lib/content-permissions";
 import { describeContentValidationError } from "./lib/content-validation-errors";
 import { invalidateContentViews } from "./lib/invalidate-content-views.js";
-import { usePluginPage } from "./lib/plugin-context";
+import { usePluginAdmins, usePluginPage } from "./lib/plugin-context";
 import { getPluginBlocks } from "./lib/pluginBlocks";
 import {
 	autosavedDraftKey,
@@ -609,7 +616,7 @@ const dashboardRoute = createRoute({
 	getParentRoute: () => adminLayoutRoute,
 	path: "/",
 	component: DashboardPage,
-	staticData: { pageTitle: msg`Dashboard` },
+	staticData: { pageTitle: msg`Dashboard`, fullBleed: true },
 });
 
 function DashboardPage() {
@@ -635,6 +642,22 @@ const calendarRoute = createRoute({
 	component: CalendarPage,
 	staticData: { fullBleed: true, pageTitle: msg`Calendar` },
 	validateSearch: parseCalendarSearch,
+});
+
+const releasesRoute = createRoute({
+	getParentRoute: () => adminLayoutRoute,
+	path: "/releases",
+	component: ReleasesPage,
+	staticData: { fullBleed: true, pageTitle: msg`Releases` },
+	validateSearch: parseReleasesSearch,
+});
+
+const forMeRoute = createRoute({
+	getParentRoute: () => adminLayoutRoute,
+	path: "/for-me",
+	component: ForMePage,
+	staticData: { pageTitle: msg`For me` },
+	validateSearch: parseForMeSearch,
 });
 
 const reviewQueueRoute = createRoute({
@@ -1649,6 +1672,23 @@ function ContentEditPage() {
 		const { field: _, ...preservedSearch } = searchParams;
 		void navigate({ search: preservedSearch as never, replace: true });
 	}, [searchParams, navigate]);
+
+	const handleRequestFieldFocus = React.useCallback(
+		(field: string) => {
+			void navigate({ search: { ...searchParams, field } as never, replace: true });
+		},
+		[searchParams, navigate],
+	);
+	const handleOpenEntry = React.useCallback(
+		(target: { collection: string; id: string; field?: string }) => {
+			void navigate({
+				to: "/content/$collection/$id",
+				params: { collection: target.collection, id: target.id },
+				search: target.field ? { field: target.field } : {},
+			});
+		},
+		[navigate],
+	);
 
 	const handleRevisionOpened = React.useCallback(() => {
 		const { revision: _, ...preservedSearch } = searchParams;
@@ -2748,6 +2788,8 @@ function ContentEditPage() {
 				fieldLinkReady && typeof searchParams.field === "string" ? searchParams.field : undefined
 			}
 			onFieldFocused={handleFieldFocused}
+			onRequestFieldFocus={handleRequestFieldFocus}
+			onOpenEntry={handleOpenEntry}
 			openRevisionId={
 				typeof searchParams.revision === "string" && !rollbackRevisionId
 					? searchParams.revision
@@ -3378,6 +3420,20 @@ const uploadSettingsRoute = createRoute({
 	},
 });
 
+const cropPresetSettingsRoute = createRoute({
+	getParentRoute: () => adminLayoutRoute,
+	path: "/settings/crop-shapes",
+	component: () => (
+		<RequireAdmin>
+			<CropPresetSettings />
+		</RequireAdmin>
+	),
+	staticData: {
+		pageTitle: msg`Crop shapes`,
+		breadcrumb: { parent: "/settings", label: msg`Crop shapes` },
+	},
+});
+
 const reviewSettingsRoute = createRoute({
 	getParentRoute: () => adminLayoutRoute,
 	path: "/settings/review",
@@ -3771,6 +3827,13 @@ const auditHistoryRoute = createRoute({
 		</RequireDeploymentAdmin>
 	),
 	staticData: { pageTitle: msg`Audit history`, breadcrumb: { parent: "/organizations" } },
+});
+
+const groupLibraryRoute = createRoute({
+	getParentRoute: () => adminLayoutRoute,
+	path: "/organizations/group-library",
+	component: GroupLibraryPage,
+	staticData: { pageTitle: msg`Group library`, breadcrumb: { parent: "/organizations" } },
 });
 
 const deploymentPluginStoreRoute = createRoute({
@@ -4279,6 +4342,8 @@ function PluginSettingsPage() {
 	return <PluginSettings pluginId={pluginId} />;
 }
 
+const LEADING_QUESTION_MARK = /^\?/;
+
 // Plugin page route
 const pluginRoute = createRoute({
 	getParentRoute: () => adminLayoutRoute,
@@ -4291,6 +4356,19 @@ function PluginPage() {
 	const { pluginId } = useParams({ from: "/_admin/plugins/$pluginId/$" });
 	const { _splat } = useParams({ from: "/_admin/plugins/$pluginId/$" });
 	const pagePath = "/" + (_splat || "");
+	const search = useLocation({
+		select: (location) => location.searchStr.replace(LEADING_QUESTION_MARK, ""),
+	});
+	const router = useRouter();
+	const replaceSearch = React.useCallback(
+		(next: string) => {
+			const { pathname, hash } = router.history.location;
+			router.history.replace(`${pathname}${next ? `?${next}` : ""}${hash}`);
+		},
+		[router],
+	);
+	const { data: manifest } = useQuery({ queryKey: ["manifest"], queryFn: fetchManifest });
+	const pluginAdmins = usePluginAdmins();
 
 	// Get plugin page component from context (trusted plugins with React)
 	const PluginComponent = usePluginPage(pluginId, pagePath);
@@ -4298,10 +4376,23 @@ function PluginPage() {
 	return (
 		<>
 			<SiteContext className="mb-4" />
+			{manifest && (
+				<PluginSectionNav
+					pluginId={pluginId}
+					page={pagePath}
+					plugin={manifest.plugins[pluginId]}
+					pluginPages={pluginAdmins[pluginId]?.pages}
+				/>
+			)}
 			{PluginComponent ? (
 				<PluginComponent />
 			) : (
-				<SandboxedPluginPage pluginId={pluginId} page={pagePath} />
+				<SandboxedPluginPage
+					pluginId={pluginId}
+					page={pagePath}
+					search={search}
+					onSearchChange={replaceSearch}
+				/>
 			)}
 		</>
 	);
@@ -4319,7 +4410,9 @@ const notFoundRoute = createRoute({
 const adminRoutes = adminLayoutRoute.addChildren([
 	dashboardRoute,
 	calendarRoute,
+	releasesRoute,
 	reviewQueueRoute,
+	forMeRoute,
 	contentListRoute,
 	contentNewRoute,
 	contentEditRoute,
@@ -4343,6 +4436,7 @@ const adminRoutes = adminLayoutRoute.addChildren([
 	pluginRoute,
 	redirectsRoute,
 	organizationsRoute,
+	groupLibraryRoute,
 	siteHealthRoute,
 	auditHistoryRoute,
 	deploymentPluginStoreRoute,
@@ -4358,6 +4452,7 @@ const adminRoutes = adminLayoutRoute.addChildren([
 	settingsRoute,
 	mediaUsageSettingsRoute,
 	uploadSettingsRoute,
+	cropPresetSettingsRoute,
 	reviewSettingsRoute,
 	generalSettingsRoute,
 	socialSettingsRoute,

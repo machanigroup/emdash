@@ -764,6 +764,18 @@ export interface EmDashConfig {
 	toolbar?: "server" | "client" | false;
 
 	/**
+	 * Click-to-edit in the admin's preview pane. On renders with a valid
+	 * `_preview` token only, entries' `edit` annotations are emitted and a small
+	 * bridge script is injected, so editors can click any annotated heading,
+	 * image or section in the preview to open that field in the editor, see
+	 * their typing live, and drag sections to reorder them. Public responses
+	 * are unchanged.
+	 *
+	 * @default false
+	 */
+	clickToEdit?: boolean;
+
+	/**
 	 * Version of Astro the host project is building with. Populated by the
 	 * integration's `astro:config:setup` hook (not authored by the user) and
 	 * surfaced to the admin and the registry install gate so a plugin's
@@ -847,6 +859,21 @@ export interface MultiSiteConfig {
 	databases: Record<string, Record<string, unknown>>;
 	/** Site media storage by name: options merged over `storage`'s adapter options. */
 	storages?: Record<string, Record<string, unknown>>;
+	/**
+	 * The Group library: media every site can pick from, kept in its own
+	 * storage. `storage` names an entry in `storages`, usually a bucket with a
+	 * public URL such as `https://media.example.com`, so sites link to the files
+	 * directly.
+	 *
+	 * @example
+	 * ```ts
+	 * multiSite: {
+	 *   storages: { group: { binding: "MEDIA_GROUP", publicUrl: "https://media.example.com" } },
+	 *   groupLibrary: { storage: "group" },
+	 * }
+	 * ```
+	 */
+	groupLibrary?: { storage: string };
 	/**
 	 * The origin of the shared admin, such as `https://admin.example.com`.
 	 *

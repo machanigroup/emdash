@@ -133,6 +133,35 @@ export interface CustomRoleTable {
 	updated_at: Generated<string>;
 }
 
+/** Brand-kit roles a Group library asset can play for its company. */
+export type BrandRole = "logo_light" | "logo_dark" | "icon" | "photography";
+
+/** An asset in the Group library, shared by every site of the deployment. */
+export interface GroupMediaTable {
+	id: string;
+	/** The company folder it lives in, or null for group-wide assets. */
+	org_id: string | null;
+	brand_role: BrandRole | null;
+	filename: string;
+	mime_type: string;
+	size: number | null;
+	width: number | null;
+	height: number | null;
+	storage_key: string;
+	alt: string | null;
+	caption: string | null;
+	photographer: string | null;
+	credit: string | null;
+	licence: string | null;
+	/** ISO date the licence ends, or null when it doesn't. */
+	licence_expires_at: string | null;
+	blurhash: string | null;
+	dominant_color: string | null;
+	created_by: string | null;
+	created_at: Generated<string>;
+	updated_at: Generated<string>;
+}
+
 /** One action a custom role allows on one collection, or on every collection when `collection` is "*". */
 export interface CustomRoleGrantTable {
 	role_id: string;
@@ -149,6 +178,36 @@ export interface CustomRoleAssignmentTable {
 	user_id: string | null;
 	team_id: string | null;
 	created_at: Generated<string>;
+}
+
+export interface GroupMediaTagTable {
+	media_id: string;
+	tag: string;
+}
+
+/** A company allowed to use an asset. An asset with none is open to every company. */
+export interface GroupMediaOrgTable {
+	media_id: string;
+	org_id: string;
+}
+
+/** People who may add to, edit and delete from the Group library, besides Deployment Admins. */
+export interface BrandAdminTable {
+	user_id: string;
+	added_by: string | null;
+	added_at: Generated<string>;
+}
+
+export type BrandTokenKind = "colour" | "font";
+
+/** A colour or font in a company's brand kit. */
+export interface BrandKitTokenTable {
+	id: string;
+	org_id: string;
+	kind: BrandTokenKind;
+	name: string;
+	value: string;
+	sort_order: Generated<number>;
 }
 
 /** Tables in the control-plane database, which is separate from every site database. */
@@ -169,6 +228,11 @@ export interface ControlPlaneDatabase {
 	_emdash_custom_roles: CustomRoleTable;
 	_emdash_custom_role_grants: CustomRoleGrantTable;
 	_emdash_custom_role_assignments: CustomRoleAssignmentTable;
+	_emdash_group_media: GroupMediaTable;
+	_emdash_group_media_tags: GroupMediaTagTable;
+	_emdash_group_media_orgs: GroupMediaOrgTable;
+	_emdash_brand_admins: BrandAdminTable;
+	_emdash_brand_kit_tokens: BrandKitTokenTable;
 }
 
 export interface Organization {

@@ -43,6 +43,7 @@ const entry = (overrides: Partial<AuditEntry>): AuditEntry => ({
 
 beforeEach(() => {
 	vi.clearAllMocks();
+	window.history.replaceState(null, "", "/");
 	api.fetchOrganizations.mockResolvedValue({ items: [], canCreate: true, canMonitor: true });
 	api.fetchSwitcherSites.mockResolvedValue([]);
 	ops.fetchAuditHistory.mockResolvedValue({
@@ -68,10 +69,9 @@ describe("AuditHistoryPage", () => {
 		const screen = await render(<AuditHistoryPage />);
 		const launch = screen.getByRole("row", { name: /Launch/ });
 		await expect.element(launch).toHaveTextContent("Machani Group");
-		await expect.element(launch).toHaveTextContent("Published");
+		await expect.element(launch).toHaveTextContent(/published “Launch”/);
 		const upload = screen.getByRole("row", { name: /Svasa Life/ });
-		await expect.element(upload).toHaveTextContent("System");
-		await expect.element(upload).toHaveTextContent("Uploaded media");
+		await expect.element(upload).toHaveTextContent(/^EmDash uploaded/);
 	});
 
 	it("names the date of a restored version", async () => {
@@ -81,7 +81,7 @@ describe("AuditHistoryPage", () => {
 		const screen = await render(<AuditHistoryPage />);
 		await expect
 			.element(screen.getByRole("row", { name: /Launch/ }))
-			.toHaveTextContent(/Restored version from .*2026/);
+			.toHaveTextContent(/restored the version of “Launch” from .*2026/);
 	});
 
 	it("offers Roll back on publish rows, and explains when the version is gone", async () => {
@@ -98,22 +98,25 @@ describe("AuditHistoryPage", () => {
 			],
 		});
 		const screen = await render(<AuditHistoryPage />);
-		const launch = screen.getByRole("row", { name: /Launch/ });
+		await screen.getByRole("button", { name: "Show the change to Launch" }).click();
 		await expect
-			.element(launch.getByRole("button", { name: "Roll back to this version" }))
+			.element(
+				screen.getByRole("dialog", { name: "Launch" }).getByRole("button", {
+					name: "Roll back to this version",
+				}),
+			)
 			.toBeEnabled();
-		const old = screen.getByRole("row", { name: /Old news/ });
+		await screen.getByRole("button", { name: "Show the change to Old news" }).click();
+		const old = screen.getByRole("dialog", { name: "Old news" });
 		await expect
 			.element(old.getByRole("button", { name: "Roll back to this version" }))
 			.toBeDisabled();
 		await expect
 			.element(old)
 			.toHaveTextContent("This version was removed before published versions were kept.");
-		await expect
-			.element(
-				screen.getByRole("row", { name: /Draft only/ }).getByRole("button", { name: /Roll back/ }),
-			)
-			.not.toBeInTheDocument();
+		await screen.getByRole("button", { name: "Show the change to Draft only" }).click();
+		await expect.element(screen.getByRole("dialog", { name: "Draft only" })).toBeVisible();
+		expect(screen.getByRole("button", { name: /Roll back/ }).elements()).toHaveLength(0);
 	});
 
 	it("rolls back on the row's site after confirming", async () => {
@@ -145,9 +148,10 @@ describe("AuditHistoryPage", () => {
 		});
 		rollback.rollBackToRevision.mockResolvedValue({ id: "p1" });
 		const screen = await render(<AuditHistoryPage />, { wrapper: Toasty });
+		await screen.getByRole("button", { name: "Show the change to Launch" }).click();
 		await screen.getByRole("button", { name: "Roll back to this version" }).click();
 
-		const dialog = screen.getByRole("dialog");
+		const dialog = screen.getByRole("dialog").filter({ hasText: "Roll back and publish" });
 		await expect.element(dialog).toHaveTextContent(/by .?Priya.? goes live now/);
 		await expect.element(dialog).toHaveTextContent("Changed the title");
 		expect(rollback.fetchRollbackPreview).toHaveBeenCalledWith({
@@ -165,13 +169,16 @@ describe("AuditHistoryPage", () => {
 
 	it("filters to a person and downloads the same filter as CSV", async () => {
 		const screen = await render(<AuditHistoryPage />);
-		await screen.getByRole("button", { name: "Priya" }).click();
+		await screen.getByRole("button", { name: "Show the change to Launch" }).click();
+		await screen.getByRole("button", { name: "Show only this person's changes" }).click();
 		await vi.waitFor(() =>
 			expect(ops.fetchAuditHistory).toHaveBeenLastCalledWith(
 				expect.objectContaining({ userId: "u-priya" }),
 				undefined,
+				50,
 			),
 		);
+		expect(new URLSearchParams(window.location.search).get("user")).toBe("u-priya");
 		const link = screen.getByRole("link", { name: "Download CSV" });
 		await expect.element(link).toHaveAttribute("href", expect.stringContaining("userId=u-priya"));
 		await expect.element(link).toHaveAttribute("href", expect.stringContaining("format=csv"));

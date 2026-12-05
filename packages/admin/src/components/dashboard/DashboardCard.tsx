@@ -3,6 +3,32 @@ import * as React from "react";
 
 import { cn } from "../../lib/utils.js";
 
+/**
+ * The least height a dashboard card keeps: its header and about three rows of its body. The grid
+ * never gives a card less; cards that don't fit move to the dashboard's next page instead.
+ */
+export const DASHBOARD_CARD_MIN_HEIGHT_REM = 11;
+
+/** A dashboard card fills its grid cell and never shrinks below its minimum height. */
+export const DASHBOARD_CARD_CLASSES = "min-h-44 flex-1";
+
+/**
+ * A dashboard card's body takes the card's height under its title and scrolls when its content is
+ * longer. On phones, where the dashboard itself scrolls, it stops at 20rem.
+ */
+export const DASHBOARD_CARD_BODY_CLASSES =
+	"max-h-80 min-h-0 flex-1 shrink overflow-y-auto overscroll-contain outline-none focus-visible:ring-2 focus-visible:ring-kumo-focus focus-visible:ring-inset @md:max-h-none";
+
+/**
+ * A card body scrolls, so keyboard users must be able to reach it even when it holds no link or
+ * button (WCAG 2.1.1). It is a named region so a screen reader says which card has focus.
+ */
+export function dashboardCardBodyProps(
+	label: { "aria-label": string } | { "aria-labelledby": string },
+) {
+	return { tabIndex: 0, role: "region", ...label } as const;
+}
+
 /** A dashboard widget: a titled card whose body fills the rest. */
 export function DashboardCard({
 	title,
@@ -18,13 +44,21 @@ export function DashboardCard({
 	className?: string;
 	bodyClassName?: string;
 } & Omit<React.HTMLAttributes<HTMLDivElement>, "title">) {
+	const titleId = React.useId();
 	return (
-		<LayerCard className={cn("min-w-0", className)} {...props}>
+		<LayerCard className={cn("min-w-0", DASHBOARD_CARD_CLASSES, className)} {...props}>
 			<LayerCard.Secondary className="flex min-w-0 items-center justify-between gap-3">
-				<h2 className="min-w-0 truncate">{title}</h2>
+				<h2 id={titleId} className="min-w-0 truncate">
+					{title}
+				</h2>
 				{action && <div className="shrink-0 text-sm font-normal">{action}</div>}
 			</LayerCard.Secondary>
-			<LayerCard.Primary className={cn("gap-0 p-0", bodyClassName)}>{children}</LayerCard.Primary>
+			<LayerCard.Primary
+				className={cn("gap-0 p-0", DASHBOARD_CARD_BODY_CLASSES, bodyClassName)}
+				{...dashboardCardBodyProps({ "aria-labelledby": titleId })}
+			>
+				{children}
+			</LayerCard.Primary>
 		</LayerCard>
 	);
 }

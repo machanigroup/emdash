@@ -12,6 +12,7 @@ import {
 	IdentificationCard,
 	ImagesSquare,
 	Newspaper,
+	Package,
 	Path,
 	Plug,
 	PuzzlePiece,
@@ -20,6 +21,7 @@ import {
 	Signature,
 	SquaresFour,
 	Tag,
+	Tray,
 	Trophy,
 } from "@phosphor-icons/react";
 import { describe, expect, it } from "vitest";
@@ -34,9 +36,11 @@ describe("ADMIN_NAV_ICONS", () => {
 	it("keeps shared admin navigation surfaces on the approved icon set", () => {
 		expect(ADMIN_NAV_ICONS).toEqual({
 			dashboard: SquaresFour,
+			forMe: Tray,
 			landingPage: House,
 			calendar: CalendarBlank,
 			review: SealCheck,
+			releases: Package,
 			collection: Files,
 			pages: Browser,
 			posts: Newspaper,

@@ -34,6 +34,11 @@ export const Permissions = {
 	// what's live in one step, so it is an Admin action on top of publishing.
 	"content:rollback": Role.ADMIN,
 
+	// Content releases: entries whose pending changes publish together. Adding
+	// an entry also needs permission to edit that entry.
+	"releases:read": Role.CONTRIBUTOR,
+	"releases:manage": Role.EDITOR,
+
 	// Media
 	"media:read": Role.SUBSCRIBER,
 	"media:upload": Role.CONTRIBUTOR,
@@ -58,6 +63,12 @@ export const Permissions = {
 	// discuss unpublished content.
 	"editorial:comment": Role.CONTRIBUTOR,
 	"editorial:manage": Role.EDITOR,
+
+	// Tasks people assign each other. Reading them needs content:read_drafts,
+	// since a task can be about an unpublished entry. The assignee and the
+	// creator update their own task; tasks:manage edits or deletes anyone's.
+	"tasks:create": Role.CONTRIBUTOR,
+	"tasks:manage": Role.EDITOR,
 
 	// Menus
 	"menus:read": Role.SUBSCRIBER,

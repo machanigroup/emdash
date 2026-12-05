@@ -33,7 +33,7 @@ import {
 	duplicateBlockValue,
 	insertBlockValue,
 	isStoredBlockValue,
-	moveBlockValue,
+	moveBlockByKey,
 	type StoredBlockValue,
 	updateBlockFieldValue,
 } from "../lib/block-field-state.js";
@@ -175,6 +175,16 @@ export interface BlocksFieldProps {
 	focusField?: string;
 	/** Called once after the resolved `focusField` control takes focus. */
 	onFieldFocused?: () => void;
+	/**
+	 * A new token opens the block with `key` and focuses its header, as a click on that section
+	 * in the preview does. A key that isn't in this field is ignored.
+	 */
+	selectBlock?: BlockSelection;
+}
+
+export interface BlockSelection {
+	key: string;
+	token: number;
 }
 
 export interface BlockReveal {
@@ -455,6 +465,7 @@ export function BlocksField({
 	reveal,
 	focusField,
 	onFieldFocused,
+	selectBlock,
 }: BlocksFieldProps) {
 	const { t } = useLingui();
 	const undo = useUndoToast();
@@ -614,10 +625,19 @@ export function BlocksField({
 			return;
 		}
 		if (linkedFieldRef.current === focusField) return;
-		const block = blocks.find((candidate) =>
-			focusField.startsWith(`${fieldPath}.${candidate._key}.`),
+		const block = blocks.find(
+			(candidate) =>
+				focusField === `${fieldPath}.${candidate._key}` ||
+				focusField.startsWith(`${fieldPath}.${candidate._key}.`),
 		);
 		if (!block) return;
+		if (focusField === `${fieldPath}.${block._key}`) {
+			linkedFieldRef.current = focusField;
+			setOpenKeys((current) => withKey(current, block._key));
+			setRevealFocus({ key: block._key, target: "toggle" });
+			onFieldFocused?.();
+			return;
+		}
 		const [field, index, subfield, ...rest] = focusField
 			.slice(`${fieldPath}.${block._key}.`.length)
 			.split(".");
@@ -721,6 +741,17 @@ export function BlocksField({
 		lastPlaceRef.current = { rank: next.rank };
 		showIssue(next.issue);
 	};
+
+	const selectToken = selectBlock?.token ?? 0;
+	const selectTokenRef = React.useRef(selectToken);
+	const selectKey = selectBlock?.key;
+	React.useEffect(() => {
+		if (selectToken === selectTokenRef.current) return;
+		selectTokenRef.current = selectToken;
+		if (!selectKey || !blocks.some((block) => block._key === selectKey)) return;
+		setOpenKeys((current) => withKey(current, selectKey));
+		setRevealFocus({ key: selectKey, target: "toggle" });
+	}, [selectToken, selectKey, blocks]);
 
 	// Hands the focus over a render later, once the block, its Advanced row and any list item have opened.
 	React.useEffect(() => {
@@ -860,7 +891,7 @@ export function BlocksField({
 		const block = blocks[from];
 		if (!block || to < 0 || to >= blocks.length) return;
 		if (slide) reorder(block._key);
-		onChange(moveBlockValue(blocks, from, to));
+		onChange(moveBlockByKey(blocks, block._key, to));
 		const name = blockLabel(block);
 		const position = to + 1;
 		const total = blocks.length;
@@ -952,7 +983,7 @@ export function BlocksField({
 			return block ? blockLabel(block) : "";
 		},
 		announce: setAnnouncement,
-		onMove: (from, to) => onChange(moveBlockValue(blocks, from, to)),
+		onMove: (from, to) => onChange(moveBlockByKey(blocks, blocks[from]?._key ?? "", to)),
 	});
 
 	const confirmBlock = confirmDelete?.block;

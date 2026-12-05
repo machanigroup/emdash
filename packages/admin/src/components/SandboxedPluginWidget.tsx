@@ -12,7 +12,10 @@ import { useLingui } from "@lingui/react/macro";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import { apiFetch, API_BASE } from "../lib/api/client.js";
-import { resolvePluginLinkTarget } from "../lib/plugin-links.js";
+import { usePluginLinkResolver } from "../lib/plugin-link-resolver.js";
+import { BlockKitTable } from "./BlockKitTable.js";
+
+const BLOCK_OVERRIDES = { table: BlockKitTable };
 
 interface SandboxedPluginWidgetProps {
 	pluginId: string;
@@ -27,6 +30,7 @@ export function SandboxedPluginWidget({ pluginId, widgetId }: SandboxedPluginWid
 	const [error, setError] = useState<string | null>(null);
 	const page = `widget:${widgetId}`;
 	const requestGeneration = useRef(0);
+	const resolveLinkTarget = usePluginLinkResolver(pluginId, blocks);
 
 	const sendInteraction = useCallback(
 		async (interaction: BlockInteraction, showLoading = false) => {
@@ -111,7 +115,8 @@ export function SandboxedPluginWidget({ pluginId, widgetId }: SandboxedPluginWid
 				<BlockRenderer
 					blocks={blocks}
 					onAction={handleAction}
-					resolveLinkTarget={(target) => resolvePluginLinkTarget(pluginId, target)}
+					resolveLinkTarget={resolveLinkTarget}
+					overrides={BLOCK_OVERRIDES}
 				/>
 			</div>
 			{pending && (

@@ -44,6 +44,7 @@ const mocks = vi.hoisted(() => ({
 	store: vi.fn<() => Promise<{ updates: number } | null>>(),
 	orgs: vi.fn(),
 	health: vi.fn<() => Promise<{ items: SiteHealth[]; checkedAt: string }>>(),
+	multiSite: { current: true },
 }));
 
 vi.mock("../../../src/lib/api/current-user", async (importOriginal) => ({
@@ -72,7 +73,10 @@ vi.mock("../../../src/lib/api/multisite-ops.js", async () => ({
 vi.mock("../../../src/lib/api", async () => ({
 	...(await vi.importActual("../../../src/lib/api")),
 	fetchOrganizations: () => mocks.orgs(),
-	fetchManifest: async () => ({ ...manifest, multiSite: { siteId: "mg-main", orgId: "mg" } }),
+	fetchManifest: async () =>
+		mocks.multiSite.current
+			? { ...manifest, multiSite: { siteId: "mg-main", orgId: "mg" } }
+			: manifest,
 	fetchSwitcherSites: async () => [
 		{
 			id: "mg-main",
@@ -100,6 +104,7 @@ function asRole(role: number, name = "Asha Rao") {
 
 beforeEach(() => {
 	vi.clearAllMocks();
+	mocks.multiSite.current = true;
 	window.localStorage.clear();
 	asRole(ROLES.admin);
 	mocks.stats.mockResolvedValue(emptyStats());
@@ -134,6 +139,8 @@ describe("Dashboard greeting", () => {
 		vi.useFakeTimers({ toFake: ["Date"] });
 		vi.setSystemTime(new Date("2026-12-04T19:30:00"));
 		asRole(ROLES.admin, "");
+		// A single-site deployment: the greeting names the site from its title.
+		mocks.multiSite.current = false;
 
 		const screen = await render(<Dashboard manifest={manifest} />);
 

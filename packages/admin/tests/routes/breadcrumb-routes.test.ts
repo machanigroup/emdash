@@ -16,6 +16,7 @@ const NESTED_PAGES_OUTSIDE_SETTINGS = [
 	"/organizations/health",
 	"/organizations/audit",
 	"/organizations/plugin-store",
+	"/organizations/group-library",
 ];
 
 const routesByPath: Record<string, AnyRoute | undefined> =

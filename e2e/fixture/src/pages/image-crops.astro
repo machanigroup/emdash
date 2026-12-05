@@ -1,0 +1,19 @@
+---
+import { getEmDashEntry } from "emdash";
+import { Image } from "emdash/ui";
+
+const slug = Astro.url.searchParams.get("slug") ?? "";
+const { entry: post } = slug ? await getEmDashEntry("posts", slug) : { entry: null };
+const image = post?.data.featured_image;
+const card = image && typeof image === "object" ? { ...image, crop: undefined } : undefined;
+---
+
+<html>
+	<head>
+		<title>Image crops</title>
+	</head>
+	<body>
+		<div id="hero">{image && <Image image={image} />}</div>
+		<div id="card">{card && <Image image={card} />}</div>
+	</body>
+</html>

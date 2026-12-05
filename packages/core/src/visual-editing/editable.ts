@@ -102,6 +102,28 @@ export function createNoop(): EditProxy {
 }
 
 /**
+ * The annotation for a section wrapper in a blocks field: in the admin's click-to-edit preview,
+ * clicking it opens the section and dragging it reorders the sections. Produces no attributes
+ * when `edit` doesn't annotate (public renders).
+ *
+ * @example
+ * ```astro
+ * {page.data.layout.map((section) => (
+ *   <section {...editSection(page.edit, "layout", section._key)}>...</section>
+ * ))}
+ * ```
+ */
+export function editSection(edit: EditProxy, field: string, key: string): Partial<FieldAnnotation> {
+	const entryRef = edit["data-emdash-ref"];
+	if (typeof entryRef !== "string") return {};
+	const parsed: unknown = JSON.parse(entryRef);
+	if (typeof parsed !== "object" || parsed === null) return {};
+	return {
+		"data-emdash-ref": JSON.stringify({ ...parsed, field: `${field}.${key}`, kind: "section" }),
+	};
+}
+
+/**
  * Visual editing proxy type.
  *
  * Spread directly onto elements for entry-level annotations: `{...entry.edit}`

@@ -227,6 +227,14 @@ ordering. Field `sortOrder` must be a non-negative integer.
 | `editorial_comment_create` | Reply to Editorial Thread | `content:write` |
 | `editorial_thread_resolve` | Resolve Editorial Thread | `content:write` |
 
+### Task tools
+
+| Tool | Registered title | Required scope |
+| --- | --- | --- |
+| `task_list` | List Tasks | `content:read` |
+| `task_create` | Create Task | `content:write` |
+| `task_update` | Update Task | `content:write` |
+
 ### Settings tools
 
 | Tool | Registered title | Required scope |
@@ -304,6 +312,14 @@ Editorial comment threads are private review notes on an entry, separate from th
 Mention a user in a comment body with `<@USER_ID>`. To find a user's ID, call `editorial_mentionable_list` with part of their display name as `query`; it returns up to 10 users who can take part in threads, without email addresses. Text such as `@Ada` mentions nobody. Mentioning a user who can't take part in threads fails with `VALIDATION_ERROR`. When the site has an email provider, a new comment emails mentioned users and the thread's earlier participants.
 
 `editorial_thread_resolve` resolves a thread, or reopens it with `status: "open"`. Editors can resolve any thread. Other users can resolve threads they started, and Authors can resolve threads on entries they own. Replying to a resolved thread reopens it.
+
+## Tasks
+
+Tasks are work people assign each other on a site, optionally about one entry. `task_list` returns open tasks by default, the earliest due date first, so overdue tasks come first; pass `assignee: "me"` for the caller's own, `status: "done"` or `"all"`, `overdue: true`, or `collection` and `entryId` for the tasks about one entry. Every task tool needs at least Contributor.
+
+`task_create` takes a `title`, and optionally a `description`, an `assigneeId`, a `dueDate` (`YYYY-MM-DD`), and the `collection` and `entryId` of the entry it is about. The assignee must be able to edit the site's content; use `editorial_mentionable_list` to find a person's ID. The assignee gets an in-app notification and, when the site can send email, an email.
+
+`task_update` changes a task's title, note, assignee or due date, or its `status`: `done` closes it and tells its creator, `open` reopens it. The task's creator, its assignee, and Editors can change it.
 
 ## Translations
 

@@ -7,6 +7,7 @@
 
 import { sql, type Kysely, type RawBuilder } from "kysely";
 
+import { ReleaseRepository } from "../../database/repositories/releases.js";
 import {
 	InvalidCursorError,
 	decodeCursor,
@@ -14,6 +15,7 @@ import {
 } from "../../database/repositories/types.js";
 import type { Database } from "../../database/types.js";
 import { validateIdentifier } from "../../database/validate.js";
+import { isMissingTableError } from "../../utils/db-errors.js";
 import type { ApiResult } from "../types.js";
 
 export type CalendarEntryKind = "published" | "scheduled";
@@ -28,9 +30,69 @@ export interface CalendarEntry {
 	at: string;
 }
 
+/** A content release, shown as one event at its scheduled or publish time. */
+export interface CalendarRelease {
+	id: string;
+	name: string;
+	status: string;
+	kind: "published" | "scheduled";
+	at: string;
+	entryCount: number;
+	entries: Array<{ collection: string; id: string }>;
+}
+
 export interface CalendarEntriesResponse {
 	items: CalendarEntry[];
 	nextCursor?: string;
+	/** On the first page: releases scheduled or published in the range. */
+	releases?: CalendarRelease[];
+}
+
+const MAX_CALENDAR_RELEASES = 100;
+
+/**
+ * Releases in the range, and the entries each first published, which the
+ * calendar shows inside their release rather than on their own.
+ */
+async function loadReleases(
+	db: Kysely<Database>,
+	params: CalendarEntriesParams,
+): Promise<{ releases: CalendarRelease[]; folded: Set<string> }> {
+	const folded = new Set<string>();
+	try {
+		const repo = new ReleaseRepository(db);
+		const releases = await repo.listInRange(params.from, params.to, MAX_CALENDAR_RELEASES);
+		const items = await repo.listItemsFor(releases.map((release) => release.id));
+		return {
+			folded,
+			releases: releases.flatMap((release): CalendarRelease[] => {
+				const at = release.status === "scheduled" ? release.scheduledAt : release.publishedAt;
+				if (!at) return [];
+				const members = items.get(release.id) ?? [];
+				if (release.status === "published") {
+					for (const item of members) {
+						if (item.previousStatus && item.previousStatus !== "published") {
+							folded.add(`${item.collection}:${item.entryId}`);
+						}
+					}
+				}
+				return [
+					{
+						id: release.id,
+						name: release.name,
+						status: release.status,
+						kind: release.status === "scheduled" ? "scheduled" : "published",
+						at,
+						entryCount: release.entryCount,
+						entries: members.map((item) => ({ collection: item.collection, id: item.entryId })),
+					},
+				];
+			}),
+		};
+	} catch (error) {
+		if (isMissingTableError(error)) return { releases: [], folded };
+		throw error;
+	}
 }
 
 export interface CalendarEntriesParams {
@@ -200,7 +262,10 @@ export async function handleCalendarEntries(
 ): Promise<ApiResult<CalendarEntriesResponse>> {
 	try {
 		const cursor = params.cursor ? decodeCalendarCursor(params.cursor) : undefined;
-		const streams = await loadStreams(db);
+		const [streams, { releases, folded }] = await Promise.all([
+			loadStreams(db),
+			loadReleases(db, params),
+		]);
 		const results = await Promise.all(
 			streams.map(async (stream) => {
 				const rows = await queryStream(db, stream, params, cursor);
@@ -217,7 +282,8 @@ export async function handleCalendarEntries(
 					a.position - b.position,
 			);
 
-		const items = merged.slice(0, params.limit).map(
+		const page = merged.slice(0, params.limit);
+		const items = page.map(
 			({ row, stream }): CalendarEntry => ({
 				collection: stream.collection,
 				id: row.id,
@@ -231,8 +297,18 @@ export async function handleCalendarEntries(
 		const last = items.at(-1);
 		const nextCursor =
 			merged.length > params.limit && last ? encodeCalendarCursor(last) : undefined;
+		const shown = items.filter(
+			(item) => item.kind !== "published" || !folded.has(`${item.collection}:${item.id}`),
+		);
 
-		return { success: true, data: nextCursor ? { items, nextCursor } : { items } };
+		return {
+			success: true,
+			data: {
+				items: shown,
+				...(nextCursor ? { nextCursor } : {}),
+				...(cursor ? {} : { releases }),
+			},
+		};
 	} catch (error) {
 		if (error instanceof InvalidCursorError) {
 			return { success: false, error: { code: "INVALID_CURSOR", message: error.message } };

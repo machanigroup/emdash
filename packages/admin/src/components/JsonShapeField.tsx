@@ -13,6 +13,7 @@ import { flushSync } from "react-dom";
 import {
 	emptyJsonShapeValue,
 	hasJsonValue,
+	inferJsonShape,
 	isJsonRecord,
 	jsonItemSummary,
 	jsonMemberLabel,
@@ -60,6 +61,11 @@ interface ShapeNodeProps extends JsonShapeFieldProps {
 	labelledBy?: string;
 }
 
+/** A label that wraps a long unbroken word, such as a list item's text, instead of widening the form. */
+function wrapping(label: string) {
+	return <span className="min-w-0 [overflow-wrap:anywhere]">{label}</span>;
+}
+
 function Description({ id, text }: { id: string; text?: string }) {
 	if (!text) return null;
 	return (
@@ -69,13 +75,42 @@ function Description({ id, text }: { id: string; text?: string }) {
 	);
 }
 
+/** Whether `value` is the kind of value `shape` draws. What's inside a container is checked by its own node. */
+function fitsKind(shape: JsonShape, value: unknown) {
+	if (value == null) return true;
+	switch (shape.type) {
+		case "object":
+		case "map":
+			return isJsonRecord(value);
+		case "list":
+			return Array.isArray(value);
+		case "text":
+			return typeof value === "string" || typeof value === "number";
+		case "richText":
+			return typeof value === "string" || Array.isArray(value);
+		case "image":
+		case "link":
+			return typeof value === "string" || isJsonRecord(value);
+		case "number":
+			return typeof value === "number";
+		case "boolean":
+			return typeof value === "boolean";
+	}
+}
+
 function ShapeNode(props: ShapeNodeProps) {
 	const { shape } = props;
+	if (!fitsKind(shape, props.value)) {
+		const { shape: _shape, ...rest } = props;
+		return <MismatchNode {...rest} />;
+	}
 	switch (shape.type) {
 		case "object":
 			return <ObjectNode {...props} shape={shape} />;
 		case "list":
 			return <ListNode {...props} shape={shape} />;
+		case "map":
+			return <MapNode {...props} shape={shape} />;
 		case "text":
 			return <TextNode {...props} shape={shape} />;
 		case "richText":
@@ -95,41 +130,37 @@ type NodeProps<T extends JsonShape["type"]> = Omit<ShapeNodeProps, "shape"> & {
 	shape: Extract<JsonShape, { type: T }>;
 };
 
-/** A value of the wrong kind for its shape is shown as JSON, so a save never drops it unseen. */
+/**
+ * A value of the wrong kind for its shape is drawn as it is stored, so a save
+ * never drops it unseen and no one has to edit it as JSON.
+ */
 function MismatchNode({
 	id,
 	label,
 	value,
 	onChange,
 	readOnly,
-}: Omit<ShapeNodeProps, "shape" | "depth">) {
+	depth = 1,
+	labelledBy,
+}: Omit<ShapeNodeProps, "shape" | "depth"> & { depth?: number }) {
 	const { t } = useLingui();
-	const [text, setText] = React.useState(() => JSON.stringify(value, null, 2));
-	const [invalid, setInvalid] = React.useState(false);
+	const shape = React.useMemo(() => inferJsonShape(value), [value]);
+	const noteId = `${id}-as-stored`;
 	return (
-		<div className="grid min-w-0 gap-1">
-			<InputArea
-				id={id}
-				dir="ltr"
-				label={label}
-				value={text}
-				rows={4}
-				disabled={readOnly}
-				className="font-mono text-base"
-				onChange={(event) => setText(event.target.value)}
-				onBlur={() => {
-					try {
-						onChange(JSON.parse(text));
-						setInvalid(false);
-					} catch {
-						setInvalid(true);
-					}
-				}}
-			/>
-			<p className="text-xs leading-4 text-kumo-subtle">
-				{t`This value does not match the structure defined for it, so it is shown as JSON.`}
+		<div className="grid min-w-0 gap-2">
+			<p id={noteId} className="text-xs leading-4 text-kumo-subtle [overflow-wrap:anywhere]">
+				{t`This value doesn’t match the structure defined for it, so it’s shown as it is stored. Nothing in it is lost.`}
 			</p>
-			{invalid && <p className="text-xs leading-4 text-kumo-danger">{t`Invalid JSON`}</p>}
+			<ShapeNode
+				id={id}
+				label={label}
+				shape={shape}
+				value={value}
+				onChange={onChange}
+				readOnly={readOnly}
+				depth={depth}
+				labelledBy={labelledBy}
+			/>
 		</div>
 	);
 }
@@ -143,12 +174,18 @@ const FOCUSABLE = "button, input, textarea, select, [contenteditable=true], [tab
 const FilterContext = React.createContext("");
 
 function isContainer(shape: JsonShape) {
-	return shape.type === "object" || shape.type === "list";
+	return shape.type === "object" || shape.type === "list" || shape.type === "map";
 }
 
 function fitsContainer(shape: JsonShape, value: unknown) {
 	if (value == null) return true;
 	return shape.type === "list" ? Array.isArray(value) : isJsonRecord(value);
+}
+
+function containerSummary(shape: JsonShape, value: unknown) {
+	if (shape.type === "list") return itemCount(Array.isArray(value) ? value.length : 0);
+	if (shape.type === "map") return entryCount(isJsonRecord(value) ? Object.keys(value).length : 0);
+	return undefined;
 }
 
 interface BlockProps {
@@ -271,9 +308,7 @@ function ObjectMembers({
 				key={member.key}
 				id={memberId}
 				label={memberLabel}
-				summary={
-					member.type === "list" ? itemCount(Array.isArray(value) ? value.length : 0) : undefined
-				}
+				summary={containerSummary(member, value)}
 				defaultOpen={defaultOpen(member)}
 				matches={query !== "" && jsonShapeMatches(member, memberLabel, query)}
 			>
@@ -285,6 +320,10 @@ function ObjectMembers({
 
 function itemCount(count: number) {
 	return plural(count, { one: "# item", other: "# items" });
+}
+
+function entryCount(count: number) {
+	return plural(count, { one: "# entry", other: "# entries" });
 }
 
 function nestedDefaultOpen(member: JsonShapeMember) {
@@ -301,11 +340,6 @@ function ObjectNode({
 	depth,
 	labelledBy,
 }: NodeProps<"object">) {
-	if (value != null && !isJsonRecord(value)) {
-		return (
-			<MismatchNode id={id} label={label} value={value} onChange={onChange} readOnly={readOnly} />
-		);
-	}
 	const record = isJsonRecord(value) ? value : {};
 	if (depth === 0 && !labelledBy) {
 		return (
@@ -396,6 +430,8 @@ function RootObject({
 	const matches = (member: JsonShapeMember) =>
 		!filter || jsonShapeMatches(member, jsonMemberLabel(member), filter);
 	const visible = shape.fields.filter((member) => shown(member) && matches(member));
+	const declared = new Set(shape.fields.map((member) => member.key));
+	const undeclared = filter ? [] : Object.keys(record).filter((key) => !declared.has(key));
 	const others = shape.fields.filter((member) => !shown(member) && matches(member));
 
 	const keep = (key: string) => {
@@ -441,6 +477,15 @@ function RootObject({
 					{t`No fields match “${query.trim()}”`}
 				</p>
 			)}
+			{undeclared.length > 0 && (
+				<UndeclaredValues
+					id={`${id}.other-values`}
+					keys={undeclared}
+					record={record}
+					onChange={onChange}
+					readOnly={readOnly}
+				/>
+			)}
 			{others.length > 0 && (
 				<div
 					role="group"
@@ -483,6 +528,65 @@ function RootObject({
 	);
 }
 
+/**
+ * Keys the entry holds that its shape doesn't declare, drawn as stored under one closed block,
+ * so every value can be reached without JSON.
+ */
+function UndeclaredValues({
+	id,
+	keys,
+	record,
+	onChange,
+	readOnly,
+}: {
+	id: string;
+	keys: string[];
+	record: Record<string, unknown>;
+	onChange: (value: unknown) => void;
+	readOnly?: boolean;
+}) {
+	const { t } = useLingui();
+	const subset = Object.fromEntries(keys.map((key) => [key, record[key]]));
+	const [shape] = React.useState(() => inferJsonShape(subset));
+	return (
+		<Block
+			id={id}
+			label={t`Other values`}
+			summary={plural(keys.length, { one: "# value", other: "# values" })}
+			defaultOpen={false}
+		>
+			{(labelId) => (
+				<>
+					<p className="text-xs leading-4 text-kumo-subtle">
+						{t`This entry holds these values, but the field’s structure doesn’t describe them, so they’re shown as stored.`}
+					</p>
+					<ShapeNode
+						id={id}
+						label={t`Other values`}
+						shape={shape}
+						value={subset}
+						onChange={(next) => {
+							const nextRecord = isJsonRecord(next) ? next : {};
+							const merged: Record<string, unknown> = {};
+							for (const [key, member] of Object.entries(record)) {
+								if (!keys.includes(key)) merged[key] = member;
+								else if (Object.hasOwn(nextRecord, key)) merged[key] = nextRecord[key];
+							}
+							for (const [key, member] of Object.entries(nextRecord)) {
+								if (!Object.hasOwn(merged, key)) merged[key] = member;
+							}
+							onChange(merged);
+						}}
+						readOnly={readOnly}
+						depth={1}
+						labelledBy={labelId}
+					/>
+				</>
+			)}
+		</Block>
+	);
+}
+
 function ListNode({
 	id,
 	label,
@@ -500,11 +604,6 @@ function ListNode({
 		() => !Array.isArray(value) || value.length <= OPEN_LIST_ITEMS,
 	);
 	const [addedKeys, setAddedKeys] = React.useState<ReadonlySet<string>>(() => new Set());
-	if (value != null && !Array.isArray(value)) {
-		return (
-			<MismatchNode id={id} label={label} value={value} onChange={onChange} readOnly={readOnly} />
-		);
-	}
 	const items: unknown[] = Array.isArray(value) ? value : [];
 	while (keys.current.length < items.length) keys.current.push(`item-${nextKey.current++}`);
 	if (keys.current.length > items.length) keys.current.length = items.length;
@@ -643,16 +742,216 @@ function ListNode({
 	);
 }
 
+function MapNode({
+	id,
+	label,
+	shape,
+	value,
+	onChange,
+	readOnly,
+	depth,
+	labelledBy,
+}: NodeProps<"map">) {
+	const { t } = useLingui();
+	const record = isJsonRecord(value) ? value : {};
+	const entries = Object.entries(record);
+	const keyLabel = shape.keyLabel ?? t`Key`;
+	const valueLabel = shape.values.label ?? t`Value`;
+	const labelId = `${id}-label`;
+	const [newKey, setNewKey] = React.useState("");
+	const [addedKeys, setAddedKeys] = React.useState<ReadonlySet<string>>(() => new Set());
+	const [startedShort] = React.useState(() => entries.length <= OPEN_LIST_ITEMS);
+	const trimmedNewKey = newKey.trim();
+	const newKeyTaken = Object.hasOwn(record, trimmedNewKey);
+
+	const rename = (from: string, to: string) => {
+		const next: Record<string, unknown> = {};
+		for (const [key, member] of entries) next[key === from ? to : key] = member;
+		onChange(next);
+	};
+	const remove = (key: string) => {
+		const next = { ...record };
+		delete next[key];
+		onChange(next);
+	};
+	const add = () => {
+		if (!trimmedNewKey || newKeyTaken) return;
+		setAddedKeys((current) => new Set(current).add(trimmedNewKey));
+		onChange({ ...record, [trimmedNewKey]: emptyJsonShapeValue(shape.values) });
+		setNewKey("");
+	};
+
+	return (
+		<div
+			id={id}
+			role="group"
+			aria-labelledby={labelledBy ?? labelId}
+			className="@container grid min-w-0 gap-2"
+		>
+			{!labelledBy && (
+				<span
+					id={labelId}
+					className="text-base font-medium text-kumo-default [overflow-wrap:anywhere]"
+				>
+					{label}
+				</span>
+			)}
+			<Description id={`${id}-description`} text={shape.description} />
+			{entries.length === 0 ? (
+				<p className="rounded-lg border-2 border-dashed p-4 text-center text-xs leading-4 text-kumo-subtle">
+					{t`No entries yet`}
+				</p>
+			) : (
+				<ul className="grid min-w-0 gap-2">
+					{entries.map(([key, member], index) => {
+						const entryId = `${id}.${index}`;
+						const removeButton = readOnly ? null : (
+							<Button
+								type="button"
+								variant="ghost"
+								shape="square"
+								size="sm"
+								aria-label={t`Remove ${key}`}
+								onClick={() => remove(key)}
+							>
+								<Trash className="h-3.5 w-3.5 text-kumo-danger" />
+							</Button>
+						);
+						const keyInput = (
+							<MapKeyInput
+								id={`${entryId}.key`}
+								label={keyLabel}
+								value={key}
+								taken={(next) => next !== key && Object.hasOwn(record, next)}
+								onCommit={(next) => rename(key, next)}
+								readOnly={readOnly}
+							/>
+						);
+						if (!isContainer(shape.values)) {
+							return (
+								<li
+									key={key}
+									className="grid min-w-0 items-end gap-2 rounded-lg border border-kumo-line p-3 @md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)_auto] [&_input]:min-w-0 [&>*]:min-w-0"
+								>
+									{keyInput}
+									<ShapeNode
+										id={`${entryId}.value`}
+										label={valueLabel}
+										shape={shape.values}
+										value={member}
+										onChange={(next) => onChange({ ...record, [key]: next })}
+										readOnly={readOnly}
+										depth={depth + 1}
+									/>
+									<div className="flex justify-end">{removeButton}</div>
+								</li>
+							);
+						}
+						return (
+							<li key={key} className="min-w-0">
+								<Block
+									id={entryId}
+									label={key}
+									summary={containerSummary(shape.values, member)}
+									defaultOpen={startedShort || addedKeys.has(key)}
+									actions={removeButton}
+								>
+									{(entryLabelId) => (
+										<>
+											{keyInput}
+											<ShapeNode
+												id={`${entryId}.value`}
+												label={valueLabel}
+												shape={shape.values}
+												value={member}
+												onChange={(next) => onChange({ ...record, [key]: next })}
+												readOnly={readOnly}
+												depth={depth + 1}
+												labelledBy={entryLabelId}
+											/>
+										</>
+									)}
+								</Block>
+							</li>
+						);
+					})}
+				</ul>
+			)}
+			{!readOnly && (
+				<div className="grid min-w-0 items-end gap-2 @md:grid-cols-[minmax(0,1fr)_auto]">
+					<Input
+						id={`${id}.new-key`}
+						label={t`New ${keyLabel}`}
+						dir="auto"
+						value={newKey}
+						onChange={(event) => setNewKey(event.target.value)}
+						onKeyDown={(event) => {
+							if (event.key !== "Enter") return;
+							event.preventDefault();
+							add();
+						}}
+						error={newKeyTaken ? t`${trimmedNewKey} is already in the list` : undefined}
+					/>
+					<div>
+						<Button
+							type="button"
+							variant="outline"
+							size="sm"
+							icon={<Plus />}
+							disabled={!trimmedNewKey || newKeyTaken}
+							onClick={add}
+						>
+							{t`Add entry`}
+						</Button>
+					</div>
+				</div>
+			)}
+		</div>
+	);
+}
+
+/** A map entry's key, renamed when the input loses focus. An empty or taken key goes back to the old one. */
+function MapKeyInput({
+	id,
+	label,
+	value,
+	taken,
+	onCommit,
+	readOnly,
+}: {
+	id: string;
+	label: string;
+	value: string;
+	taken: (key: string) => boolean;
+	onCommit: (key: string) => void;
+	readOnly?: boolean;
+}) {
+	const { t } = useLingui();
+	const [text, setText] = React.useState(value);
+	const trimmed = text.trim();
+	const clash = trimmed !== value && taken(trimmed);
+	return (
+		<Input
+			id={id}
+			label={wrapping(label)}
+			dir="auto"
+			value={text}
+			disabled={readOnly}
+			onChange={(event) => setText(event.target.value)}
+			onBlur={() => {
+				if (trimmed && trimmed !== value && !clash) onCommit(trimmed);
+				else setText(value);
+			}}
+			error={clash ? t`${trimmed} is already in the list` : !trimmed ? t`Enter a key` : undefined}
+		/>
+	);
+}
+
 function TextNode({ id, label, shape, value, onChange, readOnly }: NodeProps<"text">) {
-	if (value != null && typeof value !== "string" && typeof value !== "number") {
-		return (
-			<MismatchNode id={id} label={label} value={value} onChange={onChange} readOnly={readOnly} />
-		);
-	}
-	const text = typeof value === "string" ? value : value == null ? "" : String(value);
+	const text = typeof value === "string" ? value : typeof value === "number" ? String(value) : "";
 	const common = {
 		id,
-		label,
+		label: wrapping(label),
 		value: text,
 		dir: "auto" as const,
 		required: shape.required,
@@ -674,7 +973,7 @@ function RichTextNode({ id, label, shape, value, onChange, readOnly }: NodeProps
 		return (
 			<InputArea
 				id={id}
-				label={label}
+				label={wrapping(label)}
 				value={value}
 				dir="auto"
 				rows={4}
@@ -783,7 +1082,7 @@ function NumberNode({ id, label, shape, value, onChange, readOnly }: NodeProps<"
 	return (
 		<Input
 			id={id}
-			label={label}
+			label={wrapping(label)}
 			type="number"
 			value={typeof value === "number" ? String(value) : ""}
 			step={shape.integer ? "1" : "any"}
