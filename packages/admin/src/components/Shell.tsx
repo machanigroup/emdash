@@ -7,6 +7,7 @@ import * as React from "react";
 import type { AdminManifest } from "../lib/api/client.js";
 import { useCurrentUser } from "../lib/api/current-user";
 import type { BreadcrumbRouteMeta } from "../lib/breadcrumb-trail.js";
+import { useSidebarOpenState } from "../lib/sidebar-open-state.js";
 import { getLocaleDir } from "../locales/config.js";
 import { useLocale } from "../locales/useLocale.js";
 import { BreadcrumbProvider } from "./AdminBreadcrumbs.js";
@@ -78,6 +79,7 @@ export function Shell({ children, manifest }: ShellProps) {
 	const { t, i18n } = useLingui();
 
 	const { data: user } = useCurrentUser();
+	const sidebarOpen = useSidebarOpenState();
 	const { locale } = useLocale();
 	const sidebarSide = getLocaleDir(locale) === "rtl" ? "right" : "left";
 	const fullBleed = useMatches({
@@ -153,6 +155,8 @@ export function Shell({ children, manifest }: ShellProps) {
 		>
 			<Sidebar.Provider
 				defaultOpen
+				open={sidebarOpen.open}
+				onOpenChange={sidebarOpen.onOpenChange}
 				side={sidebarSide}
 				style={
 					{

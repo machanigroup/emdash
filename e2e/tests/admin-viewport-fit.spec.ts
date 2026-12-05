@@ -57,6 +57,7 @@ test.describe("the admin fits the screen", () => {
 
 	for (const screen of SCREENS) {
 		const phone = screen.width < 768;
+		const tablet = screen.width >= 768 && screen.width < 1024;
 
 		test(`the dashboard at ${screen.width}x${screen.height}`, async ({ admin, page }) => {
 			await openAt(page, () => admin.goToDashboard(), screen);
@@ -65,6 +66,13 @@ test.describe("the admin fits the screen", () => {
 			await expect(page.getByTestId("dashboard-ops")).toBeVisible();
 
 			expect(await windowScroll(page)).toEqual({ down: 0, sideways: 0 });
+			if (tablet) {
+				// Tablets start with the icon rail, so the dashboard gets two full-width columns.
+				await expect(page.locator('[data-sidebar="sidebar"]').first()).toHaveAttribute(
+					"data-state",
+					"collapsed",
+				);
+			}
 			const dashboard = page.getByTestId("dashboard");
 			if (phone) {
 				// On phones the dashboard is the one region that scrolls inside the fixed shell.
