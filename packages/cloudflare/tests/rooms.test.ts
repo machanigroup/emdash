@@ -48,8 +48,15 @@ describe("handleRoomUpgrade", () => {
 		expect(rooms.stub.fetch).toHaveBeenCalledWith(request);
 	});
 
+	it("forwards a multi-site site's room upgrade to that site's room for the entry", async () => {
+		const request = upgrade(`${ROOM_URL}&site=01JSITEA0000000000000000AA`);
+		await handleRoomUpgrade(request, { EMDASH_ROOMS: rooms });
+		expect(rooms.getByName).toHaveBeenCalledWith("01JSITEA0000000000000000AA/posts:01 ID");
+	});
+
 	it.each([
 		["a request that isn't an upgrade", new Request(ROOM_URL)],
+		["an upgrade naming a site no room could have", upgrade(`${ROOM_URL}&site=a%2Fb`)],
 		["an upgrade that isn't a GET", upgrade(ROOM_URL, "POST")],
 		["an upgrade without a token", upgrade(ROOM_PATH)],
 		[

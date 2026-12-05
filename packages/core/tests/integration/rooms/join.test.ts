@@ -8,6 +8,7 @@ import { POST as joinRoute } from "../../../src/astro/routes/api/content/[collec
 import { ContentRepository } from "../../../src/database/repositories/content.js";
 import { EntryLockRepository } from "../../../src/database/repositories/entry-locks.js";
 import type { EmDashRuntime } from "../../../src/emdash-runtime.js";
+import { runWithContext } from "../../../src/request-context.js";
 import type { Fingerprint, RoomHost, TokenClaims } from "../../../src/rooms/types.js";
 import { SchemaRegistry } from "../../../src/schema/registry.js";
 import { createTestRuntime } from "../../utils/mcp-runtime.js";
@@ -115,6 +116,22 @@ describeEachDialect("room join", (dialect) => {
 			leaseSeconds: 300,
 		});
 	}
+
+	it("gives a multi-site site's editors the room of that site's entry, named in the socket URL", async () => {
+		const entry = await createEntry({ slug: "hello" });
+		const rooms = fakeRooms({ token: "secret" });
+		const site = "01JSITEA0000000000000000AA";
+
+		const result = await runWithContext({ editMode: false, siteId: site }, () =>
+			join(rooms, { id: "hello" }),
+		);
+
+		expect(result).toMatchObject({
+			success: true,
+			data: { mode: "room", url: `/_emdash/api/content/post/${entry.id}/room?site=${site}` },
+		});
+		expect(rooms.issueToken).toHaveBeenCalledWith(`${site}/post:${entry.id}`, expect.anything());
+	});
 
 	it("gives co-editors a room on the join route's own path, with the checked entry", async () => {
 		const entry = await createEntry({ slug: "hello" });

@@ -477,7 +477,7 @@ See [MCP Server Reference](/reference/mcp-server/) for token creation and client
 
 **Optional.** Lets several people edit an entry in the admin at the same time. The default is `false`. Co-editing applies to collections with revision support, and runs on these hosts:
 
-- Node.js sites that use the `@astrojs/node` adapter, except in `node:cluster` workers. [Co-editing on Node.js](/deployment/nodejs/#co-editing) covers reverse proxies, several processes and shutdown.
+- Node.js sites that use the `@astrojs/node` adapter, except in `node:cluster` workers and [multi-site](/guides/multi-site/) deployments. [Co-editing on Node.js](/deployment/nodejs/#co-editing) covers reverse proxies, several processes and shutdown.
 - Cloudflare Workers sites with the `EMDASH_ROOMS` Durable Object binding and the room classes exported from the Worker entry point. The Cloudflare templates include both; [Co-editing on Cloudflare](/deployment/cloudflare/#co-editing) shows the setup for an existing site.
 
 On other hosts, and on a Cloudflare site without the binding, the editor uses single-editor mode, where opening an entry takes an [edit lock](/guides/working-with-content/#edit-locks). [Edit with other people](/guides/working-with-content/#edit-with-other-people) describes what editors see.

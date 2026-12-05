@@ -4,7 +4,11 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { ContentRepository } from "../../../src/database/repositories/content.js";
 import type { EmDashRuntime } from "../../../src/emdash-runtime.js";
 import { definePlugin } from "../../../src/plugins/define-plugin.js";
-import { runInFreshRequestContext } from "../../../src/request-context.js";
+import {
+	getRequestContext,
+	runInFreshRequestContext,
+	runWithContext,
+} from "../../../src/request-context.js";
 import { createRoomSite } from "../../../src/rooms/site.js";
 import type { CheckpointInput, EntryRef, LoadedEntry, RoomSite } from "../../../src/rooms/types.js";
 import { SchemaRegistry } from "../../../src/schema/registry.js";
@@ -225,6 +229,29 @@ describeEachDialect("RoomSite", (dialect) => {
 				trashed: { ok: false, reason: "NOT_FOUND", code: "NOT_FOUND" },
 				noRevisions: { ok: false, reason: "REFUSED", code: "DRAFT_NOT_STAGED" },
 			});
+		});
+
+		it("rechecks the actor's site access first, refusing one the control plane no longer lets in", async () => {
+			const entry = await createEntry();
+			const { rev } = await load(entry);
+			const checked: string[] = [];
+			const multiSite = createRoomSite((fn) =>
+				runInFreshRequestContext(() => {
+					const refreshSiteAccount = async (userId: string) => {
+						checked.push(userId);
+						return userId === AUTHOR.id ? Role.AUTHOR : null;
+					};
+					return runWithContext({ ...getRequestContext()!, refreshSiteAccount }, () => fn(runtime));
+				}),
+			);
+			const edit = { data: { title: "Edited" } };
+
+			const removed = await multiSite.save(entry, checkpoint({ ...edit, rev }));
+			const member = await multiSite.save(entry, checkpoint({ ...edit, actorId: AUTHOR.id, rev }));
+
+			expect(removed).toMatchObject({ ok: false, reason: "FORBIDDEN", code: "FORBIDDEN" });
+			expect(member).toMatchObject({ ok: true });
+			expect(checked).toEqual([EDITOR.id, AUTHOR.id]);
 		});
 
 		it("applies the site-write fence, as a refusal", async () => {

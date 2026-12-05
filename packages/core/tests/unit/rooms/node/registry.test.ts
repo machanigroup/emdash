@@ -10,6 +10,7 @@ import * as Y from "yjs";
 
 import { timestampOffset } from "../../../../src/database/repositories/entry-locks.js";
 import type { Database } from "../../../../src/database/types.js";
+import type { EmDashRuntime } from "../../../../src/emdash-runtime.js";
 import { isClaimedElsewhere, KyselyRoomStore } from "../../../../src/rooms/kysely-store.js";
 import {
 	CLAIM_RENEWAL_MS,
@@ -332,5 +333,14 @@ describe("createRoomHost", () => {
 
 		cluster.isWorker = true;
 		expect(createRoomHost(runtime)).toBeNull();
+	});
+
+	it("gives a multi-site runtime no host, so each site's editors use single-editor mode", () => {
+		const runtime = createTestRuntime(db);
+		const multiSite = Object.assign(Object.create(runtime) as EmDashRuntime, {
+			config: { ...runtime.config, multiSite: { controlPlane: {}, databases: {} } },
+		});
+
+		expect(createRoomHost(multiSite)).toBeNull();
 	});
 });

@@ -11,7 +11,8 @@ import { RevisionRepository } from "../../database/repositories/revision.js";
 import { EmDashValidationError, type ContentItem } from "../../database/repositories/types.js";
 import type { Database } from "../../database/types.js";
 import { resolveConfiguredLocale } from "../../i18n/config.js";
-import { roomId, type RoomAccess, type RoomHost } from "../../rooms/types.js";
+import { siteEntry } from "../../rooms/scope.js";
+import { roomId, type EntryRef, type RoomAccess, type RoomHost } from "../../rooms/types.js";
 import { isMissingTableError } from "../../utils/db-errors.js";
 import { entryEditAccess } from "../authorize.js";
 import { ErrorCode } from "../errors.js";
@@ -66,9 +67,10 @@ const singleEditor = (): ApiResult<RoomJoinResult> => ({
 const roomBusy = () =>
 	failure(ErrorCode.ROOM_BUSY, "The entry's room isn't available here right now. Join again soon.");
 
-/** The join route's own path, where the client opens its socket. */
-function roomUrl(basePath: string, collection: string, entryId: string): string {
-	return `${basePath}/_emdash/api/content/${encodeURIComponent(collection)}/${encodeURIComponent(entryId)}/room`;
+/** The join route's own path, where the client opens its socket, with the entry's site. */
+function roomUrl(basePath: string, entry: EntryRef): string {
+	const path = `${basePath}/_emdash/api/content/${encodeURIComponent(entry.collection)}/${encodeURIComponent(entry.id)}/room`;
+	return entry.site === undefined ? path : `${path}?site=${encodeURIComponent(entry.site)}`;
 }
 
 function findEntry(
@@ -119,7 +121,8 @@ async function joinOnce(
 ): Promise<ApiResult<RoomJoinResult> | "stale"> {
 	const entry = await findEntry(db, input, { includeTrashed: false });
 	if (!entry) return failure(ErrorCode.NOT_FOUND, "Content item not found");
-	const room = roomId({ collection: input.collection, id: entry.id });
+	const ref = siteEntry({ collection: input.collection, id: entry.id });
+	const room = roomId(ref);
 
 	if (!rooms || input.playground) return singleEditor();
 	const manifest = await input.getManifest();
@@ -179,7 +182,7 @@ async function joinOnce(
 		success: true,
 		data: {
 			mode: "room",
-			url: roomUrl(input.basePath, input.collection, entry.id),
+			url: roomUrl(input.basePath, ref),
 			token: issued.token,
 			access,
 		},

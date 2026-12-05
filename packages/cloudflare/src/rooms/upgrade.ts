@@ -13,7 +13,7 @@ export function handleRoomUpgrade(request: Request, env: unknown): Promise<Respo
 	const url = new URL(request.url);
 	const token = url.searchParams.get("token");
 	if (token === null) return null;
-	const roomId = roomIdFromPath(url.pathname);
+	const roomId = roomIdFromPath(url.pathname, url.searchParams.get("site"));
 	const rooms = roomsBinding(env);
 	if (!roomId || !parseRoomId(roomId) || !rooms) return null;
 	// Any name creates its Durable Object, so a token no room could have issued stops here.

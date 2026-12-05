@@ -9,7 +9,7 @@ import dc from "node:diagnostics_channel";
 const { createRoomHost } = await import(process.argv[2]);
 
 async function report() {
-	const host = createRoomHost({ db: null });
+	const host = createRoomHost({ db: null, config: {} });
 	await host?.shutdown();
 	return { host: host !== null, watching: dc.hasSubscribers("http.server.response.finish") };
 }

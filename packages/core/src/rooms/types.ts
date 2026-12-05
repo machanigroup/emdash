@@ -19,26 +19,39 @@ export type {
 	RoomAccess,
 } from "@emdash-cms/admin/internal/co-editing/types";
 
-export type EntryRef = { collection: string; id: string };
+/** An entry, and under multi-site the ID of the site whose database holds it. */
+export type EntryRef = { collection: string; id: string; site?: string };
 
-/** The room's ID on Node.js: `{collection}:{entry ID}`. Collection slugs can't contain `:`. */
+const SITE_ID = /^[\w-]+$/;
+
+/**
+ * The room's ID: `{collection}:{entry ID}`, or `{site ID}/{collection}:{entry ID}` for an entry of a
+ * multi-site site, whose entry IDs can repeat on another site. Collection slugs and site IDs
+ * contain neither `/` nor `:`.
+ */
 export function roomId(entry: EntryRef): string {
-	return `${entry.collection}:${entry.id}`;
+	const id = `${entry.collection}:${entry.id}`;
+	return entry.site === undefined ? id : `${entry.site}/${id}`;
 }
 
 const ROOM_PATH = /\/_emdash\/api\/content\/([^/]+)\/([^/]+)\/room$/;
 
 /**
  * The room ID a room upgrade path is for, `/_emdash/api/content/{collection}/{id}/room` under any
- * base path, or null when it isn't one.
+ * base path, or null when it isn't one. `site` is the upgrade's `site` query parameter, which a
+ * multi-site site's room URL carries.
  */
-export function roomIdFromPath(pathname: string): string | null {
+export function roomIdFromPath(pathname: string, site?: string | null): string | null {
 	const match = ROOM_PATH.exec(pathname);
 	if (!match) return null;
+	if (site !== undefined && site !== null && !SITE_ID.test(site)) return null;
 	try {
+		const collection = decodeURIComponent(match[1] ?? "");
+		if (collection.includes("/")) return null;
 		return roomId({
-			collection: decodeURIComponent(match[1] ?? ""),
+			collection,
 			id: decodeURIComponent(match[2] ?? ""),
+			...(site ? { site } : {}),
 		});
 	} catch {
 		return null;
@@ -49,7 +62,14 @@ export function roomIdFromPath(pathname: string): string | null {
 export function parseRoomId(id: string): EntryRef | null {
 	const colon = id.indexOf(":");
 	if (colon <= 0 || colon === id.length - 1) return null;
-	return { collection: id.slice(0, colon), id: id.slice(colon + 1) };
+	const scope = id.slice(0, colon);
+	const entryId = id.slice(colon + 1);
+	const slash = scope.indexOf("/");
+	if (slash === -1) return { collection: scope, id: entryId };
+	const site = scope.slice(0, slash);
+	const collection = scope.slice(slash + 1);
+	if (!SITE_ID.test(site) || !collection || collection.includes("/")) return null;
+	return { collection, id: entryId, site };
 }
 
 /** A room token's random bytes. The token is their base64url encoding, without padding. */

@@ -18,7 +18,9 @@ async function site() {
 		import("emdash/middleware"),
 		import("emdash/internal/co-editing/site"),
 	]);
-	return createRoomSite((fn) => withEmDashRuntime(fn));
+	return createRoomSite((fn, entry) =>
+		withEmDashRuntime(fn, entry.site === undefined ? {} : { siteId: entry.site }),
+	);
 }
 
 export class EmDashRoomSite extends WorkerEntrypoint {

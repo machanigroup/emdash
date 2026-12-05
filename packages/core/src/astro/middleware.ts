@@ -473,10 +473,16 @@ function runOnSite<T>(site: RequestSite, fn: (runtime: EmDashRuntime) => Promise
  * auth or CSRF checks, same trust level as plugin cron. Never expose it to
  * user input without validating that input yourself.
  *
- * Throws when EmDash is not configured (no `emdash()` Astro integration).
+ * With `multiSite`, the callback gets the deployment's default site unless
+ * `options.siteId` names an active site. A named site's accounts are rechecked
+ * against the control plane, as a request on the site rechecks them.
+ *
+ * Throws when EmDash is not configured (no `emdash()` Astro integration), or
+ * when `options.siteId` names no active site.
  */
 export async function withEmDashRuntime<T>(
 	run: (runtime: EmDashRuntime) => T | Promise<T>,
+	options: { siteId?: string } = {},
 ): Promise<T> {
 	const config = getConfig();
 	if (!config) {
@@ -484,7 +490,60 @@ export async function withEmDashRuntime<T>(
 			"EmDash is not configured — withEmDashRuntime() requires the emdash() Astro integration.",
 		);
 	}
-	return runOutsideRequest(config, async (runtime) => run(runtime));
+	if (options.siteId === undefined) {
+		return runOutsideRequest(config, async (runtime) => run(runtime));
+	}
+	return runOnSiteById(config, options.siteId, async (runtime) => run(runtime));
+}
+
+async function runOnSiteById<T>(
+	config: EmDashConfig,
+	siteId: string,
+	fn: (runtime: EmDashRuntime) => Promise<T>,
+): Promise<T> {
+	if (!config.multiSite) {
+		throw new Error(`withEmDashRuntime() was given site ${siteId}, but multiSite isn't configured`);
+	}
+	if (typeof virtualCreateDialect !== "function") {
+		throw new Error("multiSite requires a database adapter");
+	}
+	const router = getSiteRouter({ ...config, multiSite: config.multiSite }, virtualCreateDialect);
+	const scoped = createRequestScopedDb({
+		config: router.controlPlaneOptions,
+		isAuthenticated: true,
+		isWrite: true,
+		canUseCachedBinding: false,
+		cookies: NOOP_COOKIE_JAR,
+		url: CRON_EVENT_URL,
+	});
+	const parent = getRequestContext();
+	const base = parent ?? { editMode: false };
+	try {
+		return await runWithContext(
+			scoped ? { ...base, controlPlaneDb: scoped.db } : base,
+			async () => {
+				const site = await router.siteById(siteId);
+				if (!site) throw new Error(`[emdash:multisite] Site ${siteId} isn't active`);
+				return runOnSite(site, (runtime) => {
+					const refreshSiteAccount = (userId: string) =>
+						refreshAccountFromControlPlane(
+							router.controlPlane,
+							router.controlAccounts,
+							runtime.db,
+							site.siteId,
+							userId,
+						).catch((error: unknown) => {
+							console.error("[emdash:multisite] rechecking a user's site access failed:", error);
+							return null;
+						});
+					const inner = getRequestContext() ?? { editMode: false };
+					return runWithContext({ ...inner, refreshSiteAccount }, () => fn(runtime));
+				});
+			},
+		);
+	} finally {
+		scoped?.close?.();
+	}
 }
 
 /**
