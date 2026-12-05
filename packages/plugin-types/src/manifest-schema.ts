@@ -11,6 +11,7 @@ import { z } from "zod";
 
 import { capabilitiesToDeclaredAccess, declaredAccessToCapabilities } from "./index.js";
 import type { PluginManifest } from "./index.js";
+import { portableTextBlocksSchema } from "./portable-text-blocks.js";
 import {
 	isJsonPostRouteContract,
 	manifestRouteEntrySchema,
@@ -334,6 +335,7 @@ const pluginAdminConfigSchema = z
 		widgets: z.array(dashboardWidgetSchema).optional(),
 		editorPanels: z.array(editorPanelSchema).max(32).optional(),
 		editorActions: z.array(editorActionSchema).max(32).optional(),
+		portableTextBlocks: portableTextBlocksSchema.optional(),
 		fieldWidgets: z
 			.array(
 				z.object({

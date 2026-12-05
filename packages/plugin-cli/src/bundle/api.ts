@@ -30,6 +30,8 @@ import { copyFile, mkdir, mkdtemp, readdir, readFile, rm, stat } from "node:fs/p
 import { tmpdir } from "node:os";
 import { extname, join, resolve } from "node:path";
 
+import { portableTextBlocksSchema } from "@emdash-cms/plugin-types";
+
 import { buildPlugin, BuildError, type BuildLogger, type BuildResult } from "../build/api.js";
 import { formatPackageReleaseIdentifier } from "../package-identifier.js";
 import { CAPABILITY_RENAMES, isDeprecatedCapability, type PluginManifest } from "./types.js";
@@ -219,15 +221,17 @@ export async function bundlePlugin(options: BundleOptions): Promise<BundleResult
 			}
 		}
 
-		// Trusted-only features that won't work in sandboxed mode.
-		if (
-			resolvedPlugin.admin?.portableTextBlocks &&
-			resolvedPlugin.admin.portableTextBlocks.length > 0
-		) {
-			warn(
-				"Plugin declares portableTextBlocks — these require trusted mode and will be ignored in sandboxed plugins.",
-			);
+		if (manifest.admin.portableTextBlocks !== undefined) {
+			const blocks = portableTextBlocksSchema.safeParse(manifest.admin.portableTextBlocks);
+			if (!blocks.success) {
+				for (const issue of blocks.error.issues) {
+					const path = ["admin.portableTextBlocks", ...issue.path].join(".");
+					validationErrors.push(`${path}: ${issue.message}`);
+				}
+			}
 		}
+
+		// Trusted-only features that won't work in sandboxed mode.
 		if (resolvedPlugin.admin?.entry) {
 			warn(
 				"Plugin declares admin.entry — custom React components require trusted mode. Use Block Kit for sandboxed admin pages.",

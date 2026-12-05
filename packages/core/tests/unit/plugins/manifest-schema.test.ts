@@ -635,3 +635,36 @@ describe("pluginManifestSchema - admin.settingsSchema url/email field types", ()
 		expect(result.success).toBe(true);
 	});
 });
+
+describe("pluginManifestSchema — portableTextBlocks", () => {
+	const block = {
+		type: "tresa.vehicle_spec",
+		label: "Vehicle spec",
+		fields: [{ type: "text_input", action_id: "model", label: "Model" }],
+	};
+
+	it("keeps declared blocks instead of dropping them", () => {
+		const result = pluginManifestSchema.safeParse({
+			...makeManifest({}),
+			admin: { portableTextBlocks: [block] },
+		});
+		expect(result.success).toBe(true);
+		if (!result.success) return;
+		expect(reconcileManifestAccess(result.data).admin.portableTextBlocks).toEqual([block]);
+	});
+
+	it("rejects blocks that aren't namespaced or carry code", () => {
+		for (const invalid of [
+			{ ...block, type: "vehicle_spec" },
+			{ ...block, component: "./VehicleSpec.tsx" },
+			{ ...block, fields: [{ type: "button", action_id: "go", label: "Go" }] },
+		]) {
+			expect(
+				pluginManifestSchema.safeParse({
+					...makeManifest({}),
+					admin: { portableTextBlocks: [invalid] },
+				}).success,
+			).toBe(false);
+		}
+	});
+});

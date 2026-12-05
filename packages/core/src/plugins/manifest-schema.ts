@@ -15,6 +15,7 @@ import {
 	isJsonPostRouteContract,
 	manifestRouteEntrySchema as sharedManifestRouteEntrySchema,
 	normalizeManifestRoute as normalizeSharedManifestRoute,
+	portableTextBlocksSchema,
 	routeNameSchema,
 } from "@emdash-cms/plugin-types";
 import { z } from "zod";
@@ -345,6 +346,7 @@ const pluginAdminConfigSchema = z
 		widgets: z.array(dashboardWidgetSchema).optional(),
 		editorPanels: z.array(editorPanelSchema).max(32).optional(),
 		editorActions: z.array(editorActionSchema).max(32).optional(),
+		portableTextBlocks: portableTextBlocksSchema.optional(),
 		fieldWidgets: z
 			.array(
 				z.object({
