@@ -2,6 +2,7 @@ import { Role, toRoleLevel, type RoleLevel } from "@emdash-cms/auth";
 import type { ExpressionBuilder, Kysely } from "kysely";
 import { ulid } from "ulidx";
 
+import { removeOrgRoleAssignments } from "./custom-roles.js";
 import { MultiSiteError } from "./errors.js";
 import { requireHostname } from "./hosts.js";
 import { parseSiteLocales } from "./locales.js";
@@ -121,6 +122,7 @@ export async function removeOrgMember(
 			)
 			.execute();
 		await removeFromOrgTeams(trx, orgId, userId);
+		await removeOrgRoleAssignments(trx, orgId, userId);
 		await trx
 			.deleteFrom("_emdash_org_members")
 			.where("org_id", "=", orgId)

@@ -193,7 +193,12 @@ import {
 	type RoomEditing,
 	type RoomEvent,
 } from "./lib/co-editing/types.js";
-import { canDuplicateEntry, canPublishEntry, entryEditAccess } from "./lib/content-permissions";
+import {
+	canDuplicateEntry,
+	canPublishEntry,
+	collectionUser,
+	entryEditAccess,
+} from "./lib/content-permissions";
 import { describeContentValidationError } from "./lib/content-validation-errors";
 import { invalidateContentViews } from "./lib/invalidate-content-views.js";
 import { usePluginPage } from "./lib/plugin-context";
@@ -940,7 +945,9 @@ function ContentListPage() {
 			onRestore={(id) => restoreMutation.mutate(id)}
 			onPermanentDelete={(id) => permanentDeleteMutation.mutateAsync(id)}
 			onDuplicate={(id) => duplicateMutation.mutate(id)}
-			canDuplicate={(item) => !currentUser || canDuplicateEntry(currentUser, item)}
+			canDuplicate={(item) =>
+				!currentUser || canDuplicateEntry(collectionUser(currentUser, collection, "create"), item)
+			}
 			i18n={i18n}
 			basePath={manifest.basePath}
 			activeLocale={activeLocale}
@@ -1217,8 +1224,14 @@ function ContentEditPage() {
 
 	// Nothing is withheld until the current user has loaded; the server still
 	// refuses what the role can't do.
-	const editAccess = rawItem && currentUser ? entryEditAccess(currentUser, rawItem) : "full";
-	const canPublish = !rawItem || !currentUser || canPublishEntry(currentUser, rawItem);
+	const editAccess =
+		rawItem && currentUser
+			? entryEditAccess(collectionUser(currentUser, collection, "write"), rawItem)
+			: "full";
+	const canPublish =
+		!rawItem ||
+		!currentUser ||
+		canPublishEntry(collectionUser(currentUser, collection, "publish"), rawItem);
 	const revisionIdentity = `${collection}:${id}:${activeLocale ?? ""}`;
 	// The room repeats a refused save at every update, so each refusal shows once until a save works.
 	const refusedSavesRef = React.useRef(new Set<string>());
@@ -2600,7 +2613,10 @@ function ContentEditPage() {
 		(options: { allTranslations: boolean }) => duplicateMutation.mutate(options),
 		[duplicateMutation.mutate],
 	);
-	const canDuplicate = !rawItem || !currentUser || canDuplicateEntry(currentUser, rawItem);
+	const canDuplicate =
+		!rawItem ||
+		!currentUser ||
+		canDuplicateEntry(collectionUser(currentUser, collection, "create"), rawItem);
 	const handleQuickCreateByline = React.useCallback(
 		(values: BylineFormValues) => createBylineMutation.mutateAsync(values),
 		[createBylineMutation.mutateAsync],
@@ -2663,7 +2679,12 @@ function ContentEditPage() {
 		<Banner
 			title={t`Read-only`}
 			description={
-				rawItem && currentUser && entryEditAccess(currentUser, { ...rawItem, status: "draft" })
+				rawItem &&
+				currentUser &&
+				entryEditAccess(collectionUser(currentUser, collection, "write"), {
+					...rawItem,
+					status: "draft",
+				})
 					? t`Your role can edit your own entries only while they are drafts.`
 					: t`Your role can't edit this entry.`
 			}

@@ -78,6 +78,25 @@ A team groups some of an organization's members, such as Marketing, Legal or Bra
 
 Every change is written to the audit log of the admin host. On a site, `GET /_emdash/api/teams` lists the teams of the site's organization with their members, for anyone who can read drafts there.
 
+## Custom roles
+
+Built-in roles (Subscriber, Contributor, Author, Editor and Admin) apply to every collection of a site. A custom role limits someone to some collections, such as an HR team that edits and publishes Careers on one company and nothing else.
+
+Under **Roles** on the organization's page, its Admins and deployment Admins select **Create role**, give it a name and a slug, and tick what it can do in each collection:
+
+- **View** opens the collection, including drafts. Every other action includes it.
+- **Create** adds entries and edits the person's own drafts.
+- **Edit** saves anyone's entries.
+- **Publish** publishes, unpublishes and schedules.
+- **Delete** moves entries to the trash.
+- **Approve** approves entries in review, or asks for changes.
+
+**All collections** covers every collection, including ones added later. **Start from** fills the form from a preset that mirrors a built-in role. **Media** is None, Upload (and edit one's own files) or Manage every file, and **Settings** is None or View. A custom role never manages settings, content types, menus, users or plugins.
+
+**Holders** gives the role to a member or a team, on one site or the whole organization. On a site, a role given on that site comes first, then the member's built-in role for the site, then a role given on the whole organization, then their organization role. Several roles at the same level add up. Organization Admins always keep full access.
+
+The server enforces custom roles on every request, in REST, MCP, the admin, visual editing and co-editing: a collection the role can't open answers 403. Changing, taking back or deleting a role applies on the person's next request, API tokens included. Every change is written to the audit log of the admin host.
+
 ## Work across sites
 
 The site switcher in the admin header lists every site you can reach. Switching reloads the admin on that site, with the role you hold there.

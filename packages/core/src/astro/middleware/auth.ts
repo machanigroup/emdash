@@ -49,6 +49,7 @@ import {
 	verifySessionUser,
 } from "../../auth/user-sessions.js";
 import type { EmDashRuntime } from "../../emdash-runtime.js";
+import { levelForRequest } from "../../multisite/custom-access.js";
 import { getRegistryConfigInput } from "../../registry/config.js";
 import { getRequestContext } from "../../request-context.js";
 import type { EmDashConfig } from "../integration/runtime.js";
@@ -257,8 +258,9 @@ function isCsrfExemptPublicRoute(pathname: string): boolean {
 	return CSRF_EXEMPT_PUBLIC_ROUTES.has(stripTrailingSlash(pathname));
 }
 
-export const onRequest = defineMiddleware(async (context, next) => {
+export const onRequest = defineMiddleware(async (context, routeNext) => {
 	const { url } = context;
+	const next: typeof routeNext = (...args) => narrowToCustomRole(context) ?? routeNext(...args);
 	const pathname = stripBasePath(url.pathname);
 
 	// Only check auth on admin routes and API routes
@@ -458,6 +460,27 @@ export const onRequest = defineMiddleware(async (context, next) => {
 
 	return response;
 });
+
+/**
+ * Narrows the request's user to what their custom role on the site grants for
+ * this request, such as Editor for publishing in a collection the role may
+ * publish in. Returns a 403 response when the role doesn't allow the request
+ * at all, such as opening a collection it has no grant on.
+ */
+function narrowToCustomRole(
+	context: Parameters<Parameters<typeof defineMiddleware>[0]>[0],
+): Promise<Response> | null {
+	const user = context.locals.user;
+	if (!user) return null;
+	const custom = getRequestContext()?.customAccessFor?.(user.id);
+	if (!custom) return null;
+	const role = levelForRequest(custom, stripBasePath(context.url.pathname), context.request.method);
+	if (role === null) {
+		return Promise.resolve(apiError("FORBIDDEN", "Your role doesn't allow this", 403));
+	}
+	context.locals.user = { ...user, role };
+	return null;
+}
 
 /**
  * Auth handling for /_emdash routes. Returns a Response from either

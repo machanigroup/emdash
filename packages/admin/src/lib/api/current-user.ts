@@ -25,6 +25,17 @@ export interface CurrentUser {
 	adminLayout?: unknown;
 	/** Present when the user is an Admin who must confirm their sign-in with a passkey first. */
 	secondFactorRequired?: boolean;
+	/** Present when the user's role on this site is a custom role: what it allows. */
+	customRole?: CurrentUserCustomRole;
+}
+
+/** What a custom role allows on the current site. The server enforces it; the admin only hides what it can't use. */
+export interface CurrentUserCustomRole {
+	roles: Array<{ id: string; name: string }>;
+	/** Actions per collection slug; "*" applies to every collection. */
+	collections: Record<string, string[]>;
+	media: "none" | "upload" | "manage";
+	settings: "none" | "view";
 }
 
 async function fetchCurrentUser(): Promise<CurrentUser> {

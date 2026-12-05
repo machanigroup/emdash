@@ -14,6 +14,8 @@ import { isParseError, parseBody, validate } from "#api/parse.js";
 import { adminLayoutSchema, authMeActionBody, setAdminLayoutBody } from "#api/schemas.js";
 import { UserRepository } from "#db/repositories/user.js";
 
+import { getRequestContext } from "../../../../request-context.js";
+
 export const GET: APIRoute = async ({ locals }) => {
 	const { user, emdash } = locals;
 
@@ -39,6 +41,8 @@ export const GET: APIRoute = async ({ locals }) => {
 	const isFirstLogin = !userData?.welcomeDismissed;
 	const adminLayout = adminLayoutSchema.safeParse(userData?.adminLayout);
 
+	const customRole = getRequestContext()?.customAccessFor?.(user.id);
+
 	// Return safe user info (no sensitive data)
 	return apiSuccess({
 		id: user.id,
@@ -49,6 +53,7 @@ export const GET: APIRoute = async ({ locals }) => {
 		isFirstLogin,
 		adminLayout: adminLayout.success ? adminLayout.data : null,
 		...(locals.secondFactorRequired ? { secondFactorRequired: true } : {}),
+		...(customRole ? { customRole } : {}),
 	});
 };
 

@@ -64,7 +64,9 @@ import {
 } from "../editorial/notifications.js";
 import { resolveConfiguredLocale } from "../i18n/config.js";
 import { isRouteCachedMedia, mediaCacheTag } from "../media/image-endpoint.js";
+import { levelForMcpTool } from "../multisite/custom-access.js";
 import type { RouteCallerInput } from "../plugins/routes.js";
+import { getRequestContext } from "../request-context.js";
 import {
 	TRANSFER_SCOPES,
 	type TransferApprovalAction,
@@ -979,6 +981,31 @@ export interface PluginMcpRegistration {
 	outputSchema?: z.ZodType;
 }
 
+/**
+ * Narrows the caller of a tool to what their custom role on the site grants
+ * for it, by replacing the request extra (the last callback argument) with one
+ * whose role is the narrowed level. Throws when the role doesn't allow the tool
+ * call, such as reading a collection it has no grant on.
+ */
+function narrowToCustomRole(name: string, callbackArgs: unknown[]): void {
+	const extra = callbackArgs.at(-1) as
+		| { authInfo?: { extra?: Record<string, unknown> } }
+		| undefined;
+	const payload = extra?.authInfo?.extra as EmDashExtra | undefined;
+	if (!extra?.authInfo || !payload?.userId) return;
+	const custom = getRequestContext()?.customAccessFor?.(payload.userId);
+	if (!custom) return;
+	const role = levelForMcpTool(custom, name, callbackArgs.length > 1 ? callbackArgs[0] : undefined);
+	if (role === null) {
+		throw new EmDashAuthError("Your role doesn't allow this", "INSUFFICIENT_PERMISSIONS");
+	}
+	const narrowed: EmDashExtra = { ...payload, userRole: role, user: { ...payload.user, role } };
+	callbackArgs[callbackArgs.length - 1] = {
+		...extra,
+		authInfo: { ...extra.authInfo, extra: narrowed },
+	};
+}
+
 export function createMcpServer(
 	pluginTools: PluginMcpRegistration[] = [],
 	request?: Request,
@@ -1012,6 +1039,7 @@ export function createMcpServer(
 			...callbackArgs: unknown[]
 		): Promise<SuccessEnvelope | ErrorEnvelope> => {
 			try {
+				narrowToCustomRole(name, callbackArgs);
 				if (!fenced) return await callback(...callbackArgs);
 				// The SDK passes the request extra as the last callback argument.
 				const extra = callbackArgs.at(-1) as { authInfo?: { extra?: Record<string, unknown> } };

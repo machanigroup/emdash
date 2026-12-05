@@ -119,6 +119,38 @@ export interface OrgInviteTeamTable {
 	team_id: string;
 }
 
+export interface CustomRoleTable {
+	id: string;
+	org_id: string;
+	slug: string;
+	name: string;
+	description: string | null;
+	/** "none", "upload" or "manage". */
+	media_access: Generated<string>;
+	/** "none" or "view". */
+	settings_access: Generated<string>;
+	created_at: Generated<string>;
+	updated_at: Generated<string>;
+}
+
+/** One action a custom role allows on one collection, or on every collection when `collection` is "*". */
+export interface CustomRoleGrantTable {
+	role_id: string;
+	collection: string;
+	action: string;
+}
+
+/** A custom role given to a person or a team, on one site or, when `site_id` is null, the whole organization. */
+export interface CustomRoleAssignmentTable {
+	id: string;
+	role_id: string;
+	org_id: string;
+	site_id: string | null;
+	user_id: string | null;
+	team_id: string | null;
+	created_at: Generated<string>;
+}
+
 /** Tables in the control-plane database, which is separate from every site database. */
 export interface ControlPlaneDatabase {
 	_emdash_plugin_store_settings: PluginStoreSettingTable;
@@ -134,6 +166,9 @@ export interface ControlPlaneDatabase {
 	_emdash_teams: TeamTable;
 	_emdash_team_members: TeamMemberTable;
 	_emdash_org_invite_teams: OrgInviteTeamTable;
+	_emdash_custom_roles: CustomRoleTable;
+	_emdash_custom_role_grants: CustomRoleGrantTable;
+	_emdash_custom_role_assignments: CustomRoleAssignmentTable;
 }
 
 export interface Organization {

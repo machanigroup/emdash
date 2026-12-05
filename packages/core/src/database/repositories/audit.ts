@@ -52,6 +52,11 @@ export type AuditAction =
 	| "team_delete"
 	| "team_member_add"
 	| "team_member_remove"
+	| "custom_role_create"
+	| "custom_role_update"
+	| "custom_role_delete"
+	| "custom_role_assign"
+	| "custom_role_unassign"
 	| "security_alert";
 
 export type AuditStatus = "success" | "failure" | "denied";

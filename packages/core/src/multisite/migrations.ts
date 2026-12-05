@@ -7,6 +7,7 @@ import * as m003 from "./migrations/003_site_locales.js";
 import * as m004 from "./migrations/004_invite_expiry.js";
 import * as m005 from "./migrations/005_plugin_store.js";
 import * as m006 from "./migrations/006_teams.js";
+import * as m008 from "./migrations/008_custom_roles.js";
 import type { ControlPlaneDatabase } from "./types.js";
 
 /**
@@ -24,6 +25,7 @@ const MIGRATIONS: Record<string, Migration> = {
 	"004_invite_expiry": m004,
 	"005_plugin_store": m005,
 	"006_teams": m006,
+	"008_custom_roles": m008,
 };
 
 class ControlPlaneMigrationProvider implements MigrationProvider {
