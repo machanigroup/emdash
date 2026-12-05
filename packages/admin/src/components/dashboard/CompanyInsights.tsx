@@ -13,6 +13,7 @@ import { cn } from "../../lib/utils.js";
 import {
 	CARD_ROW_CLASSES,
 	DASHBOARD_CARD_BODY_CLASSES,
+	dashboardCardBodyProps,
 	DASHBOARD_CARD_CLASSES,
 } from "./DashboardCard.js";
 
@@ -60,6 +61,7 @@ export function CompanyInsights({ minSites = 2 }: { minSites?: number }) {
 			</LayerCard.Secondary>
 			<LayerCard.Primary
 				className={cn("@container/compare gap-0 p-0", DASHBOARD_CARD_BODY_CLASSES)}
+				{...dashboardCardBodyProps({ "aria-label": t`Compare companies` })}
 			>
 				{/* The full table needs about 56rem; narrower cards list each site as a row. */}
 				<div className="hidden min-w-0 @4xl/compare:block" data-testid="company-insights-table">

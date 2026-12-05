@@ -49,7 +49,11 @@ import { CoreUpdateBanner } from "./CoreUpdateBanner.js";
 import { AllCompanies } from "./dashboard/AllCompanies.js";
 import { CompanyInsights } from "./dashboard/CompanyInsights.js";
 import { ContentInsights } from "./dashboard/ContentInsights.js";
-import { DASHBOARD_CARD_BODY_CLASSES, DASHBOARD_CARD_CLASSES } from "./dashboard/DashboardCard.js";
+import {
+	DASHBOARD_CARD_BODY_CLASSES,
+	DASHBOARD_CARD_CLASSES,
+	dashboardCardBodyProps,
+} from "./dashboard/DashboardCard.js";
 import { DashboardGreeting } from "./dashboard/DashboardGreeting.js";
 import {
 	attentionTotal,
@@ -906,7 +910,10 @@ function SummaryMetrics({
 	return (
 		<LayerCard className={DASHBOARD_CARD_CLASSES}>
 			<DashboardCardHeading>{t`Overview`}</DashboardCardHeading>
-			<LayerCard.Primary className={cn("p-0", DASHBOARD_CARD_BODY_CLASSES)}>
+			<LayerCard.Primary
+				className={cn("p-0", DASHBOARD_CARD_BODY_CLASSES)}
+				{...dashboardCardBodyProps({ "aria-label": t`Overview` })}
+			>
 				{loading ? (
 					<div className={METRIC_GRID_CLASSES}>
 						{[1, 2, 3].map((i) => (
@@ -999,7 +1006,10 @@ function CollectionList({
 	return (
 		<LayerCard className={DASHBOARD_CARD_CLASSES}>
 			<DashboardCardHeading>{t`Content`}</DashboardCardHeading>
-			<LayerCard.Primary className={cn("gap-0 p-0", DASHBOARD_CARD_BODY_CLASSES)}>
+			<LayerCard.Primary
+				className={cn("gap-0 p-0", DASHBOARD_CARD_BODY_CLASSES)}
+				{...dashboardCardBodyProps({ "aria-label": t`Content` })}
+			>
 				{loading ? (
 					<SkeletonRows count={3} />
 				) : visibleCollections.length === 0 ? (
@@ -1098,7 +1108,10 @@ function UpcomingScheduled({ manifest }: { manifest: AdminManifest }) {
 	return (
 		<LayerCard data-testid="dashboard-upcoming-scheduled" className={DASHBOARD_CARD_CLASSES}>
 			<DashboardCardHeading>{t`Coming up`}</DashboardCardHeading>
-			<LayerCard.Primary className={DASHBOARD_CARD_BODY_CLASSES}>
+			<LayerCard.Primary
+				className={DASHBOARD_CARD_BODY_CLASSES}
+				{...dashboardCardBodyProps({ "aria-label": t`Coming up` })}
+			>
 				{isLoading ? (
 					<SkeletonRows count={3} />
 				) : isError ? (
@@ -1162,7 +1175,10 @@ function RecentActivity({
 	return (
 		<LayerCard className={DASHBOARD_CARD_CLASSES}>
 			<DashboardCardHeading>{t`Recent Activity`}</DashboardCardHeading>
-			<LayerCard.Primary className={cn("@container gap-0 p-0", DASHBOARD_CARD_BODY_CLASSES)}>
+			<LayerCard.Primary
+				className={cn("@container gap-0 p-0", DASHBOARD_CARD_BODY_CLASSES)}
+				{...dashboardCardBodyProps({ "aria-label": t`Recent Activity` })}
+			>
 				{loading ? (
 					<SkeletonRows count={5} />
 				) : items.length === 0 ? (
@@ -1284,7 +1300,10 @@ function PluginWidgetCard({
 	return (
 		<LayerCard className={DASHBOARD_CARD_CLASSES}>
 			<DashboardCardHeading>{title}</DashboardCardHeading>
-			<LayerCard.Primary className={DASHBOARD_CARD_BODY_CLASSES}>
+			<LayerCard.Primary
+				className={DASHBOARD_CARD_BODY_CLASSES}
+				{...dashboardCardBodyProps({ "aria-label": title })}
+			>
 				{WidgetComponent ? (
 					<WidgetComponent />
 				) : (
