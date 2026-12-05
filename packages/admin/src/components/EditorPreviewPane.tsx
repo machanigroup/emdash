@@ -211,7 +211,7 @@ export function EditorPreviewPane({
 
 	React.useEffect(() => {
 		if (!bridgeRef.current) return;
-		const onMessage = (event: MessageEvent) => {
+		const onBridgeMessage = (event: MessageEvent) => {
 			const current = bridgeRef.current;
 			const message = readPreviewBridgeMessage(
 				event,
@@ -255,8 +255,8 @@ export function EditorPreviewPane({
 			};
 			void showResult();
 		};
-		window.addEventListener("message", onMessage);
-		return () => window.removeEventListener("message", onMessage);
+		window.addEventListener("message", onBridgeMessage);
+		return () => window.removeEventListener("message", onBridgeMessage);
 	}, [previewOrigin]);
 
 	const highlightField = bridge?.highlightField ?? null;
