@@ -244,7 +244,7 @@ msgid "{0, plural, one {# comment imported} other {# comments imported}}"
 msgstr "{0, plural, one {#টি মন্তব্য ইমপোর্ট করা হয়েছে} other {#টি মন্তব্য ইমপোর্ট করা হয়েছে}}"
 
 #. placeholder {0}: result.affected
-#: packages/admin/src/router.tsx:3266
+#: packages/admin/src/router.tsx:3287
 msgid "{0, plural, one {# comment updated} other {# comments updated}}"
 msgstr "{0, plural, one {#টি মন্তব্য আপডেট করা হয়েছে} other {#টি মন্তব্য আপডেট করা হয়েছে}}"
 
@@ -527,7 +527,7 @@ msgid "{0, plural, one {Add # image} other {Add # images}}"
 msgstr "{0, plural, one {#টি ছবি যোগ করুন} other {#টি ছবি যোগ করুন}}"
 
 #. placeholder {0}: parsed.valid.length
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1054
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1056
 msgid "{0, plural, one {Add # member} other {Add # members}}"
 msgstr ""
 
@@ -537,7 +537,7 @@ msgid "{0, plural, one {Add # video} other {Add # videos}}"
 msgstr ""
 
 #. placeholder {0}: parsed.valid.length
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1050
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1052
 msgid "{0, plural, one {Add and email # person} other {Add and email # people}}"
 msgstr ""
 
@@ -552,7 +552,7 @@ msgid "{0, plural, one {Column deleted} other {# columns deleted}}"
 msgstr "{0, plural, one {কলাম মুছে ফেলা হয়েছে} other {#টি কলাম মুছে ফেলা হয়েছে}}"
 
 #. placeholder {0}: member.siteRoles.length
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:701
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:703
 msgid "{0, plural, one {Different role on # site} other {Different role on # sites}}"
 msgstr ""
 
@@ -703,6 +703,11 @@ msgstr "{0} বার ইনস্টল"
 msgid "{0} is deleted. Its members stay in {1}."
 msgstr ""
 
+#. placeholder {0}: deleting?.name ?? ""
+#: packages/admin/src/components/multisite/RolesSection.tsx:223
+msgid "{0} is deleted. The people and teams who held it go back to their built-in role on their next request."
+msgstr ""
+
 #. placeholder {0}: plugin.name
 #: packages/admin/src/components/PluginManager.tsx:143
 msgid "{0} is now active"
@@ -721,7 +726,7 @@ msgstr "{0}টি আইটেম ইমপোর্ট করা হবে"
 
 #. placeholder {0}: removing?.name || removing?.email || ""
 #. placeholder {1}: org.name
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:757
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:759
 msgid "{0} loses access to every site in {1}, including any API tokens they created there."
 msgstr ""
 
@@ -767,17 +772,17 @@ msgid "{0} of {1} steps · {2} of {3}"
 msgstr "{1}টি ধাপের মধ্যে {0}টি · {3}-এর মধ্যে {2}"
 
 #. placeholder {0}: failedIds.length
-#: packages/admin/src/router.tsx:878
+#: packages/admin/src/router.tsx:883
 msgid "{0} of {total} could not be deleted"
 msgstr "{total}টির মধ্যে {0}টি মুছে ফেলা যায়নি"
 
 #. placeholder {0}: failedIds.length
-#: packages/admin/src/router.tsx:834
+#: packages/admin/src/router.tsx:839
 msgid "{0} of {total} could not be published"
 msgstr "{total}টির মধ্যে {0}টি প্রকাশ করা যায়নি"
 
 #. placeholder {0}: failedIds.length
-#: packages/admin/src/router.tsx:857
+#: packages/admin/src/router.tsx:862
 msgid "{0} of {total} could not be updated"
 msgstr "{total}টির মধ্যে {0}টি আপডেট করা যায়নি"
 
@@ -835,6 +840,11 @@ msgstr ""
 msgid "{0}/160 characters"
 msgstr "{0}/160 অক্ষর"
 
+#. placeholder {0}: row.label
+#: packages/admin/src/components/multisite/RolesSection.tsx:454
+msgid "{actionLabel} in {0}"
+msgstr ""
+
 #: packages/admin/src/components/dashboard/AllCompanies.tsx:135
 msgid "{activeSites} of {totalSites} active"
 msgstr ""
@@ -876,6 +886,10 @@ msgstr ""
 
 #: packages/admin/src/components/ContentList.tsx:964
 msgid "{collectionLabel} pagination"
+msgstr ""
+
+#: packages/admin/src/components/multisite/RolesSection.tsx:245
+msgid "{collections, plural, one {# collection} other {# collections}}"
 msgstr ""
 
 #: packages/admin/src/components/editor/TableControls.tsx:199
@@ -1001,6 +1015,10 @@ msgstr ""
 
 #: packages/admin/src/components/editorial/MarginComments.tsx:950
 msgid "{hiddenReplies, plural, one {# reply} other {# replies}}"
+msgstr ""
+
+#: packages/admin/src/components/multisite/RolesSection.tsx:250
+msgid "{holders, plural, one {Given # time} other {Given # times}}"
 msgstr ""
 
 #: packages/admin/src/components/settings/ChangeDomainDialog.tsx:44
@@ -1175,7 +1193,7 @@ msgstr ""
 msgid "{name} (default)"
 msgstr ""
 
-#: packages/admin/src/router.tsx:1316
+#: packages/admin/src/router.tsx:1329
 msgid "{name} changed this entry"
 msgstr ""
 
@@ -1751,7 +1769,7 @@ msgstr "একটি মিডিয়া ফাইল এই সাইটে�
 msgid "A media file is missing from the package"
 msgstr "প্যাকেজ থেকে একটি মিডিয়া ফাইল অনুপস্থিত"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:169
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:170
 msgid "A member's role here applies to every site in the organization, unless a site gives them a different role."
 msgstr ""
 
@@ -1794,11 +1812,15 @@ msgstr "একটি রেকর্ড এমন কিছুর উল্ল�
 msgid "A relation defines how two content types link. Reference fields on either side then pick entries through it."
 msgstr ""
 
+#: packages/admin/src/components/multisite/RolesSection.tsx:586
+msgid "A role given on one site comes before the person's built-in role there. Organization Admins keep full access."
+msgstr ""
+
 #: packages/admin/src/components/settings/GeneralSettings.tsx:371
 msgid "A short description of your site"
 msgstr "আপনার সাইটের একটি সংক্ষিপ্ত বিবরণ"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:578
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:580
 msgid "A site that isn't online answers every request with \"Site not found\", and nobody can manage it until it is back online."
 msgstr ""
 
@@ -1870,7 +1892,7 @@ msgid "Accept & Update"
 msgstr "গ্রহণ করুন ও আপডেট করুন"
 
 #: packages/admin/src/locales/emails.ts:152
-#: packages/admin/src/router.tsx:542
+#: packages/admin/src/router.tsx:547
 msgid "Accept invitation"
 msgstr ""
 
@@ -1886,7 +1908,7 @@ msgstr "আমন্ত্রণ গ্রহণ করুন"
 msgid "Access denied"
 msgstr "অ্যাক্সেস অস্বীকৃত"
 
-#: packages/admin/src/router.tsx:3288
+#: packages/admin/src/router.tsx:3309
 msgid "Access Denied"
 msgstr "অ্যাক্সেস অস্বীকৃত"
 
@@ -2192,11 +2214,11 @@ msgstr "লিঙ্ক যোগ করুন"
 msgid "Add links to build your navigation menu"
 msgstr "আপনার নেভিগেশন মেনু তৈরি করতে লিঙ্ক যোগ করুন"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:682
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:684
 msgid "Add member"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:889
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:891
 msgid "Add members"
 msgstr ""
 
@@ -2204,7 +2226,7 @@ msgstr ""
 msgid "Add MIME type or extension"
 msgstr "MIME টাইপ বা এক্সটেনশন যোগ করুন"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1037
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1039
 msgid "Add more"
 msgstr ""
 
@@ -2223,12 +2245,12 @@ msgid "Add noindex meta tag"
 msgstr "noindex মেটা ট্যাগ যোগ করুন"
 
 #. placeholder {0}: org.name
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:899
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:901
 msgid "Add one address or many. Each person gets their own invitation email; people without an account are invited to create one and join {0}."
 msgstr ""
 
 #. placeholder {0}: org.name
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:900
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:902
 msgid "Add one address or many. People without an account are invited to create one and join {0}."
 msgstr ""
 
@@ -2271,9 +2293,9 @@ msgstr ""
 msgid "Add SEO metadata fields (title, description, image) and include in sitemap"
 msgstr "SEO মেটাডেটা ফিল্ড (শিরোনাম, বিবরণ, ছবি) যোগ করুন এবং সাইটম্যাপে অন্তর্ভুক্ত করুন"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:269
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:401
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:472
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:271
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:403
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:474
 msgid "Add site"
 msgstr ""
 
@@ -2311,7 +2333,7 @@ msgid "Add your social media profiles. These are available to your site's theme 
 msgstr "আপনার সোশ্যাল মিডিয়া প্রোফাইল যোগ করুন। এগুলো আপনার সাইটের থিমে পাওয়া যায় এবং হেডার, ফুটার বা লেখক পরিচিতিতে দেখানো যেতে পারে।"
 
 #: packages/admin/src/components/BulkTagDialog.tsx:66
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1097
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1099
 #: packages/admin/src/components/settings/RestoreBackupSection.tsx:84
 msgid "Added"
 msgstr "যোগ করা হয়েছে"
@@ -2320,7 +2342,7 @@ msgstr "যোগ করা হয়েছে"
 msgid "Added “{snippet}”"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1086
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1088
 msgid "Added (email sent)"
 msgstr ""
 
@@ -2388,14 +2410,14 @@ msgstr ""
 
 #. placeholder {0}: progress.done + 1
 #. placeholder {1}: progress.total
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1019
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1021
 msgid "Adding {0} of {1}..."
 msgstr ""
 
 #: packages/admin/src/components/MediaStorageImportDialog.tsx:267
 #: packages/admin/src/components/MenuEditor.tsx:670
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:472
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1048
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:474
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1050
 #: packages/admin/src/components/multisite/TeamsSection.tsx:364
 #: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:384
 msgid "Adding..."
@@ -2544,8 +2566,13 @@ msgid "All clear"
 msgstr ""
 
 #: packages/admin/src/components/comments/CommentInbox.tsx:184
+#: packages/admin/src/components/multisite/RolesSection.tsx:337
 msgid "All collections"
 msgstr "সব কালেকশন"
+
+#: packages/admin/src/components/multisite/RolesSection.tsx:472
+msgid "All collections includes collections added later."
+msgstr ""
 
 #: packages/admin/src/components/ContentTypeEditor.tsx:85
 msgid "All comments require approval"
@@ -2567,6 +2594,12 @@ msgstr "ইমপোর্ট করা সব কনটেন্ট কোন�
 #: packages/admin/src/components/LocaleSwitcher.tsx:71
 msgid "All locales"
 msgstr "সব লোকেল"
+
+#. placeholder {0}: org.name
+#: packages/admin/src/components/multisite/RolesSection.tsx:564
+#: packages/admin/src/components/multisite/RolesSection.tsx:577
+msgid "All of {0}"
+msgstr ""
 
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:282
 msgid "All organizations"
@@ -2623,7 +2656,7 @@ msgid "Allowed block types"
 msgstr "অনুমোদিত ব্লক টাইপ"
 
 #: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:265
-#: packages/admin/src/router.tsx:3404
+#: packages/admin/src/router.tsx:3425
 msgid "Allowed Domains"
 msgstr "অনুমোদিত ডোমেইন"
 
@@ -2767,22 +2800,22 @@ msgstr ""
 #: packages/admin/src/components/TaxonomySidebar.tsx:712
 #: packages/admin/src/components/TaxonomySidebar.tsx:875
 #: packages/admin/src/components/ThemeMarketplaceBrowse.tsx:114
-#: packages/admin/src/router.tsx:783
-#: packages/admin/src/router.tsx:809
-#: packages/admin/src/router.tsx:1035
-#: packages/admin/src/router.tsx:1261
-#: packages/admin/src/router.tsx:1427
-#: packages/admin/src/router.tsx:1495
-#: packages/admin/src/router.tsx:1868
-#: packages/admin/src/router.tsx:2046
-#: packages/admin/src/router.tsx:2071
-#: packages/admin/src/router.tsx:2158
-#: packages/admin/src/router.tsx:2190
-#: packages/admin/src/router.tsx:2211
-#: packages/admin/src/router.tsx:3238
-#: packages/admin/src/router.tsx:3274
-#: packages/admin/src/router.tsx:3923
-#: packages/admin/src/router.tsx:4117
+#: packages/admin/src/router.tsx:788
+#: packages/admin/src/router.tsx:814
+#: packages/admin/src/router.tsx:1042
+#: packages/admin/src/router.tsx:1274
+#: packages/admin/src/router.tsx:1440
+#: packages/admin/src/router.tsx:1508
+#: packages/admin/src/router.tsx:1881
+#: packages/admin/src/router.tsx:2059
+#: packages/admin/src/router.tsx:2084
+#: packages/admin/src/router.tsx:2171
+#: packages/admin/src/router.tsx:2203
+#: packages/admin/src/router.tsx:2224
+#: packages/admin/src/router.tsx:3259
+#: packages/admin/src/router.tsx:3295
+#: packages/admin/src/router.tsx:3944
+#: packages/admin/src/router.tsx:4138
 #: packages/admin/src/routes/byline-schema.tsx:143
 msgid "An error occurred"
 msgstr "একটি ত্রুটি ঘটেছে"
@@ -2893,7 +2926,7 @@ msgstr ""
 #: packages/admin/src/components/Settings.tsx:144
 #: packages/admin/src/components/settings/ApiTokenSettings.tsx:210
 #: packages/admin/src/components/settings/ApiTokenSettings.tsx:351
-#: packages/admin/src/router.tsx:3418
+#: packages/admin/src/router.tsx:3439
 msgid "API Tokens"
 msgstr "API টোকেন"
 
@@ -2950,6 +2983,7 @@ msgstr ""
 #: packages/admin/src/components/comments/CommentDetail.tsx:151
 #: packages/admin/src/components/comments/CommentInbox.tsx:300
 #: packages/admin/src/components/comments/CommentInbox.tsx:577
+#: packages/admin/src/components/multisite/RolesSection.tsx:54
 #: packages/admin/src/components/review/EntryReviewBar.tsx:297
 #: packages/admin/src/components/settings/transfer/ApprovalsSection.tsx:118
 #: packages/admin/src/components/settings/transfer/ApprovalsSection.tsx:161
@@ -3085,7 +3119,7 @@ msgstr "অডিও"
 
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:299
 #: packages/admin/src/components/multisite/OrganizationsPage.tsx:118
-#: packages/admin/src/router.tsx:3752
+#: packages/admin/src/router.tsx:3773
 msgid "Audit history"
 msgstr ""
 
@@ -3136,7 +3170,7 @@ msgstr "অনুমোদন ব্যর্থ হয়েছে"
 msgid "Authorize"
 msgstr "অনুমোদন দিন"
 
-#: packages/admin/src/router.tsx:553
+#: packages/admin/src/router.tsx:558
 msgid "Authorize device"
 msgstr ""
 
@@ -3200,7 +3234,7 @@ msgstr "স্বয়ংক্রিয় ব্যাকআপ"
 msgid "Automatic backups need a storage backend (R2, S3, or local storage). Configure storage in your EmDash config to enable them."
 msgstr "স্বয়ংক্রিয় ব্যাকআপের জন্য একটি স্টোরেজ ব্যাকএন্ড (R2, S3 বা লোকাল স্টোরেজ) প্রয়োজন। এগুলো চালু করতে আপনার EmDash কনফিগে স্টোরেজ কনফিগার করুন।"
 
-#: packages/admin/src/router.tsx:2013
+#: packages/admin/src/router.tsx:2026
 msgid "Autosave failed"
 msgstr "স্বয়ংক্রিয় সংরক্ষণ ব্যর্থ হয়েছে"
 
@@ -3314,7 +3348,7 @@ msgstr "ব্যাকআপ সেটিংস সংরক্ষিত হয
 
 #: packages/admin/src/components/Settings.tsx:164
 #: packages/admin/src/components/settings/BackupSettings.tsx:145
-#: packages/admin/src/router.tsx:3456
+#: packages/admin/src/router.tsx:3477
 msgid "Backups"
 msgstr "ব্যাকআপ"
 
@@ -3520,7 +3554,7 @@ msgid "Byline schema"
 msgstr "বাইলাইন স্কিমা"
 
 #: packages/admin/src/components/Sidebar.tsx:621
-#: packages/admin/src/router.tsx:3860
+#: packages/admin/src/router.tsx:3881
 msgid "Byline Schema"
 msgstr "বাইলাইন স্কিমা"
 
@@ -3535,7 +3569,7 @@ msgstr ""
 #: packages/admin/src/components/settings/transfer/labels.ts:79
 #: packages/admin/src/components/Sidebar.tsx:587
 #: packages/admin/src/lib/editor-sections.ts:34
-#: packages/admin/src/router.tsx:3849
+#: packages/admin/src/router.tsx:3870
 #: packages/admin/src/routes/bylines.tsx:302
 msgid "Bylines"
 msgstr "বাইলাইন"
@@ -3556,7 +3590,7 @@ msgstr "C++"
 #: packages/admin/src/components/ContentTypeEditor.tsx:586
 #: packages/admin/src/components/dashboard/OpsWidgets.tsx:258
 #: packages/admin/src/components/Sidebar.tsx:490
-#: packages/admin/src/router.tsx:631
+#: packages/admin/src/router.tsx:636
 #: packages/admin/src/routes/calendar.tsx:286
 msgid "Calendar"
 msgstr "ক্যালেন্ডার"
@@ -3604,11 +3638,12 @@ msgstr ""
 #: packages/admin/src/components/MenuEditor.tsx:664
 #: packages/admin/src/components/MenuEditor.tsx:895
 #: packages/admin/src/components/MenuList.tsx:238
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:243
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:470
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:599
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1041
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:245
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:472
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:601
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1043
 #: packages/admin/src/components/multisite/OrganizationsPage.tsx:196
+#: packages/admin/src/components/multisite/RolesSection.tsx:504
 #: packages/admin/src/components/multisite/SiteSettingsFields.tsx:216
 #: packages/admin/src/components/multisite/TeamsSection.tsx:235
 #: packages/admin/src/components/PortableTextEditor.tsx:1459
@@ -3649,7 +3684,7 @@ msgstr "{0} বাতিল করুন"
 msgid "Cancel import"
 msgstr "ইমপোর্ট বাতিল করুন"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1379
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1381
 msgid "Cancel invitation"
 msgstr ""
 
@@ -3702,6 +3737,10 @@ msgstr "ক্যাপশন / সাবটাইটেল"
 #: packages/admin/src/components/settings/MediaUsageSettings.tsx:461
 msgid "Capture is being prepared. Keep editing paused until setup is complete."
 msgstr "ক্যাপচার প্রস্তুত করা হচ্ছে। সেটআপ সম্পূর্ণ না হওয়া পর্যন্ত সম্পাদনা স্থগিত রাখুন।"
+
+#: packages/admin/src/components/multisite/RolesSection.tsx:384
+msgid "Careers editor"
+msgstr ""
 
 #: packages/admin/src/components/AdminCommandPalette.tsx:206
 #: packages/admin/src/components/Widgets.tsx:151
@@ -3876,7 +3915,7 @@ msgstr "চেঞ্জলগ"
 msgid "Changes apply everywhere this byline appears."
 msgstr "এই বাইলাইন যেখানেই দেখা যায়, সব জায়গায় পরিবর্তন প্রযোজ্য হবে।"
 
-#: packages/admin/src/router.tsx:2089
+#: packages/admin/src/router.tsx:2102
 msgid "Changes discarded"
 msgstr "পরিবর্তনগুলো বাতিল করা হয়েছে"
 
@@ -4064,10 +4103,19 @@ msgstr ""
 msgid "Choose a member"
 msgstr ""
 
+#: packages/admin/src/components/multisite/RolesSection.tsx:572
+msgid "Choose a member or team"
+msgstr ""
+
 #. placeholder {0}: formatFileFormat(item.mimeType)
 #: packages/admin/src/components/MediaDetailPanel.tsx:943
 msgid "Choose a non-empty {0} image."
 msgstr "একটি খালি নয় এমন {0} ছবি বেছে নিন।"
+
+#: packages/admin/src/components/multisite/RolesSection.tsx:354
+#: packages/admin/src/components/multisite/RolesSection.tsx:415
+msgid "Choose a preset"
+msgstr ""
 
 #: packages/admin/src/components/settings/GeneralSettings.tsx:605
 msgid "Choose a recognized timezone for reliable date display."
@@ -4173,6 +4221,10 @@ msgstr ""
 
 #: packages/admin/src/components/Settings.tsx:184
 msgid "Choose what the navigation and editor sidebars show, and in what order"
+msgstr ""
+
+#: packages/admin/src/components/multisite/RolesSection.tsx:366
+msgid "Choose what the role can do in each collection. Every action includes viewing the collection. Changes apply on each holder's next request."
 msgstr ""
 
 #: packages/admin/src/components/settings/SidebarsSettings.tsx:81
@@ -4379,6 +4431,7 @@ msgstr "colleague@example.com"
 #: packages/admin/src/components/calendar/CalendarFilters.tsx:70
 #: packages/admin/src/components/ContentPickerModal.tsx:265
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:368
+#: packages/admin/src/components/multisite/RolesSection.tsx:429
 msgid "Collection"
 msgstr "কালেকশন"
 
@@ -4392,9 +4445,9 @@ msgstr "কালেকশন “{0}”-এ এন্ট্রি আছে"
 msgid "Collection “{0}” was created on this site"
 msgstr "কালেকশন “{0}” এই সাইটে তৈরি করা হয়েছিল"
 
-#: packages/admin/src/router.tsx:898
-#: packages/admin/src/router.tsx:1102
-#: packages/admin/src/router.tsx:2639
+#: packages/admin/src/router.tsx:903
+#: packages/admin/src/router.tsx:1109
+#: packages/admin/src/router.tsx:2655
 msgid "Collection \"{collection}\" not found"
 msgstr ""
 
@@ -4406,6 +4459,7 @@ msgstr ""
 msgid "Collection:"
 msgstr "কালেকশন:"
 
+#: packages/admin/src/components/multisite/RolesSection.tsx:423
 #: packages/admin/src/components/settings/transfer/labels.ts:11
 #: packages/admin/src/components/TaxonomyManager.tsx:1001
 msgid "Collections"
@@ -4550,7 +4604,7 @@ msgstr ""
 #: packages/admin/src/components/settings/transfer/labels.ts:34
 #: packages/admin/src/components/settings/transfer/labels.ts:88
 #: packages/admin/src/components/Sidebar.tsx:551
-#: packages/admin/src/router.tsx:3163
+#: packages/admin/src/router.tsx:3184
 msgid "Comments"
 msgstr "মন্তব্য"
 
@@ -4626,7 +4680,7 @@ msgstr "নিশ্চিত করুন"
 msgid "Confirm it's you"
 msgstr ""
 
-#: packages/admin/src/router.tsx:516
+#: packages/admin/src/router.tsx:521
 msgid "Confirm magic link"
 msgstr ""
 
@@ -4682,7 +4736,7 @@ msgstr "সংযুক্ত হয়েছে {0}"
 #: packages/admin/src/components/multisite/ConnectedApplications.tsx:46
 #: packages/admin/src/components/Settings.tsx:129
 #: packages/admin/src/components/Settings.tsx:133
-#: packages/admin/src/router.tsx:3427
+#: packages/admin/src/router.tsx:3448
 msgid "Connected applications"
 msgstr ""
 
@@ -4710,7 +4764,7 @@ msgstr "কনটেন্ট"
 #: packages/admin/src/components/SectionEditor.tsx:197
 #: packages/admin/src/components/Sidebar.tsx:470
 #: packages/admin/src/components/Widgets.tsx:986
-#: packages/admin/src/router.tsx:650
+#: packages/admin/src/router.tsx:655
 msgid "Content"
 msgstr "কনটেন্ট"
 
@@ -4731,7 +4785,7 @@ msgstr "কনটেন্ট ত্রুটি ({0})"
 msgid "Content found:"
 msgstr "পাওয়া কনটেন্ট:"
 
-#: packages/admin/src/router.tsx:2139
+#: packages/admin/src/router.tsx:2152
 msgid "Content has been scheduled for publishing"
 msgstr "কনটেন্ট প্রকাশের জন্য নির্ধারিত হয়েছে"
 
@@ -4739,7 +4793,7 @@ msgstr "কনটেন্ট প্রকাশের জন্য নির্
 msgid "Content ID:"
 msgstr "কনটেন্ট ID:"
 
-#: packages/admin/src/router.tsx:2040
+#: packages/admin/src/router.tsx:2053
 msgid "Content is now live"
 msgstr "কনটেন্ট এখন লাইভ"
 
@@ -4768,11 +4822,11 @@ msgstr "কনটেন্ট অবৈধভাবে মিডিয়া র
 msgid "Content refers to media that is not in the package"
 msgstr "কনটেন্ট এমন মিডিয়া রেফারেন্স করে যা প্যাকেজে নেই"
 
-#: packages/admin/src/router.tsx:2065
+#: packages/admin/src/router.tsx:2078
 msgid "Content removed from public view"
 msgstr "কনটেন্ট সর্বজনীন দৃশ্য থেকে সরানো হয়েছে"
 
-#: packages/admin/src/router.tsx:2151
+#: packages/admin/src/router.tsx:2164
 msgid "Content reverted to draft"
 msgstr "কনটেন্ট খসড়ায় ফেরানো হয়েছে"
 
@@ -4799,7 +4853,7 @@ msgstr ""
 #: packages/admin/src/components/AdminCommandPalette.tsx:198
 #: packages/admin/src/components/ContentTypeList.tsx:148
 #: packages/admin/src/components/Sidebar.tsx:617
-#: packages/admin/src/router.tsx:3868
+#: packages/admin/src/router.tsx:3889
 msgid "Content Types"
 msgstr "কনটেন্ট টাইপ"
 
@@ -4872,6 +4926,7 @@ msgstr ""
 msgid "Continue with security key"
 msgstr "সিকিউরিটি কী দিয়ে চালিয়ে যান"
 
+#: packages/admin/src/components/multisite/RolesSection.tsx:70
 #: packages/admin/src/components/users/roleDefinitions.ts:24
 #: packages/admin/src/components/WelcomeModal.tsx:31
 msgid "Contributor"
@@ -4880,9 +4935,9 @@ msgstr "কন্ট্রিবিউটর"
 #: packages/admin/src/components/co-editing/SyncStatus.tsx:240
 #: packages/admin/src/components/editor/CodeBlockNode.tsx:254
 #: packages/admin/src/components/editor/CodeBlockNode.tsx:278
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:935
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1122
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1397
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:937
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1124
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1399
 #: packages/admin/src/components/settings/transfer/CopyableDigest.tsx:43
 #: packages/admin/src/components/settings/transfer/ImportSection.tsx:576
 msgid "Copied"
@@ -4914,12 +4969,12 @@ msgstr "কপি করতে ব্যর্থ হয়েছে"
 msgid "Copy invite link"
 msgstr "আমন্ত্রণ লিঙ্ক কপি করুন"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1122
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1397
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1124
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1399
 msgid "Copy link"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:935
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:937
 msgid "Copy message"
 msgstr ""
 
@@ -5054,7 +5109,7 @@ msgstr ""
 msgid "Couldn’t add the menu item"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:836
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:838
 msgid "Couldn't add this address"
 msgstr ""
 
@@ -5197,6 +5252,7 @@ msgstr "সংখ্যা"
 #: packages/admin/src/components/BylineFormDialog.tsx:558
 #: packages/admin/src/components/MediaFolderDialog.tsx:207
 #: packages/admin/src/components/MenuList.tsx:244
+#: packages/admin/src/components/multisite/RolesSection.tsx:50
 #: packages/admin/src/components/Redirects.tsx:314
 #: packages/admin/src/components/TaxonomyManager.tsx:827
 #: packages/admin/src/components/Widgets.tsx:530
@@ -5340,6 +5396,12 @@ msgstr ""
 msgid "Create Relation"
 msgstr ""
 
+#: packages/admin/src/components/multisite/RolesSection.tsx:133
+#: packages/admin/src/components/multisite/RolesSection.tsx:364
+#: packages/admin/src/components/multisite/RolesSection.tsx:506
+msgid "Create role"
+msgstr ""
+
 #: packages/admin/src/components/WordPressImport.tsx:1988
 msgid "Create Schema & Import"
 msgstr "স্কিমা তৈরি করুন ও ইমপোর্ট করুন"
@@ -5435,7 +5497,7 @@ msgid "Created {0}"
 msgstr "তৈরি হয়েছে {0}"
 
 #. placeholder {0}: result.locale?.toUpperCase() ?? t`new`
-#: packages/admin/src/router.tsx:2182
+#: packages/admin/src/router.tsx:2195
 msgid "Created {0} translation"
 msgstr "{0} অনুবাদ তৈরি করা হয়েছে"
 
@@ -5548,6 +5610,10 @@ msgstr "কাস্টম ফিল্ড"
 msgid "Custom robots.txt content. Leave empty to use the default."
 msgstr "কাস্টম robots.txt কনটেন্ট। ডিফল্ট ব্যবহার করতে খালি রাখুন।"
 
+#: packages/admin/src/components/multisite/RolesSection.tsx:129
+msgid "Custom roles grant actions per collection, such as editing and publishing Careers only. Built-in roles stay the default."
+msgstr ""
+
 #: packages/admin/src/components/SectionEditor.tsx:187
 msgid "Custom Section"
 msgstr "কাস্টম সেকশন"
@@ -5586,12 +5652,12 @@ msgstr "ডার্ক মোডের ভেরিয়েন্ট"
 #: packages/admin/src/components/dashboard/DashboardGreeting.tsx:49
 #: packages/admin/src/components/Shell.tsx:93
 #: packages/admin/src/components/Sidebar.tsx:487
-#: packages/admin/src/router.tsx:607
+#: packages/admin/src/router.tsx:612
 msgid "Dashboard"
 msgstr "ড্যাশবোর্ড"
 
 #: packages/admin/src/components/dashboard/OpsWidgets.tsx:438
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:444
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:446
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:187
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:214
 msgid "Database"
@@ -5710,6 +5776,8 @@ msgstr "কোডে নির্ধারিত"
 #: packages/admin/src/components/MenuEditor.tsx:791
 #: packages/admin/src/components/MenuEditor.tsx:809
 #: packages/admin/src/components/MenuList.tsx:291
+#: packages/admin/src/components/multisite/RolesSection.tsx:53
+#: packages/admin/src/components/multisite/RolesSection.tsx:224
 #: packages/admin/src/components/multisite/TeamsSection.tsx:139
 #: packages/admin/src/components/Redirects.tsx:539
 #: packages/admin/src/components/Redirects.tsx:902
@@ -5742,6 +5810,7 @@ msgstr "“{0}” মুছবেন?"
 #. placeholder {0}: collection.label
 #. placeholder {0}: domain.domain
 #: packages/admin/src/components/ContentTypeList.tsx:395
+#: packages/admin/src/components/multisite/RolesSection.tsx:169
 #: packages/admin/src/components/multisite/TeamsSection.tsx:109
 #: packages/admin/src/components/RelationList.tsx:236
 #: packages/admin/src/components/RelationsPanel.tsx:212
@@ -5885,6 +5954,10 @@ msgstr "রিডাইরেক্ট {0} মুছুন"
 msgid "Delete Redirect?"
 msgstr "রিডাইরেক্ট মুছবেন?"
 
+#: packages/admin/src/components/multisite/RolesSection.tsx:222
+msgid "Delete role?"
+msgstr ""
+
 #: packages/admin/src/components/editor/TableControls.tsx:25
 msgid "Delete row"
 msgstr "সারি মুছুন"
@@ -5982,6 +6055,7 @@ msgstr "\"{0}\" মুছলে সব বাইলাইন থেকে {1, pl
 #: packages/admin/src/components/MediaFolderDialog.tsx:219
 #: packages/admin/src/components/MenuEditor.tsx:810
 #: packages/admin/src/components/MenuList.tsx:292
+#: packages/admin/src/components/multisite/RolesSection.tsx:225
 #: packages/admin/src/components/multisite/TeamsSection.tsx:140
 #: packages/admin/src/components/Redirects.tsx:903
 #: packages/admin/src/components/RelationDeleteDialog.tsx:41
@@ -6075,6 +6149,7 @@ msgid "Describe what this section is for..."
 msgstr "এই সেকশনটি কীসের জন্য তা বর্ণনা করুন..."
 
 #: packages/admin/src/components/ContentTypeEditor.tsx:519
+#: packages/admin/src/components/multisite/RolesSection.tsx:403
 #: packages/admin/src/components/RegistryPluginDetail.tsx:914
 #: packages/admin/src/components/SectionEditor.tsx:278
 #: packages/admin/src/components/Sections.tsx:289
@@ -6129,7 +6204,7 @@ msgstr "ডিভাইস-নির্দিষ্ট"
 msgid "Device-bound passkey"
 msgstr "ডিভাইস-নির্দিষ্ট পাসকি"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:584
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:586
 msgid "Did this site have its own accounts before it joined? Import them so those people can sign in here, with the roles they had on the site."
 msgstr ""
 
@@ -6182,7 +6257,7 @@ msgstr "ব্যবহারকারীকে নিষ্ক্রিয় �
 msgid "Disable User?"
 msgstr "ব্যবহারকারীকে নিষ্ক্রিয় করবেন?"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:281
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:283
 #: packages/admin/src/components/multisite/PeoplePage.tsx:107
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:38
 #: packages/admin/src/components/plugin-store/DeploymentPluginStorePage.tsx:265
@@ -6373,8 +6448,9 @@ msgstr "ম্যাপ করবেন না"
 #: packages/admin/src/components/BylineCreditsEditor.tsx:777
 #: packages/admin/src/components/ContentList.tsx:1284
 #: packages/admin/src/components/MediaUploadDialog.tsx:498
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1026
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1272
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1028
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1274
+#: packages/admin/src/components/multisite/RolesSection.tsx:658
 #: packages/admin/src/components/multisite/TeamsSection.tsx:358
 #: packages/admin/src/components/users/InviteUserModal.tsx:225
 #: packages/admin/src/components/WordPressImport.tsx:2195
@@ -6596,7 +6672,7 @@ msgstr ""
 msgid "Duplicated {name}"
 msgstr ""
 
-#: packages/admin/src/router.tsx:2206
+#: packages/admin/src/router.tsx:2219
 msgid "Duplicated as a new draft"
 msgstr ""
 
@@ -6629,7 +6705,7 @@ msgstr ""
 msgid "Each path segment can contain at most one placeholder, e.g. {0}"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:894
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:896
 msgid "Each person got their own email with a link to accept. They sign in using the address it was sent to."
 msgstr ""
 
@@ -6652,6 +6728,7 @@ msgstr ""
 #: packages/admin/src/components/editorial/MarginComments.tsx:1119
 #: packages/admin/src/components/MenuCard.tsx:59
 #: packages/admin/src/components/MenuEditor.tsx:786
+#: packages/admin/src/components/multisite/RolesSection.tsx:51
 #: packages/admin/src/components/Redirects.tsx:530
 #: packages/admin/src/components/RelationList.tsx:230
 #: packages/admin/src/components/Sections.tsx:513
@@ -6667,8 +6744,9 @@ msgstr "সম্পাদনা করুন"
 #. placeholder {0}: collection.label
 #. placeholder {0}: domain.domain
 #: packages/admin/src/components/ContentTypeList.tsx:384
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:313
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:544
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:315
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:546
+#: packages/admin/src/components/multisite/RolesSection.tsx:161
 #: packages/admin/src/components/multisite/TeamsSection.tsx:101
 #: packages/admin/src/components/PortableTextEditor.tsx:1401
 #: packages/admin/src/components/RelationFormPanel.tsx:128
@@ -6740,12 +6818,12 @@ msgstr ""
 msgid "Edit comment"
 msgstr ""
 
-#: packages/admin/src/router.tsx:1146
+#: packages/admin/src/router.tsx:1153
 msgid "Edit content"
 msgstr ""
 
-#: packages/admin/src/router.tsx:4063
-#: packages/admin/src/router.tsx:4082
+#: packages/admin/src/router.tsx:4084
+#: packages/admin/src/router.tsx:4103
 msgid "Edit content type"
 msgstr ""
 
@@ -6801,7 +6879,7 @@ msgid "Edit media alt text, captions, and focal points"
 msgstr "মিডিয়ার বিকল্প টেক্সট, ক্যাপশন এবং ফোকাল পয়েন্ট সম্পাদনা করুন"
 
 #: packages/admin/src/components/MenuEditor.tsx:186
-#: packages/admin/src/router.tsx:3688
+#: packages/admin/src/router.tsx:3709
 msgid "Edit menu"
 msgstr ""
 
@@ -6828,11 +6906,12 @@ msgid "Edit redirect {0}"
 msgstr "রিডাইরেক্ট {0} সম্পাদনা করুন"
 
 #: packages/admin/src/components/BylineCreditsEditor.tsx:730
+#: packages/admin/src/components/multisite/RolesSection.tsx:364
 msgid "Edit role"
 msgstr "ভূমিকা সম্পাদনা করুন"
 
 #: packages/admin/src/components/SectionEditor.tsx:50
-#: packages/admin/src/router.tsx:3813
+#: packages/admin/src/router.tsx:3834
 msgid "Edit section"
 msgstr ""
 
@@ -6918,6 +6997,7 @@ msgstr "ইমপোর্ট শেষ না হওয়া পর্যন�
 msgid "visualEditing.sessionExpired"
 msgstr "সম্পাদনার সেশনের মেয়াদ শেষ হয়েছে। চালিয়ে যেতে পেজটি রিফ্রেশ করুন।"
 
+#: packages/admin/src/components/multisite/RolesSection.tsx:84
 #: packages/admin/src/components/users/roleDefinitions.ts:36
 #: packages/admin/src/components/WelcomeModal.tsx:29
 msgid "Editor"
@@ -6957,7 +7037,7 @@ msgstr "em1.…"
 #: packages/admin/src/components/Settings.tsx:156
 #: packages/admin/src/components/SignupPage.tsx:220
 #: packages/admin/src/components/users/UserDetail.tsx:158
-#: packages/admin/src/router.tsx:3443
+#: packages/admin/src/router.tsx:3464
 msgid "Email"
 msgstr "ইমেইল"
 
@@ -6967,7 +7047,7 @@ msgstr "ইমেইল"
 msgid "Email address"
 msgstr "ইমেইল ঠিকানা"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:954
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:956
 msgid "Email addresses"
 msgstr ""
 
@@ -7006,7 +7086,7 @@ msgstr "ইমেইল প্রোভাইডার সক্রিয়"
 
 #: packages/admin/src/components/Settings.tsx:151
 #: packages/admin/src/components/settings/EmailSettings.tsx:181
-#: packages/admin/src/router.tsx:3442
+#: packages/admin/src/router.tsx:3463
 msgid "Email Settings"
 msgstr "ইমেইল সেটিংস"
 
@@ -7098,7 +7178,7 @@ msgstr "EmDash বিদ্যমান কনটেন্ট স্ক্যা
 msgid "EmDash never receives your PIN, password, or biometric information."
 msgstr "EmDash কখনোই আপনার PIN, পাসওয়ার্ড বা বায়োমেট্রিক তথ্য পায় না।"
 
-#: packages/admin/src/router.tsx:2681
+#: packages/admin/src/router.tsx:2702
 msgid "EmDash or this entry’s fields changed since you opened it."
 msgstr ""
 
@@ -7426,7 +7506,7 @@ msgstr ""
 #: packages/admin/src/components/MenuEditor.tsx:358
 #: packages/admin/src/components/SetupWizard.tsx:609
 #: packages/admin/src/components/TaxonomyManager.tsx:1127
-#: packages/admin/src/router.tsx:4418
+#: packages/admin/src/router.tsx:4439
 msgid "Error"
 msgstr "ত্রুটি"
 
@@ -7453,6 +7533,10 @@ msgstr ""
 #: packages/admin/src/components/TaxonomySidebar.tsx:634
 msgid "Esc"
 msgstr "Esc"
+
+#: packages/admin/src/components/multisite/RolesSection.tsx:244
+msgid "Every collection"
+msgstr ""
 
 #: packages/admin/src/components/settings/transfer/ImportSection.tsx:566
 msgid "Every imported record and media file was read back and matched the package. Keep this receipt as a record of the transfer."
@@ -7529,14 +7613,14 @@ msgstr ""
 msgid "Expand details"
 msgstr "বিস্তারিত দেখুন"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1356
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1358
 #: packages/admin/src/components/settings/transfer/ExportSection.tsx:303
 #: packages/admin/src/components/settings/transfer/ExportSection.tsx:307
 msgid "Expired"
 msgstr "মেয়াদোত্তীর্ণ"
 
 #. placeholder {0}: expiryDate.format(new Date(invite.expiresAt))
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1358
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1360
 msgid "Expires {0}"
 msgstr ""
 
@@ -7637,7 +7721,7 @@ msgstr ""
 msgid "Failed to add domain"
 msgstr "ডোমেইন যোগ করতে ব্যর্থ হয়েছে"
 
-#: packages/admin/src/lib/api/multisite.ts:257
+#: packages/admin/src/lib/api/multisite.ts:308
 msgid "Failed to add member"
 msgstr ""
 
@@ -7645,7 +7729,7 @@ msgstr ""
 msgid "Failed to add passkey"
 msgstr "পাসকি যোগ করতে ব্যর্থ হয়েছে"
 
-#: packages/admin/src/lib/api/multisite.ts:206
+#: packages/admin/src/lib/api/multisite.ts:257
 msgid "Failed to add site"
 msgstr ""
 
@@ -7661,7 +7745,7 @@ msgstr ""
 msgid "Failed to add the repository"
 msgstr ""
 
-#: packages/admin/src/lib/api/multisite.ts:293
+#: packages/admin/src/lib/api/multisite.ts:344
 msgid "Failed to add the team member"
 msgstr ""
 
@@ -7690,16 +7774,16 @@ msgstr "অনুরোধ অনুমোদন করতে ব্যর্থ
 msgid "Failed to cancel import"
 msgstr "ইমপোর্ট বাতিল করতে ব্যর্থ হয়েছে"
 
-#: packages/admin/src/lib/api/multisite.ts:329
+#: packages/admin/src/lib/api/multisite.ts:438
 msgid "Failed to cancel invitation"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:662
-#: packages/admin/src/lib/api/multisite.ts:313
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:664
+#: packages/admin/src/lib/api/multisite.ts:422
 msgid "Failed to change role"
 msgstr ""
 
-#: packages/admin/src/lib/api/multisite.ts:374
+#: packages/admin/src/lib/api/multisite.ts:483
 msgid "Failed to change site role"
 msgstr ""
 
@@ -7711,7 +7795,7 @@ msgstr ""
 msgid "Failed to change the listing"
 msgstr ""
 
-#: packages/admin/src/lib/api/multisite.ts:228
+#: packages/admin/src/lib/api/multisite.ts:279
 msgid "Failed to change the logo"
 msgstr ""
 
@@ -7816,7 +7900,7 @@ msgstr ""
 msgid "Failed to create menu translation"
 msgstr ""
 
-#: packages/admin/src/lib/api/multisite.ts:180
+#: packages/admin/src/lib/api/multisite.ts:231
 msgid "Failed to create organization"
 msgstr ""
 
@@ -7849,12 +7933,16 @@ msgstr "টার্ম তৈরি করতে ব্যর্থ হয়�
 msgid "Failed to create term translation"
 msgstr ""
 
-#: packages/admin/src/lib/api/multisite.ts:270
+#: packages/admin/src/lib/api/multisite.ts:377
+msgid "Failed to create the role"
+msgstr ""
+
+#: packages/admin/src/lib/api/multisite.ts:321
 msgid "Failed to create the team"
 msgstr ""
 
 #: packages/admin/src/components/TaxonomySidebar.tsx:874
-#: packages/admin/src/router.tsx:2187
+#: packages/admin/src/router.tsx:2200
 msgid "Failed to create translation"
 msgstr "অনুবাদ তৈরি করতে ব্যর্থ হয়েছে"
 
@@ -7866,7 +7954,7 @@ msgstr ""
 msgid "Failed to create widget area"
 msgstr ""
 
-#: packages/admin/src/router.tsx:877
+#: packages/admin/src/router.tsx:882
 msgid "Failed to delete"
 msgstr "মুছতে ব্যর্থ হয়েছে"
 
@@ -7950,7 +8038,11 @@ msgstr "টার্ম মুছতে ব্যর্থ হয়েছে"
 msgid "Failed to delete the comment"
 msgstr ""
 
-#: packages/admin/src/lib/api/multisite.ts:285
+#: packages/admin/src/lib/api/multisite.ts:392
+msgid "Failed to delete the role"
+msgstr ""
+
+#: packages/admin/src/lib/api/multisite.ts:336
 msgid "Failed to delete the team"
 msgstr ""
 
@@ -7987,7 +8079,7 @@ msgstr "ব্যবহারকারীকে নিষ্ক্রিয় �
 msgid "Failed to discard draft"
 msgstr ""
 
-#: packages/admin/src/lib/api/multisite.ts:473
+#: packages/admin/src/lib/api/multisite.ts:582
 msgid "Failed to disconnect the application"
 msgstr ""
 
@@ -8004,8 +8096,8 @@ msgstr "স্বাগত বার্তা সরাতে ব্যর্থ
 msgid "Failed to download a package file"
 msgstr "একটি প্যাকেজ ফাইল ডাউনলোড করতে ব্যর্থ হয়েছে"
 
-#: packages/admin/src/router.tsx:808
-#: packages/admin/src/router.tsx:2210
+#: packages/admin/src/router.tsx:813
+#: packages/admin/src/router.tsx:2223
 msgid "Failed to duplicate"
 msgstr "ডুপ্লিকেট করতে ব্যর্থ হয়েছে"
 
@@ -8272,10 +8364,10 @@ msgstr ""
 msgid "Failed to fetch update status"
 msgstr ""
 
-#: packages/admin/src/lib/api/current-user.ts:32
+#: packages/admin/src/lib/api/current-user.ts:43
 #: packages/admin/src/lib/api/users.ts:91
 #: packages/admin/src/lib/api/users.ts:96
-#: packages/admin/src/router.tsx:3184
+#: packages/admin/src/router.tsx:3205
 msgid "Failed to fetch user"
 msgstr "ব্যবহারকারী আনতে ব্যর্থ হয়েছে"
 
@@ -8320,11 +8412,15 @@ msgstr "নিবন্ধনের বিকল্পগুলো পেতে 
 msgid "Failed to get upload URL"
 msgstr "আপলোড URL পেতে ব্যর্থ হয়েছে"
 
+#: packages/admin/src/lib/api/multisite.ts:402
+msgid "Failed to give the role"
+msgstr ""
+
 #: packages/admin/src/lib/api/import.ts:440
 msgid "Failed to import"
 msgstr ""
 
-#: packages/admin/src/lib/api/multisite.ts:389
+#: packages/admin/src/lib/api/multisite.ts:498
 msgid "Failed to import accounts"
 msgstr ""
 
@@ -8365,7 +8461,7 @@ msgstr "বাইলাইন ফিল্ডের তালিকা আনত
 msgid "Failed to list files to upload"
 msgstr "আপলোডের জন্য ফাইলের তালিকা আনতে ব্যর্থ হয়েছে"
 
-#: packages/admin/src/router.tsx:591
+#: packages/admin/src/router.tsx:596
 msgid "Failed to load admin"
 msgstr "অ্যাডমিন লোড করতে ব্যর্থ হয়েছে"
 
@@ -8392,11 +8488,15 @@ msgstr "ব্যাকআপ সেটিংস লোড করতে ব্�
 msgid "Failed to load bylines: {0}"
 msgstr "বাইলাইন লোড করতে ব্যর্থ হয়েছে: {0}"
 
+#: packages/admin/src/lib/api/multisite.ts:370
+msgid "Failed to load collections"
+msgstr ""
+
 #: packages/admin/src/lib/api/editorial-threads.ts:95
 msgid "Failed to load comments"
 msgstr ""
 
-#: packages/admin/src/lib/api/multisite.ts:466
+#: packages/admin/src/lib/api/multisite.ts:575
 msgid "Failed to load connected applications"
 msgstr ""
 
@@ -8448,13 +8548,13 @@ msgstr ""
 msgid "Failed to load notifications"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:159
-#: packages/admin/src/lib/api/multisite.ts:185
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:160
+#: packages/admin/src/lib/api/multisite.ts:236
 msgid "Failed to load organization"
 msgstr ""
 
 #: packages/admin/src/components/multisite/OrganizationsPage.tsx:75
-#: packages/admin/src/lib/api/multisite.ts:172
+#: packages/admin/src/lib/api/multisite.ts:223
 msgid "Failed to load organizations"
 msgstr ""
 
@@ -8467,7 +8567,7 @@ msgid "Failed to load passkeys"
 msgstr "পাসকি লোড করতে ব্যর্থ হয়েছে"
 
 #: packages/admin/src/components/multisite/PeoplePage.tsx:85
-#: packages/admin/src/lib/api/multisite.ts:433
+#: packages/admin/src/lib/api/multisite.ts:542
 msgid "Failed to load people"
 msgstr ""
 
@@ -8501,11 +8601,11 @@ msgstr ""
 msgid "Failed to load setup"
 msgstr "সেটআপ লোড করতে ব্যর্থ হয়েছে"
 
-#: packages/admin/src/lib/api/multisite.ts:198
+#: packages/admin/src/lib/api/multisite.ts:249
 msgid "Failed to load site storage options"
 msgstr ""
 
-#: packages/admin/src/lib/api/multisite.ts:160
+#: packages/admin/src/lib/api/multisite.ts:211
 msgid "Failed to load sites"
 msgstr ""
 
@@ -8521,8 +8621,8 @@ msgstr ""
 msgid "Failed to load the dashboard overview"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1186
-#: packages/admin/src/lib/api/multisite.ts:351
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1188
+#: packages/admin/src/lib/api/multisite.ts:460
 msgid "Failed to load the email preview"
 msgstr ""
 
@@ -8584,13 +8684,13 @@ msgstr ""
 msgid "Failed to notify the live site"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:124
-#: packages/admin/src/lib/api/multisite.ts:398
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:125
+#: packages/admin/src/lib/api/multisite.ts:507
 msgid "Failed to open the site"
 msgstr ""
 
 #: packages/admin/src/lib/api/comments.ts:131
-#: packages/admin/src/router.tsx:3273
+#: packages/admin/src/router.tsx:3294
 msgid "Failed to perform bulk action"
 msgstr "একসাথে একাধিক কাজ সম্পন্ন করতে ব্যর্থ হয়েছে"
 
@@ -8607,9 +8707,9 @@ msgstr "ইমপোর্ট প্রস্তুত করতে ব্যর
 msgid "Failed to probe URL"
 msgstr ""
 
-#: packages/admin/src/router.tsx:833
-#: packages/admin/src/router.tsx:2045
-#: packages/admin/src/router.tsx:2420
+#: packages/admin/src/router.tsx:838
+#: packages/admin/src/router.tsx:2058
+#: packages/admin/src/router.tsx:2433
 msgid "Failed to publish"
 msgstr "প্রকাশ করতে ব্যর্থ হয়েছে"
 
@@ -8625,7 +8725,7 @@ msgstr "বাইলাইন ফিল্ডের ব্যবহার পড
 msgid "Failed to read the backup file"
 msgstr ""
 
-#: packages/admin/src/router.tsx:3922
+#: packages/admin/src/router.tsx:3943
 msgid "Failed to register {slug}"
 msgstr ""
 
@@ -8637,7 +8737,7 @@ msgstr ""
 msgid "Failed to release the entry lock"
 msgstr "এন্ট্রির লক ছাড়তে ব্যর্থ হয়েছে"
 
-#: packages/admin/src/lib/api/multisite.ts:321
+#: packages/admin/src/lib/api/multisite.ts:430
 msgid "Failed to remove member"
 msgstr ""
 
@@ -8654,7 +8754,7 @@ msgstr ""
 msgid "Failed to remove the repository"
 msgstr ""
 
-#: packages/admin/src/lib/api/multisite.ts:305
+#: packages/admin/src/lib/api/multisite.ts:356
 msgid "Failed to remove the team member"
 msgstr ""
 
@@ -8666,7 +8766,7 @@ msgstr ""
 msgid "Failed to rename media folder"
 msgstr "মিডিয়া ফোল্ডারের নাম পরিবর্তন করতে ব্যর্থ হয়েছে"
 
-#: packages/admin/src/lib/api/multisite.ts:193
+#: packages/admin/src/lib/api/multisite.ts:244
 msgid "Failed to rename organization"
 msgstr ""
 
@@ -8712,12 +8812,12 @@ msgstr ""
 msgid "Failed to request changes"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1329
-#: packages/admin/src/lib/api/multisite.ts:338
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1331
+#: packages/admin/src/lib/api/multisite.ts:447
 msgid "Failed to resend the invitation"
 msgstr ""
 
-#: packages/admin/src/router.tsx:782
+#: packages/admin/src/router.tsx:787
 msgid "Failed to restore"
 msgstr "পুনরুদ্ধার করতে ব্যর্থ হয়েছে"
 
@@ -8750,9 +8850,9 @@ msgstr ""
 
 #: packages/admin/src/components/ContentEditor.tsx:3642
 #: packages/admin/src/components/ContentEditor.tsx:3894
-#: packages/admin/src/router.tsx:1030
-#: packages/admin/src/router.tsx:1863
-#: packages/admin/src/router.tsx:4116
+#: packages/admin/src/router.tsx:1037
+#: packages/admin/src/router.tsx:1876
+#: packages/admin/src/router.tsx:4137
 msgid "Failed to save"
 msgstr "সংরক্ষণ করতে ব্যর্থ হয়েছে"
 
@@ -8786,7 +8886,11 @@ msgstr "সেটিংস সংরক্ষণ করতে ব্যর্থ
 msgid "Failed to save sidebar layout"
 msgstr ""
 
-#: packages/admin/src/lib/api/multisite.ts:280
+#: packages/admin/src/lib/api/multisite.ts:387
+msgid "Failed to save the role"
+msgstr ""
+
+#: packages/admin/src/lib/api/multisite.ts:331
 msgid "Failed to save the team"
 msgstr ""
 
@@ -8821,7 +8925,7 @@ msgstr "পুনরুদ্ধার লিঙ্ক পাঠাতে ব্
 msgid "Failed to send test email"
 msgstr "পরীক্ষামূলক ইমেইল পাঠাতে ব্যর্থ হয়েছে"
 
-#: packages/admin/src/lib/api/multisite.ts:363
+#: packages/admin/src/lib/api/multisite.ts:472
 msgid "Failed to send the test email"
 msgstr ""
 
@@ -8843,7 +8947,7 @@ msgstr ""
 msgid "Failed to sign out the session"
 msgstr ""
 
-#: packages/admin/src/lib/api/multisite.ts:442
+#: packages/admin/src/lib/api/multisite.ts:551
 msgid "Failed to sign the person out"
 msgstr ""
 
@@ -8867,13 +8971,17 @@ msgstr "ইমপোর্ট শুরু করতে ব্যর্থ হ�
 msgid "Failed to submit for review"
 msgstr ""
 
+#: packages/admin/src/lib/api/multisite.ts:414
+msgid "Failed to take the role back"
+msgstr ""
+
 #: packages/admin/src/lib/api/marketplace.ts:390
 #: packages/admin/src/lib/api/registry.ts:1003
 msgid "Failed to uninstall plugin"
 msgstr "প্লাগইন আনইনস্টল করতে ব্যর্থ হয়েছে"
 
-#: packages/admin/src/router.tsx:2070
-#: packages/admin/src/router.tsx:2467
+#: packages/admin/src/router.tsx:2083
+#: packages/admin/src/router.tsx:2480
 msgid "Failed to unpublish"
 msgstr "অপ্রকাশিত করতে ব্যর্থ হয়েছে"
 
@@ -8881,8 +8989,8 @@ msgstr "অপ্রকাশিত করতে ব্যর্থ হয়ে
 msgid "Failed to unpublish content"
 msgstr ""
 
-#: packages/admin/src/router.tsx:2157
-#: packages/admin/src/router.tsx:2561
+#: packages/admin/src/router.tsx:2170
+#: packages/admin/src/router.tsx:2574
 msgid "Failed to unschedule"
 msgstr "নির্ধারিত সময় বাতিল করতে ব্যর্থ হয়েছে"
 
@@ -8890,7 +8998,7 @@ msgstr "নির্ধারিত সময় বাতিল করতে �
 msgid "Failed to unschedule content"
 msgstr ""
 
-#: packages/admin/src/router.tsx:856
+#: packages/admin/src/router.tsx:861
 msgid "Failed to update"
 msgstr "আপডেট করতে ব্যর্থ হয়েছে"
 
@@ -8985,11 +9093,11 @@ msgstr "সেকশন আপডেট করতে ব্যর্থ হয�
 msgid "Failed to update settings"
 msgstr "সেটিংস আপডেট করতে ব্যর্থ হয়েছে"
 
-#: packages/admin/src/lib/api/multisite.ts:214
+#: packages/admin/src/lib/api/multisite.ts:265
 msgid "Failed to update site"
 msgstr ""
 
-#: packages/admin/src/router.tsx:3237
+#: packages/admin/src/router.tsx:3258
 msgid "Failed to update status"
 msgstr "স্ট্যাটাস আপডেট করতে ব্যর্থ হয়েছে"
 
@@ -9021,7 +9129,7 @@ msgstr "ফাইল আপলোড করতে ব্যর্থ হয়�
 msgid "Failed to upload media"
 msgstr "মিডিয়া আপলোড করতে ব্যর্থ হয়েছে"
 
-#: packages/admin/src/lib/api/multisite.ts:243
+#: packages/admin/src/lib/api/multisite.ts:294
 msgid "Failed to upload the logo"
 msgstr ""
 
@@ -9234,7 +9342,7 @@ msgstr ""
 msgid "Find files in this site's storage that are not in the media library yet, and add them."
 msgstr ""
 
-#: packages/admin/src/router.tsx:1272
+#: packages/admin/src/router.tsx:1285
 msgid "Find it in this entry’s revisions."
 msgstr ""
 
@@ -9244,6 +9352,7 @@ msgstr "চলমান সব সম্পাদনা শেষ করুন�
 
 #: packages/admin/src/components/ListPaginationFooter.tsx:109
 #: packages/admin/src/components/MediaPickerModal.tsx:1667
+#: packages/admin/src/components/multisite/RolesSection.tsx:199
 msgid "First page"
 msgstr "প্রথম পেজ"
 
@@ -9290,7 +9399,7 @@ msgid "Focal point. Use arrow keys to move it."
 msgstr "ফোকাল পয়েন্ট। এটি সরাতে অ্যারো কী ব্যবহার করুন।"
 
 #: packages/admin/src/components/MediaPickerModal.tsx:1296
-#: packages/admin/src/router.tsx:3089
+#: packages/admin/src/router.tsx:3110
 msgid "Folder"
 msgstr "ফোল্ডার"
 
@@ -9298,7 +9407,7 @@ msgstr "ফোল্ডার"
 msgid "Folder deleted"
 msgstr "ফোল্ডার মুছে ফেলা হয়েছে"
 
-#: packages/admin/src/router.tsx:2868
+#: packages/admin/src/router.tsx:2889
 msgid "Folder no longer exists"
 msgstr "ফোল্ডারটি আর নেই"
 
@@ -9418,12 +9527,12 @@ msgid "Gallery settings"
 msgstr "গ্যালারি সেটিংস"
 
 #: packages/admin/src/components/Settings.tsx:64
-#: packages/admin/src/router.tsx:3498
+#: packages/admin/src/router.tsx:3519
 msgid "General"
 msgstr "সাধারণ"
 
 #: packages/admin/src/components/settings/GeneralSettings.tsx:311
-#: packages/admin/src/router.tsx:3497
+#: packages/admin/src/router.tsx:3518
 msgid "General Settings"
 msgstr "সাধারণ সেটিংস"
 
@@ -9443,8 +9552,12 @@ msgstr "GitHub"
 msgid "GitHub access"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1244
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1246
 msgid "Give {label} a different role on a site, or keep their organization role."
+msgstr ""
+
+#: packages/admin/src/components/multisite/RolesSection.tsx:664
+msgid "Give role"
 msgstr ""
 
 #: packages/admin/src/components/MenuEditor.tsx:537
@@ -9458,6 +9571,14 @@ msgstr ""
 #: packages/admin/src/components/auth/PasskeyRegistration.tsx:769
 msgid "Give this passkey a name to help you identify it later."
 msgstr "পরে সহজে চেনার জন্য এই পাসকির একটি নাম দিন।"
+
+#: packages/admin/src/components/multisite/RolesSection.tsx:631
+msgid "Give to"
+msgstr ""
+
+#: packages/admin/src/components/multisite/RolesSection.tsx:664
+msgid "Giving..."
+msgstr ""
 
 #: packages/admin/src/components/editor/codeBlockLanguages.ts:36
 msgid "Go"
@@ -9480,7 +9601,7 @@ msgid "Go to block"
 msgstr ""
 
 #: packages/admin/src/components/WordPressImport.tsx:2527
-#: packages/admin/src/router.tsx:4438
+#: packages/admin/src/router.tsx:4459
 msgid "Go to Dashboard"
 msgstr "ড্যাশবোর্ডে যান"
 
@@ -9654,7 +9775,7 @@ msgid "Height"
 msgstr "উচ্চতা"
 
 #. placeholder {0}: org.name
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:849
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:851
 msgid ""
 "Hello,\n"
 "\n"
@@ -9692,7 +9813,7 @@ msgstr ""
 msgid "Hide earlier entries"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1004
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1006
 msgid "Hide email preview"
 msgstr ""
 
@@ -9744,6 +9865,16 @@ msgstr "হিট"
 msgid "Hold an entry while someone is editing it, and refuse other writers"
 msgstr "কেউ সম্পাদনা করার সময় এন্ট্রিটি ধরে রাখুন এবং অন্য লেখকদের পরিবর্তন প্রত্যাখ্যান করুন"
 
+#: packages/admin/src/components/multisite/RolesSection.tsx:156
+#: packages/admin/src/components/multisite/RolesSection.tsx:584
+msgid "Holders"
+msgstr ""
+
+#. placeholder {0}: role.name
+#: packages/admin/src/components/multisite/RolesSection.tsx:584
+msgid "Holders of {0}"
+msgstr ""
+
 #: packages/admin/src/components/ContentEditor.tsx:4666
 msgid "Holds an entry ID. Set a target collection under Content Types to pick entries instead."
 msgstr ""
@@ -9782,7 +9913,7 @@ msgstr ""
 msgid "Host and user are required."
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:436
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:438
 #: packages/admin/src/components/multisite/SiteSettingsFields.tsx:257
 msgid "Hostnames"
 msgstr ""
@@ -10030,7 +10161,7 @@ msgstr "একটি সাইট প্যাকেজ ইমপোর্ট �
 msgid "Import a site package into this site while it is empty, overwriting its initial setup. Admin includes this; choose it instead of Admin to give an agent narrower access."
 msgstr "সাইটটি খালি থাকা অবস্থায় এতে একটি সাইট প্যাকেজ ইমপোর্ট করুন, যা এর প্রাথমিক সেটআপ প্রতিস্থাপন করবে। Admin-এ এটি অন্তর্ভুক্ত আছে; কোনো এজেন্টকে সীমিত অ্যাক্সেস দিতে Admin-এর বদলে এটি বেছে নিন।"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:592
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:594
 msgid "Import accounts"
 msgstr ""
 
@@ -10074,7 +10205,7 @@ msgid "Import from storage"
 msgstr ""
 
 #: packages/admin/src/components/WordPressImport.tsx:746
-#: packages/admin/src/router.tsx:3673
+#: packages/admin/src/router.tsx:3694
 msgid "Import from WordPress"
 msgstr "WordPress থেকে ইমপোর্ট করুন"
 
@@ -10110,7 +10241,7 @@ msgstr "EmDash Exporter-এর মাধ্যমে ইমপোর্ট ক�
 msgid "Imported"
 msgstr "ইমপোর্ট করা"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:502
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:504
 msgid "Imported {imported} accounts, {linked} already here"
 msgstr ""
 
@@ -10165,7 +10296,7 @@ msgstr ""
 msgid "Importing terms and bylines"
 msgstr "টার্ম এবং বাইলাইন ইমপোর্ট করা হচ্ছে"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:592
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:594
 msgid "Importing..."
 msgstr ""
 
@@ -10410,20 +10541,20 @@ msgstr "অবৈধ লিঙ্ক"
 msgid "Invalid port"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1195
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1197
 msgid "Invitation email preview"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1321
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1323
 msgid "Invitation renewed until {until}"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1311
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1313
 msgid "Invitation renewed, but the email wasn't sent"
 msgstr ""
 
 #. placeholder {0}: result.email
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1304
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1306
 msgid "Invitation sent to {0}"
 msgstr ""
 
@@ -10431,7 +10562,7 @@ msgstr ""
 msgid "Invitation sent to {email}"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:889
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:891
 msgid "Invitations sent"
 msgstr ""
 
@@ -10460,7 +10591,7 @@ msgstr ""
 msgid "Invite your first team member"
 msgstr "আপনার প্রথম টিম সদস্যকে আমন্ত্রণ জানান"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1097
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1099
 msgid "Invited"
 msgstr ""
 
@@ -10492,7 +10623,7 @@ msgstr ""
 msgid "It is stored by the authenticator or credential manager you selected in the secure system prompt."
 msgstr "নিরাপদ সিস্টেম প্রম্পটে আপনার বেছে নেওয়া অথেনটিকেটর বা ক্রেডেনশিয়াল ম্যানেজারে এটি সংরক্ষিত থাকে।"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1305
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1307
 msgid "It now expires {until}."
 msgstr ""
 
@@ -10504,7 +10635,7 @@ msgstr ""
 msgid "It was started somewhere else, so its plan can no longer be changed. Its progress will appear here."
 msgstr "এটি অন্য কোথাও শুরু করা হয়েছে, তাই এর পরিকল্পনা আর পরিবর্তন করা যাবে না। এর অগ্রগতি এখানে দেখা যাবে।"
 
-#: packages/admin/src/router.tsx:2702
+#: packages/admin/src/router.tsx:2723
 msgid "It’s shown read-only. An entry in Trash can be restored from there."
 msgstr ""
 
@@ -10606,7 +10737,7 @@ msgid "Joining…"
 msgstr ""
 
 #. placeholder {0}: teamNames(invite.teamIds)
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1353
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1355
 msgid "Joins {0}"
 msgstr ""
 
@@ -10767,6 +10898,7 @@ msgstr "সর্বশেষ লগইন"
 
 #: packages/admin/src/components/ListPaginationFooter.tsx:112
 #: packages/admin/src/components/MediaPickerModal.tsx:1670
+#: packages/admin/src/components/multisite/RolesSection.tsx:202
 msgid "Last page"
 msgstr "শেষ পেজ"
 
@@ -11065,7 +11197,7 @@ msgstr ""
 #: packages/admin/src/components/calendar/CalendarToolbar.tsx:113
 #: packages/admin/src/components/ContentEditor.tsx:3311
 #: packages/admin/src/components/dashboard/AllCompanies.tsx:228
-#: packages/admin/src/router.tsx:4393
+#: packages/admin/src/router.tsx:4414
 msgid "Loading"
 msgstr "লোড হচ্ছে"
 
@@ -11094,8 +11226,8 @@ msgstr "কালেকশন লোড হচ্ছে..."
 msgid "Loading comments..."
 msgstr "মন্তব্য লোড হচ্ছে..."
 
-#: packages/admin/src/router.tsx:4395
-#: packages/admin/src/router.tsx:4407
+#: packages/admin/src/router.tsx:4416
+#: packages/admin/src/router.tsx:4428
 msgid "Loading configuration..."
 msgstr "কনফিগারেশন লোড হচ্ছে..."
 
@@ -11153,7 +11285,7 @@ msgstr "প্লাগইন লোড হচ্ছে..."
 msgid "Loading preview"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1181
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1183
 msgid "Loading preview..."
 msgstr ""
 
@@ -11192,6 +11324,11 @@ msgstr "সেটআপ লোড হচ্ছে..."
 msgid "Loading terms..."
 msgstr "টার্ম লোড হচ্ছে..."
 
+#. placeholder {0}: org.name
+#: packages/admin/src/components/multisite/RolesSection.tsx:471
+msgid "Loading the collections of {0}..."
+msgstr ""
+
 #: packages/admin/src/components/settings/transfer/ImportReview.tsx:112
 msgid "Loading the import plan…"
 msgstr "ইমপোর্ট পরিকল্পনা লোড হচ্ছে…"
@@ -11222,7 +11359,7 @@ msgstr "উইজেট লোড হচ্ছে..."
 #: packages/admin/src/components/MediaLibrary.tsx:1352
 #: packages/admin/src/components/MediaUsedIn.tsx:245
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:391
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:151
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:152
 #: packages/admin/src/components/multisite/OrganizationsPage.tsx:64
 #: packages/admin/src/components/multisite/PeoplePage.tsx:80
 #: packages/admin/src/components/multisite/PeoplePage.tsx:170
@@ -11301,7 +11438,7 @@ msgstr "অনুপাত লক করুন"
 msgid "Locked because this field has stored values. Delete the values (or the field) to change this."
 msgstr "এই ফিল্ডে সংরক্ষিত মান থাকায় এটি লক করা আছে। এটি পরিবর্তন করতে মানগুলো (অথবা ফিল্ডটি) মুছুন।"
 
-#: packages/admin/src/router.tsx:502
+#: packages/admin/src/router.tsx:507
 msgid "Log in"
 msgstr ""
 
@@ -11335,6 +11472,7 @@ msgid "Long Text"
 msgstr "দীর্ঘ টেক্সট"
 
 #. placeholder {0}: org.name
+#: packages/admin/src/components/multisite/RolesSection.tsx:393
 #: packages/admin/src/components/multisite/TeamsSection.tsx:224
 msgid "Lowercase letters, numbers and hyphens, unique in {0}."
 msgstr ""
@@ -11364,7 +11502,7 @@ msgstr "মূল সাইডবার"
 msgid "Make primary"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:295
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:297
 #: packages/admin/src/components/Sidebar.tsx:471
 msgid "Manage"
 msgstr "পরিচালনা"
@@ -11382,6 +11520,10 @@ msgstr "{entryLocale}-এ বাইলাইন পরিচালনা কর�
 #: packages/admin/src/components/Widgets.tsx:458
 msgid "Manage content widgets in your widget areas"
 msgstr "আপনার উইজেট এলাকায় কনটেন্ট উইজেট পরিচালনা করুন"
+
+#: packages/admin/src/components/multisite/RolesSection.tsx:347
+msgid "Manage every file"
+msgstr ""
 
 #: packages/admin/src/components/PluginManager.tsx:207
 msgid "Manage installed plugins. Enable or disable plugins to control their functionality."
@@ -11468,11 +11610,11 @@ msgstr "Markdown"
 msgid "Marketplace"
 msgstr "মার্কেটপ্লেস"
 
-#: packages/admin/src/router.tsx:3661
+#: packages/admin/src/router.tsx:3682
 msgid "Marketplace browsing is no longer available."
 msgstr "মার্কেটপ্লেস ব্রাউজ করার সুবিধা আর উপলব্ধ নেই।"
 
-#: packages/admin/src/router.tsx:3634
+#: packages/admin/src/router.tsx:3655
 msgid "Marketplace browsing is no longer available. Manage installed plugins from Plugins."
 msgstr "মার্কেটপ্লেস ব্রাউজ করার সুবিধা আর উপলব্ধ নেই। প্লাগইন পেজ থেকে ইনস্টল করা প্লাগইন পরিচালনা করুন।"
 
@@ -11520,6 +11662,7 @@ msgstr "সর্বোচ্চ ট্যাগ"
 msgid "MDX"
 msgstr "MDX"
 
+#: packages/admin/src/components/multisite/RolesSection.tsx:477
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:196
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:223
 #: packages/admin/src/components/PortableTextEditor.tsx:508
@@ -11530,7 +11673,7 @@ msgstr "MDX"
 #: packages/admin/src/components/WordPressImport.tsx:807
 #: packages/admin/src/components/WordPressImport.tsx:1214
 #: packages/admin/src/components/WordPressImport.tsx:1407
-#: packages/admin/src/router.tsx:2826
+#: packages/admin/src/router.tsx:2847
 msgid "Media"
 msgstr "মিডিয়া"
 
@@ -11600,17 +11743,17 @@ msgstr "মিডিয়া পড়া"
 msgid "Media results"
 msgstr "মিডিয়ার ফলাফল"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:456
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:458
 msgid "Media storage"
 msgstr ""
 
-#: packages/admin/src/router.tsx:3341
+#: packages/admin/src/router.tsx:3362
 msgid "Media Usage"
 msgstr ""
 
 #: packages/admin/src/components/Settings.tsx:94
 #: packages/admin/src/components/settings/MediaUsageSettings.tsx:299
-#: packages/admin/src/router.tsx:3342
+#: packages/admin/src/router.tsx:3363
 msgid "Media usage tracking"
 msgstr "মিডিয়া ব্যবহার ট্র্যাকিং"
 
@@ -11642,7 +11785,7 @@ msgstr "মিডিয়া লেখা"
 msgid "Medium section heading"
 msgstr "মাঝারি সেকশন হেডিং"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:678
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:680
 #: packages/admin/src/components/multisite/TeamsSection.tsx:96
 #: packages/admin/src/components/multisite/TeamsSection.tsx:290
 msgid "Members"
@@ -11716,7 +11859,7 @@ msgstr ""
 #: packages/admin/src/components/settings/transfer/labels.ts:28
 #: packages/admin/src/components/Sidebar.tsx:559
 #: packages/admin/src/components/WordPressImport.tsx:1218
-#: packages/admin/src/router.tsx:3681
+#: packages/admin/src/router.tsx:3702
 msgid "Menus"
 msgstr "মেনু"
 
@@ -11733,7 +11876,7 @@ msgstr "মেনু পরিচালনা"
 msgid "Merge selected cells"
 msgstr "নির্বাচিত সেলগুলো একত্র করুন"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:914
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:916
 msgid "Message"
 msgstr ""
 
@@ -11983,11 +12126,11 @@ msgstr ""
 msgid "Moved {name} to position {position} of {total}"
 msgstr ""
 
-#: packages/admin/src/router.tsx:853
+#: packages/admin/src/router.tsx:858
 msgid "Moved {total} items to draft"
 msgstr "{total}টি আইটেম খসড়ায় সরানো হয়েছে"
 
-#: packages/admin/src/router.tsx:874
+#: packages/admin/src/router.tsx:879
 msgid "Moved {total} items to trash"
 msgstr "{total}টি আইটেম ট্র্যাশে সরানো হয়েছে"
 
@@ -12098,10 +12241,11 @@ msgstr "আমার দারুণ ব্লগ"
 #: packages/admin/src/components/MediaFolderDialog.tsx:169
 #: packages/admin/src/components/MenuList.tsx:220
 #: packages/admin/src/components/MenuList.tsx:223
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:235
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:416
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:557
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:237
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:418
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:559
 #: packages/admin/src/components/multisite/OrganizationsPage.tsx:174
+#: packages/admin/src/components/multisite/RolesSection.tsx:381
 #: packages/admin/src/components/multisite/TeamsSection.tsx:212
 #: packages/admin/src/components/TaxonomyManager.tsx:726
 #: packages/admin/src/components/TaxonomyManager.tsx:977
@@ -12166,7 +12310,7 @@ msgstr "মনোযোগ প্রয়োজন"
 
 #: packages/admin/src/components/review/ReviewQueue.tsx:33
 #: packages/admin/src/components/Sidebar.tsx:499
-#: packages/admin/src/router.tsx:639
+#: packages/admin/src/router.tsx:644
 msgid "Needs my review"
 msgstr ""
 
@@ -12180,7 +12324,7 @@ msgstr "কখনও না"
 msgid "Never signed in"
 msgstr ""
 
-#: packages/admin/src/router.tsx:2182
+#: packages/admin/src/router.tsx:2195
 msgid "new"
 msgstr "নতুন"
 
@@ -12211,11 +12355,11 @@ msgstr "নতুন বাইলাইন ফিল্ড"
 msgid "New collection"
 msgstr "নতুন কালেকশন"
 
-#: packages/admin/src/router.tsx:982
+#: packages/admin/src/router.tsx:989
 msgid "New content"
 msgstr ""
 
-#: packages/admin/src/router.tsx:3965
+#: packages/admin/src/router.tsx:3986
 msgid "New content type"
 msgstr ""
 
@@ -12321,6 +12465,7 @@ msgstr ""
 #: packages/admin/src/components/ContentList.tsx:942
 #: packages/admin/src/components/ListPaginationFooter.tsx:111
 #: packages/admin/src/components/MediaPickerModal.tsx:1669
+#: packages/admin/src/components/multisite/RolesSection.tsx:201
 msgid "Next page"
 msgstr "পরবর্তী পেজ"
 
@@ -12485,6 +12630,14 @@ msgstr "এখনও কোনো কনটেন্ট টাইপ নেই�
 msgid "No custom fields yet"
 msgstr "এখনও কোনো কাস্টম ফিল্ড নেই"
 
+#: packages/admin/src/components/multisite/RolesSection.tsx:186
+msgid "No custom roles yet."
+msgstr ""
+
+#: packages/admin/src/components/multisite/RolesSection.tsx:185
+msgid "No custom roles yet. Create one to limit people to some collections."
+msgstr ""
+
 #: packages/admin/src/components/PortableTextEditor.tsx:4807
 msgid "No description yet"
 msgstr ""
@@ -12493,7 +12646,7 @@ msgstr ""
 msgid "No detailed description available."
 msgstr "কোনো বিস্তারিত বিবরণ উপলব্ধ নেই।"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:287
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:289
 #: packages/admin/src/components/multisite/SiteSwitcher.tsx:57
 msgid "No domain yet"
 msgstr ""
@@ -12708,6 +12861,10 @@ msgstr "মডারেশন নেই (সব স্বয়ংক্রি�
 msgid "No new submissions"
 msgstr ""
 
+#: packages/admin/src/components/multisite/RolesSection.tsx:619
+msgid "No one holds this role yet."
+msgstr ""
+
 #: packages/admin/src/components/multisite/TeamsSection.tsx:325
 msgid "No one is in this team yet."
 msgstr ""
@@ -12846,11 +13003,11 @@ msgstr ""
 msgid "No sites yet."
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:327
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:329
 msgid "No sites yet. A deployment Admin can add them."
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:326
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:328
 msgid "No sites yet. Add one to start publishing."
 msgstr ""
 
@@ -12928,6 +13085,8 @@ msgstr ""
 
 #: packages/admin/src/components/dashboard/AllCompanies.tsx:166
 #: packages/admin/src/components/editor/ImageDetailPanel.tsx:275
+#: packages/admin/src/components/multisite/RolesSection.tsx:345
+#: packages/admin/src/components/multisite/RolesSection.tsx:350
 #: packages/admin/src/components/PortableTextEditor.tsx:4402
 msgid "None"
 msgstr "কোনোটি নয়"
@@ -12950,7 +13109,7 @@ msgid "noreply@example.com"
 msgstr ""
 
 #. placeholder {0}: parsed.invalid.join(", ")
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:962
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:964
 msgid "Not an email address: {0}"
 msgstr ""
 
@@ -12961,6 +13120,10 @@ msgstr ""
 #: packages/admin/src/components/RegistryPluginDetail.tsx:718
 msgid "Not compatible with this environment"
 msgstr "এই এনভায়রনমেন্টের সাথে সামঞ্জস্যপূর্ণ নয়"
+
+#: packages/admin/src/components/multisite/RolesSection.tsx:251
+msgid "Not given to anyone"
+msgstr ""
 
 #. placeholder {0}: preview.untouchedCollections.join(", ")
 #: packages/admin/src/components/settings/RestoreBackupSection.tsx:269
@@ -12993,7 +13156,7 @@ msgstr ""
 msgid "Not saved yet"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1092
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1094
 msgid "Not sent"
 msgstr ""
 
@@ -13163,7 +13326,7 @@ msgstr ""
 msgid "One MIME type per line, such as image/png. End a line with a slash, such as video/, to allow every type in that group."
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:955
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:957
 msgid "One per line, or separated by commas."
 msgstr ""
 
@@ -13246,11 +13409,11 @@ msgstr "অ্যাডমিনে খুলুন"
 msgid "Open in editor"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:929
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:931
 msgid "Open in email app"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:926
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:928
 msgid "Open in Gmail"
 msgstr ""
 
@@ -13337,12 +13500,16 @@ msgstr "ঐচ্ছিক হোভার টেক্সট"
 msgid "Optional tooltip on hover"
 msgstr "হোভার করলে দেখানো ঐচ্ছিক টুলটিপ"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:437
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:439
 msgid "Optional. One per line; the first is the site's main address. Point each domain at this deployment."
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:974
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:976
 msgid "Optional. Someone invited joins these teams when they accept."
+msgstr ""
+
+#: packages/admin/src/components/multisite/RolesSection.tsx:406
+msgid "Optional. Who the role is for."
 msgstr ""
 
 #: packages/admin/src/components/BylineFieldEditor.tsx:432
@@ -13390,8 +13557,8 @@ msgid "Ordered page-building blocks"
 msgstr "ক্রমানুসারে সাজানো পেজ তৈরির ব্লক"
 
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:313
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:145
-#: packages/admin/src/router.tsx:3796
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:146
+#: packages/admin/src/router.tsx:3817
 msgid "Organization"
 msgstr ""
 
@@ -13399,8 +13566,8 @@ msgstr ""
 msgid "Organization created"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:625
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:637
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:627
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:639
 msgid "Organization role"
 msgstr ""
 
@@ -13408,7 +13575,7 @@ msgstr ""
 #: packages/admin/src/components/multisite/PeoplePage.tsx:114
 #: packages/admin/src/components/multisite/SiteSwitcher.tsx:58
 #: packages/admin/src/components/Sidebar.tsx:632
-#: packages/admin/src/router.tsx:3730
+#: packages/admin/src/router.tsx:3751
 msgid "Organizations"
 msgstr ""
 
@@ -13499,16 +13666,17 @@ msgstr "প্যাকেজ ডাইজেস্ট"
 msgid "Package downloaded"
 msgstr "প্যাকেজ ডাউনলোড হয়েছে"
 
-#: packages/admin/src/router.tsx:4294
+#: packages/admin/src/router.tsx:4315
 msgid "Page not found"
 msgstr ""
 
-#: packages/admin/src/router.tsx:4433
+#: packages/admin/src/router.tsx:4454
 msgid "Page Not Found"
 msgstr "পেজ পাওয়া যায়নি"
 
 #: packages/admin/src/components/ListPaginationFooter.tsx:113
 #: packages/admin/src/components/MediaPickerModal.tsx:1671
+#: packages/admin/src/components/multisite/RolesSection.tsx:203
 msgid "Page number"
 msgstr "পেজ নম্বর"
 
@@ -13545,7 +13713,7 @@ msgid "Parent"
 msgstr "প্যারেন্ট"
 
 #. placeholder {0}: org.name
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:545
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:547
 msgid "Part of {0}."
 msgstr ""
 
@@ -13710,13 +13878,13 @@ msgstr "অপেক্ষমাণ"
 msgid "Pending changes"
 msgstr "অপেক্ষমাণ পরিবর্তন"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1340
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1342
 msgid "Pending invitations"
 msgstr ""
 
 #: packages/admin/src/components/multisite/PeoplePage.tsx:48
 #: packages/admin/src/components/Sidebar.tsx:638
-#: packages/admin/src/router.tsx:3785
+#: packages/admin/src/router.tsx:3806
 msgid "People"
 msgstr ""
 
@@ -13833,7 +14001,7 @@ msgid "Please enter a valid URL"
 msgstr "অনুগ্রহ করে একটি সঠিক URL দিন"
 
 #: packages/admin/src/components/WordPressImport.tsx:1251
-#: packages/admin/src/router.tsx:4266
+#: packages/admin/src/router.tsx:4287
 msgid "Plugin"
 msgstr "প্লাগইন"
 
@@ -13871,8 +14039,8 @@ msgid "Plugin details"
 msgstr "প্লাগইনের বিস্তারিত"
 
 #: packages/admin/src/components/RegistryPluginDetail.tsx:466
-#: packages/admin/src/router.tsx:3603
-#: packages/admin/src/router.tsx:3611
+#: packages/admin/src/router.tsx:3624
+#: packages/admin/src/router.tsx:3632
 msgid "Plugin Details"
 msgstr ""
 
@@ -13897,7 +14065,7 @@ msgstr "প্লাগইন ত্রুটি ({0})"
 msgid "Plugin installation requires explicit consent"
 msgstr "প্লাগইন ইনস্টলেশনের জন্য সুস্পষ্ট সম্মতি প্রয়োজন"
 
-#: packages/admin/src/router.tsx:3595
+#: packages/admin/src/router.tsx:3616
 msgid "Plugin Marketplace"
 msgstr ""
 
@@ -13937,7 +14105,7 @@ msgid "Plugin Permissions"
 msgstr "প্লাগইনের অনুমতি"
 
 #: packages/admin/src/components/RegistryBrowse.tsx:104
-#: packages/admin/src/router.tsx:3552
+#: packages/admin/src/router.tsx:3573
 msgid "Plugin Registry"
 msgstr "প্লাগইন রেজিস্ট্রি"
 
@@ -13946,8 +14114,8 @@ msgstr "প্লাগইন রেজিস্ট্রি"
 msgid "Plugin registry configuration error"
 msgstr "প্লাগইন রেজিস্ট্রি কনফিগারেশন ত্রুটি"
 
-#: packages/admin/src/router.tsx:3588
-#: packages/admin/src/router.tsx:3625
+#: packages/admin/src/router.tsx:3609
+#: packages/admin/src/router.tsx:3646
 msgid "Plugin registry is not configured."
 msgstr "প্লাগইন রেজিস্ট্রি কনফিগার করা হয়নি।"
 
@@ -13957,15 +14125,15 @@ msgid "Plugin responded with {0}: {text}"
 msgstr "প্লাগইন {0} দিয়ে সাড়া দিয়েছে: {text}"
 
 #: packages/admin/src/components/PluginSettings.tsx:39
-#: packages/admin/src/router.tsx:4251
+#: packages/admin/src/router.tsx:4272
 msgid "Plugin Settings"
 msgstr ""
 
 #: packages/admin/src/components/plugin-store/DeploymentPluginStorePage.tsx:347
 #: packages/admin/src/components/plugin-store/SitePluginStorePage.tsx:131
 #: packages/admin/src/components/Sidebar.tsx:654
-#: packages/admin/src/router.tsx:3763
-#: packages/admin/src/router.tsx:3774
+#: packages/admin/src/router.tsx:3784
+#: packages/admin/src/router.tsx:3795
 msgid "Plugin store"
 msgstr ""
 
@@ -13999,7 +14167,7 @@ msgstr "প্লাগইন উইজেট ত্রুটি"
 #: packages/admin/src/components/PluginManager.tsx:205
 #: packages/admin/src/components/Sidebar.tsx:473
 #: packages/admin/src/components/Sidebar.tsx:646
-#: packages/admin/src/router.tsx:3537
+#: packages/admin/src/router.tsx:3558
 msgid "Plugins"
 msgstr "প্লাগইন"
 
@@ -14124,7 +14292,7 @@ msgstr "প্রকাশের আগে কনটেন্ট প্রিভ
 msgid "Preview draft"
 msgstr "খসড়া প্রিভিউ করুন"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1004
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1006
 msgid "Preview email"
 msgstr ""
 
@@ -14137,7 +14305,7 @@ msgstr ""
 msgid "Preview of this entry"
 msgstr ""
 
-#: packages/admin/src/router.tsx:1504
+#: packages/admin/src/router.tsx:1517
 msgid "Preview opens once your edits are saved"
 msgstr ""
 
@@ -14157,6 +14325,7 @@ msgstr ""
 #: packages/admin/src/components/ContentList.tsx:930
 #: packages/admin/src/components/ListPaginationFooter.tsx:110
 #: packages/admin/src/components/MediaPickerModal.tsx:1668
+#: packages/admin/src/components/multisite/RolesSection.tsx:200
 msgid "Previous page"
 msgstr "পূর্ববর্তী পেজ"
 
@@ -14239,6 +14408,7 @@ msgstr "প্রকাশ করুন"
 #: packages/admin/src/components/ContentList.tsx:644
 #: packages/admin/src/components/ContentSettingsPanel.tsx:585
 #: packages/admin/src/components/ContentSettingsPanel.tsx:1044
+#: packages/admin/src/components/multisite/RolesSection.tsx:52
 #: packages/admin/src/lib/editor-sections.ts:31
 msgid "Publish"
 msgstr "প্রকাশ করুন"
@@ -14293,7 +14463,7 @@ msgstr ""
 #: packages/admin/src/components/review/EntryReviewBar.tsx:100
 #: packages/admin/src/components/revisions/RevisionList.tsx:271
 #: packages/admin/src/components/revisions/RevisionViewBar.tsx:177
-#: packages/admin/src/router.tsx:2040
+#: packages/admin/src/router.tsx:2053
 msgid "Published"
 msgstr "প্রকাশিত"
 
@@ -14306,7 +14476,7 @@ msgstr "প্রকাশিত {0}"
 msgid "Published {liveSince}"
 msgstr ""
 
-#: packages/admin/src/router.tsx:830
+#: packages/admin/src/router.tsx:835
 msgid "Published {total} items"
 msgstr "{total}টি আইটেম প্রকাশিত হয়েছে"
 
@@ -14461,7 +14631,7 @@ msgid "Read your taxonomies and terms"
 msgstr "আপনার ট্যাক্সোনমি ও টার্ম পড়া"
 
 #: packages/admin/src/components/EntryLockNotice.tsx:96
-#: packages/admin/src/router.tsx:2664
+#: packages/admin/src/router.tsx:2680
 msgid "Read-only"
 msgstr "শুধু পড়ার জন্য"
 
@@ -14569,7 +14739,7 @@ msgstr "লগইন পেজে নিয়ে যাওয়া হচ্�
 #: packages/admin/src/components/settings/transfer/labels.ts:33
 #: packages/admin/src/components/settings/transfer/labels.ts:90
 #: packages/admin/src/components/Sidebar.tsx:566
-#: packages/admin/src/router.tsx:3723
+#: packages/admin/src/router.tsx:3744
 msgid "Redirects"
 msgstr "রিডাইরেক্ট"
 
@@ -14644,7 +14814,7 @@ msgstr "নিবন্ধন বাতিল হয়েছে বা সম�
 #: packages/admin/src/components/PluginManager.tsx:223
 #: packages/admin/src/components/PluginManager.tsx:477
 #: packages/admin/src/components/Sidebar.tsx:665
-#: packages/admin/src/router.tsx:3552
+#: packages/admin/src/router.tsx:3573
 msgid "Registry"
 msgstr "রেজিস্ট্রি"
 
@@ -14653,7 +14823,7 @@ msgstr "রেজিস্ট্রি"
 #: packages/admin/src/components/RelationsPanel.tsx:65
 #: packages/admin/src/components/settings/transfer/labels.ts:14
 #: packages/admin/src/components/settings/transfer/labels.ts:77
-#: packages/admin/src/router.tsx:4001
+#: packages/admin/src/router.tsx:4022
 msgid "Relations"
 msgstr "সম্পর্ক"
 
@@ -14682,7 +14852,7 @@ msgid "Release unreadable"
 msgstr ""
 
 #: packages/admin/src/components/co-editing/SyncStatus.tsx:109
-#: packages/admin/src/router.tsx:2689
+#: packages/admin/src/router.tsx:2710
 msgid "Reload"
 msgstr ""
 
@@ -14703,7 +14873,7 @@ msgstr ""
 msgid "Reloading preview"
 msgstr ""
 
-#: packages/admin/src/router.tsx:2680
+#: packages/admin/src/router.tsx:2701
 msgid "Reloading the admin"
 msgstr ""
 
@@ -14727,7 +14897,7 @@ msgstr ""
 #: packages/admin/src/components/ImageFieldRenderer.tsx:605
 #: packages/admin/src/components/ImageFieldRenderer.tsx:846
 #: packages/admin/src/components/media/MediaBrowserItems.tsx:246
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:758
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:760
 #: packages/admin/src/components/multisite/SiteSettingsFields.tsx:110
 #: packages/admin/src/components/plugin-store/DeploymentPluginStorePage.tsx:134
 #: packages/admin/src/components/plugin-store/DeploymentPluginStorePage.tsx:230
@@ -14786,7 +14956,7 @@ msgstr ""
 #: packages/admin/src/components/ContentEditor.tsx:5628
 #: packages/admin/src/components/ContentEditor.tsx:5694
 #: packages/admin/src/components/ImageFieldRenderer.tsx:833
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:732
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:734
 #: packages/admin/src/components/SeoImageField.tsx:206
 #: packages/admin/src/components/SeoImageField.tsx:207
 msgid "Remove {label}"
@@ -14848,7 +15018,7 @@ msgstr ""
 msgid "Remove link"
 msgstr "লিঙ্ক সরান"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:756
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:758
 msgid "Remove member?"
 msgstr ""
 
@@ -14973,7 +15143,7 @@ msgid "Removing starter content"
 msgstr "স্টার্টার কনটেন্ট সরানো হচ্ছে"
 
 #: packages/admin/src/components/editor/ImageDetailPanel.tsx:360
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:759
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:761
 #: packages/admin/src/components/plugin-store/DeploymentPluginStorePage.tsx:147
 #: packages/admin/src/components/plugin-store/DeploymentPluginStorePage.tsx:231
 #: packages/admin/src/components/plugin-store/SitePluginStorePage.tsx:107
@@ -14982,7 +15152,7 @@ msgstr "স্টার্টার কনটেন্ট সরানো হচ
 msgid "Removing..."
 msgstr "সরানো হচ্ছে..."
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:173
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:174
 #: packages/admin/src/components/settings/PasskeyItem.tsx:149
 msgid "Rename"
 msgstr "নাম পরিবর্তন করুন"
@@ -14997,7 +15167,7 @@ msgstr "{0}-এর নাম পরিবর্তন করুন"
 msgid "Rename menu"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:223
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:225
 msgid "Rename organization"
 msgstr ""
 
@@ -15235,7 +15405,7 @@ msgstr "আবার ইমেইল পাঠান"
 msgid "Resend in {resendCooldown}s"
 msgstr "{resendCooldown} সেকেন্ড পরে আবার পাঠান"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1371
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1373
 msgid "Resend invitation"
 msgstr ""
 
@@ -15404,7 +15574,7 @@ msgid "Resubmit for review"
 msgstr ""
 
 #: packages/admin/src/components/BulkTagDialog.tsx:446
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1100
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1102
 msgid "Results"
 msgstr "ফলাফল"
 
@@ -15432,7 +15602,7 @@ msgstr "অবসরপ্রাপ্ত"
 #: packages/admin/src/components/settings/SidebarsSettings.tsx:92
 #: packages/admin/src/components/ThemeMarketplaceBrowse.tsx:122
 #: packages/admin/src/lib/content-editor-panels.tsx:319
-#: packages/admin/src/router.tsx:4421
+#: packages/admin/src/router.tsx:4442
 #: packages/admin/src/routes/byline-schema.tsx:264
 #: packages/admin/src/routes/calendar.tsx:319
 msgid "Retry"
@@ -15484,7 +15654,7 @@ msgstr "আবার চেষ্টা করা হচ্ছে…"
 msgid "Reusable content blocks you can insert into any content"
 msgstr "পুনর্ব্যবহারযোগ্য কনটেন্ট ব্লক, যা আপনি যেকোনো কনটেন্টে যোগ করতে পারেন"
 
-#: packages/admin/src/router.tsx:2090
+#: packages/admin/src/router.tsx:2103
 msgid "Reverted to published version"
 msgstr "প্রকাশিত সংস্করণে ফিরিয়ে নেওয়া হয়েছে"
 
@@ -15533,14 +15703,18 @@ msgstr "যাচাইকৃত প্লাগইন পর্যালোচ�
 msgid "Review Verified Update"
 msgstr "যাচাইকৃত আপডেট পর্যালোচনা করুন"
 
+#: packages/admin/src/components/multisite/RolesSection.tsx:77
+msgid "Reviewer"
+msgstr ""
+
 #: packages/admin/src/components/BulkTagDialog.tsx:575
 msgid "Reviewing…"
 msgstr "পর্যালোচনা করা হচ্ছে…"
 
 #: packages/admin/src/components/Settings.tsx:82
 #: packages/admin/src/components/settings/ReviewSettings.tsx:84
-#: packages/admin/src/router.tsx:3369
-#: packages/admin/src/router.tsx:3370
+#: packages/admin/src/router.tsx:3390
+#: packages/admin/src/router.tsx:3391
 msgid "Reviews"
 msgstr ""
 
@@ -15610,8 +15784,9 @@ msgstr "ঝুঁকি স্কোর: {0}/100"
 msgid "robots.txt"
 msgstr "robots.txt"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:967
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:968
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:969
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:970
+#: packages/admin/src/components/multisite/RolesSection.tsx:373
 #: packages/admin/src/components/users/InviteUserModal.tsx:200
 #: packages/admin/src/components/users/InviteUserModal.tsx:203
 #: packages/admin/src/components/users/UserDetail.tsx:173
@@ -15624,12 +15799,16 @@ msgstr "ভূমিকা"
 msgid "Role {role}"
 msgstr "ভূমিকা {role}"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:712
+#: packages/admin/src/components/multisite/RolesSection.tsx:591
+msgid "Role holders"
+msgstr ""
+
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:714
 msgid "Role of {label}"
 msgstr ""
 
 #. placeholder {0}: site.name
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1254
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1256
 msgid "Role on {0}"
 msgstr ""
 
@@ -15642,12 +15821,17 @@ msgstr "এই পোস্টে ভূমিকা (ঐচ্ছিক)"
 msgid "Role updated for {0}."
 msgstr "{0}-এর ভূমিকা আপডেট করা হয়েছে।"
 
+#: packages/admin/src/components/multisite/RolesSection.tsx:128
 #: packages/admin/src/components/RelationForm.tsx:361
 msgid "Roles"
 msgstr ""
 
 #: packages/admin/src/components/settings/ReviewSettings.tsx:218
 msgid "Roles above"
+msgstr ""
+
+#: packages/admin/src/components/multisite/RolesSection.tsx:198
+msgid "Roles pages"
 msgstr ""
 
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:179
@@ -15756,8 +15940,9 @@ msgstr "নমুনা কনটেন্ট"
 #: packages/admin/src/components/MediaFolderDialog.tsx:207
 #: packages/admin/src/components/MenuEditor.tsx:571
 #: packages/admin/src/components/MenuEditor.tsx:897
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:249
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:601
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:251
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:603
+#: packages/admin/src/components/multisite/RolesSection.tsx:506
 #: packages/admin/src/components/multisite/TeamsSection.tsx:237
 #: packages/admin/src/components/PortableTextEditor.tsx:1461
 #: packages/admin/src/components/Redirects.tsx:313
@@ -15888,8 +16073,9 @@ msgstr ""
 #: packages/admin/src/components/MediaFolderDialog.tsx:207
 #: packages/admin/src/components/MenuEditor.tsx:571
 #: packages/admin/src/components/MenuEditor.tsx:897
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:249
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:601
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:251
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:603
+#: packages/admin/src/components/multisite/RolesSection.tsx:506
 #: packages/admin/src/components/multisite/TeamsSection.tsx:237
 #: packages/admin/src/components/PluginSettings.tsx:154
 #: packages/admin/src/components/PluginSettings.tsx:197
@@ -15972,7 +16158,7 @@ msgstr ""
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:35
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:199
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:226
-#: packages/admin/src/router.tsx:2138
+#: packages/admin/src/router.tsx:2151
 msgid "Scheduled"
 msgstr "নির্ধারিত"
 
@@ -16317,7 +16503,7 @@ msgstr "সেকশনের শিরোনাম"
 #: packages/admin/src/components/settings/transfer/labels.ts:32
 #: packages/admin/src/components/settings/transfer/labels.ts:93
 #: packages/admin/src/components/Sidebar.tsx:580
-#: packages/admin/src/router.tsx:3805
+#: packages/admin/src/router.tsx:3826
 msgid "Sections"
 msgstr "সেকশন"
 
@@ -16333,7 +16519,7 @@ msgstr "আপনার অ্যাকাউন্ট সুরক্ষিত 
 #: packages/admin/src/components/Settings.tsx:114
 #: packages/admin/src/components/settings/EmailSettings.tsx:261
 #: packages/admin/src/components/settings/EmailSettings.tsx:350
-#: packages/admin/src/router.tsx:3381
+#: packages/admin/src/router.tsx:3402
 msgid "Security"
 msgstr "নিরাপত্তা"
 
@@ -16375,7 +16561,7 @@ msgstr "নিরাপত্তা ত্রুটি। নিশ্চিত 
 #: packages/admin/src/components/Settings.tsx:110
 #: packages/admin/src/components/settings/SecuritySettings.tsx:94
 #: packages/admin/src/components/settings/SecuritySettings.tsx:116
-#: packages/admin/src/router.tsx:3380
+#: packages/admin/src/router.tsx:3401
 msgid "Security Settings"
 msgstr "নিরাপত্তা সেটিংস"
 
@@ -16597,7 +16783,7 @@ msgstr ""
 #: packages/admin/src/components/Settings.tsx:121
 #: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:219
 #: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:241
-#: packages/admin/src/router.tsx:3405
+#: packages/admin/src/router.tsx:3426
 msgid "Self-Signup Domains"
 msgstr "স্ব-নিবন্ধন ডোমেইন"
 
@@ -16629,7 +16815,7 @@ msgstr "আমন্ত্রণ পাঠান"
 msgid "Send magic link"
 msgstr "ম্যাজিক লিঙ্ক পাঠান"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1208
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1210
 msgid "Send me a test"
 msgstr ""
 
@@ -16645,7 +16831,7 @@ msgstr "পরীক্ষা পাঠান"
 msgid "Send Test Email"
 msgstr "পরীক্ষামূলক ইমেইল পাঠান"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:889
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:891
 msgid "Send the invitation"
 msgstr ""
 
@@ -16662,8 +16848,8 @@ msgid "Sender name (optional)"
 msgstr ""
 
 #: packages/admin/src/components/LoginPage.tsx:153
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1208
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1370
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1210
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1372
 #: packages/admin/src/components/review/EntryReviewBar.tsx:262
 #: packages/admin/src/components/settings/EmailSettings.tsx:410
 #: packages/admin/src/components/settings/GeneralSettings.tsx:672
@@ -16674,13 +16860,13 @@ msgstr ""
 msgid "Sending..."
 msgstr "পাঠানো হচ্ছে..."
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1086
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1088
 msgid "Sent"
 msgstr ""
 
 #. placeholder {0}: progress.done
 #. placeholder {1}: progress.total
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1018
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1020
 msgid "Sent {0} of {1}. Waiting a minute to stay within the email limit..."
 msgstr ""
 
@@ -16688,7 +16874,7 @@ msgstr ""
 #: packages/admin/src/components/ContentTypeEditor.tsx:689
 #: packages/admin/src/components/Settings.tsx:76
 #: packages/admin/src/lib/editor-sections.ts:37
-#: packages/admin/src/router.tsx:3528
+#: packages/admin/src/router.tsx:3549
 msgid "SEO"
 msgstr "SEO"
 
@@ -16699,7 +16885,7 @@ msgid "SEO settings"
 msgstr "SEO সেটিংস"
 
 #: packages/admin/src/components/settings/SeoSettings.tsx:128
-#: packages/admin/src/router.tsx:3527
+#: packages/admin/src/router.tsx:3548
 msgid "SEO Settings"
 msgstr "SEO সেটিংস"
 
@@ -16798,11 +16984,12 @@ msgstr "সেট আপ করা হচ্ছে..."
 #: packages/admin/src/components/ContentEditor.tsx:3492
 #: packages/admin/src/components/ContentTypeEditor.tsx:485
 #: packages/admin/src/components/Header.tsx:177
+#: packages/admin/src/components/multisite/RolesSection.tsx:489
 #: packages/admin/src/components/PluginManager.tsx:560
 #: packages/admin/src/components/Settings.tsx:55
 #: packages/admin/src/components/Sidebar.tsx:681
 #: packages/admin/src/components/WordPressImport.tsx:1878
-#: packages/admin/src/router.tsx:3333
+#: packages/admin/src/router.tsx:3354
 msgid "Settings"
 msgstr "সেটিংস"
 
@@ -16819,7 +17006,7 @@ msgstr "সেটিংস পড়া"
 msgid "Settings saved successfully"
 msgstr "সেটিংস সফলভাবে সংরক্ষিত হয়েছে"
 
-#: packages/admin/src/router.tsx:494
+#: packages/admin/src/router.tsx:499
 msgid "Setup"
 msgstr ""
 
@@ -16920,6 +17107,7 @@ msgstr "টোকেন দেখান"
 #. placeholder {0}: totalCount ?? 0
 #: packages/admin/src/components/ListPaginationFooter.tsx:119
 #: packages/admin/src/components/MediaPickerModal.tsx:1677
+#: packages/admin/src/components/multisite/RolesSection.tsx:208
 msgid "Showing {pageShowingRange} of {0}"
 msgstr "{0}-এর মধ্যে {pageShowingRange} দেখানো হচ্ছে"
 
@@ -16942,7 +17130,7 @@ msgstr ""
 
 #: packages/admin/src/components/Settings.tsx:183
 #: packages/admin/src/components/settings/SidebarsSettings.tsx:80
-#: packages/admin/src/router.tsx:3477
+#: packages/admin/src/router.tsx:3498
 msgid "Sidebars"
 msgstr ""
 
@@ -17031,7 +17219,7 @@ msgstr ""
 msgid "Sign out everywhere?"
 msgstr ""
 
-#: packages/admin/src/router.tsx:534
+#: packages/admin/src/router.tsx:539
 msgid "Sign up"
 msgstr ""
 
@@ -17097,7 +17285,7 @@ msgstr "এক লাইনের টেক্সট ইনপুট"
 msgid "Site"
 msgstr "সাইট"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:375
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:377
 msgid "Site added"
 msgstr ""
 
@@ -17116,7 +17304,7 @@ msgstr "সাইট এক্সপোর্ট"
 #: packages/admin/src/components/dashboard/OpsWidgets.tsx:417
 #: packages/admin/src/components/multisite/OrganizationsPage.tsx:111
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:266
-#: packages/admin/src/router.tsx:3741
+#: packages/admin/src/router.tsx:3762
 msgid "Site health"
 msgstr ""
 
@@ -17145,7 +17333,7 @@ msgstr "সাইট ইমপোর্ট"
 msgid "Site Import Analysis"
 msgstr "সাইট ইমপোর্ট বিশ্লেষণ"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:575
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:577
 msgid "Site is online"
 msgstr ""
 
@@ -17153,8 +17341,8 @@ msgstr ""
 msgid "Site Name"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:723
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1242
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:725
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1244
 msgid "Site roles of {label}"
 msgstr ""
 
@@ -17210,7 +17398,7 @@ msgid "Sitemaps and absolute URLs in search and social metadata will use the new
 msgstr ""
 
 #: packages/admin/src/components/dashboard/AllCompanies.tsx:132
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:265
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:267
 msgid "Sites"
 msgstr ""
 
@@ -17249,7 +17437,7 @@ msgid "Skipped"
 msgstr "এড়িয়ে যাওয়া হয়েছে"
 
 #. placeholder {0}: conflicts.join(", ")
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:505
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:507
 msgid "Skipped because another account uses the email: {0}"
 msgstr ""
 
@@ -17271,8 +17459,9 @@ msgstr ""
 #: packages/admin/src/components/FieldEditor.tsx:1666
 #: packages/admin/src/components/FieldEditor.tsx:1669
 #: packages/admin/src/components/FieldEditor.tsx:1672
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:426
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:428
 #: packages/admin/src/components/multisite/OrganizationsPage.tsx:184
+#: packages/admin/src/components/multisite/RolesSection.tsx:392
 #: packages/admin/src/components/multisite/TeamsSection.tsx:223
 #: packages/admin/src/components/RelationForm.tsx:435
 #: packages/admin/src/components/RelationForm.tsx:440
@@ -17335,7 +17524,7 @@ msgstr ""
 
 #: packages/admin/src/components/Settings.tsx:70
 #: packages/admin/src/components/settings/SocialSettings.tsx:89
-#: packages/admin/src/router.tsx:3513
+#: packages/admin/src/router.tsx:3534
 msgid "Social Links"
 msgstr "সোশ্যাল লিঙ্ক"
 
@@ -17352,7 +17541,7 @@ msgstr "সোশ্যাল মিডিয়া প্রোফাইলে�
 msgid "Social Profiles"
 msgstr "সোশ্যাল প্রোফাইল"
 
-#: packages/admin/src/router.tsx:3512
+#: packages/admin/src/router.tsx:3533
 msgid "Social Settings"
 msgstr ""
 
@@ -17381,7 +17570,7 @@ msgstr "কিছু কনটেন্টের কোনো লেখক থ�
 msgid "Some decimal numbers will be rounded"
 msgstr "কিছু দশমিক সংখ্যা রাউন্ড করা হবে"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:896
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:898
 msgid "Some emails didn't go out. Send those people the invitation from your own email, or resend it later from Pending invitations."
 msgstr ""
 
@@ -17403,7 +17592,7 @@ msgstr "কিছু রেফারেন্স এমন কনটেন্ট
 
 #: packages/admin/src/components/notifications/NotificationsBell.tsx:26
 #: packages/admin/src/components/review/ReviewQueue.tsx:66
-#: packages/admin/src/router.tsx:1314
+#: packages/admin/src/router.tsx:1327
 msgid "Someone"
 msgstr ""
 
@@ -17504,6 +17693,10 @@ msgstr "নতুন ইমপোর্ট শুরু করুন"
 
 #: packages/admin/src/components/dashboard/OpsWidgets.tsx:285
 msgid "Start an entry with the buttons above and save it as a draft."
+msgstr ""
+
+#: packages/admin/src/components/multisite/RolesSection.tsx:410
+msgid "Start from"
 msgstr ""
 
 #: packages/admin/src/components/settings/transfer/ImportReview.tsx:503
@@ -17645,11 +17838,11 @@ msgstr ""
 msgid "Sub-Fields"
 msgstr "সাব-ফিল্ড"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:909
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:911
 msgid "Subject"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1191
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1193
 msgid "Subject:"
 msgstr ""
 
@@ -17781,6 +17974,10 @@ msgstr "ট্যাগ ({0})"
 msgid "Take over"
 msgstr "নিয়ন্ত্রণ নিন"
 
+#: packages/admin/src/components/multisite/RolesSection.tsx:608
+msgid "Take the role back from {label}"
+msgstr ""
+
 #: packages/admin/src/components/EntryLockNotice.tsx:80
 #: packages/admin/src/components/EntryLockNotice.tsx:123
 msgid "Taking over..."
@@ -17798,7 +17995,7 @@ msgstr "লক্ষ্য লোকেল"
 #: packages/admin/src/components/settings/transfer/labels.ts:13
 #: packages/admin/src/components/TaxonomySidebar.tsx:989
 #: packages/admin/src/lib/editor-sections.ts:36
-#: packages/admin/src/router.tsx:3701
+#: packages/admin/src/router.tsx:3722
 msgid "Taxonomies"
 msgstr "ট্যাক্সোনমি"
 
@@ -17835,6 +18032,13 @@ msgstr "ট্যাক্সোনমি টার্ম"
 msgid "Taxonomy: {taxonomyName}"
 msgstr "ট্যাক্সোনমি: {taxonomyName}"
 
+#. placeholder {0}: team.name
+#. placeholder {0}: teamName(assignment.teamId)
+#: packages/admin/src/components/multisite/RolesSection.tsx:568
+#: packages/admin/src/components/multisite/RolesSection.tsx:574
+msgid "Team {0}"
+msgstr ""
+
 #: packages/admin/src/components/dashboard/OpsWidgets.tsx:564
 msgid "Team activity"
 msgstr ""
@@ -17843,7 +18047,7 @@ msgstr ""
 msgid "Team members"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:972
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:974
 #: packages/admin/src/components/multisite/TeamsSection.tsx:53
 msgid "Teams"
 msgstr ""
@@ -17906,7 +18110,7 @@ msgstr ""
 msgid "Terms"
 msgstr "টার্ম"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1157
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1159
 #: packages/admin/src/components/settings/EmailSettings.tsx:99
 msgid "Test email sent to {to}"
 msgstr ""
@@ -17978,7 +18182,7 @@ msgstr ""
 msgid "The admin shows a language switch and translations only for sites with more than one language."
 msgstr ""
 
-#: packages/admin/src/router.tsx:1247
+#: packages/admin/src/router.tsx:1260
 msgid "The admin was updated"
 msgstr ""
 
@@ -18070,12 +18274,12 @@ msgstr ""
 msgid "The download stopped"
 msgstr "ডাউনলোড থেমে গেছে"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1079
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1162
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1081
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1164
 msgid "The email provider refused it."
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1314
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1316
 msgid "The email provider refused it. Copy the link and send it yourself."
 msgstr ""
 
@@ -18210,11 +18414,11 @@ msgstr "আপনার সাইটের নাম, যা হেডার ও
 msgid "The order controls how block types appear in the picker."
 msgstr "পিকারে ব্লক টাইপগুলো কোন ক্রমে দেখাবে তা এই ক্রম নির্ধারণ করে।"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1315
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1317
 msgid "The organization has reached its email limit. Try again later, or copy the link and send it yourself."
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1163
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1165
 msgid "The organization has reached its email limit. Try again later."
 msgstr ""
 
@@ -18294,7 +18498,7 @@ msgstr "প্যাকেজের কনটেন্ট এই সাইটে
 msgid "The package’s file index is not valid."
 msgstr "প্যাকেজের ফাইল ইনডেক্স বৈধ নয়।"
 
-#: packages/admin/src/router.tsx:4435
+#: packages/admin/src/router.tsx:4456
 msgid "The page you're looking for doesn't exist."
 msgstr "আপনি যে পেজটি খুঁজছেন তা নেই।"
 
@@ -18397,7 +18601,7 @@ msgstr "স্বাক্ষরিত প্রকাশক রেকর্ড 
 msgid "The site as it was before is saved as {safetyBackup}."
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:403
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:405
 msgid "The site gets its own content and media, kept in the database and storage you choose. You can add its domain now or later."
 msgstr ""
 
@@ -18441,8 +18645,8 @@ msgstr ""
 msgid "The stored value doesn't match this field's type"
 msgstr "সংরক্ষিত মানটি এই ফিল্ডের টাইপের সাথে মেলে না"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1159
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1170
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1161
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1172
 msgid "The test email wasn't sent"
 msgstr ""
 
@@ -18511,7 +18715,7 @@ msgstr "থিম"
 msgid "Theme \"{id}\" not found"
 msgstr ""
 
-#: packages/admin/src/router.tsx:3652
+#: packages/admin/src/router.tsx:3673
 msgid "Theme Details"
 msgstr ""
 
@@ -18520,7 +18724,7 @@ msgstr ""
 msgid "Theme ID: {0}"
 msgstr "থিম ID: {0}"
 
-#: packages/admin/src/router.tsx:3644
+#: packages/admin/src/router.tsx:3665
 msgid "Theme Marketplace"
 msgstr ""
 
@@ -18560,7 +18764,7 @@ msgstr ""
 msgid "These may not be the latest comments."
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1341
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1343
 msgid "These people join when they first sign in with the invited email. Invitations expire after 7 days; resend one to renew it for 7 more days."
 msgstr ""
 
@@ -18568,7 +18772,7 @@ msgstr ""
 msgid "These tools remain disabled after installation until you explicitly enable agent access."
 msgstr "আপনি স্পষ্টভাবে এজেন্ট অ্যাক্সেস চালু না করা পর্যন্ত ইনস্টলেশনের পরেও এই টুলগুলো বন্ধ থাকবে।"
 
-#: packages/admin/src/router.tsx:1317
+#: packages/admin/src/router.tsx:1330
 msgid "They changed its publishing or schedule, or replaced its draft."
 msgstr ""
 
@@ -18689,7 +18893,7 @@ msgid "This entry changed somewhere else after you opened it."
 msgstr "আপনি খোলার পর এই এন্ট্রিটি অন্য কোথাও পরিবর্তন করা হয়েছে।"
 
 #: packages/admin/src/components/ContentEditor.tsx:2548
-#: packages/admin/src/router.tsx:1620
+#: packages/admin/src/router.tsx:1633
 msgid "This entry changed somewhere else. Save anyway, or reload to get the newer version."
 msgstr "এই এন্ট্রিটি অন্য কোথাও পরিবর্তন করা হয়েছে। তবুও সংরক্ষণ করুন, অথবা নতুন সংস্করণ পেতে রিলোড করুন।"
 
@@ -18697,11 +18901,11 @@ msgstr "এই এন্ট্রিটি অন্য কোথাও পর�
 msgid "This entry does not use these fields yet. Add one to edit it."
 msgstr ""
 
-#: packages/admin/src/router.tsx:2651
+#: packages/admin/src/router.tsx:2667
 msgid "This entry doesn't exist or isn't published. Your role can only view published content."
 msgstr ""
 
-#: packages/admin/src/router.tsx:2652
+#: packages/admin/src/router.tsx:2668
 msgid "This entry doesn't exist or was deleted."
 msgstr ""
 
@@ -18725,7 +18929,7 @@ msgstr ""
 msgid "This entry was due {lateness} but hasn't published. Scheduled publishing may not be running."
 msgstr ""
 
-#: packages/admin/src/router.tsx:2701
+#: packages/admin/src/router.tsx:2722
 msgid "This entry was moved to Trash or deleted"
 msgstr ""
 
@@ -19207,7 +19411,7 @@ msgstr "নির্বাচন করতে"
 msgid "Today"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1076
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1078
 msgid "Today's email limit is reached. Resend the invitation tomorrow."
 msgstr ""
 
@@ -19261,11 +19465,11 @@ msgstr "TOML"
 msgid "Tomorrow"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1078
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1080
 msgid "Too many emails this minute. Resend the invitation in a minute."
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1332
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1334
 msgid "Too many emails this minute. Try again in a minute."
 msgstr ""
 
@@ -19292,7 +19496,7 @@ msgstr "আপনার কনটেন্টে কোথায় মিডি
 #: packages/admin/src/components/Settings.tsx:172
 #: packages/admin/src/components/settings/TransferSettings.tsx:47
 #: packages/admin/src/components/settings/TransferSettings.tsx:80
-#: packages/admin/src/router.tsx:3463
+#: packages/admin/src/router.tsx:3484
 msgid "Transfer"
 msgstr "ট্রান্সফার"
 
@@ -19321,7 +19525,7 @@ msgstr "অনুবাদ করা হচ্ছে..."
 #: packages/admin/src/components/MenuEditor.tsx:211
 #: packages/admin/src/components/TaxonomyManager.tsx:1173
 #: packages/admin/src/components/TaxonomySidebar.tsx:870
-#: packages/admin/src/router.tsx:2181
+#: packages/admin/src/router.tsx:2194
 msgid "Translation created"
 msgstr "অনুবাদ তৈরি হয়েছে"
 
@@ -19403,7 +19607,7 @@ msgstr "আবার চেষ্টা করুন"
 msgid "Try Again"
 msgstr "আবার চেষ্টা করুন"
 
-#: packages/admin/src/router.tsx:1505
+#: packages/admin/src/router.tsx:1518
 msgid "Try again in a moment."
 msgstr ""
 
@@ -19665,7 +19869,7 @@ msgid "Unpublish {itemLabel}?"
 msgstr ""
 
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:34
-#: packages/admin/src/router.tsx:2065
+#: packages/admin/src/router.tsx:2078
 msgid "Unpublished"
 msgstr "অপ্রকাশিত"
 
@@ -19709,7 +19913,7 @@ msgid "Unsaved content may leave your site"
 msgstr "অসংরক্ষিত কনটেন্ট আপনার সাইটের বাইরে যেতে পারে"
 
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:36
-#: packages/admin/src/router.tsx:2150
+#: packages/admin/src/router.tsx:2163
 msgid "Unscheduled"
 msgstr "সময় নির্ধারিত নয়"
 
@@ -19939,8 +20143,8 @@ msgstr ""
 
 #: packages/admin/src/components/Settings.tsx:102
 #: packages/admin/src/components/settings/UploadSettings.tsx:113
-#: packages/admin/src/router.tsx:3355
-#: packages/admin/src/router.tsx:3356
+#: packages/admin/src/router.tsx:3376
+#: packages/admin/src/router.tsx:3377
 msgid "Upload rules"
 msgstr ""
 
@@ -19964,6 +20168,10 @@ msgstr "{providerName}-এ আপলোড করুন"
 #: packages/admin/src/components/WordPressImport.tsx:1187
 msgid "Upload WordPress export file"
 msgstr "WordPress এক্সপোর্ট ফাইল আপলোড করুন"
+
+#: packages/admin/src/components/multisite/RolesSection.tsx:346
+msgid "Upload, and edit their own files"
+msgstr ""
 
 #: packages/admin/src/components/settings/transfer/ImportSection.tsx:424
 msgid "Uploaded"
@@ -20240,7 +20448,7 @@ msgstr ""
 #: packages/admin/src/components/AdminCommandPalette.tsx:224
 #: packages/admin/src/components/Sidebar.tsx:624
 #: packages/admin/src/components/users/UserList.tsx:69
-#: packages/admin/src/router.tsx:3827
+#: packages/admin/src/router.tsx:3848
 msgid "Users"
 msgstr "ব্যবহারকারী"
 
@@ -20373,8 +20581,13 @@ msgstr ""
 msgid "Video upload failed. Try again."
 msgstr ""
 
+#: packages/admin/src/components/multisite/RolesSection.tsx:49
+#: packages/admin/src/components/multisite/RolesSection.tsx:351
+msgid "View"
+msgstr ""
+
 #. placeholder {0}: site.name
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:301
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:303
 msgid "View {0}"
 msgstr ""
 
@@ -20416,6 +20629,10 @@ msgstr "spdx.org-এ {license} লাইসেন্স দেখুন"
 
 #: packages/admin/src/components/plugin-store/StorePlugin.tsx:151
 msgid "View the release on GitHub"
+msgstr ""
+
+#: packages/admin/src/components/multisite/RolesSection.tsx:67
+msgid "Viewer"
 msgstr ""
 
 #: packages/admin/src/components/presence/PresenceAvatars.tsx:292
@@ -20638,6 +20855,10 @@ msgstr "এন্ট্রিটি কখন প্রকাশিত হয়
 msgid "When your team edits or publishes, you'll see who changed what here."
 msgstr ""
 
+#: packages/admin/src/components/multisite/RolesSection.tsx:643
+msgid "Where"
+msgstr ""
+
 #: packages/admin/src/components/auth/PasskeyRegistration.tsx:246
 msgid "Where is it saved?"
 msgstr "এটি কোথায় সংরক্ষিত হয়?"
@@ -20758,7 +20979,7 @@ msgstr "উইজেট আপডেট করা হয়েছে"
 #: packages/admin/src/components/Sidebar.tsx:573
 #: packages/admin/src/components/Widgets.tsx:456
 #: packages/admin/src/components/WordPressImport.tsx:1226
-#: packages/admin/src/router.tsx:3715
+#: packages/admin/src/router.tsx:3736
 msgid "Widgets"
 msgstr "উইজেট"
 
@@ -20839,7 +21060,7 @@ msgstr ""
 msgid "Write JavaScript…"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:897
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:899
 msgid "Write the invitation once and send it to everyone from your own email. Each person signs in with Google using the address it was sent to."
 msgstr ""
 
@@ -20975,7 +21196,7 @@ msgstr "এই সাইট ট্রান্সফার করতে আপ�
 msgid "You need admin permissions to view this page."
 msgstr ""
 
-#: packages/admin/src/router.tsx:3289
+#: packages/admin/src/router.tsx:3310
 msgid "You need Editor permissions to moderate comments."
 msgstr "মন্তব্য মডারেট করতে আপনার এডিটর অনুমতি প্রয়োজন।"
 
@@ -21022,7 +21243,7 @@ msgid "You're all caught up"
 msgstr ""
 
 #. placeholder {0}: org.name
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:847
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:849
 msgid "You're invited to {0}'s website"
 msgstr ""
 
@@ -21146,11 +21367,11 @@ msgstr ""
 msgid "Your earlier edits weren’t kept"
 msgstr ""
 
-#: packages/admin/src/router.tsx:1248
+#: packages/admin/src/router.tsx:1261
 msgid "Your edits are still on this page. Reload it to edit with others."
 msgstr ""
 
-#: packages/admin/src/router.tsx:1469
+#: packages/admin/src/router.tsx:1482
 msgid "Your edits couldn’t be saved, so this didn’t run. Try again."
 msgstr ""
 
@@ -21174,7 +21395,7 @@ msgstr "আপনার Instagram ইউজারনেম"
 msgid "Your last edits weren’t saved"
 msgstr ""
 
-#: packages/admin/src/router.tsx:1281
+#: packages/admin/src/router.tsx:1294
 msgid "Your latest edits couldn’t be saved"
 msgstr ""
 
@@ -21208,11 +21429,11 @@ msgstr ""
 msgid "Your Role"
 msgstr "আপনার ভূমিকা"
 
-#: packages/admin/src/router.tsx:2667
+#: packages/admin/src/router.tsx:2688
 msgid "Your role can edit your own entries only while they are drafts."
 msgstr ""
 
-#: packages/admin/src/router.tsx:2668
+#: packages/admin/src/router.tsx:2689
 msgid "Your role can't edit this entry."
 msgstr ""
 
@@ -21255,15 +21476,15 @@ msgstr "আপনার Twitter/X হ্যান্ডেল (যেমন, @us
 msgid "Your unsaved changes will be lost."
 msgstr ""
 
-#: packages/admin/src/router.tsx:1271
+#: packages/admin/src/router.tsx:1284
 msgid "Your unsaved edits are in a recovery revision"
 msgstr ""
 
-#: packages/admin/src/router.tsx:1256
+#: packages/admin/src/router.tsx:1269
 msgid "Your unsaved edits are in a recovery revision. Reload the page to edit with others."
 msgstr ""
 
-#: packages/admin/src/router.tsx:1260
+#: packages/admin/src/router.tsx:1273
 msgid "Your unsaved edits couldn’t be kept"
 msgstr ""
 
