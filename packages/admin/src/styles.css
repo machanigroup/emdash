@@ -2100,13 +2100,13 @@ div:has(> [role="listbox"] > .emdash-block-option)[data-open] {
 			[role="tab"],
 			[role="combobox"]
 		):not(
-				[aria-hidden="true"],
-				[role="checkbox"],
-				[role="switch"],
-				[data-emdash-editor-bar] *,
-				.ProseMirror *,
-				.cm-editor *
-			) {
+			[aria-hidden="true"],
+			[role="checkbox"],
+			[role="switch"],
+			[data-emdash-editor-bar] *,
+			.ProseMirror *,
+			.cm-editor *
+		) {
 			min-block-size: 2.5rem;
 			min-inline-size: 2.5rem;
 		}
