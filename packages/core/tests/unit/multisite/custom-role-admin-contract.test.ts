@@ -1,12 +1,12 @@
 import { describe, expect, it } from "vitest";
 
-// Import source (not package `dist`) so the contract tracks edits without a prior `core` build.
+// The admin mirrors the server's levels to offer only the actions it allows.
+import { collectionUser } from "../../../../admin/src/lib/content-permissions.js";
 import {
 	COLLECTION_ACTIONS,
 	type CollectionAction,
 	levelForCollection,
-} from "../../../core/src/multisite/custom-access.js";
-import { collectionUser } from "../../src/lib/content-permissions.js";
+} from "../../../src/multisite/custom-access.js";
 
 function subsets(actions: readonly CollectionAction[]): CollectionAction[][] {
 	return actions.reduce<CollectionAction[][]>(
