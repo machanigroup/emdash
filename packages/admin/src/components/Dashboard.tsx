@@ -36,6 +36,7 @@ import {
 	readLastVisit,
 	writeLastVisit,
 } from "../lib/api/dashboard-overview.js";
+import { fetchSiteInsights } from "../lib/api/tasks.js";
 import { fetchTransferCapabilities, TRANSFER_CAPABILITIES_QUERY_KEY } from "../lib/api/transfer.js";
 import { getEntryTitle } from "../lib/entryTitle.js";
 import { useLandingPage } from "../lib/landing-page.js";
@@ -52,6 +53,7 @@ import { ContentInsights } from "./dashboard/ContentInsights.js";
 import {
 	DASHBOARD_CARD_BODY_CLASSES,
 	DASHBOARD_CARD_CLASSES,
+	DASHBOARD_CARD_MIN_HEIGHT_REM,
 	dashboardCardBodyProps,
 } from "./dashboard/DashboardCard.js";
 import { DashboardGreeting } from "./dashboard/DashboardGreeting.js";
@@ -136,6 +138,14 @@ export function Dashboard({ manifest }: DashboardProps) {
 		retry: false,
 	});
 	const canMonitor = orgs?.canMonitor === true;
+	// Compare companies shows only with two or more sites to compare (the card's own query).
+	const { data: siteInsights } = useQuery({
+		queryKey: ["multisite", "insights"],
+		queryFn: fetchSiteInsights,
+		enabled: multiSite !== null && role >= ROLE_CONTRIBUTOR,
+		retry: false,
+	});
+	const compareCompanies = (siteInsights?.items?.length ?? 0) >= 2;
 	const [view, setView] = React.useState<"site" | "all">("site");
 
 	const scheduledProblems =
@@ -203,9 +213,13 @@ export function Dashboard({ manifest }: DashboardProps) {
 
 						<DashboardGrid
 							cells={[
+								// In priority order: when the screen has no room for every card, the last ones move to
+								// the "More" page, so Compare companies and Insights go first.
 								showAttention && {
 									key: "attention",
 									testId: "dashboard-ops",
+									// Its message and three counts are the dashboard's key content.
+									minRem: NEEDS_ATTENTION_MIN_REM,
 									node: <NeedsAttention counts={attention} loading={!attentionKnown} />,
 								},
 								showAttention && {
@@ -231,6 +245,11 @@ export function Dashboard({ manifest }: DashboardProps) {
 											/>
 										),
 									},
+								role >= ROLE_CONTRIBUTOR && {
+									key: "tasks",
+									weight: 2,
+									node: <TasksCard />,
+								},
 								showAttention &&
 									ops.showActivity && {
 										key: "activity",
@@ -298,6 +317,7 @@ export function Dashboard({ manifest }: DashboardProps) {
 										key: "upcoming",
 										node: <UpcomingScheduled manifest={manifest} />,
 									},
+								...pluginCells(mainWidgets),
 								role >= ROLE_CONTRIBUTOR && {
 									key: "insights",
 									testId: "dashboard-work-insights",
@@ -309,18 +329,13 @@ export function Dashboard({ manifest }: DashboardProps) {
 										/>
 									),
 								},
-								role >= ROLE_CONTRIBUTOR && {
-									key: "tasks",
-									weight: 2,
-									node: <TasksCard />,
-								},
 								role >= ROLE_CONTRIBUTOR &&
-									!!manifest.multiSite && {
+									!!manifest.multiSite &&
+									compareCompanies && {
 										key: "company-insights",
 										weight: 2,
 										node: <CompanyInsights />,
 									},
-								...pluginCells(mainWidgets),
 							]}
 						/>
 					</>
@@ -344,80 +359,196 @@ interface DashboardGridCell {
 	node: React.ReactNode;
 	/** How much of a column the card asks for: 2 for lists, 1 for summaries. */
 	weight?: number;
+	/** The card's minimum height in rem, when its key content needs more than the usual 11rem. */
+	minRem?: number;
 	testId?: string;
 }
 
-/** Lists share what a column has left, keeping at least 8rem; summaries keep their size if they can. */
-const LIST_CELL_CLASSES = "@md:min-h-32 @md:flex-[1_1_0]";
-const SUMMARY_CELL_CLASSES = "min-h-0 @md:flex-[0_1_auto]";
+/**
+ * Lists share what a column has left; summaries keep their size if they can. From 28rem no card
+ * gets less than its minimum height (header and about three rows): the grid holds only as many
+ * cards as fit at that height, so nothing is squashed or clipped.
+ */
+const LIST_CELL_CLASSES = "flex-[1_1_0]";
+const SUMMARY_CELL_CLASSES = "flex-[0_1_auto]";
+
+/** Needs attention keeps room for its message and its three counts. */
+const NEEDS_ATTENTION_MIN_REM = 17;
 
 /** Container widths, in rem, from which the dashboard has two and three columns. */
 const TWO_COLUMNS_REM = 28;
 const THREE_COLUMNS_REM = 56;
+/** The gap between cards (gap-4). */
+const GAP_REM = 1;
+/** At most this many cards share a column, however tall the screen. */
+export const MAX_CARDS_PER_COLUMN = 3;
+/** The room the page tabs take above the grid, with their gap. */
+const PAGE_TABS_REM = 3.5;
 
-/** How many columns of cards fit the element's width. */
-function useColumnCount(ref: React.RefObject<HTMLElement | null>) {
-	const [count, setCount] = React.useState(1);
+interface GridSize {
+	columns: number;
+	/** The height, in rem, the grid has under the greeting. */
+	heightRem: number;
+}
+
+/** How many columns of cards fit the element's width, and how tall it is. */
+function useGridSize(ref: React.RefObject<HTMLElement | null>): GridSize {
+	const [size, setSize] = React.useState<GridSize>({ columns: 1, heightRem: 0 });
 	React.useLayoutEffect(() => {
 		const element = ref.current;
 		if (!element) return;
 		const update = () => {
 			const rem = Number.parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
 			const width = element.clientWidth / rem;
-			setCount(width >= THREE_COLUMNS_REM ? 3 : width >= TWO_COLUMNS_REM ? 2 : 1);
+			const columns = width >= THREE_COLUMNS_REM ? 3 : width >= TWO_COLUMNS_REM ? 2 : 1;
+			const heightRem = Math.round((element.clientHeight / rem) * 4) / 4;
+			setSize((current) =>
+				current.columns === columns && current.heightRem === heightRem
+					? current
+					: { columns, heightRem },
+			);
 		};
 		update();
 		const observer = new ResizeObserver(update);
 		observer.observe(element);
 		return () => observer.disconnect();
 	}, [ref]);
-	return count;
+	return size;
+}
+
+/** A card's minimum height, in rem. */
+function minHeightOf(cell: { minRem?: number }): number {
+	return Math.max(cell.minRem ?? DASHBOARD_CARD_MIN_HEIGHT_REM, DASHBOARD_CARD_MIN_HEIGHT_REM);
 }
 
 /**
- * The dashboard's cards in one column on phones, two from 28rem and three from 56rem. Each card
- * goes, in order, to the column with the least asked for so far, so columns stay balanced and
- * never leave holes. From 28rem the grid takes the height left under the greeting: the cards of
- * a column share it: summaries keep their size while they fit, lists share the rest, the last card
- * of a column grows to its end, and a card whose content is longer scrolls inside itself, so the
- * dashboard always fits the screen.
+ * Places cards, in priority order, in `columns` columns of `heightRem`: each card goes to the column
+ * that has asked for the least so far among those with room for its minimum height (and fewer than
+ * three cards). Returns the columns and how many cards fit; the first card that fits nowhere ends
+ * the page, so a card never shows before one of higher priority.
+ */
+export function placeCards<T extends { minRem?: number; weight?: number }>(
+	cells: T[],
+	columns: number,
+	heightRem: number,
+): { columns: T[][]; placed: number } {
+	const result: T[][] = Array.from({ length: columns }, () => []);
+	const used = Array.from<number>({ length: columns }).fill(0);
+	const load = Array.from<number>({ length: columns }).fill(0);
+	let placed = 0;
+	for (const cell of cells) {
+		const need = minHeightOf(cell);
+		let index = -1;
+		for (let i = 0; i < columns; i++) {
+			if (result[i]!.length >= MAX_CARDS_PER_COLUMN) continue;
+			const height = used[i]! + (result[i]!.length > 0 ? GAP_REM : 0) + need;
+			// A card always fits an empty column; it scrolls inside itself if the screen is shorter.
+			if (result[i]!.length > 0 && height > heightRem) continue;
+			if (index === -1 || load[i]! < load[index]!) index = i;
+		}
+		if (index === -1) break;
+		used[index]! += (result[index]!.length > 0 ? GAP_REM : 0) + need;
+		load[index]! += cell.weight ?? 1;
+		result[index]!.push(cell);
+		placed++;
+	}
+	return { columns: result, placed };
+}
+
+/**
+ * Splits the cards, in priority order, into pages whose cards all get their minimum height. On
+ * phones (one column) the dashboard itself is the region that scrolls, so every card is on the
+ * first page.
+ */
+export function dashboardPages<T extends { minRem?: number; weight?: number }>(
+	cells: T[],
+	{ columns, heightRem }: GridSize,
+): T[][][] {
+	if (columns <= 1) return [[cells]];
+	const all = placeCards(cells, columns, heightRem);
+	if (all.placed === cells.length) return [all.columns];
+	// With more than one page, the page tabs take some of the height.
+	const height = heightRem - PAGE_TABS_REM;
+	const pages: T[][][] = [];
+	let rest = cells;
+	while (rest.length > 0) {
+		const page = placeCards(rest, columns, height);
+		pages.push(page.columns);
+		rest = rest.slice(Math.max(page.placed, 1));
+	}
+	return pages;
+}
+
+/**
+ * The dashboard's cards in one column on phones, two from 28rem and three from 56rem. From 28rem
+ * (two columns) the grid takes the height left under the greeting, and holds only as many cards as fit at their
+ * minimum height, at most three to a column. The cards that don't fit, the last in priority order,
+ * move to a "More" page with its own tab, so the window never scrolls and no card is squashed. In a
+ * column, summaries keep their size while they fit, lists share the rest, the last card grows to the
+ * column's end, and a card whose content is longer scrolls inside its body.
  */
 function DashboardGrid({ cells }: { cells: Array<DashboardGridCell | false | null | undefined> }) {
+	const { t } = useLingui();
 	const ref = React.useRef<HTMLDivElement>(null);
-	const count = useColumnCount(ref);
-	const columns: DashboardGridCell[][] = Array.from({ length: count }, () => []);
-	const load: number[] = Array.from({ length: count }).fill(0) as number[];
-	for (const cell of cells) {
-		if (!cell) continue;
-		const index = load.indexOf(Math.min(...load));
-		columns[index]!.push(cell);
-		load[index]! += cell.weight ?? 1;
-	}
+	const size = useGridSize(ref);
+	const visible = cells.filter((cell): cell is DashboardGridCell => !!cell);
+	const pages = dashboardPages(visible, size);
+	const [page, setPage] = React.useState(0);
+	const current = Math.min(page, pages.length - 1);
+	const columns = pages[current] ?? [];
+	const cardCount = (index: number) =>
+		pages[index]!.reduce((sum, column) => sum + column.length, 0);
+	// With two or more columns the grid fits the screen; with one, the dashboard scrolls instead.
+	const fitted = size.columns > 1;
 	return (
-		<div
-			ref={ref}
-			data-testid="dashboard-grid"
-			data-columns={count}
-			className="grid gap-4 @md:min-h-0 @md:flex-1"
-			style={{ gridTemplateColumns: `repeat(${count}, minmax(0, 1fr))` }}
-		>
-			{columns.map((column, index) => (
-				<div key={index} className="flex min-h-0 min-w-0 flex-col gap-4">
-					{column.map((cell, row) => (
-						<div
-							key={cell.key}
-							data-testid={cell.testId}
-							className={cn(
-								"flex min-w-0 flex-col",
-								(cell.weight ?? 1) > 1 ? LIST_CELL_CLASSES : SUMMARY_CELL_CLASSES,
-								row === column.length - 1 && "@md:grow",
-							)}
-						>
-							{cell.node}
-						</div>
-					))}
+		<div ref={ref} className={cn("flex flex-col gap-4", fitted && "min-h-0 flex-1")}>
+			{pages.length > 1 && (
+				<div data-testid="dashboard-pages" className="shrink-0">
+					<Tabs
+						value={String(current)}
+						onValueChange={(value) => setPage(Number(value) || 0)}
+						tabs={pages.map((_, index) => ({
+							value: String(index),
+							label:
+								index === 0
+									? t`Main`
+									: pages.length === 2
+										? t`More (${cardCount(index)})`
+										: t`More ${index} (${cardCount(index)})`,
+						}))}
+						className="w-full max-w-full shrink-0 sm:w-fit"
+						listClassName="w-full"
+					/>
 				</div>
-			))}
+			)}
+			<div
+				data-testid="dashboard-grid"
+				data-columns={size.columns}
+				data-page={current}
+				data-pages={pages.length}
+				className={cn("grid gap-4", fitted && "min-h-0 flex-1")}
+				style={{ gridTemplateColumns: `repeat(${size.columns}, minmax(0, 1fr))` }}
+			>
+				{columns.map((column, index) => (
+					<div key={index} className="flex min-h-0 min-w-0 flex-col gap-4">
+						{column.map((cell, row) => (
+							<div
+								key={cell.key}
+								data-testid={cell.testId}
+								data-dashboard-card={cell.key}
+								style={{ minHeight: `${minHeightOf(cell)}rem` }}
+								className={cn(
+									"flex min-w-0 flex-col",
+									fitted && ((cell.weight ?? 1) > 1 ? LIST_CELL_CLASSES : SUMMARY_CELL_CLASSES),
+									fitted && row === column.length - 1 && "grow",
+								)}
+							>
+								{cell.node}
+							</div>
+						))}
+					</div>
+				))}
+			</div>
 		</div>
 	);
 }

@@ -422,7 +422,7 @@ msgid "{0, plural, one {# not published} other {# not published}}"
 msgstr ""
 
 #. placeholder {0}: data.open
-#: packages/admin/src/components/dashboard/TasksCard.tsx:56
+#: packages/admin/src/components/dashboard/TasksCard.tsx:63
 msgid "{0, plural, one {# open task} other {# open tasks}}"
 msgstr ""
 
@@ -432,7 +432,7 @@ msgid "{0, plural, one {# other person here} other {# other people here}}"
 msgstr "{0, plural, other {# orang lain di sini}}"
 
 #. placeholder {0}: data.overdue
-#: packages/admin/src/components/dashboard/TasksCard.tsx:60
+#: packages/admin/src/components/dashboard/TasksCard.tsx:67
 msgid "{0, plural, one {# overdue} other {# overdue}}"
 msgstr ""
 
@@ -622,7 +622,7 @@ msgid "{0, plural, one {field} other {fields}}"
 msgstr "{0, plural, other {kolom}}"
 
 #. placeholder {0}: stats.mediaCount
-#: packages/admin/src/components/Dashboard.tsx:891
+#: packages/admin/src/components/Dashboard.tsx:1025
 msgid "{0, plural, one {Media file} other {Media files}}"
 msgstr "{0, plural, other {Berkas media}}"
 
@@ -632,7 +632,7 @@ msgid "{0, plural, one {new submission since your last visit} other {new submiss
 msgstr ""
 
 #. placeholder {0}: policyRejected - policyRejections.length
-#: packages/admin/src/components/Dashboard.tsx:628
+#: packages/admin/src/components/Dashboard.tsx:762
 msgid "{0, plural, one {One more entry is not shown.} other {# more entries are not shown.}}"
 msgstr "{0, plural, other {# entri lebih lanjut tidak ditampilkan.}}"
 
@@ -662,7 +662,7 @@ msgid "{0, plural, one {The draft changed after an approval, so that approval no
 msgstr ""
 
 #. placeholder {0}: stats.userCount
-#: packages/admin/src/components/Dashboard.tsx:899
+#: packages/admin/src/components/Dashboard.tsx:1033
 msgid "{0, plural, one {User} other {Users}}"
 msgstr "{0, plural, other {Pengguna}}"
 
@@ -855,7 +855,7 @@ msgid "{0} of media, {1} of records"
 msgstr "{0} media, {1} rekaman"
 
 #. placeholder {0}: i18n.number(row.overdue)
-#: packages/admin/src/components/dashboard/TasksCard.tsx:78
+#: packages/admin/src/components/dashboard/TasksCard.tsx:85
 msgid "{0} overdue"
 msgstr ""
 
@@ -1095,7 +1095,7 @@ msgstr "{hidden, plural, other {+# lainnya}}"
 msgid "{hidden, plural, one {and # more change} other {and # more changes}}"
 msgstr ""
 
-#: packages/admin/src/components/Dashboard.tsx:1044
+#: packages/admin/src/components/Dashboard.tsx:1184
 msgid "{hiddenCount, plural, one {Show # more collection} other {Show # more collections}}"
 msgstr ""
 
@@ -1107,7 +1107,7 @@ msgstr ""
 msgid "{hiddenCount, plural, one {Show # more} other {Show # more}}"
 msgstr "{hiddenCount, plural, other {Tampilkan # lainnya}}"
 
-#: packages/admin/src/components/Dashboard.tsx:615
+#: packages/admin/src/components/Dashboard.tsx:749
 msgid "{hiddenRejectionCount, plural, one {Show # more entry} other {Show # more entries}}"
 msgstr ""
 
@@ -1392,11 +1392,11 @@ msgstr "{others, plural, other {# orang lain}}"
 msgid "{overdue} overdue"
 msgstr ""
 
-#: packages/admin/src/components/Dashboard.tsx:549
+#: packages/admin/src/components/Dashboard.tsx:683
 msgid "{overdueCount, plural, one {One scheduled item is overdue and the scheduler heartbeat is stale. Run `npx emdash doctor` and verify the deployed Cron Trigger.} other {# scheduled items are overdue and the scheduler heartbeat is stale. Run `npx emdash doctor` and verify the deployed Cron Trigger.}}"
 msgstr "{overdueCount, plural, other {# item terjadwal telah lewat waktu dan heartbeat penjadwal sudah usang. Jalankan `npx emdash doctor` dan verifikasi Cron Trigger yang telah dideploy.}}"
 
-#: packages/admin/src/components/Dashboard.tsx:544
+#: packages/admin/src/components/Dashboard.tsx:678
 msgid "{overdueCount, plural, one {One scheduled item is overdue, but no scheduler run has completed. Run `npx emdash doctor` and verify the deployed Cron Trigger.} other {# scheduled items are overdue, but no scheduler run has completed. Run `npx emdash doctor` and verify the deployed Cron Trigger.}}"
 msgstr "{overdueCount, plural, other {# item terjadwal telah lewat waktu, tetapi belum ada proses penjadwal yang selesai. Jalankan `npx emdash doctor` dan verifikasi Cron Trigger yang telah dideploy.}}"
 
@@ -1434,7 +1434,7 @@ msgstr "Pengaturan {pluginName}"
 msgid "{plural} go live now; draft edits stay unpublished."
 msgstr "{plural} tayang sekarang; suntingan draf tetap tidak dipublikasikan."
 
-#: packages/admin/src/components/Dashboard.tsx:563
+#: packages/admin/src/components/Dashboard.tsx:697
 msgid "{policyRejected, plural, one {Open the affected entry, fix the reason shown, and schedule it again. A successful schedule or publish clears this notice.} other {Open the affected entries, fix the reasons shown, and schedule them again. A successful schedule or publish clears each notice.}}"
 msgstr "{policyRejected, plural, other {Buka entri terpengaruh, perbaiki alasan yang ditampilkan, dan jadwalkan mereka lagi. Jadwal atau publikasi yang berhasil membersihkan setiap pemberitahuan.}}"
 
@@ -1604,11 +1604,11 @@ msgstr ""
 msgid "{total, plural, one {# item} other {# items}}"
 msgstr "{total, plural, other {# item}}"
 
-#: packages/admin/src/components/Dashboard.tsx:875
+#: packages/admin/src/components/Dashboard.tsx:1009
 msgid "{totalDrafts, plural, one {Draft} other {Drafts}}"
 msgstr "{totalDrafts, plural, other {Draf}}"
 
-#: packages/admin/src/components/Dashboard.tsx:881
+#: packages/admin/src/components/Dashboard.tsx:1015
 msgid "{totalScheduled, plural, one {Scheduled} other {Scheduled}}"
 msgstr "{totalScheduled, plural, other {Terjadwal}}"
 
@@ -2857,7 +2857,7 @@ msgstr ""
 msgid "All comments require approval"
 msgstr "Semua komentar memerlukan persetujuan"
 
-#: packages/admin/src/components/Dashboard.tsx:174
+#: packages/admin/src/components/Dashboard.tsx:188
 #: packages/admin/src/components/dashboard/AllCompanies.tsx:234
 msgid "All companies"
 msgstr ""
@@ -3419,7 +3419,7 @@ msgstr ""
 msgid "Assign WordPress authors to EmDash users. Posts will be attributed to the selected user."
 msgstr "Tetapkan penulis WordPress ke pengguna EmDash. Postingan akan diatribusikan ke pengguna yang dipilih."
 
-#: packages/admin/src/components/dashboard/TasksCard.tsx:49
+#: packages/admin/src/components/dashboard/TasksCard.tsx:56
 msgid "Assign work with New task in the header, or Add task on an entry."
 msgstr ""
 
@@ -4744,18 +4744,13 @@ msgstr "Klik tautan ini untuk masuk ke {siteName}:"
 msgid "Click to copy"
 msgstr "Klik untuk menyalin"
 
-#. js-lingui-explicit-id
-#: packages/admin/src/locales/server.ts:134
-msgid "visualEditing.close"
-msgstr "Tutup"
-
 #: packages/admin/src/components/BulkTagDialog.tsx:275
 #: packages/admin/src/components/calendar/CalendarEntryPanel.tsx:328
 #: packages/admin/src/components/comments/CommentDetail.tsx:60
 #: packages/admin/src/components/ContentPickerModal.tsx:229
 #: packages/admin/src/components/ContentPickerModal.tsx:235
 #: packages/admin/src/components/ContentPickerModal.tsx:239
-#: packages/admin/src/components/dashboard/CompanyInsights.tsx:190
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:192
 #: packages/admin/src/components/DetailsPanel.tsx:52
 #: packages/admin/src/components/editor/ImageDetailPanel.tsx:628
 #: packages/admin/src/components/editor/ImageDetailPanel.tsx:630
@@ -4775,6 +4770,11 @@ msgstr "Tutup"
 #: packages/admin/src/components/ToolbarFilters.tsx:50
 #: packages/admin/src/locales/KumoTranslationsProvider.tsx:13
 msgid "Close"
+msgstr "Tutup"
+
+#. js-lingui-explicit-id
+#: packages/admin/src/locales/server.ts:134
+msgid "visualEditing.close"
 msgstr "Tutup"
 
 #: packages/admin/src/components/BylineCreditsEditor.tsx:326
@@ -4940,7 +4940,8 @@ msgstr "Kolom"
 msgid "Columns distributed evenly"
 msgstr "Kolom tersebar merata"
 
-#: packages/admin/src/components/Dashboard.tsx:1100
+#: packages/admin/src/components/Dashboard.tsx:1240
+#: packages/admin/src/components/Dashboard.tsx:1243
 msgid "Coming up"
 msgstr ""
 
@@ -5084,12 +5085,13 @@ msgstr ""
 msgid "Companies that may use them"
 msgstr ""
 
-#: packages/admin/src/components/dashboard/CompanyInsights.tsx:66
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:71
 msgid "Company and site"
 msgstr ""
 
-#: packages/admin/src/components/dashboard/CompanyInsights.tsx:56
-#: packages/admin/src/components/dashboard/CompanyInsights.tsx:101
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:60
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:64
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:103
 msgid "Compare companies"
 msgstr ""
 
@@ -5209,7 +5211,8 @@ msgstr "konten"
 #: packages/admin/src/components/AdminCommandPalette.tsx:411
 #: packages/admin/src/components/comments/CommentDetail.tsx:106
 #: packages/admin/src/components/comments/CommentInbox.tsx:359
-#: packages/admin/src/components/Dashboard.tsx:1001
+#: packages/admin/src/components/Dashboard.tsx:1138
+#: packages/admin/src/components/Dashboard.tsx:1141
 #: packages/admin/src/components/SectionEditor.tsx:197
 #: packages/admin/src/components/Sidebar.tsx:470
 #: packages/admin/src/components/Widgets.tsx:986
@@ -5494,7 +5497,7 @@ msgstr "Tidak dapat menyisipkan bagian"
 msgid "Could not load {pluralLower}."
 msgstr "Tidak dapat memuat {pluralLower}."
 
-#: packages/admin/src/components/Dashboard.tsx:724
+#: packages/admin/src/components/Dashboard.tsx:858
 msgid "Could not load dashboard data"
 msgstr "Tidak dapat memuat data dasbor"
 
@@ -5522,7 +5525,7 @@ msgstr ""
 msgid "Could not load the calendar"
 msgstr "Tidak dapat memuat kalender"
 
-#: packages/admin/src/components/Dashboard.tsx:1106
+#: packages/admin/src/components/Dashboard.tsx:1249
 msgid "Could not load the publishing calendar"
 msgstr ""
 
@@ -6879,7 +6882,7 @@ msgid "Disconnecting..."
 msgstr ""
 
 #: packages/admin/src/components/CoreUpdateBanner.tsx:76
-#: packages/admin/src/components/Dashboard.tsx:607
+#: packages/admin/src/components/Dashboard.tsx:741
 #: packages/admin/src/components/editor/ImageUploadExtension.ts:117
 #: packages/admin/src/components/editorial/MarginComments.tsx:543
 #: packages/admin/src/components/EditorPreviewPane.tsx:495
@@ -6892,7 +6895,7 @@ msgstr "Abaikan"
 msgid "Dismiss completed {0}"
 msgstr "Abaikan {0} selesai"
 
-#: packages/admin/src/components/Dashboard.tsx:708
+#: packages/admin/src/components/Dashboard.tsx:842
 msgid "Dismiss import suggestion"
 msgstr "Abaikan saran impor"
 
@@ -7116,7 +7119,7 @@ msgid "draft, published, or archived"
 msgstr "draf, dipublikasikan, atau diarsipkan"
 
 #: packages/admin/src/components/ContentTypeEditor.tsx:93
-#: packages/admin/src/components/Dashboard.tsx:1033
+#: packages/admin/src/components/Dashboard.tsx:1173
 #: packages/admin/src/components/tasks/ForMePage.tsx:451
 msgid "Drafts"
 msgstr "Draf"
@@ -7443,7 +7446,7 @@ msgstr "Sunting gambar"
 msgid "Edit image {0}"
 msgstr "Sunting gambar {0}"
 
-#: packages/admin/src/components/Dashboard.tsx:766
+#: packages/admin/src/components/Dashboard.tsx:900
 msgid "Edit landing page"
 msgstr ""
 
@@ -8766,7 +8769,7 @@ msgstr "Gagal membuang draf"
 msgid "Failed to disconnect the application"
 msgstr ""
 
-#: packages/admin/src/components/Dashboard.tsx:637
+#: packages/admin/src/components/Dashboard.tsx:771
 #: packages/admin/src/lib/api/dashboard.ts:76
 msgid "Failed to dismiss scheduled publication rejection"
 msgstr "Gagal mengabaikan penolakan publikasi terjadwal"
@@ -10290,7 +10293,7 @@ msgstr ""
 msgid "For example, Royalty-free, Getty Images"
 msgstr ""
 
-#: packages/admin/src/components/dashboard/TasksCard.tsx:33
+#: packages/admin/src/components/dashboard/TasksCard.tsx:37
 #: packages/admin/src/components/Sidebar.tsx:490
 #: packages/admin/src/components/tasks/ForMePage.tsx:398
 #: packages/admin/src/components/tasks/ForMePage.tsx:488
@@ -10899,11 +10902,11 @@ msgstr "Ikon diburamkan karena audit gambar"
 msgid "ID"
 msgstr "ID"
 
-#: packages/admin/src/components/dashboard/CompanyInsights.tsx:49
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:53
 msgid "Idle"
 msgstr ""
 
-#: packages/admin/src/components/dashboard/CompanyInsights.tsx:38
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:42
 msgid "Idle drafts"
 msgstr ""
 
@@ -11031,7 +11034,7 @@ msgstr "Gambar"
 msgid "Images in the media library of {0}."
 msgstr ""
 
-#: packages/admin/src/components/dashboard/CompanyInsights.tsx:44
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:48
 #: packages/admin/src/components/dashboard/ContentInsights.tsx:249
 msgid "Images without alt text"
 msgstr ""
@@ -11057,7 +11060,7 @@ msgstr "Impor"
 msgid "Import {0}"
 msgstr "Impor {0}"
 
-#: packages/admin/src/components/Dashboard.tsx:700
+#: packages/admin/src/components/Dashboard.tsx:834
 msgid "Import a site package"
 msgstr "Impor paket situs"
 
@@ -11212,8 +11215,8 @@ msgstr ""
 msgid "In a brand kit"
 msgstr ""
 
-#: packages/admin/src/components/dashboard/CompanyInsights.tsx:39
-#: packages/admin/src/components/dashboard/CompanyInsights.tsx:48
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:43
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:52
 #: packages/admin/src/components/dashboard/ContentInsights.tsx:223
 #: packages/admin/src/components/review/EntryReviewBar.tsx:94
 msgid "In review"
@@ -11783,7 +11786,7 @@ msgstr "Label (Jamak)"
 msgid "Label (Singular)"
 msgstr "Label (Tunggal)"
 
-#: packages/admin/src/components/Dashboard.tsx:751
+#: packages/admin/src/components/Dashboard.tsx:885
 #: packages/admin/src/components/settings/LandingPageSetting.tsx:51
 #: packages/admin/src/components/Sidebar.tsx:526
 msgid "Landing page"
@@ -12482,6 +12485,10 @@ msgstr ""
 msgid "Lua"
 msgstr "Lua"
 
+#: packages/admin/src/components/Dashboard.tsx:513
+msgid "Main"
+msgstr ""
+
 #: packages/admin/src/components/MediaDetailPanel.tsx:587
 #: packages/admin/src/components/MediaPickerModal.tsx:1335
 msgid "Main library"
@@ -12983,8 +12990,18 @@ msgstr "Bulanan"
 msgid "Monthly/yearly archives"
 msgstr "Arsip bulanan/tahunan"
 
-#: packages/admin/src/components/Dashboard.tsx:809
+#: packages/admin/src/components/Dashboard.tsx:943
 msgid "More"
+msgstr ""
+
+#. placeholder {0}: cardCount(index)
+#: packages/admin/src/components/Dashboard.tsx:515
+msgid "More ({0})"
+msgstr ""
+
+#. placeholder {0}: cardCount(index)
+#: packages/admin/src/components/Dashboard.tsx:516
+msgid "More {index} ({0})"
 msgstr ""
 
 #. placeholder {0}: byline.displayName
@@ -13235,7 +13252,7 @@ msgstr "Memindahkan {label} ke posisi {0} dari {1}."
 msgid "Moving {label} was cancelled."
 msgstr "Pindahkan {label} telah dibatalkan."
 
-#: packages/admin/src/components/Dashboard.tsx:690
+#: packages/admin/src/components/Dashboard.tsx:824
 msgid "Moving from another EmDash site?"
 msgstr "Pindahkan dari situs EmDash lain?"
 
@@ -13416,7 +13433,7 @@ msgstr "Tipe Konten Baru"
 msgid "New domain"
 msgstr "Domain baru"
 
-#: packages/admin/src/components/Dashboard.tsx:817
+#: packages/admin/src/components/Dashboard.tsx:951
 msgid "New entry"
 msgstr ""
 
@@ -13513,7 +13530,7 @@ msgstr "Terbaru"
 msgid "News"
 msgstr "Berita"
 
-#: packages/admin/src/components/dashboard/CompanyInsights.tsx:157
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:159
 #: packages/admin/src/components/FieldEditor.tsx:1848
 #: packages/admin/src/components/tasks/ForMePage.tsx:120
 #: packages/admin/src/components/ThemeMarketplaceDetail.tsx:315
@@ -13668,7 +13685,7 @@ msgstr "Tidak ada perubahan"
 msgid "No changes match these filters."
 msgstr ""
 
-#: packages/admin/src/components/Dashboard.tsx:1006
+#: packages/admin/src/components/Dashboard.tsx:1146
 msgid "No collections configured"
 msgstr "Tidak ada koleksi yang dikonfigurasikan"
 
@@ -13773,7 +13790,7 @@ msgstr "Tidak ada penyedia surel yang dikonfigurasikan. Bagikan tautan ini secar
 msgid "No EmDash users found"
 msgstr "Tidak ada pengguna EmDash yang ditemukan"
 
-#: packages/admin/src/components/Dashboard.tsx:1025
+#: packages/admin/src/components/Dashboard.tsx:1165
 msgid "No entries"
 msgstr ""
 
@@ -14000,7 +14017,7 @@ msgstr "Tidak ada komentar terbuka"
 msgid "No open releases. Create one, then add entries from the release or from each entry's editor."
 msgstr ""
 
-#: packages/admin/src/components/dashboard/TasksCard.tsx:47
+#: packages/admin/src/components/dashboard/TasksCard.tsx:54
 msgid "No open tasks"
 msgstr ""
 
@@ -14073,7 +14090,7 @@ msgstr "Tidak ada pengaya cocok \"{debouncedQuery}\"."
 msgid "No public URL available"
 msgstr "Tidak ada URL publik tersedia"
 
-#: packages/admin/src/components/Dashboard.tsx:1169
+#: packages/admin/src/components/Dashboard.tsx:1315
 msgid "No recent activity"
 msgstr "Tidak ada aktivitas terbaru"
 
@@ -14134,7 +14151,7 @@ msgstr "Tidak ada bagian ditemukan"
 msgid "No sections yet"
 msgstr "Belum ada bagian"
 
-#: packages/admin/src/components/dashboard/CompanyInsights.tsx:43
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:47
 msgid "No SEO description"
 msgstr ""
 
@@ -14350,7 +14367,7 @@ msgstr "Belum diatur"
 msgid "Not set. Crops keep the center in view."
 msgstr ""
 
-#: packages/admin/src/components/dashboard/CompanyInsights.tsx:41
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:45
 msgid "Not updated 6+ months"
 msgstr ""
 
@@ -14379,7 +14396,7 @@ msgstr ""
 msgid "Nothing has come in since {since}."
 msgstr ""
 
-#: packages/admin/src/components/Dashboard.tsx:1110
+#: packages/admin/src/components/Dashboard.tsx:1253
 msgid "Nothing is due to publish in the next two months"
 msgstr ""
 
@@ -14675,7 +14692,7 @@ msgstr ""
 msgid "Open setup"
 msgstr "Buka penyiapan"
 
-#: packages/admin/src/components/dashboard/CompanyInsights.tsx:194
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:196
 msgid "Open site"
 msgstr ""
 
@@ -14683,7 +14700,8 @@ msgstr ""
 msgid "Open site health"
 msgstr ""
 
-#: packages/admin/src/components/dashboard/TasksCard.tsx:28
+#: packages/admin/src/components/dashboard/TasksCard.tsx:32
+#: packages/admin/src/components/dashboard/TasksCard.tsx:43
 msgid "Open tasks"
 msgstr ""
 
@@ -14901,7 +14919,8 @@ msgstr ""
 msgid "Overrides the page title in search engine results"
 msgstr "Menimpa judul halaman di hasil mesin pencarian"
 
-#: packages/admin/src/components/Dashboard.tsx:908
+#: packages/admin/src/components/Dashboard.tsx:1042
+#: packages/admin/src/components/Dashboard.tsx:1045
 msgid "Overview"
 msgstr ""
 
@@ -14924,7 +14943,7 @@ msgstr "Intisari paket"
 msgid "Package downloaded"
 msgstr "Paket diunduh"
 
-#: packages/admin/src/components/dashboard/CompanyInsights.tsx:142
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:144
 msgid "Page {current} of {pageCount}"
 msgstr ""
 
@@ -14951,7 +14970,7 @@ msgstr "Nomor halaman"
 msgid "Page size"
 msgstr "Ukuran halaman"
 
-#: packages/admin/src/components/dashboard/CompanyInsights.tsx:139
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:141
 #: packages/admin/src/components/PagedDataTable.tsx:465
 #: packages/admin/src/components/PluginManager.tsx:502
 #: packages/admin/src/components/tasks/ForMePage.tsx:107
@@ -15614,7 +15633,7 @@ msgstr ""
 msgid "Preview unavailable for this format"
 msgstr "Pratinjau tidak tersedia untuk format ini"
 
-#: packages/admin/src/components/dashboard/CompanyInsights.tsx:149
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:151
 #: packages/admin/src/components/tasks/ForMePage.tsx:112
 #: packages/admin/src/components/ThemeMarketplaceDetail.tsx:308
 msgid "Previous"
@@ -15767,8 +15786,8 @@ msgstr "Publikasikan, batalkan publikasi, jadwalkan, dan hapus jadwal konten"
 #: packages/admin/src/components/ContentList.tsx:1087
 #: packages/admin/src/components/ContentStatusBadge.tsx:59
 #: packages/admin/src/components/ContentTypeEditor.tsx:666
-#: packages/admin/src/components/Dashboard.tsx:1031
-#: packages/admin/src/components/dashboard/CompanyInsights.tsx:50
+#: packages/admin/src/components/Dashboard.tsx:1171
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:54
 #: packages/admin/src/components/dashboard/ContentInsights.tsx:168
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:36
 #: packages/admin/src/components/releases/release-display.tsx:13
@@ -15812,7 +15831,7 @@ msgstr "Dipublikasikan oleh <0/>"
 msgid "Published per week"
 msgstr ""
 
-#: packages/admin/src/components/dashboard/CompanyInsights.tsx:40
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:44
 msgid "Published, 12 weeks"
 msgstr ""
 
@@ -16017,7 +16036,8 @@ msgstr "Membangun kembali pencarian dan simpanan"
 msgid "Receipt digest"
 msgstr "Ringkasan struk"
 
-#: packages/admin/src/components/Dashboard.tsx:1164
+#: packages/admin/src/components/Dashboard.tsx:1307
+#: packages/admin/src/components/Dashboard.tsx:1310
 msgid "Recent Activity"
 msgstr "Aktivitas Terbaru"
 
@@ -16124,7 +16144,7 @@ msgstr "Muat ulang status sebelum melanjutkan."
 msgid "Refresh the page or open Site health."
 msgstr ""
 
-#: packages/admin/src/components/Dashboard.tsx:725
+#: packages/admin/src/components/Dashboard.tsx:859
 msgid "Refresh the page or try again."
 msgstr "Muat ulang halaman atau coba lagi."
 
@@ -17633,7 +17653,7 @@ msgstr "Dijadwalkan"
 msgid "Scheduled changes"
 msgstr "Perubahan yang dijadwalkan"
 
-#: packages/admin/src/components/Dashboard.tsx:562
+#: packages/admin/src/components/Dashboard.tsx:696
 msgid "Scheduled content was not published"
 msgstr "Konten terjadwal tidak dipublikasikan"
 
@@ -17655,11 +17675,11 @@ msgstr "Publikasi terjadwal"
 msgid "Scheduled publishing"
 msgstr ""
 
-#: packages/admin/src/components/Dashboard.tsx:645
+#: packages/admin/src/components/Dashboard.tsx:779
 msgid "Scheduled publishing needs attention"
 msgstr "Publikasi terjadwal memerlukan perhatian"
 
-#: packages/admin/src/components/dashboard/CompanyInsights.tsx:42
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:46
 #: packages/admin/src/components/dashboard/ContentInsights.tsx:236
 #: packages/admin/src/components/dashboard/ContentInsights.tsx:274
 msgid "Scheduled this week"
@@ -19365,7 +19385,7 @@ msgstr "Status"
 msgid "Status code"
 msgstr "Kode status"
 
-#: packages/admin/src/components/Dashboard.tsx:1236
+#: packages/admin/src/components/Dashboard.tsx:1382
 msgid "Status: {status}"
 msgstr "Status: {status}"
 
@@ -19608,7 +19628,7 @@ msgstr ""
 msgid "Tasks assigned to you, mentions, reviews waiting for you, and your drafts."
 msgstr ""
 
-#: packages/admin/src/components/dashboard/TasksCard.tsx:44
+#: packages/admin/src/components/dashboard/TasksCard.tsx:51
 msgid "Tasks couldn't be loaded."
 msgstr ""
 
@@ -20894,7 +20914,7 @@ msgstr "Tautan masuk ini sudah kedaluwarsa. Minta yang baru dari halaman masuk."
 msgid "This sign-in link is invalid or has already been used. Request a new one from the login page."
 msgstr "Tautan masuk ini tidak valid atau sudah digunakan. Minta yang baru dari halaman masuk."
 
-#: packages/admin/src/components/Dashboard.tsx:173
+#: packages/admin/src/components/Dashboard.tsx:187
 msgid "This site"
 msgstr ""
 
@@ -20927,7 +20947,7 @@ msgstr "Situs ini tidak dapat menerima impor"
 msgid "This site has no content yet, so it can receive an import. Choose a .emdash package file. It is checked in your browser and uploaded in parts; nothing on this site changes until you review and confirm the import."
 msgstr "Situs ini belum memiliki konten, jadi dapat menerima impor. Pilih file paket .emdash. File tersebut diperiksa di browser Anda dan diunggah per bagian; tidak ada di situs ini yang berubah sampai Anda meninjau dan mengonfirmasi impor."
 
-#: packages/admin/src/components/Dashboard.tsx:691
+#: packages/admin/src/components/Dashboard.tsx:825
 msgid "This site has no content yet, so you can import a .emdash package exported from another EmDash site."
 msgstr "Situs ini belum memiliki konten, jadi Anda dapat mengimpor paket .emdash yang diekspor dari situs EmDash lain."
 
@@ -20947,7 +20967,7 @@ msgstr "Situs ini memegang data parsial dari impor sebelumnya"
 msgid "This site was set up with starter content. It has no entries of its own, and the import deletes it before adding the package’s content."
 msgstr "Situs ini diatur dengan konten awal. Situs ini tidak memiliki entri sendiri, dan impor menghapusnya sebelum menambahkan konten paket."
 
-#: packages/admin/src/components/dashboard/CompanyInsights.tsx:186
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:188
 msgid "This site's numbers couldn't be read."
 msgstr ""
 
@@ -21442,13 +21462,13 @@ msgstr "Tidak dapat menjangkau marketplace"
 
 #: packages/admin/src/components/ContentSettingsPanel.tsx:1520
 #: packages/admin/src/components/ContentSettingsPanel.tsx:1537
-#: packages/admin/src/components/dashboard/TasksCard.tsx:73
+#: packages/admin/src/components/dashboard/TasksCard.tsx:80
 #: packages/admin/src/components/tasks/TaskRow.tsx:127
 msgid "Unassigned"
 msgstr "Tidak Ditetapkan"
 
-#: packages/admin/src/components/dashboard/CompanyInsights.tsx:92
-#: packages/admin/src/components/dashboard/CompanyInsights.tsx:131
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:94
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:133
 msgid "Unavailable"
 msgstr ""
 
@@ -21550,7 +21570,7 @@ msgid "Unnamed passkey"
 msgstr "Kunci sandi tanpa nama"
 
 #: packages/admin/src/components/dashboard/ContentInsights.tsx:116
-#: packages/admin/src/components/dashboard/TasksCard.tsx:73
+#: packages/admin/src/components/dashboard/TasksCard.tsx:80
 #: packages/admin/src/components/tasks/AssigneeField.tsx:45
 #: packages/admin/src/components/tasks/TaskRow.tsx:73
 msgid "Unnamed person"
@@ -21655,8 +21675,8 @@ msgid "Until {0}"
 msgstr "Hingga {0}"
 
 #: packages/admin/src/components/BlockListField.tsx:401
-#: packages/admin/src/components/Dashboard.tsx:1124
-#: packages/admin/src/components/Dashboard.tsx:1178
+#: packages/admin/src/components/Dashboard.tsx:1267
+#: packages/admin/src/components/Dashboard.tsx:1324
 #: packages/admin/src/components/dashboard/OpsWidgets.tsx:205
 #: packages/admin/src/components/MediaUsedIn.tsx:320
 msgid "Untitled"
@@ -21851,7 +21871,7 @@ msgstr "Unggah berkas di sini atau pindahkan media di sini dari Rincian Media."
 msgid "Upload images, videos, and documents to keep reusable assets in one place."
 msgstr "Unggah gambar, video, dan dokumen agar aset yang dapat digunakan kembali tersimpan di satu tempat."
 
-#: packages/admin/src/components/Dashboard.tsx:846
+#: packages/admin/src/components/Dashboard.tsx:980
 msgid "Upload Media"
 msgstr "Unggah Media"
 
