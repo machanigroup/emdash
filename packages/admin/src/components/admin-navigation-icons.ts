@@ -37,6 +37,7 @@ import {
 	SquaresFour,
 	Star,
 	Tag,
+	Tray,
 	Trophy,
 	Upload,
 	Users,
@@ -47,6 +48,7 @@ import * as React from "react";
 /** Shared icon vocabulary for first-party admin entities and navigation surfaces. */
 export const ADMIN_NAV_ICONS = {
 	dashboard: SquaresFour,
+	forMe: Tray,
 	landingPage: House,
 	calendar: CalendarBlank,
 	review: SealCheck,

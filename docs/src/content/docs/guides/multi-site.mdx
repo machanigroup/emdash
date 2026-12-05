@@ -88,6 +88,8 @@ The admin host serves only the admin. Its other paths return 404, `/` redirects 
 
 On a site's own hostname, `/_emdash/admin` redirects to the admin host with that site selected, and its sign-in and setup APIs return 404. Accounts are only created and signed in on the admin host.
 
+Tasks also stay in the site's own database. A task can be assigned to any member of the site's organization who can edit content there, including someone who hasn't opened the site yet. **For me** on the admin host lists the tasks, unread mentions, reviews and drafts of every site you belong to, and nothing from the others; items from another site open by switching the admin to it. The dashboard's **Compare companies** table shows the same insight counts for each site: every site for deployment Admins, and the sites where you're an Editor or above for everyone else.
+
 Editorial comments stay in the site's own database. Typing `@` in a comment suggests the members of the site's organization who can take part in threads on that site, including people who haven't opened the site yet, and leaves out deployment Admins who aren't members. Each person a comment notifies is rechecked against the organization first, so someone removed from it is neither mentioned nor notified. Comment emails link to the admin host with the site selected, and go through the main site's email provider, as invitations do, when the site has none of its own.
 
 A site's **Users** page lists the accounts that have worked on it, read-only. People and roles are changed on the organization's page; the site's user API refuses changes with `409 USERS_MANAGED_BY_ORGANIZATION`.

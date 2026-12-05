@@ -2,6 +2,7 @@ import type { Kysely } from "kysely";
 
 import { EditorialThreadRepository } from "./repositories/editorial-threads.js";
 import { ReviewRepository } from "./repositories/review.js";
+import { TaskRepository } from "./repositories/tasks.js";
 import type { Database } from "./types.js";
 
 /**
@@ -32,4 +33,5 @@ export async function deleteSharedCollectionRecords(
 	await new EditorialThreadRepository(db).deleteForCollection(collectionSlug);
 	await new ReviewRepository(db).deleteForCollection(collectionSlug);
 	await db.deleteFrom("_emdash_notifications").where("collection", "=", collectionSlug).execute();
+	await new TaskRepository(db).unlinkCollection(collectionSlug);
 }

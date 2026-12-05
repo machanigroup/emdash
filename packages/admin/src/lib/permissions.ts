@@ -11,6 +11,7 @@ export const PERMISSION_MIN_ROLE = {
 	"content:read_drafts": 20,
 	"content:edit_any": 40,
 	"media:upload": 20,
+	"tasks:create": 20,
 	"comments:moderate": 40,
 	"menus:manage": 40,
 	"widgets:manage": 40,

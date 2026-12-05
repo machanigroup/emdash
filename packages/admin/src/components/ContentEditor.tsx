@@ -80,6 +80,7 @@ import { getFieldLabel } from "../lib/field-label.js";
 import { useStableCallback } from "../lib/hooks.js";
 import { readJsonShape, type JsonShape } from "../lib/json-shape.js";
 import { formatFileSize, getFileIcon, localMediaFileUrl } from "../lib/media-utils";
+import { hasAdminPermission } from "../lib/permissions.js";
 import { usePluginAdmins, type PluginAdmins } from "../lib/plugin-context.js";
 import {
 	resolveSandboxedEditorActions,
@@ -479,6 +480,7 @@ import {
 	type PortableTextEditorProps,
 } from "./PortableTextEditor";
 import { EntryReviewBar, reviewBlocksPublishing, useEntryReview } from "./review/EntryReviewBar.js";
+import { EntryTasksButton } from "./tasks/EntryTasksButton.js";
 
 export interface FieldDescriptor {
 	id?: string;
@@ -3153,6 +3155,17 @@ export function ContentEditor({
 								<span className="tabular-nums">{editorial.openCount}</span>
 							)}
 						</Button>
+					)}
+					{canComment && item && (
+						<EntryTasksButton
+							entry={{
+								collection,
+								id: item.id,
+								locale: item.locale ?? null,
+								title: tabEntryTitle,
+							}}
+							canCreate={hasAdminPermission(currentUser, "tasks:create")}
+						/>
 					)}
 					{settingsPanel.toggle && <SettingsPanelToggle {...settingsPanel.toggle} />}
 				</div>

@@ -50,7 +50,7 @@ import {
 import { getBasePath } from "./api/public-url.js";
 import { encodeRev, validateRev } from "./api/rev.js";
 import { resolveSiteTitle } from "./api/site-title.js";
-import { getSiteBaseUrl, resolveSiteOrigin } from "./api/site-url.js";
+import { getChosenSiteOrigin, getSiteBaseUrl, resolveSiteOrigin } from "./api/site-url.js";
 import type {
 	EmDashConfig,
 	PluginAdminPage,
@@ -172,6 +172,7 @@ import { primeRegisteredCollections } from "./schema/collection-slugs-cache.js";
 import { isStoragelessField, isStoragelessFieldRow } from "./schema/types.js";
 import type { CollectionWithFields } from "./schema/types.js";
 import { AUTO_SEED_COMPLETE_OPTION } from "./seed/ownership.js";
+import { sendTaskReminders, type TaskLinkBase } from "./tasks/notifications.js";
 import { isMissingTableError } from "./utils/db-errors.js";
 import { hashString } from "./utils/hash.js";
 import { createInitLock, type InitLock, initWithLock } from "./utils/init-lock.js";
@@ -366,6 +367,7 @@ const DRAFT_ONLY_UPDATE_KEYS = new Set([
 const ARRAY_FIELD_TYPES = new Set<string>(["portableText", "multiSelect", "repeater"]);
 const MAX_DRAFT_STAGE_ATTEMPTS = 32;
 const PLUGIN_INVOCATION_RELEASE_GRACE_MS = 60_000;
+const TASK_REMINDER_INTERVAL_MS = 15 * 60_000;
 /** Publish errors a scheduled retry cannot clear: the entry has to change first. */
 const SCHEDULED_REFUSAL_CODES: ReadonlySet<string> = new Set([
 	"VALIDATION_ERROR",
@@ -1339,11 +1341,40 @@ export class EmDashRuntime {
 
 		// Never throws; no-op unless scheduled backups are enabled and due.
 		await maybeRunScheduledBackup(this.db, this.storage ?? undefined);
+		await this.runTaskRemindersIfDue(currentTime);
 		await recordSchedulerHeartbeatSafely(this.db, currentTime);
 
 		const published = [...sweep.published];
 		if (upcoming) published.push(...(await upcoming));
 		return { published };
+	}
+
+	private lastTaskRemindersAt: Date | null = null;
+
+	/** Sends task reminders at most every {@link TASK_REMINDER_INTERVAL_MS}. Never throws. */
+	private async runTaskRemindersIfDue(currentTime: Date): Promise<void> {
+		const last = this.lastTaskRemindersAt;
+		if (last && currentTime.getTime() - last.getTime() < TASK_REMINDER_INTERVAL_MS) return;
+		this.lastTaskRemindersAt = currentTime;
+		try {
+			const email = this.email?.isAvailable() ? this.email : null;
+			const siteId = getRequestContext()?.siteId;
+			const adminUrl = this.config.multiSite?.adminUrl;
+			let link: TaskLinkBase | null = null;
+			if (adminUrl && siteId) {
+				link = { adminUrl, siteId };
+			} else if (email) {
+				const origin = await getChosenSiteOrigin(this.db, this.config);
+				link = origin ? { adminBaseUrl: `${origin}/_emdash` } : null;
+			}
+			await sendTaskReminders(
+				this.db,
+				{ email: email ? (message, source) => email.send(message, source) : null, link },
+				currentTime,
+			);
+		} catch (error) {
+			if (!isMissingTableError(error)) console.error("[tasks] Reminders failed:", error);
+		}
 	}
 
 	private lastSystemCleanupAt: Date | null = null;

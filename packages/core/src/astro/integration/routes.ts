@@ -284,6 +284,36 @@ export function injectCoreRoutes(
 	});
 
 	injectRoute({
+		pattern: "/_emdash/api/tasks",
+		entrypoint: resolveRoute("api/tasks/index.ts"),
+	});
+
+	injectRoute({
+		pattern: "/_emdash/api/tasks/summary",
+		entrypoint: resolveRoute("api/tasks/summary.ts"),
+	});
+
+	injectRoute({
+		pattern: "/_emdash/api/tasks/assignees",
+		entrypoint: resolveRoute("api/tasks/assignees.ts"),
+	});
+
+	injectRoute({
+		pattern: "/_emdash/api/tasks/[id]",
+		entrypoint: resolveRoute("api/tasks/[id].ts"),
+	});
+
+	injectRoute({
+		pattern: "/_emdash/api/for-me",
+		entrypoint: resolveRoute("api/for-me.ts"),
+	});
+
+	injectRoute({
+		pattern: "/_emdash/api/dashboard/insights",
+		entrypoint: resolveRoute("api/dashboard/insights.ts"),
+	});
+
+	injectRoute({
 		pattern: "/_emdash/api/content/[collection]/[id]/threads/anchors",
 		entrypoint: resolveRoute("api/content/[collection]/[id]/threads/anchors.ts"),
 	});
@@ -1324,6 +1354,8 @@ export function injectMultiSiteRoutes(injectRoute: InjectRoute): void {
 		["/_emdash/api/multisite/media-sources", "api/multisite/media-sources.ts"],
 		["/_emdash/api/multisite/health", "api/multisite/health.ts"],
 		["/_emdash/api/multisite/audit", "api/multisite/audit.ts"],
+		["/_emdash/api/multisite/for-me", "api/multisite/for-me.ts"],
+		["/_emdash/api/multisite/insights", "api/multisite/insights.ts"],
 		["/_emdash/api/multisite/plugin-store", "api/multisite/plugin-store/index.ts"],
 		["/_emdash/api/multisite/plugin-store/token", "api/multisite/plugin-store/token.ts"],
 		["/_emdash/api/multisite/plugin-store/repos", "api/multisite/plugin-store/repos.ts"],

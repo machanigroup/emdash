@@ -58,6 +58,7 @@ import {
 	TeamActivity,
 	type AttentionCounts,
 } from "./dashboard/OpsWidgets.js";
+import { WorkAndInsights } from "./dashboard/WorkAndInsights.js";
 import { getMutationError } from "./DialogError.js";
 import { MarketplaceMigrationBanner } from "./MarketplaceMigrationBanner.js";
 import { useCurrentSite } from "./multisite/SiteContext.js";
@@ -283,6 +284,8 @@ export function Dashboard({ manifest }: DashboardProps) {
 							</div>
 						)}
 					</div>
+
+					<WorkAndInsights manifest={manifest} role={role} />
 				</>
 			)}
 		</div>

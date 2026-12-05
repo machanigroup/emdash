@@ -104,13 +104,14 @@ export class NotificationRepository {
 	/** One page of a person's notifications, newest first. */
 	async listForUser(
 		userId: string,
-		options: { unreadOnly?: boolean; limit: number; cursor?: string },
+		options: { unreadOnly?: boolean; kinds?: NotificationKind[]; limit: number; cursor?: string },
 	): Promise<FindManyResult<Notification>> {
 		let page = this.db
 			.selectFrom("_emdash_notifications")
 			.selectAll()
 			.where("user_id", "=", userId);
 		if (options.unreadOnly) page = page.where("read_at", "is", null);
+		if (options.kinds) page = page.where("kind", "in", options.kinds);
 		if (options.cursor) {
 			const { orderValue, id } = decodeCursor(options.cursor);
 			page = page.where((eb) =>
@@ -132,13 +133,14 @@ export class NotificationRepository {
 		return { items, nextCursor: encodeCursor(last.createdAt, last.id) };
 	}
 
-	async countUnread(userId: string): Promise<number> {
-		const row = await this.db
+	async countUnread(userId: string, kinds?: NotificationKind[]): Promise<number> {
+		let query = this.db
 			.selectFrom("_emdash_notifications")
 			.select((eb) => eb.fn.countAll<number | string>().as("count"))
 			.where("user_id", "=", userId)
-			.where("read_at", "is", null)
-			.executeTakeFirst();
+			.where("read_at", "is", null);
+		if (kinds) query = query.where("kind", "in", kinds);
+		const row = await query.executeTakeFirst();
 		return Number(row?.count ?? 0);
 	}
 
