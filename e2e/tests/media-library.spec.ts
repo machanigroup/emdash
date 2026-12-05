@@ -38,7 +38,13 @@ function uniqueCropTestPng(filename: string): Buffer {
 	length.writeUInt32BE(typeAndData.length - 4);
 	const crc = Buffer.alloc(4);
 	crc.writeUInt32BE(crc32(typeAndData));
-	return Buffer.concat([CROP_TEST_PNG.subarray(0, iend), length, typeAndData, crc, CROP_TEST_PNG.subarray(iend)]);
+	return Buffer.concat([
+		CROP_TEST_PNG.subarray(0, iend),
+		length,
+		typeAndData,
+		crc,
+		CROP_TEST_PNG.subarray(iend),
+	]);
 }
 
 function ensureTestAssets(): string {
