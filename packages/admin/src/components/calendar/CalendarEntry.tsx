@@ -329,7 +329,11 @@ export function CalendarEntryChip({
 				<span className="sr-only">
 					{overdue ? t`${state}, ${lateness} late, ${time}:` : t`${state}, ${time}:`}
 				</span>
-				<span dir="auto" className={cn("truncate", item.state !== "published" && "font-medium")}>
+				<span
+					dir="auto"
+					title={item.title}
+					className={cn("truncate", item.state !== "published" && "font-medium")}
+				>
 					{item.title}
 				</span>
 				{display.showLocale && <CalendarLocaleChip locale={item.locale} />}
