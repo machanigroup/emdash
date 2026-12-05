@@ -234,7 +234,7 @@ msgid "{0, plural, one {# comment imported} other {# comments imported}}"
 msgstr "{0, plural, one {# Kommentar importiert} other {# Kommentare importiert}}"
 
 #. placeholder {0}: result.affected
-#: packages/admin/src/router.tsx:3264
+#: packages/admin/src/router.tsx:3266
 msgid "{0, plural, one {# comment updated} other {# comments updated}}"
 msgstr "{0, plural, one {# Kommentar aktualisiert} other {# Kommentare aktualisiert}}"
 
@@ -648,6 +648,11 @@ msgstr "{0} wurde entfernt"
 msgid "{0} icon"
 msgstr "Icon von {0}"
 
+#. placeholder {0}: item.name
+#: packages/admin/src/components/plugin-store/SitePluginStorePage.tsx:51
+msgid "{0} installed on {siteName}"
+msgstr ""
+
 #. placeholder {0}: plugin.installCount.toLocaleString(i18n.locale)
 #: packages/admin/src/components/MarketplacePluginDetail.tsx:224
 msgid "{0} installs"
@@ -717,17 +722,17 @@ msgid "{0} of {1} steps · {2} of {3}"
 msgstr "{0} von {1} Schritten · {2} von {3}"
 
 #. placeholder {0}: failedIds.length
-#: packages/admin/src/router.tsx:876
+#: packages/admin/src/router.tsx:878
 msgid "{0} of {total} could not be deleted"
 msgstr "{0} von {total} konnten nicht in den Papierkorb verschoben werden"
 
 #. placeholder {0}: failedIds.length
-#: packages/admin/src/router.tsx:832
+#: packages/admin/src/router.tsx:834
 msgid "{0} of {total} could not be published"
 msgstr "{0} von {total} konnten nicht veröffentlicht werden"
 
 #. placeholder {0}: failedIds.length
-#: packages/admin/src/router.tsx:855
+#: packages/admin/src/router.tsx:857
 msgid "{0} of {total} could not be updated"
 msgstr "{0} von {total} konnten nicht aktualisiert werden"
 
@@ -741,6 +746,11 @@ msgstr "Medien: {0}, Datensätze: {1}"
 #: packages/admin/src/components/ThemeMarketplaceBrowse.tsx:206
 msgid "{0} preview"
 msgstr "Vorschau von {0}"
+
+#. placeholder {0}: item.name
+#: packages/admin/src/components/plugin-store/SitePluginStorePage.tsx:68
+msgid "{0} removed from {siteName}"
+msgstr ""
 
 #. placeholder {0}: byline.displayName
 #: packages/admin/src/components/BylineCreditsEditor.tsx:529
@@ -1108,7 +1118,7 @@ msgstr "{name} · Sieht zu"
 msgid "{name} (default)"
 msgstr ""
 
-#: packages/admin/src/router.tsx:1314
+#: packages/admin/src/router.tsx:1316
 msgid "{name} changed this entry"
 msgstr "{name} hat diesen Eintrag geändert"
 
@@ -1623,6 +1633,10 @@ msgstr "Eine Datei hat nicht die im Paketmanifest angegebene Größe. Das Paket 
 msgid "A file must contain what its type says. A web page or a program renamed as an image or a document is refused."
 msgstr ""
 
+#: packages/admin/src/components/plugin-store/DeploymentPluginStorePage.tsx:78
+msgid "A fine-grained GitHub token with read-only access to Contents on the plugin repositories. It's stored encrypted, only the server uses it, and it's never shown again."
+msgstr ""
+
 #: packages/admin/src/components/review/EntryReviewBar.tsx:188
 msgid "A former member"
 msgstr ""
@@ -1762,7 +1776,7 @@ msgid "Accept & Update"
 msgstr "Akzeptieren & aktualisieren"
 
 #: packages/admin/src/locales/emails.ts:152
-#: packages/admin/src/router.tsx:540
+#: packages/admin/src/router.tsx:542
 msgid "Accept invitation"
 msgstr "Einladung annehmen"
 
@@ -1778,7 +1792,7 @@ msgstr "Einladung annehmen"
 msgid "Access denied"
 msgstr "Zugriff verweigert"
 
-#: packages/admin/src/router.tsx:3286
+#: packages/admin/src/router.tsx:3288
 msgid "Access Denied"
 msgstr "Zugriff verweigert"
 
@@ -1871,6 +1885,7 @@ msgstr "Aktiv v{0}"
 #: packages/admin/src/components/BylineCreditsEditor.tsx:402
 #: packages/admin/src/components/MenuEditor.tsx:670
 #: packages/admin/src/components/multisite/SiteSettingsFields.tsx:326
+#: packages/admin/src/components/plugin-store/DeploymentPluginStorePage.tsx:218
 msgid "Add"
 msgstr "Hinzufügen"
 
@@ -1925,6 +1940,10 @@ msgstr "Passkey für {0} hinzufügen"
 #: packages/admin/src/components/BylineFormDialog.tsx:374
 msgid "Add a person or team to credit on your content."
 msgstr "Lege ein Profil an, um eine Person oder ein Team in deinen Inhalten namentlich zu nennen."
+
+#: packages/admin/src/components/plugin-store/DeploymentPluginStorePage.tsx:206
+msgid "Add a repository"
+msgstr ""
 
 #: packages/admin/src/components/settings/UploadSettings.tsx:260
 msgid "Add a size limit"
@@ -2168,6 +2187,10 @@ msgstr "Schlagwort hinzufügen"
 msgid "Add term"
 msgstr "Begriff hinzufügen"
 
+#: packages/admin/src/components/plugin-store/SitePluginStorePage.tsx:196
+msgid "Add the plugin repositories and the GitHub token, then approve the plugins sites can install."
+msgstr ""
+
 #: packages/admin/src/components/TaxonomyManager.tsx:1240
 #: packages/admin/src/components/TaxonomyManager.tsx:1256
 msgid "Add to posts"
@@ -2305,7 +2328,7 @@ msgctxt "navigation group"
 msgid "Admin"
 msgstr "Admin"
 
-#: packages/admin/src/components/Sidebar.tsx:835
+#: packages/admin/src/components/Sidebar.tsx:845
 msgid "Admin navigation"
 msgstr "Admin-Navigation"
 
@@ -2476,7 +2499,7 @@ msgid "Allowed block types"
 msgstr "Erlaubte Blocktypen"
 
 #: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:265
-#: packages/admin/src/router.tsx:3402
+#: packages/admin/src/router.tsx:3404
 msgid "Allowed Domains"
 msgstr "Erlaubte Domains"
 
@@ -2616,22 +2639,22 @@ msgstr "Ein verschlüsselter digitaler Schlüssel, den du per Fingerabdruck, Ges
 #: packages/admin/src/components/TaxonomySidebar.tsx:712
 #: packages/admin/src/components/TaxonomySidebar.tsx:875
 #: packages/admin/src/components/ThemeMarketplaceBrowse.tsx:114
-#: packages/admin/src/router.tsx:781
-#: packages/admin/src/router.tsx:807
-#: packages/admin/src/router.tsx:1033
-#: packages/admin/src/router.tsx:1259
-#: packages/admin/src/router.tsx:1425
-#: packages/admin/src/router.tsx:1493
-#: packages/admin/src/router.tsx:1866
-#: packages/admin/src/router.tsx:2044
-#: packages/admin/src/router.tsx:2069
-#: packages/admin/src/router.tsx:2156
-#: packages/admin/src/router.tsx:2188
-#: packages/admin/src/router.tsx:2209
-#: packages/admin/src/router.tsx:3236
-#: packages/admin/src/router.tsx:3272
-#: packages/admin/src/router.tsx:3899
-#: packages/admin/src/router.tsx:4093
+#: packages/admin/src/router.tsx:783
+#: packages/admin/src/router.tsx:809
+#: packages/admin/src/router.tsx:1035
+#: packages/admin/src/router.tsx:1261
+#: packages/admin/src/router.tsx:1427
+#: packages/admin/src/router.tsx:1495
+#: packages/admin/src/router.tsx:1868
+#: packages/admin/src/router.tsx:2046
+#: packages/admin/src/router.tsx:2071
+#: packages/admin/src/router.tsx:2158
+#: packages/admin/src/router.tsx:2190
+#: packages/admin/src/router.tsx:2211
+#: packages/admin/src/router.tsx:3238
+#: packages/admin/src/router.tsx:3274
+#: packages/admin/src/router.tsx:3923
+#: packages/admin/src/router.tsx:4117
 #: packages/admin/src/routes/byline-schema.tsx:143
 msgid "An error occurred"
 msgstr "Ein Fehler ist aufgetreten"
@@ -2742,7 +2765,7 @@ msgstr "Was während der Wiederherstellung in die geänderten Felder eingegeben 
 #: packages/admin/src/components/Settings.tsx:144
 #: packages/admin/src/components/settings/ApiTokenSettings.tsx:210
 #: packages/admin/src/components/settings/ApiTokenSettings.tsx:351
-#: packages/admin/src/router.tsx:3416
+#: packages/admin/src/router.tsx:3418
 msgid "API Tokens"
 msgstr "API-Tokens"
 
@@ -2934,7 +2957,7 @@ msgstr "Audio"
 
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:299
 #: packages/admin/src/components/multisite/OrganizationsPage.tsx:118
-#: packages/admin/src/router.tsx:3750
+#: packages/admin/src/router.tsx:3752
 msgid "Audit history"
 msgstr ""
 
@@ -2985,7 +3008,7 @@ msgstr "Autorisierung fehlgeschlagen"
 msgid "Authorize"
 msgstr "Autorisieren"
 
-#: packages/admin/src/router.tsx:551
+#: packages/admin/src/router.tsx:553
 msgid "Authorize device"
 msgstr "Gerät autorisieren"
 
@@ -3049,7 +3072,7 @@ msgstr "Automatische Backups"
 msgid "Automatic backups need a storage backend (R2, S3, or local storage). Configure storage in your EmDash config to enable them."
 msgstr "Automatische Backups benötigen ein Speicher-Backend (R2, S3 oder lokaler Speicher). Richte in deiner EmDash-Konfiguration einen Speicher ein, um sie zu aktivieren."
 
-#: packages/admin/src/router.tsx:2011
+#: packages/admin/src/router.tsx:2013
 msgid "Autosave failed"
 msgstr "Automatisches Speichern fehlgeschlagen"
 
@@ -3163,7 +3186,7 @@ msgstr "Backup-Einstellungen gespeichert"
 
 #: packages/admin/src/components/Settings.tsx:164
 #: packages/admin/src/components/settings/BackupSettings.tsx:145
-#: packages/admin/src/router.tsx:3454
+#: packages/admin/src/router.tsx:3456
 msgid "Backups"
 msgstr "Backups"
 
@@ -3365,7 +3388,7 @@ msgid "Byline schema"
 msgstr "Autorenangaben-Schema"
 
 #: packages/admin/src/components/Sidebar.tsx:621
-#: packages/admin/src/router.tsx:3836
+#: packages/admin/src/router.tsx:3860
 msgid "Byline Schema"
 msgstr "Autorenangaben-Schema"
 
@@ -3380,7 +3403,7 @@ msgstr "Autorenangabe aktualisiert"
 #: packages/admin/src/components/settings/transfer/labels.ts:79
 #: packages/admin/src/components/Sidebar.tsx:587
 #: packages/admin/src/lib/editor-sections.ts:34
-#: packages/admin/src/router.tsx:3825
+#: packages/admin/src/router.tsx:3849
 #: packages/admin/src/routes/bylines.tsx:302
 msgid "Bylines"
 msgstr "Autorenangaben"
@@ -3400,7 +3423,7 @@ msgstr "C++"
 #: packages/admin/src/components/AdminCommandPalette.tsx:143
 #: packages/admin/src/components/ContentTypeEditor.tsx:586
 #: packages/admin/src/components/Sidebar.tsx:490
-#: packages/admin/src/router.tsx:629
+#: packages/admin/src/router.tsx:631
 #: packages/admin/src/routes/calendar.tsx:286
 msgid "Calendar"
 msgstr "Kalender"
@@ -3719,7 +3742,7 @@ msgstr "Changelog"
 msgid "Changes apply everywhere this byline appears."
 msgstr "Änderungen gelten überall dort, wo diese Autorenangabe erscheint."
 
-#: packages/admin/src/router.tsx:2087
+#: packages/admin/src/router.tsx:2089
 msgid "Changes discarded"
 msgstr "Änderungen verworfen"
 
@@ -3748,6 +3771,8 @@ msgstr ""
 msgid "Check and switch"
 msgstr "Prüfen und wechseln"
 
+#: packages/admin/src/components/plugin-store/DeploymentPluginStorePage.tsx:357
+#: packages/admin/src/components/plugin-store/SitePluginStorePage.tsx:166
 #: packages/admin/src/components/PluginManager.tsx:218
 msgid "Check for updates"
 msgstr "Nach Updates suchen"
@@ -3912,6 +3937,10 @@ msgstr "Wähle eine Beziehung."
 msgid "Choose a site"
 msgstr ""
 
+#: packages/admin/src/components/plugin-store/SitePluginStorePage.tsx:136
+msgid "Choose a site to see the plugins you can install on it."
+msgstr ""
+
 #: packages/admin/src/components/BulkTagDialog.tsx:184
 msgid "Choose a term and enter between 1 and 50 posts."
 msgstr "Wähle einen Begriff und gib 1 bis 50 Beiträge an."
@@ -4013,6 +4042,10 @@ msgstr "Wähle, wann die Änderungen im Entwurf veröffentlicht werden."
 #: packages/admin/src/components/PublishingDateTimeEditor.tsx:525
 msgid "Choose when this entry is published."
 msgstr "Wähle, wann dieser Eintrag veröffentlicht wird."
+
+#: packages/admin/src/components/plugin-store/DeploymentPluginStorePage.tsx:348
+msgid "Choose where the store reads plugins from and which plugins sites can install. Company admins install approved plugins on their own site."
+msgstr ""
 
 #: packages/admin/src/components/ContentTypeEditor.tsx:676
 msgid "Choose which date appears in the content list."
@@ -4215,9 +4248,9 @@ msgstr "Sammlung „{0}“ enthält Einträge"
 msgid "Collection “{0}” was created on this site"
 msgstr "Sammlung „{0}“ wurde auf dieser Website erstellt"
 
-#: packages/admin/src/router.tsx:896
-#: packages/admin/src/router.tsx:1100
-#: packages/admin/src/router.tsx:2637
+#: packages/admin/src/router.tsx:898
+#: packages/admin/src/router.tsx:1102
+#: packages/admin/src/router.tsx:2639
 msgid "Collection \"{collection}\" not found"
 msgstr "Sammlung „{collection}“ nicht gefunden"
 
@@ -4373,7 +4406,7 @@ msgstr "Kommentar-Thread"
 #: packages/admin/src/components/settings/transfer/labels.ts:34
 #: packages/admin/src/components/settings/transfer/labels.ts:88
 #: packages/admin/src/components/Sidebar.tsx:551
-#: packages/admin/src/router.tsx:3161
+#: packages/admin/src/router.tsx:3163
 msgid "Comments"
 msgstr "Kommentare"
 
@@ -4449,7 +4482,7 @@ msgstr "Bestätigen"
 msgid "Confirm it's you"
 msgstr ""
 
-#: packages/admin/src/router.tsx:514
+#: packages/admin/src/router.tsx:516
 msgid "Confirm magic link"
 msgstr "Anmeldelink bestätigen"
 
@@ -4505,7 +4538,7 @@ msgstr "Verbunden am {0}"
 #: packages/admin/src/components/multisite/ConnectedApplications.tsx:46
 #: packages/admin/src/components/Settings.tsx:129
 #: packages/admin/src/components/Settings.tsx:133
-#: packages/admin/src/router.tsx:3425
+#: packages/admin/src/router.tsx:3427
 msgid "Connected applications"
 msgstr ""
 
@@ -4533,7 +4566,7 @@ msgstr "Inhalt"
 #: packages/admin/src/components/SectionEditor.tsx:197
 #: packages/admin/src/components/Sidebar.tsx:470
 #: packages/admin/src/components/Widgets.tsx:986
-#: packages/admin/src/router.tsx:648
+#: packages/admin/src/router.tsx:650
 msgid "Content"
 msgstr "Inhalt"
 
@@ -4554,7 +4587,7 @@ msgstr "Inhaltsfehler ({0})"
 msgid "Content found:"
 msgstr "Inhalte gefunden:"
 
-#: packages/admin/src/router.tsx:2137
+#: packages/admin/src/router.tsx:2139
 msgid "Content has been scheduled for publishing"
 msgstr "Der Inhalt wird zum geplanten Zeitpunkt veröffentlicht"
 
@@ -4562,7 +4595,7 @@ msgstr "Der Inhalt wird zum geplanten Zeitpunkt veröffentlicht"
 msgid "Content ID:"
 msgstr "Inhalts-ID:"
 
-#: packages/admin/src/router.tsx:2038
+#: packages/admin/src/router.tsx:2040
 msgid "Content is now live"
 msgstr "Inhalt ist jetzt öffentlich einsehbar"
 
@@ -4591,11 +4624,11 @@ msgstr "Inhalte verweisen auf ungültige Weise auf Medien"
 msgid "Content refers to media that is not in the package"
 msgstr "Inhalte verweisen auf Medien, die nicht im Paket enthalten sind"
 
-#: packages/admin/src/router.tsx:2063
+#: packages/admin/src/router.tsx:2065
 msgid "Content removed from public view"
 msgstr "Inhalt ist nicht mehr öffentlich einsehbar"
 
-#: packages/admin/src/router.tsx:2149
+#: packages/admin/src/router.tsx:2151
 msgid "Content reverted to draft"
 msgstr "Inhalt auf Entwurf zurückgesetzt"
 
@@ -4622,7 +4655,7 @@ msgstr "Inhaltstypen"
 #: packages/admin/src/components/AdminCommandPalette.tsx:198
 #: packages/admin/src/components/ContentTypeList.tsx:148
 #: packages/admin/src/components/Sidebar.tsx:617
-#: packages/admin/src/router.tsx:3844
+#: packages/admin/src/router.tsx:3868
 msgid "Content Types"
 msgstr "Inhaltstypen"
 
@@ -5224,7 +5257,7 @@ msgid "Created {0}"
 msgstr "Erstellt am {0}"
 
 #. placeholder {0}: result.locale?.toUpperCase() ?? t`new`
-#: packages/admin/src/router.tsx:2180
+#: packages/admin/src/router.tsx:2182
 msgid "Created {0} translation"
 msgstr "Übersetzung ({0}) erstellt"
 
@@ -5346,7 +5379,7 @@ msgid "Custom Taxonomies"
 msgstr "Benutzerdefinierte Taxonomien"
 
 #: packages/admin/src/components/ContentEditor.tsx:3602
-#: packages/admin/src/components/Sidebar.tsx:898
+#: packages/admin/src/components/Sidebar.tsx:908
 msgid "Customize sidebar"
 msgstr "Seitenleiste anpassen"
 
@@ -5373,7 +5406,7 @@ msgstr "Dark-Mode-Variante"
 #: packages/admin/src/components/Dashboard.tsx:93
 #: packages/admin/src/components/Shell.tsx:93
 #: packages/admin/src/components/Sidebar.tsx:487
-#: packages/admin/src/router.tsx:605
+#: packages/admin/src/router.tsx:607
 msgid "Dashboard"
 msgstr "Dashboard"
 
@@ -5952,6 +5985,7 @@ msgstr "Benutzer deaktivieren?"
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:278
 #: packages/admin/src/components/multisite/PeoplePage.tsx:107
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:51
+#: packages/admin/src/components/plugin-store/DeploymentPluginStorePage.tsx:265
 #: packages/admin/src/components/PluginManager.tsx:475
 #: packages/admin/src/components/Redirects.tsx:722
 #: packages/admin/src/components/users/UserDetail.tsx:205
@@ -6357,7 +6391,7 @@ msgstr "{copied} dupliziert"
 msgid "Duplicated {name}"
 msgstr "{name} dupliziert"
 
-#: packages/admin/src/router.tsx:2204
+#: packages/admin/src/router.tsx:2206
 msgid "Duplicated as a new draft"
 msgstr ""
 
@@ -6500,12 +6534,12 @@ msgstr "Bildunterschrift bearbeiten"
 msgid "Edit comment"
 msgstr "Kommentar bearbeiten"
 
-#: packages/admin/src/router.tsx:1144
+#: packages/admin/src/router.tsx:1146
 msgid "Edit content"
 msgstr "Inhalt bearbeiten"
 
-#: packages/admin/src/router.tsx:4039
-#: packages/admin/src/router.tsx:4058
+#: packages/admin/src/router.tsx:4063
+#: packages/admin/src/router.tsx:4082
 msgid "Edit content type"
 msgstr "Inhaltstyp bearbeiten"
 
@@ -6561,7 +6595,7 @@ msgid "Edit media alt text, captions, and focal points"
 msgstr "Alt-Text, Bildunterschriften und Fokuspunkte von Medien bearbeiten"
 
 #: packages/admin/src/components/MenuEditor.tsx:186
-#: packages/admin/src/router.tsx:3686
+#: packages/admin/src/router.tsx:3688
 msgid "Edit menu"
 msgstr "Menü bearbeiten"
 
@@ -6592,7 +6626,7 @@ msgid "Edit role"
 msgstr "Rolle bearbeiten"
 
 #: packages/admin/src/components/SectionEditor.tsx:50
-#: packages/admin/src/router.tsx:3789
+#: packages/admin/src/router.tsx:3813
 msgid "Edit section"
 msgstr "Abschnitt bearbeiten"
 
@@ -6713,7 +6747,7 @@ msgstr "em1.…"
 #: packages/admin/src/components/Settings.tsx:156
 #: packages/admin/src/components/SignupPage.tsx:220
 #: packages/admin/src/components/users/UserDetail.tsx:158
-#: packages/admin/src/router.tsx:3441
+#: packages/admin/src/router.tsx:3443
 msgid "Email"
 msgstr "E-Mail"
 
@@ -6762,7 +6796,7 @@ msgstr "E-Mail-Anbieter aktiv"
 
 #: packages/admin/src/components/Settings.tsx:151
 #: packages/admin/src/components/settings/EmailSettings.tsx:181
-#: packages/admin/src/router.tsx:3440
+#: packages/admin/src/router.tsx:3442
 msgid "Email Settings"
 msgstr "E-Mail-Einstellungen"
 
@@ -6850,7 +6884,7 @@ msgstr "EmDash durchsucht die bestehenden Inhalte."
 msgid "EmDash never receives your PIN, password, or biometric information."
 msgstr "EmDash erhält niemals deine PIN, dein Passwort oder deine biometrischen Daten."
 
-#: packages/admin/src/router.tsx:2679
+#: packages/admin/src/router.tsx:2681
 msgid "EmDash or this entry’s fields changed since you opened it."
 msgstr "EmDash oder die Felder dieses Eintrags haben sich geändert, seit du ihn geöffnet hast."
 
@@ -7174,7 +7208,7 @@ msgstr "Eintrag auf der verweisenden Seite"
 #: packages/admin/src/components/MenuEditor.tsx:358
 #: packages/admin/src/components/SetupWizard.tsx:609
 #: packages/admin/src/components/TaxonomyManager.tsx:1127
-#: packages/admin/src/router.tsx:4392
+#: packages/admin/src/router.tsx:4418
 msgid "Error"
 msgstr "Fehler"
 
@@ -7390,6 +7424,10 @@ msgstr "Hinzufügen des Begriffs zu den Einträgen fehlgeschlagen"
 msgid "Failed to add the comment"
 msgstr "Hinzufügen des Kommentars fehlgeschlagen"
 
+#: packages/admin/src/lib/api/plugin-store.ts:124
+msgid "Failed to add the repository"
+msgstr ""
+
 #: packages/admin/src/lib/api/import.ts:386
 msgid "Failed to analyze file"
 msgstr "Analysieren der Datei fehlgeschlagen"
@@ -7432,11 +7470,16 @@ msgstr ""
 msgid "Failed to change the domain"
 msgstr "Ändern der Domain fehlgeschlagen"
 
+#: packages/admin/src/lib/api/plugin-store.ts:137
+msgid "Failed to change the listing"
+msgstr ""
+
 #: packages/admin/src/lib/api/multisite.ts:214
 msgid "Failed to change the logo"
 msgstr ""
 
 #: packages/admin/src/lib/api/marketplace.ts:401
+#: packages/admin/src/lib/api/plugin-store.ts:104
 msgid "Failed to check for updates"
 msgstr "Suche nach Updates fehlgeschlagen"
 
@@ -7570,7 +7613,7 @@ msgid "Failed to create term translation"
 msgstr "Erstellen der Übersetzung des Begriffs fehlgeschlagen"
 
 #: packages/admin/src/components/TaxonomySidebar.tsx:874
-#: packages/admin/src/router.tsx:2185
+#: packages/admin/src/router.tsx:2187
 msgid "Failed to create translation"
 msgstr "Erstellen der Übersetzung fehlgeschlagen"
 
@@ -7582,7 +7625,7 @@ msgstr "Erstellen des Widgets fehlgeschlagen"
 msgid "Failed to create widget area"
 msgstr "Erstellen des Widget-Bereichs fehlgeschlagen"
 
-#: packages/admin/src/router.tsx:875
+#: packages/admin/src/router.tsx:877
 msgid "Failed to delete"
 msgstr "Löschen fehlgeschlagen"
 
@@ -7716,8 +7759,8 @@ msgstr "Ausblenden der Willkommensnachricht fehlgeschlagen"
 msgid "Failed to download a package file"
 msgstr "Herunterladen einer Paketdatei fehlgeschlagen"
 
-#: packages/admin/src/router.tsx:806
-#: packages/admin/src/router.tsx:2208
+#: packages/admin/src/router.tsx:808
+#: packages/admin/src/router.tsx:2210
 msgid "Failed to duplicate"
 msgstr "Duplizieren fehlgeschlagen"
 
@@ -7987,7 +8030,7 @@ msgstr "Abrufen des Update-Status fehlgeschlagen"
 #: packages/admin/src/lib/api/current-user.ts:32
 #: packages/admin/src/lib/api/users.ts:91
 #: packages/admin/src/lib/api/users.ts:96
-#: packages/admin/src/router.tsx:3182
+#: packages/admin/src/router.tsx:3184
 msgid "Failed to fetch user"
 msgstr "Abrufen des Benutzers fehlgeschlagen"
 
@@ -8060,6 +8103,11 @@ msgstr "Importieren von Medien fehlgeschlagen"
 msgid "Failed to install plugin"
 msgstr "Installieren des Plugins fehlgeschlagen"
 
+#: packages/admin/src/components/plugin-store/SitePluginStorePage.tsx:55
+#: packages/admin/src/lib/api/plugin-store.ts:94
+msgid "Failed to install the plugin"
+msgstr ""
+
 #: packages/admin/src/lib/api/users.ts:168
 msgid "Failed to invite user"
 msgstr "Einladen des Benutzers fehlgeschlagen"
@@ -8072,7 +8120,7 @@ msgstr "Auflisten der Autorenangaben-Felder fehlgeschlagen"
 msgid "Failed to list files to upload"
 msgstr "Auflisten der hochzuladenden Dateien fehlgeschlagen"
 
-#: packages/admin/src/router.tsx:589
+#: packages/admin/src/router.tsx:591
 msgid "Failed to load admin"
 msgstr "Laden des Adminbereichs fehlgeschlagen"
 
@@ -8229,6 +8277,11 @@ msgstr ""
 msgid "Failed to load the live site's answer"
 msgstr ""
 
+#: packages/admin/src/lib/api/plugin-store.ts:89
+#: packages/admin/src/lib/api/plugin-store.ts:109
+msgid "Failed to load the plugin store"
+msgstr ""
+
 #: packages/admin/src/lib/api/review.ts:85
 msgid "Failed to load the review"
 msgstr ""
@@ -8284,7 +8337,7 @@ msgid "Failed to open the site"
 msgstr ""
 
 #: packages/admin/src/lib/api/comments.ts:131
-#: packages/admin/src/router.tsx:3271
+#: packages/admin/src/router.tsx:3273
 msgid "Failed to perform bulk action"
 msgstr "Ausführen der Massenoperation fehlgeschlagen"
 
@@ -8301,9 +8354,9 @@ msgstr "Vorbereiten des Imports fehlgeschlagen"
 msgid "Failed to probe URL"
 msgstr "Prüfen der URL fehlgeschlagen"
 
-#: packages/admin/src/router.tsx:831
-#: packages/admin/src/router.tsx:2043
-#: packages/admin/src/router.tsx:2418
+#: packages/admin/src/router.tsx:833
+#: packages/admin/src/router.tsx:2045
+#: packages/admin/src/router.tsx:2420
 msgid "Failed to publish"
 msgstr "Veröffentlichen fehlgeschlagen"
 
@@ -8319,7 +8372,7 @@ msgstr "Lesen der Nutzung des Autorenangaben-Felds fehlgeschlagen"
 msgid "Failed to read the backup file"
 msgstr ""
 
-#: packages/admin/src/router.tsx:3898
+#: packages/admin/src/router.tsx:3922
 msgid "Failed to register {slug}"
 msgstr "Registrieren von {slug} fehlgeschlagen"
 
@@ -8339,6 +8392,18 @@ msgstr ""
 #: packages/admin/src/components/settings/SecuritySettings.tsx:72
 msgid "Failed to remove passkey"
 msgstr "Entfernen des Passkeys fehlgeschlagen"
+
+#: packages/admin/src/lib/api/plugin-store.ts:99
+msgid "Failed to remove the plugin"
+msgstr ""
+
+#: packages/admin/src/lib/api/plugin-store.ts:129
+msgid "Failed to remove the repository"
+msgstr ""
+
+#: packages/admin/src/lib/api/plugin-store.ts:119
+msgid "Failed to remove the token"
+msgstr ""
 
 #: packages/admin/src/lib/api/media.ts:331
 msgid "Failed to rename media folder"
@@ -8395,7 +8460,7 @@ msgstr ""
 msgid "Failed to resend the invitation"
 msgstr ""
 
-#: packages/admin/src/router.tsx:780
+#: packages/admin/src/router.tsx:782
 msgid "Failed to restore"
 msgstr "Wiederherstellen fehlgeschlagen"
 
@@ -8428,9 +8493,9 @@ msgstr ""
 
 #: packages/admin/src/components/ContentEditor.tsx:3642
 #: packages/admin/src/components/ContentEditor.tsx:3894
-#: packages/admin/src/router.tsx:1028
-#: packages/admin/src/router.tsx:1861
-#: packages/admin/src/router.tsx:4092
+#: packages/admin/src/router.tsx:1030
+#: packages/admin/src/router.tsx:1863
+#: packages/admin/src/router.tsx:4116
 msgid "Failed to save"
 msgstr "Speichern fehlgeschlagen"
 
@@ -8463,6 +8528,10 @@ msgstr "Speichern der Einstellungen fehlgeschlagen"
 #: packages/admin/src/lib/api/admin-layout.ts:113
 msgid "Failed to save sidebar layout"
 msgstr "Speichern der Seitenleisten-Anordnung fehlgeschlagen"
+
+#: packages/admin/src/lib/api/plugin-store.ts:114
+msgid "Failed to save the token"
+msgstr ""
 
 #: packages/admin/src/components/settings/UploadSettings.tsx:105
 #: packages/admin/src/lib/api/upload-settings.ts:40
@@ -8542,8 +8611,8 @@ msgstr ""
 msgid "Failed to uninstall plugin"
 msgstr "Deinstallieren des Plugins fehlgeschlagen"
 
-#: packages/admin/src/router.tsx:2068
-#: packages/admin/src/router.tsx:2465
+#: packages/admin/src/router.tsx:2070
+#: packages/admin/src/router.tsx:2467
 msgid "Failed to unpublish"
 msgstr "Zurückziehen fehlgeschlagen"
 
@@ -8551,8 +8620,8 @@ msgstr "Zurückziehen fehlgeschlagen"
 msgid "Failed to unpublish content"
 msgstr "Zurückziehen des Inhalts fehlgeschlagen"
 
-#: packages/admin/src/router.tsx:2155
-#: packages/admin/src/router.tsx:2559
+#: packages/admin/src/router.tsx:2157
+#: packages/admin/src/router.tsx:2561
 msgid "Failed to unschedule"
 msgstr "Aufheben der Planung fehlgeschlagen"
 
@@ -8560,7 +8629,7 @@ msgstr "Aufheben der Planung fehlgeschlagen"
 msgid "Failed to unschedule content"
 msgstr "Aufheben der Planung des Inhalts fehlgeschlagen"
 
-#: packages/admin/src/router.tsx:854
+#: packages/admin/src/router.tsx:856
 msgid "Failed to update"
 msgstr "Aktualisieren fehlgeschlagen"
 
@@ -8659,7 +8728,7 @@ msgstr "Aktualisieren der Einstellungen fehlgeschlagen"
 msgid "Failed to update site"
 msgstr ""
 
-#: packages/admin/src/router.tsx:3235
+#: packages/admin/src/router.tsx:3237
 msgid "Failed to update status"
 msgstr "Aktualisieren des Status fehlgeschlagen"
 
@@ -8900,7 +8969,7 @@ msgstr ""
 msgid "Find files in this site's storage that are not in the media library yet, and add them."
 msgstr ""
 
-#: packages/admin/src/router.tsx:1270
+#: packages/admin/src/router.tsx:1272
 msgid "Find it in this entry’s revisions."
 msgstr "Du findest sie unter den Revisionen dieses Eintrags."
 
@@ -8956,7 +9025,7 @@ msgid "Focal point. Use arrow keys to move it."
 msgstr "Fokuspunkt. Verwende die Pfeiltasten, um ihn zu verschieben."
 
 #: packages/admin/src/components/MediaPickerModal.tsx:1296
-#: packages/admin/src/router.tsx:3087
+#: packages/admin/src/router.tsx:3089
 msgid "Folder"
 msgstr "Ordner"
 
@@ -8964,7 +9033,7 @@ msgstr "Ordner"
 msgid "Folder deleted"
 msgstr "Ordner gelöscht"
 
-#: packages/admin/src/router.tsx:2866
+#: packages/admin/src/router.tsx:2868
 msgid "Folder no longer exists"
 msgstr "Ordner nicht mehr vorhanden"
 
@@ -9084,12 +9153,12 @@ msgid "Gallery settings"
 msgstr "Galerie-Einstellungen"
 
 #: packages/admin/src/components/Settings.tsx:64
-#: packages/admin/src/router.tsx:3496
+#: packages/admin/src/router.tsx:3498
 msgid "General"
 msgstr "Allgemein"
 
 #: packages/admin/src/components/settings/GeneralSettings.tsx:311
-#: packages/admin/src/router.tsx:3495
+#: packages/admin/src/router.tsx:3497
 msgid "General Settings"
 msgstr "Allgemeine Einstellungen"
 
@@ -9104,6 +9173,10 @@ msgstr "Los geht's"
 #: packages/admin/src/components/settings/SocialSettings.tsx:149
 msgid "GitHub"
 msgstr "GitHub"
+
+#: packages/admin/src/components/plugin-store/DeploymentPluginStorePage.tsx:77
+msgid "GitHub access"
+msgstr ""
 
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:1209
 msgid "Give {label} a different role on a site, or keep their organization role."
@@ -9142,7 +9215,7 @@ msgid "Go to block"
 msgstr "Zum Block"
 
 #: packages/admin/src/components/WordPressImport.tsx:2527
-#: packages/admin/src/router.tsx:4412
+#: packages/admin/src/router.tsx:4438
 msgid "Go to Dashboard"
 msgstr "Zum Dashboard"
 
@@ -9646,7 +9719,7 @@ msgstr "Implizites TLS (Port 465)"
 #: packages/admin/src/components/AdminCommandPalette.tsx:240
 #: packages/admin/src/components/MediaLibrary.tsx:862
 #: packages/admin/src/components/settings/transfer/ImportSection.tsx:210
-#: packages/admin/src/components/Sidebar.tsx:664
+#: packages/admin/src/components/Sidebar.tsx:674
 #: packages/admin/src/components/WordPressImport.tsx:793
 msgid "Import"
 msgstr "Import"
@@ -9708,7 +9781,7 @@ msgid "Import from storage"
 msgstr ""
 
 #: packages/admin/src/components/WordPressImport.tsx:746
-#: packages/admin/src/router.tsx:3671
+#: packages/admin/src/router.tsx:3673
 msgid "Import from WordPress"
 msgstr "Von WordPress importieren"
 
@@ -9968,9 +10041,17 @@ msgid "Instagram"
 msgstr "Instagram"
 
 #: packages/admin/src/components/MarketplacePluginDetail.tsx:214
+#: packages/admin/src/components/plugin-store/DeploymentPluginStorePage.tsx:288
+#: packages/admin/src/components/plugin-store/SitePluginStorePage.tsx:92
 #: packages/admin/src/components/RegistryPluginDetail.tsx:646
 msgid "Install"
 msgstr "Installieren"
+
+#. placeholder {0}: item.name
+#. placeholder {1}: site.name
+#: packages/admin/src/components/plugin-store/DeploymentPluginStorePage.tsx:286
+msgid "Install {0} on {1}"
+msgstr ""
 
 #: packages/admin/src/components/MarketplacePluginDetail.tsx:208
 msgid "Install blocked"
@@ -9990,6 +10071,7 @@ msgstr "Die Installation ist nicht verfügbar."
 
 #: packages/admin/src/components/MarketplaceBrowse.tsx:263
 #: packages/admin/src/components/MarketplacePluginDetail.tsx:195
+#: packages/admin/src/components/plugin-store/DeploymentPluginStorePage.tsx:268
 #: packages/admin/src/components/RegistryBrowse.tsx:234
 #: packages/admin/src/components/RegistryPluginDetail.tsx:631
 msgid "Installed"
@@ -10121,11 +10203,15 @@ msgstr "Er wird von dem Authentifikator oder Passwortmanager gespeichert, den du
 msgid "It now expires {until}."
 msgstr ""
 
+#: packages/admin/src/components/plugin-store/SitePluginStorePage.tsx:105
+msgid "It stops running on {siteName}. Its stored data stays, so installing it again picks up where it left off."
+msgstr ""
+
 #: packages/admin/src/components/settings/transfer/ImportReview.tsx:459
 msgid "It was started somewhere else, so its plan can no longer be changed. Its progress will appear here."
 msgstr "Er wurde an anderer Stelle gestartet, daher kann der Plan nicht mehr geändert werden. Der Fortschritt wird hier angezeigt."
 
-#: packages/admin/src/router.tsx:2700
+#: packages/admin/src/router.tsx:2702
 msgid "It’s shown read-only. An entry in Trash can be restored from there."
 msgstr "Er wird schreibgeschützt angezeigt. Einträge im Papierkorb lassen sich dort wiederherstellen."
 
@@ -10166,6 +10252,10 @@ msgstr "Menüpunkt aktualisiert"
 #: packages/admin/src/components/RegistryPluginDetail.tsx:498
 msgid "Its listing has not been approved for display. Check back later."
 msgstr "Der Eintrag wurde noch nicht zur Anzeige freigegeben. Schau später noch einmal vorbei."
+
+#: packages/admin/src/components/plugin-store/DeploymentPluginStorePage.tsx:229
+msgid "Its plugins leave the store. Sites that installed them keep running them."
+msgstr ""
 
 #: packages/admin/src/components/InviteAcceptPage.tsx:100
 #: packages/admin/src/components/SetupWizard.tsx:284
@@ -10354,6 +10444,10 @@ msgstr ""
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:206
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:233
 msgid "Last backup"
+msgstr ""
+
+#: packages/admin/src/components/plugin-store/StorePlugin.tsx:35
+msgid "Last checked"
 msgstr ""
 
 #: packages/admin/src/components/calendar/CalendarEntryPanel.tsx:393
@@ -10600,6 +10694,10 @@ msgstr ""
 msgid "List view"
 msgstr "Listenansicht"
 
+#: packages/admin/src/components/plugin-store/DeploymentPluginStorePage.tsx:316
+msgid "Listed"
+msgstr ""
+
 #: packages/admin/src/components/settings/GeneralSettings.tsx:117
 msgid "Live"
 msgstr "Live"
@@ -10665,7 +10763,7 @@ msgstr "Vorschau laden"
 
 #: packages/admin/src/components/calendar/CalendarToolbar.tsx:113
 #: packages/admin/src/components/ContentEditor.tsx:3311
-#: packages/admin/src/router.tsx:4367
+#: packages/admin/src/router.tsx:4393
 msgid "Loading"
 msgstr "Wird geladen"
 
@@ -10694,8 +10792,8 @@ msgstr "Sammlungen werden geladen..."
 msgid "Loading comments..."
 msgstr "Kommentare werden geladen..."
 
-#: packages/admin/src/router.tsx:4369
-#: packages/admin/src/router.tsx:4381
+#: packages/admin/src/router.tsx:4395
+#: packages/admin/src/router.tsx:4407
 msgid "Loading configuration..."
 msgstr "Konfiguration wird geladen..."
 
@@ -10901,7 +10999,7 @@ msgstr "Seitenverhältnis sperren"
 msgid "Locked because this field has stored values. Delete the values (or the field) to change this."
 msgstr "Gesperrt, weil dieses Feld gespeicherte Werte hat. Lösche die Werte (oder das Feld), um das zu ändern."
 
-#: packages/admin/src/router.tsx:500
+#: packages/admin/src/router.tsx:502
 msgid "Log in"
 msgstr "Anmelden"
 
@@ -10994,6 +11092,11 @@ msgstr "Verwalte Navigationsmenüs für deine Website"
 msgid "Manage organizations"
 msgstr ""
 
+#: packages/admin/src/components/plugin-store/SitePluginStorePage.tsx:139
+#: packages/admin/src/components/plugin-store/SitePluginStorePage.tsx:174
+msgid "Manage store"
+msgstr ""
+
 #: packages/admin/src/routes/bylines.tsx:304
 msgid "Manage the people and teams credited on your content."
 msgstr "Verwalte die Personen und Teams, die in deinen Inhalten namentlich genannt werden."
@@ -11058,11 +11161,11 @@ msgstr "Markdown"
 msgid "Marketplace"
 msgstr "Marktplatz"
 
-#: packages/admin/src/router.tsx:3659
+#: packages/admin/src/router.tsx:3661
 msgid "Marketplace browsing is no longer available."
 msgstr "Der Marktplatz kann nicht mehr durchsucht werden."
 
-#: packages/admin/src/router.tsx:3632
+#: packages/admin/src/router.tsx:3634
 msgid "Marketplace browsing is no longer available. Manage installed plugins from Plugins."
 msgstr "Der Marktplatz kann nicht mehr durchsucht werden. Verwalte installierte Plugins unter „Plugins“."
 
@@ -11120,7 +11223,7 @@ msgstr "MDX"
 #: packages/admin/src/components/WordPressImport.tsx:807
 #: packages/admin/src/components/WordPressImport.tsx:1214
 #: packages/admin/src/components/WordPressImport.tsx:1407
-#: packages/admin/src/router.tsx:2824
+#: packages/admin/src/router.tsx:2826
 msgid "Media"
 msgstr "Medien"
 
@@ -11194,13 +11297,13 @@ msgstr "Medienergebnisse"
 msgid "Media storage"
 msgstr ""
 
-#: packages/admin/src/router.tsx:3339
+#: packages/admin/src/router.tsx:3341
 msgid "Media Usage"
 msgstr "Medienverwendung"
 
 #: packages/admin/src/components/Settings.tsx:94
 #: packages/admin/src/components/settings/MediaUsageSettings.tsx:299
-#: packages/admin/src/router.tsx:3340
+#: packages/admin/src/router.tsx:3342
 msgid "Media usage tracking"
 msgstr "Erfassung der Medienverwendung"
 
@@ -11299,7 +11402,7 @@ msgstr "Menü umbenannt"
 #: packages/admin/src/components/settings/transfer/labels.ts:28
 #: packages/admin/src/components/Sidebar.tsx:559
 #: packages/admin/src/components/WordPressImport.tsx:1218
-#: packages/admin/src/router.tsx:3679
+#: packages/admin/src/router.tsx:3681
 msgid "Menus"
 msgstr "Menüs"
 
@@ -11566,11 +11669,11 @@ msgstr "{moved} an Position {position} von {total} verschoben"
 msgid "Moved {name} to position {position} of {total}"
 msgstr "{name} an Position {position} von {total} verschoben"
 
-#: packages/admin/src/router.tsx:851
+#: packages/admin/src/router.tsx:853
 msgid "Moved {total} items to draft"
 msgstr "{total} Elemente auf Entwurf zurückgesetzt"
 
-#: packages/admin/src/router.tsx:872
+#: packages/admin/src/router.tsx:874
 msgid "Moved {total} items to trash"
 msgstr "{total} Elemente in den Papierkorb verschoben"
 
@@ -11730,6 +11833,10 @@ msgstr "Navigation"
 msgid "Navigation reset"
 msgstr "Navigation zurückgesetzt"
 
+#: packages/admin/src/components/plugin-store/StorePlugin.tsx:89
+msgid "Needs a CMS release"
+msgstr ""
+
 #: packages/admin/src/components/settings/MediaUsageSettings.tsx:458
 #: packages/admin/src/components/settings/MediaUsageSettings.tsx:462
 #: packages/admin/src/components/settings/MediaUsageSettings.tsx:467
@@ -11743,7 +11850,7 @@ msgstr "Erfordert Aufmerksamkeit"
 
 #: packages/admin/src/components/review/ReviewQueue.tsx:33
 #: packages/admin/src/components/Sidebar.tsx:499
-#: packages/admin/src/router.tsx:637
+#: packages/admin/src/router.tsx:639
 msgid "Needs my review"
 msgstr ""
 
@@ -11756,7 +11863,7 @@ msgstr "Nie"
 msgid "Never signed in"
 msgstr ""
 
-#: packages/admin/src/router.tsx:2180
+#: packages/admin/src/router.tsx:2182
 msgid "new"
 msgstr "neu"
 
@@ -11787,11 +11894,11 @@ msgstr "Neues Autorenangaben-Feld"
 msgid "New collection"
 msgstr "Neue Sammlung"
 
-#: packages/admin/src/router.tsx:980
+#: packages/admin/src/router.tsx:982
 msgid "New content"
 msgstr "Neuer Inhalt"
 
-#: packages/admin/src/router.tsx:3941
+#: packages/admin/src/router.tsx:3965
 msgid "New content type"
 msgstr "Neuer Inhaltstyp"
 
@@ -12296,9 +12403,17 @@ msgstr "Keine Plugins konfiguriert"
 msgid "No plugins found"
 msgstr "Keine Plugins gefunden"
 
+#: packages/admin/src/components/plugin-store/DeploymentPluginStorePage.tsx:382
+msgid "No plugins found yet. Add a repository and a token, then check for updates."
+msgstr ""
+
 #: packages/admin/src/components/RegistryBrowse.tsx:153
 msgid "No plugins have been published to this registry yet."
 msgstr "In diesem Verzeichnis wurden bislang keine Plugins veröffentlicht."
+
+#: packages/admin/src/components/plugin-store/SitePluginStorePage.tsx:193
+msgid "No plugins listed yet"
+msgstr ""
 
 #: packages/admin/src/components/RegistryBrowse.tsx:152
 msgid "No plugins match \"{debouncedQuery}\"."
@@ -12397,6 +12512,10 @@ msgstr "Keine Spam-Kommentare."
 msgid "No themes found"
 msgstr "Keine Themes gefunden"
 
+#: packages/admin/src/components/plugin-store/DeploymentPluginStorePage.tsx:98
+msgid "No token"
+msgstr ""
+
 #: packages/admin/src/components/MediaUsedIn.tsx:212
 msgid "No tracked references found"
 msgstr "Keine erfassten Verweise gefunden"
@@ -12462,6 +12581,10 @@ msgstr "noreply@example.com"
 #. placeholder {0}: parsed.invalid.join(", ")
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:952
 msgid "Not an email address: {0}"
+msgstr ""
+
+#: packages/admin/src/components/plugin-store/StorePlugin.tsx:31
+msgid "Not checked yet"
 msgstr ""
 
 #: packages/admin/src/components/RegistryPluginDetail.tsx:718
@@ -12856,7 +12979,7 @@ msgstr "Liste von Blöcken für den Seitenaufbau"
 
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:313
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:143
-#: packages/admin/src/router.tsx:3772
+#: packages/admin/src/router.tsx:3796
 msgid "Organization"
 msgstr ""
 
@@ -12873,7 +12996,7 @@ msgstr ""
 #: packages/admin/src/components/multisite/PeoplePage.tsx:114
 #: packages/admin/src/components/multisite/SiteSwitcher.tsx:58
 #: packages/admin/src/components/Sidebar.tsx:632
-#: packages/admin/src/router.tsx:3728
+#: packages/admin/src/router.tsx:3730
 msgid "Organizations"
 msgstr ""
 
@@ -12964,11 +13087,11 @@ msgstr "Paket-Prüfsumme"
 msgid "Package downloaded"
 msgstr "Paket heruntergeladen"
 
-#: packages/admin/src/router.tsx:4270
+#: packages/admin/src/router.tsx:4294
 msgid "Page not found"
 msgstr "Seite nicht gefunden"
 
-#: packages/admin/src/router.tsx:4407
+#: packages/admin/src/router.tsx:4433
 msgid "Page Not Found"
 msgstr "Seite nicht gefunden"
 
@@ -13181,7 +13304,7 @@ msgstr ""
 
 #: packages/admin/src/components/multisite/PeoplePage.tsx:48
 #: packages/admin/src/components/Sidebar.tsx:638
-#: packages/admin/src/router.tsx:3761
+#: packages/admin/src/router.tsx:3785
 msgid "People"
 msgstr ""
 
@@ -13224,6 +13347,7 @@ msgstr "„{title}“ endgültig löschen? Dies kann nicht rückgängig gemacht 
 
 #: packages/admin/src/components/MarketplacePluginDetail.tsx:295
 #: packages/admin/src/components/multisite/ConnectedApplications.tsx:74
+#: packages/admin/src/components/plugin-store/StorePlugin.tsx:108
 msgid "Permissions"
 msgstr "Berechtigungen"
 
@@ -13297,7 +13421,7 @@ msgid "Please enter a valid URL"
 msgstr "Bitte gib eine gültige URL an"
 
 #: packages/admin/src/components/WordPressImport.tsx:1251
-#: packages/admin/src/router.tsx:4242
+#: packages/admin/src/router.tsx:4266
 msgid "Plugin"
 msgstr "Plugin"
 
@@ -13335,8 +13459,8 @@ msgid "Plugin details"
 msgstr "Details zum Plugin"
 
 #: packages/admin/src/components/RegistryPluginDetail.tsx:466
-#: packages/admin/src/router.tsx:3601
-#: packages/admin/src/router.tsx:3609
+#: packages/admin/src/router.tsx:3603
+#: packages/admin/src/router.tsx:3611
 msgid "Plugin Details"
 msgstr "Details zum Plugin"
 
@@ -13361,7 +13485,7 @@ msgstr "Fehler im Plugin ({0})"
 msgid "Plugin installation requires explicit consent"
 msgstr "Die Installation des Plugins erfordert eine ausdrückliche Zustimmung"
 
-#: packages/admin/src/router.tsx:3593
+#: packages/admin/src/router.tsx:3595
 msgid "Plugin Marketplace"
 msgstr "Plugin-Marktplatz"
 
@@ -13401,7 +13525,7 @@ msgid "Plugin Permissions"
 msgstr "Plugin-Berechtigungen"
 
 #: packages/admin/src/components/RegistryBrowse.tsx:104
-#: packages/admin/src/router.tsx:3550
+#: packages/admin/src/router.tsx:3552
 msgid "Plugin Registry"
 msgstr "Plugin-Verzeichnis"
 
@@ -13410,8 +13534,8 @@ msgstr "Plugin-Verzeichnis"
 msgid "Plugin registry configuration error"
 msgstr "Plugin-Verzeichnis falsch konfiguriert"
 
-#: packages/admin/src/router.tsx:3586
-#: packages/admin/src/router.tsx:3623
+#: packages/admin/src/router.tsx:3588
+#: packages/admin/src/router.tsx:3625
 msgid "Plugin registry is not configured."
 msgstr "Das Plugin-Verzeichnis ist nicht konfiguriert."
 
@@ -13421,9 +13545,17 @@ msgid "Plugin responded with {0}: {text}"
 msgstr "Das Plugin hat mit {0} geantwortet: {text}"
 
 #: packages/admin/src/components/PluginSettings.tsx:39
-#: packages/admin/src/router.tsx:4227
+#: packages/admin/src/router.tsx:4251
 msgid "Plugin Settings"
 msgstr "Plugin-Einstellungen"
+
+#: packages/admin/src/components/plugin-store/DeploymentPluginStorePage.tsx:347
+#: packages/admin/src/components/plugin-store/SitePluginStorePage.tsx:131
+#: packages/admin/src/components/Sidebar.tsx:654
+#: packages/admin/src/router.tsx:3763
+#: packages/admin/src/router.tsx:3774
+msgid "Plugin store"
+msgstr ""
 
 #. placeholder {0}: plugin.name
 #: packages/admin/src/components/settings/ApiTokenSettings.tsx:533
@@ -13449,14 +13581,28 @@ msgid "Plugin widget error"
 msgstr "Fehler im Plugin-Widget"
 
 #: packages/admin/src/components/AdminCommandPalette.tsx:232
+#: packages/admin/src/components/plugin-store/DeploymentPluginStorePage.tsx:373
 #: packages/admin/src/components/PluginManager.tsx:186
 #: packages/admin/src/components/PluginManager.tsx:195
 #: packages/admin/src/components/PluginManager.tsx:205
 #: packages/admin/src/components/Sidebar.tsx:473
 #: packages/admin/src/components/Sidebar.tsx:646
-#: packages/admin/src/router.tsx:3535
+#: packages/admin/src/router.tsx:3537
 msgid "Plugins"
 msgstr "Plugins"
+
+#: packages/admin/src/components/plugin-store/DeploymentPluginStorePage.tsx:374
+msgid "Plugins found in the repositories' releases. Listed plugins appear in every site's plugin store."
+msgstr ""
+
+#: packages/admin/src/components/plugin-store/SitePluginStorePage.tsx:155
+msgid "Plugins the deployment admin approved from your plugin repositories."
+msgstr ""
+
+#. placeholder {0}: data.site.name
+#: packages/admin/src/components/plugin-store/SitePluginStorePage.tsx:154
+msgid "Plugins the deployment admin approved from your plugin repositories. Install one on {0}, or remove it; removing keeps its data."
+msgstr ""
 
 #: packages/admin/src/components/settings/ChangeDomainDialog.tsx:156
 msgid "Point the domain at this site. On Cloudflare, open your Worker in Workers & Pages, go to the Domains tab, and add the domain."
@@ -13579,7 +13725,7 @@ msgstr "Vorschau von {0}"
 msgid "Preview of this entry"
 msgstr ""
 
-#: packages/admin/src/router.tsx:1502
+#: packages/admin/src/router.tsx:1504
 msgid "Preview opens once your edits are saved"
 msgstr "Die Vorschau öffnet sich, sobald deine Änderungen gespeichert sind"
 
@@ -13731,7 +13877,7 @@ msgstr "Veröffentlicht"
 #: packages/admin/src/components/review/EntryReviewBar.tsx:100
 #: packages/admin/src/components/revisions/RevisionList.tsx:271
 #: packages/admin/src/components/revisions/RevisionViewBar.tsx:177
-#: packages/admin/src/router.tsx:2038
+#: packages/admin/src/router.tsx:2040
 msgid "Published"
 msgstr "Veröffentlicht"
 
@@ -13744,7 +13890,7 @@ msgstr "Veröffentlicht am {0}"
 msgid "Published {liveSince}"
 msgstr "Veröffentlicht am {liveSince}"
 
-#: packages/admin/src/router.tsx:828
+#: packages/admin/src/router.tsx:830
 msgid "Published {total} items"
 msgstr "{total} Elemente veröffentlicht"
 
@@ -13897,7 +14043,7 @@ msgid "Read your taxonomies and terms"
 msgstr "Deine Taxonomien und Begriffe lesen"
 
 #: packages/admin/src/components/EntryLockNotice.tsx:96
-#: packages/admin/src/router.tsx:2662
+#: packages/admin/src/router.tsx:2664
 msgid "Read-only"
 msgstr "Schreibgeschützt"
 
@@ -14000,7 +14146,7 @@ msgstr "Du wirst zur Anmeldung weitergeleitet..."
 #: packages/admin/src/components/settings/transfer/labels.ts:33
 #: packages/admin/src/components/settings/transfer/labels.ts:90
 #: packages/admin/src/components/Sidebar.tsx:566
-#: packages/admin/src/router.tsx:3721
+#: packages/admin/src/router.tsx:3723
 msgid "Redirects"
 msgstr "Weiterleitungen"
 
@@ -14070,8 +14216,8 @@ msgstr "Die Registrierung wurde abgebrochen oder ist abgelaufen. Bitte versuche 
 
 #: packages/admin/src/components/PluginManager.tsx:223
 #: packages/admin/src/components/PluginManager.tsx:477
-#: packages/admin/src/components/Sidebar.tsx:655
-#: packages/admin/src/router.tsx:3550
+#: packages/admin/src/components/Sidebar.tsx:665
+#: packages/admin/src/router.tsx:3552
 msgid "Registry"
 msgstr "Verzeichnis"
 
@@ -14080,7 +14226,7 @@ msgstr "Verzeichnis"
 #: packages/admin/src/components/RelationsPanel.tsx:65
 #: packages/admin/src/components/settings/transfer/labels.ts:14
 #: packages/admin/src/components/settings/transfer/labels.ts:77
-#: packages/admin/src/router.tsx:3977
+#: packages/admin/src/router.tsx:4001
 msgid "Relations"
 msgstr "Beziehungen"
 
@@ -14100,11 +14246,16 @@ msgid "Release is too new to install"
 msgstr "Das Release ist zu neu, um installiert zu werden"
 
 #: packages/admin/src/components/CoreUpdateBanner.tsx:75
+#: packages/admin/src/components/plugin-store/StorePlugin.tsx:133
 msgid "Release notes"
 msgstr "Release Notes"
 
+#: packages/admin/src/components/plugin-store/StorePlugin.tsx:92
+msgid "Release unreadable"
+msgstr ""
+
 #: packages/admin/src/components/co-editing/SyncStatus.tsx:109
-#: packages/admin/src/router.tsx:2687
+#: packages/admin/src/router.tsx:2689
 msgid "Reload"
 msgstr "Neu laden"
 
@@ -14125,7 +14276,7 @@ msgstr ""
 msgid "Reloading preview"
 msgstr ""
 
-#: packages/admin/src/router.tsx:2678
+#: packages/admin/src/router.tsx:2680
 msgid "Reloading the admin"
 msgstr "Der Adminbereich wird neu geladen"
 
@@ -14151,6 +14302,11 @@ msgstr "Entfernen"
 #: packages/admin/src/components/media/MediaBrowserItems.tsx:246
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:755
 #: packages/admin/src/components/multisite/SiteSettingsFields.tsx:110
+#: packages/admin/src/components/plugin-store/DeploymentPluginStorePage.tsx:134
+#: packages/admin/src/components/plugin-store/DeploymentPluginStorePage.tsx:230
+#: packages/admin/src/components/plugin-store/DeploymentPluginStorePage.tsx:276
+#: packages/admin/src/components/plugin-store/SitePluginStorePage.tsx:83
+#: packages/admin/src/components/plugin-store/SitePluginStorePage.tsx:106
 #: packages/admin/src/components/PortableTextEditor.tsx:5543
 #: packages/admin/src/components/settings/GeneralSettings.tsx:482
 #: packages/admin/src/components/settings/GeneralSettings.tsx:542
@@ -14161,21 +14317,35 @@ msgstr "Entfernen"
 msgid "Remove"
 msgstr "Entfernen"
 
+#. placeholder {0}: item.repo
 #. placeholder {0}: job.file.name
 #. placeholder {0}: option.term.label
-#. placeholder {0}: passkey.name
 #: packages/admin/src/components/ContentEditor.tsx:5094
 #: packages/admin/src/components/media/MediaBrowserItems.tsx:245
 #: packages/admin/src/components/MediaUploadDialog.tsx:224
+#: packages/admin/src/components/plugin-store/DeploymentPluginStorePage.tsx:191
 #: packages/admin/src/components/settings/PasskeyItem.tsx:161
 #: packages/admin/src/components/TaxonomySidebar.tsx:482
 msgid "Remove {0}"
 msgstr "{0} entfernen"
 
+#. placeholder {0}: item.name
+#. placeholder {1}: site.name
+#: packages/admin/src/components/plugin-store/DeploymentPluginStorePage.tsx:274
+msgid "Remove {0} from {1}"
+msgstr ""
+
 #. placeholder {0}: item.filename
 #: packages/admin/src/components/media/MediaBrowserItems.tsx:357
 msgid "Remove {0} from selection"
 msgstr "{0} aus der Auswahl entfernen"
+
+#. placeholder {0}: item.name
+#. placeholder {0}: removing ?? ""
+#: packages/admin/src/components/plugin-store/DeploymentPluginStorePage.tsx:228
+#: packages/admin/src/components/plugin-store/SitePluginStorePage.tsx:104
+msgid "Remove {0}?"
+msgstr ""
 
 #: packages/admin/src/components/AllowedTypesEditor.tsx:178
 msgid "Remove {entry}"
@@ -14272,6 +14442,10 @@ msgstr "Untergeordnetes Feld entfernen"
 msgid "Remove the .. segments from the path."
 msgstr "Entferne die Segmente „..“ aus dem Pfad."
 
+#: packages/admin/src/components/plugin-store/DeploymentPluginStorePage.tsx:144
+msgid "Remove the GitHub token?"
+msgstr ""
+
 #: packages/admin/src/components/settings/UploadSettings.tsx:234
 msgid "Remove the size limit for {typeLabel}"
 msgstr ""
@@ -14279,6 +14453,10 @@ msgstr ""
 #: packages/admin/src/components/editor/ImageDetailPanel.tsx:358
 msgid "Remove this image from the document?"
 msgstr "Dieses Bild aus dem Dokument entfernen?"
+
+#: packages/admin/src/components/plugin-store/DeploymentPluginStorePage.tsx:146
+msgid "Remove token"
+msgstr ""
 
 #: packages/admin/src/components/revisions/change-labels.ts:135
 msgid "Removed “{snippet}”"
@@ -14365,6 +14543,9 @@ msgstr "Vorlageninhalte werden entfernt"
 
 #: packages/admin/src/components/editor/ImageDetailPanel.tsx:360
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:756
+#: packages/admin/src/components/plugin-store/DeploymentPluginStorePage.tsx:147
+#: packages/admin/src/components/plugin-store/DeploymentPluginStorePage.tsx:231
+#: packages/admin/src/components/plugin-store/SitePluginStorePage.tsx:107
 #: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:441
 #: packages/admin/src/components/settings/PasskeyItem.tsx:183
 msgid "Removing..."
@@ -14500,6 +14681,10 @@ msgstr "„Original ersetzen“ ist nur mit dem Seitenverhältnis „Original“
 msgid "Replace reference"
 msgstr "Referenz ersetzen"
 
+#: packages/admin/src/components/plugin-store/DeploymentPluginStorePage.tsx:110
+msgid "Replace the token"
+msgstr ""
+
 #: packages/admin/src/components/settings/transfer/ImportSection.tsx:211
 msgid "Replace this site’s content with a package exported from another EmDash site."
 msgstr "Ersetze die Inhalte dieser Website durch ein Paket, das aus einer anderen EmDash-Website exportiert wurde."
@@ -14554,6 +14739,10 @@ msgstr "Antwortadresse"
 #: packages/admin/src/components/settings/EmailSettings.tsx:304
 msgid "Reply-to email (optional)"
 msgstr "Antwortadresse (optional)"
+
+#: packages/admin/src/components/plugin-store/DeploymentPluginStorePage.tsx:179
+msgid "Repositories"
+msgstr ""
 
 #: packages/admin/src/components/ThemeMarketplaceDetail.tsx:220
 msgid "Repository"
@@ -14812,7 +15001,7 @@ msgstr "Eingestellt"
 #: packages/admin/src/components/settings/SidebarsSettings.tsx:92
 #: packages/admin/src/components/ThemeMarketplaceBrowse.tsx:122
 #: packages/admin/src/lib/content-editor-panels.tsx:319
-#: packages/admin/src/router.tsx:4395
+#: packages/admin/src/router.tsx:4421
 #: packages/admin/src/routes/byline-schema.tsx:264
 #: packages/admin/src/routes/calendar.tsx:319
 msgid "Retry"
@@ -14864,7 +15053,7 @@ msgstr "Wird erneut versucht…"
 msgid "Reusable content blocks you can insert into any content"
 msgstr "Wiederverwendbare Inhaltsblöcke, die du in jeden beliebigen Inhalt einfügen kannst"
 
-#: packages/admin/src/router.tsx:2088
+#: packages/admin/src/router.tsx:2090
 msgid "Reverted to published version"
 msgstr "Zur veröffentlichten Version zurückgesetzt"
 
@@ -14919,8 +15108,8 @@ msgstr "Wird geprüft…"
 
 #: packages/admin/src/components/Settings.tsx:82
 #: packages/admin/src/components/settings/ReviewSettings.tsx:84
-#: packages/admin/src/router.tsx:3367
-#: packages/admin/src/router.tsx:3368
+#: packages/admin/src/router.tsx:3369
+#: packages/admin/src/router.tsx:3370
 msgid "Reviews"
 msgstr ""
 
@@ -15096,6 +15285,10 @@ msgstr "Ruby"
 msgid "Run preview"
 msgstr "Vorschau ausführen"
 
+#: packages/admin/src/components/plugin-store/StorePlugin.tsx:75
+msgid "Running v{installedVersion}"
+msgstr ""
+
 #: packages/admin/src/components/editor/HtmlBlockNode.tsx:194
 msgid "Runs HTML, CSS and JavaScript in a sandbox."
 msgstr "Führt HTML, CSS und JavaScript in einer Sandbox aus."
@@ -15206,6 +15399,10 @@ msgstr "Planung speichern"
 #: packages/admin/src/components/settings/EmailSettings.tsx:325
 msgid "Save Settings"
 msgstr "Einstellungen speichern"
+
+#: packages/admin/src/components/plugin-store/DeploymentPluginStorePage.tsx:130
+msgid "Save token"
+msgstr ""
 
 #: packages/admin/src/components/review/EntryReviewBar.tsx:294
 msgid "Save your changes before approving"
@@ -15337,7 +15534,7 @@ msgstr "Planung aufgehoben"
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:35
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:212
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:239
-#: packages/admin/src/router.tsx:2136
+#: packages/admin/src/router.tsx:2138
 msgid "Scheduled"
 msgstr "Geplant"
 
@@ -15674,7 +15871,7 @@ msgstr "Abschnittstitel"
 #: packages/admin/src/components/settings/transfer/labels.ts:32
 #: packages/admin/src/components/settings/transfer/labels.ts:93
 #: packages/admin/src/components/Sidebar.tsx:580
-#: packages/admin/src/router.tsx:3781
+#: packages/admin/src/router.tsx:3805
 msgid "Sections"
 msgstr "Abschnitte"
 
@@ -15690,7 +15887,7 @@ msgstr "Schütze dein Benutzerkonto"
 #: packages/admin/src/components/Settings.tsx:114
 #: packages/admin/src/components/settings/EmailSettings.tsx:261
 #: packages/admin/src/components/settings/EmailSettings.tsx:350
-#: packages/admin/src/router.tsx:3379
+#: packages/admin/src/router.tsx:3381
 msgid "Security"
 msgstr "Sicherheit"
 
@@ -15732,7 +15929,7 @@ msgstr "Sicherheitsfehler. Bitte stelle sicher, dass du eine sichere Verbindung 
 #: packages/admin/src/components/Settings.tsx:110
 #: packages/admin/src/components/settings/SecuritySettings.tsx:94
 #: packages/admin/src/components/settings/SecuritySettings.tsx:116
-#: packages/admin/src/router.tsx:3378
+#: packages/admin/src/router.tsx:3380
 msgid "Security Settings"
 msgstr "Sicherheitseinstellungen"
 
@@ -15954,7 +16151,7 @@ msgstr "Aktionen für die Auswahl"
 #: packages/admin/src/components/Settings.tsx:121
 #: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:219
 #: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:241
-#: packages/admin/src/router.tsx:3403
+#: packages/admin/src/router.tsx:3405
 msgid "Self-Signup Domains"
 msgstr "Selbstregistrierungs-Domains"
 
@@ -16045,7 +16242,7 @@ msgstr ""
 #: packages/admin/src/components/ContentTypeEditor.tsx:689
 #: packages/admin/src/components/Settings.tsx:76
 #: packages/admin/src/lib/editor-sections.ts:37
-#: packages/admin/src/router.tsx:3526
+#: packages/admin/src/router.tsx:3528
 msgid "SEO"
 msgstr "SEO"
 
@@ -16056,7 +16253,7 @@ msgid "SEO settings"
 msgstr "SEO-Einstellungen"
 
 #: packages/admin/src/components/settings/SeoSettings.tsx:128
-#: packages/admin/src/router.tsx:3525
+#: packages/admin/src/router.tsx:3527
 msgid "SEO Settings"
 msgstr "SEO-Einstellungen"
 
@@ -16157,9 +16354,9 @@ msgstr "Wird eingerichtet..."
 #: packages/admin/src/components/Header.tsx:177
 #: packages/admin/src/components/PluginManager.tsx:560
 #: packages/admin/src/components/Settings.tsx:55
-#: packages/admin/src/components/Sidebar.tsx:671
+#: packages/admin/src/components/Sidebar.tsx:681
 #: packages/admin/src/components/WordPressImport.tsx:1878
-#: packages/admin/src/router.tsx:3331
+#: packages/admin/src/router.tsx:3333
 msgid "Settings"
 msgstr "Einstellungen"
 
@@ -16176,7 +16373,7 @@ msgstr "Einstellungen lesen"
 msgid "Settings saved successfully"
 msgstr "Einstellungen erfolgreich gespeichert"
 
-#: packages/admin/src/router.tsx:492
+#: packages/admin/src/router.tsx:494
 msgid "Setup"
 msgstr "Einrichtung"
 
@@ -16299,7 +16496,7 @@ msgstr "Zeigt eine Schaltfläche zum Erstellen eines neuen Eintrags an"
 
 #: packages/admin/src/components/Settings.tsx:183
 #: packages/admin/src/components/settings/SidebarsSettings.tsx:80
-#: packages/admin/src/router.tsx:3475
+#: packages/admin/src/router.tsx:3477
 msgid "Sidebars"
 msgstr "Seitenleisten"
 
@@ -16388,7 +16585,7 @@ msgstr ""
 msgid "Sign out everywhere?"
 msgstr ""
 
-#: packages/admin/src/router.tsx:532
+#: packages/admin/src/router.tsx:534
 msgid "Sign up"
 msgstr "Registrieren"
 
@@ -16472,7 +16669,7 @@ msgstr "Website exportieren"
 
 #: packages/admin/src/components/multisite/OrganizationsPage.tsx:111
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:279
-#: packages/admin/src/router.tsx:3739
+#: packages/admin/src/router.tsx:3741
 msgid "Site health"
 msgstr ""
 
@@ -16567,6 +16764,11 @@ msgstr "Sitemaps und absolute URLs in Such- und Social-Media-Metadaten verwenden
 
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:262
 msgid "Sites"
+msgstr ""
+
+#. placeholder {0}: sites.length
+#: packages/admin/src/components/plugin-store/DeploymentPluginStorePage.tsx:323
+msgid "Sites ({installedOn} of {0} installed)"
 msgstr ""
 
 #: packages/admin/src/components/settings/BackupSettings.tsx:360
@@ -16684,7 +16886,7 @@ msgstr "smtp.example.com"
 
 #: packages/admin/src/components/Settings.tsx:70
 #: packages/admin/src/components/settings/SocialSettings.tsx:89
-#: packages/admin/src/router.tsx:3511
+#: packages/admin/src/router.tsx:3513
 msgid "Social Links"
 msgstr "Soziale Netzwerke"
 
@@ -16701,7 +16903,7 @@ msgstr "Links zu Profilen in sozialen Netzwerken"
 msgid "Social Profiles"
 msgstr "Profile in sozialen Netzwerken"
 
-#: packages/admin/src/router.tsx:3510
+#: packages/admin/src/router.tsx:3512
 msgid "Social Settings"
 msgstr "Einstellungen für soziale Netzwerke"
 
@@ -16752,7 +16954,7 @@ msgstr "Einige Referenzen verweisen auf Inhalte, die nicht im Paket enthalten si
 
 #: packages/admin/src/components/notifications/NotificationsBell.tsx:26
 #: packages/admin/src/components/review/ReviewQueue.tsx:66
-#: packages/admin/src/router.tsx:1312
+#: packages/admin/src/router.tsx:1314
 msgid "Someone"
 msgstr "Jemand"
 
@@ -17139,7 +17341,7 @@ msgstr "Zielsprache"
 #: packages/admin/src/components/settings/transfer/labels.ts:13
 #: packages/admin/src/components/TaxonomySidebar.tsx:989
 #: packages/admin/src/lib/editor-sections.ts:36
-#: packages/admin/src/router.tsx:3699
+#: packages/admin/src/router.tsx:3701
 msgid "Taxonomies"
 msgstr "Taxonomien"
 
@@ -17306,7 +17508,7 @@ msgstr "das Feld {0} in {1}, das Einträge auswählt, auf die es verweist"
 msgid "The admin shows a language switch and translations only for sites with more than one language."
 msgstr ""
 
-#: packages/admin/src/router.tsx:1245
+#: packages/admin/src/router.tsx:1247
 msgid "The admin was updated"
 msgstr "Der Adminbereich wurde aktualisiert"
 
@@ -17381,6 +17583,10 @@ msgstr "Der Passwortmanager auf dem Smartphone oder Tablet, das du wählst, spei
 #: packages/admin/src/components/MediaDetailPanel.tsx:847
 msgid "The cropped image could not be created."
 msgstr "Das zugeschnittene Bild konnte nicht erstellt werden."
+
+#: packages/admin/src/components/plugin-store/SitePluginStorePage.tsx:197
+msgid "The deployment admin hasn't approved any plugins for the store yet."
+msgstr ""
 
 #: packages/admin/src/components/DeviceAuthorizePage.tsx:308
 msgid "The device will not be granted access."
@@ -17618,7 +17824,7 @@ msgstr "Die Inhalte des Pakets werden auf diese Website geschrieben. Sobald der 
 msgid "The package’s file index is not valid."
 msgstr "Der Dateiindex des Pakets ist ungültig."
 
-#: packages/admin/src/router.tsx:4409
+#: packages/admin/src/router.tsx:4435
 msgid "The page you're looking for doesn't exist."
 msgstr "Diese Seite existiert nicht."
 
@@ -17753,6 +17959,14 @@ msgstr "Das SMTP-Passwort wird verschlüsselt, bevor es in der Datenbank gespeic
 msgid "The starter content listed above is deleted and replaced with the package’s content. The import can’t be undone once it starts; to go back you would need a backup of this site."
 msgstr "Die oben aufgeführten Vorlageninhalte werden gelöscht und durch die Inhalte des Pakets ersetzt. Sobald der Import gestartet ist, lässt er sich nicht mehr rückgängig machen; um den vorherigen Stand wiederherzustellen, bräuchtest du ein Backup dieser Website."
 
+#: packages/admin/src/components/plugin-store/DeploymentPluginStorePage.tsx:180
+msgid "The store reads releases tagged <slug>@<version> from these repositories only."
+msgstr ""
+
+#: packages/admin/src/components/plugin-store/DeploymentPluginStorePage.tsx:145
+msgid "The store stops checking for new releases until a token is set again. Installed plugins keep running."
+msgstr ""
+
 #: packages/admin/src/components/NonListFieldValue.tsx:26
 msgid "The stored value doesn't match this field's type"
 msgstr "Der gespeicherte Wert passt nicht zum Typ dieses Felds"
@@ -17827,7 +18041,7 @@ msgstr "Theme"
 msgid "Theme \"{id}\" not found"
 msgstr "Theme „{id}“ nicht gefunden"
 
-#: packages/admin/src/router.tsx:3650
+#: packages/admin/src/router.tsx:3652
 msgid "Theme Details"
 msgstr "Details zum Theme"
 
@@ -17836,7 +18050,7 @@ msgstr "Details zum Theme"
 msgid "Theme ID: {0}"
 msgstr "Theme-ID: {0}"
 
-#: packages/admin/src/router.tsx:3642
+#: packages/admin/src/router.tsx:3644
 msgid "Theme Marketplace"
 msgstr "Theme-Marktplatz"
 
@@ -17884,7 +18098,7 @@ msgstr ""
 msgid "These tools remain disabled after installation until you explicitly enable agent access."
 msgstr "Diese Tools bleiben nach der Installation deaktiviert, bis du den Agent-Zugriff ausdrücklich aktivierst."
 
-#: packages/admin/src/router.tsx:1315
+#: packages/admin/src/router.tsx:1317
 msgid "They changed its publishing or schedule, or replaced its draft."
 msgstr "Die Veröffentlichung oder Planung wurde geändert oder der Entwurf ersetzt."
 
@@ -18005,7 +18219,7 @@ msgid "This entry changed somewhere else after you opened it."
 msgstr "Dieser Eintrag wurde an anderer Stelle geändert, nachdem du ihn geöffnet hast."
 
 #: packages/admin/src/components/ContentEditor.tsx:2548
-#: packages/admin/src/router.tsx:1618
+#: packages/admin/src/router.tsx:1620
 msgid "This entry changed somewhere else. Save anyway, or reload to get the newer version."
 msgstr "Dieser Eintrag wurde an anderer Stelle geändert. Speichere trotzdem oder lade die Seite neu, um die neuere Version zu erhalten."
 
@@ -18013,11 +18227,11 @@ msgstr "Dieser Eintrag wurde an anderer Stelle geändert. Speichere trotzdem ode
 msgid "This entry does not use these fields yet. Add one to edit it."
 msgstr ""
 
-#: packages/admin/src/router.tsx:2649
+#: packages/admin/src/router.tsx:2651
 msgid "This entry doesn't exist or isn't published. Your role can only view published content."
 msgstr "Dieser Eintrag existiert nicht oder ist nicht veröffentlicht. Mit deiner Rolle kannst du nur veröffentlichte Inhalte sehen."
 
-#: packages/admin/src/router.tsx:2650
+#: packages/admin/src/router.tsx:2652
 msgid "This entry doesn't exist or was deleted."
 msgstr "Dieser Eintrag existiert nicht oder wurde gelöscht."
 
@@ -18041,7 +18255,7 @@ msgstr "Dieser Eintrag wird noch geladen."
 msgid "This entry was due {lateness} but hasn't published. Scheduled publishing may not be running."
 msgstr "Dieser Eintrag hätte {lateness} veröffentlicht werden sollen, wurde aber noch nicht veröffentlicht. Möglicherweise werden geplante Veröffentlichungen nicht ausgeführt."
 
-#: packages/admin/src/router.tsx:2699
+#: packages/admin/src/router.tsx:2701
 msgid "This entry was moved to Trash or deleted"
 msgstr "Dieser Eintrag wurde in den Papierkorb verschoben oder gelöscht"
 
@@ -18244,6 +18458,10 @@ msgstr "Dieses Plugin hat keine konfigurierbaren Einstellungen."
 #: packages/admin/src/components/RegistryPluginDetail.tsx:496
 msgid "This plugin is not available yet"
 msgstr "Dieses Plugin ist noch nicht verfügbar"
+
+#: packages/admin/src/components/plugin-store/StorePlugin.tsx:127
+msgid "This plugin isn't built into the CMS yet. Ask the deployment admin to add it in a CMS release."
+msgstr ""
 
 #: packages/admin/src/components/MarketplacePluginDetail.tsx:298
 msgid "This plugin requires no special permissions."
@@ -18531,6 +18749,10 @@ msgstr "Kopfspalte"
 msgid "Toggle header row"
 msgstr "Kopfzeile"
 
+#: packages/admin/src/components/plugin-store/DeploymentPluginStorePage.tsx:110
+msgid "Token"
+msgstr ""
+
 #. placeholder {0}: approval.requestedByTokenId.slice(0, 8)
 #: packages/admin/src/components/settings/transfer/ApprovalsSection.tsx:90
 msgid "Token {0} · expires {expires}"
@@ -18544,6 +18766,14 @@ msgstr "Token erstellt: {0}"
 #: packages/admin/src/components/settings/ApiTokenSettings.tsx:502
 msgid "Token Name"
 msgstr "Token-Name"
+
+#: packages/admin/src/components/plugin-store/DeploymentPluginStorePage.tsx:63
+msgid "Token saved"
+msgstr ""
+
+#: packages/admin/src/components/plugin-store/DeploymentPluginStorePage.tsx:84
+msgid "Token set"
+msgstr ""
 
 #: packages/admin/src/lib/api/users.ts:393
 msgid "Token verification failed"
@@ -18588,7 +18818,7 @@ msgstr "Erfassen, wo Medien in deinen Inhalten verwendet werden."
 #: packages/admin/src/components/Settings.tsx:172
 #: packages/admin/src/components/settings/TransferSettings.tsx:47
 #: packages/admin/src/components/settings/TransferSettings.tsx:80
-#: packages/admin/src/router.tsx:3461
+#: packages/admin/src/router.tsx:3463
 msgid "Transfer"
 msgstr "Umzug"
 
@@ -18617,7 +18847,7 @@ msgstr "Wird übersetzt..."
 #: packages/admin/src/components/MenuEditor.tsx:211
 #: packages/admin/src/components/TaxonomyManager.tsx:1173
 #: packages/admin/src/components/TaxonomySidebar.tsx:870
-#: packages/admin/src/router.tsx:2179
+#: packages/admin/src/router.tsx:2181
 msgid "Translation created"
 msgstr "Übersetzung erstellt"
 
@@ -18699,7 +18929,7 @@ msgstr "Versuche es erneut"
 msgid "Try Again"
 msgstr "Versuche es erneut"
 
-#: packages/admin/src/router.tsx:1503
+#: packages/admin/src/router.tsx:1505
 msgid "Try again in a moment."
 msgstr "Versuche es gleich noch einmal."
 
@@ -18960,7 +19190,7 @@ msgid "Unpublish {itemLabel}?"
 msgstr "{itemLabel} zurückziehen?"
 
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:34
-#: packages/admin/src/router.tsx:2063
+#: packages/admin/src/router.tsx:2065
 msgid "Unpublished"
 msgstr "Veröffentlichung zurückgezogen"
 
@@ -19000,7 +19230,7 @@ msgid "Unsaved content may leave your site"
 msgstr "Ungespeicherte Inhalte können nach außen gelangen"
 
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:36
-#: packages/admin/src/router.tsx:2148
+#: packages/admin/src/router.tsx:2150
 msgid "Unscheduled"
 msgstr "Planung aufgehoben"
 
@@ -19057,6 +19287,10 @@ msgstr "Aktualisieren"
 msgctxt "A published entry's scheduled changes"
 msgid "Update"
 msgstr "Aktualisierung"
+
+#: packages/admin/src/components/plugin-store/StorePlugin.tsx:91
+msgid "Update available"
+msgstr ""
 
 #: packages/admin/src/components/FieldEditor.tsx:1836
 msgid "Update Field"
@@ -19225,8 +19459,8 @@ msgstr "Ein Video hochladen oder auswählen"
 
 #: packages/admin/src/components/Settings.tsx:102
 #: packages/admin/src/components/settings/UploadSettings.tsx:113
-#: packages/admin/src/router.tsx:3353
-#: packages/admin/src/router.tsx:3354
+#: packages/admin/src/router.tsx:3355
+#: packages/admin/src/router.tsx:3356
 msgid "Upload rules"
 msgstr ""
 
@@ -19526,7 +19760,7 @@ msgstr "Benutzername"
 #: packages/admin/src/components/AdminCommandPalette.tsx:224
 #: packages/admin/src/components/Sidebar.tsx:624
 #: packages/admin/src/components/users/UserList.tsx:69
-#: packages/admin/src/router.tsx:3803
+#: packages/admin/src/router.tsx:3827
 msgid "Users"
 msgstr "Benutzer"
 
@@ -19612,6 +19846,11 @@ msgstr "Version {0}"
 msgid "Version {0} (active)"
 msgstr "Version {0} (aktiv)"
 
+#. placeholder {0}: item.latestVersion
+#: packages/admin/src/components/plugin-store/StorePlugin.tsx:122
+msgid "Version {0} is out. This plugin is built into the CMS, so the update arrives with the next CMS release."
+msgstr ""
+
 #: packages/admin/src/components/revisions/useRevisionView.ts:674
 msgid "Version from {when}"
 msgstr "Version ({when})"
@@ -19694,6 +19933,10 @@ msgstr "Quellcode anzeigen"
 #: packages/admin/src/components/RegistryPluginDetail.tsx:1009
 msgid "View the {license} license on spdx.org"
 msgstr "{license}-Lizenz auf spdx.org anzeigen"
+
+#: packages/admin/src/components/plugin-store/StorePlugin.tsx:151
+msgid "View the release on GitHub"
+msgstr ""
 
 #: packages/admin/src/components/presence/PresenceAvatars.tsx:292
 msgid "Viewing"
@@ -20027,7 +20270,7 @@ msgstr "Widget aktualisiert"
 #: packages/admin/src/components/Sidebar.tsx:573
 #: packages/admin/src/components/Widgets.tsx:456
 #: packages/admin/src/components/WordPressImport.tsx:1226
-#: packages/admin/src/router.tsx:3713
+#: packages/admin/src/router.tsx:3715
 msgid "Widgets"
 msgstr "Widgets"
 
@@ -20244,7 +20487,7 @@ msgstr "Du benötigst Admin-Berechtigungen, um diese Website umzuziehen."
 msgid "You need admin permissions to view this page."
 msgstr "Du benötigst Admin-Berechtigungen, um diese Seite anzuzeigen."
 
-#: packages/admin/src/router.tsx:3287
+#: packages/admin/src/router.tsx:3289
 msgid "You need Editor permissions to moderate comments."
 msgstr "Du benötigst Redakteur-Berechtigungen, um Kommentare zu moderieren."
 
@@ -20415,11 +20658,11 @@ msgstr "Dein Entwurf wird durch die Version ({when}) ersetzt. Dein aktueller Ent
 msgid "Your earlier edits weren’t kept"
 msgstr "Deine früheren Änderungen wurden nicht gesichert"
 
-#: packages/admin/src/router.tsx:1246
+#: packages/admin/src/router.tsx:1248
 msgid "Your edits are still on this page. Reload it to edit with others."
 msgstr "Deine Änderungen sind noch auf dieser Seite. Lade die Seite neu, um gemeinsam mit anderen weiterzuarbeiten."
 
-#: packages/admin/src/router.tsx:1467
+#: packages/admin/src/router.tsx:1469
 msgid "Your edits couldn’t be saved, so this didn’t run. Try again."
 msgstr "Deine Änderungen konnten nicht gespeichert werden, deshalb wurde die Aktion nicht ausgeführt. Versuche es erneut."
 
@@ -20443,7 +20686,7 @@ msgstr "Dein Instagram-Benutzername"
 msgid "Your last edits weren’t saved"
 msgstr "Deine letzten Änderungen wurden nicht gespeichert"
 
-#: packages/admin/src/router.tsx:1279
+#: packages/admin/src/router.tsx:1281
 msgid "Your latest edits couldn’t be saved"
 msgstr "Deine neuesten Änderungen konnten nicht gespeichert werden"
 
@@ -20477,11 +20720,11 @@ msgstr ""
 msgid "Your Role"
 msgstr "Deine Rolle"
 
-#: packages/admin/src/router.tsx:2665
+#: packages/admin/src/router.tsx:2667
 msgid "Your role can edit your own entries only while they are drafts."
 msgstr "Mit deiner Rolle kannst du eigene Einträge nur bearbeiten, solange sie Entwürfe sind."
 
-#: packages/admin/src/router.tsx:2666
+#: packages/admin/src/router.tsx:2668
 msgid "Your role can't edit this entry."
 msgstr "Mit deiner Rolle kannst du diesen Eintrag nicht bearbeiten."
 
@@ -20524,15 +20767,15 @@ msgstr "Dein Twitter-/X-Benutzername (z. B. @benutzername)"
 msgid "Your unsaved changes will be lost."
 msgstr "Deine ungespeicherten Änderungen gehen verloren."
 
-#: packages/admin/src/router.tsx:1269
+#: packages/admin/src/router.tsx:1271
 msgid "Your unsaved edits are in a recovery revision"
 msgstr "Deine ungespeicherten Änderungen wurden als Revision gesichert"
 
-#: packages/admin/src/router.tsx:1254
+#: packages/admin/src/router.tsx:1256
 msgid "Your unsaved edits are in a recovery revision. Reload the page to edit with others."
 msgstr "Deine ungespeicherten Änderungen wurden als Revision gesichert. Lade die Seite neu, um gemeinsam mit anderen weiterzuarbeiten."
 
-#: packages/admin/src/router.tsx:1258
+#: packages/admin/src/router.tsx:1260
 msgid "Your unsaved edits couldn’t be kept"
 msgstr "Deine ungespeicherten Änderungen konnten nicht gesichert werden"
 
