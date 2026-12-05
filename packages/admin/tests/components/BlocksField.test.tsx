@@ -562,8 +562,13 @@ describe("BlocksField", () => {
 
 		await openMenu("one");
 		await screen.getByRole("menuitem", { name: "Delete" }).click();
+		// Let the first menu close and the row go before opening the next one, or the
+		// click on the second row's actions button can land on the closing menu.
+		await expect.poll(rowKeys).toEqual(["two"]);
+		await expect.element(page.getByRole("menu")).not.toBeInTheDocument();
 		await openMenu("two");
 		await screen.getByRole("menuitem", { name: "Delete" }).click();
+		await expect.poll(rowKeys).toEqual([]);
 
 		await expect.poll(() => screen.getByRole("button", { name: "Undo" }).all()).toHaveLength(1);
 		await screen.getByRole("button", { name: "Undo" }).click();
