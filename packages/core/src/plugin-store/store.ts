@@ -66,12 +66,6 @@ export interface StoreBlock {
 	label: string;
 }
 
-interface ManifestSummary {
-	capabilities: string[];
-	routes: StoreRoute[];
-	blocks: StoreBlock[];
-}
-
 export interface CatalogCheck {
 	at: string;
 	errors: Array<{ repo: string; code: string; message: string }>;
@@ -84,33 +78,29 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 const strings = (value: unknown): string[] =>
 	Array.isArray(value) ? value.filter((item) => typeof item === "string") : [];
 
-/**
- * The `capabilities` column holds the release's manifest summary as
- * `{ capabilities, routes, blocks }`. Listings read before routes and blocks
- * were recorded hold a plain capability array.
- */
-function parseSummary(value: string | null): ManifestSummary {
-	const empty: ManifestSummary = { capabilities: [], routes: [], blocks: [] };
-	if (!value) return empty;
+function parseJsonArray(value: string | null): unknown[] {
+	if (!value) return [];
 	try {
 		const parsed: unknown = JSON.parse(value);
-		if (Array.isArray(parsed)) return { ...empty, capabilities: strings(parsed) };
-		if (!isRecord(parsed)) return empty;
-		return {
-			capabilities: strings(parsed.capabilities),
-			routes: (Array.isArray(parsed.routes) ? parsed.routes : []).filter(
-				(route): route is StoreRoute =>
-					isRecord(route) && typeof route.name === "string" && typeof route.public === "boolean",
-			),
-			blocks: (Array.isArray(parsed.blocks) ? parsed.blocks : []).filter(
-				(block): block is StoreBlock =>
-					isRecord(block) && typeof block.type === "string" && typeof block.label === "string",
-			),
-		};
+		return Array.isArray(parsed) ? parsed : [];
 	} catch {
-		return empty;
+		return [];
 	}
 }
+
+const parseCapabilities = (value: string | null): string[] => strings(parseJsonArray(value));
+
+const parseRoutes = (value: string | null): StoreRoute[] =>
+	parseJsonArray(value).filter(
+		(route): route is StoreRoute =>
+			isRecord(route) && typeof route.name === "string" && typeof route.public === "boolean",
+	);
+
+const parseBlocks = (value: string | null): StoreBlock[] =>
+	parseJsonArray(value).filter(
+		(block): block is StoreBlock =>
+			isRecord(block) && typeof block.type === "string" && typeof block.label === "string",
+	);
 
 function toListing(row: PluginStoreListingTable): StoreListing {
 	return {
@@ -123,7 +113,9 @@ function toListing(row: PluginStoreListingTable): StoreListing {
 		releaseUrl: row.release_url,
 		releaseNotes: row.release_notes,
 		publishedAt: row.published_at,
-		...parseSummary(row.capabilities),
+		capabilities: parseCapabilities(row.capabilities),
+		routes: parseRoutes(row.routes),
+		blocks: parseBlocks(row.blocks),
 		error: row.error,
 		approved: row.approved === 1,
 		approvedAt: row.approved_at,
@@ -433,6 +425,8 @@ async function readRelease(
 		release_notes: release.body ? release.body.slice(0, MAX_RELEASE_NOTES) : null,
 		published_at: release.publishedAt,
 		capabilities: null,
+		routes: null,
+		blocks: null,
 		bundle_sha256: null,
 		error: null,
 	};
@@ -461,18 +455,20 @@ async function readRelease(
 	return {
 		...base,
 		...config,
-		capabilities: JSON.stringify({
-			capabilities: manifest.data.capabilities ?? [],
-			routes: manifest.data.routes.map((route) =>
+		capabilities: JSON.stringify(manifest.data.capabilities ?? []),
+		routes: JSON.stringify(
+			manifest.data.routes.map((route) =>
 				typeof route === "string"
 					? { name: route, public: false }
 					: { name: route.name, public: route.public === true },
 			),
-			blocks: (manifest.data.admin.portableTextBlocks ?? []).map((block) => ({
+		),
+		blocks: JSON.stringify(
+			(manifest.data.admin.portableTextBlocks ?? []).map((block) => ({
 				type: block.type,
 				label: block.label,
 			})),
-		} satisfies ManifestSummary),
+		),
 		bundle_sha256: sha256,
 	};
 }
