@@ -44,6 +44,7 @@ export interface NormalisedAdmin {
 	settingsSchema?: PluginAdminConfig["settingsSchema"];
 	fieldWidgets?: PluginAdminConfig["fieldWidgets"];
 	portableTextBlocks?: PluginAdminConfig["portableTextBlocks"];
+	company?: string;
 	editorPanels?: PluginAdminConfig["editorPanels"];
 	editorActions?: PluginAdminConfig["editorActions"];
 }
@@ -319,6 +320,7 @@ export function normaliseManifest(manifest: Manifest, packageVersion?: string): 
 			settingsSchema: manifest.admin?.settingsSchema,
 			fieldWidgets: manifest.admin?.fieldWidgets,
 			portableTextBlocks: manifest.admin?.portableTextBlocks,
+			company: manifest.admin?.company,
 			editorPanels: manifest.admin?.editorPanels,
 			editorActions: manifest.admin?.editorActions,
 		},

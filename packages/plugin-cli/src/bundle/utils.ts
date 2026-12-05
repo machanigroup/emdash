@@ -214,6 +214,7 @@ export function extractManifest(plugin: ResolvedPlugin): PluginManifest {
 			widgets: plugin.admin.widgets,
 			fieldWidgets: plugin.admin.fieldWidgets,
 			portableTextBlocks: plugin.admin.portableTextBlocks,
+			company: plugin.admin.company,
 			editorPanels: plugin.admin.editorPanels,
 			editorActions: plugin.admin.editorActions,
 		},

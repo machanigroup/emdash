@@ -59,6 +59,8 @@ import {
 	PLUGIN_SLUG_RE,
 	PLUGIN_VERSION_MAX_LENGTH,
 	PLUGIN_VERSION_RE,
+	checkPortableTextBlockCompany,
+	pluginCompanySchema,
 	portableTextBlocksSchema,
 } from "@emdash-cms/plugin-types";
 import { isValidVersionRange } from "@emdash-cms/registry-client/env";
@@ -807,6 +809,7 @@ export const AdminSchema = z
 		settingsSchema: z.record(z.string(), SettingFieldSchema).optional(),
 		fieldWidgets: z.array(FieldWidgetSchema).max(32).optional(),
 		portableTextBlocks: portableTextBlocksSchema.optional(),
+		company: pluginCompanySchema.optional(),
 		editorPanels: z.array(EditorPanelSchema).max(32).optional(),
 		editorActions: z.array(EditorActionSchema).max(32).optional(),
 	})
@@ -814,6 +817,7 @@ export const AdminSchema = z
 	.superRefine((admin, ctx) => {
 		addDuplicateEditorExtensionIssues(admin.editorPanels, ctx, "editorPanels");
 		addDuplicateEditorExtensionIssues(admin.editorActions, ctx, "editorActions");
+		checkPortableTextBlockCompany(admin, ctx);
 	})
 	.meta({
 		title: "Admin surface",

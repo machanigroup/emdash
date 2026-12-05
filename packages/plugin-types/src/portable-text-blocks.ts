@@ -9,6 +9,13 @@
 
 import { z } from "zod";
 
+/** A company's slug, as a plugin declares it in `admin.company`, for example `tresa`. */
+export const PLUGIN_COMPANY_PATTERN = /^[a-z][a-z0-9-]{0,31}$/;
+
+export const pluginCompanySchema = z
+	.string()
+	.regex(PLUGIN_COMPANY_PATTERN, 'A company is a lowercase slug, for example "tresa"');
+
 /** `<company>.<block>`, for example `tresa.vehicle_spec`. */
 export const PORTABLE_TEXT_BLOCK_TYPE_PATTERN = /^[a-z][a-z0-9-]{0,31}\.[a-z][a-z0-9_]{0,63}$/;
 
@@ -210,3 +217,41 @@ export const portableTextBlocksSchema = z
 	});
 
 export type PortableTextBlockDeclaration = z.infer<typeof portableTextBlockSchema>;
+
+/** An admin config's blocks and company, checked together. */
+export const portableTextBlocksAdminSchema = z
+	.object({
+		company: pluginCompanySchema.optional(),
+		portableTextBlocks: portableTextBlocksSchema.optional(),
+	})
+	.superRefine((admin, ctx) => checkPortableTextBlockCompany(admin, ctx));
+
+/**
+ * Checks an admin config's blocks against the company it declares: a plugin
+ * with blocks must name its company, and every block type must start with it.
+ */
+export function checkPortableTextBlockCompany(
+	admin: { company?: string; portableTextBlocks?: readonly { type: string }[] },
+	ctx: z.RefinementCtx,
+	path: (string | number)[] = [],
+): void {
+	const blocks = admin.portableTextBlocks ?? [];
+	if (blocks.length === 0) return;
+	if (!admin.company) {
+		ctx.addIssue({
+			code: "custom",
+			message: 'A plugin with portableTextBlocks must declare its company in "company"',
+			path: [...path, "company"],
+		});
+		return;
+	}
+	for (const [index, block] of blocks.entries()) {
+		if (!block.type.startsWith(`${admin.company}.`)) {
+			ctx.addIssue({
+				code: "custom",
+				message: `Block type "${block.type}" must start with the plugin's company, "${admin.company}."`,
+				path: [...path, "portableTextBlocks", index, "type"],
+			});
+		}
+	}
+}

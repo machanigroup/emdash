@@ -30,7 +30,7 @@ import { copyFile, mkdir, mkdtemp, readdir, readFile, rm, stat } from "node:fs/p
 import { tmpdir } from "node:os";
 import { extname, join, resolve } from "node:path";
 
-import { portableTextBlocksSchema } from "@emdash-cms/plugin-types";
+import { portableTextBlocksAdminSchema } from "@emdash-cms/plugin-types";
 
 import { buildPlugin, BuildError, type BuildLogger, type BuildResult } from "../build/api.js";
 import { formatPackageReleaseIdentifier } from "../package-identifier.js";
@@ -222,10 +222,13 @@ export async function bundlePlugin(options: BundleOptions): Promise<BundleResult
 		}
 
 		if (manifest.admin.portableTextBlocks !== undefined) {
-			const blocks = portableTextBlocksSchema.safeParse(manifest.admin.portableTextBlocks);
+			const blocks = portableTextBlocksAdminSchema.safeParse({
+				company: manifest.admin.company,
+				portableTextBlocks: manifest.admin.portableTextBlocks,
+			});
 			if (!blocks.success) {
 				for (const issue of blocks.error.issues) {
-					const path = ["admin.portableTextBlocks", ...issue.path].join(".");
+					const path = ["admin", ...issue.path].join(".");
 					validationErrors.push(`${path}: ${issue.message}`);
 				}
 			}

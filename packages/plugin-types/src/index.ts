@@ -548,6 +548,8 @@ export interface PluginAdminConfig {
 	 * type and Block Kit form fields. Validated by `portableTextBlocksSchema`.
 	 */
 	portableTextBlocks?: Array<unknown>;
+	/** The company slug that owns the plugin's blocks. Every block type starts with `<company>.`. */
+	company?: string;
 	/** Sandboxed field widgets rendered from declarative Block Kit elements. */
 	fieldWidgets?: Array<unknown>;
 }
@@ -661,7 +663,11 @@ export {
 } from "./manifest-schema.js";
 export type { ValidatedPluginManifest } from "./manifest-schema.js";
 export {
+	checkPortableTextBlockCompany,
+	PLUGIN_COMPANY_PATTERN,
+	pluginCompanySchema,
 	PORTABLE_TEXT_BLOCK_TYPE_PATTERN,
+	portableTextBlocksAdminSchema,
 	portableTextBlockFieldSchema,
 	portableTextBlockSchema,
 	portableTextBlocksSchema,

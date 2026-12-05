@@ -52,6 +52,24 @@ describe("bundlePlugin with admin.portableTextBlocks", () => {
 		);
 	});
 
+	it("fails the bundle when a block's prefix isn't the plugin's company", async () => {
+		pluginDir = await createFixture([vehicleSpec], "azara");
+		process.chdir(pluginDir);
+
+		await expect(bundlePlugin({ dir: pluginDir, outDir, validateOnly: true })).rejects.toThrow(
+			/must start with the plugin's company, "azara\."/,
+		);
+	});
+
+	it("fails the bundle when a plugin with blocks doesn't declare its company", async () => {
+		pluginDir = await createFixture([vehicleSpec], null);
+		process.chdir(pluginDir);
+
+		await expect(bundlePlugin({ dir: pluginDir, outDir, validateOnly: true })).rejects.toThrow(
+			/company/,
+		);
+	});
+
 	it("fails the bundle when a block carries code", async () => {
 		pluginDir = await createFixture([{ ...vehicleSpec, component: "./VehicleSpec.tsx" }]);
 		process.chdir(pluginDir);
@@ -60,7 +78,10 @@ describe("bundlePlugin with admin.portableTextBlocks", () => {
 	});
 });
 
-async function createFixture(portableTextBlocks: unknown[]): Promise<string> {
+async function createFixture(
+	portableTextBlocks: unknown[],
+	company: string | null = "tresa",
+): Promise<string> {
 	const dir = await mkdtemp(join(tmpdir(), "emdash-blocks-plugin-"));
 	await mkdir(join(dir, "src"), { recursive: true });
 	await writeFile(
@@ -72,7 +93,7 @@ async function createFixture(portableTextBlocks: unknown[]): Promise<string> {
 			author: { name: "Test Author" },
 			security: { email: "security@example.com" },
 			capabilities: [],
-			admin: { portableTextBlocks },
+			admin: { ...(company ? { company } : {}), portableTextBlocks },
 		}),
 	);
 	await writeFile(

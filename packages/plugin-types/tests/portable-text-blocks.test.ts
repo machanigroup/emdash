@@ -42,7 +42,7 @@ function manifest(portableTextBlocks: unknown) {
 		storage: {},
 		hooks: [],
 		routes: [],
-		admin: { portableTextBlocks },
+		admin: { company: "tresa", portableTextBlocks },
 	};
 }
 
@@ -112,6 +112,29 @@ describe("pluginManifestSchema admin.portableTextBlocks", () => {
 		expect(result.success).toBe(true);
 		if (!result.success) return;
 		expect(result.data.admin.portableTextBlocks).toEqual([vehicleSpec]);
+	});
+
+	it("requires the plugin to declare its company", () => {
+		const { company: _, ...admin } = manifest([vehicleSpec]).admin;
+		const result = pluginManifestSchema.safeParse({ ...manifest([vehicleSpec]), admin });
+		expect(result.success).toBe(false);
+	});
+
+	it("rejects a block whose prefix isn't the plugin's company", () => {
+		const result = pluginManifestSchema.safeParse(
+			manifest([{ ...vehicleSpec, type: "azara.room_rates" }]),
+		);
+		expect(result.success).toBe(false);
+		if (result.success) return;
+		expect(result.error.issues[0]?.message).toContain('"tresa."');
+	});
+
+	it("rejects a malformed company", () => {
+		const base = manifest([vehicleSpec]);
+		expect(
+			pluginManifestSchema.safeParse({ ...base, admin: { ...base.admin, company: "Tresa Motors" } })
+				.success,
+		).toBe(false);
 	});
 
 	it("rejects a manifest with an invalid declaration", () => {
