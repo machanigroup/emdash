@@ -11,6 +11,7 @@ import node from "@astrojs/node";
 import react from "@astrojs/react";
 import { colorPlugin } from "@emdash-cms/plugin-color";
 import registryTestPlugin from "@emdash-cms/plugin-marketplace-test";
+import webhookNotifier from "@emdash-cms/plugin-webhook-notifier";
 import { defineConfig } from "astro/config";
 import emdash from "emdash/astro";
 import { sqlite } from "emdash/db";
@@ -111,7 +112,14 @@ export default defineConfig({
 			database: sqlite({ url: dbUrl }),
 			middleware: { outer: "./src/outer-middleware.ts" },
 			plugins: [colorPlugin()],
-			sandboxed: [editorExtensionsPlugin, { ...registryTestPlugin, hooks: e2eHooks }, deniedPlugin],
+			// The Webhooks plugin is a real plugin with a settings page and a dashboard widget,
+			// so the admin layout suite covers a real plugin's screens.
+			sandboxed: [
+				editorExtensionsPlugin,
+				{ ...registryTestPlugin, hooks: e2eHooks },
+				deniedPlugin,
+				webhookNotifier,
+			],
 			marketplace: marketplaceUrl,
 			registry: registryUrl,
 			sandboxRunner: "@emdash-cms/sandbox-workerd",

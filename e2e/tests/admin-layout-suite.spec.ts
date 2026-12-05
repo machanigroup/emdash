@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { appendFileSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -28,7 +28,8 @@ import { AdminPage, expect, test, type ServerInfo } from "../fixtures";
  * - LAYOUT_SUITE_ROUTES=/settings,/content/$collection: only these router paths,
  * - LAYOUT_SUITE_SCREENSHOTS=1: attach a screenshot of every screen to the report, as the
  *   reference for visual review (a failing screen always attaches one),
- * - LAYOUT_SUITE_DEBUG=1: print every screen's problems, passing or not.
+ * - LAYOUT_SUITE_DEBUG=1: print every screen's problems, passing or not; a file path instead of 1
+ *   appends them to that file.
  *
  * Phones run as touch devices (isMobile, hasTouch) and tablets with touch, so coarse-pointer
  * styles apply as they do on a device. Run the admin's CSS build first (pnpm build, or the admin
@@ -261,7 +262,7 @@ async function resolveParams(serverInfo: ServerInfo): Promise<Params> {
 	const [taxonomies, sections, orgs, manifest] = await Promise.all([
 		getJson(serverInfo, "/_emdash/api/taxonomies"),
 		getJson(serverInfo, "/_emdash/api/sections"),
-		getJson(serverInfo, "/_emdash/api/organizations"),
+		getJson(serverInfo, "/_emdash/api/multisite/orgs"),
 		getJson(serverInfo, "/_emdash/api/manifest"),
 	]);
 	const first = (value: any) => (Array.isArray(value) ? value[0] : undefined);
@@ -277,7 +278,7 @@ async function resolveParams(serverInfo: ServerInfo): Promise<Params> {
 		menu: SEED_MARK,
 		section: first(sections?.data?.items ?? sections?.data)?.slug,
 		contentType: "posts",
-		orgId: first(orgs?.data?.organizations ?? orgs?.data?.items ?? orgs?.data)?.id,
+		orgId: first(orgs?.data?.items ?? orgs?.data?.organizations ?? orgs?.data)?.id,
 		pluginId: withPage?.[0],
 		pluginPage: withPage?.[1]?.adminPages?.[0]?.path,
 		pluginSettingsId: withSettings?.[0] ?? withPage?.[0],
@@ -725,7 +726,13 @@ async function check(
 	if (SCREENSHOTS || Object.values(problems).some((list) => list.length > 0)) {
 		await attachScreenshot(page, testInfo, name);
 	}
-	if (process.env.LAYOUT_SUITE_DEBUG) console.log(name, JSON.stringify(problems));
+	const debug = process.env.LAYOUT_SUITE_DEBUG;
+	if (debug) {
+		const line = name + " " + JSON.stringify(problems) + "\n";
+		// A path collects every screen's problems in one file; the reporters only show the output of failing tests.
+		if (debug === "1") console.log(line);
+		else appendFileSync(debug, line);
+	}
 	const listOrDashboard = LIST_OR_DASHBOARD.test(path);
 	if (!listOrDashboard) problems.window = [];
 	expect(problems, "layout problems on " + name).toEqual({
