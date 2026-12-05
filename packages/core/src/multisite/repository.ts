@@ -1,5 +1,5 @@
 import { Role, toRoleLevel, type RoleLevel } from "@emdash-cms/auth";
-import type { ExpressionBuilder, Kysely } from "kysely";
+import { sql, type ExpressionBuilder, type Kysely } from "kysely";
 import { ulid } from "ulidx";
 
 import { MultiSiteError } from "./errors.js";
@@ -447,7 +447,14 @@ export interface OrganizationSummary extends Organization {
 export async function listOrganizations(
 	db: Kysely<ControlPlaneDatabase>,
 	viewerId: string,
-	options: { all: boolean },
+	options: {
+		all: boolean;
+		/** Organizations after this one in slug order. */
+		after?: { slug: string; id: string };
+		limit?: number;
+		/** Matches the name or slug, ignoring case. */
+		search?: string;
+	},
 ): Promise<OrganizationSummary[]> {
 	let query = db
 		.selectFrom("_emdash_orgs as o")
@@ -470,8 +477,29 @@ export async function listOrganizations(
 				.select(eb.fn.countAll<number>().as("n"))
 				.as("member_count"),
 		])
-		.orderBy("o.slug");
+		.orderBy("o.slug")
+		.orderBy("o.id");
 	if (!options.all) query = query.where("me.user_id", "is not", null);
+	const search = options.search?.trim().toLowerCase();
+	if (search) {
+		const pattern = `%${search.replace(/[\\%_]/g, (char) => `\\${char}`)}%`;
+		query = query.where((eb) =>
+			eb.or([
+				eb(eb.fn("lower", ["o.name"]), "like", sql<string>`${pattern} ESCAPE '\\'`),
+				eb(eb.fn("lower", ["o.slug"]), "like", sql<string>`${pattern} ESCAPE '\\'`),
+			]),
+		);
+	}
+	const after = options.after;
+	if (after) {
+		query = query.where((eb) =>
+			eb.or([
+				eb("o.slug", ">", after.slug),
+				eb.and([eb("o.slug", "=", after.slug), eb("o.id", ">", after.id)]),
+			]),
+		);
+	}
+	if (options.limit !== undefined) query = query.limit(options.limit);
 	const rows = await query.execute();
 	return rows.map((row) => ({
 		id: row.id,

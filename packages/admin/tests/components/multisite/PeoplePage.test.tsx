@@ -64,27 +64,32 @@ export const PEOPLE: PersonSummary[] = [
 
 beforeEach(() => {
 	vi.clearAllMocks();
+	window.history.replaceState(null, "", "/");
 	api.fetchPeople.mockResolvedValue({ items: PEOPLE, canManageSessions: true });
 	api.endPersonSessions.mockResolvedValue({ revoked: 1 });
 });
 
 describe("PeoplePage", () => {
-	it("lists each person's organizations, roles, and last sign-in", async () => {
+	it("shows one line per person and their organizations and roles in a side panel", async () => {
 		const screen = await render(
 			<Toasty>
 				<PeoplePage />
 			</Toasty>,
 		);
-		await expect.element(screen.getByText("Ravi Kumar")).toBeInTheDocument();
-		const azara = screen.getByRole("listitem").filter({ hasText: "Azara" });
-		await expect.element(azara.getByText("Azara", { exact: true })).toBeInTheDocument();
-		await expect.element(azara.getByText("Editor", { exact: true })).toBeInTheDocument();
-		await expect.element(screen.getByText("Beach House: Author")).toBeInTheDocument();
-		await expect.element(screen.getByText("Never signed in")).toBeInTheDocument();
-		await expect.element(screen.getByText("Deployment Admin")).toBeInTheDocument();
+		const ravi = screen.getByRole("row", { name: /Ravi Kumar/ });
+		await expect.element(ravi).toHaveTextContent("Azara (Editor), Svasa Homes (Author)");
+		await expect
+			.element(screen.getByRole("row", { name: /new\.editor/ }))
+			.toHaveTextContent("Never");
+		await expect.element(screen.getByText("Deployment Admin").first()).toBeVisible();
+
+		await screen.getByRole("button", { name: "Show Ravi Kumar" }).click();
+		const panel = screen.getByRole("dialog", { name: "Ravi Kumar" });
+		await expect.element(panel.getByText("Beach House: Author")).toBeVisible();
+		expect(new URLSearchParams(window.location.search).get("person")).toBe("u-ravi");
 	});
 
-	it("searches, and signs a person out everywhere after confirming", async () => {
+	it("keeps the search in the address and asks for 50 people a page", async () => {
 		const screen = await render(
 			<Toasty>
 				<PeoplePage />
@@ -93,11 +98,48 @@ describe("PeoplePage", () => {
 		await userEvent.fill(screen.getByLabelText("Search people"), "ravi");
 		await screen.getByRole("button", { name: "Search" }).click();
 		await vi.waitFor(() =>
-			expect(api.fetchPeople).toHaveBeenLastCalledWith({ cursor: undefined, search: "ravi" }),
+			expect(api.fetchPeople).toHaveBeenLastCalledWith({
+				cursor: undefined,
+				limit: 50,
+				search: "ravi",
+			}),
 		);
+		expect(new URLSearchParams(window.location.search).get("q")).toBe("ravi");
+	});
 
-		await screen.getByRole("button", { name: "Sign out everywhere" }).nth(1).click();
-		await screen.getByRole("dialog").getByRole("button", { name: "Sign out everywhere" }).click();
+	it("pages with the server's cursor, and back again", async () => {
+		api.fetchPeople.mockImplementation(async ({ cursor }: { cursor?: string }) =>
+			cursor
+				? { items: [PEOPLE[2]], canManageSessions: true }
+				: { items: PEOPLE.slice(0, 2), nextCursor: "c2", canManageSessions: true },
+		);
+		const screen = await render(
+			<Toasty>
+				<PeoplePage />
+			</Toasty>,
+		);
+		await expect.element(screen.getByText("1–2")).toBeVisible();
+		await screen.getByRole("button", { name: "Next page" }).click();
+		await expect.element(screen.getByText("51–51")).toBeVisible();
+		expect(new URLSearchParams(window.location.search).get("cursor")).toBe("c2");
+		await screen.getByRole("button", { name: "Previous page" }).click();
+		await expect.element(screen.getByText("1–2")).toBeVisible();
+		expect(window.location.search).toBe("");
+	});
+
+	it("signs a person out everywhere from their panel after confirming", async () => {
+		const screen = await render(
+			<Toasty>
+				<PeoplePage />
+			</Toasty>,
+		);
+		await screen.getByRole("button", { name: "Show Ravi Kumar" }).click();
+		await screen
+			.getByRole("dialog", { name: "Ravi Kumar" })
+			.getByRole("button", { name: "Sign out everywhere" })
+			.click();
+		const confirm = screen.getByRole("dialog").filter({ hasText: "Sign out everywhere?" });
+		await confirm.getByRole("button", { name: "Sign out everywhere" }).click();
 		await vi.waitFor(() => expect(api.endPersonSessions).toHaveBeenCalledWith("u-ravi"));
 	});
 
@@ -108,7 +150,8 @@ describe("PeoplePage", () => {
 				<PeoplePage />
 			</Toasty>,
 		);
-		await expect.element(screen.getByText("Ravi Kumar")).toBeInTheDocument();
+		await screen.getByRole("button", { name: "Show Ravi Kumar" }).click();
+		await expect.element(screen.getByRole("dialog", { name: "Ravi Kumar" })).toBeVisible();
 		expect(screen.getByRole("button", { name: "Sign out everywhere" }).elements()).toHaveLength(0);
 	});
 });

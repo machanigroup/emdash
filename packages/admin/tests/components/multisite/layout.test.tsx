@@ -142,6 +142,23 @@ beforeEach(() => {
 	api.fetchPeople.mockResolvedValue({ items: [person], canManageSessions: true });
 });
 
+/** Waits for a visible element with this text: the table and the phone cards both hold each row. */
+async function expectVisibleText(
+	screen: {
+		getByText: (text: string, options?: { exact?: boolean }) => { elements: () => Element[] };
+	},
+	text: string,
+) {
+	await vi.waitFor(() =>
+		expect(
+			screen
+				.getByText(text, { exact: true })
+				.elements()
+				.some((element) => element.checkVisibility()),
+		).toBe(true),
+	);
+}
+
 const cases = MAIN_COLUMN_WIDTHS.flatMap((width) =>
 	(["ltr", "rtl"] as const).map((dir) => [width, dir] as const),
 );
@@ -158,13 +175,21 @@ async function renderInColumn(width: number, dir: "ltr" | "rtl", ui: React.React
 }
 
 describe("multi-site screens fit the admin's main column", () => {
-	it.each(cases)("Organization page at %ipx (%s)", async (width, dir) => {
+	it.each(cases)("Organization page tabs at %ipx (%s)", async (width, dir) => {
+		window.history.replaceState(null, "", "/");
 		const { screen, column } = await renderInColumn(width, dir, <OrganizationPage orgId="org-1" />);
+		await expectVisibleText(screen, longSite);
+		expect(layoutOverflow(column)).toEqual(FITS);
+		await screen.getByRole("tab", { name: /Members/ }).click();
+		await expectVisibleText(screen, longEmail);
+		expect(layoutOverflow(column)).toEqual(FITS);
+		await screen.getByRole("tab", { name: /Invitations/ }).click();
 		await expect.element(screen.getByRole("button", { name: "Resend invitation" })).toBeVisible();
 		expect(layoutOverflow(column)).toEqual(FITS);
 	});
 
 	it.each(cases)("Edit site dialog at %ipx (%s)", async (width, dir) => {
+		window.history.replaceState(null, "", "/");
 		const { screen } = await renderInColumn(width, dir, <OrganizationPage orgId="org-1" />);
 		await screen.getByRole("button", { name: `Edit ${longSite}` }).click();
 		const dialog = screen.getByRole("dialog");
@@ -175,7 +200,7 @@ describe("multi-site screens fit the admin's main column", () => {
 
 	it.each(cases)("People at %ipx (%s)", async (width, dir) => {
 		const { screen, column } = await renderInColumn(width, dir, <PeoplePage />);
-		await expect.element(screen.getByText(longEmail)).toBeVisible();
+		await expectVisibleText(screen, longEmail);
 		expect(layoutOverflow(column)).toEqual(FITS);
 	});
 
@@ -183,9 +208,13 @@ describe("multi-site screens fit the admin's main column", () => {
 		const { screen, column } = await renderInColumn(
 			width,
 			dir,
-			<SiteHealthTable items={[health]} />,
+			<SiteHealthTable
+				items={Array.from({ length: 50 }, (_, index) => ({ ...health, siteId: `s${index}` }))}
+				onOpen={() => {}}
+				pagination={{ pageSize: 50, onPageSizeChange: () => {}, onNext: () => {} }}
+			/>,
 		);
-		await expect.element(screen.getByText(longSite)).toBeVisible();
+		await expectVisibleText(screen, longSite);
 		expect(layoutOverflow(column)).toEqual(FITS);
 	});
 
@@ -193,9 +222,13 @@ describe("multi-site screens fit the admin's main column", () => {
 		const { screen, column } = await renderInColumn(
 			width,
 			dir,
-			<AuditHistoryTable items={[auditEntry]} onRollBack={() => {}} />,
+			<AuditHistoryTable
+				items={Array.from({ length: 50 }, (_, index) => ({ ...auditEntry, key: `a${index}` }))}
+				onOpen={() => {}}
+				pagination={{ pageSize: 50, onPageSizeChange: () => {}, onNext: () => {} }}
+			/>,
 		);
-		await expect.element(screen.getByText(auditEntry.title!)).toBeVisible();
+		await expectVisibleText(screen, auditEntry.title!);
 		expect(layoutOverflow(column)).toEqual(FITS);
 	});
 });

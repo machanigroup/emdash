@@ -66,6 +66,7 @@ const unreachable: SiteHealth = {
 
 beforeEach(() => {
 	vi.clearAllMocks();
+	window.history.replaceState(null, "", "/");
 	api.fetchSiteHealth.mockResolvedValue({
 		items: [healthy, failing, unreachable],
 		checkedAt: new Date().toISOString(),
@@ -77,27 +78,68 @@ describe("SiteHealthPage", () => {
 		const screen = await render(<SiteHealthPage />);
 		await expect.element(screen.getByText("2 sites need attention")).toBeVisible();
 		await expect.element(screen.getByText("Svasa Life, Azara Beach")).toBeVisible();
-		const rows = screen.getByRole("row");
-		expect(rows.elements()).toHaveLength(4);
+		expect(screen.getByRole("row").elements()).toHaveLength(4);
 	});
 
-	// Each check also sits, hidden at this width, under the site's name for narrow tables, so the
-	// visible one is the last match.
-	it("flags a failed webhook, missing backups, unregistered files and a missed schedule", async () => {
+	it("names three sites that need attention and counts the rest", async () => {
+		api.fetchSiteHealth.mockResolvedValue({
+			items: ["A", "B", "C", "D", "E"].map((name, index) => ({
+				...failing,
+				siteId: `s${index}`,
+				siteName: name,
+			})),
+			checkedAt: new Date().toISOString(),
+		});
+		const screen = await render(<SiteHealthPage />);
+		await expect.element(screen.getByText("A, B, C and 2 more")).toBeVisible();
+	});
+
+	it("counts a site's problems and shows the most recent ones on its line", async () => {
 		const screen = await render(<SiteHealthPage />);
 		const row = screen.getByRole("row", { name: /Svasa Life/ });
-		await expect.element(row.getByText("Webhook failed (HTTP 502)").last()).toBeVisible();
-		await expect.element(row.getByText("No backups").last()).toBeVisible();
-		await expect.element(row.getByText("3 unregistered files").last()).toBeVisible();
-		await expect.element(row.getByText("1 not published on time").last()).toBeVisible();
+		await expect.element(row.getByText("4 problems")).toBeVisible();
+		await expect.element(row.getByText("Webhook failed")).toBeVisible();
+		await expect.element(row.getByText("No backups")).toBeVisible();
+		await expect
+			.element(screen.getByRole("row", { name: /Machani Group/ }).getByText("Healthy"))
+			.toBeVisible();
+	});
+
+	it("opens every check of a site in a side panel", async () => {
+		const screen = await render(<SiteHealthPage />);
+		await screen.getByRole("button", { name: "Show checks for Svasa Life" }).click();
+		const panel = screen.getByRole("dialog", { name: "Svasa Life" });
+		await expect.element(panel.getByText("Webhook failed (HTTP 502)")).toBeVisible();
+		await expect.element(panel.getByText("3 unregistered files")).toBeVisible();
+		await expect.element(panel.getByText("1 not published on time")).toBeVisible();
+		expect(new URLSearchParams(window.location.search).get("site")).toBe("s2");
+		await panel.getByRole("button", { name: "Close" }).click();
+		await expect.element(panel).not.toBeInTheDocument();
 	});
 
 	it("reports a site whose database can't be reached", async () => {
 		const screen = await render(<SiteHealthPage />);
-		const row = screen.getByRole("row", { name: /Azara Beach/ });
-		await expect.element(row.getByText("Unreachable").last()).toBeVisible();
-		const healthyRow = screen.getByRole("row", { name: /Machani Group/ });
-		await expect.element(healthyRow.getByText("Reachable").last()).toBeVisible();
-		await expect.element(healthyRow.getByText("Webhook delivered").last()).toBeVisible();
+		await expect
+			.element(screen.getByRole("row", { name: /Azara Beach/ }).getByText("Unreachable"))
+			.toBeVisible();
+		await expect
+			.element(screen.getByRole("row", { name: /Machani Group/ }).getByText("Healthy"))
+			.toBeVisible();
+	});
+
+	it("shows 50 sites a page", async () => {
+		api.fetchSiteHealth.mockResolvedValue({
+			items: Array.from({ length: 60 }, (_, index) => ({
+				...healthy,
+				siteId: `s${index}`,
+				siteName: `Site ${index + 1}`,
+			})),
+			checkedAt: new Date().toISOString(),
+		});
+		const screen = await render(<SiteHealthPage />);
+		await expect.element(screen.getByText("1–50 of 60")).toBeVisible();
+		await screen.getByRole("button", { name: "Next page" }).click();
+		await expect.element(screen.getByText("51–60 of 60")).toBeVisible();
+		expect(new URLSearchParams(window.location.search).get("page")).toBe("2");
 	});
 });

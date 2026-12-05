@@ -172,6 +172,24 @@ export async function fetchOrganizations(): Promise<{
 	return parseApiResponse(response, i18n._(msg`Failed to load organizations`));
 }
 
+/** One page of organizations in slug order, for the Organizations list. */
+export async function fetchOrganizationsPage(input: {
+	cursor?: string;
+	limit?: number;
+	search?: string;
+}): Promise<{
+	items: OrganizationSummary[];
+	nextCursor?: string;
+	canCreate: boolean;
+	canMonitor?: boolean;
+}> {
+	const params = new URLSearchParams({ limit: String(input.limit ?? 50) });
+	if (input.cursor) params.set("cursor", input.cursor);
+	if (input.search) params.set("search", input.search);
+	const response = await apiFetch(`${BASE}/orgs?${params}`);
+	return parseApiResponse(response, i18n._(msg`Failed to load organizations`));
+}
+
 export async function createOrganization(input: {
 	slug: string;
 	name: string;
@@ -423,10 +441,11 @@ export interface PeoplePage {
 }
 
 export async function fetchPeople(
-	input: { cursor?: string; search?: string } = {},
+	input: { cursor?: string; limit?: number; search?: string } = {},
 ): Promise<PeoplePage> {
 	const params = new URLSearchParams();
 	if (input.cursor) params.set("cursor", input.cursor);
+	if (input.limit) params.set("limit", String(input.limit));
 	if (input.search) params.set("search", input.search);
 	const query = params.size > 0 ? `?${params}` : "";
 	const response = await apiFetch(`${BASE}/people${query}`);

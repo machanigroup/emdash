@@ -354,23 +354,55 @@ export async function handleListMySites(
 	}
 }
 
+const ORGS_DEFAULT_LIMIT = 50;
+const ORGS_MAX_LIMIT = 100;
+
+/**
+ * The organizations the user can see, in slug order. With a cursor, limit or search, one page
+ * of them and the cursor of the next; without, all of them.
+ */
 export async function handleListOrgs(
 	ctx: MultiSiteHandlerContext,
 	actor: MultiSiteActor,
-): Promise<ApiResult<{ items: OrganizationSummary[]; canCreate: boolean; canMonitor: boolean }>> {
+	page: { cursor?: string; limit?: number; search?: string } = {},
+): Promise<
+	ApiResult<{
+		items: OrganizationSummary[];
+		nextCursor?: string;
+		canCreate: boolean;
+		canMonitor: boolean;
+	}>
+> {
 	try {
-		const items = await listOrganizations(ctx.controlPlane, actor.id, {
+		const paged =
+			page.cursor !== undefined || page.limit !== undefined || page.search !== undefined;
+		const limit = Math.min(Math.max(1, page.limit ?? ORGS_DEFAULT_LIMIT), ORGS_MAX_LIMIT);
+		const after = page.cursor ? decodeCursor(page.cursor) : null;
+		const rows = await listOrganizations(ctx.controlPlane, actor.id, {
 			all: isDeploymentAdmin(actor),
+			...(paged
+				? {
+						after: after ? { slug: after.orderValue, id: after.id } : undefined,
+						limit: limit + 1,
+						search: page.search,
+					}
+				: {}),
 		});
+		const items = paged ? rows.slice(0, limit) : rows;
+		const last = items.at(-1);
 		return {
 			success: true,
 			data: {
 				items,
+				...(paged && rows.length > limit && last
+					? { nextCursor: encodeCursor(last.slug, last.id) }
+					: {}),
 				canCreate: hasPermission(actor, "orgs:create"),
 				canMonitor: hasPermission(actor, "sites:manage"),
 			},
 		};
 	} catch (error) {
+		if (error instanceof InvalidCursorError) return fail("INVALID_CURSOR", "Invalid cursor", 400);
 		return fromError(error, "Failed to list organizations");
 	}
 }

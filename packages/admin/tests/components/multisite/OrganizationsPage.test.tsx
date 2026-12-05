@@ -9,7 +9,7 @@ import { OrganizationsPage } from "../../../src/components/multisite/Organizatio
 import { render } from "../../utils/render";
 
 const api = vi.hoisted(() => ({
-	fetchOrganizations: vi.fn(),
+	fetchOrganizationsPage: vi.fn(),
 	createOrganization: vi.fn(),
 }));
 const navigate = vi.hoisted(() => vi.fn());
@@ -44,7 +44,8 @@ async function renderPage() {
 
 beforeEach(() => {
 	vi.clearAllMocks();
-	api.fetchOrganizations.mockResolvedValue({
+	window.history.replaceState(null, "", "/");
+	api.fetchOrganizationsPage.mockResolvedValue({
 		canCreate: true,
 		items: [{ id: "org-1", slug: "acme", name: "Acme", role: 50, siteCount: 2, memberCount: 3 }],
 	});
@@ -52,12 +53,39 @@ beforeEach(() => {
 });
 
 describe("OrganizationsPage", () => {
-	it("lists organizations with their size and the user's role", async () => {
+	it("lists organizations on one line each and opens one from its row", async () => {
 		const screen = await renderPage();
-		await expect.element(screen.getByText("Acme")).toBeInTheDocument();
-		await expect.element(screen.getByText("2 sites")).toBeInTheDocument();
-		await expect.element(screen.getByText("3 members")).toBeInTheDocument();
-		await expect.element(screen.getByText("Admin")).toBeInTheDocument();
+		const row = screen.getByRole("row", { name: /Acme/ });
+		await expect.element(row).toHaveTextContent("acme");
+		await expect.element(row).toHaveTextContent("Admin");
+		await expect.element(row.getByRole("cell", { name: "2", exact: true })).toBeVisible();
+		await expect.element(row.getByRole("cell", { name: "3", exact: true })).toBeVisible();
+		await screen.getByRole("button", { name: "Open Acme" }).click();
+		expect(navigate).toHaveBeenCalledWith({
+			to: "/organizations/$orgId",
+			params: { orgId: "org-1" },
+		});
+	});
+
+	it("asks the server for one page, and keeps search in the address", async () => {
+		const screen = await renderPage();
+		await vi.waitFor(() =>
+			expect(api.fetchOrganizationsPage).toHaveBeenCalledWith({
+				cursor: undefined,
+				limit: 50,
+				search: undefined,
+			}),
+		);
+		await userEvent.fill(screen.getByLabelText("Search organizations"), "ac");
+		await screen.getByRole("button", { name: "Search" }).click();
+		await vi.waitFor(() =>
+			expect(api.fetchOrganizationsPage).toHaveBeenLastCalledWith({
+				cursor: undefined,
+				limit: 50,
+				search: "ac",
+			}),
+		);
+		expect(new URLSearchParams(window.location.search).get("q")).toBe("ac");
 	});
 
 	it("creates an organization with a slug suggested from its name", async () => {
@@ -82,7 +110,7 @@ describe("OrganizationsPage", () => {
 	});
 
 	it("hides creation from people who aren't deployment Admins", async () => {
-		api.fetchOrganizations.mockResolvedValue({ canCreate: false, items: [] });
+		api.fetchOrganizationsPage.mockResolvedValue({ canCreate: false, items: [] });
 		const screen = await renderPage();
 		await expect
 			.element(
