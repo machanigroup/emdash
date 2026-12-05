@@ -128,10 +128,14 @@ const RTL_TITLE = "دليل شامل لإعادة تصميم صفحات الشر
 async function seedLongLists(page: Page) {
 	await page.route("**/_emdash/api/dashboard**", async (route) => {
 		if (route.request().method() !== "GET") return route.fallback();
-		const response = await route.fetch();
+		// A request the page drops (it navigated, or the test ended) has nothing left to seed.
+		const response = await route.fetch().catch(() => null);
+		if (!response) return route.abort().catch(() => {});
 		if (!(response.headers()["content-type"] ?? "").includes("application/json")) {
-			return route.fulfill({ response });
+			return route.fulfill({ response }).catch(() => {});
 		}
+		const json = await response.json().catch(() => undefined);
+		if (json === undefined) return route.fulfill({ response }).catch(() => {});
 		const grow = (value: unknown): unknown => {
 			if (Array.isArray(value)) {
 				const rows = value.map(grow);
@@ -153,13 +157,18 @@ async function seedLongLists(page: Page) {
 			}
 			return value;
 		};
-		await route.fulfill({ response, json: grow(await response.json()) });
+		await route.fulfill({ response, json: grow(json) }).catch(() => {});
 	});
 }
 
 test.describe("the admin fits the screen", () => {
 	test.beforeEach(async ({ admin }) => {
 		await admin.devBypassAuth();
+	});
+
+	// Dashboard requests still in flight when a test ends must not fail the next test.
+	test.afterEach(async ({ page }) => {
+		await page.unrouteAll({ behavior: "ignoreErrors" });
 	});
 
 	for (const screen of SCREENS) {

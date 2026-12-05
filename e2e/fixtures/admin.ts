@@ -4,7 +4,7 @@
  * Provides a clean API for interacting with the EmDash admin UI.
  */
 
-import { type Page, expect } from "@playwright/test";
+import { type Locator, type Page, expect } from "@playwright/test";
 
 // Regex patterns
 const ADMIN_URL_PATTERN = /\/_emdash\/admin/;
@@ -191,6 +191,26 @@ export class AdminPage {
 	async goToDashboard(): Promise<void> {
 		await this.goto("/");
 		await this.waitForShell();
+	}
+
+	/**
+	 * Opens the dashboard page (Main or More) that holds `card`. Cards that don't fit the screen at
+	 * their minimum height move to a More tab, so a card can't be assumed to be on the first page.
+	 * Pages change while the dashboard's queries load, so this retries until the card shows.
+	 */
+	async showDashboardCard(card: Locator, timeout = 15_000): Promise<void> {
+		const target = card.first();
+		const tabs = this.page.getByTestId("dashboard-pages").getByRole("tab");
+		await expect(this.page.getByTestId("dashboard-grid")).toBeVisible();
+		await expect(async () => {
+			if (await target.isVisible()) return;
+			const count = await tabs.count();
+			for (let index = 0; index < count; index++) {
+				await tabs.nth(index).click();
+				if (await target.isVisible()) return;
+			}
+			throw new Error("The card isn't on any dashboard page yet");
+		}).toPass({ timeout });
 	}
 
 	/**
