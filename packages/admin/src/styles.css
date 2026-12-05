@@ -1055,6 +1055,17 @@ div:has(> [role="listbox"] > .emdash-block-option)[data-open] {
 		content: "";
 	}
 
+	/* On phones the bar's gaps widen to 8px, so its 32px buttons get 40px targets. */
+	@media (width < 48rem) {
+		:is([data-emdash-editor-bar], [data-emdash-editor-actions]) {
+			column-gap: 0.5rem;
+		}
+
+		[data-emdash-editor-bar] :is(button, a):not([aria-hidden="true"])::after {
+			inset-inline: -0.25rem;
+		}
+	}
+
 	/* That clipping also trimmed the primary button's shading, which sits 1px low. */
 	[data-emdash-editor-bar] button > span[aria-hidden="true"]:first-child {
 		clip-path: inset(0 0 1px);
@@ -2104,6 +2115,7 @@ div:has(> [role="listbox"] > .emdash-block-option)[data-open] {
 			[role="checkbox"],
 			[role="switch"],
 			[data-emdash-editor-bar] *,
+			[data-field-comments],
 			.ProseMirror *,
 			.cm-editor *
 		) {
@@ -2116,6 +2128,11 @@ div:has(> [role="listbox"] > .emdash-block-option)[data-open] {
 			position: relative;
 		}
 
+		/*
+		 * A field's comment button sits over the end of its label row; it keeps its size so it
+		 * doesn't cover the field, and its target grows outward to 40px the same way.
+		 */
+		[data-field-comments]::before,
 		:is([role="checkbox"], [role="switch"]):not([aria-hidden="true"])::before {
 			position: absolute;
 			inset: 50% auto auto 50%;
