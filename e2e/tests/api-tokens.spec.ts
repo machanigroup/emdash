@@ -218,4 +218,36 @@ test.describe("API Tokens", () => {
 			page.getByRole("button", { name: `Revoke token ${tokenName}`, exact: true }),
 		).toBeVisible();
 	});
+	test("the IT dashboard preset creates a 30-day token limited to multi-site scopes", async ({
+		admin,
+		page,
+	}) => {
+		await admin.goto("/settings/api-tokens");
+		await admin.waitForShell();
+		await admin.waitForLoading();
+
+		await page.getByRole("button", { name: "Create Token" }).click();
+		await page.getByRole("button", { name: "IT dashboard (mgneb desktop)" }).click();
+		await expect(page.getByLabel("Token Name")).toHaveValue("mgneb desktop");
+		await expect(page.getByRole("checkbox", { name: "Multi-site: people" })).toBeChecked();
+		await expect(page.getByRole("checkbox", { name: "Audit history" })).toBeChecked();
+		await expect(page.getByRole("checkbox", { name: "Content Read" })).not.toBeChecked();
+		await page.getByRole("button", { name: "Create Token" }).last().click();
+
+		await expect(page.getByText("Token created: mgneb desktop")).toBeVisible({ timeout: 10000 });
+		await page.getByLabel("Show token").click();
+		const token = (await page
+			.locator("code")
+			.filter({ hasText: TOKEN_PREFIX_PATTERN })
+			.first()
+			.textContent())!;
+
+		const content = await page.request.get("/_emdash/api/content/posts", {
+			headers: { Authorization: `Bearer ${token.trim()}` },
+		});
+		expect(content.status()).toBe(403);
+		expect(((await content.json()) as { error: { code: string } }).error.code).toBe(
+			"INSUFFICIENT_SCOPE",
+		);
+	});
 });

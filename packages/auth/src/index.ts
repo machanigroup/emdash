@@ -65,6 +65,10 @@ export {
 	// Scopes
 	VALID_SCOPES,
 	TRANSFER_SCOPES,
+	DEPLOYMENT_SCOPES,
+	DEPLOYMENT_TOKEN_MAX_DAYS,
+	isDeploymentScope,
+	type DeploymentScope,
 	validateScopes,
 	isValidScope,
 	isTransferScope,

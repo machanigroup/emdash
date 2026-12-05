@@ -108,6 +108,7 @@ describeEachDialect("invitation emails", (dialect) => {
 				} as never,
 				user: actor,
 			},
+			"multisite:people",
 			new Request("https://admin.example.com/_emdash/api/multisite/orgs/x/members", {
 				method: "POST",
 			}),

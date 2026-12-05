@@ -25,7 +25,7 @@ import { crossSiteAuditQuery } from "#api/schemas.js";
 const CSV_MAX_ROWS = 10_000;
 
 export const GET: APIRoute = async ({ url, locals }) => {
-	const request = multiSiteRequest(locals);
+	const request = multiSiteRequest(locals, "audit:read");
 	if (request instanceof Response) return request;
 	const query = parseQuery(url, crossSiteAuditQuery);
 	if (isParseError(query)) return query;

@@ -7,7 +7,7 @@ import type { Storage } from "../storage/types.js";
 import { apiError } from "./error.js";
 import type { GroupLibraryDeps } from "./handlers/group-media.js";
 import type { MultiSiteActor } from "./handlers/multisite.js";
-import { multiSiteRequest } from "./multisite-route.js";
+import { multiSiteRequest, type MultiSiteRouteScope } from "./multisite-route.js";
 import { DEFAULT_MAX_UPLOAD_SIZE } from "./schemas/media.js";
 
 type CreateStorage = ((config: Record<string, unknown>) => Storage) | null | undefined;
@@ -45,10 +45,11 @@ export function openGroupLibraryStorage(
 
 export function groupLibraryRequest(
 	locals: Parameters<typeof multiSiteRequest>[0],
+	scope: MultiSiteRouteScope,
 	request: Request,
 	createStorage: CreateStorage,
 ): { deps: GroupLibraryDeps; actor: MultiSiteActor } | Response {
-	const multiSite = multiSiteRequest(locals, request);
+	const multiSite = multiSiteRequest(locals, scope, request);
 	if (multiSite instanceof Response) return multiSite;
 	const config = locals.emdashMultiSite!.config;
 	return {

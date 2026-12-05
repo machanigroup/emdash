@@ -117,6 +117,7 @@ import * as m106 from "./106_notifications.js";
 import * as m107 from "./107_tasks.js";
 import * as m108 from "./108_content_releases.js";
 import * as m109 from "./109_image_crop_presets.js";
+import * as m110 from "./110_audit_actor_token.js";
 import { CONTENT_SIZED_MIGRATIONS } from "./content-sized.js";
 
 const MIGRATIONS: Readonly<Record<string, Migration>> = Object.freeze({
@@ -228,6 +229,7 @@ const MIGRATIONS: Readonly<Record<string, Migration>> = Object.freeze({
 	"107_tasks": m107,
 	"108_content_releases": m108,
 	"109_image_crop_presets": m109,
+	"110_audit_actor_token": m110,
 });
 
 /** Ordered names from the statically registered migration set. */

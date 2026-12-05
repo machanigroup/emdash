@@ -16,7 +16,7 @@ import { handleResendInvite } from "#api/handlers/multisite.js";
 import { multiSiteRequest } from "#api/multisite-route.js";
 
 export const POST: APIRoute = async ({ params, locals, request }) => {
-	const multiSite = multiSiteRequest(locals, request, { createStorage });
+	const multiSite = multiSiteRequest(locals, "multisite:people", request, { createStorage });
 	if (multiSite instanceof Response) return multiSite;
 	if (!params.orgId || !params.email)
 		return apiError("MISSING_PARAM", "Missing organization or email", 400);

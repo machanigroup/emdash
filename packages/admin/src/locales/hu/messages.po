@@ -1628,6 +1628,10 @@ msgstr ""
 msgid "{unregisteredFiles, plural, one {At least # unregistered file} other {At least # unregistered files}}"
 msgstr ""
 
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:68
+msgid "{value} days"
+msgstr ""
+
 #: packages/admin/src/components/revisions/RevisionList.tsx:241
 msgid "{when}, {author}"
 msgstr "{when}, {author}"
@@ -1824,7 +1828,7 @@ msgstr "<0>Húzás</0>: áthelyezés"
 msgid "1 post updated"
 msgstr "1 bejegyzés frissítve"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:37
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:41
 msgid "1 year"
 msgstr "1 év"
 
@@ -1860,7 +1864,7 @@ msgstr "3. Görgess le az \"Alkalmazás jelszavak\" (Application Passwords) szak
 msgid "3. Select \"All content\""
 msgstr "3. Válaszd az \"Összes tartalom\" (All content) lehetőséget"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:35
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:39
 msgid "30 days"
 msgstr "30 nap"
 
@@ -1912,11 +1916,11 @@ msgstr "5. Másold ki a generált jelszót"
 msgid "5. Upload the file here"
 msgstr "5. Töltsd fel itt a fájlt"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:34
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:38
 msgid "7 days"
 msgstr "7 nap"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:36
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:40
 msgid "90 days"
 msgstr "90 nap"
 
@@ -2557,6 +2561,10 @@ msgstr "SEO metaadatmezők hozzáadása (cím, leírás, kép), és felvétel az
 msgid "Add site"
 msgstr ""
 
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:132
+msgid "Add sites and organizations, and change a site's name, hostnames, logo and status."
+msgstr ""
+
 #: packages/admin/src/components/FieldEditor.tsx:1623
 msgid "Add Sub-Field"
 msgstr "Almező hozzáadása"
@@ -2721,7 +2729,7 @@ msgstr ""
 msgid "admin"
 msgstr "adminisztrátor"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:117
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:166
 #: packages/admin/src/components/users/roleDefinitions.ts:42
 msgid "Admin"
 msgstr "Admin"
@@ -3052,9 +3060,9 @@ msgstr ""
 #: packages/admin/src/components/review/ReviewQueue.tsx:47
 #: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:161
 #: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:191
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:232
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:233
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:497
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:283
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:284
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:574
 #: packages/admin/src/components/settings/BackupSettings.tsx:105
 #: packages/admin/src/components/settings/BackupSettings.tsx:125
 #: packages/admin/src/components/settings/BackupSettings.tsx:168
@@ -3068,6 +3076,7 @@ msgstr ""
 #: packages/admin/src/components/settings/GeneralSettings.tsx:227
 #: packages/admin/src/components/settings/GeneralSettings.tsx:333
 #: packages/admin/src/components/settings/GeneralSettings.tsx:334
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:180
 #: packages/admin/src/components/settings/RestoreBackupSection.tsx:193
 #: packages/admin/src/components/settings/ReviewSettings.tsx:77
 #: packages/admin/src/components/settings/ReviewSettings.tsx:106
@@ -3225,8 +3234,8 @@ msgstr "A visszaállítás közben a módosított mezőkbe írt szöveg elvész.
 
 #: packages/admin/src/components/Settings.tsx:149
 #: packages/admin/src/components/Settings.tsx:153
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:210
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:351
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:261
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:403
 #: packages/admin/src/router.tsx:3495
 msgid "API Tokens"
 msgstr "API tokenek"
@@ -3471,6 +3480,7 @@ msgstr "Hang"
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:276
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:536
 #: packages/admin/src/components/multisite/OrganizationsPage.tsx:172
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:161
 #: packages/admin/src/router.tsx:3829
 msgid "Audit history"
 msgstr ""
@@ -4030,8 +4040,9 @@ msgstr "Az EmDash nem érhető el"
 #: packages/admin/src/components/Sections.tsx:300
 #: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:277
 #: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:420
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:249
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:300
 #: packages/admin/src/components/settings/ChangeDomainDialog.tsx:216
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:88
 #: packages/admin/src/components/settings/SecuritySettings.tsx:178
 #: packages/admin/src/components/tasks/TaskDialog.tsx:135
 #: packages/admin/src/components/TaxonomyManager.tsx:524
@@ -4163,6 +4174,10 @@ msgstr "Módosítás"
 msgid "Change <0>{0}</0> from <1>{1}</1> to <2>{2}</2>? They will lose access to higher-level features."
 msgstr "Módosítod <0>{0}</0> szerepkörét erről: <1>{1}</1>, erre: <2>{2}</2>? Elveszíti a hozzáférést a magasabb szintű funkciókhoz."
 
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:152
+msgid "Change deployment settings such as the invitation email."
+msgstr ""
+
 #: packages/admin/src/components/settings/ChangeDomainDialog.tsx:145
 #: packages/admin/src/components/settings/GeneralSettings.tsx:397
 msgid "Change domain"
@@ -4191,6 +4206,10 @@ msgstr "Kép módosítása"
 #: packages/admin/src/components/settings/GeneralSettings.tsx:473
 msgid "Change Logo"
 msgstr "Logó módosítása"
+
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:137
+msgid "Change members and their roles, invitations and custom roles, and sign people out."
+msgstr ""
 
 #: packages/admin/src/components/PublishingDateTimeEditor.tsx:685
 msgid "Change publication date"
@@ -4744,11 +4763,6 @@ msgstr "A(z) {siteName} weboldalra való bejelentkezéshez kattints erre a hivat
 msgid "Click to copy"
 msgstr ""
 
-#. js-lingui-explicit-id
-#: packages/admin/src/locales/server.ts:134
-msgid "visualEditing.close"
-msgstr ""
-
 #: packages/admin/src/components/BulkTagDialog.tsx:275
 #: packages/admin/src/components/calendar/CalendarEntryPanel.tsx:328
 #: packages/admin/src/components/comments/CommentDetail.tsx:60
@@ -4776,6 +4790,11 @@ msgstr ""
 #: packages/admin/src/locales/KumoTranslationsProvider.tsx:13
 msgid "Close"
 msgstr "Bezárás"
+
+#. js-lingui-explicit-id
+#: packages/admin/src/locales/server.ts:134
+msgid "visualEditing.close"
+msgstr ""
 
 #: packages/admin/src/components/BylineCreditsEditor.tsx:326
 msgid "Close byline search"
@@ -5084,11 +5103,11 @@ msgstr ""
 msgid "Companies that may use them"
 msgstr ""
 
-#: packages/admin/src/components/dashboard/CompanyInsights.tsx:66
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:69
 msgid "Company and site"
 msgstr ""
 
-#: packages/admin/src/components/dashboard/CompanyInsights.tsx:56
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:59
 #: packages/admin/src/components/dashboard/CompanyInsights.tsx:101
 msgid "Compare companies"
 msgstr ""
@@ -5121,7 +5140,8 @@ msgstr "Mező beállítása"
 msgid "Configure the email provider, view pipeline status, and send test emails"
 msgstr "Állítsd be az e-mail-szolgáltatót, ellenőrizd a küldés állapotát, és küldj tesztleveleket"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:437
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:491
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:271
 msgid "Confirm"
 msgstr "Megerősítés"
 
@@ -5254,7 +5274,7 @@ msgstr "Tartalom nyelve"
 msgid "Content languages"
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:47
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:56
 msgid "Content Read"
 msgstr "Tartalom olvasása"
 
@@ -5318,7 +5338,7 @@ msgstr "Az ezt a médiaelemet használó tartalmakban hibás hivatkozás jelenhe
 msgid "Content was skipped because it already exists"
 msgstr "A tartalom kihagyva, mert már létezik"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:52
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:61
 msgid "Content Write"
 msgstr "Tartalom írása"
 
@@ -5392,7 +5412,8 @@ msgstr "Közreműködő"
 msgid "Copied"
 msgstr "Másolva"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:323
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:374
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:158
 #: packages/admin/src/components/users/InviteUserModal.tsx:169
 msgid "Copied to clipboard"
 msgstr "Vágólapra másolva"
@@ -5439,12 +5460,18 @@ msgstr "Bizonylat másolása"
 msgid "Copy slug"
 msgstr "Slug másolása"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:273
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:324
 msgid "Copy this token now — it won't be shown again."
 msgstr "Másold ki ezt a tokent most — többé nem fog megjelenni."
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:307
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:314
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:115
+msgid "Copy this token now. It won't be shown again. Paste it into mgneb desktop. It is stored in your Keychain, never on disk."
+msgstr ""
+
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:358
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:365
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:143
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:150
 msgid "Copy token"
 msgstr "Token másolása"
 
@@ -5821,7 +5848,7 @@ msgstr "Menü létrehozása"
 msgid "Create new {singularLower}"
 msgstr "Új {singularLower} létrehozása"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:244
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:295
 msgid "Create New Token"
 msgstr "Új token létrehozása"
 
@@ -5842,9 +5869,9 @@ msgid "Create passkey"
 msgstr "Passkey létrehozása"
 
 #: packages/admin/src/components/Settings.tsx:154
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:211
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:245
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:344
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:262
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:296
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:396
 msgid "Create personal access tokens for programmatic API access"
 msgstr "Személyes hozzáférési tokenek létrehozása programozott API-hozzáféréshez"
 
@@ -5912,8 +5939,9 @@ msgstr "Taxonómiai kifejezések létrehozása és a tartalom besorolásának m�
 msgid "Create team"
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:253
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:561
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:304
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:649
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:211
 msgid "Create Token"
 msgstr "Token létrehozása"
 
@@ -5941,20 +5969,24 @@ msgstr "Hozd létre az elsőt"
 msgid "Create your first reusable content section to get started."
 msgstr "Hozd létre az első újrahasznosítható tartalomszakaszt a kezdéshez."
 
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:142
+msgid "Create, change and delete teams and their members."
+msgstr ""
+
 #: packages/admin/src/lib/api/marketplace.ts:423
 #: packages/admin/src/lib/api/marketplace.ts:450
 msgid "Create, update, and delete content"
 msgstr "Tartalom létrehozása, frissítése és törlése"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:83
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:92
 msgid "Create, update, and delete navigation menus"
 msgstr "Navigációs menük létrehozása, frissítése és törlése"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:78
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:87
 msgid "Create, update, and delete taxonomy terms"
 msgstr "Taxonómiai kifejezések létrehozása, frissítése és törlése"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:53
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:62
 msgid "Create, update, delete content"
 msgstr "Tartalom létrehozása, frissítése, törlése"
 
@@ -5962,7 +5994,8 @@ msgstr "Tartalom létrehozása, frissítése, törlése"
 #: packages/admin/src/components/ContentSettingsPanel.tsx:1135
 #: packages/admin/src/components/ContentTypeEditor.tsx:667
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:33
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:379
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:431
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:230
 #: packages/admin/src/components/users/UserDetail.tsx:223
 msgid "Created"
 msgstr "Létrehozva"
@@ -6007,7 +6040,8 @@ msgstr "Vágott másolat létrehozása..."
 #: packages/admin/src/components/Redirects.tsx:311
 #: packages/admin/src/components/RelationFormPanel.tsx:148
 #: packages/admin/src/components/Sections.tsx:306
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:561
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:649
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:211
 #: packages/admin/src/components/TaxonomyManager.tsx:1023
 #: packages/admin/src/components/Widgets.tsx:530
 msgid "Creating..."
@@ -6883,7 +6917,8 @@ msgstr ""
 #: packages/admin/src/components/editor/ImageUploadExtension.ts:117
 #: packages/admin/src/components/editorial/MarginComments.tsx:543
 #: packages/admin/src/components/EditorPreviewPane.tsx:495
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:282
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:333
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:119
 msgid "Dismiss"
 msgstr "Bezárás"
 
@@ -7025,7 +7060,7 @@ msgstr "{0} letöltése"
 msgid "Download a complete backup of your site: all content (including drafts and trash), collections, taxonomies, menus, widgets, media metadata, and site settings. User accounts and secrets are never included."
 msgstr "Töltsd le a weboldal teljes biztonsági mentését: minden tartalom (a vázlatokkal és a lomtárral együtt), gyűjtemények, taxonómiák, menük, widgetek, média-metaadatok és weboldal-beállítások. Felhasználói fiókok és titkos adatok soha nem kerülnek bele."
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:103
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:112
 msgid "Download a copy of the entire site, including drafts, media, settings, and author emails. Admin includes this; choose it instead of Admin to give an agent narrower access."
 msgstr "A teljes weboldal másolatának letöltése, beleértve a vázlatokat, médiát, beállításokat és a szerzők e-mail-címeit. Az Adminisztrátor jogosultság ezt tartalmazza; ezt válaszd helyette, ha szűkebb hozzáférést adnál egy ágensnek."
 
@@ -7257,7 +7292,7 @@ msgstr "pl. application/zip vagy .pdf"
 msgid "e.g. import, blog"
 msgstr "pl. import, blog"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:505
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:582
 msgid "e.g., CI/CD Pipeline"
 msgstr "pl. CI/CD Pipeline"
 
@@ -8274,8 +8309,10 @@ msgstr ""
 msgid "Expires {expires}"
 msgstr "Lejárat: {expires}"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:386
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:547
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:438
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:635
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:198
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:235
 msgid "Expiry"
 msgstr "Lejárat"
 
@@ -8506,7 +8543,8 @@ msgstr "Nem sikerült admint létrehozni"
 msgid "Failed to create allowed domain"
 msgstr "Nem sikerült létrehozni az engedélyezett domaint"
 
-#: packages/admin/src/lib/api/api-tokens.ts:91
+#: packages/admin/src/lib/api/api-tokens.ts:124
+#: packages/admin/src/lib/api/api-tokens.ts:151
 msgid "Failed to create API token"
 msgstr "Nem sikerült létrehozni az API-tokent"
 
@@ -8821,7 +8859,8 @@ msgstr "Nem sikerült lekérni a 404-es összesítőt"
 msgid "Failed to fetch allowed domains"
 msgstr "Nem sikerült lekérni az engedélyezett domaineket"
 
-#: packages/admin/src/lib/api/api-tokens.ts:76
+#: packages/admin/src/lib/api/api-tokens.ts:109
+#: packages/admin/src/lib/api/api-tokens.ts:137
 msgid "Failed to fetch API tokens"
 msgstr "Nem sikerült lekérni az API-tokeneket"
 
@@ -9588,7 +9627,8 @@ msgstr ""
 msgid "Failed to revert the release"
 msgstr ""
 
-#: packages/admin/src/lib/api/api-tokens.ts:102
+#: packages/admin/src/lib/api/api-tokens.ts:156
+#: packages/admin/src/lib/api/api-tokens.ts:167
 msgid "Failed to revoke API token"
 msgstr "Az API tokent nem sikerült visszavonni"
 
@@ -10355,7 +10395,7 @@ msgstr "Teljes"
 msgid "Full access"
 msgstr "Teljes hozzáférés"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:118
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:167
 msgid "Full admin access"
 msgstr "Teljes adminhozzáférés"
 
@@ -10724,8 +10764,10 @@ msgstr ""
 msgid "Hide the site beside the editor"
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:294
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:301
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:345
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:352
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:130
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:137
 msgid "Hide token"
 msgstr "Token elrejtése"
 
@@ -10899,11 +10941,11 @@ msgstr "Az ikon elhomályosítva a képaudit miatt"
 msgid "ID"
 msgstr "ID"
 
-#: packages/admin/src/components/dashboard/CompanyInsights.tsx:49
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:52
 msgid "Idle"
 msgstr ""
 
-#: packages/admin/src/components/dashboard/CompanyInsights.tsx:38
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:41
 msgid "Idle drafts"
 msgstr ""
 
@@ -11031,7 +11073,7 @@ msgstr "Képek"
 msgid "Images in the media library of {0}."
 msgstr ""
 
-#: packages/admin/src/components/dashboard/CompanyInsights.tsx:44
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:47
 #: packages/admin/src/components/dashboard/ContentInsights.tsx:249
 msgid "Images without alt text"
 msgstr ""
@@ -11061,7 +11103,7 @@ msgstr "{0} importálása"
 msgid "Import a site package"
 msgstr "Weboldalcsomag importálása"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:113
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:122
 msgid "Import a site package into this site while it is empty, overwriting its initial setup. Admin includes this; choose it instead of Admin to give an agent narrower access."
 msgstr "Weboldalcsomag importálása erre a weboldalra, amíg üres, a kezdeti beállítások felülírásával. Az Adminisztrátor jogosultság ezt tartalmazza; ezt válaszd helyette, ha szűkebb hozzáférést adnál egy ágensnek."
 
@@ -11212,8 +11254,8 @@ msgstr ""
 msgid "In a brand kit"
 msgstr ""
 
-#: packages/admin/src/components/dashboard/CompanyInsights.tsx:39
-#: packages/admin/src/components/dashboard/CompanyInsights.tsx:48
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:42
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:51
 #: packages/admin/src/components/dashboard/ContentInsights.tsx:223
 #: packages/admin/src/components/review/EntryReviewBar.tsx:94
 msgid "In review"
@@ -11397,6 +11439,10 @@ msgstr "Telepítés"
 msgid "Install {0} on {1}"
 msgstr ""
 
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:147
+msgid "Install and remove plugins from the plugin store on a site."
+msgstr ""
+
 #: packages/admin/src/components/MarketplacePluginDetail.tsx:208
 msgid "Install blocked"
 msgstr "Telepítés blokkolva"
@@ -11522,7 +11568,7 @@ msgstr "Hívd meg az első csapattagot"
 msgid "Invited"
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:98
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:107
 msgid "Invoke MCP tools from all enabled plugins"
 msgstr "MCP-eszközök hívása minden engedélyezett pluginból"
 
@@ -11530,7 +11576,7 @@ msgstr "MCP-eszközök hívása minden engedélyezett pluginból"
 msgid "Invoke MCP tools from the {pluginId} plugin"
 msgstr "A(z) {pluginId} plugin MCP-eszközeinek hívása"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:538
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:626
 msgid "Invoke only this plugin's enabled MCP tools"
 msgstr "Csak ennek a pluginnak az engedélyezett MCP-eszközeit hívhatja"
 
@@ -11544,6 +11590,15 @@ msgstr ""
 
 #: packages/admin/src/components/multisite/GroupAssetPanel.tsx:333
 msgid "It can't be deleted while a site uses it."
+msgstr ""
+
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:590
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:100
+msgid "IT dashboard (mgneb desktop)"
+msgstr ""
+
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:83
+msgid "IT dashboard tokens"
 msgstr ""
 
 #: packages/admin/src/components/ContentEditor.tsx:3381
@@ -11874,7 +11929,8 @@ msgstr "Utoljára frissítve"
 msgid "Last updated (default)"
 msgstr "Utolsó módosítás (alapértelmezett)"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:394
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:446
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:240
 #: packages/admin/src/components/settings/PasskeyItem.tsx:134
 msgid "Last used"
 msgstr "Utoljára használva"
@@ -12352,7 +12408,7 @@ msgstr "Widgetek betöltése..."
 #: packages/admin/src/components/revisions/RevisionRollbackDialog.tsx:138
 #: packages/admin/src/components/SandboxedPluginPage.tsx:184
 #: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:230
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:221
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:272
 #: packages/admin/src/components/settings/BackupSettings.tsx:156
 #: packages/admin/src/components/settings/EmailSettings.tsx:192
 #: packages/admin/src/components/settings/LandingPageSetting.tsx:72
@@ -12737,7 +12793,7 @@ msgstr ""
 msgid "Media pagination"
 msgstr "Média lapozása"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:57
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:66
 msgid "Media Read"
 msgstr "Média olvasása"
 
@@ -12779,7 +12835,7 @@ msgstr "A médiahasználat követésének beállítása folyamatban"
 msgid "Media usage tracking needs attention"
 msgstr "A médiahasználat követése beavatkozást igényel"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:62
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:71
 msgid "Media Write"
 msgstr "Média írása"
 
@@ -12876,7 +12932,7 @@ msgstr "Menük"
 msgid "Menus ({0})"
 msgstr "Menük ({0})"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:82
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:91
 msgid "Menus Manage"
 msgstr "Menük kezelése"
 
@@ -12905,6 +12961,11 @@ msgstr "Meta tag tartalma a Google Search Console ellenőrzéshez"
 #: packages/admin/src/components/WordPressImport.tsx:1912
 msgid "Meta titles, descriptions, and social images"
 msgstr "Metaadatok: címek, leírások és közösségi képek"
+
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:545
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:95
+msgid "mgneb desktop"
+msgstr ""
 
 #: packages/admin/src/components/MarketplaceMigrationBanner.tsx:18
 msgid "Migration guide"
@@ -12967,7 +13028,7 @@ msgstr "Moderálás"
 msgid "Moderation Signals"
 msgstr "Moderálási jelzések"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:73
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:82
 msgid "Modify collection schemas"
 msgstr "Gyűjteménysémák módosítása"
 
@@ -13251,6 +13312,34 @@ msgstr "Többszörös választás"
 #: packages/admin/src/components/FieldEditor.tsx:671
 msgid "Multi-line plain text"
 msgstr "Többsoros egyszerű szöveg"
+
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:136
+msgid "Multi-site: people"
+msgstr ""
+
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:146
+msgid "Multi-site: plugins"
+msgstr ""
+
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:126
+msgid "Multi-site: read"
+msgstr ""
+
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:151
+msgid "Multi-site: settings"
+msgstr ""
+
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:131
+msgid "Multi-site: sites"
+msgstr ""
+
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:141
+msgid "Multi-site: teams"
+msgstr ""
+
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:156
+msgid "Multi-site: webhooks"
+msgstr ""
 
 #: packages/admin/src/components/FieldEditor.tsx:707
 msgid "Multiple choices from options"
@@ -13585,7 +13674,7 @@ msgstr ""
 msgid "No alt text"
 msgstr "Nincs alternatív szöveg"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:423
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:475
 msgid "No API tokens yet. Create one to get started."
 msgstr "Még nincsenek API tokenek. Hozz létre egyet a kezdéshez."
 
@@ -13794,7 +13883,7 @@ msgstr ""
 msgid "No exact match on this site"
 msgstr "Nincs pontos egyezés ezen a weboldalon"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:33
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:37
 msgid "No expiry"
 msgstr "Nincs lejárat"
 
@@ -13865,6 +13954,10 @@ msgstr ""
 #: packages/admin/src/components/InviteAcceptPage.tsx:224
 msgid "No invite token provided"
 msgstr "Nincs megadva meghívótoken"
+
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:218
+msgid "No IT dashboard tokens yet."
+msgstr ""
 
 #: packages/admin/src/components/BlockListField.tsx:885
 #: packages/admin/src/components/JsonShapeField.tsx:644
@@ -14134,7 +14227,7 @@ msgstr "Nem találhatók szakaszok"
 msgid "No sections yet"
 msgstr "Még nincsenek szakaszok"
 
-#: packages/admin/src/components/dashboard/CompanyInsights.tsx:43
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:46
 msgid "No SEO description"
 msgstr ""
 
@@ -14350,7 +14443,7 @@ msgstr "Nincs beállítva"
 msgid "Not set. Crops keep the center in view."
 msgstr ""
 
-#: packages/admin/src/components/dashboard/CompanyInsights.tsx:41
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:44
 msgid "Not updated 6+ months"
 msgstr ""
 
@@ -15370,7 +15463,7 @@ msgid "Plugin MCP access updated"
 msgstr "A plugin MCP-hozzáférése frissítve"
 
 #: packages/admin/src/components/DeviceAuthorizePage.tsx:497
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:97
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:106
 msgid "Plugin MCP Tools"
 msgstr "Plugin MCP-eszközei"
 
@@ -15434,8 +15527,8 @@ msgid "Plugin store"
 msgstr ""
 
 #. placeholder {0}: plugin.name
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:533
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:536
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:621
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:624
 msgid "Plugin tools: {0}"
 msgstr "Plugineszközök: {0}"
 
@@ -15768,7 +15861,7 @@ msgstr "Tartalom publikálása, közzétételének visszavonása, ütemezése é
 #: packages/admin/src/components/ContentStatusBadge.tsx:59
 #: packages/admin/src/components/ContentTypeEditor.tsx:666
 #: packages/admin/src/components/Dashboard.tsx:1031
-#: packages/admin/src/components/dashboard/CompanyInsights.tsx:50
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:53
 #: packages/admin/src/components/dashboard/ContentInsights.tsx:168
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:36
 #: packages/admin/src/components/releases/release-display.tsx:13
@@ -15812,7 +15905,7 @@ msgstr "Publikálta: <0/>"
 msgid "Published per week"
 msgstr ""
 
-#: packages/admin/src/components/dashboard/CompanyInsights.tsx:40
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:43
 msgid "Published, 12 weeks"
 msgstr ""
 
@@ -15906,15 +15999,23 @@ msgstr ""
 msgid "Read and change email your site sends"
 msgstr "A weboldal által küldött e-mailek olvasása és módosítása"
 
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:162
+msgid "Read and export the audit history of every site."
+msgstr ""
+
 #: packages/admin/src/lib/api/marketplace.ts:425
 msgid "Read and restore trashed content"
 msgstr "Lomtárba helyezett tartalom olvasása és visszaállítása"
+
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:157
+msgid "Read and retry webhook deliveries and change endpoints."
+msgstr ""
 
 #: packages/admin/src/lib/api/marketplace.ts:428
 msgid "Read collection and field definitions"
 msgstr "Gyűjtemény- és meződefiníciók olvasása"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:68
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:77
 msgid "Read collection schemas"
 msgstr "Gyűjteménysémák olvasása"
 
@@ -15922,7 +16023,7 @@ msgstr "Gyűjteménysémák olvasása"
 msgid "Read comment bodies, author email addresses, pseudonymous IP hashes, user agents, and moderation metadata"
 msgstr "Hozzászólások szövegének, szerzői e-mail-címeknek, álnevesített IP-hasheknek, user agent adatoknak és moderálási metaadatoknak az olvasása"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:48
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:57
 msgid "Read content entries"
 msgstr "Tartalombejegyzések olvasása"
 
@@ -15930,7 +16031,7 @@ msgstr "Tartalombejegyzések olvasása"
 msgid "Read media file contents"
 msgstr "Médiafájlok tartalmának olvasása"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:58
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:67
 msgid "Read media files"
 msgstr "Médiafájlok olvasása"
 
@@ -15950,9 +16051,13 @@ msgstr "Megőrzött tartalomverziók előzményeinek olvasása"
 msgid "Read selected unsaved editor content after you explicitly invoke the plugin"
 msgstr "Kijelölt, nem mentett szerkesztői tartalom olvasása a plugin kifejezett elindítása után"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:88
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:97
 msgid "Read site settings"
 msgstr "Weboldalbeállítások olvasása"
+
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:127
+msgid "Read sites, organizations, people, teams, roles, plugins and health. Deployment Admins only."
+msgstr ""
 
 #: packages/admin/src/lib/api/marketplace.ts:441
 #: packages/admin/src/lib/api/marketplace.ts:453
@@ -17174,22 +17279,32 @@ msgstr "A verzió nem található: {revisionId}"
 msgid "Revisions"
 msgstr "Verziók"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:205
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:208
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:415
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:256
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:259
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:467
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:257
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:270
 msgid "Revoke token"
 msgstr "Token visszavonása"
 
 #. placeholder {0}: token.name
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:413
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:465
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:255
 msgid "Revoke token {0}"
 msgstr "{0} token visszavonása"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:435
+#. placeholder {0}: toRevoke.name
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:270
+msgid "Revoke token: {0}"
+msgstr ""
+
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:489
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:269
 msgid "Revoke?"
 msgstr "Visszavonod?"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:438
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:492
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:272
 msgid "Revoking..."
 msgstr "Visszavonás..."
 
@@ -17659,7 +17774,7 @@ msgstr ""
 msgid "Scheduled publishing needs attention"
 msgstr "Az ütemezett publikálás beavatkozást igényel"
 
-#: packages/admin/src/components/dashboard/CompanyInsights.tsx:42
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:45
 #: packages/admin/src/components/dashboard/ContentInsights.tsx:236
 #: packages/admin/src/components/dashboard/ContentInsights.tsx:274
 msgid "Scheduled this week"
@@ -17685,16 +17800,17 @@ msgstr "Sémamódosítások"
 msgid "Schema preparation failed"
 msgstr "A séma előkészítése sikertelen"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:67
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:76
 msgid "Schema Read"
 msgstr "Séma olvasása"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:72
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:81
 msgid "Schema Write"
 msgstr "Séma írása"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:372
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:511
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:424
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:599
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:192
 msgid "Scopes"
 msgstr "Hatókörök"
 
@@ -18286,6 +18402,10 @@ msgstr "Kijelölés"
 msgid "Selection actions"
 msgstr ""
 
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:593
+msgid "Selects the multi-site and audit scopes, for 30 days."
+msgstr ""
+
 #: packages/admin/src/components/Settings.tsx:130
 #: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:219
 #: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:241
@@ -18509,11 +18629,11 @@ msgstr "Beállítás..."
 msgid "Settings"
 msgstr "Beállítások"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:92
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:101
 msgid "Settings Manage"
 msgstr "Beállítások kezelése"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:87
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:96
 msgid "Settings Read"
 msgstr "Beállítások olvasása"
 
@@ -18651,8 +18771,10 @@ msgstr ""
 msgid "Show thumbnails"
 msgstr "Bélyegképek megjelenítése"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:294
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:301
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:345
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:352
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:130
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:137
 msgid "Show token"
 msgstr "Token megjelenítése"
 
@@ -18863,7 +18985,7 @@ msgstr ""
 msgid "Site didn't answer ({status})"
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:102
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:111
 msgid "Site Export"
 msgstr "Weboldal exportálása"
 
@@ -18891,11 +19013,11 @@ msgstr "weboldal arculata alkalmazva (cím, jelmondat, logó)"
 msgid "Site identity, logo, favicon, and reading preferences"
 msgstr "Weboldal adatai, logó, favicon és olvasási beállítások"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:112
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:121
 msgid "Site Import"
 msgstr "Weboldal importálása"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:107
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:116
 msgid "Site Import Analysis"
 msgstr "Weboldal-import elemzése"
 
@@ -19619,7 +19741,7 @@ msgstr ""
 msgid "Taxonomies"
 msgstr "Taxonómiák"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:77
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:86
 msgid "Taxonomies Manage"
 msgstr "Taxonómiák kezelése"
 
@@ -21130,12 +21252,15 @@ msgstr ""
 msgid "Token {0} · expires {expires}"
 msgstr "{0} token · lejárat: {expires}"
 
+#. placeholder {0}: created.info.name
 #. placeholder {0}: newToken.info.name
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:270
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:321
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:112
 msgid "Token created: {0}"
 msgstr "Token létrehozva: {0}"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:502
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:579
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:186
 msgid "Token Name"
 msgstr "Token neve"
 
@@ -21150,6 +21275,10 @@ msgstr ""
 #: packages/admin/src/lib/api/users.ts:393
 msgid "Token verification failed"
 msgstr "A token ellenőrzése sikertelen"
+
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:84
+msgid "Tokens for mgneb desktop to manage sites, people, teams, plugins and settings, and read the audit history. Only Deployment Admins can create them, and they expire within 90 days."
+msgstr ""
 
 #: packages/admin/src/components/editor/codeBlockLanguages.ts:55
 msgid "TOML"
@@ -21711,7 +21840,7 @@ msgstr "Frissítés ütemezve"
 msgid "Update settings for {0}"
 msgstr "{0} beállításainak frissítése"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:93
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:102
 msgid "Update site settings"
 msgstr "Weboldalbeállítások frissítése"
 
@@ -21813,7 +21942,7 @@ msgstr "Exportfájl feltöltése"
 msgid "Upload an image to get started"
 msgstr "Tölts fel egy képet a kezdéshez"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:63
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:72
 msgid "Upload and delete media"
 msgstr "Média feltöltése és törlése"
 
@@ -21878,7 +22007,7 @@ msgstr ""
 msgid "Upload rules saved"
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:108
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:117
 msgid "Upload site packages and check whether they can be imported. Admin includes this; choose it instead of Admin to give an agent narrower access."
 msgstr "Weboldalcsomagok feltöltése és importálhatóságuk ellenőrzése. Az Adminisztrátor jogosultság ezt tartalmazza; ezt válaszd helyette, ha szűkebb hozzáférést adnál egy ágensnek."
 

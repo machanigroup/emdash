@@ -165,6 +165,31 @@ curl https://admin.example.com/_emdash/api/content/posts \
 
 Sign the CLI in against a site's hostname. Its approval page opens on the admin host with that site selected.
 
+## IT dashboard tokens
+
+The IT team's desktop app manages the deployment through the `/_emdash/api/multisite` routes with a token made for it. A Deployment Admin creates one on the admin host under **Settings, API tokens, IT dashboard tokens**, with the **IT dashboard (mgneb desktop)** button. The token is shown once.
+
+- Only Deployment Admins can create these tokens, and only while signed in. A request made with any API token can't create, list or revoke them.
+- Each token expires within 90 days, 30 by default.
+- A token stops working on its next request when its holder is no longer a Deployment Admin, is disabled, or revokes it.
+- Changes made with a token are recorded in the audit log with the token's id and name.
+- On a single-site deployment, Admins create the same token from the usual API token form.
+
+| Scope | Allows | Routes |
+| --- | --- | --- |
+| `multisite:read` | Read sites, organizations, people, teams, custom roles, the plugin store and health. | `GET /multisite/health`<br/>`GET /multisite/orgs/:orgId/collections`<br/>`GET /multisite/orgs/:orgId`<br/>`GET /multisite/orgs/:orgId/invite-email`<br/>`GET /multisite/orgs/:orgId/roles`<br/>`GET /multisite/orgs/:orgId/teams`<br/>`GET /multisite/orgs`<br/>`GET /multisite/people`<br/>`GET /multisite/plugin-store`<br/>`GET /multisite/plugin-store/sites/:siteId`<br/>`GET /multisite/refs`<br/>`GET /multisite/sites` |
+| `multisite:sites` | Add organizations and sites, and change a site's name, hostnames, logo and status. | `PATCH /multisite/orgs/:orgId`<br/>`POST /multisite/orgs/:orgId/sites`<br/>`POST /multisite/orgs`<br/>`PATCH /multisite/sites/:siteId`<br/>`PUT /multisite/sites/:siteId/logo`<br/>`POST /multisite/sites/:siteId/logo` |
+| `multisite:people` | Add and remove members, change their roles and custom roles, cancel or resend invitations, bring in a site's accounts, and sign a person out everywhere. | `DELETE /multisite/orgs/:orgId/invites/:email`<br/>`POST /multisite/orgs/:orgId/invites/:email/resend`<br/>`PATCH /multisite/orgs/:orgId/members/:userId`<br/>`DELETE /multisite/orgs/:orgId/members/:userId`<br/>`POST /multisite/orgs/:orgId/members`<br/>`DELETE /multisite/orgs/:orgId/roles/:roleId/assignments/:assignmentId`<br/>`POST /multisite/orgs/:orgId/roles/:roleId/assignments`<br/>`PUT /multisite/orgs/:orgId/roles/:roleId`<br/>`DELETE /multisite/orgs/:orgId/roles/:roleId`<br/>`POST /multisite/orgs/:orgId/roles`<br/>`DELETE /multisite/people/:userId/sessions`<br/>`POST /multisite/sites/:siteId/import-accounts`<br/>`PUT /multisite/sites/:siteId/roles/:userId`<br/>`DELETE /multisite/sites/:siteId/roles/:userId` |
+| `multisite:teams` | Create, change and delete teams and their members. | `PATCH /multisite/orgs/:orgId/teams/:teamId`<br/>`DELETE /multisite/orgs/:orgId/teams/:teamId`<br/>`PUT /multisite/orgs/:orgId/teams/:teamId/members/:userId`<br/>`DELETE /multisite/orgs/:orgId/teams/:teamId/members/:userId`<br/>`POST /multisite/orgs/:orgId/teams` |
+| `multisite:plugins` | Install and remove plugins from the plugin store on a site, and check for new releases. | `POST /multisite/plugin-store/check`<br/>`POST /multisite/plugin-store/sites/:siteId/:slug`<br/>`DELETE /multisite/plugin-store/sites/:siteId/:slug` |
+| `multisite:settings` | Deployment settings, such as sending a test of the invitation email. | `POST /multisite/orgs/:orgId/invite-email` |
+| `multisite:webhooks` | Reserved for webhook deliveries and endpoints. No route uses it yet. | None yet |
+| `audit:read` | Read and export the audit history of every site. | `GET /multisite/audit` |
+
+`multisite:read` comes with every other `multisite:` scope, and `admin` grants every scope. Routes that are not part of these areas, such as the Group library, For me, insights, connected applications, other sites' media and rollback, and approving plugins, repositories and the GitHub token of the plugin store, need `admin`. Group library files stay public.
+
+The `/_emdash/api/admin/*` routes run as a site, so they read tokens from that site's database and keep requiring `admin`. An IT dashboard token works only on the multi-site routes.
+
 ## Remove access
 
 Removing a member, changing their role, or disabling a site applies to every site on the member's next request, including requests made with API tokens they created. A site that is disabled answers every request with 404.

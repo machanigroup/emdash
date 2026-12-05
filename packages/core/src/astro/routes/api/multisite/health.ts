@@ -17,7 +17,7 @@ import { handleSiteHealth, openSiteStorage } from "#api/handlers/multisite-ops.j
 import { multiSiteRequest } from "#api/multisite-route.js";
 
 export const GET: APIRoute = async ({ locals }) => {
-	const request = multiSiteRequest(locals);
+	const request = multiSiteRequest(locals, "multisite:read");
 	if (request instanceof Response) return request;
 	const router = locals.emdashMultiSite?.router;
 	if (!router) return apiError("NOT_FOUND", "Not found", 404);

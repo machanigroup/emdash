@@ -42,6 +42,31 @@ export function isTransferScope(scope: string): boolean {
 	return scope.startsWith(TRANSFER_SCOPE_PREFIX);
 }
 
+/**
+ * Scopes for managing a multi-site deployment from outside the admin, such as
+ * the IT team's desktop app. Only a Deployment Admin may hold them, and a token
+ * that holds one must expire.
+ */
+export const DEPLOYMENT_SCOPES = [
+	"multisite:read",
+	"multisite:sites",
+	"multisite:people",
+	"multisite:teams",
+	"multisite:plugins",
+	"multisite:settings",
+	"multisite:webhooks",
+	"audit:read",
+] as const;
+
+export type DeploymentScope = (typeof DEPLOYMENT_SCOPES)[number];
+
+export function isDeploymentScope(scope: string): scope is DeploymentScope {
+	return (DEPLOYMENT_SCOPES as readonly string[]).includes(scope);
+}
+
+/** The longest a token holding a deployment scope may live. */
+export const DEPLOYMENT_TOKEN_MAX_DAYS = 90;
+
 /** All valid API token scopes */
 export const VALID_SCOPES = [
 	"content:read",
@@ -56,6 +81,7 @@ export const VALID_SCOPES = [
 	"settings:manage",
 	"mcp:tools",
 	...TRANSFER_SCOPES,
+	...DEPLOYMENT_SCOPES,
 	"admin",
 ] as const;
 
@@ -94,6 +120,12 @@ export function validateScopes(scopes: string[]): string[] {
  */
 const IMPLICIT_SCOPE_GRANTS = new Map<string, readonly string[]>([
 	["content:write", ["menus:manage", "taxonomies:manage"]],
+	["multisite:sites", ["multisite:read"]],
+	["multisite:people", ["multisite:read"]],
+	["multisite:teams", ["multisite:read"]],
+	["multisite:plugins", ["multisite:read"]],
+	["multisite:settings", ["multisite:read"]],
+	["multisite:webhooks", ["multisite:read"]],
 ]);
 
 /**

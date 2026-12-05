@@ -37,6 +37,7 @@ import {
 	type ResolvedBearerToken,
 } from "../../api/handlers/api-tokens.js";
 import { hasScope, TRANSFER_SCOPES } from "../../auth/api-tokens.js";
+import { deploymentTokenUsable, MULTISITE_ROUTE_SCOPES } from "../../auth/deployment-tokens.js";
 import { getAuthMode, type ExternalAuthMode } from "../../auth/mode.js";
 import { checkMemoryRateLimit, getClientIp, rateLimitResponse } from "../../auth/rate-limit.js";
 import { startUserSession } from "../../auth/start-user-session.js";
@@ -66,6 +67,8 @@ declare global {
 			tokenScopes?: string[];
 			/** Id of the API or OAuth token the request authenticated with. Undefined for session auth. */
 			tokenId?: string;
+			/** Name of the API token the request authenticated with, for the audit log. */
+			tokenName?: string;
 			emdash?: EmDashHandlers;
 			/** Per-session playground database, set by the `@emdash-cms/cloudflare` playground middleware. */
 			__playgroundDb?: unknown;
@@ -933,6 +936,12 @@ async function handleBearerAuth(
 	const user = await loadRequestUser(emdash.db, resolved.userId);
 
 	if (!user || user.disabled) return "invalid";
+	if (
+		token.startsWith("ec_pat_") &&
+		!deploymentTokenUsable(resolved.scopes, user, resolved.expiresAt)
+	) {
+		return "invalid";
+	}
 
 	// Set user and scopes on locals
 	locals.user = user;
@@ -943,6 +952,11 @@ async function handleBearerAuth(
 			? clampScopes(resolved.scopes, user.role)
 			: resolved.scopes;
 	locals.tokenId = resolved.tokenId;
+	if (resolved.name) locals.tokenName = resolved.name;
+	const requestContext = getRequestContext();
+	if (requestContext) {
+		requestContext.actorToken = { id: resolved.tokenId, name: resolved.name ?? null };
+	}
 
 	return "authenticated";
 }
@@ -1097,6 +1111,10 @@ const SCOPE_RULES: Array<[prefix: string, method: string, scope: string | readon
 	// settings:manage are not rejected at the middleware level.
 	["/_emdash/api/settings", "GET", "settings:read"],
 	["/_emdash/api/settings", "WRITE", "settings:manage"],
+
+	// Multi-site management. Each route requires the scope of its own area, so
+	// any deployment scope reaches the route, which refuses the wrong one.
+	["/_emdash/api/multisite", "*", MULTISITE_ROUTE_SCOPES],
 ];
 
 const WRITE_METHODS = new Set(["POST", "PUT", "PATCH", "DELETE"]);

@@ -18,7 +18,7 @@ import { isParseError, parseQuery } from "#api/parse.js";
 import { sharedMediaListQuery } from "#api/schemas.js";
 
 export const GET: APIRoute = async ({ params, url, locals }) => {
-	const request = multiSiteRequest(locals);
+	const request = multiSiteRequest(locals, "admin");
 	if (request instanceof Response) return request;
 	const router = locals.emdashMultiSite?.router;
 	if (!router) return apiError("NOT_FOUND", "Not found", 404);

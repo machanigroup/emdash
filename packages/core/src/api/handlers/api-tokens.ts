@@ -202,6 +202,10 @@ export interface ResolvedBearerToken {
 	userId: string;
 	scopes: string[];
 	tokenId: string;
+	/** The name the holder gave a PAT, for the audit log. */
+	name?: string;
+	/** When a PAT expires; null when it never does. */
+	expiresAt?: string | null;
 }
 
 /**
@@ -217,7 +221,7 @@ export async function resolveApiToken(
 
 	const row = await db
 		.selectFrom("_emdash_api_tokens")
-		.select(["id", "user_id", "scopes", "expires_at"])
+		.select(["id", "user_id", "name", "scopes", "expires_at"])
 		.where("token_hash", "=", hash)
 		.executeTakeFirst();
 
@@ -244,6 +248,8 @@ export async function resolveApiToken(
 		userId: row.user_id,
 		scopes: JSON.parse(row.scopes) as string[],
 		tokenId: row.id,
+		name: row.name,
+		expiresAt: row.expires_at,
 	};
 }
 

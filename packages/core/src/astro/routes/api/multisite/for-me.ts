@@ -16,7 +16,7 @@ import { forMeQuery } from "#api/schemas.js";
 export const prerender = false;
 
 export const GET: APIRoute = async ({ locals, url }) => {
-	const request = multiSiteRequest(locals);
+	const request = multiSiteRequest(locals, "admin");
 	if (request instanceof Response) return request;
 	const query = parseQuery(url, forMeQuery);
 	if (isParseError(query)) return query;

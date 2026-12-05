@@ -1487,6 +1487,8 @@ export function injectMultiSiteRoutes(injectRoute: InjectRoute): void {
 			"/_emdash/api/multisite/people/[userId]/sessions",
 			"api/multisite/people/[userId]/sessions.ts",
 		],
+		["/_emdash/api/multisite/tokens", "api/multisite/tokens/index.ts"],
+		["/_emdash/api/multisite/tokens/[id]", "api/multisite/tokens/[id].ts"],
 	];
 	for (const [pattern, entrypoint] of routes) {
 		injectRoute({ pattern, entrypoint: resolveRoute(entrypoint) });

@@ -5,7 +5,7 @@
 import type { EmDashHandlers } from "../astro/types.js";
 import type { MultiSiteActor } from "./handlers/multisite.js";
 import type { PluginStoreDeps } from "./handlers/plugin-store.js";
-import { multiSiteRequest } from "./multisite-route.js";
+import { multiSiteRequest, type MultiSiteRouteScope } from "./multisite-route.js";
 
 type Locals = Parameters<typeof multiSiteRequest>[0] & {
 	emdash?: Pick<EmDashHandlers, "configuredPlugins" | "sandboxedPluginEntries">;
@@ -13,9 +13,10 @@ type Locals = Parameters<typeof multiSiteRequest>[0] & {
 
 export function pluginStoreRequest(
 	locals: Locals,
+	scope: MultiSiteRouteScope,
 	request: Request,
 ): { deps: PluginStoreDeps; actor: MultiSiteActor } | Response {
-	const multiSite = multiSiteRequest(locals, request);
+	const multiSite = multiSiteRequest(locals, scope, request);
 	if (multiSite instanceof Response) return multiSite;
 	const { emdash, emdashMultiSite } = locals;
 	const builtIn = [

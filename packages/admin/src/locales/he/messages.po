@@ -1629,6 +1629,10 @@ msgstr ""
 msgid "{unregisteredFiles, plural, one {At least # unregistered file} other {At least # unregistered files}}"
 msgstr ""
 
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:68
+msgid "{value} days"
+msgstr ""
+
 #: packages/admin/src/components/revisions/RevisionList.tsx:241
 msgid "{when}, {author}"
 msgstr ""
@@ -1825,7 +1829,7 @@ msgstr ""
 msgid "1 post updated"
 msgstr "פוסט אחד עודכן"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:37
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:41
 msgid "1 year"
 msgstr "שנה אחת"
 
@@ -1861,7 +1865,7 @@ msgstr "3. גללו אל \"סיסמאות יישום\""
 msgid "3. Select \"All content\""
 msgstr "3. בחרו \"כל התוכן\""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:35
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:39
 msgid "30 days"
 msgstr "30 ימים"
 
@@ -1913,11 +1917,11 @@ msgstr "5. העתיקו את הסיסמה שנוצרה"
 msgid "5. Upload the file here"
 msgstr "5. העלו את הקובץ כאן"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:34
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:38
 msgid "7 days"
 msgstr "7 ימים"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:36
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:40
 msgid "90 days"
 msgstr "90 ימים"
 
@@ -2558,6 +2562,10 @@ msgstr "הוספת שדות מטא-נתונים של SEO (כותרת, תיאור
 msgid "Add site"
 msgstr ""
 
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:132
+msgid "Add sites and organizations, and change a site's name, hostnames, logo and status."
+msgstr ""
+
 #: packages/admin/src/components/FieldEditor.tsx:1623
 msgid "Add Sub-Field"
 msgstr "הוספת שדה משנה"
@@ -2722,7 +2730,7 @@ msgstr ""
 msgid "admin"
 msgstr "ניהול"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:117
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:166
 #: packages/admin/src/components/users/roleDefinitions.ts:42
 msgid "Admin"
 msgstr "מנהל/ת"
@@ -3053,9 +3061,9 @@ msgstr ""
 #: packages/admin/src/components/review/ReviewQueue.tsx:47
 #: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:161
 #: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:191
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:232
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:233
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:497
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:283
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:284
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:574
 #: packages/admin/src/components/settings/BackupSettings.tsx:105
 #: packages/admin/src/components/settings/BackupSettings.tsx:125
 #: packages/admin/src/components/settings/BackupSettings.tsx:168
@@ -3069,6 +3077,7 @@ msgstr ""
 #: packages/admin/src/components/settings/GeneralSettings.tsx:227
 #: packages/admin/src/components/settings/GeneralSettings.tsx:333
 #: packages/admin/src/components/settings/GeneralSettings.tsx:334
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:180
 #: packages/admin/src/components/settings/RestoreBackupSection.tsx:193
 #: packages/admin/src/components/settings/ReviewSettings.tsx:77
 #: packages/admin/src/components/settings/ReviewSettings.tsx:106
@@ -3226,8 +3235,8 @@ msgstr ""
 
 #: packages/admin/src/components/Settings.tsx:149
 #: packages/admin/src/components/Settings.tsx:153
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:210
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:351
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:261
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:403
 #: packages/admin/src/router.tsx:3495
 msgid "API Tokens"
 msgstr "אסימוני API"
@@ -3472,6 +3481,7 @@ msgstr "שמע"
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:276
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:536
 #: packages/admin/src/components/multisite/OrganizationsPage.tsx:172
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:161
 #: packages/admin/src/router.tsx:3829
 msgid "Audit history"
 msgstr ""
@@ -4031,8 +4041,9 @@ msgstr ""
 #: packages/admin/src/components/Sections.tsx:300
 #: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:277
 #: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:420
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:249
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:300
 #: packages/admin/src/components/settings/ChangeDomainDialog.tsx:216
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:88
 #: packages/admin/src/components/settings/SecuritySettings.tsx:178
 #: packages/admin/src/components/tasks/TaskDialog.tsx:135
 #: packages/admin/src/components/TaxonomyManager.tsx:524
@@ -4164,6 +4175,10 @@ msgstr "שינוי"
 msgid "Change <0>{0}</0> from <1>{1}</1> to <2>{2}</2>? They will lose access to higher-level features."
 msgstr "האם לשנות את <0>{0}</0> מ-<1>{1}</1> ל-<2>{2}</2>? הם יאבדו גישה לתכונות ברמה גבוהה יותר."
 
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:152
+msgid "Change deployment settings such as the invitation email."
+msgstr ""
+
 #: packages/admin/src/components/settings/ChangeDomainDialog.tsx:145
 #: packages/admin/src/components/settings/GeneralSettings.tsx:397
 msgid "Change domain"
@@ -4192,6 +4207,10 @@ msgstr "שינוי תמונה"
 #: packages/admin/src/components/settings/GeneralSettings.tsx:473
 msgid "Change Logo"
 msgstr "שינוי לוגו"
+
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:137
+msgid "Change members and their roles, invitations and custom roles, and sign people out."
+msgstr ""
 
 #: packages/admin/src/components/PublishingDateTimeEditor.tsx:685
 msgid "Change publication date"
@@ -4745,11 +4764,6 @@ msgstr "לחצו על הקישור הזה כדי להתחבר אל {siteName}:"
 msgid "Click to copy"
 msgstr ""
 
-#. js-lingui-explicit-id
-#: packages/admin/src/locales/server.ts:134
-msgid "visualEditing.close"
-msgstr ""
-
 #: packages/admin/src/components/BulkTagDialog.tsx:275
 #: packages/admin/src/components/calendar/CalendarEntryPanel.tsx:328
 #: packages/admin/src/components/comments/CommentDetail.tsx:60
@@ -4777,6 +4791,11 @@ msgstr ""
 #: packages/admin/src/locales/KumoTranslationsProvider.tsx:13
 msgid "Close"
 msgstr "סגירה"
+
+#. js-lingui-explicit-id
+#: packages/admin/src/locales/server.ts:134
+msgid "visualEditing.close"
+msgstr ""
 
 #: packages/admin/src/components/BylineCreditsEditor.tsx:326
 msgid "Close byline search"
@@ -5085,11 +5104,11 @@ msgstr ""
 msgid "Companies that may use them"
 msgstr ""
 
-#: packages/admin/src/components/dashboard/CompanyInsights.tsx:66
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:69
 msgid "Company and site"
 msgstr ""
 
-#: packages/admin/src/components/dashboard/CompanyInsights.tsx:56
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:59
 #: packages/admin/src/components/dashboard/CompanyInsights.tsx:101
 msgid "Compare companies"
 msgstr ""
@@ -5122,7 +5141,8 @@ msgstr "הגדרת שדה"
 msgid "Configure the email provider, view pipeline status, and send test emails"
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:437
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:491
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:271
 msgid "Confirm"
 msgstr "אישור"
 
@@ -5255,7 +5275,7 @@ msgstr "שפת התוכן"
 msgid "Content languages"
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:47
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:56
 msgid "Content Read"
 msgstr "קריאת תוכן"
 
@@ -5319,7 +5339,7 @@ msgstr "תוכן המשתמש בפריט מדיה זה עשוי להציג קי�
 msgid "Content was skipped because it already exists"
 msgstr "התוכן דולג כי הוא כבר קיים"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:52
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:61
 msgid "Content Write"
 msgstr "כתיבת תוכן"
 
@@ -5393,7 +5413,8 @@ msgstr "תורם/ת"
 msgid "Copied"
 msgstr "הועתק"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:323
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:374
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:158
 #: packages/admin/src/components/users/InviteUserModal.tsx:169
 msgid "Copied to clipboard"
 msgstr "הועתק ללוח"
@@ -5440,12 +5461,18 @@ msgstr "העתקת הקבלה"
 msgid "Copy slug"
 msgstr "העתקת slug"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:273
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:324
 msgid "Copy this token now — it won't be shown again."
 msgstr "העתיקו את האסימון הזה כעת — הוא לא יוצג שוב."
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:307
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:314
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:115
+msgid "Copy this token now. It won't be shown again. Paste it into mgneb desktop. It is stored in your Keychain, never on disk."
+msgstr ""
+
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:358
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:365
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:143
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:150
 msgid "Copy token"
 msgstr "העתקת אסימון"
 
@@ -5822,7 +5849,7 @@ msgstr "יצירת תפריט"
 msgid "Create new {singularLower}"
 msgstr "יצירת {singularLower} חדש/ה"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:244
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:295
 msgid "Create New Token"
 msgstr "יצירת אסימון חדש"
 
@@ -5843,9 +5870,9 @@ msgid "Create passkey"
 msgstr "יצירת מפתח גישה"
 
 #: packages/admin/src/components/Settings.tsx:154
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:211
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:245
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:344
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:262
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:296
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:396
 msgid "Create personal access tokens for programmatic API access"
 msgstr "יצירת אסימוני גישה אישיים לגישת API תוכניתית"
 
@@ -5913,8 +5940,9 @@ msgstr "יצירת מונחי טקסונומיה ושינוי סיווגי תו�
 msgid "Create team"
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:253
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:561
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:304
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:649
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:211
 msgid "Create Token"
 msgstr "יצירת אסימון"
 
@@ -5942,20 +5970,24 @@ msgstr "יצירת הראשון שלכם"
 msgid "Create your first reusable content section to get started."
 msgstr "צרו את מקטע התוכן הראשון שלכם לשימוש חוזר כדי להתחיל."
 
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:142
+msgid "Create, change and delete teams and their members."
+msgstr ""
+
 #: packages/admin/src/lib/api/marketplace.ts:423
 #: packages/admin/src/lib/api/marketplace.ts:450
 msgid "Create, update, and delete content"
 msgstr "יצירה, עדכון ומחיקת תוכן"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:83
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:92
 msgid "Create, update, and delete navigation menus"
 msgstr "יצירה, עדכון ומחיקת תפריטי ניווט"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:78
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:87
 msgid "Create, update, and delete taxonomy terms"
 msgstr "יצירה, עדכון ומחיקת מונחי טקסונומיה"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:53
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:62
 msgid "Create, update, delete content"
 msgstr "יצירה, עדכון ומחיקת תוכן"
 
@@ -5963,7 +5995,8 @@ msgstr "יצירה, עדכון ומחיקת תוכן"
 #: packages/admin/src/components/ContentSettingsPanel.tsx:1135
 #: packages/admin/src/components/ContentTypeEditor.tsx:667
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:33
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:379
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:431
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:230
 #: packages/admin/src/components/users/UserDetail.tsx:223
 msgid "Created"
 msgstr "נוצר"
@@ -6008,7 +6041,8 @@ msgstr "מתבצעת יצירת עותק חתוך..."
 #: packages/admin/src/components/Redirects.tsx:311
 #: packages/admin/src/components/RelationFormPanel.tsx:148
 #: packages/admin/src/components/Sections.tsx:306
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:561
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:649
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:211
 #: packages/admin/src/components/TaxonomyManager.tsx:1023
 #: packages/admin/src/components/Widgets.tsx:530
 msgid "Creating..."
@@ -6884,7 +6918,8 @@ msgstr ""
 #: packages/admin/src/components/editor/ImageUploadExtension.ts:117
 #: packages/admin/src/components/editorial/MarginComments.tsx:543
 #: packages/admin/src/components/EditorPreviewPane.tsx:495
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:282
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:333
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:119
 msgid "Dismiss"
 msgstr "סגירה"
 
@@ -7026,7 +7061,7 @@ msgstr "הורדת {0}"
 msgid "Download a complete backup of your site: all content (including drafts and trash), collections, taxonomies, menus, widgets, media metadata, and site settings. User accounts and secrets are never included."
 msgstr "הורידו גיבוי מלא של האתר שלכם: כל התוכן (כולל טיוטות ופח), אוספים, טקסונומיות, תפריטים, וידג׳טים, מטא-נתוני מדיה והגדרות אתר. חשבונות משתמשים וסודות אינם נכללים לעולם."
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:103
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:112
 msgid "Download a copy of the entire site, including drafts, media, settings, and author emails. Admin includes this; choose it instead of Admin to give an agent narrower access."
 msgstr "הורדת עותק של האתר כולו, כולל טיוטות, מדיה, הגדרות וכתובות האימייל של הכותבים. ההרשאה מנהל/ת כוללת זאת; בחרו בה במקום מנהל/ת כדי לתת לסוכן גישה מצומצמת יותר."
 
@@ -7258,7 +7293,7 @@ msgstr "למשל, application/zip או .pdf"
 msgid "e.g. import, blog"
 msgstr "למשל, import, blog"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:505
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:582
 msgid "e.g., CI/CD Pipeline"
 msgstr "למשל, צינור CI/CD"
 
@@ -8275,8 +8310,10 @@ msgstr ""
 msgid "Expires {expires}"
 msgstr "בתוקף עד {expires}"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:386
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:547
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:438
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:635
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:198
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:235
 msgid "Expiry"
 msgstr "תפוגה"
 
@@ -8507,7 +8544,8 @@ msgstr "יצירת מנהל/ת נכשלה"
 msgid "Failed to create allowed domain"
 msgstr ""
 
-#: packages/admin/src/lib/api/api-tokens.ts:91
+#: packages/admin/src/lib/api/api-tokens.ts:124
+#: packages/admin/src/lib/api/api-tokens.ts:151
 msgid "Failed to create API token"
 msgstr ""
 
@@ -8822,7 +8860,8 @@ msgstr ""
 msgid "Failed to fetch allowed domains"
 msgstr ""
 
-#: packages/admin/src/lib/api/api-tokens.ts:76
+#: packages/admin/src/lib/api/api-tokens.ts:109
+#: packages/admin/src/lib/api/api-tokens.ts:137
 msgid "Failed to fetch API tokens"
 msgstr ""
 
@@ -9589,7 +9628,8 @@ msgstr ""
 msgid "Failed to revert the release"
 msgstr ""
 
-#: packages/admin/src/lib/api/api-tokens.ts:102
+#: packages/admin/src/lib/api/api-tokens.ts:156
+#: packages/admin/src/lib/api/api-tokens.ts:167
 msgid "Failed to revoke API token"
 msgstr "ביטול אסימון API נכשל"
 
@@ -10356,7 +10396,7 @@ msgstr "מלא"
 msgid "Full access"
 msgstr "גישה מלאה"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:118
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:167
 msgid "Full admin access"
 msgstr "גישת ניהול מלאה"
 
@@ -10725,8 +10765,10 @@ msgstr ""
 msgid "Hide the site beside the editor"
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:294
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:301
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:345
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:352
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:130
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:137
 msgid "Hide token"
 msgstr "הסתרת אסימון"
 
@@ -10900,11 +10942,11 @@ msgstr "הסמל מטושטש עקב בדיקת תמונה"
 msgid "ID"
 msgstr "מזהה"
 
-#: packages/admin/src/components/dashboard/CompanyInsights.tsx:49
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:52
 msgid "Idle"
 msgstr ""
 
-#: packages/admin/src/components/dashboard/CompanyInsights.tsx:38
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:41
 msgid "Idle drafts"
 msgstr ""
 
@@ -11032,7 +11074,7 @@ msgstr "תמונות"
 msgid "Images in the media library of {0}."
 msgstr ""
 
-#: packages/admin/src/components/dashboard/CompanyInsights.tsx:44
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:47
 #: packages/admin/src/components/dashboard/ContentInsights.tsx:249
 msgid "Images without alt text"
 msgstr ""
@@ -11062,7 +11104,7 @@ msgstr "ייבוא {0}"
 msgid "Import a site package"
 msgstr "ייבוא חבילת אתר"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:113
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:122
 msgid "Import a site package into this site while it is empty, overwriting its initial setup. Admin includes this; choose it instead of Admin to give an agent narrower access."
 msgstr "ייבוא חבילת אתר לאתר הזה כל עוד הוא ריק, תוך דריסת ההגדרה הראשונית שלו. ההרשאה מנהל/ת כוללת זאת; בחרו בה במקום מנהל/ת כדי לתת לסוכן גישה מצומצמת יותר."
 
@@ -11213,8 +11255,8 @@ msgstr ""
 msgid "In a brand kit"
 msgstr ""
 
-#: packages/admin/src/components/dashboard/CompanyInsights.tsx:39
-#: packages/admin/src/components/dashboard/CompanyInsights.tsx:48
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:42
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:51
 #: packages/admin/src/components/dashboard/ContentInsights.tsx:223
 #: packages/admin/src/components/review/EntryReviewBar.tsx:94
 msgid "In review"
@@ -11398,6 +11440,10 @@ msgstr "התקנה"
 msgid "Install {0} on {1}"
 msgstr ""
 
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:147
+msgid "Install and remove plugins from the plugin store on a site."
+msgstr ""
+
 #: packages/admin/src/components/MarketplacePluginDetail.tsx:208
 msgid "Install blocked"
 msgstr "ההתקנה נחסמה"
@@ -11523,7 +11569,7 @@ msgstr "הזמנת חבר/ת הצוות הראשון שלכם"
 msgid "Invited"
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:98
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:107
 msgid "Invoke MCP tools from all enabled plugins"
 msgstr "הפעלת כלי MCP מכל התוספים המופעלים"
 
@@ -11531,7 +11577,7 @@ msgstr "הפעלת כלי MCP מכל התוספים המופעלים"
 msgid "Invoke MCP tools from the {pluginId} plugin"
 msgstr "הפעלת כלי MCP מהתוסף {pluginId}"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:538
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:626
 msgid "Invoke only this plugin's enabled MCP tools"
 msgstr "הפעלת כלי MCP מופעלים של תוסף זה בלבד"
 
@@ -11545,6 +11591,15 @@ msgstr ""
 
 #: packages/admin/src/components/multisite/GroupAssetPanel.tsx:333
 msgid "It can't be deleted while a site uses it."
+msgstr ""
+
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:590
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:100
+msgid "IT dashboard (mgneb desktop)"
+msgstr ""
+
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:83
+msgid "IT dashboard tokens"
 msgstr ""
 
 #: packages/admin/src/components/ContentEditor.tsx:3381
@@ -11875,7 +11930,8 @@ msgstr "עודכן לאחרונה"
 msgid "Last updated (default)"
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:394
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:446
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:240
 #: packages/admin/src/components/settings/PasskeyItem.tsx:134
 msgid "Last used"
 msgstr "נעשה בו שימוש לאחרונה"
@@ -12353,7 +12409,7 @@ msgstr "מתבצעת טעינת וידג׳טים..."
 #: packages/admin/src/components/revisions/RevisionRollbackDialog.tsx:138
 #: packages/admin/src/components/SandboxedPluginPage.tsx:184
 #: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:230
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:221
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:272
 #: packages/admin/src/components/settings/BackupSettings.tsx:156
 #: packages/admin/src/components/settings/EmailSettings.tsx:192
 #: packages/admin/src/components/settings/LandingPageSetting.tsx:72
@@ -12738,7 +12794,7 @@ msgstr ""
 msgid "Media pagination"
 msgstr "חלוקת מדיה לעמודים"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:57
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:66
 msgid "Media Read"
 msgstr "קריאת מדיה"
 
@@ -12780,7 +12836,7 @@ msgstr "מעקב השימוש במדיה מוגדר"
 msgid "Media usage tracking needs attention"
 msgstr "מעקב השימוש במדיה דורש תשומת לב"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:62
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:71
 msgid "Media Write"
 msgstr "כתיבת מדיה"
 
@@ -12877,7 +12933,7 @@ msgstr "תפריטים"
 msgid "Menus ({0})"
 msgstr "תפריטים ({0})"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:82
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:91
 msgid "Menus Manage"
 msgstr "ניהול תפריטים"
 
@@ -12906,6 +12962,11 @@ msgstr "תוכן תגית meta לאימות Google Search Console"
 #: packages/admin/src/components/WordPressImport.tsx:1912
 msgid "Meta titles, descriptions, and social images"
 msgstr "כותרות meta, תיאורים ותמונות חברתיות"
+
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:545
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:95
+msgid "mgneb desktop"
+msgstr ""
 
 #: packages/admin/src/components/MarketplaceMigrationBanner.tsx:18
 msgid "Migration guide"
@@ -12968,7 +13029,7 @@ msgstr "ניהול תגובות"
 msgid "Moderation Signals"
 msgstr "אותות ניהול תגובות"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:73
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:82
 msgid "Modify collection schemas"
 msgstr "שינוי סכמות אוספים"
 
@@ -13252,6 +13313,34 @@ msgstr "בחירה מרובה"
 #: packages/admin/src/components/FieldEditor.tsx:671
 msgid "Multi-line plain text"
 msgstr "טקסט פשוט מרובה שורות"
+
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:136
+msgid "Multi-site: people"
+msgstr ""
+
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:146
+msgid "Multi-site: plugins"
+msgstr ""
+
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:126
+msgid "Multi-site: read"
+msgstr ""
+
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:151
+msgid "Multi-site: settings"
+msgstr ""
+
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:131
+msgid "Multi-site: sites"
+msgstr ""
+
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:141
+msgid "Multi-site: teams"
+msgstr ""
+
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:156
+msgid "Multi-site: webhooks"
+msgstr ""
 
 #: packages/admin/src/components/FieldEditor.tsx:707
 msgid "Multiple choices from options"
@@ -13586,7 +13675,7 @@ msgstr ""
 msgid "No alt text"
 msgstr "אין טקסט חלופי"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:423
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:475
 msgid "No API tokens yet. Create one to get started."
 msgstr "עדיין אין אסימוני API. צרו אחד כדי להתחיל."
 
@@ -13795,7 +13884,7 @@ msgstr ""
 msgid "No exact match on this site"
 msgstr "אין התאמה מדויקת באתר הזה"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:33
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:37
 msgid "No expiry"
 msgstr "ללא תפוגה"
 
@@ -13866,6 +13955,10 @@ msgstr ""
 #: packages/admin/src/components/InviteAcceptPage.tsx:224
 msgid "No invite token provided"
 msgstr "לא סופק אסימון הזמנה"
+
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:218
+msgid "No IT dashboard tokens yet."
+msgstr ""
 
 #: packages/admin/src/components/BlockListField.tsx:885
 #: packages/admin/src/components/JsonShapeField.tsx:644
@@ -14135,7 +14228,7 @@ msgstr "לא נמצאו מקטעים"
 msgid "No sections yet"
 msgstr "עדיין אין מקטעים"
 
-#: packages/admin/src/components/dashboard/CompanyInsights.tsx:43
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:46
 msgid "No SEO description"
 msgstr ""
 
@@ -14351,7 +14444,7 @@ msgstr "לא הוגדר"
 msgid "Not set. Crops keep the center in view."
 msgstr ""
 
-#: packages/admin/src/components/dashboard/CompanyInsights.tsx:41
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:44
 msgid "Not updated 6+ months"
 msgstr ""
 
@@ -15371,7 +15464,7 @@ msgid "Plugin MCP access updated"
 msgstr "גישת MCP של תוסף עודכנה"
 
 #: packages/admin/src/components/DeviceAuthorizePage.tsx:497
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:97
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:106
 msgid "Plugin MCP Tools"
 msgstr "כלי MCP של תוסף"
 
@@ -15435,8 +15528,8 @@ msgid "Plugin store"
 msgstr ""
 
 #. placeholder {0}: plugin.name
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:533
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:536
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:621
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:624
 msgid "Plugin tools: {0}"
 msgstr "כלי תוסף: {0}"
 
@@ -15769,7 +15862,7 @@ msgstr "פרסום, ביטול פרסום, תזמון וביטול תזמון ש
 #: packages/admin/src/components/ContentStatusBadge.tsx:59
 #: packages/admin/src/components/ContentTypeEditor.tsx:666
 #: packages/admin/src/components/Dashboard.tsx:1031
-#: packages/admin/src/components/dashboard/CompanyInsights.tsx:50
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:53
 #: packages/admin/src/components/dashboard/ContentInsights.tsx:168
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:36
 #: packages/admin/src/components/releases/release-display.tsx:13
@@ -15813,7 +15906,7 @@ msgstr "פורסם על ידי <0/>"
 msgid "Published per week"
 msgstr ""
 
-#: packages/admin/src/components/dashboard/CompanyInsights.tsx:40
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:43
 msgid "Published, 12 weeks"
 msgstr ""
 
@@ -15907,15 +16000,23 @@ msgstr ""
 msgid "Read and change email your site sends"
 msgstr "קריאה ושינוי של הדואר שהאתר שולח"
 
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:162
+msgid "Read and export the audit history of every site."
+msgstr ""
+
 #: packages/admin/src/lib/api/marketplace.ts:425
 msgid "Read and restore trashed content"
 msgstr "קריאה ושחזור תוכן מהפח"
+
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:157
+msgid "Read and retry webhook deliveries and change endpoints."
+msgstr ""
 
 #: packages/admin/src/lib/api/marketplace.ts:428
 msgid "Read collection and field definitions"
 msgstr "קריאת הגדרות אוסף ושדה"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:68
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:77
 msgid "Read collection schemas"
 msgstr "קריאת סכמות אוספים"
 
@@ -15923,7 +16024,7 @@ msgstr "קריאת סכמות אוספים"
 msgid "Read comment bodies, author email addresses, pseudonymous IP hashes, user agents, and moderation metadata"
 msgstr "קריאת גופי תגובות, כתובות אימייל של כותבים/ות, גיבובי IP בדויים, סוכני משתמש ומטא-נתוני ניהול תגובות"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:48
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:57
 msgid "Read content entries"
 msgstr "קריאת פריטי תוכן"
 
@@ -15931,7 +16032,7 @@ msgstr "קריאת פריטי תוכן"
 msgid "Read media file contents"
 msgstr "קריאת תוכן קובצי מדיה"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:58
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:67
 msgid "Read media files"
 msgstr "קריאת קובצי מדיה"
 
@@ -15951,9 +16052,13 @@ msgstr "קריאת היסטוריית גרסאות תוכן שנשמרה"
 msgid "Read selected unsaved editor content after you explicitly invoke the plugin"
 msgstr "קריאת תוכן נבחר שלא נשמר בעורך, אחרי הפעלה מפורשת של התוסף"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:88
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:97
 msgid "Read site settings"
 msgstr "קריאת הגדרות אתר"
+
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:127
+msgid "Read sites, organizations, people, teams, roles, plugins and health. Deployment Admins only."
+msgstr ""
 
 #: packages/admin/src/lib/api/marketplace.ts:441
 #: packages/admin/src/lib/api/marketplace.ts:453
@@ -17175,22 +17280,32 @@ msgstr ""
 msgid "Revisions"
 msgstr "גרסאות"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:205
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:208
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:415
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:256
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:259
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:467
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:257
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:270
 msgid "Revoke token"
 msgstr "ביטול אסימון"
 
 #. placeholder {0}: token.name
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:413
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:465
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:255
 msgid "Revoke token {0}"
 msgstr "ביטול אסימון {0}"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:435
+#. placeholder {0}: toRevoke.name
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:270
+msgid "Revoke token: {0}"
+msgstr ""
+
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:489
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:269
 msgid "Revoke?"
 msgstr "לבטל?"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:438
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:492
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:272
 msgid "Revoking..."
 msgstr "בביטול..."
 
@@ -17660,7 +17775,7 @@ msgstr ""
 msgid "Scheduled publishing needs attention"
 msgstr "פרסום מתוזמן דורש תשומת לב"
 
-#: packages/admin/src/components/dashboard/CompanyInsights.tsx:42
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:45
 #: packages/admin/src/components/dashboard/ContentInsights.tsx:236
 #: packages/admin/src/components/dashboard/ContentInsights.tsx:274
 msgid "Scheduled this week"
@@ -17686,16 +17801,17 @@ msgstr "שינויי סכמה"
 msgid "Schema preparation failed"
 msgstr "הכנת הסכמה נכשלה"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:67
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:76
 msgid "Schema Read"
 msgstr "קריאת סכמה"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:72
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:81
 msgid "Schema Write"
 msgstr "כתיבת סכמה"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:372
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:511
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:424
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:599
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:192
 msgid "Scopes"
 msgstr "היקפים"
 
@@ -18287,6 +18403,10 @@ msgstr "בחירה"
 msgid "Selection actions"
 msgstr ""
 
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:593
+msgid "Selects the multi-site and audit scopes, for 30 days."
+msgstr ""
+
 #: packages/admin/src/components/Settings.tsx:130
 #: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:219
 #: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:241
@@ -18510,11 +18630,11 @@ msgstr "בהגדרה..."
 msgid "Settings"
 msgstr "הגדרות"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:92
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:101
 msgid "Settings Manage"
 msgstr "ניהול הגדרות"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:87
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:96
 msgid "Settings Read"
 msgstr "קריאת הגדרות"
 
@@ -18652,8 +18772,10 @@ msgstr ""
 msgid "Show thumbnails"
 msgstr "הצגת תמונות ממוזערות"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:294
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:301
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:345
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:352
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:130
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:137
 msgid "Show token"
 msgstr "הצגת אסימון"
 
@@ -18864,7 +18986,7 @@ msgstr ""
 msgid "Site didn't answer ({status})"
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:102
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:111
 msgid "Site Export"
 msgstr "ייצוא אתר"
 
@@ -18892,11 +19014,11 @@ msgstr "זהות האתר הוחלה (כותרת, סלוגן, לוגו)"
 msgid "Site identity, logo, favicon, and reading preferences"
 msgstr "זהות האתר, לוגו, סמל אתר והעדפות קריאה"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:112
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:121
 msgid "Site Import"
 msgstr "ייבוא אתר"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:107
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:116
 msgid "Site Import Analysis"
 msgstr "ניתוח ייבוא אתר"
 
@@ -19620,7 +19742,7 @@ msgstr ""
 msgid "Taxonomies"
 msgstr "טקסונומיות"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:77
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:86
 msgid "Taxonomies Manage"
 msgstr "ניהול טקסונומיות"
 
@@ -21131,12 +21253,15 @@ msgstr ""
 msgid "Token {0} · expires {expires}"
 msgstr "אסימון {0} · תוקף עד {expires}"
 
+#. placeholder {0}: created.info.name
 #. placeholder {0}: newToken.info.name
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:270
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:321
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:112
 msgid "Token created: {0}"
 msgstr "אסימון נוצר: {0}"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:502
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:579
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:186
 msgid "Token Name"
 msgstr "שם אסימון"
 
@@ -21150,6 +21275,10 @@ msgstr ""
 
 #: packages/admin/src/lib/api/users.ts:393
 msgid "Token verification failed"
+msgstr ""
+
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:84
+msgid "Tokens for mgneb desktop to manage sites, people, teams, plugins and settings, and read the audit history. Only Deployment Admins can create them, and they expire within 90 days."
 msgstr ""
 
 #: packages/admin/src/components/editor/codeBlockLanguages.ts:55
@@ -21712,7 +21841,7 @@ msgstr "עדכון מתוזמן"
 msgid "Update settings for {0}"
 msgstr "עדכון הגדרות עבור {0}"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:93
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:102
 msgid "Update site settings"
 msgstr "עדכון הגדרות אתר"
 
@@ -21814,7 +21943,7 @@ msgstr "העלאת קובץ ייצוא"
 msgid "Upload an image to get started"
 msgstr "העלו תמונה כדי להתחיל"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:63
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:72
 msgid "Upload and delete media"
 msgstr "העלאה ומחיקת מדיה"
 
@@ -21879,7 +22008,7 @@ msgstr ""
 msgid "Upload rules saved"
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:108
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:117
 msgid "Upload site packages and check whether they can be imported. Admin includes this; choose it instead of Admin to give an agent narrower access."
 msgstr "העלאת חבילות אתר ובדיקה אם ניתן לייבא אותן. הרשאת מנהל/ת כוללת זאת; בחרו בה במקום מנהל/ת כדי לתת לסוכן גישה מצומצמת יותר."
 

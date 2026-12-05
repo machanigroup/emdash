@@ -14,7 +14,7 @@ import { isParseError, parseBody, parseQuery } from "#api/parse.js";
 import { orgCreateBody, orgListQuery } from "#api/schemas.js";
 
 export const GET: APIRoute = async ({ url, locals }) => {
-	const request = multiSiteRequest(locals);
+	const request = multiSiteRequest(locals, "multisite:read");
 	if (request instanceof Response) return request;
 	const query = parseQuery(url, orgListQuery);
 	if (isParseError(query)) return query;
@@ -22,7 +22,7 @@ export const GET: APIRoute = async ({ url, locals }) => {
 };
 
 export const POST: APIRoute = async ({ request, locals }) => {
-	const multiSite = multiSiteRequest(locals);
+	const multiSite = multiSiteRequest(locals, "multisite:sites");
 	if (multiSite instanceof Response) return multiSite;
 	const body = await parseBody(request, orgCreateBody);
 	if (isParseError(body)) return body;

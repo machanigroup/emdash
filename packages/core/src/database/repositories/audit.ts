@@ -1,6 +1,7 @@
 import type { Kysely } from "kysely";
 import { ulid } from "ulidx";
 
+import { getRequestContext } from "../../request-context.js";
 import type { Database, AuditLogTable } from "../types.js";
 import { encodeCursor, decodeCursor, type FindManyResult } from "./types.js";
 
@@ -71,11 +72,16 @@ export interface AuditLog {
 	resourceId: string | null;
 	details: Record<string, unknown> | null;
 	status: AuditStatus | null;
+	/** The API or OAuth token that made the change, when one did. */
+	actorTokenId: string | null;
+	actorTokenName: string | null;
 }
 
 export interface CreateAuditLogInput {
 	actorId?: string;
 	actorIp?: string;
+	/** Defaults to the token the current request authenticated with. */
+	actorToken?: { id: string; name: string | null } | null;
 	action: AuditAction;
 	resourceType?: string;
 	resourceId?: string;
@@ -110,10 +116,13 @@ export class AuditRepository {
 	async log(input: CreateAuditLogInput): Promise<AuditLog> {
 		const id = ulid();
 
+		const token =
+			input.actorToken === undefined ? getRequestContext()?.actorToken : input.actorToken;
 		const row: Omit<AuditLogTable, "timestamp"> = {
 			id,
 			actor_id: input.actorId ?? null,
 			actor_ip: input.actorIp ?? null,
+			...(token ? { actor_token_id: token.id, actor_token_name: token.name } : {}),
 			action: input.action,
 			resource_type: input.resourceType ?? null,
 			resource_id: input.resourceId ?? null,
@@ -317,6 +326,8 @@ export class AuditRepository {
 		resource_id: string | null;
 		details: string | null;
 		status: string | null;
+		actor_token_id?: string | null;
+		actor_token_name?: string | null;
 	}): AuditLog {
 		return {
 			id: row.id,
@@ -330,6 +341,8 @@ export class AuditRepository {
 			details: row.details ? JSON.parse(row.details) : null,
 			// eslint-disable-next-line typescript/no-unsafe-type-assertion -- DB stores string; validated at insert but linter can't follow
 			status: row.status as AuditStatus | null,
+			actorTokenId: row.actor_token_id ?? null,
+			actorTokenName: row.actor_token_name ?? null,
 		};
 	}
 }

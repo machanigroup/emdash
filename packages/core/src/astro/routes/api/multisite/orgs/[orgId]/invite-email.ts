@@ -16,7 +16,7 @@ import { isParseError, parseBody, parseQuery } from "#api/parse.js";
 import { inviteEmailPreviewQuery, inviteEmailTestBody } from "#api/schemas.js";
 
 export const GET: APIRoute = async ({ params, locals, request, url }) => {
-	const multiSite = multiSiteRequest(locals, request, { createStorage });
+	const multiSite = multiSiteRequest(locals, "multisite:read", request, { createStorage });
 	if (multiSite instanceof Response) return multiSite;
 	if (!params.orgId) return apiError("MISSING_PARAM", "Missing organization id", 400);
 	const query = parseQuery(url, inviteEmailPreviewQuery);
@@ -27,7 +27,7 @@ export const GET: APIRoute = async ({ params, locals, request, url }) => {
 };
 
 export const POST: APIRoute = async ({ params, locals, request }) => {
-	const multiSite = multiSiteRequest(locals, request, { createStorage });
+	const multiSite = multiSiteRequest(locals, "multisite:settings", request, { createStorage });
 	if (multiSite instanceof Response) return multiSite;
 	if (!params.orgId) return apiError("MISSING_PARAM", "Missing organization id", 400);
 	const body = await parseBody(request, inviteEmailTestBody);

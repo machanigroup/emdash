@@ -14,7 +14,7 @@ import { isParseError, parseBody } from "#api/parse.js";
 import { customRoleBody } from "#api/schemas.js";
 
 export const PUT: APIRoute = async ({ params, request, locals }) => {
-	const multiSite = multiSiteRequest(locals, request);
+	const multiSite = multiSiteRequest(locals, "multisite:people", request);
 	if (multiSite instanceof Response) return multiSite;
 	if (!params.orgId || !params.roleId)
 		return apiError("MISSING_PARAM", "Missing organization or role id", 400);
@@ -26,7 +26,7 @@ export const PUT: APIRoute = async ({ params, request, locals }) => {
 };
 
 export const DELETE: APIRoute = async ({ params, request, locals }) => {
-	const multiSite = multiSiteRequest(locals, request);
+	const multiSite = multiSiteRequest(locals, "multisite:people", request);
 	if (multiSite instanceof Response) return multiSite;
 	if (!params.orgId || !params.roleId)
 		return apiError("MISSING_PARAM", "Missing organization or role id", 400);

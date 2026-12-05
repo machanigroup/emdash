@@ -15,7 +15,7 @@ import { isParseError, parseBody } from "#api/parse.js";
 import { siteUpdateBody } from "#api/schemas.js";
 
 export const PATCH: APIRoute = async ({ params, request, locals }) => {
-	const multiSite = multiSiteRequest(locals);
+	const multiSite = multiSiteRequest(locals, "multisite:sites");
 	if (multiSite instanceof Response) return multiSite;
 	if (!params.siteId) return apiError("MISSING_PARAM", "Missing site id", 400);
 	const body = await parseBody(request, siteUpdateBody);

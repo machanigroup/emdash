@@ -5,7 +5,9 @@ import { after } from "../after.js";
 import type { EmDashConfig } from "../astro/integration/runtime.js";
 import type { SiteRouter } from "../astro/middleware/site.js";
 import type { EmDashHandlers } from "../astro/types.js";
+import type { DeploymentScope } from "../auth/api-tokens.js";
 import { getClientIp } from "../auth/rate-limit.js";
+import { requireScope } from "../auth/scopes.js";
 import { getTrustedProxyHeaders } from "../auth/trusted-proxy.js";
 import { OptionsRepository } from "../database/repositories/options.js";
 import { oauthSiteRole } from "../multisite/oauth.js";
@@ -104,6 +106,13 @@ function inviteMail(
 export type SiteStorageFactory = Parameters<typeof siteMediaUrlResolver>[1];
 
 /**
+ * The token scope a multi-site route method requires: a deployment scope for
+ * the IT dashboard's areas, or `admin` for everything else. Sessions are not
+ * limited by scopes.
+ */
+export type MultiSiteRouteScope = DeploymentScope | "admin";
+
+/**
  * The handler context and signed-in user for a multi-site management route,
  * or the error response to return. These routes only exist on the shared
  * admin host, where the middleware provides the control plane.
@@ -113,7 +122,9 @@ export function multiSiteRequest(
 		emdashMultiSite?: { router: SiteRouter; config: EmDashConfig; runOnSite?: SiteRunner };
 		emdash?: Pick<EmDashHandlers, "db" | "email" | "config">;
 		user?: { id: string; role: RoleLevel };
+		tokenScopes?: string[];
 	},
+	scope: MultiSiteRouteScope,
 	request?: Request,
 	options: { createStorage?: SiteStorageFactory } = {},
 ): { ctx: MultiSiteHandlerContext; actor: MultiSiteActor } | Response {
@@ -123,6 +134,8 @@ export function multiSiteRequest(
 	}
 	const { user, emdash } = locals;
 	if (!user) return apiError("NOT_AUTHENTICATED", "Not authenticated", 401);
+	const denied = requireScope(locals, scope);
+	if (denied) return denied;
 	const { router } = multiSite;
 	return {
 		ctx: {

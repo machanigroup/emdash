@@ -16,7 +16,7 @@ import { siteMediaUrlResolver } from "#api/handlers/shared-media.js";
 import { multiSiteRequest } from "#api/multisite-route.js";
 
 export const GET: APIRoute = async ({ locals }) => {
-	const request = multiSiteRequest(locals);
+	const request = multiSiteRequest(locals, "multisite:read");
 	if (request instanceof Response) return request;
 	const router = locals.emdashMultiSite?.router;
 	return unwrapResult(

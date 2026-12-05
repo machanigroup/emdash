@@ -37,7 +37,7 @@ function siteRunner(locals: App.Locals): SiteRunner | null {
 }
 
 export const GET: APIRoute = async ({ params, locals }) => {
-	const request = multiSiteRequest(locals);
+	const request = multiSiteRequest(locals, "admin");
 	if (request instanceof Response) return request;
 	const runner = siteRunner(locals);
 	if (!runner) return apiError("NOT_FOUND", "Not found", 404);
@@ -55,7 +55,7 @@ export const GET: APIRoute = async ({ params, locals }) => {
 };
 
 export const POST: APIRoute = async ({ params, request, locals, cache }) => {
-	const multiSite = multiSiteRequest(locals, request);
+	const multiSite = multiSiteRequest(locals, "admin", request);
 	if (multiSite instanceof Response) return multiSite;
 	const runner = siteRunner(locals);
 	if (!runner) return apiError("NOT_FOUND", "Not found", 404);

@@ -13,6 +13,9 @@ import { apiError, handleError, unwrapResult } from "#api/error.js";
 import { handleApiTokenCreate, handleApiTokenList } from "#api/handlers/api-tokens.js";
 import { isParseError, parseBody } from "#api/parse.js";
 import { isValidScope } from "#auth/api-tokens.js";
+import { deploymentTokenExpiryError, holdsDeploymentScope } from "#auth/deployment-tokens.js";
+
+import { getRequestContext } from "../../../../../request-context.js";
 
 export const prerender = false;
 
@@ -62,6 +65,23 @@ export const POST: APIRoute = async ({ request, locals }) => {
 	try {
 		const body = await parseBody(request, createTokenSchema);
 		if (isParseError(body)) return body;
+
+		if (holdsDeploymentScope(body.scopes)) {
+			// On a multi-site deployment these tokens live with the control plane,
+			// where the multi-site routes look them up.
+			if (getRequestContext()?.siteId) {
+				return apiError(
+					"FORBIDDEN",
+					"Create tokens with multi-site or audit scopes from the admin host's IT dashboard tokens",
+					403,
+				);
+			}
+			if (locals.tokenScopes) {
+				return apiError("FORBIDDEN", "API tokens can't create tokens with these scopes", 403);
+			}
+			const expiryError = deploymentTokenExpiryError(body.scopes, body.expiresAt);
+			if (expiryError) return apiError("VALIDATION_ERROR", expiryError, 400);
+		}
 
 		const result = await handleApiTokenCreate(emdash.db, user.id, body);
 		return unwrapResult(result, 201);

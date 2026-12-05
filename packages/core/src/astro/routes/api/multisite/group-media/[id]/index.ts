@@ -21,7 +21,7 @@ import { isParseError, parseBody } from "#api/parse.js";
 import { groupMediaUpdateBody } from "#api/schemas.js";
 
 export const GET: APIRoute = async ({ locals, request, params, url }) => {
-	const group = groupLibraryRequest(locals, request, createStorage);
+	const group = groupLibraryRequest(locals, "admin", request, createStorage);
 	if (group instanceof Response) return group;
 	if (!params.id) return apiError("MISSING_PARAM", "Missing asset id", 400);
 	return unwrapResult(
@@ -35,7 +35,7 @@ export const GET: APIRoute = async ({ locals, request, params, url }) => {
 };
 
 export const PATCH: APIRoute = async ({ locals, request, params }) => {
-	const group = groupLibraryRequest(locals, request, createStorage);
+	const group = groupLibraryRequest(locals, "admin", request, createStorage);
 	if (group instanceof Response) return group;
 	if (!params.id) return apiError("MISSING_PARAM", "Missing asset id", 400);
 	const body = await parseBody(request, groupMediaUpdateBody);
@@ -44,7 +44,7 @@ export const PATCH: APIRoute = async ({ locals, request, params }) => {
 };
 
 export const DELETE: APIRoute = async ({ locals, request, params }) => {
-	const group = groupLibraryRequest(locals, request, createStorage);
+	const group = groupLibraryRequest(locals, "admin", request, createStorage);
 	if (group instanceof Response) return group;
 	if (!params.id) return apiError("MISSING_PARAM", "Missing asset id", 400);
 	return unwrapResult(await handleGroupMediaDelete(group.deps, group.actor, params.id));

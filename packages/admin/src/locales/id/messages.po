@@ -1628,6 +1628,10 @@ msgstr ""
 msgid "{unregisteredFiles, plural, one {At least # unregistered file} other {At least # unregistered files}}"
 msgstr ""
 
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:68
+msgid "{value} days"
+msgstr ""
+
 #: packages/admin/src/components/revisions/RevisionList.tsx:241
 msgid "{when}, {author}"
 msgstr "{when}, {author}"
@@ -1824,7 +1828,7 @@ msgstr "<0>Seret</0> untuk memindahkan"
 msgid "1 post updated"
 msgstr "1 postingan diperbarui"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:37
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:41
 msgid "1 year"
 msgstr "1 tahun"
 
@@ -1860,7 +1864,7 @@ msgstr "3. Gulir ke \"Kata Sandi Aplikasi\""
 msgid "3. Select \"All content\""
 msgstr "3. Pilih \"Semua konten\""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:35
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:39
 msgid "30 days"
 msgstr "30 hari"
 
@@ -1912,11 +1916,11 @@ msgstr "5. Salin kata sandi yang dihasilkan"
 msgid "5. Upload the file here"
 msgstr "5. Unggah berkas di sini"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:34
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:38
 msgid "7 days"
 msgstr "7 hari"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:36
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:40
 msgid "90 days"
 msgstr "90 hari"
 
@@ -2557,6 +2561,10 @@ msgstr "Tambahkan kolom metadata SEO (judul, deskripsi, gambar) dan sertakan dal
 msgid "Add site"
 msgstr ""
 
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:132
+msgid "Add sites and organizations, and change a site's name, hostnames, logo and status."
+msgstr ""
+
 #: packages/admin/src/components/FieldEditor.tsx:1623
 msgid "Add Sub-Field"
 msgstr "Tambahkan Sub-Kolom"
@@ -2721,7 +2729,7 @@ msgstr ""
 msgid "admin"
 msgstr "admin"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:117
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:166
 #: packages/admin/src/components/users/roleDefinitions.ts:42
 msgid "Admin"
 msgstr "Admin"
@@ -3052,9 +3060,9 @@ msgstr ""
 #: packages/admin/src/components/review/ReviewQueue.tsx:47
 #: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:161
 #: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:191
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:232
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:233
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:497
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:283
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:284
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:574
 #: packages/admin/src/components/settings/BackupSettings.tsx:105
 #: packages/admin/src/components/settings/BackupSettings.tsx:125
 #: packages/admin/src/components/settings/BackupSettings.tsx:168
@@ -3068,6 +3076,7 @@ msgstr ""
 #: packages/admin/src/components/settings/GeneralSettings.tsx:227
 #: packages/admin/src/components/settings/GeneralSettings.tsx:333
 #: packages/admin/src/components/settings/GeneralSettings.tsx:334
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:180
 #: packages/admin/src/components/settings/RestoreBackupSection.tsx:193
 #: packages/admin/src/components/settings/ReviewSettings.tsx:77
 #: packages/admin/src/components/settings/ReviewSettings.tsx:106
@@ -3225,8 +3234,8 @@ msgstr "Apa pun yang diketik ke dalam kolom yang diubah selama pemulihan akan hi
 
 #: packages/admin/src/components/Settings.tsx:149
 #: packages/admin/src/components/Settings.tsx:153
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:210
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:351
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:261
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:403
 #: packages/admin/src/router.tsx:3495
 msgid "API Tokens"
 msgstr "Token API"
@@ -3471,6 +3480,7 @@ msgstr "Audio"
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:276
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:536
 #: packages/admin/src/components/multisite/OrganizationsPage.tsx:172
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:161
 #: packages/admin/src/router.tsx:3829
 msgid "Audit history"
 msgstr ""
@@ -4030,8 +4040,9 @@ msgstr "Tidak dapat mencapai EmDash"
 #: packages/admin/src/components/Sections.tsx:300
 #: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:277
 #: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:420
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:249
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:300
 #: packages/admin/src/components/settings/ChangeDomainDialog.tsx:216
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:88
 #: packages/admin/src/components/settings/SecuritySettings.tsx:178
 #: packages/admin/src/components/tasks/TaskDialog.tsx:135
 #: packages/admin/src/components/TaxonomyManager.tsx:524
@@ -4163,6 +4174,10 @@ msgstr "Ubah"
 msgid "Change <0>{0}</0> from <1>{1}</1> to <2>{2}</2>? They will lose access to higher-level features."
 msgstr "Ubah <0>{0}</0> dari <1>{1}</1> ke <2>{2}</2>? Mereka akan kehilangan akses ke fitur tingkat lebih tinggi."
 
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:152
+msgid "Change deployment settings such as the invitation email."
+msgstr ""
+
 #: packages/admin/src/components/settings/ChangeDomainDialog.tsx:145
 #: packages/admin/src/components/settings/GeneralSettings.tsx:397
 msgid "Change domain"
@@ -4191,6 +4206,10 @@ msgstr "Ubah Gambar"
 #: packages/admin/src/components/settings/GeneralSettings.tsx:473
 msgid "Change Logo"
 msgstr "Ubah Logo"
+
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:137
+msgid "Change members and their roles, invitations and custom roles, and sign people out."
+msgstr ""
 
 #: packages/admin/src/components/PublishingDateTimeEditor.tsx:685
 msgid "Change publication date"
@@ -4744,11 +4763,6 @@ msgstr "Klik tautan ini untuk masuk ke {siteName}:"
 msgid "Click to copy"
 msgstr "Klik untuk menyalin"
 
-#. js-lingui-explicit-id
-#: packages/admin/src/locales/server.ts:134
-msgid "visualEditing.close"
-msgstr "Tutup"
-
 #: packages/admin/src/components/BulkTagDialog.tsx:275
 #: packages/admin/src/components/calendar/CalendarEntryPanel.tsx:328
 #: packages/admin/src/components/comments/CommentDetail.tsx:60
@@ -4775,6 +4789,11 @@ msgstr "Tutup"
 #: packages/admin/src/components/ToolbarFilters.tsx:50
 #: packages/admin/src/locales/KumoTranslationsProvider.tsx:13
 msgid "Close"
+msgstr "Tutup"
+
+#. js-lingui-explicit-id
+#: packages/admin/src/locales/server.ts:134
+msgid "visualEditing.close"
 msgstr "Tutup"
 
 #: packages/admin/src/components/BylineCreditsEditor.tsx:326
@@ -5084,11 +5103,11 @@ msgstr ""
 msgid "Companies that may use them"
 msgstr ""
 
-#: packages/admin/src/components/dashboard/CompanyInsights.tsx:66
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:69
 msgid "Company and site"
 msgstr ""
 
-#: packages/admin/src/components/dashboard/CompanyInsights.tsx:56
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:59
 #: packages/admin/src/components/dashboard/CompanyInsights.tsx:101
 msgid "Compare companies"
 msgstr ""
@@ -5121,7 +5140,8 @@ msgstr "Konfigurasikan Kolom"
 msgid "Configure the email provider, view pipeline status, and send test emails"
 msgstr "Konfigurasikan penyedia surel, lihat status aliran, dan kirimkan surel uji"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:437
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:491
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:271
 msgid "Confirm"
 msgstr "Konfirmasikan"
 
@@ -5254,7 +5274,7 @@ msgstr "Bahasa konten"
 msgid "Content languages"
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:47
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:56
 msgid "Content Read"
 msgstr "Baca Konten"
 
@@ -5318,7 +5338,7 @@ msgstr "Konten yang menggunakan item media ini mungkin menunjukkan referensi yan
 msgid "Content was skipped because it already exists"
 msgstr "Konten telah dilewati karena sudah ada"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:52
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:61
 msgid "Content Write"
 msgstr "Tulis Konten"
 
@@ -5392,7 +5412,8 @@ msgstr "Kontributor"
 msgid "Copied"
 msgstr "Disalin"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:323
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:374
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:158
 #: packages/admin/src/components/users/InviteUserModal.tsx:169
 msgid "Copied to clipboard"
 msgstr "Disalin ke papan klip"
@@ -5439,12 +5460,18 @@ msgstr "Salin struk"
 msgid "Copy slug"
 msgstr "Salin slug"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:273
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:324
 msgid "Copy this token now — it won't be shown again."
 msgstr "Salin token ini sekarang — tidak akan ditampilkan lagi."
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:307
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:314
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:115
+msgid "Copy this token now. It won't be shown again. Paste it into mgneb desktop. It is stored in your Keychain, never on disk."
+msgstr ""
+
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:358
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:365
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:143
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:150
 msgid "Copy token"
 msgstr "Salin token"
 
@@ -5821,7 +5848,7 @@ msgstr "Buat Menu"
 msgid "Create new {singularLower}"
 msgstr "Buat {singularLower} baru"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:244
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:295
 msgid "Create New Token"
 msgstr "Buat Token Baru"
 
@@ -5842,9 +5869,9 @@ msgid "Create passkey"
 msgstr "Buat kunci sandi"
 
 #: packages/admin/src/components/Settings.tsx:154
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:211
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:245
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:344
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:262
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:296
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:396
 msgid "Create personal access tokens for programmatic API access"
 msgstr "Buat token akses pribadi untuk akses API terprogram"
 
@@ -5912,8 +5939,9 @@ msgstr "Buat istilah taksonomi dan ubah klasifikasi konten"
 msgid "Create team"
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:253
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:561
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:304
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:649
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:211
 msgid "Create Token"
 msgstr "Buat Token"
 
@@ -5941,20 +5969,24 @@ msgstr "Buat yang pertama Anda"
 msgid "Create your first reusable content section to get started."
 msgstr "Buat bagian konten pertama yang dapat digunakan kembali untuk memulai."
 
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:142
+msgid "Create, change and delete teams and their members."
+msgstr ""
+
 #: packages/admin/src/lib/api/marketplace.ts:423
 #: packages/admin/src/lib/api/marketplace.ts:450
 msgid "Create, update, and delete content"
 msgstr "Buat, perbarui, dan hapus konten"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:83
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:92
 msgid "Create, update, and delete navigation menus"
 msgstr "Buat, perbarui, dan hapus menu navigasi"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:78
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:87
 msgid "Create, update, and delete taxonomy terms"
 msgstr "Buat, perbarui, dan hapus istilah taksonomi"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:53
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:62
 msgid "Create, update, delete content"
 msgstr "Buat, perbarui, hapus konten"
 
@@ -5962,7 +5994,8 @@ msgstr "Buat, perbarui, hapus konten"
 #: packages/admin/src/components/ContentSettingsPanel.tsx:1135
 #: packages/admin/src/components/ContentTypeEditor.tsx:667
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:33
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:379
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:431
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:230
 #: packages/admin/src/components/users/UserDetail.tsx:223
 msgid "Created"
 msgstr "Dibuat"
@@ -6007,7 +6040,8 @@ msgstr "Membuat salinan terpangkas..."
 #: packages/admin/src/components/Redirects.tsx:311
 #: packages/admin/src/components/RelationFormPanel.tsx:148
 #: packages/admin/src/components/Sections.tsx:306
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:561
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:649
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:211
 #: packages/admin/src/components/TaxonomyManager.tsx:1023
 #: packages/admin/src/components/Widgets.tsx:530
 msgid "Creating..."
@@ -6883,7 +6917,8 @@ msgstr ""
 #: packages/admin/src/components/editor/ImageUploadExtension.ts:117
 #: packages/admin/src/components/editorial/MarginComments.tsx:543
 #: packages/admin/src/components/EditorPreviewPane.tsx:495
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:282
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:333
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:119
 msgid "Dismiss"
 msgstr "Abaikan"
 
@@ -7025,7 +7060,7 @@ msgstr "Unduh {0}"
 msgid "Download a complete backup of your site: all content (including drafts and trash), collections, taxonomies, menus, widgets, media metadata, and site settings. User accounts and secrets are never included."
 msgstr "Unduh cadangan lengkap situs Anda: semua konten (termasuk draf dan tempat sampah), koleksi, taksonomi, menu, widget, metadata media, dan pengaturan situs. Akun pengguna dan rahasia tidak pernah disertakan."
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:103
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:112
 msgid "Download a copy of the entire site, including drafts, media, settings, and author emails. Admin includes this; choose it instead of Admin to give an agent narrower access."
 msgstr "Unduh salinan lengkap situs, termasuk draf, media, pengaturan, dan surel penulis. Admin menyertakan ini; pilih di tempat Admin untuk memberikan akses yang lebih sempit kepada agen."
 
@@ -7257,7 +7292,7 @@ msgstr "cth. application/zip atau .pdf"
 msgid "e.g. import, blog"
 msgstr "cth. import, blog"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:505
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:582
 msgid "e.g., CI/CD Pipeline"
 msgstr "cth., Pipeline CI/CD"
 
@@ -8274,8 +8309,10 @@ msgstr ""
 msgid "Expires {expires}"
 msgstr "Kedaluwarsa {expires}"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:386
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:547
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:438
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:635
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:198
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:235
 msgid "Expiry"
 msgstr "Kedaluwarsa"
 
@@ -8506,7 +8543,8 @@ msgstr "Gagal membuat admin"
 msgid "Failed to create allowed domain"
 msgstr "Gagal membuat domain yang diizinkan"
 
-#: packages/admin/src/lib/api/api-tokens.ts:91
+#: packages/admin/src/lib/api/api-tokens.ts:124
+#: packages/admin/src/lib/api/api-tokens.ts:151
 msgid "Failed to create API token"
 msgstr "Gagal membuat token API"
 
@@ -8821,7 +8859,8 @@ msgstr "Gagal mengambil ringkasan 404"
 msgid "Failed to fetch allowed domains"
 msgstr "Gagal mengambiil domain yang diizinkan"
 
-#: packages/admin/src/lib/api/api-tokens.ts:76
+#: packages/admin/src/lib/api/api-tokens.ts:109
+#: packages/admin/src/lib/api/api-tokens.ts:137
 msgid "Failed to fetch API tokens"
 msgstr "Gagal mengambil token API"
 
@@ -9588,7 +9627,8 @@ msgstr ""
 msgid "Failed to revert the release"
 msgstr ""
 
-#: packages/admin/src/lib/api/api-tokens.ts:102
+#: packages/admin/src/lib/api/api-tokens.ts:156
+#: packages/admin/src/lib/api/api-tokens.ts:167
 msgid "Failed to revoke API token"
 msgstr "Gagal mencabut token API"
 
@@ -10355,7 +10395,7 @@ msgstr "Penuh"
 msgid "Full access"
 msgstr "Akses penuh"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:118
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:167
 msgid "Full admin access"
 msgstr "Akses admin penuh"
 
@@ -10724,8 +10764,10 @@ msgstr "Sembunyikan pengaturan"
 msgid "Hide the site beside the editor"
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:294
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:301
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:345
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:352
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:130
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:137
 msgid "Hide token"
 msgstr "Sembunyikan token"
 
@@ -10899,11 +10941,11 @@ msgstr "Ikon diburamkan karena audit gambar"
 msgid "ID"
 msgstr "ID"
 
-#: packages/admin/src/components/dashboard/CompanyInsights.tsx:49
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:52
 msgid "Idle"
 msgstr ""
 
-#: packages/admin/src/components/dashboard/CompanyInsights.tsx:38
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:41
 msgid "Idle drafts"
 msgstr ""
 
@@ -11031,7 +11073,7 @@ msgstr "Gambar"
 msgid "Images in the media library of {0}."
 msgstr ""
 
-#: packages/admin/src/components/dashboard/CompanyInsights.tsx:44
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:47
 #: packages/admin/src/components/dashboard/ContentInsights.tsx:249
 msgid "Images without alt text"
 msgstr ""
@@ -11061,7 +11103,7 @@ msgstr "Impor {0}"
 msgid "Import a site package"
 msgstr "Impor paket situs"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:113
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:122
 msgid "Import a site package into this site while it is empty, overwriting its initial setup. Admin includes this; choose it instead of Admin to give an agent narrower access."
 msgstr "Impor paket situs ke dalam situs ini saat kosong, menimpa penyiapan inisialnya. Admin menyertakan ini; pilih di tempat Admin untuk memberikan akses yang lebih sempit kepada agen."
 
@@ -11212,8 +11254,8 @@ msgstr ""
 msgid "In a brand kit"
 msgstr ""
 
-#: packages/admin/src/components/dashboard/CompanyInsights.tsx:39
-#: packages/admin/src/components/dashboard/CompanyInsights.tsx:48
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:42
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:51
 #: packages/admin/src/components/dashboard/ContentInsights.tsx:223
 #: packages/admin/src/components/review/EntryReviewBar.tsx:94
 msgid "In review"
@@ -11397,6 +11439,10 @@ msgstr "Pasang"
 msgid "Install {0} on {1}"
 msgstr ""
 
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:147
+msgid "Install and remove plugins from the plugin store on a site."
+msgstr ""
+
 #: packages/admin/src/components/MarketplacePluginDetail.tsx:208
 msgid "Install blocked"
 msgstr "Pemasangan diblokir"
@@ -11522,7 +11568,7 @@ msgstr "Undang anggota tim pertama Anda"
 msgid "Invited"
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:98
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:107
 msgid "Invoke MCP tools from all enabled plugins"
 msgstr "Panggil alat MCP dari semua pengaya yang aktif"
 
@@ -11530,7 +11576,7 @@ msgstr "Panggil alat MCP dari semua pengaya yang aktif"
 msgid "Invoke MCP tools from the {pluginId} plugin"
 msgstr "Panggil alat MCP dari pengaya {pluginId}"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:538
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:626
 msgid "Invoke only this plugin's enabled MCP tools"
 msgstr "Panggil hanya alat MCP yang diaktifkan pengaya ini"
 
@@ -11544,6 +11590,15 @@ msgstr "Blok ini dapat dikomentari setelah seseorang yang dapat menyunting entri
 
 #: packages/admin/src/components/multisite/GroupAssetPanel.tsx:333
 msgid "It can't be deleted while a site uses it."
+msgstr ""
+
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:590
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:100
+msgid "IT dashboard (mgneb desktop)"
+msgstr ""
+
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:83
+msgid "IT dashboard tokens"
 msgstr ""
 
 #: packages/admin/src/components/ContentEditor.tsx:3381
@@ -11874,7 +11929,8 @@ msgstr "Terakhir diperbarui"
 msgid "Last updated (default)"
 msgstr "Terakhir diperbarui (bawaan)"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:394
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:446
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:240
 #: packages/admin/src/components/settings/PasskeyItem.tsx:134
 msgid "Last used"
 msgstr "Terakhir digunakan"
@@ -12352,7 +12408,7 @@ msgstr "Memuat widget..."
 #: packages/admin/src/components/revisions/RevisionRollbackDialog.tsx:138
 #: packages/admin/src/components/SandboxedPluginPage.tsx:184
 #: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:230
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:221
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:272
 #: packages/admin/src/components/settings/BackupSettings.tsx:156
 #: packages/admin/src/components/settings/EmailSettings.tsx:192
 #: packages/admin/src/components/settings/LandingPageSetting.tsx:72
@@ -12737,7 +12793,7 @@ msgstr ""
 msgid "Media pagination"
 msgstr "Paginasi media"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:57
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:66
 msgid "Media Read"
 msgstr "Baca Media"
 
@@ -12779,7 +12835,7 @@ msgstr "Pelacakan penggunaan media disiapkan"
 msgid "Media usage tracking needs attention"
 msgstr "Pelacakan penggunaan media perlu perhatian"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:62
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:71
 msgid "Media Write"
 msgstr "Tulis Media"
 
@@ -12876,7 +12932,7 @@ msgstr "Menu"
 msgid "Menus ({0})"
 msgstr "Menu ({0})"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:82
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:91
 msgid "Menus Manage"
 msgstr "Kelola Menu"
 
@@ -12905,6 +12961,11 @@ msgstr "Konten tag meta untuk verifikasi Google Search Console"
 #: packages/admin/src/components/WordPressImport.tsx:1912
 msgid "Meta titles, descriptions, and social images"
 msgstr "Judul meta, deskripsi, dan gambar sosial"
+
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:545
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:95
+msgid "mgneb desktop"
+msgstr ""
 
 #: packages/admin/src/components/MarketplaceMigrationBanner.tsx:18
 msgid "Migration guide"
@@ -12967,7 +13028,7 @@ msgstr "Moderasi"
 msgid "Moderation Signals"
 msgstr "Sinyal Moderasi"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:73
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:82
 msgid "Modify collection schemas"
 msgstr "Ubah skema koleksi"
 
@@ -13251,6 +13312,34 @@ msgstr "Multi Pilih"
 #: packages/admin/src/components/FieldEditor.tsx:671
 msgid "Multi-line plain text"
 msgstr "Teks biasa multi-baris"
+
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:136
+msgid "Multi-site: people"
+msgstr ""
+
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:146
+msgid "Multi-site: plugins"
+msgstr ""
+
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:126
+msgid "Multi-site: read"
+msgstr ""
+
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:151
+msgid "Multi-site: settings"
+msgstr ""
+
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:131
+msgid "Multi-site: sites"
+msgstr ""
+
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:141
+msgid "Multi-site: teams"
+msgstr ""
+
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:156
+msgid "Multi-site: webhooks"
+msgstr ""
 
 #: packages/admin/src/components/FieldEditor.tsx:707
 msgid "Multiple choices from options"
@@ -13585,7 +13674,7 @@ msgstr ""
 msgid "No alt text"
 msgstr "Tidak ada teks alt"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:423
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:475
 msgid "No API tokens yet. Create one to get started."
 msgstr "Belum ada token API. Buat yang baru untuk memulai."
 
@@ -13794,7 +13883,7 @@ msgstr ""
 msgid "No exact match on this site"
 msgstr "Tidak ada kecocokan persis di situs ini"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:33
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:37
 msgid "No expiry"
 msgstr "Tidak ada kedaluwarsa"
 
@@ -13865,6 +13954,10 @@ msgstr ""
 #: packages/admin/src/components/InviteAcceptPage.tsx:224
 msgid "No invite token provided"
 msgstr "Tidak ada token undangan diberikan"
+
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:218
+msgid "No IT dashboard tokens yet."
+msgstr ""
 
 #: packages/admin/src/components/BlockListField.tsx:885
 #: packages/admin/src/components/JsonShapeField.tsx:644
@@ -14134,7 +14227,7 @@ msgstr "Tidak ada bagian ditemukan"
 msgid "No sections yet"
 msgstr "Belum ada bagian"
 
-#: packages/admin/src/components/dashboard/CompanyInsights.tsx:43
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:46
 msgid "No SEO description"
 msgstr ""
 
@@ -14350,7 +14443,7 @@ msgstr "Belum diatur"
 msgid "Not set. Crops keep the center in view."
 msgstr ""
 
-#: packages/admin/src/components/dashboard/CompanyInsights.tsx:41
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:44
 msgid "Not updated 6+ months"
 msgstr ""
 
@@ -15370,7 +15463,7 @@ msgid "Plugin MCP access updated"
 msgstr "Akses MCP pengaya diperbarui"
 
 #: packages/admin/src/components/DeviceAuthorizePage.tsx:497
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:97
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:106
 msgid "Plugin MCP Tools"
 msgstr "Alat MCP Pengaya"
 
@@ -15434,8 +15527,8 @@ msgid "Plugin store"
 msgstr ""
 
 #. placeholder {0}: plugin.name
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:533
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:536
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:621
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:624
 msgid "Plugin tools: {0}"
 msgstr "Alat pengaya: {0}"
 
@@ -15768,7 +15861,7 @@ msgstr "Publikasikan, batalkan publikasi, jadwalkan, dan hapus jadwal konten"
 #: packages/admin/src/components/ContentStatusBadge.tsx:59
 #: packages/admin/src/components/ContentTypeEditor.tsx:666
 #: packages/admin/src/components/Dashboard.tsx:1031
-#: packages/admin/src/components/dashboard/CompanyInsights.tsx:50
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:53
 #: packages/admin/src/components/dashboard/ContentInsights.tsx:168
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:36
 #: packages/admin/src/components/releases/release-display.tsx:13
@@ -15812,7 +15905,7 @@ msgstr "Dipublikasikan oleh <0/>"
 msgid "Published per week"
 msgstr ""
 
-#: packages/admin/src/components/dashboard/CompanyInsights.tsx:40
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:43
 msgid "Published, 12 weeks"
 msgstr ""
 
@@ -15906,15 +15999,23 @@ msgstr ""
 msgid "Read and change email your site sends"
 msgstr "Baca dan ubah surel yang dikirimkan situs Anda"
 
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:162
+msgid "Read and export the audit history of every site."
+msgstr ""
+
 #: packages/admin/src/lib/api/marketplace.ts:425
 msgid "Read and restore trashed content"
 msgstr "Baca dan pulihkan konten yang dihapus"
+
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:157
+msgid "Read and retry webhook deliveries and change endpoints."
+msgstr ""
 
 #: packages/admin/src/lib/api/marketplace.ts:428
 msgid "Read collection and field definitions"
 msgstr "Baca definisi koleksi dan kolom"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:68
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:77
 msgid "Read collection schemas"
 msgstr "Baca skema koleksi"
 
@@ -15922,7 +16023,7 @@ msgstr "Baca skema koleksi"
 msgid "Read comment bodies, author email addresses, pseudonymous IP hashes, user agents, and moderation metadata"
 msgstr "Baca isi komentar, alamat surel penulis, hash IP semu, agen pengguna, dan metadata moderasi"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:48
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:57
 msgid "Read content entries"
 msgstr "Baca entri konten"
 
@@ -15930,7 +16031,7 @@ msgstr "Baca entri konten"
 msgid "Read media file contents"
 msgstr "Baca isi berkas media"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:58
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:67
 msgid "Read media files"
 msgstr "Baca berkas media"
 
@@ -15950,9 +16051,13 @@ msgstr "Baca riwayat revisi konten yang dipertahankan"
 msgid "Read selected unsaved editor content after you explicitly invoke the plugin"
 msgstr "Baca konten penyunting yang belum disimpan yang dipilih setelah Anda secara eksplisit memanggil pengaya"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:88
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:97
 msgid "Read site settings"
 msgstr "Baca pengaturan situs"
+
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:127
+msgid "Read sites, organizations, people, teams, roles, plugins and health. Deployment Admins only."
+msgstr ""
 
 #: packages/admin/src/lib/api/marketplace.ts:441
 #: packages/admin/src/lib/api/marketplace.ts:453
@@ -17174,22 +17279,32 @@ msgstr "Revisi tidak ditemukan: {revisionId}"
 msgid "Revisions"
 msgstr "Revisi"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:205
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:208
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:415
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:256
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:259
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:467
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:257
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:270
 msgid "Revoke token"
 msgstr "Cabut token"
 
 #. placeholder {0}: token.name
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:413
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:465
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:255
 msgid "Revoke token {0}"
 msgstr "Cabut token {0}"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:435
+#. placeholder {0}: toRevoke.name
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:270
+msgid "Revoke token: {0}"
+msgstr ""
+
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:489
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:269
 msgid "Revoke?"
 msgstr "Cabut?"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:438
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:492
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:272
 msgid "Revoking..."
 msgstr "Mencabut..."
 
@@ -17659,7 +17774,7 @@ msgstr ""
 msgid "Scheduled publishing needs attention"
 msgstr "Publikasi terjadwal memerlukan perhatian"
 
-#: packages/admin/src/components/dashboard/CompanyInsights.tsx:42
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:45
 #: packages/admin/src/components/dashboard/ContentInsights.tsx:236
 #: packages/admin/src/components/dashboard/ContentInsights.tsx:274
 msgid "Scheduled this week"
@@ -17685,16 +17800,17 @@ msgstr "Perubahan Skema"
 msgid "Schema preparation failed"
 msgstr "Persiapan skema gagal"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:67
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:76
 msgid "Schema Read"
 msgstr "Baca Skema"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:72
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:81
 msgid "Schema Write"
 msgstr "Tulis Skema"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:372
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:511
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:424
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:599
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:192
 msgid "Scopes"
 msgstr "Cakupan"
 
@@ -18286,6 +18402,10 @@ msgstr "Pilihan"
 msgid "Selection actions"
 msgstr "Tindakan pemilihan"
 
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:593
+msgid "Selects the multi-site and audit scopes, for 30 days."
+msgstr ""
+
 #: packages/admin/src/components/Settings.tsx:130
 #: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:219
 #: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:241
@@ -18509,11 +18629,11 @@ msgstr "Menyiapkan..."
 msgid "Settings"
 msgstr "Pengaturan"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:92
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:101
 msgid "Settings Manage"
 msgstr "Kelola Pengaturan"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:87
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:96
 msgid "Settings Read"
 msgstr "Baca Pengaturan"
 
@@ -18651,8 +18771,10 @@ msgstr ""
 msgid "Show thumbnails"
 msgstr "Tampilkan gambar mini"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:294
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:301
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:345
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:352
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:130
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:137
 msgid "Show token"
 msgstr "Tampilkan token"
 
@@ -18863,7 +18985,7 @@ msgstr ""
 msgid "Site didn't answer ({status})"
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:102
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:111
 msgid "Site Export"
 msgstr "Ekspor Situs"
 
@@ -18891,11 +19013,11 @@ msgstr "identitas situs diterapkan (judul, slogan, logo)"
 msgid "Site identity, logo, favicon, and reading preferences"
 msgstr "Identitas situs, logo, favicon, dan preferensi bacaan"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:112
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:121
 msgid "Site Import"
 msgstr "Impor Situs"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:107
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:116
 msgid "Site Import Analysis"
 msgstr "Analisis Impor Situs"
 
@@ -19619,7 +19741,7 @@ msgstr ""
 msgid "Taxonomies"
 msgstr "Taksonomi"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:77
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:86
 msgid "Taxonomies Manage"
 msgstr "Kelola Taksonomi"
 
@@ -21130,12 +21252,15 @@ msgstr ""
 msgid "Token {0} · expires {expires}"
 msgstr "Token {0} · kedaluwarsa {expires}"
 
+#. placeholder {0}: created.info.name
 #. placeholder {0}: newToken.info.name
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:270
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:321
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:112
 msgid "Token created: {0}"
 msgstr "Token dibuat: {0}"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:502
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:579
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:186
 msgid "Token Name"
 msgstr "Nama Token"
 
@@ -21150,6 +21275,10 @@ msgstr ""
 #: packages/admin/src/lib/api/users.ts:393
 msgid "Token verification failed"
 msgstr "Verifikasi token gagal"
+
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:84
+msgid "Tokens for mgneb desktop to manage sites, people, teams, plugins and settings, and read the audit history. Only Deployment Admins can create them, and they expire within 90 days."
+msgstr ""
 
 #: packages/admin/src/components/editor/codeBlockLanguages.ts:55
 msgid "TOML"
@@ -21711,7 +21840,7 @@ msgstr "Pembaruan dijadwalkan"
 msgid "Update settings for {0}"
 msgstr "Perbarui pengaturan untuk {0}"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:93
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:102
 msgid "Update site settings"
 msgstr "Perbarui pengaturan situs"
 
@@ -21813,7 +21942,7 @@ msgstr "Unggah berkas ekspor"
 msgid "Upload an image to get started"
 msgstr "Unggah gambar untuk memulai"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:63
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:72
 msgid "Upload and delete media"
 msgstr "Unggah dan hapus media"
 
@@ -21878,7 +22007,7 @@ msgstr ""
 msgid "Upload rules saved"
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:108
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:117
 msgid "Upload site packages and check whether they can be imported. Admin includes this; choose it instead of Admin to give an agent narrower access."
 msgstr "Unggah paket situs dan periksa apakah dapat diimpor. Admin menyertakan ini; pilih sebagai ganti Admin untuk memberi agen akses yang lebih sempit."
 

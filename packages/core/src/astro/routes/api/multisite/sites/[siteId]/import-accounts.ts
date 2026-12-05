@@ -14,7 +14,7 @@ import { handleImportSiteAccounts } from "#api/handlers/multisite.js";
 import { multiSiteRequest } from "#api/multisite-route.js";
 
 export const POST: APIRoute = async ({ params, locals }) => {
-	const multiSite = multiSiteRequest(locals);
+	const multiSite = multiSiteRequest(locals, "multisite:people");
 	if (multiSite instanceof Response) return multiSite;
 	if (!params.siteId) return apiError("MISSING_PARAM", "Missing site id", 400);
 	return unwrapResult(

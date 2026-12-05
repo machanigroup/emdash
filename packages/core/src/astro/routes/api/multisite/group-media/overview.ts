@@ -13,7 +13,7 @@ import { groupLibraryRequest } from "#api/group-media-route.js";
 import { handleGroupLibraryOverview } from "#api/handlers/group-media.js";
 
 export const GET: APIRoute = async ({ locals, request }) => {
-	const group = groupLibraryRequest(locals, request, createStorage);
+	const group = groupLibraryRequest(locals, "admin", request, createStorage);
 	if (group instanceof Response) return group;
 	return unwrapResult(await handleGroupLibraryOverview(group.deps, group.actor));
 };

@@ -14,7 +14,7 @@ import { handleListSharedMediaSources } from "#api/handlers/shared-media.js";
 import { multiSiteRequest } from "#api/multisite-route.js";
 
 export const GET: APIRoute = async ({ locals }) => {
-	const request = multiSiteRequest(locals);
+	const request = multiSiteRequest(locals, "admin");
 	if (request instanceof Response) return request;
 	return unwrapResult(await handleListSharedMediaSources(request.ctx, request.actor));
 };

@@ -15,6 +15,10 @@ const mockFetchApiTokens = vi.fn<() => Promise<ApiTokenInfo[]>>();
 const mockCreateApiToken = vi.fn<(input: CreateApiTokenInput) => Promise<ApiTokenCreateResult>>();
 const mockRevokeApiToken = vi.fn<(id: string) => Promise<void>>();
 const mockFetchPlugins = vi.fn();
+const mockFetchManifest = vi.fn();
+const mockFetchDeploymentTokens = vi.fn<() => Promise<ApiTokenInfo[] | null>>();
+const mockCreateDeploymentToken =
+	vi.fn<(input: Required<CreateApiTokenInput>) => Promise<ApiTokenCreateResult>>();
 
 vi.mock("@tanstack/react-router", async () => {
 	const actual = await vi.importActual("@tanstack/react-router");
@@ -35,7 +39,15 @@ vi.mock("../../../src/lib/api/api-tokens.js", async () => {
 		fetchApiTokens: () => mockFetchApiTokens(),
 		createApiToken: (input: CreateApiTokenInput) => mockCreateApiToken(input),
 		revokeApiToken: (id: string) => mockRevokeApiToken(id),
+		fetchDeploymentTokens: () => mockFetchDeploymentTokens(),
+		createDeploymentToken: (input: Required<CreateApiTokenInput>) =>
+			mockCreateDeploymentToken(input),
 	};
+});
+
+vi.mock("../../../src/lib/api/index.js", async () => {
+	const actual = await vi.importActual("../../../src/lib/api/index.js");
+	return { ...actual, fetchManifest: () => mockFetchManifest() };
 });
 
 vi.mock("../../../src/lib/api/plugins.js", async () => {
@@ -88,6 +100,94 @@ beforeEach(() => {
 	mockFetchPlugins.mockResolvedValue([]);
 	mockCreateApiToken.mockResolvedValue(createdToken);
 	mockRevokeApiToken.mockResolvedValue(undefined);
+	mockFetchManifest.mockResolvedValue({ collections: {}, plugins: {} });
+	mockFetchDeploymentTokens.mockResolvedValue([]);
+	mockCreateDeploymentToken.mockResolvedValue({
+		token: "ec_pat_it-dashboard-secret",
+		info: { ...token, id: "token-it", name: "mgneb desktop", scopes: [...IT_SCOPES] },
+	});
+});
+
+const IT_SCOPES = [
+	"multisite:read",
+	"multisite:sites",
+	"multisite:people",
+	"multisite:teams",
+	"multisite:plugins",
+	"multisite:settings",
+	"multisite:webhooks",
+	"audit:read",
+];
+
+const DAY = 24 * 60 * 60 * 1000;
+
+describe("ApiTokenSettings IT dashboard preset", () => {
+	it("selects exactly the deployment scopes and 30 days on a single site", async () => {
+		const screen = await renderApiTokenSettings();
+		await userEvent.click(screen.getByRole("button", { name: "Create Token" }));
+		await userEvent.click(screen.getByRole("button", { name: "IT dashboard (mgneb desktop)" }));
+		await expect
+			.element(screen.getByRole("textbox", { name: "Token Name" }))
+			.toHaveValue("mgneb desktop");
+		await userEvent.click(screen.getByRole("button", { name: "Create Token" }));
+
+		await vi.waitFor(() => expect(mockCreateApiToken).toHaveBeenCalled());
+		const input = mockCreateApiToken.mock.calls[0]![0];
+		expect(input.scopes.toSorted()).toEqual(IT_SCOPES.toSorted());
+		const days = (new Date(input.expiresAt!).getTime() - Date.now()) / DAY;
+		expect(days).toBeGreaterThan(29);
+		expect(days).toBeLessThanOrEqual(30);
+	});
+
+	it("on a multi-site admin host, creates IT dashboard tokens in their own section", async () => {
+		mockFetchManifest.mockResolvedValue({
+			collections: {},
+			plugins: {},
+			multiSite: { siteId: null },
+		});
+		const screen = await renderApiTokenSettings();
+		await expect
+			.element(screen.getByRole("heading", { name: "IT dashboard tokens" }))
+			.toBeVisible();
+
+		await userEvent.click(screen.getByRole("button", { name: "Create Token" }));
+		expect(screen.getByRole("checkbox", { name: /Multi-site: people/ }).query()).toBeNull();
+		await userEvent.click(screen.getByRole("button", { name: "Cancel" }));
+
+		await userEvent.click(screen.getByRole("button", { name: "IT dashboard (mgneb desktop)" }));
+		const section = screen.getByRole("region", { name: "IT dashboard tokens" });
+		await userEvent.click(section.getByRole("button", { name: "Create Token" }));
+		await vi.waitFor(() => expect(mockCreateDeploymentToken).toHaveBeenCalled());
+		const input = mockCreateDeploymentToken.mock.calls[0]![0];
+		expect(input).toMatchObject({ name: "mgneb desktop", scopes: IT_SCOPES });
+		const days = (new Date(input.expiresAt).getTime() - Date.now()) / DAY;
+		expect(days).toBeGreaterThan(29);
+		expect(days).toBeLessThanOrEqual(30);
+		expect(mockCreateApiToken).not.toHaveBeenCalled();
+
+		const created = screen.getByTestId("it-dashboard-token-created");
+		await expect
+			.element(created)
+			.toHaveTextContent(
+				"Paste it into mgneb desktop. It is stored in your Keychain, never on disk.",
+			);
+		expect(screen.getByText("ec_pat_it-dashboard-secret").query()).toBeNull();
+	});
+
+	it("hides the section from people who aren't Deployment Admins", async () => {
+		mockFetchManifest.mockResolvedValue({
+			collections: {},
+			plugins: {},
+			multiSite: { siteId: null },
+		});
+		mockFetchDeploymentTokens.mockResolvedValue(null);
+		const screen = await renderApiTokenSettings();
+		await expect
+			.element(screen.getByRole("heading", { name: "API Tokens", level: 1 }))
+			.toBeVisible();
+		await vi.waitFor(() => expect(mockFetchDeploymentTokens).toHaveBeenCalled());
+		expect(screen.getByRole("heading", { name: "IT dashboard tokens" }).query()).toBeNull();
+	});
 });
 
 describe("ApiTokenSettings", () => {

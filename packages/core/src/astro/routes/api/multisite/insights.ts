@@ -14,7 +14,7 @@ import { multiSiteRequest } from "#api/multisite-route.js";
 export const prerender = false;
 
 export const GET: APIRoute = async ({ locals }) => {
-	const request = multiSiteRequest(locals);
+	const request = multiSiteRequest(locals, "admin");
 	if (request instanceof Response) return request;
 
 	const response = unwrapResult(await handleInsightsAcrossSites(request.ctx, request.actor));

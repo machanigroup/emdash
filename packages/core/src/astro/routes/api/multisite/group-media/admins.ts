@@ -16,7 +16,7 @@ import { isParseError, parseBody } from "#api/parse.js";
 import { brandAdminBody } from "#api/schemas.js";
 
 export const POST: APIRoute = async ({ locals, request }) => {
-	const group = groupLibraryRequest(locals, request, createStorage);
+	const group = groupLibraryRequest(locals, "admin", request, createStorage);
 	if (group instanceof Response) return group;
 	const body = await parseBody(request, brandAdminBody);
 	if (isParseError(body)) return body;
@@ -24,7 +24,7 @@ export const POST: APIRoute = async ({ locals, request }) => {
 };
 
 export const DELETE: APIRoute = async ({ locals, request, url }) => {
-	const group = groupLibraryRequest(locals, request, createStorage);
+	const group = groupLibraryRequest(locals, "admin", request, createStorage);
 	if (group instanceof Response) return group;
 	const userId = url.searchParams.get("userId");
 	if (!userId) return apiError("MISSING_PARAM", "Missing user id", 400);

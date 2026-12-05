@@ -456,6 +456,8 @@ export interface AuditLogTable {
 	resource_id: string | null;
 	details: string | null; // JSON
 	status: string | null;
+	actor_token_id?: string | null;
+	actor_token_name?: string | null;
 }
 
 export interface MigrationTable {

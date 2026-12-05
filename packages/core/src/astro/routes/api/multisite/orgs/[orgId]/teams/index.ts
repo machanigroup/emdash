@@ -14,14 +14,14 @@ import { isParseError, parseBody } from "#api/parse.js";
 import { teamCreateBody } from "#api/schemas.js";
 
 export const GET: APIRoute = async ({ params, locals }) => {
-	const multiSite = multiSiteRequest(locals);
+	const multiSite = multiSiteRequest(locals, "multisite:read");
 	if (multiSite instanceof Response) return multiSite;
 	if (!params.orgId) return apiError("MISSING_PARAM", "Missing organization id", 400);
 	return unwrapResult(await handleListTeams(multiSite.ctx, multiSite.actor, params.orgId));
 };
 
 export const POST: APIRoute = async ({ params, request, locals }) => {
-	const multiSite = multiSiteRequest(locals, request);
+	const multiSite = multiSiteRequest(locals, "multisite:teams", request);
 	if (multiSite instanceof Response) return multiSite;
 	if (!params.orgId) return apiError("MISSING_PARAM", "Missing organization id", 400);
 	const body = await parseBody(request, teamCreateBody);

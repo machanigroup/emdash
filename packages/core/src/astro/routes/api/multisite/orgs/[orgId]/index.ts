@@ -17,7 +17,7 @@ import { isParseError, parseBody } from "#api/parse.js";
 import { orgUpdateBody } from "#api/schemas.js";
 
 export const GET: APIRoute = async ({ params, locals }) => {
-	const request = multiSiteRequest(locals);
+	const request = multiSiteRequest(locals, "multisite:read");
 	if (request instanceof Response) return request;
 	if (!params.orgId) return apiError("MISSING_PARAM", "Missing organization id", 400);
 	const router = locals.emdashMultiSite?.router;
@@ -37,7 +37,7 @@ export const GET: APIRoute = async ({ params, locals }) => {
 };
 
 export const PATCH: APIRoute = async ({ params, request, locals }) => {
-	const multiSite = multiSiteRequest(locals);
+	const multiSite = multiSiteRequest(locals, "multisite:sites");
 	if (multiSite instanceof Response) return multiSite;
 	if (!params.orgId) return apiError("MISSING_PARAM", "Missing organization id", 400);
 	const body = await parseBody(request, orgUpdateBody);

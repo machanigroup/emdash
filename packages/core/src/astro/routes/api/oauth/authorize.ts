@@ -33,7 +33,7 @@ import {
 	getApproveGuardVersion,
 } from "#api/oauth-approve-guard.js";
 import { getPublicOrigin, withBase } from "#api/public-url.js";
-import { isValidScope } from "#auth/api-tokens.js";
+import { isDeploymentScope, isValidScope } from "#auth/api-tokens.js";
 
 import { ADMIN_SITE_COOKIE } from "../../../../multisite/ids.js";
 import { oauthSiteRole } from "../../../../multisite/oauth.js";
@@ -144,7 +144,12 @@ export const GET: APIRoute = async ({ url, locals, cookies, session }) => {
 
 	// Parse and validate scopes
 	const requestedScopes = [
-		...new Set((scope ?? "").split(" ").filter(Boolean).filter(isValidScope)),
+		...new Set(
+			(scope ?? "")
+				.split(" ")
+				.filter(Boolean)
+				.filter((requested) => isValidScope(requested) && !isDeploymentScope(requested)),
+		),
 	];
 
 	if (requestedScopes.length === 0) {
@@ -160,7 +165,7 @@ export const GET: APIRoute = async ({ url, locals, cookies, session }) => {
 	let selectedSite: string | undefined;
 	if (locals.emdashMultiSite) {
 		selectedSite = cookies.get(ADMIN_SITE_COOKIE)?.value;
-		const multiSite = multiSiteRequest(locals);
+		const multiSite = multiSiteRequest(locals, "admin");
 		if (multiSite instanceof Response) return multiSite;
 		const listed = await handleListMySites(multiSite.ctx, multiSite.actor);
 		sites = listed.success

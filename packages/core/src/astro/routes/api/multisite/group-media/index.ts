@@ -16,7 +16,7 @@ import { isParseError, parseQuery } from "#api/parse.js";
 import { groupMediaListQuery, groupMediaUploadForm } from "#api/schemas.js";
 
 export const GET: APIRoute = async ({ locals, request, url }) => {
-	const group = groupLibraryRequest(locals, request, createStorage);
+	const group = groupLibraryRequest(locals, "admin", request, createStorage);
 	if (group instanceof Response) return group;
 	const query = parseQuery(url, groupMediaListQuery);
 	if (isParseError(query)) return query;
@@ -29,7 +29,7 @@ export const GET: APIRoute = async ({ locals, request, url }) => {
 };
 
 export const POST: APIRoute = async ({ locals, request }) => {
-	const group = groupLibraryRequest(locals, request, createStorage);
+	const group = groupLibraryRequest(locals, "admin", request, createStorage);
 	if (group instanceof Response) return group;
 	const upload = await readUploadedFile(request, group.deps.maxUploadSize);
 	if (upload instanceof Response) return upload;
