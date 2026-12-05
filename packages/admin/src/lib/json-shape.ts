@@ -6,6 +6,7 @@
 export type JsonShape =
 	| (JsonShapeBase & { type: "object"; fields: JsonShapeMember[] })
 	| (JsonShapeBase & { type: "list"; items: JsonShape; minItems?: number; maxItems?: number })
+	| (JsonShapeBase & { type: "map"; values: JsonShape; keyLabel?: string })
 	| (JsonShapeBase & { type: "text"; multiline?: boolean; minLength?: number; maxLength?: number })
 	| (JsonShapeBase & { type: "richText" })
 	| (JsonShapeBase & { type: "image"; format?: "media" | "url" })
@@ -39,6 +40,7 @@ function isJsonShape(value: unknown): value is JsonShape {
 		);
 	}
 	if (value.type === "list") return isJsonShape(value.items);
+	if (value.type === "map") return isJsonShape(value.values);
 	return LEAF_TYPES.has(value.type);
 }
 
@@ -50,6 +52,7 @@ export function readJsonShape(value: unknown): JsonShape | null {
 export function emptyJsonShapeValue(shape: JsonShape): unknown {
 	switch (shape.type) {
 		case "object":
+		case "map":
 			return {};
 		case "list":
 			return [];
@@ -105,5 +108,59 @@ export function jsonShapeMatches(shape: JsonShape, label: string, query: string)
 		return shape.fields.some((member) => jsonShapeMatches(member, jsonMemberLabel(member), query));
 	}
 	if (shape.type === "list") return jsonShapeMatches(shape.items, shape.items.label ?? "", query);
+	if (shape.type === "map") return jsonShapeMatches(shape.values, shape.values.label ?? "", query);
 	return false;
+}
+
+const MEMBER_KEY = /^[A-Za-z_$][A-Za-z0-9_$-]{0,63}$/;
+const LONG_TEXT = 80;
+
+function isPortableTextBlock(value: unknown) {
+	return isJsonRecord(value) && typeof value._type === "string";
+}
+
+/** One shape for several values of a list or map: object members merged, otherwise the first value's. */
+function inferSharedShape(values: readonly unknown[]): JsonShape {
+	const present = values.filter((value) => value != null);
+	if (present.length > 0 && present.every(isJsonRecord)) {
+		const merged: Record<string, unknown[]> = {};
+		for (const record of present) {
+			for (const [key, member] of Object.entries(record)) (merged[key] ??= []).push(member);
+		}
+		const keys = Object.keys(merged);
+		if (keys.every((key) => MEMBER_KEY.test(key))) {
+			return {
+				type: "object",
+				fields: keys.map((key) => ({ key, ...inferSharedShape(merged[key]!) })),
+			};
+		}
+		return { type: "map", values: inferSharedShape(Object.values(merged).flat()) };
+	}
+	return inferJsonShape(present[0]);
+}
+
+/**
+ * A shape that draws a value as it is stored: for a json field with no shape,
+ * or a value that doesn't match the shape it declares. Keys that can't name a
+ * field, such as "12T", make a map.
+ */
+export function inferJsonShape(value: unknown): JsonShape {
+	if (typeof value === "number") return { type: "number" };
+	if (typeof value === "boolean") return { type: "boolean" };
+	if (Array.isArray(value)) {
+		if (value.length > 0 && value.every(isPortableTextBlock)) return { type: "richText" };
+		return { type: "list", items: inferSharedShape(value) };
+	}
+	if (isJsonRecord(value)) {
+		const keys = Object.keys(value);
+		if (keys.every((key) => MEMBER_KEY.test(key))) {
+			return {
+				type: "object",
+				fields: keys.map((key) => ({ key, ...inferJsonShape(value[key]) })),
+			};
+		}
+		return { type: "map", values: inferSharedShape(Object.values(value)) };
+	}
+	const text = typeof value === "string" ? value : "";
+	return { type: "text", multiline: text.includes("\n") || text.length > LONG_TEXT };
 }

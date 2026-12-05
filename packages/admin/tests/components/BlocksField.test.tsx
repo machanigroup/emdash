@@ -356,6 +356,30 @@ describe("BlocksField", () => {
 		await expect.element(screen.getByLabelText("Caption")).toHaveFocus();
 	});
 
+	it("finds a block type by words in its description", async () => {
+		const screen = await renderField({ initial: [heroBlock("one")] });
+		await screen.getByRole("button", { name: "Add block", exact: true }).click();
+		await userEvent.keyboard("page hero");
+		expect(screen.getByRole("option").all()).toHaveLength(1);
+		await expect.element(screen.getByRole("option", { name: /^Hero/ })).toBeVisible();
+	});
+
+	it("opens and focuses the block a click in the preview selects", async () => {
+		const initial = [heroBlock("one"), heroBlock("two"), heroBlock("three")];
+		const screen = await renderField({ initial });
+		const toggle = row("two").getByRole("button", { name: "Hero", exact: true });
+		await expect.element(toggle).toHaveAttribute("aria-expanded", "false");
+
+		await screen.rerender(<Harness initial={initial} selectBlock={{ key: "two", token: 1 }} />);
+		await expect.element(toggle).toHaveAttribute("aria-expanded", "true");
+		await expect.element(toggle).toHaveFocus();
+
+		await screen.rerender(
+			<Harness initial={initial} selectBlock={{ key: "not-here", token: 2 }} />,
+		);
+		await expect.element(toggle).toHaveFocus();
+	});
+
 	it("leaves Enter to the input method while a search is being composed", async () => {
 		const screen = await renderField({ initial: [heroBlock("one")] });
 

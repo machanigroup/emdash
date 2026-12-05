@@ -14,7 +14,11 @@ import { OptionsRepository } from "../../database/repositories/options.js";
 import { withTransaction } from "../../database/transaction.js";
 import type { Database } from "../../database/types.js";
 import type { SandboxedPluginEntry } from "../../emdash-runtime.js";
-import { PluginSettingEncryptionError, encodePluginSettingValue } from "../../plugins/settings.js";
+import {
+	PluginSettingEncryptionError,
+	encodePluginSettingValue,
+	isSettingFamilyKey,
+} from "../../plugins/settings.js";
 import type { ResolvedPlugin, SettingField } from "../../plugins/types.js";
 import { ErrorCode } from "../errors.js";
 import type { ApiResult } from "../types.js";
@@ -99,11 +103,20 @@ function validateValue(key: string, field: SettingField, value: unknown): string
 	}
 }
 
+/**
+ * The settings the generated form edits. Families such as `"endpointSecret:*"` belong to the
+ * plugin's own screens, which create and name their keys.
+ */
+function formSchema(schema: Record<string, SettingField>): Record<string, SettingField> {
+	return Object.fromEntries(Object.entries(schema).filter(([key]) => !isSettingFamilyKey(key)));
+}
+
 async function buildSettingsResponse(
 	optionsRepo: OptionsRepository,
 	pluginId: string,
-	schema: Record<string, SettingField>,
+	fullSchema: Record<string, SettingField>,
 ): Promise<PluginSettingsResponse> {
+	const schema = formSchema(fullSchema);
 	const keys = Object.keys(schema);
 	const stored = await optionsRepo.getMany(keys.map((key) => settingsKey(pluginId, key)));
 
@@ -171,7 +184,7 @@ export async function handlePluginSettingsUpdate(
 	try {
 		// Validate everything before writing anything.
 		for (const [key, value] of Object.entries(updates)) {
-			const field = schema[key];
+			const field = isSettingFamilyKey(key) ? undefined : schema[key];
 			if (!field) {
 				return {
 					success: false,

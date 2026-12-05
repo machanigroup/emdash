@@ -1,7 +1,8 @@
 import { Badge } from "@cloudflare/kumo";
 import { ArrowDown, ArrowUp } from "@phosphor-icons/react";
-import { useState } from "react";
+import { useContext, useState } from "react";
 
+import { BlockOverridesContext } from "../overrides.js";
 import { renderElement } from "../render-element.js";
 import type {
 	ActionElement,
@@ -11,8 +12,10 @@ import type {
 	TableColumn,
 } from "../types.js";
 import { cn, formatRelativeTime } from "../utils.js";
+import { FormBlockComponent } from "./form.js";
 
-function formatCell(value: unknown, format: TableColumn["format"]): React.ReactNode {
+/** A table cell's value drawn in its column's format. Element cells are drawn by the caller. */
+export function formatTableCell(value: unknown, format: TableColumn["format"]): React.ReactNode {
 	let str: string;
 	if (value == null) {
 		str = "";
@@ -51,6 +54,11 @@ export function TableBlockComponent({
 	resolveLinkTarget?: LinkTargetResolver;
 }) {
 	const [sort, setSort] = useState<{ key: string; dir: "asc" | "desc" } | null>(null);
+	const overrides = useContext(BlockOverridesContext);
+	if (overrides.table && (block.pagination || block.row_action_id)) {
+		const Table = overrides.table;
+		return <Table block={block} onAction={onAction} resolveLinkTarget={resolveLinkTarget} />;
+	}
 
 	function handleSort(key: string) {
 		const next =
@@ -75,14 +83,38 @@ export function TableBlockComponent({
 		});
 	}
 
+	const toolbar =
+		block.filters || block.actions?.length ? (
+			<div className="mb-3 flex flex-wrap items-end justify-between gap-2">
+				{block.filters && (
+					<FormBlockComponent block={{ ...block.filters, layout: "inline" }} onAction={onAction} />
+				)}
+				{block.actions?.length ? (
+					<div className="flex flex-wrap items-center gap-2">
+						{block.actions.map((action, index) => (
+							<span key={index}>
+								{renderElement(action, onAction, undefined, resolveLinkTarget)}
+							</span>
+						))}
+					</div>
+				) : null}
+			</div>
+		) : null;
+
 	if (block.rows.length === 0 && block.empty_text) {
-		return <p className="py-4 text-center text-sm text-kumo-subtle">{block.empty_text}</p>;
+		return (
+			<>
+				{toolbar}
+				<p className="py-4 text-center text-sm text-kumo-subtle">{block.empty_text}</p>
+			</>
+		);
 	}
 
 	// Below 36rem the table can't fit its columns, so each row becomes a card that lists its
 	// cells under their column labels.
 	return (
 		<div className="@container">
+			{toolbar}
 			<table className="w-full text-start text-sm @max-xl:block">
 				<thead className="@max-xl:sr-only">
 					<tr className="border-b border-kumo-line">
@@ -131,14 +163,39 @@ export function TableBlockComponent({
 												undefined,
 												resolveLinkTarget,
 											)
-										: formatCell(row[col.key], col.format)}
+										: formatTableCell(row[col.key], col.format)}
 								</td>
 							))}
 						</tr>
 					))}
 				</tbody>
 			</table>
-			{block.next_cursor && (
+			{block.pagination && (
+				<div className="mt-2 flex justify-center gap-4">
+					{(["previous", "next"] as const).map((key) => {
+						const cursor = block.pagination?.[key];
+						if (cursor === undefined) return null;
+						return (
+							<button
+								key={key}
+								type="button"
+								onClick={() =>
+									onAction({
+										type: "block_action",
+										action_id: block.page_action_id,
+										block_id: block.block_id,
+										value: { cursor, page_size: block.pagination?.page_size },
+									})
+								}
+								className="text-sm text-kumo-link hover:underline"
+							>
+								{key === "previous" ? "Previous" : "Next"}
+							</button>
+						);
+					})}
+				</div>
+			)}
+			{block.next_cursor && !block.pagination && (
 				<div className="mt-2 flex justify-center">
 					<button
 						type="button"

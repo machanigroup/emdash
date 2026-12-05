@@ -114,8 +114,12 @@ describe("ContentEditor save shortcut", () => {
 				onSave,
 				fields: { ...fields, metadata: { kind: "json", label: "Metadata" } },
 				item: item({ title: "Title", metadata: { old: true } }),
+				// Only an admin edits stored JSON, under Advanced.
+				currentUser: { id: "u-1", role: 50 },
 			});
 			if (otherEdits) await screen.getByRole("textbox", { name: "Title" }).fill("Changed title");
+			await screen.getByRole("button", { name: "Advanced" }).click();
+			await screen.getByRole("switch", { name: "Edit as JSON" }).click();
 			const metadata = screen.getByRole("textbox", { name: "Metadata" });
 			await metadata.fill('{"new":true}');
 			await expect.element(metadata).toHaveFocus();

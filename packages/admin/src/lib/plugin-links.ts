@@ -1,6 +1,35 @@
-import { isSafePluginPagePath, normalizePluginPagePath, type LinkTarget } from "@emdash-cms/blocks";
+import {
+	isSafePluginPagePath,
+	normalizePluginPagePath,
+	type LinkTarget,
+	type PageQuery,
+} from "@emdash-cms/blocks";
 
-export function resolvePluginLinkTarget(pluginId: string, target: LinkTarget): string | null {
+const ADMIN_PATH_PATTERN = /^\/[a-z0-9][a-z0-9/_-]*$/i;
+
+/** Admin screens only Deployment Admins can open. */
+const DEPLOYMENT_ADMIN_PATHS = ["/organizations/audit", "/organizations/health"];
+
+export function isDeploymentAdminPath(path: string): boolean {
+	return DEPLOYMENT_ADMIN_PATHS.some((prefix) => path === prefix || path.startsWith(`${prefix}/`));
+}
+
+function withQuery(url: string, query: PageQuery | undefined): string {
+	if (!query) return url;
+	const search = new URLSearchParams(query).toString();
+	return search ? `${url}?${search}` : url;
+}
+
+export interface PluginLinkOptions {
+	/** Whether the user can open an admin screen; links to screens they can't open are hidden. */
+	canOpenAdminPath?: (path: string) => boolean;
+}
+
+export function resolvePluginLinkTarget(
+	pluginId: string,
+	target: LinkTarget,
+	options: PluginLinkOptions = {},
+): string | null {
 	switch (target.kind) {
 		case "content": {
 			if (!target.collection || !target.id) return null;
@@ -15,10 +44,18 @@ export function resolvePluginLinkTarget(pluginId: string, target: LinkTarget): s
 		case "plugin-page": {
 			const path = normalizePluginPagePath(target.path);
 			if (!isSafePluginPagePath(path)) return null;
-			return `/_emdash/admin/plugins/${encodeURIComponent(pluginId)}${path}`;
+			return withQuery(
+				`/_emdash/admin/plugins/${encodeURIComponent(pluginId)}${path}`,
+				target.query,
+			);
 		}
 		case "plugin-settings":
 			return `/_emdash/admin/plugins-manager/${encodeURIComponent(pluginId)}/settings`;
+		case "admin": {
+			if (!ADMIN_PATH_PATTERN.test(target.path) || target.path.includes("//")) return null;
+			if (options.canOpenAdminPath && !options.canOpenAdminPath(target.path)) return null;
+			return withQuery(`/_emdash/admin${target.path}`, target.query);
+		}
 		case "external": {
 			try {
 				const url = new URL(target.url);

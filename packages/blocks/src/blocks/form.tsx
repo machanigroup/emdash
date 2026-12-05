@@ -96,15 +96,28 @@ export function FormBlockComponent({
 				role="group"
 				aria-label={block.submit.label}
 				onKeyDown={handleKeyDown}
-				className="flex flex-col gap-4"
+				className={
+					block.layout === "inline"
+						? "flex min-w-0 flex-wrap items-end gap-2"
+						: "flex flex-col gap-4"
+				}
 			>
 				{block.fields.map((field) => {
 					if (field.condition && !evaluateCondition(field.condition, values)) {
 						return null;
 					}
-					return <div key={field.action_id}>{renderElement(field, onAction, handleChange)}</div>;
+					return (
+						<div
+							key={field.action_id}
+							className={
+								block.layout === "inline" ? "min-w-0 max-w-64 flex-[1_1_10rem]" : undefined
+							}
+						>
+							{renderElement(field, onAction, handleChange)}
+						</div>
+					);
 				})}
-				<div>
+				<div className={block.layout === "inline" ? "shrink-0" : undefined}>
 					<Button type="button" onClick={handleClick}>
 						{block.submit.label}
 					</Button>

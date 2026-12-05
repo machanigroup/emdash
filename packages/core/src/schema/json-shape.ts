@@ -11,6 +11,7 @@ import { isSafeUrlFieldValue } from "../utils/url.js";
 export type JsonShape =
 	| JsonObjectShape
 	| JsonListShape
+	| JsonMapShape
 	| JsonTextShape
 	| JsonRichTextShape
 	| JsonImageShape
@@ -39,6 +40,17 @@ export interface JsonListShape extends JsonShapeBase {
 	items: JsonShape;
 	minItems?: number;
 	maxItems?: number;
+}
+
+/**
+ * An object whose keys are data the editor chooses, such as a price per truck
+ * class (`{ "12T": 25, "18T": 32 }`), each value matching `values`.
+ */
+export interface JsonMapShape extends JsonShapeBase {
+	type: "map";
+	values: JsonShape;
+	/** What the keys are, such as "Truck class". */
+	keyLabel?: string;
 }
 
 export interface JsonTextShape extends JsonShapeBase {
@@ -81,6 +93,7 @@ export interface JsonBooleanShape extends JsonShapeBase {
 export const JSON_SHAPE_TYPES: readonly JsonShapeType[] = [
 	"object",
 	"list",
+	"map",
 	"text",
 	"richText",
 	"image",
@@ -101,6 +114,7 @@ const COMMON_PROPERTIES = ["type", "label", "description", "required"];
 const TYPE_PROPERTIES: Record<JsonShapeType, readonly string[]> = {
 	object: ["fields"],
 	list: ["items", "minItems", "maxItems"],
+	map: ["values", "keyLabel"],
 	text: ["multiline", "minLength", "maxLength"],
 	richText: [],
 	image: ["format"],
@@ -262,6 +276,15 @@ export function parseJsonShape(input: unknown): JsonShapeParseResult {
 					...(maxItems !== undefined ? { maxItems } : {}),
 				};
 			}
+			case "map": {
+				if (depth >= MAX_JSON_SHAPE_DEPTH) {
+					return fail(path, `shapes can nest at most ${MAX_JSON_SHAPE_DEPTH} levels`);
+				}
+				const values = visit(node.values, `${path}.values`, depth + 1);
+				const keyLabel = optionalString(node, "keyLabel", path, MAX_LABEL_LENGTH);
+				if (!values) return undefined;
+				return { ...common, type, values, ...(keyLabel !== undefined ? { keyLabel } : {}) };
+			}
 			case "text": {
 				const multiline = optionalBoolean(node, "multiline", path);
 				const minLength = optionalNumber(node, "minLength", path, { integer: true, minimum: 0 });
@@ -324,6 +347,11 @@ const mediaObject = z
 	})
 	.loose();
 
+const mapKey = z
+	.string()
+	.min(1, "keys must not be empty")
+	.refine((key) => !FORBIDDEN_KEYS.has(key), { message: "this key is reserved" });
+
 const portableTextBlocks = z.array(z.object({ _type: z.string() }).loose());
 
 const urlString = z.string().check((ctx) => {
@@ -359,6 +387,12 @@ export function generateJsonShapeSchema(shape: JsonShape): ZodType {
 			if (shape.minItems !== undefined) schema = schema.min(shape.minItems);
 			if (shape.maxItems !== undefined) schema = schema.max(shape.maxItems);
 			return schema;
+		}
+		case "map": {
+			const values = shape.values.required
+				? generateJsonShapeSchema(shape.values)
+				: generateJsonShapeSchema(shape.values).nullable();
+			return z.record(mapKey, values);
 		}
 		case "text": {
 			let schema = z.string();
@@ -402,6 +436,10 @@ export function jsonShapeToTypeScript(shape: JsonShape): string {
 		case "list": {
 			const item = jsonShapeToTypeScript(shape.items);
 			return shape.items.required ? `Array<${item}>` : `Array<${item} | null>`;
+		}
+		case "map": {
+			const value = jsonShapeToTypeScript(shape.values);
+			return shape.values.required ? `Record<string, ${value}>` : `Record<string, ${value} | null>`;
 		}
 		case "text":
 			return "string";

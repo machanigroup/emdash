@@ -51,6 +51,7 @@ import {
 	getDraftStatus,
 } from "../lib/api";
 import { WEBHOOK_PLUGIN_ID } from "../lib/api/publish-webhook.js";
+import { isStoredBlockValue, moveBlockByKey } from "../lib/block-field-state.js";
 import {
 	blockIssueElementId,
 	type BlockValueIssue,
@@ -78,7 +79,7 @@ import { fromDatetimeLocalInputValue, toDatetimeLocalInputValue } from "../lib/d
 import { getEntryTitle } from "../lib/entryTitle.js";
 import { getFieldLabel } from "../lib/field-label.js";
 import { useStableCallback } from "../lib/hooks.js";
-import { readJsonShape, type JsonShape } from "../lib/json-shape.js";
+import { inferJsonShape, readJsonShape, type JsonShape } from "../lib/json-shape.js";
 import { formatFileSize, getFileIcon, localMediaFileUrl } from "../lib/media-utils";
 import { usePluginAdmins, type PluginAdmins } from "../lib/plugin-context.js";
 import {
@@ -108,6 +109,7 @@ import { BlockKitFieldWidget } from "./BlockKitFieldWidget.js";
 import {
 	blockKeyOf,
 	type BlockReveal,
+	type BlockSelection,
 	BlocksField,
 	type FieldChrome,
 	issuesInViewOrder,
@@ -122,7 +124,12 @@ import {
 } from "./ContentSettingsPanel.js";
 import { focusDocumentStart } from "./editor/BlockCommands.js";
 import { EditorDraftPatchPreview } from "./EditorDraftPatchPreview.js";
-import { EditorPreviewPane, PreviewPaneToggle, usePreviewPane } from "./EditorPreviewPane.js";
+import {
+	EditorPreviewPane,
+	type PreviewMessage,
+	PreviewPaneToggle,
+	usePreviewPane,
+} from "./EditorPreviewPane.js";
 import { ImageFieldRenderer, type ImageFieldValue } from "./ImageFieldRenderer.js";
 import { JsonShapeField } from "./JsonShapeField.js";
 import { NonListFieldValue, isNonListValue } from "./NonListFieldValue.js";
@@ -653,6 +660,7 @@ function buildReferencesPayload(
  * commenting needs: someone who can't edit the entry may still comment on it.
  */
 const EDITORIAL_COMMENT_MIN_ROLE = 20;
+const ROLE_ADMIN = 50;
 /** Narrower than this, the comments margin and the settings panel leave too little room to write. */
 const MARGIN_AND_SETTINGS_QUERY = "(min-width: 1680px)";
 
@@ -1234,6 +1242,7 @@ export function ContentEditor({
 	// default content settings sections.
 	const [blockSidebarPanel, setBlockSidebarPanel] = React.useState<BlockSidebarPanel | null>(null);
 	const canComment = !isNew && !!item && (currentUser?.role ?? 0) >= EDITORIAL_COMMENT_MIN_ROLE;
+	const canEditJson = (currentUser?.role ?? 0) >= ROLE_ADMIN;
 	const [commentsOpen, setCommentsOpen] = React.useState(Boolean(initialThreadId));
 	const threadLink = initialThreadId ? `${editorIdentity}:${initialThreadId}` : null;
 	const [shownThreadLink, setShownThreadLink] = React.useState(threadLink);
@@ -2768,6 +2777,26 @@ export function ContentEditor({
 		[slugTouched, markDirty, titleField, room],
 	);
 
+	const [blockSelection, setBlockSelection] = React.useState<BlockSelection>({ key: "", token: 0 });
+	const handlePreviewMessage = React.useCallback(
+		(message: PreviewMessage) => {
+			if (message.type === "emdash:preview:select-section") {
+				setBlockSelection((current) => ({ key: message.key, token: current.token + 1 }));
+				return;
+			}
+			if (readOnly) return;
+			const data = readBlockData();
+			for (const [name, field] of Object.entries(fields)) {
+				if (field.kind !== "blocks") continue;
+				const blocks = Array.isArray(data[name]) ? data[name].filter(isStoredBlockValue) : [];
+				if (!blocks.some((block) => block._key === message.key)) continue;
+				handleFieldChange(name, moveBlockByKey(blocks, message.key, message.to));
+				return;
+			}
+		},
+		[fields, handleFieldChange, readBlockData, readOnly],
+	);
+
 	const handleSlugChange = React.useCallback(
 		(value: string) => {
 			if (room) {
@@ -3225,7 +3254,12 @@ export function ContentEditor({
 				<div className="flex min-h-0 flex-1">
 					{/* The scrollbar is drawn over the canvas rather than beside it, so the page
 					    keeps its width, centered, whether or not it scrolls. */}
-					<ScrollArea.Root className="relative min-w-0 flex-1">
+					<ScrollArea.Root
+						className={cn(
+							"relative min-w-0 flex-1",
+							canShowPreviewPane && previewPane.open && "min-w-80",
+						)}
+					>
 						<ScrollArea.Viewport
 							ref={canvasRef}
 							data-emdash-editor-canvas=""
@@ -3348,6 +3382,8 @@ export function ContentEditor({
 														blockReveal: field.kind === "blocks" ? blockReveal : undefined,
 														focusField: field.kind === "blocks" ? focusField : undefined,
 														onFieldFocused: field.kind === "blocks" ? onFieldFocused : undefined,
+														canEditJson: field.kind === "json" && canEditJson,
+														selectBlock: field.kind === "blocks" ? blockSelection : undefined,
 														referenceState,
 														onReferenceChange: handleReferenceCurrentChange,
 														onLoadMoreReferences: handleLoadMoreReferences,
@@ -3483,7 +3519,8 @@ export function ContentEditor({
 							resolveUrl={resolvePanePreviewUrl}
 							version={roomSaveState?.rev ?? lastSavedData}
 							onClose={previewPane.close}
-							className="w-[45%] max-w-[56rem] min-w-80 shrink-0"
+							onMessage={handlePreviewMessage}
+							className="w-[45%] max-w-[56rem] min-w-72 shrink"
 						/>
 					)}
 
@@ -4000,6 +4037,10 @@ interface FieldRendererProps {
 	blockReveal?: BlockReveal;
 	focusField?: string;
 	onFieldFocused?: () => void;
+	/** A json field offers its stored JSON under Advanced. For admins. */
+	canEditJson?: boolean;
+	/** For a blocks field: the section last clicked in the preview, which it opens. */
+	selectBlock?: BlockSelection;
 }
 
 function quietControlProps(chrome: FieldChrome, required: boolean | undefined) {
@@ -4128,6 +4169,8 @@ function FieldRenderer({
 	blockReveal,
 	focusField,
 	onFieldFocused,
+	canEditJson,
+	selectBlock,
 }: FieldRendererProps) {
 	const { t } = useLingui();
 	const pluginAdmins = usePluginAdmins();
@@ -4718,6 +4761,7 @@ function FieldRenderer({
 					reveal={blockReveal}
 					focusField={focusField}
 					onFieldFocused={onFieldFocused}
+					selectBlock={selectBlock}
 					renderField={({
 						name: nestedName,
 						field: nestedField,
@@ -4744,33 +4788,19 @@ function FieldRenderer({
 			);
 		}
 
-		case "json": {
-			const shape = readJsonShape(field.validation?.shape);
-			if (shape) {
-				return (
-					<StructuredJsonField
-						id={id}
-						label={label}
-						shape={shape}
-						value={value}
-						onChange={handleChange}
-						required={field.required}
-						readOnly={readOnly}
-					/>
-				);
-			}
-			const jsonString =
-				typeof value === "string" ? value : value != null ? JSON.stringify(value, null, 2) : "";
+		case "json":
 			return (
-				<JsonFieldEditor
-					label={label}
+				<JsonFormField
 					id={id}
-					value={jsonString}
+					label={label}
+					shape={readJsonShape(field.validation?.shape)}
+					value={value}
 					onChange={handleChange}
 					required={field.required}
+					readOnly={readOnly}
+					canEditJson={canEditJson}
 				/>
 			);
-		}
 
 		case "url":
 			return (
@@ -5344,9 +5374,10 @@ function UrlFieldEditor({
 }
 
 /**
- * JSON field editor with syntax validation
+ * A json field as a form: from its shape, or, with none, from the value it holds.
+ * Only an admin can edit the stored JSON, under Advanced.
  */
-function StructuredJsonField({
+function JsonFormField({
 	id,
 	label,
 	shape,
@@ -5354,41 +5385,104 @@ function StructuredJsonField({
 	onChange,
 	required,
 	readOnly,
+	canEditJson = false,
 }: {
 	id: string;
 	label: string;
-	shape: JsonShape;
+	shape: JsonShape | null;
 	value: unknown;
 	onChange: (value: unknown) => void;
 	required?: boolean;
 	readOnly?: boolean;
+	canEditJson?: boolean;
 }) {
 	const { t } = useLingui();
+	const [advancedOpen, setAdvancedOpen] = React.useState(false);
 	const [raw, setRaw] = React.useState(false);
+	// Inferred once, so a text that grows past a line doesn't swap its input while it's typed in.
+	const [inferred] = React.useState(() => (value == null ? null : inferJsonShape(value)));
+	const advancedId = `${id}-advanced`;
+	const showRaw = canEditJson && raw;
+	const formShape = shape ?? inferred;
+
 	return (
-		<div className="grid gap-2">
-			<div className="flex justify-end">
-				<Button variant="ghost" size="sm" onClick={() => setRaw((current) => !current)}>
-					{raw ? t`Edit as form` : t`Edit as JSON`}
-				</Button>
-			</div>
-			{raw ? (
+		<div className="grid min-w-0 gap-2">
+			{showRaw ? (
 				<JsonFieldEditor
 					label={label}
 					id={id}
-					value={value != null ? JSON.stringify(value, null, 2) : ""}
+					value={
+						typeof value === "string" && !shape
+							? value
+							: value != null
+								? JSON.stringify(value, null, 2)
+								: ""
+					}
 					onChange={onChange}
 					required={required}
 				/>
+			) : formShape ? (
+				<>
+					{!shape && (
+						<p className="text-xs leading-4 text-kumo-subtle">
+							{t`No structure is defined for this field, so its form follows what it holds.`}
+						</p>
+					)}
+					<JsonShapeField
+						id={id}
+						label={label}
+						shape={formShape}
+						value={value}
+						onChange={onChange}
+						readOnly={readOnly}
+					/>
+				</>
 			) : (
-				<JsonShapeField
-					id={id}
-					label={label}
-					shape={shape}
-					value={value}
-					onChange={onChange}
-					readOnly={readOnly}
-				/>
+				<div id={id} role="group" aria-label={label} className="grid min-w-0 gap-1">
+					<Label>{label}</Label>
+					<p className="text-sm text-kumo-subtle">
+						{t`This field has no structure yet, so there is nothing to fill in. An admin can give it one.`}
+					</p>
+				</div>
+			)}
+			{canEditJson && (
+				<div className="grid min-w-0 justify-items-start gap-2">
+					<Button
+						type="button"
+						variant="ghost"
+						size="sm"
+						aria-expanded={advancedOpen}
+						aria-controls={advancedId}
+						onClick={() => setAdvancedOpen((current) => !current)}
+						icon={
+							<CaretDown
+								aria-hidden="true"
+								className={cn(
+									"transition-transform duration-150 motion-reduce:transition-none",
+									!advancedOpen && "-rotate-90 rtl:rotate-90",
+								)}
+							/>
+						}
+					>
+						{t`Advanced`}
+					</Button>
+					{advancedOpen && (
+						<div
+							id={advancedId}
+							className="grid w-full min-w-0 gap-1 rounded-lg border border-kumo-line p-3"
+						>
+							<Switch
+								checked={raw}
+								disabled={readOnly}
+								onCheckedChange={setRaw}
+								label={<span className="text-base">{t`Edit as JSON`}</span>}
+							/>
+							<p className="text-xs leading-4 text-kumo-subtle">
+								{t`For admins: edit the stored value directly, including keys the form doesn’t show. Editors only see the form.`}
+							</p>
+						</div>
+					)}
+				</div>
 			)}
 		</div>
 	);

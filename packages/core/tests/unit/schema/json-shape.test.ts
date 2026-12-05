@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { parseJsonShape } from "../../../src/schema/json-shape.js";
+import { jsonShapeToTypeScript, parseJsonShape } from "../../../src/schema/json-shape.js";
 import type { CollectionWithFields, Field } from "../../../src/schema/types.js";
 import { generateFieldSchema, generateTypeScript } from "../../../src/schema/zod-generator.js";
 
@@ -178,6 +178,72 @@ describe("json field with a shape", () => {
 		expect(output).toContain('"title": string');
 		expect(output).toContain(
 			'"stats"?: Array<{ "label"?: string | null; "value"?: number | null } | null> | null',
+		);
+	});
+});
+
+describe("map shape", () => {
+	const tableShape = {
+		type: "object",
+		fields: [
+			{
+				key: "price",
+				type: "map",
+				keyLabel: "Truck class",
+				values: { type: "number", min: 0 },
+			},
+			{
+				key: "mileage",
+				type: "map",
+				values: { type: "list", items: { type: "number", required: true } },
+			},
+		],
+	};
+	const schema = generateFieldSchema(jsonField(tableShape));
+
+	it("parses keyLabel and values, and reports a missing values shape", () => {
+		const result = parseJsonShape(tableShape);
+		expect(result.success).toBe(true);
+		if (result.success) {
+			expect(result.shape.type === "object" && result.shape.fields[0]).toMatchObject({
+				type: "map",
+				keyLabel: "Truck class",
+				values: { type: "number" },
+			});
+		}
+		const missing = parseJsonShape({ type: "map", vaules: { type: "text" } });
+		expect(missing.success).toBe(false);
+		if (!missing.success) {
+			expect(missing.errors.map((error) => error.path)).toEqual(
+				expect.arrayContaining(["shape.vaules", "shape.values"]),
+			);
+		}
+	});
+
+	it("accepts keys that are data, not field names, and checks each value", () => {
+		const value = {
+			price: { "12T": 25, "1.5": 32 },
+			mileage: { "12T": [6, 4.1, 2.7] },
+		};
+		expect(schema.parse(value)).toEqual(value);
+		expect(schema.safeParse({ price: { "12T": "25" } }).success).toBe(false);
+		expect(schema.safeParse({ price: { "12T": -1 } }).success).toBe(false);
+		expect(schema.safeParse({ mileage: { "12T": [6, null] } }).success).toBe(false);
+		expect(schema.safeParse({ price: ["25"] }).success).toBe(false);
+	});
+
+	it("rejects empty and reserved keys", () => {
+		expect(schema.safeParse({ price: { "": 1 } }).success).toBe(false);
+		expect(schema.safeParse({ price: { constructor: 1 } }).success).toBe(false);
+		const parsed = schema.parse(JSON.parse('{"price":{"__proto__":1,"12T":2}}'));
+		expect(Object.keys((parsed as { price: object }).price)).toEqual(["12T"]);
+	});
+
+	it("generates a record type", () => {
+		const result = parseJsonShape(tableShape);
+		if (!result.success) throw new Error("shape should parse");
+		expect(jsonShapeToTypeScript(result.shape)).toBe(
+			'{ "price"?: Record<string, number | null> | null; "mileage"?: Record<string, Array<number> | null> | null }',
 		);
 	});
 });

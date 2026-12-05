@@ -142,6 +142,22 @@ Page paths begin with `/` and contain letters, digits, `/`, `_`, or `-`. Widget 
 
 A page may also set `group` to join a collapsible sidebar folder. Matching is case-sensitive and surrounding whitespace is ignored. A group that matches the group of a collection shown in the sidebar puts the page in that folder; pages sharing any other group, from any plugin, form a folder with that label in the Plugins section.
 
+### Sections with several pages
+
+Give several pages of one plugin the same `group` to make them a section. The sidebar shows the section as one folder, and each of its pages opens with links to the others above it, so the section also works on a phone, where the sidebar is closed:
+
+```jsonc title="emdash-plugin.jsonc"
+"admin": {
+	"pages": [
+		{ "path": "/endpoints", "label": "Endpoints", "icon": "plugs-connected", "group": "Webhooks" },
+		{ "path": "/deliveries", "label": "Deliveries", "icon": "list-checks", "group": "Webhooks" },
+		{ "path": "/settings", "label": "Settings", "icon": "gear", "group": "Webhooks" },
+	],
+}
+```
+
+The pages are listed in the order they are declared. Keep a page's `path` when you move it into a section: bookmarks and links to it keep working. Pages link to each other with `plugin-page` targets, which can carry a query such as the endpoint a delivery log is filtered by.
+
 A plugin that declares a page or widget must define a route named `admin` in `src/plugin.ts`. The bundle check fails if that route is missing because EmDash would have nothing to call for the Block Kit response.
 
 ## Release fields

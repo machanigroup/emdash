@@ -172,13 +172,126 @@ return {
 The available targets are:
 
 - `content`, with a collection, saved entry ID, and optional content locale;
-- `plugin-page`, with a path declared by the same plugin;
-- `plugin-settings`; and
+- `plugin-page`, with a path declared by the same plugin and an optional `query`;
+- `plugin-settings`;
+- `admin`, with a path of one of EmDash's own screens, such as `/organizations/audit`, and an optional `query`. EmDash hides the link from users who can't open that screen, such as the Deployment Admin screens in a multi-site deployment; and
 - `external`, with an absolute HTTP, HTTPS, or `mailto:` URL.
 
 External links open in a new tab with `noopener noreferrer`. Link elements do not accept `action_id` and cannot appear as form fields. Use a button when the interaction must call the plugin route.
 
 Block images use the same browser-resource policy. Root-relative image URLs are allowed. An external image must use HTTPS and its hostname must appear in the plugin's `allowedHosts`. A plugin with `network:request:unrestricted` can load an HTTPS image from any hostname. Other external images cause the complete Block Kit response to be rejected.
+
+## Page state in the URL
+
+A page can keep its state, such as filters or the selected item, in the URL query so that it can be shared, bookmarked, and restored on reload or Back. Return `query` in a response to replace the query without reloading the page:
+
+```typescript title="src/plugin.ts"
+if (interaction.type === "form_submit" && interaction.action_id === "filter") {
+	const query = { action: String(interaction.values.action ?? ""), from: String(interaction.values.from ?? "") };
+	return { ...(await renderHistory(ctx, query)), query };
+}
+```
+
+The admin sends the current query with every interaction from the page: `page_load`, `block_action`, and `form_submit` carry it in `query` when the URL has one. A `plugin-page` link can open a page with a query, such as `{ kind: "plugin-page", path: "/deliveries", query: { endpoint: "01K5..." } }`, and the page loads again when the query changes from outside, such as Back. A query has up to 20 parameters; names start with a letter and use letters, digits, and `_`, and values are strings of up to 512 characters. Treat the query as user input and validate it like any other.
+
+## Downloads
+
+Return `download` to let the user save a file, such as a CSV export. The admin requests the named route of the same plugin with `GET` and the given query, then saves the response under the name its `Content-Disposition` header gives:
+
+```typescript title="src/plugin.ts"
+import { pluginResponse, pluginRoute } from "emdash/plugin";
+
+// In the admin route, for the Export button:
+return { ...(await renderHistory(ctx, query)), download: { route: "export", query } };
+
+// The route that answers it:
+routes: {
+	export: pluginRoute({
+		methods: ["GET"],
+		request: { body: "none" },
+		response: "raw",
+		handler: async (routeCtx, ctx) =>
+			pluginResponse({
+				status: 200,
+				headers: {
+					"content-type": "text/csv; charset=utf-8",
+					"content-disposition": 'attachment; filename="history.csv"',
+				},
+				body: { kind: "text", value: await historyCsv(ctx, new URL(routeCtx.request.url)) },
+			}),
+	}),
+},
+```
+
+The route is private like the `admin` route, so it checks the same permission. A raw response can hold up to 8 MiB.
+
+## Timelines
+
+A `timeline` block lists events newest first, grouped under Today, Yesterday, and earlier dates in the viewer's language and timezone. Each item has a sentence, an avatar with the person's initials or picture, an optional badge and context line, its changes field by field, and links, buttons, or menus:
+
+```json
+{
+	"type": "timeline",
+	"items": [
+		{
+			"id": "01K5ENTRY",
+			"timestamp": "2026-12-04T09:30:00.000Z",
+			"actor": { "name": "Priya Raman" },
+			"text": "Priya Raman updated Annual report in Stories",
+			"badge": { "label": "Updated" },
+			"changes": [{ "label": "Title", "before": "Draft report", "after": "Annual report" }],
+			"changes_label": "1 field changed",
+			"actions": [
+				{
+					"type": "link",
+					"label": "Edit entry",
+					"target": { "kind": "content", "collection": "stories", "id": "01K5POST" }
+				}
+			]
+		}
+	],
+	"page_action_id": "older",
+	"next_cursor": "c2"
+}
+```
+
+With `page_action_id` and `next_cursor`, a **Show older** button (`more_label` renames it) sends a `block_action` with `{ cursor }`. An avatar picture follows the image rules below; without one, the initials are shown. Badge variants are `default`, `success`, `warning`, and `danger`.
+
+## Paged tables and details panels
+
+For a long list, give a `table` server-side pages and open each row's details in a side panel instead of making rows tall. The admin then draws the table compact, one line per row, with a sticky header, a Columns menu, a density switch, a page-size selector and first, previous, next and last page controls, at a fixed height so loading and empty states don't move the page. Below 28rem of width, rows become cards:
+
+```json
+{
+	"type": "table",
+	"block_id": "deliveries",
+	"label": "Deliveries",
+	"page_action_id": "page",
+	"row_action_id": "open",
+	"columns": [
+		{ "key": "event", "label": "Event" },
+		{ "key": "endpoint", "label": "Endpoint", "hideable": true },
+		{ "key": "status", "label": "Status", "format": "badge", "width": "7rem" }
+	],
+	"rows": [{ "id": "01K5DELIVERY", "event": "content:publish", "endpoint": "hooks.example.com", "status": "200" }],
+	"pagination": { "page_size": 50, "first": "", "next": "c3", "last": "c9", "summary": "51–100 of 432" }
+}
+```
+
+Put the table's filters in `filters`, a `form` block drawn in a row in the table's toolbar, and buttons, links or menus such as **Export CSV** in `actions`, at the toolbar's end. The toolbar stays above the rows while they scroll. A `form` anywhere else can also take `layout: "inline"`.
+
+Each cursor in `pagination` turns on its control; `""` stands for the first page. A control sends `page_action_id` with `{ cursor, page_size }`, and choosing a page size sends `{ cursor: "", page_size }`. Keep the page in the URL with `query` so a reload returns to it.
+
+With `row_action_id`, clicking a row, or pressing Enter on its first cell, sends `{ id }`, the row's `row_key` cell (`id` by default). Answer with `panel` to open the details beside the table; set `selected_row` to highlight the row:
+
+```typescript title="src/plugin.ts"
+return {
+	...(await renderDeliveries(ctx, query, { selected: id })),
+	panel: { title: "Delivery details", close_action_id: "close_details", blocks: detailBlocks },
+};
+```
+
+Closing the panel sends `close_action_id`. A response without `panel` closes it.
 
 ## Row actions in tables
 
@@ -346,6 +459,7 @@ Two behaviors described above differ for a native plugin's admin pages and dashb
 | `meter`     | Numeric value displayed against a minimum and maximum                                   |
 | `code`      | Read-only TypeScript, TSX, JSONC, Bash, or CSS code                                     |
 | `tab`       | Labelled panels containing nested blocks                                                 |
+| `timeline`  | Events grouped by day, with avatars, sentences, field changes, and actions               |
 
 ## Element types
 

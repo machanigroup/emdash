@@ -15,6 +15,7 @@ import {
 	Loader,
 	Select,
 	Switch,
+	Tabs,
 	useKumoToastManager,
 } from "@cloudflare/kumo";
 import { plural } from "@lingui/core/macro";
@@ -52,13 +53,17 @@ import {
 	updateSite,
 	type InviteEmailDelivery,
 	type OrganizationDetail,
+	type OrganizationInvite,
 	type OrganizationMember,
 	type OrganizationSite,
 } from "../../lib/api";
+import { useListUrlState, useLoadedPages, type ListUrlState } from "../../lib/list-url-state.js";
 import { useBreadcrumbLabel } from "../AdminBreadcrumbs.js";
 import { ConfirmDialog } from "../ConfirmDialog.js";
+import { DetailsPanel } from "../DetailsPanel.js";
 import { DialogError, getMutationError } from "../DialogError.js";
-import { SettingRow, SettingsFrame, SettingsSection } from "../settings/SettingsLayout.js";
+import { PagedDataTable, type PagedColumn } from "../PagedDataTable.js";
+import { SettingsFrame } from "../settings/SettingsLayout.js";
 import { useRolesConfig } from "../users/useRolesConfig.js";
 import {
 	gmailComposeUrl,
@@ -133,6 +138,7 @@ function useOpenSite() {
 
 export function OrganizationPage({ orgId }: { orgId: string }) {
 	const { t } = useLingui();
+	const state = useListUrlState();
 	const queryKey = useOrgQueryKey(orgId);
 	const {
 		data: org,
@@ -164,6 +170,16 @@ export function OrganizationPage({ orgId }: { orgId: string }) {
 		);
 	}
 
+	const showInvites = org.canManageMembers && org.invites.length > 0;
+	const requested = state.get("tab");
+	const tab =
+		requested === "members" ||
+		(requested === "teams" && org.teams) ||
+		(requested === "roles" && org.roles) ||
+		(requested === "invites" && showInvites)
+			? requested
+			: "sites";
+
 	return (
 		<SettingsFrame
 			title={org.name}
@@ -176,13 +192,61 @@ export function OrganizationPage({ orgId }: { orgId: string }) {
 				) : undefined
 			}
 		>
-			<div className="grid grid-cols-1 gap-8">
-				<SitesSection org={org} />
-				<MembersSection org={org} />
-				{org.teams && <TeamsSection org={org} />}
-				{org.roles && <RolesSection org={org} />}
-				{org.canManageMembers && org.invites.length > 0 && <InvitesSection org={org} />}
+			<div className="@container">
+				<Tabs
+					variant="underline"
+					className="mb-4"
+					value={tab}
+					onValueChange={(value) =>
+						state.set(
+							{ tab: value === "sites" ? null : String(value), q: null, page: null },
+							{ push: true },
+						)
+					}
+					tabs={[
+						{ value: "sites", label: <TabLabel name={t`Sites`} count={org.sites.length} /> },
+						{
+							value: "members",
+							label: <TabLabel name={t`Members`} count={org.members.length} />,
+						},
+						...(org.teams
+							? [
+									{
+										value: "teams",
+										label: <TabLabel name={t`Teams`} count={org.teams.length} />,
+									},
+								]
+							: []),
+						...(org.roles
+							? [
+									{
+										value: "roles",
+										label: <TabLabel name={t`Roles`} count={org.roles.length} />,
+									},
+								]
+							: []),
+						...(showInvites
+							? [
+									{
+										value: "invites",
+										label: <TabLabel name={t`Invitations`} count={org.invites.length} />,
+									},
+								]
+							: []),
+					]}
+				/>
 			</div>
+			{tab === "members" ? (
+				<MembersSection org={org} state={state} />
+			) : tab === "teams" && org.teams ? (
+				<TeamsSection org={org} />
+			) : tab === "roles" && org.roles ? (
+				<RolesSection org={org} />
+			) : tab === "invites" ? (
+				<InvitesSection org={org} state={state} />
+			) : (
+				<SitesSection org={org} state={state} />
+			)}
 			<RenameDialog org={org} open={renaming} onClose={() => setRenaming(false)} />
 		</SettingsFrame>
 	);
@@ -256,86 +320,158 @@ function RenameDialog({
 	);
 }
 
-function SitesSection({ org }: { org: OrganizationDetail }) {
+function matches(query: string, ...values: Array<string | null | undefined>) {
+	const needle = query.trim().toLowerCase();
+	return !needle || values.some((value) => value?.toLowerCase().includes(needle));
+}
+
+/**
+ * A tab's name and its count. Where the tabs have less than 24rem (a phone), the count is only
+ * read out, so the three tabs fit without scrolling sideways.
+ */
+function TabLabel({ name, count }: { name: string; count: number }) {
+	const { i18n } = useLingui();
+	return (
+		<>
+			{name}
+			<span className="@max-sm:sr-only"> ({i18n.number(count)})</span>
+		</>
+	);
+}
+
+/** Search and the section's main action, above a tab's table. */
+function TableToolbar({
+	label,
+	state,
+	action,
+}: {
+	label: string;
+	state: ListUrlState;
+	action?: React.ReactNode;
+}) {
+	return (
+		<>
+			<Input
+				size="sm"
+				className="min-w-0 flex-1"
+				type="search"
+				aria-label={label}
+				placeholder={label}
+				value={state.get("q")}
+				onChange={(event) => state.set({ q: event.target.value, page: null })}
+			/>
+			{action}
+		</>
+	);
+}
+
+function SitesSection({ org, state }: { org: OrganizationDetail; state: ListUrlState }) {
 	const { t } = useLingui();
 	const openSite = useOpenSite();
 	const [adding, setAdding] = React.useState(false);
 	const [editing, setEditing] = React.useState<OrganizationSite | null>(null);
+	const query = state.get("q");
+	const filtered = org.sites.filter((site) =>
+		matches(query, site.name, site.slug, ...site.hostnames),
+	);
+	const { rows, pagination } = useLoadedPages({ state, rows: filtered });
+
+	const columns: PagedColumn<OrganizationSite>[] = [
+		{
+			key: "name",
+			label: t`Site`,
+			render: (site) => (
+				<span className="flex min-w-0 items-center gap-2">
+					<span className="truncate">{site.name}</span>
+					{site.status === "disabled" && <Badge variant="neutral">{t`Disabled`}</Badge>}
+				</span>
+			),
+			title: (site) => site.name,
+		},
+		{
+			key: "domains",
+			label: t`Domains`,
+			hideable: true,
+			render: (site) =>
+				site.hostnames.length > 0 ? (
+					<bdi dir="ltr">{site.hostnames.join(", ")}</bdi>
+				) : (
+					<span className="text-kumo-subtle">{t`No domain yet`}</span>
+				),
+			title: (site) => site.hostnames.join(", ") || undefined,
+		},
+		{
+			key: "actions",
+			label: t`Actions`,
+			width: "8.5rem",
+			align: "end",
+			render: (site) => (
+				<span className="inline-flex items-center gap-1">
+					{site.status === "active" && (
+						<>
+							<Button variant="secondary" size="sm" onClick={() => switchToSite(site.id)}>
+								{t`Manage`}
+							</Button>
+							{site.url && (
+								<Button
+									variant="ghost"
+									size="sm"
+									shape="square"
+									aria-label={t`View ${site.name}`}
+									onClick={() => void openSite(site)}
+								>
+									<ArrowSquareOut className="size-4 rtl:-scale-x-100" />
+								</Button>
+							)}
+						</>
+					)}
+				</span>
+			),
+			title: () => undefined,
+		},
+	];
 
 	return (
-		<SettingsSection
-			title={t`Sites`}
-			actions={
-				org.canManageSites ? (
-					<Button icon={<Plus />} onClick={() => setAdding(true)}>
-						{t`Add site`}
-					</Button>
-				) : undefined
-			}
-		>
-			{org.sites.length > 0 ? (
-				org.sites.map((site) => (
-					<SettingRow key={site.id} className="@container">
-						<div className="flex flex-col gap-3 @md:flex-row @md:items-center @md:justify-between">
-							<div className="min-w-0">
-								<div className="flex items-center gap-2 text-sm font-medium">
-									<span className="truncate">{site.name}</span>
-									{site.status === "disabled" && <Badge variant="neutral">{t`Disabled`}</Badge>}
-								</div>
-								<div className="truncate text-sm text-kumo-subtle">
-									{site.hostnames.length > 0 ? (
-										<bdi dir="ltr">{site.hostnames.join(", ")}</bdi>
-									) : (
-										t`No domain yet`
-									)}
-								</div>
-							</div>
-							<div className="flex shrink-0 items-center gap-1 self-end @md:self-center">
-								{site.status === "active" && (
-									<>
-										<Button variant="secondary" size="sm" onClick={() => switchToSite(site.id)}>
-											{t`Manage`}
-										</Button>
-										{site.url && (
-											<Button
-												variant="ghost"
-												shape="square"
-												aria-label={t`View ${site.name}`}
-												onClick={() => void openSite(site)}
-											>
-												<ArrowSquareOut className="size-4 rtl:-scale-x-100" />
-											</Button>
-										)}
-									</>
-								)}
-								{org.canManageSites && (
-									<Button
-										variant="ghost"
-										shape="square"
-										aria-label={t`Edit ${site.name}`}
-										onClick={() => setEditing(site)}
-									>
-										<Pencil className="size-4" />
-									</Button>
-								)}
-							</div>
-						</div>
-					</SettingRow>
-				))
-			) : (
-				<SettingRow className="py-8 text-center text-sm text-kumo-subtle">
-					{org.canManageSites
-						? t`No sites yet. Add one to start publishing.`
-						: t`No sites yet. A deployment Admin can add them.`}
-				</SettingRow>
-			)}
+		<>
+			<PagedDataTable
+				fill
+				label={t`Sites`}
+				columns={columns}
+				rows={rows}
+				rowKey={(site) => site.id}
+				preferencesKey="organization-sites"
+				onRowOpen={org.canManageSites ? setEditing : undefined}
+				openLabel={(site) => t`Edit ${site.name}`}
+				selectedKey={editing?.id ?? null}
+				pagination={pagination}
+				empty={
+					query
+						? t`No sites match.`
+						: org.canManageSites
+							? t`No sites yet. Add one to start publishing.`
+							: t`No sites yet. A deployment Admin can add them.`
+				}
+				toolbar={
+					<TableToolbar
+						label={t`Search sites`}
+						state={state}
+						action={
+							org.canManageSites ? (
+								<Button size="sm" icon={<Plus />} onClick={() => setAdding(true)}>
+									{t`Add site`}
+								</Button>
+							) : undefined
+						}
+					/>
+				}
+			/>
 			{org.canManageSites && (
 				<>
 					<AddSiteDialog org={org} open={adding} onClose={() => setAdding(false)} />
 					<EditSiteDialog org={org} site={editing} onClose={() => setEditing(null)} />
 				</>
 			)}
-		</SettingsSection>
+		</>
 	);
 }
 
@@ -646,7 +782,11 @@ function RoleSelect({
 	);
 }
 
-function MembersSection({ org }: { org: OrganizationDetail }) {
+function memberLabel(member: OrganizationMember) {
+	return member.name || member.email || member.userId;
+}
+
+function MembersSection({ org, state }: { org: OrganizationDetail; state: ListUrlState }) {
 	const { t } = useLingui();
 	const { getRoleLabel } = useRolesConfig();
 	const queryClient = useQueryClient();
@@ -675,79 +815,106 @@ function MembersSection({ org }: { org: OrganizationDetail }) {
 		},
 	});
 
-	return (
-		<SettingsSection
-			title={t`Members`}
-			actions={
-				org.canManageMembers ? (
-					<Button icon={<Plus />} onClick={() => setAdding(true)}>
-						{t`Add member`}
-					</Button>
-				) : undefined
-			}
-		>
-			{org.members.map((member) => {
-				const label = member.name || member.email || member.userId;
-				return (
-					<SettingRow key={member.userId} className="@container">
-						<div className="flex flex-col gap-3 @md:flex-row @md:items-center @md:justify-between">
-							<div className="min-w-0">
-								<div className="truncate text-sm font-medium">{label}</div>
-								{member.email && (
-									<div className="truncate text-sm text-kumo-subtle">
-										<bdi dir="ltr">{member.email}</bdi>
-									</div>
-								)}
-								{member.siteRoles.length > 0 && (
-									<div className="text-sm text-kumo-subtle">
-										{plural(member.siteRoles.length, {
-											one: "Different role on # site",
-											other: "Different role on # sites",
-										})}
-									</div>
-								)}
-							</div>
-							<div className="flex shrink-0 items-center gap-1 self-end @md:self-center">
-								{org.canManageMembers ? (
-									<>
-										<RoleSelect
-											label={t`Role of ${label}`}
-											value={String(member.role)}
-											disabled={roleMutation.isPending}
-											onChange={(value) =>
-												roleMutation.mutate({ userId: member.userId, role: Number(value) })
-											}
-										/>
-										{org.sites.length > 0 && (
-											<Button
-												variant="ghost"
-												shape="square"
-												aria-label={t`Site roles of ${label}`}
-												onClick={() => setSiteRolesFor(member)}
-											>
-												<UserGear className="size-4" />
-											</Button>
-										)}
-										<Button
-											variant="ghost"
-											shape="square"
-											aria-label={t`Remove ${label}`}
-											onClick={() => {
-												removeMutation.reset();
-												setRemoving(member);
-											}}
-										>
-											<Trash className="size-4 text-kumo-danger" />
-										</Button>
-									</>
-								) : (
-									<Badge variant="neutral">{getRoleLabel(member.role)}</Badge>
-								)}
-							</div>
-						</div>
-					</SettingRow>
+	const query = state.get("q");
+	const filtered = org.members.filter((member) => matches(query, member.name, member.email));
+	const { rows, pagination } = useLoadedPages({ state, rows: filtered });
+	const columns: PagedColumn<OrganizationMember>[] = [
+		{ key: "name", label: t`Name`, render: memberLabel },
+		{
+			key: "email",
+			label: t`Email`,
+			hideable: true,
+			render: (member) => (member.email ? <bdi dir="ltr">{member.email}</bdi> : null),
+			title: (member) => member.email ?? undefined,
+		},
+		{
+			key: "siteRoles",
+			label: t`Site roles`,
+			width: "9rem",
+			hideable: true,
+			render: (member) =>
+				member.siteRoles.length > 0 ? (
+					plural(member.siteRoles.length, {
+						one: "Differs on # site",
+						other: "Differs on # sites",
+					})
+				) : (
+					<span className="text-kumo-subtle">{t`Same everywhere`}</span>
+				),
+		},
+		{
+			key: "role",
+			label: t`Role`,
+			width: org.canManageMembers ? "15rem" : "9rem",
+			title: (member) => getRoleLabel(member.role),
+			render: (member) => {
+				const label = memberLabel(member);
+				return org.canManageMembers ? (
+					<span className="inline-flex items-center gap-1">
+						<RoleSelect
+							label={t`Role of ${label}`}
+							value={String(member.role)}
+							disabled={roleMutation.isPending}
+							onChange={(value) =>
+								roleMutation.mutate({ userId: member.userId, role: Number(value) })
+							}
+						/>
+						{org.sites.length > 0 && (
+							<Button
+								variant="ghost"
+								size="sm"
+								shape="square"
+								aria-label={t`Site roles of ${label}`}
+								onClick={() => setSiteRolesFor(member)}
+							>
+								<UserGear className="size-4" />
+							</Button>
+						)}
+						<Button
+							variant="ghost"
+							size="sm"
+							shape="square"
+							aria-label={t`Remove ${label}`}
+							onClick={() => {
+								removeMutation.reset();
+								setRemoving(member);
+							}}
+						>
+							<Trash className="size-4 text-kumo-danger" />
+						</Button>
+					</span>
+				) : (
+					<Badge variant="neutral">{getRoleLabel(member.role)}</Badge>
 				);
-			})}
+			},
+		},
+	];
+
+	return (
+		<>
+			<PagedDataTable
+				fill
+				label={t`Members`}
+				columns={columns}
+				rows={rows}
+				rowKey={(member) => member.userId}
+				preferencesKey="organization-members"
+				pagination={pagination}
+				empty={query ? t`No members match.` : t`No members yet.`}
+				toolbar={
+					<TableToolbar
+						label={t`Search members`}
+						state={state}
+						action={
+							org.canManageMembers ? (
+								<Button size="sm" icon={<Plus />} onClick={() => setAdding(true)}>
+									{t`Add member`}
+								</Button>
+							) : undefined
+						}
+					/>
+				}
+			/>
 			{org.canManageMembers && (
 				<>
 					<AddMemberDialog org={org} open={adding} onClose={() => setAdding(false)} />
@@ -765,7 +932,7 @@ function MembersSection({ org }: { org: OrganizationDetail }) {
 					/>
 				</>
 			)}
-		</SettingsSection>
+		</>
 	);
 }
 
@@ -1278,7 +1445,7 @@ function SiteRolesDialog({
 	);
 }
 
-function InvitesSection({ org }: { org: OrganizationDetail }) {
+function InvitesSection({ org, state }: { org: OrganizationDetail; state: ListUrlState }) {
 	const { t, i18n } = useLingui();
 	const teamNames = (ids: string[]) =>
 		new Intl.ListFormat(i18n.locale, { style: "long", type: "conjunction" }).format(
@@ -1299,7 +1466,10 @@ function InvitesSection({ org }: { org: OrganizationDetail }) {
 		onSuccess: (result) => {
 			void queryClient.invalidateQueries({ queryKey: ["multisite"] });
 			const inviteUrl = result.inviteUrl;
-			if (inviteUrl) setLinks((current) => ({ ...current, [result.email]: inviteUrl }));
+			if (inviteUrl) {
+				setLinks((current) => ({ ...current, [result.email]: inviteUrl }));
+				state.set({ invite: result.email });
+			}
 			const until = expiryDate.format(new Date(result.expiresAt));
 			if (result.emailDelivery === "sent") {
 				toastManager.add({
@@ -1337,72 +1507,164 @@ function InvitesSection({ org }: { org: OrganizationDetail }) {
 				timeout: 5000,
 			}),
 	});
+	const query = state.get("q");
+	const filtered = org.invites.filter((invite) => matches(query, invite.email));
+	const { rows, pagination } = useLoadedPages({ state, rows: filtered });
+	const openEmail = state.get("invite");
+	const open = openEmail ? org.invites.find((invite) => invite.email === openEmail) : undefined;
+	const expiry = (invite: OrganizationInvite) =>
+		invite.expired ? (
+			<Badge variant="warning">{t`Expired`}</Badge>
+		) : invite.expiresAt ? (
+			<time dateTime={invite.expiresAt}>
+				<bdi>{expiryDate.format(new Date(invite.expiresAt))}</bdi>
+			</time>
+		) : null;
+	const resendLabel = (invite: OrganizationInvite) =>
+		resend.isPending && resend.variables === invite.email ? t`Sending...` : t`Resend invitation`;
+	const rowActions = (invite: OrganizationInvite) => (
+		<span className="inline-flex items-center gap-1">
+			<Button
+				variant="ghost"
+				size="sm"
+				shape="square"
+				aria-label={resendLabel(invite)}
+				title={resendLabel(invite)}
+				disabled={resend.isPending}
+				onClick={() => resend.mutate(invite.email)}
+			>
+				<PaperPlaneTilt className="size-4 rtl:-scale-x-100" />
+			</Button>
+			<Button
+				variant="ghost"
+				size="sm"
+				shape="square"
+				aria-label={t`Cancel invitation`}
+				title={t`Cancel invitation`}
+				disabled={mutation.isPending}
+				onClick={() => mutation.mutate(invite.email)}
+			>
+				<Trash className="size-4 text-kumo-danger" />
+			</Button>
+		</span>
+	);
+	const columns: PagedColumn<OrganizationInvite>[] = [
+		{
+			key: "email",
+			label: t`Email`,
+			render: (invite) => <bdi dir="ltr">{invite.email}</bdi>,
+			title: (invite) => invite.email,
+		},
+		{
+			key: "role",
+			label: t`Role`,
+			width: "7rem",
+			render: (invite) => getRoleLabel(invite.role),
+			hideable: true,
+		},
+		...(org.teams && org.teams.length > 0
+			? [
+					{
+						key: "teams",
+						label: t`Teams`,
+						width: "10rem",
+						render: (invite: OrganizationInvite) =>
+							invite.teamIds && invite.teamIds.length > 0
+								? t`Joins ${teamNames(invite.teamIds)}`
+								: null,
+						hideable: true,
+					} satisfies PagedColumn<OrganizationInvite>,
+				]
+			: []),
+		{ key: "expires", label: t`Expires`, width: "9rem", render: expiry, hideable: true },
+		{
+			key: "actions",
+			label: t`Actions`,
+			width: "5rem",
+			align: "end",
+			render: rowActions,
+			title: () => undefined,
+		},
+	];
 	return (
-		<SettingsSection
-			title={t`Pending invitations`}
-			description={t`These people join when they first sign in with the invited email. Invitations expire after 7 days; resend one to renew it for 7 more days.`}
-		>
-			{org.invites.map((invite) => (
-				<SettingRow key={invite.email} className="@container">
-					<div className="flex flex-col gap-3 @md:flex-row @md:items-center @md:justify-between">
-						<div className="min-w-0">
-							<div className="truncate text-sm font-medium">
-								<bdi dir="ltr">{invite.email}</bdi>
-							</div>
-							<div className="flex flex-wrap items-center gap-2 text-sm text-kumo-subtle">
-								<span>{getRoleLabel(invite.role)}</span>
-								{invite.teamIds && invite.teamIds.length > 0 && (
-									<span>{t`Joins ${teamNames(invite.teamIds)}`}</span>
-								)}
-								{invite.expired ? (
-									<Badge variant="warning">{t`Expired`}</Badge>
-								) : invite.expiresAt ? (
-									<span>{t`Expires ${expiryDate.format(new Date(invite.expiresAt))}`}</span>
-								) : null}
-							</div>
+		<>
+			<p className="mb-3 max-w-2xl text-sm leading-5 text-pretty text-kumo-subtle">
+				{t`These people join when they first sign in with the invited email. Invitations expire after 7 days; resend one to renew it for 7 more days.`}
+			</p>
+			<PagedDataTable
+				fill
+				label={t`Pending invitations`}
+				columns={columns}
+				rows={rows}
+				rowKey={(invite) => invite.email}
+				preferencesKey="organization-invitations"
+				onRowOpen={(invite) => state.set({ invite: invite.email })}
+				openLabel={(invite) => t`Show the invitation for ${invite.email}`}
+				selectedKey={open?.email ?? null}
+				pagination={pagination}
+				empty={query ? t`No invitations match.` : t`No pending invitations.`}
+				toolbar={<TableToolbar label={t`Search invitations`} state={state} />}
+			/>
+			{open && (
+				<DetailsPanel title={open.email} onClose={() => state.set({ invite: null })}>
+					<dl className="grid gap-4 text-sm">
+						<div className="grid gap-1">
+							<dt className="text-kumo-subtle">{t`Role`}</dt>
+							<dd>{getRoleLabel(open.role)}</dd>
 						</div>
-						<div className="flex shrink-0 items-center gap-1 self-end @md:self-center">
-							<Button
-								variant="secondary"
-								size="sm"
-								disabled={resend.isPending}
-								onClick={() => resend.mutate(invite.email)}
-							>
-								{resend.isPending && resend.variables === invite.email
-									? t`Sending...`
-									: t`Resend invitation`}
-							</Button>
-							<Button
-								variant="ghost"
-								size="sm"
-								disabled={mutation.isPending}
-								onClick={() => mutation.mutate(invite.email)}
-							>
-								{t`Cancel invitation`}
-							</Button>
+						{open.teamIds && open.teamIds.length > 0 && (
+							<div className="grid gap-1">
+								<dt className="text-kumo-subtle">{t`Joins`}</dt>
+								<dd>{teamNames(open.teamIds)}</dd>
+							</div>
+						)}
+						<div className="grid gap-1">
+							<dt className="text-kumo-subtle">{t`Expires`}</dt>
+							<dd>{expiry(open) ?? t`Unknown`}</dd>
 						</div>
+						{links[open.email] && (
+							<div className="grid gap-1">
+								<dt className="text-kumo-subtle">{t`Invitation link`}</dt>
+								<dd className="flex items-center gap-2">
+									<code dir="ltr" className="min-w-0 flex-1 truncate text-xs">
+										{links[open.email]}
+									</code>
+									<Button
+										variant="ghost"
+										size="sm"
+										onClick={() =>
+											void navigator.clipboard
+												.writeText(links[open.email]!)
+												.then(() => setCopied(open.email))
+										}
+									>
+										{copied === open.email ? t`Copied` : t`Copy link`}
+									</Button>
+								</dd>
+							</div>
+						)}
+					</dl>
+					<div className="mt-6 flex flex-wrap gap-2">
+						<Button
+							variant="secondary"
+							size="sm"
+							disabled={resend.isPending}
+							onClick={() => resend.mutate(open.email)}
+						>
+							{resendLabel(open)}
+						</Button>
+						<Button
+							variant="ghost"
+							size="sm"
+							disabled={mutation.isPending}
+							onClick={() => mutation.mutate(open.email)}
+						>
+							{t`Cancel invitation`}
+						</Button>
 					</div>
-					{links[invite.email] && (
-						<div className="mt-2 flex items-center gap-2">
-							<code dir="ltr" className="min-w-0 flex-1 truncate text-xs text-kumo-subtle">
-								{links[invite.email]}
-							</code>
-							<Button
-								variant="ghost"
-								size="sm"
-								onClick={() =>
-									void navigator.clipboard
-										.writeText(links[invite.email]!)
-										.then(() => setCopied(invite.email))
-								}
-							>
-								{copied === invite.email ? t`Copied` : t`Copy link`}
-							</Button>
-						</div>
-					)}
-				</SettingRow>
-			))}
-		</SettingsSection>
+				</DetailsPanel>
+			)}
+		</>
 	);
 }
 

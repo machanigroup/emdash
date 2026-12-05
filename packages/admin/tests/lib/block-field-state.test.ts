@@ -6,6 +6,7 @@ import {
 	duplicateBlockValue,
 	insertBlockValue,
 	isBlankLine,
+	moveBlockByKey,
 	moveBlockValue,
 	pastedLines,
 	updateBlockFieldValue,
@@ -158,5 +159,19 @@ describe("type-in list lines", () => {
 			"Arc",
 		]);
 		expect(pastedLines("\n \n")).toEqual([]);
+	});
+});
+
+describe("moveBlockByKey", () => {
+	const blocks = ["a", "b", "c"].map((key) => ({ _type: "hero", _version: 1, _key: key }));
+
+	it("moves the block with a key to a position, as the field and the preview both do", () => {
+		expect(moveBlockByKey(blocks, "a", 2).map((block) => block._key)).toEqual(["b", "c", "a"]);
+		expect(moveBlockByKey(blocks, "c", 0).map((block) => block._key)).toEqual(["c", "a", "b"]);
+	});
+
+	it("leaves the order alone for a key it doesn't hold or a position past the end", () => {
+		expect(moveBlockByKey(blocks, "z", 0)).toEqual(blocks);
+		expect(moveBlockByKey(blocks, "a", 3)).toEqual(blocks);
 	});
 });

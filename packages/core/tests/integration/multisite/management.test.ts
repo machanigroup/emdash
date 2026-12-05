@@ -117,6 +117,36 @@ describeEachDialect("multi-site management", (dialect) => {
 		).toBe(true);
 	});
 
+	it("pages organizations by slug with a cursor, and searches names", async () => {
+		for (const slug of ["delta", "bravo", "charlie", "echo"]) {
+			ok(await handleCreateOrg(ctx, admin, { slug, name: `Company ${slug}` }));
+		}
+		const first = ok(await handleListOrgs(ctx, admin, { limit: 2 }));
+		expect(first.items.map((org) => org.slug)).toEqual(["acme", "bravo"]);
+		expect(first.nextCursor).toBeTruthy();
+		const second = ok(await handleListOrgs(ctx, admin, { limit: 2, cursor: first.nextCursor }));
+		expect(second.items.map((org) => org.slug)).toEqual(["charlie", "delta"]);
+		const last = ok(await handleListOrgs(ctx, admin, { limit: 2, cursor: second.nextCursor }));
+		expect(last.items.map((org) => org.slug)).toEqual(["echo"]);
+		expect(last.nextCursor).toBeUndefined();
+
+		expect(ok(await handleListOrgs(ctx, admin)).items).toHaveLength(5);
+		expect(
+			ok(await handleListOrgs(ctx, admin, { search: "CHAR" })).items.map((org) => org.slug),
+		).toEqual(["charlie"]);
+		expect(ok(await handleListOrgs(ctx, admin, { search: "100%" })).items).toEqual([]);
+		expect(await handleListOrgs(ctx, admin, { cursor: "not-a-cursor" })).toMatchObject({
+			success: false,
+			error: { code: "INVALID_CURSOR" },
+		});
+	});
+
+	it("pages only the organizations a member belongs to", async () => {
+		ok(await handleCreateOrg(ctx, admin, { slug: "zulu", name: "Zulu" }));
+		const page = ok(await handleListOrgs(ctx, priya, { limit: 50 }));
+		expect(page.items.map((org) => org.slug)).toEqual(["acme"]);
+	});
+
 	it("makes the creator of an organization its Admin", async () => {
 		const detail = ok(await handleGetOrg(ctx, admin, orgId));
 		expect(detail.members.map((m) => [m.email, m.role])).toEqual([

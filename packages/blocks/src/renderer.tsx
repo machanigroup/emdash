@@ -16,6 +16,8 @@ import { SectionBlockComponent } from "./blocks/section.js";
 import { StatsBlockComponent } from "./blocks/stats.js";
 import { TabBlockComponent } from "./blocks/tab.js";
 import { TableBlockComponent } from "./blocks/table.js";
+import { TimelineBlockComponent } from "./blocks/timeline.js";
+import { BlockOverridesContext, type BlockOverrides } from "./overrides.js";
 import type { Block, BlockInteraction, LinkTargetResolver } from "./types.js";
 
 function renderBlock(
@@ -102,6 +104,14 @@ function renderBlock(
 					resolveLinkTarget={resolveLinkTarget}
 				/>
 			);
+		case "timeline":
+			return (
+				<TimelineBlockComponent
+					block={block}
+					onAction={onAction}
+					resolveLinkTarget={resolveLinkTarget}
+				/>
+			);
 		default: {
 			const _exhaustive: never = block;
 			return null;
@@ -113,14 +123,26 @@ export interface BlockRendererProps {
 	blocks: Block[];
 	onAction: (interaction: BlockInteraction) => void;
 	resolveLinkTarget?: LinkTargetResolver;
+	/** Host components that draw some blocks, here and in nested blocks. */
+	overrides?: BlockOverrides;
 }
 
-export function BlockRenderer({ blocks, onAction, resolveLinkTarget }: BlockRendererProps) {
-	return (
+export function BlockRenderer({
+	blocks,
+	onAction,
+	resolveLinkTarget,
+	overrides,
+}: BlockRendererProps) {
+	const content = (
 		<div className="flex flex-col gap-4">
 			{blocks.map((block, i) => (
 				<div key={block.block_id ?? i}>{renderBlock(block, onAction, resolveLinkTarget)}</div>
 			))}
 		</div>
+	);
+	return overrides ? (
+		<BlockOverridesContext.Provider value={overrides}>{content}</BlockOverridesContext.Provider>
+	) : (
+		content
 	);
 }
