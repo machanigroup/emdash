@@ -185,6 +185,7 @@ describe("Settings", () => {
 			"/settings/review",
 			"/settings/media-usage",
 			"/settings/uploads",
+			"/settings/crop-shapes",
 			"/settings/security",
 			"/settings/allowed-domains",
 			"/settings/api-tokens",
