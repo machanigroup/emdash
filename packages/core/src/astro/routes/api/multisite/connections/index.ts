@@ -14,8 +14,8 @@ import { unwrapResult } from "#api/error.js";
 import { handleListOAuthConnections } from "#api/handlers/oauth-connections.js";
 import { multiSiteRequest } from "#api/multisite-route.js";
 
-export const GET: APIRoute = async ({ locals }) => {
-	const multiSite = multiSiteRequest(locals);
+export const GET: APIRoute = async ({ locals, request }) => {
+	const multiSite = multiSiteRequest(locals, "admin", request);
 	if (multiSite instanceof Response) return multiSite;
 	const denied = requirePerm(locals.user, "auth:manage_own_credentials");
 	if (denied) return denied;

@@ -9,12 +9,21 @@ import type {
 	ApiTokenInfo,
 	CreateApiTokenInput,
 } from "../../../src/lib/api/api-tokens.js";
+import {
+	AuthProviderProvider,
+	type AuthProviders,
+} from "../../../src/lib/auth-provider-context.js";
 import { render } from "../../utils/render.js";
 
 const mockFetchApiTokens = vi.fn<() => Promise<ApiTokenInfo[]>>();
 const mockCreateApiToken = vi.fn<(input: CreateApiTokenInput) => Promise<ApiTokenCreateResult>>();
 const mockRevokeApiToken = vi.fn<(id: string) => Promise<void>>();
 const mockFetchPlugins = vi.fn();
+const mockFetchManifest = vi.fn();
+const mockFetchAuthMode = vi.fn();
+const mockFetchDeploymentTokens = vi.fn<() => Promise<ApiTokenInfo[] | null>>();
+const mockCreateDeploymentToken =
+	vi.fn<(input: Required<CreateApiTokenInput>) => Promise<ApiTokenCreateResult>>();
 
 vi.mock("@tanstack/react-router", async () => {
 	const actual = await vi.importActual("@tanstack/react-router");
@@ -35,8 +44,35 @@ vi.mock("../../../src/lib/api/api-tokens.js", async () => {
 		fetchApiTokens: () => mockFetchApiTokens(),
 		createApiToken: (input: CreateApiTokenInput) => mockCreateApiToken(input),
 		revokeApiToken: (id: string) => mockRevokeApiToken(id),
+		fetchDeploymentTokens: () => mockFetchDeploymentTokens(),
+		createDeploymentToken: (input: Required<CreateApiTokenInput>) =>
+			mockCreateDeploymentToken(input),
 	};
 });
+
+vi.mock("../../../src/lib/api/index.js", async () => {
+	const actual = await vi.importActual("../../../src/lib/api/index.js");
+	return {
+		...actual,
+		fetchManifest: () => mockFetchManifest(),
+		fetchAuthMode: () => mockFetchAuthMode(),
+	};
+});
+
+// WebAuthn isn't available here: confirming stands in for a passkey sign-in that succeeded.
+vi.mock("../../../src/components/auth/PasskeyLogin.js", () => ({
+	PasskeyLogin: ({
+		onSuccess,
+		buttonText,
+	}: {
+		onSuccess: (r: unknown) => void;
+		buttonText: string;
+	}) => (
+		<button type="button" onClick={() => onSuccess({})}>
+			{buttonText}
+		</button>
+	),
+}));
 
 vi.mock("../../../src/lib/api/plugins.js", async () => {
 	const actual = await vi.importActual("../../../src/lib/api/plugins.js");
@@ -47,6 +83,14 @@ vi.mock("../../../src/lib/api/plugins.js", async () => {
 });
 
 const { ApiTokenSettings } = await import("../../../src/components/settings/ApiTokenSettings.js");
+const { ApiResponseError } = await import("../../../src/lib/api/client.js");
+
+const signInRequired = () =>
+	new ApiResponseError(
+		403,
+		"REAUTHENTICATION_REQUIRED",
+		"Sign in again, with your passkey or your sign-in provider, to create an IT dashboard token",
+	);
 
 const token: ApiTokenInfo = {
 	id: "token-1",
@@ -78,8 +122,22 @@ function Wrapper({ children }: { children: React.ReactNode }) {
 	);
 }
 
-async function renderApiTokenSettings() {
-	return render(<ApiTokenSettings />, { wrapper: Wrapper });
+/** A sign-in provider's button, as the auth provider modules render it: a link that starts its sign-in. */
+const google = {
+	id: "google",
+	label: "Google",
+	LoginButton: ({ label }: { label?: string }) => (
+		<a href="/_emdash/api/auth/oauth/google">{label ?? "Google"}</a>
+	),
+};
+
+async function renderApiTokenSettings(authProviders: AuthProviders = {}) {
+	return render(
+		<AuthProviderProvider authProviders={authProviders}>
+			<ApiTokenSettings />
+		</AuthProviderProvider>,
+		{ wrapper: Wrapper },
+	);
 }
 
 beforeEach(() => {
@@ -88,6 +146,193 @@ beforeEach(() => {
 	mockFetchPlugins.mockResolvedValue([]);
 	mockCreateApiToken.mockResolvedValue(createdToken);
 	mockRevokeApiToken.mockResolvedValue(undefined);
+	mockFetchManifest.mockResolvedValue({ collections: {}, plugins: {} });
+	mockFetchAuthMode.mockResolvedValue({ authMode: "passkey" });
+	mockFetchDeploymentTokens.mockResolvedValue([]);
+	mockCreateDeploymentToken.mockResolvedValue({
+		token: "ec_pat_it-dashboard-secret",
+		info: { ...token, id: "token-it", name: "mgneb desktop", scopes: [...IT_SCOPES] },
+	});
+});
+
+const IT_SCOPES = [
+	"multisite:read",
+	"multisite:sites",
+	"multisite:people",
+	"multisite:teams",
+	"multisite:plugins",
+	"multisite:settings",
+	"multisite:webhooks",
+	"audit:read",
+];
+
+const DAY = 24 * 60 * 60 * 1000;
+
+describe("ApiTokenSettings IT dashboard preset", () => {
+	it("selects exactly the deployment scopes and 30 days on a single site", async () => {
+		const screen = await renderApiTokenSettings();
+		await userEvent.click(screen.getByRole("button", { name: "Create Token" }));
+		await userEvent.click(screen.getByRole("button", { name: "IT dashboard (mgneb desktop)" }));
+		await expect
+			.element(screen.getByRole("textbox", { name: "Token Name" }))
+			.toHaveValue("mgneb desktop");
+		await userEvent.click(screen.getByRole("button", { name: "Create Token" }));
+
+		await vi.waitFor(() => expect(mockCreateApiToken).toHaveBeenCalled());
+		const input = mockCreateApiToken.mock.calls[0]![0];
+		expect(input.scopes.toSorted()).toEqual(IT_SCOPES.toSorted());
+		const days = (new Date(input.expiresAt!).getTime() - Date.now()) / DAY;
+		expect(days).toBeGreaterThan(29);
+		expect(days).toBeLessThanOrEqual(30);
+	});
+
+	it("on a multi-site admin host, creates IT dashboard tokens in their own section", async () => {
+		mockFetchManifest.mockResolvedValue({
+			collections: {},
+			plugins: {},
+			multiSite: { siteId: null },
+		});
+		const screen = await renderApiTokenSettings();
+		await expect
+			.element(screen.getByRole("heading", { name: "IT dashboard tokens" }))
+			.toBeVisible();
+
+		await userEvent.click(screen.getByRole("button", { name: "Create Token" }));
+		expect(screen.getByRole("checkbox", { name: /Manage people and roles/ }).query()).toBeNull();
+		await userEvent.click(screen.getByRole("button", { name: "Cancel" }));
+
+		await userEvent.click(screen.getByRole("button", { name: "IT dashboard (mgneb desktop)" }));
+		const section = screen.getByRole("region", { name: "IT dashboard tokens" });
+		await userEvent.click(section.getByRole("button", { name: "Create Token" }));
+		await vi.waitFor(() => expect(mockCreateDeploymentToken).toHaveBeenCalled());
+		const input = mockCreateDeploymentToken.mock.calls[0]![0];
+		expect(input).toMatchObject({ name: "mgneb desktop", scopes: IT_SCOPES });
+		const days = (new Date(input.expiresAt).getTime() - Date.now()) / DAY;
+		expect(days).toBeGreaterThan(29);
+		expect(days).toBeLessThanOrEqual(30);
+		expect(mockCreateApiToken).not.toHaveBeenCalled();
+
+		const created = screen.getByTestId("it-dashboard-token-created");
+		await expect
+			.element(created)
+			.toHaveTextContent(
+				"Paste it into mgneb desktop. It is stored in your Keychain, never on disk.",
+			);
+		expect(screen.getByText("ec_pat_it-dashboard-secret").query()).toBeNull();
+	});
+
+	it("hides the section from people who aren't Deployment Admins", async () => {
+		mockFetchManifest.mockResolvedValue({
+			collections: {},
+			plugins: {},
+			multiSite: { siteId: null },
+		});
+		mockFetchDeploymentTokens.mockResolvedValue(null);
+		const screen = await renderApiTokenSettings();
+		await expect
+			.element(screen.getByRole("heading", { name: "API Tokens", level: 1 }))
+			.toBeVisible();
+		await vi.waitFor(() => expect(mockFetchDeploymentTokens).toHaveBeenCalled());
+		expect(screen.getByRole("heading", { name: "IT dashboard tokens" }).query()).toBeNull();
+	});
+});
+
+describe("ApiTokenSettings IT dashboard safeguards", () => {
+	const multiSiteManifest = { collections: {}, plugins: {}, multiSite: { siteId: null } };
+
+	it("asks for a fresh sign-in, confirms with a passkey, then creates the token", async () => {
+		mockFetchManifest.mockResolvedValue(multiSiteManifest);
+		mockCreateDeploymentToken.mockRejectedValueOnce(signInRequired());
+		const screen = await renderApiTokenSettings();
+		await userEvent.click(screen.getByRole("button", { name: "IT dashboard (mgneb desktop)" }));
+		const section = screen.getByRole("region", { name: "IT dashboard tokens" });
+		await userEvent.click(section.getByRole("button", { name: "Create Token" }));
+
+		const dialog = screen.getByRole("dialog", { name: "Confirm it's you" });
+		await expect.element(dialog).toBeVisible();
+		expect(screen.getByRole("alert").query()).toBeNull();
+		await userEvent.click(dialog.getByRole("button", { name: "Continue with passkey" }));
+
+		await expect.element(screen.getByTestId("it-dashboard-token-created")).toBeVisible();
+		expect(mockCreateDeploymentToken).toHaveBeenCalledTimes(2);
+		expect(mockCreateDeploymentToken.mock.calls[1]![0]).toEqual(
+			mockCreateDeploymentToken.mock.calls[0]![0],
+		);
+	});
+
+	it("asks for a fresh sign-in for the preset on a single site", async () => {
+		mockCreateApiToken.mockRejectedValueOnce(signInRequired());
+		const screen = await renderApiTokenSettings();
+		await userEvent.click(screen.getByRole("button", { name: "Create Token" }));
+		await userEvent.click(screen.getByRole("button", { name: "IT dashboard (mgneb desktop)" }));
+		await userEvent.click(screen.getByRole("button", { name: "Create Token" }));
+
+		const dialog = screen.getByRole("dialog", { name: "Confirm it's you" });
+		await userEvent.click(dialog.getByRole("button", { name: "Continue with passkey" }));
+		await expect.element(screen.getByText("Token created: CI token")).toBeVisible();
+		expect(mockCreateApiToken).toHaveBeenCalledTimes(2);
+	});
+
+	it("on a providers-only admin, offers the sign-in provider instead of a passkey", async () => {
+		mockFetchManifest.mockResolvedValue(multiSiteManifest);
+		mockFetchAuthMode.mockResolvedValue({ authMode: "passkey", providersOnly: true });
+		mockCreateDeploymentToken.mockRejectedValueOnce(signInRequired());
+		const screen = await renderApiTokenSettings({ google });
+		await userEvent.click(screen.getByRole("button", { name: "IT dashboard (mgneb desktop)" }));
+		const section = screen.getByRole("region", { name: "IT dashboard tokens" });
+		await userEvent.click(section.getByRole("button", { name: "Create Token" }));
+
+		const dialog = screen.getByRole("dialog", { name: "Confirm it's you" });
+		await expect
+			.element(dialog.getByRole("link", { name: "Continue with Google" }))
+			.toHaveAttribute("href", "/_emdash/api/auth/oauth/google");
+		expect(dialog.getByRole("button", { name: "Continue with passkey" }).query()).toBeNull();
+		await expect.element(dialog).toHaveTextContent(/create the token within 5 minutes/);
+		expect(screen.getByRole("alert").query()).toBeNull();
+	});
+
+	it("offers both a passkey and the sign-in provider where the deployment has both", async () => {
+		mockCreateApiToken.mockRejectedValueOnce(signInRequired());
+		const screen = await renderApiTokenSettings({ google });
+		await userEvent.click(screen.getByRole("button", { name: "Create Token" }));
+		await userEvent.click(screen.getByRole("button", { name: "IT dashboard (mgneb desktop)" }));
+		await userEvent.click(screen.getByRole("button", { name: "Create Token" }));
+
+		const dialog = screen.getByRole("dialog", { name: "Confirm it's you" });
+		await expect
+			.element(dialog.getByRole("button", { name: "Continue with passkey" }))
+			.toBeVisible();
+		await expect.element(dialog.getByRole("link", { name: "Continue with Google" })).toBeVisible();
+	});
+
+	it("shows scopes by their labels, not their identifiers", async () => {
+		mockFetchManifest.mockResolvedValue(multiSiteManifest);
+		mockFetchApiTokens.mockResolvedValue([{ ...token, scopes: ["content:read", "admin"] }]);
+		mockFetchDeploymentTokens.mockResolvedValue([
+			{ ...token, id: "token-it", name: "mgneb desktop", scopes: [...IT_SCOPES] },
+		]);
+		const screen = await renderApiTokenSettings();
+		const section = screen.getByRole("region", { name: "IT dashboard tokens" });
+		await expect.element(section.getByText(/Manage people and roles/)).toBeVisible();
+		await expect.element(section.getByText(/Audit history/)).toBeVisible();
+		await expect.element(screen.getByText("Content Read, Admin")).toBeVisible();
+		expect(document.body.textContent).not.toMatch(/multisite:|audit:read|content:read/);
+	});
+
+	it("shows token names as text, never as markup", async () => {
+		const name = '<img src="x" data-injected onerror="window.__tokenXss = 1">';
+		mockFetchManifest.mockResolvedValue(multiSiteManifest);
+		mockFetchApiTokens.mockResolvedValue([{ ...token, name }]);
+		mockFetchDeploymentTokens.mockResolvedValue([
+			{ ...token, id: "token-it", name, scopes: [...IT_SCOPES] },
+		]);
+		const screen = await renderApiTokenSettings();
+		await vi.waitFor(() =>
+			expect(screen.getByText(name, { exact: true }).elements()).toHaveLength(2),
+		);
+		expect(document.querySelector("[data-injected]")).toBeNull();
+		expect((window as { __tokenXss?: number }).__tokenXss).toBeUndefined();
+	});
 });
 
 describe("ApiTokenSettings", () => {

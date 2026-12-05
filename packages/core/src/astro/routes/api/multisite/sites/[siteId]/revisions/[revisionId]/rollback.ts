@@ -36,9 +36,9 @@ function siteRunner(locals: App.Locals): SiteRunner | null {
 	};
 }
 
-export const GET: APIRoute = async ({ params, locals }) => {
-	const request = multiSiteRequest(locals);
-	if (request instanceof Response) return request;
+export const GET: APIRoute = async ({ params, locals, request }) => {
+	const scoped = multiSiteRequest(locals, "admin", request);
+	if (scoped instanceof Response) return scoped;
 	const runner = siteRunner(locals);
 	if (!runner) return apiError("NOT_FOUND", "Not found", 404);
 	if (!params.siteId || !params.revisionId) {
@@ -46,7 +46,7 @@ export const GET: APIRoute = async ({ params, locals }) => {
 	}
 	const revisionId = params.revisionId;
 	const response = unwrapResult(
-		await handleOnSiteAsMember(request.ctx, request.actor, params.siteId, runner, (site, user) =>
+		await handleOnSiteAsMember(scoped.ctx, scoped.actor, params.siteId, runner, (site, user) =>
 			handleRevisionRollbackPreview(site, user, revisionId),
 		),
 	);
@@ -55,7 +55,7 @@ export const GET: APIRoute = async ({ params, locals }) => {
 };
 
 export const POST: APIRoute = async ({ params, request, locals, cache }) => {
-	const multiSite = multiSiteRequest(locals, request);
+	const multiSite = multiSiteRequest(locals, "admin", request);
 	if (multiSite instanceof Response) return multiSite;
 	const runner = siteRunner(locals);
 	if (!runner) return apiError("NOT_FOUND", "Not found", 404);

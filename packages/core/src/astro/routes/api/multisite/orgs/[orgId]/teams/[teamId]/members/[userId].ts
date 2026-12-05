@@ -12,7 +12,7 @@ import { handleAddTeamMember, handleRemoveTeamMember } from "#api/handlers/multi
 import { multiSiteRequest } from "#api/multisite-route.js";
 
 export const PUT: APIRoute = async ({ params, request, locals }) => {
-	const multiSite = multiSiteRequest(locals, request);
+	const multiSite = multiSiteRequest(locals, "multisite:teams", request);
 	if (multiSite instanceof Response) return multiSite;
 	if (!params.orgId || !params.teamId || !params.userId)
 		return apiError("MISSING_PARAM", "Missing organization, team or user id", 400);
@@ -28,7 +28,7 @@ export const PUT: APIRoute = async ({ params, request, locals }) => {
 };
 
 export const DELETE: APIRoute = async ({ params, request, locals }) => {
-	const multiSite = multiSiteRequest(locals, request);
+	const multiSite = multiSiteRequest(locals, "multisite:teams", request);
 	if (multiSite instanceof Response) return multiSite;
 	if (!params.orgId || !params.teamId || !params.userId)
 		return apiError("MISSING_PARAM", "Missing organization, team or user id", 400);

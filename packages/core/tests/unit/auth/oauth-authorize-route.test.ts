@@ -7,7 +7,7 @@ import {
 	GET as getAuthorizationConsent,
 	POST as postAuthorizationConsent,
 } from "../../../src/astro/routes/api/oauth/authorize.js";
-import { VALID_SCOPES } from "../../../src/auth/api-tokens.js";
+import { DEPLOYMENT_SCOPES, VALID_SCOPES } from "../../../src/auth/api-tokens.js";
 import type { Database } from "../../../src/database/types.js";
 import { setupTestDatabase, teardownTestDatabase } from "../../utils/test-db.js";
 
@@ -216,6 +216,27 @@ describe("OAuth authorization consent", () => {
 			expect(html).toContain(`value="${scope}" checked>`);
 			expect(html).not.toContain(`<span>${scope}</span>`);
 		}
+	});
+
+	it("never offers the deployment scopes, which only Deployment Admins issue as tokens", async () => {
+		const { response } = await renderConsent(["content:read", ...DEPLOYMENT_SCOPES]);
+		const html = await response.text();
+
+		expect(html).toContain('value="content:read" checked>');
+		for (const scope of DEPLOYMENT_SCOPES) expect(html).not.toContain(`value="${scope}"`);
+		expect(VALID_SCOPES.filter((scope) => scope.startsWith("multisite:"))).toEqual([]);
+	});
+
+	it("never grants a deployment scope added to the submitted form", async () => {
+		const consent = await renderConsent(["content:read", ...DEPLOYMENT_SCOPES]);
+		const response = await submitConsent(consent, ["content:read", ...DEPLOYMENT_SCOPES]);
+
+		expect(response.status).toBe(302);
+		const authorizationCode = await db
+			.selectFrom("_emdash_authorization_codes")
+			.select("scopes")
+			.executeTakeFirstOrThrow();
+		expect(JSON.parse(authorizationCode.scopes)).toEqual(["content:read"]);
 	});
 
 	it("grants transfer scopes only when the user consents to them", async () => {

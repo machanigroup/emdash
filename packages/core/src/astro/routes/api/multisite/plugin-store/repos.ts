@@ -14,7 +14,7 @@ import { pluginStoreRequest } from "#api/plugin-store-route.js";
 import { pluginStoreRepoBody } from "#api/schemas.js";
 
 export const POST: APIRoute = async ({ locals, request }) => {
-	const store = pluginStoreRequest(locals, request);
+	const store = pluginStoreRequest(locals, "admin", request);
 	if (store instanceof Response) return store;
 	const body = await parseBody(request, pluginStoreRepoBody);
 	if (isParseError(body)) return body;
@@ -22,7 +22,7 @@ export const POST: APIRoute = async ({ locals, request }) => {
 };
 
 export const DELETE: APIRoute = async ({ locals, request, url }) => {
-	const store = pluginStoreRequest(locals, request);
+	const store = pluginStoreRequest(locals, "admin", request);
 	if (store instanceof Response) return store;
 	const repo = url.searchParams.get("repo");
 	if (!repo) return apiError("MISSING_PARAM", "Missing repository", 400);

@@ -15,14 +15,14 @@ import { forMeQuery } from "#api/schemas.js";
 
 export const prerender = false;
 
-export const GET: APIRoute = async ({ locals, url }) => {
-	const request = multiSiteRequest(locals);
-	if (request instanceof Response) return request;
+export const GET: APIRoute = async ({ locals, url, request }) => {
+	const scoped = multiSiteRequest(locals, "admin", request);
+	if (scoped instanceof Response) return scoped;
 	const query = parseQuery(url, forMeQuery);
 	if (isParseError(query)) return query;
 
 	const response = unwrapResult(
-		await handleForMeAcrossSites(request.ctx, request.actor, {
+		await handleForMeAcrossSites(scoped.ctx, scoped.actor, {
 			limit: query.limit,
 			tasks: query.tasks,
 		}),

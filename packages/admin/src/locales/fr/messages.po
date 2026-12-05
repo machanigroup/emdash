@@ -622,7 +622,7 @@ msgid "{0, plural, one {field} other {fields}}"
 msgstr "{0, plural, one {champ} other {champs}}"
 
 #. placeholder {0}: stats.mediaCount
-#: packages/admin/src/components/Dashboard.tsx:1025
+#: packages/admin/src/components/Dashboard.tsx:1026
 msgid "{0, plural, one {Media file} other {Media files}}"
 msgstr "{0, plural, one {Fichier multimédia} other {Fichiers multimédias}}"
 
@@ -632,7 +632,7 @@ msgid "{0, plural, one {new submission since your last visit} other {new submiss
 msgstr ""
 
 #. placeholder {0}: policyRejected - policyRejections.length
-#: packages/admin/src/components/Dashboard.tsx:762
+#: packages/admin/src/components/Dashboard.tsx:763
 msgid "{0, plural, one {One more entry is not shown.} other {# more entries are not shown.}}"
 msgstr ""
 
@@ -662,7 +662,7 @@ msgid "{0, plural, one {The draft changed after an approval, so that approval no
 msgstr ""
 
 #. placeholder {0}: stats.userCount
-#: packages/admin/src/components/Dashboard.tsx:1033
+#: packages/admin/src/components/Dashboard.tsx:1034
 msgid "{0, plural, one {User} other {Users}}"
 msgstr "{0, plural, one {Utilisateur} other {Utilisateurs}}"
 
@@ -1095,7 +1095,7 @@ msgstr "{hidden, plural, one {+# autre} other {+# autres}}"
 msgid "{hidden, plural, one {and # more change} other {and # more changes}}"
 msgstr ""
 
-#: packages/admin/src/components/Dashboard.tsx:1184
+#: packages/admin/src/components/Dashboard.tsx:1185
 msgid "{hiddenCount, plural, one {Show # more collection} other {Show # more collections}}"
 msgstr ""
 
@@ -1107,7 +1107,7 @@ msgstr ""
 msgid "{hiddenCount, plural, one {Show # more} other {Show # more}}"
 msgstr ""
 
-#: packages/admin/src/components/Dashboard.tsx:749
+#: packages/admin/src/components/Dashboard.tsx:750
 msgid "{hiddenRejectionCount, plural, one {Show # more entry} other {Show # more entries}}"
 msgstr ""
 
@@ -1392,11 +1392,11 @@ msgstr ""
 msgid "{overdue} overdue"
 msgstr ""
 
-#: packages/admin/src/components/Dashboard.tsx:683
+#: packages/admin/src/components/Dashboard.tsx:684
 msgid "{overdueCount, plural, one {One scheduled item is overdue and the scheduler heartbeat is stale. Run `npx emdash doctor` and verify the deployed Cron Trigger.} other {# scheduled items are overdue and the scheduler heartbeat is stale. Run `npx emdash doctor` and verify the deployed Cron Trigger.}}"
 msgstr "{overdueCount, plural, one {Un élément programmé est en retard et le signal du planificateur est obsolète. Exécutez `npx emdash doctor` et vérifiez le déclencheur Cron déployé.} other {# éléments programmés sont en retard et le signal du planificateur est obsolète. Exécutez `npx emdash doctor` et vérifiez le déclencheur Cron déployé.}}"
 
-#: packages/admin/src/components/Dashboard.tsx:678
+#: packages/admin/src/components/Dashboard.tsx:679
 msgid "{overdueCount, plural, one {One scheduled item is overdue, but no scheduler run has completed. Run `npx emdash doctor` and verify the deployed Cron Trigger.} other {# scheduled items are overdue, but no scheduler run has completed. Run `npx emdash doctor` and verify the deployed Cron Trigger.}}"
 msgstr "{overdueCount, plural, one {Un élément programmé est en retard, mais aucune exécution du planificateur n’est terminée. Exécutez `npx emdash doctor` et vérifiez le déclencheur Cron déployé.} other {# éléments programmés sont en retard, mais aucune exécution du planificateur n’est terminée. Exécutez `npx emdash doctor` et vérifiez le déclencheur Cron déployé.}}"
 
@@ -1434,7 +1434,7 @@ msgstr "Paramètres de {pluginName}"
 msgid "{plural} go live now; draft edits stay unpublished."
 msgstr "{plural} : publication immédiate ; les modifications des brouillons restent non publiées."
 
-#: packages/admin/src/components/Dashboard.tsx:697
+#: packages/admin/src/components/Dashboard.tsx:698
 msgid "{policyRejected, plural, one {Open the affected entry, fix the reason shown, and schedule it again. A successful schedule or publish clears this notice.} other {Open the affected entries, fix the reasons shown, and schedule them again. A successful schedule or publish clears each notice.}}"
 msgstr ""
 
@@ -1604,11 +1604,11 @@ msgstr ""
 msgid "{total, plural, one {# item} other {# items}}"
 msgstr "{total, plural, one {# élément} other {# éléments}}"
 
-#: packages/admin/src/components/Dashboard.tsx:1009
+#: packages/admin/src/components/Dashboard.tsx:1010
 msgid "{totalDrafts, plural, one {Draft} other {Drafts}}"
 msgstr "{totalDrafts, plural, one {Brouillon} other {Brouillons}}"
 
-#: packages/admin/src/components/Dashboard.tsx:1015
+#: packages/admin/src/components/Dashboard.tsx:1016
 msgid "{totalScheduled, plural, one {Scheduled} other {Scheduled}}"
 msgstr "{totalScheduled, plural, one {Programmé} other {Programmés}}"
 
@@ -1626,6 +1626,10 @@ msgstr ""
 
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:110
 msgid "{unregisteredFiles, plural, one {At least # unregistered file} other {At least # unregistered files}}"
+msgstr ""
+
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:82
+msgid "{value} days"
 msgstr ""
 
 #: packages/admin/src/components/revisions/RevisionList.tsx:241
@@ -1824,7 +1828,7 @@ msgstr "<0>Glisser</0> pour déplacer"
 msgid "1 post updated"
 msgstr "1 article mis à jour"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:37
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:44
 msgid "1 year"
 msgstr "1 an"
 
@@ -1860,7 +1864,7 @@ msgstr "3. Faites défiler jusqu'à « Mots de passe d'application »"
 msgid "3. Select \"All content\""
 msgstr "3. Sélectionnez « Tout le contenu »"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:35
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:42
 msgid "30 days"
 msgstr "30 jours"
 
@@ -1912,11 +1916,11 @@ msgstr "5. Copiez le mot de passe généré"
 msgid "5. Upload the file here"
 msgstr "5. Importez le fichier ici"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:34
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:41
 msgid "7 days"
 msgstr "7 jours"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:36
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:43
 msgid "90 days"
 msgstr "90 jours"
 
@@ -2557,6 +2561,10 @@ msgstr "Ajouter des champs de métadonnées SEO (titre, description, image) et l
 msgid "Add site"
 msgstr ""
 
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:135
+msgid "Add sites and organizations, and change a site's name, hostnames, logo and status."
+msgstr ""
+
 #: packages/admin/src/components/FieldEditor.tsx:1623
 msgid "Add Sub-Field"
 msgstr "Ajouter un sous-champ"
@@ -2721,7 +2729,7 @@ msgstr ""
 msgid "admin"
 msgstr "admin"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:117
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:169
 #: packages/admin/src/components/users/roleDefinitions.ts:42
 msgid "Admin"
 msgstr "Admin"
@@ -3052,9 +3060,9 @@ msgstr ""
 #: packages/admin/src/components/review/ReviewQueue.tsx:47
 #: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:161
 #: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:191
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:232
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:233
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:497
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:304
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:305
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:611
 #: packages/admin/src/components/settings/BackupSettings.tsx:105
 #: packages/admin/src/components/settings/BackupSettings.tsx:125
 #: packages/admin/src/components/settings/BackupSettings.tsx:168
@@ -3068,6 +3076,7 @@ msgstr ""
 #: packages/admin/src/components/settings/GeneralSettings.tsx:227
 #: packages/admin/src/components/settings/GeneralSettings.tsx:333
 #: packages/admin/src/components/settings/GeneralSettings.tsx:334
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:194
 #: packages/admin/src/components/settings/RestoreBackupSection.tsx:193
 #: packages/admin/src/components/settings/ReviewSettings.tsx:77
 #: packages/admin/src/components/settings/ReviewSettings.tsx:106
@@ -3225,8 +3234,8 @@ msgstr ""
 
 #: packages/admin/src/components/Settings.tsx:149
 #: packages/admin/src/components/Settings.tsx:153
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:210
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:351
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:282
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:428
 #: packages/admin/src/router.tsx:3495
 msgid "API Tokens"
 msgstr "Jetons d'API"
@@ -3471,6 +3480,7 @@ msgstr "Audio"
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:276
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:536
 #: packages/admin/src/components/multisite/OrganizationsPage.tsx:172
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:164
 #: packages/admin/src/router.tsx:3829
 msgid "Audit history"
 msgstr ""
@@ -4030,8 +4040,9 @@ msgstr ""
 #: packages/admin/src/components/Sections.tsx:300
 #: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:277
 #: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:420
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:249
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:321
 #: packages/admin/src/components/settings/ChangeDomainDialog.tsx:216
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:102
 #: packages/admin/src/components/settings/SecuritySettings.tsx:178
 #: packages/admin/src/components/tasks/TaskDialog.tsx:135
 #: packages/admin/src/components/TaxonomyManager.tsx:524
@@ -4163,6 +4174,10 @@ msgstr "Modifier"
 msgid "Change <0>{0}</0> from <1>{1}</1> to <2>{2}</2>? They will lose access to higher-level features."
 msgstr "Modifier <0>{0}</0> de <1>{1}</1> à <2>{2}</2> ? Ils perdront l’accès aux fonctionnalités de niveau supérieur."
 
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:155
+msgid "Change deployment settings such as the invitation email."
+msgstr ""
+
 #: packages/admin/src/components/settings/ChangeDomainDialog.tsx:145
 #: packages/admin/src/components/settings/GeneralSettings.tsx:397
 msgid "Change domain"
@@ -4191,6 +4206,10 @@ msgstr "Modifier l'image"
 #: packages/admin/src/components/settings/GeneralSettings.tsx:473
 msgid "Change Logo"
 msgstr "Modifier le logo"
+
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:140
+msgid "Change members and their roles, invitations and custom roles, and sign people out."
+msgstr ""
 
 #: packages/admin/src/components/PublishingDateTimeEditor.tsx:685
 msgid "Change publication date"
@@ -4940,8 +4959,8 @@ msgstr "Colonnes"
 msgid "Columns distributed evenly"
 msgstr "Colonnes réparties uniformément"
 
-#: packages/admin/src/components/Dashboard.tsx:1240
-#: packages/admin/src/components/Dashboard.tsx:1243
+#: packages/admin/src/components/Dashboard.tsx:1241
+#: packages/admin/src/components/Dashboard.tsx:1244
 msgid "Coming up"
 msgstr ""
 
@@ -5123,11 +5142,13 @@ msgstr "Configurer le champ"
 msgid "Configure the email provider, view pipeline status, and send test emails"
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:437
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:528
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:297
 msgid "Confirm"
 msgstr "Confirmer"
 
 #: packages/admin/src/components/auth/SecondFactorGate.tsx:38
+#: packages/admin/src/components/settings/ReauthenticateDialog.tsx:43
 msgid "Confirm it's you"
 msgstr ""
 
@@ -5211,8 +5232,8 @@ msgstr "contenu"
 #: packages/admin/src/components/AdminCommandPalette.tsx:411
 #: packages/admin/src/components/comments/CommentDetail.tsx:106
 #: packages/admin/src/components/comments/CommentInbox.tsx:359
-#: packages/admin/src/components/Dashboard.tsx:1138
-#: packages/admin/src/components/Dashboard.tsx:1141
+#: packages/admin/src/components/Dashboard.tsx:1139
+#: packages/admin/src/components/Dashboard.tsx:1142
 #: packages/admin/src/components/SectionEditor.tsx:197
 #: packages/admin/src/components/Sidebar.tsx:470
 #: packages/admin/src/components/Widgets.tsx:986
@@ -5257,7 +5278,7 @@ msgstr "Langue du contenu"
 msgid "Content languages"
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:47
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:59
 msgid "Content Read"
 msgstr "Lecture du contenu"
 
@@ -5321,7 +5342,7 @@ msgstr "Le contenu utilisant ce média risque d’afficher une référence cass�
 msgid "Content was skipped because it already exists"
 msgstr "Le contenu a été ignoré car il existe déjà"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:52
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:64
 msgid "Content Write"
 msgstr "Écriture du contenu"
 
@@ -5363,6 +5384,7 @@ msgid "Continue with {0}."
 msgstr ""
 
 #: packages/admin/src/components/multisite/ProviderSignIn.tsx:31
+#: packages/admin/src/components/settings/ReauthenticateDialog.tsx:69
 msgid "Continue with {name}"
 msgstr ""
 
@@ -5371,6 +5393,7 @@ msgid "Continue with another device"
 msgstr "Continuer avec un autre appareil"
 
 #: packages/admin/src/components/auth/SecondFactorGate.tsx:68
+#: packages/admin/src/components/settings/ReauthenticateDialog.tsx:61
 msgid "Continue with passkey"
 msgstr ""
 
@@ -5395,7 +5418,8 @@ msgstr "Contributeur"
 msgid "Copied"
 msgstr "Copié"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:323
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:395
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:172
 #: packages/admin/src/components/users/InviteUserModal.tsx:169
 msgid "Copied to clipboard"
 msgstr "Copié dans le presse-papiers"
@@ -5442,12 +5466,18 @@ msgstr "Copier le reçu"
 msgid "Copy slug"
 msgstr "Copier le slug"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:273
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:345
 msgid "Copy this token now — it won't be shown again."
 msgstr "Copiez ce jeton maintenant — il ne sera plus affiché."
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:307
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:314
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:129
+msgid "Copy this token now. It won't be shown again. Paste it into mgneb desktop. It is stored in your Keychain, never on disk."
+msgstr ""
+
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:379
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:386
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:157
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:164
 msgid "Copy token"
 msgstr "Copier le jeton"
 
@@ -5497,7 +5527,7 @@ msgstr "Impossible d’insérer la section"
 msgid "Could not load {pluralLower}."
 msgstr "Impossible de charger les {pluralLower}."
 
-#: packages/admin/src/components/Dashboard.tsx:858
+#: packages/admin/src/components/Dashboard.tsx:859
 msgid "Could not load dashboard data"
 msgstr "Impossible de charger les données du tableau de bord"
 
@@ -5525,7 +5555,7 @@ msgstr ""
 msgid "Could not load the calendar"
 msgstr "Impossible de charger le calendrier"
 
-#: packages/admin/src/components/Dashboard.tsx:1249
+#: packages/admin/src/components/Dashboard.tsx:1250
 msgid "Could not load the publishing calendar"
 msgstr ""
 
@@ -5824,7 +5854,7 @@ msgstr "Créer un menu"
 msgid "Create new {singularLower}"
 msgstr "Créer un terme ({singularLower})"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:244
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:316
 msgid "Create New Token"
 msgstr "Créer un nouveau jeton"
 
@@ -5845,9 +5875,9 @@ msgid "Create passkey"
 msgstr "Créer une clé d’accès"
 
 #: packages/admin/src/components/Settings.tsx:154
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:211
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:245
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:344
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:283
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:317
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:421
 msgid "Create personal access tokens for programmatic API access"
 msgstr "Créer des jetons d'accès personnels pour un accès programmatique à l'API"
 
@@ -5915,8 +5945,9 @@ msgstr "Créer des termes de taxonomie et modifier le classement du contenu"
 msgid "Create team"
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:253
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:561
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:325
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:686
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:225
 msgid "Create Token"
 msgstr "Créer un jeton"
 
@@ -5944,20 +5975,24 @@ msgstr "Créer le premier"
 msgid "Create your first reusable content section to get started."
 msgstr "Créer votre première section de contenu réutilisable pour commencer."
 
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:145
+msgid "Create, change and delete teams and their members."
+msgstr ""
+
 #: packages/admin/src/lib/api/marketplace.ts:423
 #: packages/admin/src/lib/api/marketplace.ts:450
 msgid "Create, update, and delete content"
 msgstr "Créer, mettre à jour et supprimer du contenu"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:83
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:95
 msgid "Create, update, and delete navigation menus"
 msgstr "Créer, mettre à jour et supprimer des menus de navigation"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:78
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:90
 msgid "Create, update, and delete taxonomy terms"
 msgstr "Créer, mettre à jour et supprimer des termes de taxonomie"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:53
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:65
 msgid "Create, update, delete content"
 msgstr "Créer, modifier, supprimer du contenu"
 
@@ -5965,7 +6000,8 @@ msgstr "Créer, modifier, supprimer du contenu"
 #: packages/admin/src/components/ContentSettingsPanel.tsx:1135
 #: packages/admin/src/components/ContentTypeEditor.tsx:667
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:33
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:379
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:456
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:244
 #: packages/admin/src/components/users/UserDetail.tsx:223
 msgid "Created"
 msgstr "Créé"
@@ -5993,6 +6029,10 @@ msgstr "Création et modification"
 msgid "Created At"
 msgstr "Créé le"
 
+#: packages/admin/src/components/settings/ReauthenticateDialog.tsx:46
+msgid "Creating an IT dashboard token needs a sign-in from the last 5 minutes."
+msgstr ""
+
 #: packages/admin/src/components/settings/transfer/labels.ts:58
 msgid "Creating collections and fields"
 msgstr "Création des collections et des champs"
@@ -6010,7 +6050,8 @@ msgstr "Création de la copie recadrée..."
 #: packages/admin/src/components/Redirects.tsx:311
 #: packages/admin/src/components/RelationFormPanel.tsx:148
 #: packages/admin/src/components/Sections.tsx:306
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:561
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:686
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:225
 #: packages/admin/src/components/TaxonomyManager.tsx:1023
 #: packages/admin/src/components/Widgets.tsx:530
 msgid "Creating..."
@@ -6660,6 +6701,10 @@ msgstr "Refuser"
 msgid "Deployment Admin"
 msgstr ""
 
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:154
+msgid "Deployment settings"
+msgstr ""
+
 #: packages/admin/src/components/ContentList.tsx:1421
 msgid "Descending"
 msgstr ""
@@ -6882,11 +6927,12 @@ msgid "Disconnecting..."
 msgstr ""
 
 #: packages/admin/src/components/CoreUpdateBanner.tsx:76
-#: packages/admin/src/components/Dashboard.tsx:741
+#: packages/admin/src/components/Dashboard.tsx:742
 #: packages/admin/src/components/editor/ImageUploadExtension.ts:117
 #: packages/admin/src/components/editorial/MarginComments.tsx:543
 #: packages/admin/src/components/EditorPreviewPane.tsx:495
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:282
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:354
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:133
 msgid "Dismiss"
 msgstr "Fermer"
 
@@ -6895,7 +6941,7 @@ msgstr "Fermer"
 msgid "Dismiss completed {0}"
 msgstr "Masquer le téléversement terminé de {0}"
 
-#: packages/admin/src/components/Dashboard.tsx:842
+#: packages/admin/src/components/Dashboard.tsx:843
 msgid "Dismiss import suggestion"
 msgstr "Masquer la suggestion d’importation"
 
@@ -7028,7 +7074,7 @@ msgstr "Télécharger {0}"
 msgid "Download a complete backup of your site: all content (including drafts and trash), collections, taxonomies, menus, widgets, media metadata, and site settings. User accounts and secrets are never included."
 msgstr "Téléchargez une sauvegarde complète de votre site : tout le contenu (y compris les brouillons et la corbeille), les collections, les taxonomies, les menus, les widgets, les métadonnées des fichiers multimédias et les paramètres du site. Les comptes utilisateurs et les secrets ne sont jamais inclus."
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:103
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:115
 msgid "Download a copy of the entire site, including drafts, media, settings, and author emails. Admin includes this; choose it instead of Admin to give an agent narrower access."
 msgstr "Télécharger une copie du site entier, incluant brouillons, médias, paramètres et e-mails des auteurs. Admin inclut cette permission ; choisissez-la à la place d’Admin pour limiter l’accès d’un agent."
 
@@ -7119,7 +7165,7 @@ msgid "draft, published, or archived"
 msgstr "brouillon, publié ou archivé"
 
 #: packages/admin/src/components/ContentTypeEditor.tsx:93
-#: packages/admin/src/components/Dashboard.tsx:1173
+#: packages/admin/src/components/Dashboard.tsx:1174
 #: packages/admin/src/components/tasks/ForMePage.tsx:451
 msgid "Drafts"
 msgstr "Brouillons"
@@ -7260,7 +7306,7 @@ msgstr "p. ex. : application/zip ou .pdf"
 msgid "e.g. import, blog"
 msgstr "p. ex. : importer, bloguer"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:505
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:619
 msgid "e.g., CI/CD Pipeline"
 msgstr "p. ex. : pipeline CI/CD"
 
@@ -7446,7 +7492,7 @@ msgstr "Modifier l’image"
 msgid "Edit image {0}"
 msgstr "Modifier l'image {0}"
 
-#: packages/admin/src/components/Dashboard.tsx:900
+#: packages/admin/src/components/Dashboard.tsx:901
 msgid "Edit landing page"
 msgstr ""
 
@@ -8277,8 +8323,10 @@ msgstr ""
 msgid "Expires {expires}"
 msgstr "Expire à {expires}"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:386
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:547
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:463
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:672
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:212
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:249
 msgid "Expiry"
 msgstr "Expiration"
 
@@ -8509,7 +8557,8 @@ msgstr "Échec lors de la création de l'administrateur"
 msgid "Failed to create allowed domain"
 msgstr "Impossible de créer un domaine autorisé"
 
-#: packages/admin/src/lib/api/api-tokens.ts:91
+#: packages/admin/src/lib/api/api-tokens.ts:135
+#: packages/admin/src/lib/api/api-tokens.ts:162
 msgid "Failed to create API token"
 msgstr "Impossible de créer un jeton API"
 
@@ -8769,7 +8818,7 @@ msgstr "Impossible d’abandonner le brouillon"
 msgid "Failed to disconnect the application"
 msgstr ""
 
-#: packages/admin/src/components/Dashboard.tsx:771
+#: packages/admin/src/components/Dashboard.tsx:772
 #: packages/admin/src/lib/api/dashboard.ts:76
 msgid "Failed to dismiss scheduled publication rejection"
 msgstr "Impossible de masquer le refus de publication programmée"
@@ -8824,7 +8873,8 @@ msgstr "Impossible de récupérer le résumé des erreurs 404"
 msgid "Failed to fetch allowed domains"
 msgstr "Impossible de récupérer les domaines autorisés"
 
-#: packages/admin/src/lib/api/api-tokens.ts:76
+#: packages/admin/src/lib/api/api-tokens.ts:120
+#: packages/admin/src/lib/api/api-tokens.ts:148
 msgid "Failed to fetch API tokens"
 msgstr "Impossible de récupérer les jetons API"
 
@@ -9591,7 +9641,8 @@ msgstr ""
 msgid "Failed to revert the release"
 msgstr ""
 
-#: packages/admin/src/lib/api/api-tokens.ts:102
+#: packages/admin/src/lib/api/api-tokens.ts:167
+#: packages/admin/src/lib/api/api-tokens.ts:178
 msgid "Failed to revoke API token"
 msgstr "Échec lors de la révocation du jeton API"
 
@@ -10358,7 +10409,7 @@ msgstr "Pleine largeur"
 msgid "Full access"
 msgstr "Accès complet"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:118
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:170
 msgid "Full admin access"
 msgstr "Accès administrateur complet"
 
@@ -10727,8 +10778,10 @@ msgstr ""
 msgid "Hide the site beside the editor"
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:294
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:301
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:366
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:373
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:144
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:151
 msgid "Hide token"
 msgstr "Masquer le jeton"
 
@@ -11060,11 +11113,11 @@ msgstr "Importer"
 msgid "Import {0}"
 msgstr "Importer {0}"
 
-#: packages/admin/src/components/Dashboard.tsx:834
+#: packages/admin/src/components/Dashboard.tsx:835
 msgid "Import a site package"
 msgstr "Importer un paquet de site"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:113
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:125
 msgid "Import a site package into this site while it is empty, overwriting its initial setup. Admin includes this; choose it instead of Admin to give an agent narrower access."
 msgstr "Importer un paquet de site dans ce site vide en remplaçant sa configuration initiale. Admin inclut cette permission ; choisissez-la à la place d’Admin pour limiter l’accès d’un agent."
 
@@ -11400,6 +11453,14 @@ msgstr "Installer"
 msgid "Install {0} on {1}"
 msgstr ""
 
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:149
+msgid "Install and remove plugins"
+msgstr ""
+
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:150
+msgid "Install and remove plugins from the plugin store on a site."
+msgstr ""
+
 #: packages/admin/src/components/MarketplacePluginDetail.tsx:208
 msgid "Install blocked"
 msgstr "Installation bloquée"
@@ -11525,7 +11586,7 @@ msgstr "Invitez votre premier membre de l'équipe"
 msgid "Invited"
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:98
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:110
 msgid "Invoke MCP tools from all enabled plugins"
 msgstr "Invoquer les outils MCP de tous les modules d'extension activés"
 
@@ -11533,7 +11594,7 @@ msgstr "Invoquer les outils MCP de tous les modules d'extension activés"
 msgid "Invoke MCP tools from the {pluginId} plugin"
 msgstr "Invoquer les outils MCP du module d’extension {pluginId}"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:538
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:663
 msgid "Invoke only this plugin's enabled MCP tools"
 msgstr "Invoquer uniquement les outils MCP activés de ce module d'extension"
 
@@ -11547,6 +11608,15 @@ msgstr ""
 
 #: packages/admin/src/components/multisite/GroupAssetPanel.tsx:333
 msgid "It can't be deleted while a site uses it."
+msgstr ""
+
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:627
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:114
+msgid "IT dashboard (mgneb desktop)"
+msgstr ""
+
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:97
+msgid "IT dashboard tokens"
 msgstr ""
 
 #: packages/admin/src/components/ContentEditor.tsx:3381
@@ -11786,7 +11856,7 @@ msgstr "Libellé (pluriel)"
 msgid "Label (Singular)"
 msgstr "Libellé (singulier)"
 
-#: packages/admin/src/components/Dashboard.tsx:885
+#: packages/admin/src/components/Dashboard.tsx:886
 #: packages/admin/src/components/settings/LandingPageSetting.tsx:51
 #: packages/admin/src/components/Sidebar.tsx:526
 msgid "Landing page"
@@ -11877,7 +11947,8 @@ msgstr "Dernière mise à jour"
 msgid "Last updated (default)"
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:394
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:471
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:254
 #: packages/admin/src/components/settings/PasskeyItem.tsx:134
 msgid "Last used"
 msgstr "Dernière utilisation"
@@ -12355,7 +12426,7 @@ msgstr "Chargement des widgets en cours..."
 #: packages/admin/src/components/revisions/RevisionRollbackDialog.tsx:138
 #: packages/admin/src/components/SandboxedPluginPage.tsx:184
 #: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:230
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:221
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:293
 #: packages/admin/src/components/settings/BackupSettings.tsx:156
 #: packages/admin/src/components/settings/EmailSettings.tsx:192
 #: packages/admin/src/components/settings/LandingPageSetting.tsx:72
@@ -12485,7 +12556,7 @@ msgstr ""
 msgid "Lua"
 msgstr "Lua"
 
-#: packages/admin/src/components/Dashboard.tsx:513
+#: packages/admin/src/components/Dashboard.tsx:514
 msgid "Main"
 msgstr ""
 
@@ -12541,9 +12612,21 @@ msgstr "Gérer les menus de navigation de votre site"
 msgid "Manage organizations"
 msgstr ""
 
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:139
+msgid "Manage people and roles"
+msgstr ""
+
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:134
+msgid "Manage sites"
+msgstr ""
+
 #: packages/admin/src/components/plugin-store/SitePluginStorePage.tsx:139
 #: packages/admin/src/components/plugin-store/SitePluginStorePage.tsx:174
 msgid "Manage store"
+msgstr ""
+
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:144
+msgid "Manage teams"
 msgstr ""
 
 #: packages/admin/src/routes/bylines.tsx:304
@@ -12744,7 +12827,7 @@ msgstr ""
 msgid "Media pagination"
 msgstr "Pagination des médias"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:57
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:69
 msgid "Media Read"
 msgstr "Lecture des fichiers multimédias"
 
@@ -12786,7 +12869,7 @@ msgstr "Le suivi des utilisations des médias est en cours de configuration"
 msgid "Media usage tracking needs attention"
 msgstr "Le suivi des utilisations des médias nécessite votre attention"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:62
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:74
 msgid "Media Write"
 msgstr "Écriture des fichiers multimédias"
 
@@ -12883,7 +12966,7 @@ msgstr "Menus"
 msgid "Menus ({0})"
 msgstr "Menus ({0})"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:82
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:94
 msgid "Menus Manage"
 msgstr "Gestion des menus"
 
@@ -12912,6 +12995,11 @@ msgstr "Contenu des balises méta pour la vérification avec la console de reche
 #: packages/admin/src/components/WordPressImport.tsx:1912
 msgid "Meta titles, descriptions, and social images"
 msgstr "Méta titres, descriptions et images sociales"
+
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:582
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:109
+msgid "mgneb desktop"
+msgstr ""
 
 #: packages/admin/src/components/MarketplaceMigrationBanner.tsx:18
 msgid "Migration guide"
@@ -12974,7 +13062,7 @@ msgstr "Modération"
 msgid "Moderation Signals"
 msgstr "Signaux de modération"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:73
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:85
 msgid "Modify collection schemas"
 msgstr "Modifier les schémas de collections"
 
@@ -12990,17 +13078,17 @@ msgstr "Mois"
 msgid "Monthly/yearly archives"
 msgstr "Archives mensuelles/annuelles"
 
-#: packages/admin/src/components/Dashboard.tsx:943
+#: packages/admin/src/components/Dashboard.tsx:944
 msgid "More"
 msgstr ""
 
 #. placeholder {0}: cardCount(index)
-#: packages/admin/src/components/Dashboard.tsx:515
+#: packages/admin/src/components/Dashboard.tsx:516
 msgid "More ({0})"
 msgstr ""
 
 #. placeholder {0}: cardCount(index)
-#: packages/admin/src/components/Dashboard.tsx:516
+#: packages/admin/src/components/Dashboard.tsx:517
 msgid "More {index} ({0})"
 msgstr ""
 
@@ -13252,7 +13340,7 @@ msgstr "Déplacement de {label} à la position {0} sur {1}."
 msgid "Moving {label} was cancelled."
 msgstr "Le déplacement de {label} a été annulé."
 
-#: packages/admin/src/components/Dashboard.tsx:824
+#: packages/admin/src/components/Dashboard.tsx:825
 msgid "Moving from another EmDash site?"
 msgstr "Vous migrez depuis un autre site EmDash ?"
 
@@ -13433,7 +13521,7 @@ msgstr "Nouveau type de contenu"
 msgid "New domain"
 msgstr "Nouveau domaine"
 
-#: packages/admin/src/components/Dashboard.tsx:951
+#: packages/admin/src/components/Dashboard.tsx:952
 msgid "New entry"
 msgstr ""
 
@@ -13602,7 +13690,7 @@ msgstr ""
 msgid "No alt text"
 msgstr "Aucun texte alternatif"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:423
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:500
 msgid "No API tokens yet. Create one to get started."
 msgstr "Aucun jeton d'API pour l'instant. Créez-en un pour commencer."
 
@@ -13685,7 +13773,7 @@ msgstr ""
 msgid "No changes match these filters."
 msgstr ""
 
-#: packages/admin/src/components/Dashboard.tsx:1146
+#: packages/admin/src/components/Dashboard.tsx:1147
 msgid "No collections configured"
 msgstr "Aucune collection configurée"
 
@@ -13790,7 +13878,7 @@ msgstr "Aucun fournisseur de messagerie configuré. Partagez ce lien manuellemen
 msgid "No EmDash users found"
 msgstr "Aucun utilisateur EmDash trouvé"
 
-#: packages/admin/src/components/Dashboard.tsx:1165
+#: packages/admin/src/components/Dashboard.tsx:1166
 msgid "No entries"
 msgstr ""
 
@@ -13811,7 +13899,7 @@ msgstr ""
 msgid "No exact match on this site"
 msgstr "Aucune correspondance exacte sur ce site"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:33
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:40
 msgid "No expiry"
 msgstr "Sans expiration"
 
@@ -13882,6 +13970,10 @@ msgstr ""
 #: packages/admin/src/components/InviteAcceptPage.tsx:224
 msgid "No invite token provided"
 msgstr "Aucun jeton d'invitation fourni"
+
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:232
+msgid "No IT dashboard tokens yet."
+msgstr ""
 
 #: packages/admin/src/components/BlockListField.tsx:885
 #: packages/admin/src/components/JsonShapeField.tsx:644
@@ -14090,7 +14182,7 @@ msgstr "Aucun module d'extension ne correspond à « {debouncedQuery} »."
 msgid "No public URL available"
 msgstr "Aucune URL publique disponible"
 
-#: packages/admin/src/components/Dashboard.tsx:1315
+#: packages/admin/src/components/Dashboard.tsx:1316
 msgid "No recent activity"
 msgstr "Aucune activité récente"
 
@@ -14396,7 +14488,7 @@ msgstr ""
 msgid "Nothing has come in since {since}."
 msgstr ""
 
-#: packages/admin/src/components/Dashboard.tsx:1253
+#: packages/admin/src/components/Dashboard.tsx:1254
 msgid "Nothing is due to publish in the next two months"
 msgstr ""
 
@@ -14919,8 +15011,8 @@ msgstr ""
 msgid "Overrides the page title in search engine results"
 msgstr "Remplace le titre de la page dans les résultats des moteurs de recherche"
 
-#: packages/admin/src/components/Dashboard.tsx:1042
-#: packages/admin/src/components/Dashboard.tsx:1045
+#: packages/admin/src/components/Dashboard.tsx:1043
+#: packages/admin/src/components/Dashboard.tsx:1046
 msgid "Overview"
 msgstr ""
 
@@ -15389,7 +15481,7 @@ msgid "Plugin MCP access updated"
 msgstr "Accès MCP du module d'extension mis à jour"
 
 #: packages/admin/src/components/DeviceAuthorizePage.tsx:497
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:97
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:109
 msgid "Plugin MCP Tools"
 msgstr "Outils MCP des modules d'extension"
 
@@ -15453,8 +15545,8 @@ msgid "Plugin store"
 msgstr ""
 
 #. placeholder {0}: plugin.name
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:533
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:536
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:658
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:661
 msgid "Plugin tools: {0}"
 msgstr "Outils du module d'extension : {0}"
 
@@ -15786,7 +15878,7 @@ msgstr "Publier, dépublier, programmer et annuler la programmation du contenu"
 #: packages/admin/src/components/ContentList.tsx:1087
 #: packages/admin/src/components/ContentStatusBadge.tsx:59
 #: packages/admin/src/components/ContentTypeEditor.tsx:666
-#: packages/admin/src/components/Dashboard.tsx:1171
+#: packages/admin/src/components/Dashboard.tsx:1172
 #: packages/admin/src/components/dashboard/CompanyInsights.tsx:54
 #: packages/admin/src/components/dashboard/ContentInsights.tsx:168
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:36
@@ -15925,15 +16017,23 @@ msgstr ""
 msgid "Read and change email your site sends"
 msgstr "Lire et modifier les e-mails envoyés par votre site"
 
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:165
+msgid "Read and export the audit history of every site."
+msgstr ""
+
 #: packages/admin/src/lib/api/marketplace.ts:425
 msgid "Read and restore trashed content"
 msgstr "Lire et restaurer le contenu de la corbeille"
+
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:160
+msgid "Read and retry webhook deliveries and change endpoints."
+msgstr ""
 
 #: packages/admin/src/lib/api/marketplace.ts:428
 msgid "Read collection and field definitions"
 msgstr "Lire les définitions des collections et champs"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:68
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:80
 msgid "Read collection schemas"
 msgstr "Lire les schémas de collections"
 
@@ -15941,7 +16041,7 @@ msgstr "Lire les schémas de collections"
 msgid "Read comment bodies, author email addresses, pseudonymous IP hashes, user agents, and moderation metadata"
 msgstr "Lire les commentaires, e-mails des auteurs, empreintes IP pseudonymisées, agents utilisateurs et métadonnées de modération"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:48
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:60
 msgid "Read content entries"
 msgstr "Lire les entrées de contenu"
 
@@ -15949,7 +16049,7 @@ msgstr "Lire les entrées de contenu"
 msgid "Read media file contents"
 msgstr "Lire le contenu des fichiers multimédias"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:58
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:70
 msgid "Read media files"
 msgstr "Lire les fichiers multimédias"
 
@@ -15969,9 +16069,17 @@ msgstr "Lire l’historique conservé des révisions du contenu"
 msgid "Read selected unsaved editor content after you explicitly invoke the plugin"
 msgstr "Lire le contenu non enregistré sélectionné dans l’éditeur après invocation explicite du module d’extension"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:88
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:100
 msgid "Read site settings"
 msgstr "Lire les paramètres du site"
+
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:130
+msgid "Read sites, organizations, people, teams, roles, plugins and health. Deployment Admins only."
+msgstr ""
+
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:129
+msgid "Read sites, people and teams"
+msgstr ""
 
 #: packages/admin/src/lib/api/marketplace.ts:441
 #: packages/admin/src/lib/api/marketplace.ts:453
@@ -16036,8 +16144,8 @@ msgstr "Reconstruction de la recherche et des caches"
 msgid "Receipt digest"
 msgstr "Empreinte du reçu"
 
-#: packages/admin/src/components/Dashboard.tsx:1307
-#: packages/admin/src/components/Dashboard.tsx:1310
+#: packages/admin/src/components/Dashboard.tsx:1308
+#: packages/admin/src/components/Dashboard.tsx:1311
 msgid "Recent Activity"
 msgstr "Activité récente"
 
@@ -16144,7 +16252,7 @@ msgstr "Actualisez le statut avant de continuer."
 msgid "Refresh the page or open Site health."
 msgstr ""
 
-#: packages/admin/src/components/Dashboard.tsx:859
+#: packages/admin/src/components/Dashboard.tsx:860
 msgid "Refresh the page or try again."
 msgstr "Actualisez la page ou réessayez."
 
@@ -17194,22 +17302,32 @@ msgstr ""
 msgid "Revisions"
 msgstr "Révisions"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:205
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:208
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:415
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:277
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:280
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:492
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:271
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:296
 msgid "Revoke token"
 msgstr "Révoquer le jeton"
 
 #. placeholder {0}: token.name
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:413
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:490
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:269
 msgid "Revoke token {0}"
 msgstr "Révoquer le jeton {0}"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:435
+#. placeholder {0}: toRevoke.name
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:296
+msgid "Revoke token: {0}"
+msgstr ""
+
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:526
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:295
 msgid "Revoke?"
 msgstr "Révoquer ?"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:438
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:529
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:298
 msgid "Revoking..."
 msgstr "Révocation en cours..."
 
@@ -17653,7 +17771,7 @@ msgstr "Programmé"
 msgid "Scheduled changes"
 msgstr "Modifications programmées"
 
-#: packages/admin/src/components/Dashboard.tsx:696
+#: packages/admin/src/components/Dashboard.tsx:697
 msgid "Scheduled content was not published"
 msgstr ""
 
@@ -17675,7 +17793,7 @@ msgstr "Publication programmée"
 msgid "Scheduled publishing"
 msgstr ""
 
-#: packages/admin/src/components/Dashboard.tsx:779
+#: packages/admin/src/components/Dashboard.tsx:780
 msgid "Scheduled publishing needs attention"
 msgstr "La publication programmée nécessite votre attention"
 
@@ -17705,16 +17823,17 @@ msgstr "Modifications du schéma"
 msgid "Schema preparation failed"
 msgstr "Échec de la préparation du schéma"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:67
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:79
 msgid "Schema Read"
 msgstr "Lecture du schéma"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:72
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:84
 msgid "Schema Write"
 msgstr "Écriture du schéma"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:372
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:511
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:449
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:636
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:206
 msgid "Scopes"
 msgstr "Champs d'application"
 
@@ -18306,6 +18425,10 @@ msgstr "Sélection"
 msgid "Selection actions"
 msgstr ""
 
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:630
+msgid "Selects the multi-site and audit scopes, for 30 days."
+msgstr ""
+
 #: packages/admin/src/components/Settings.tsx:130
 #: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:219
 #: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:241
@@ -18529,11 +18652,11 @@ msgstr "Mise en place en cours..."
 msgid "Settings"
 msgstr "Paramètres"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:92
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:104
 msgid "Settings Manage"
 msgstr "Gestion des paramètres"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:87
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:99
 msgid "Settings Read"
 msgstr "Lecture des paramètres"
 
@@ -18671,8 +18794,10 @@ msgstr ""
 msgid "Show thumbnails"
 msgstr "Afficher les vignettes"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:294
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:301
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:366
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:373
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:144
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:151
 msgid "Show token"
 msgstr "Afficher le jeton"
 
@@ -18789,6 +18914,10 @@ msgstr ""
 msgid "Sign out all other sessions"
 msgstr ""
 
+#: packages/admin/src/components/settings/ReauthenticateDialog.tsx:78
+msgid "Sign out and sign in again, then create the token within 5 minutes."
+msgstr ""
+
 #: packages/admin/src/components/multisite/PeoplePage.tsx:248
 #: packages/admin/src/components/multisite/PeoplePage.tsx:262
 msgid "Sign out everywhere"
@@ -18840,6 +18969,10 @@ msgstr ""
 msgid "Signing in failed. Please try again."
 msgstr "La connexion a échoué. Veuillez réessayer."
 
+#: packages/admin/src/components/settings/ReauthenticateDialog.tsx:72
+msgid "Signing in with a provider takes you back to the dashboard. Return to Settings, API tokens and create the token within 5 minutes."
+msgstr ""
+
 #: packages/admin/src/components/multisite/PeoplePage.tsx:263
 msgid "Signing out..."
 msgstr ""
@@ -18883,7 +19016,7 @@ msgstr ""
 msgid "Site didn't answer ({status})"
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:102
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:114
 msgid "Site Export"
 msgstr "Exportation du site"
 
@@ -18911,11 +19044,11 @@ msgstr "identité du site appliquée (titre, slogan, logo)"
 msgid "Site identity, logo, favicon, and reading preferences"
 msgstr "Identité du site, logo, favicon et préférences de lecture"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:112
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:124
 msgid "Site Import"
 msgstr "Importation du site"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:107
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:119
 msgid "Site Import Analysis"
 msgstr "Analyse de l’importation du site"
 
@@ -19385,7 +19518,7 @@ msgstr "Statut"
 msgid "Status code"
 msgstr "Code d'état"
 
-#: packages/admin/src/components/Dashboard.tsx:1382
+#: packages/admin/src/components/Dashboard.tsx:1383
 msgid "Status: {status}"
 msgstr "Statut : {status}"
 
@@ -19639,7 +19772,7 @@ msgstr ""
 msgid "Taxonomies"
 msgstr "Taxonomies"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:77
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:89
 msgid "Taxonomies Manage"
 msgstr "Gestion des taxonomies"
 
@@ -20947,7 +21080,7 @@ msgstr "Ce site ne peut pas recevoir d’importation"
 msgid "This site has no content yet, so it can receive an import. Choose a .emdash package file. It is checked in your browser and uploaded in parts; nothing on this site changes until you review and confirm the import."
 msgstr "Ce site n’a pas encore de contenu et peut donc recevoir une importation. Choisissez un paquet .emdash. Il est vérifié dans votre navigateur et téléversé par parties ; rien ne change sur le site avant votre examen et confirmation."
 
-#: packages/admin/src/components/Dashboard.tsx:825
+#: packages/admin/src/components/Dashboard.tsx:826
 msgid "This site has no content yet, so you can import a .emdash package exported from another EmDash site."
 msgstr "Ce site n’a pas encore de contenu. Vous pouvez donc importer un paquet .emdash exporté depuis un autre site EmDash."
 
@@ -21150,12 +21283,15 @@ msgstr ""
 msgid "Token {0} · expires {expires}"
 msgstr "Jeton {0} · expire à {expires}"
 
+#. placeholder {0}: created.info.name
 #. placeholder {0}: newToken.info.name
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:270
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:342
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:126
 msgid "Token created: {0}"
 msgstr "Jeton créé : {0}"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:502
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:616
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:200
 msgid "Token Name"
 msgstr "Nom du jeton"
 
@@ -21170,6 +21306,10 @@ msgstr ""
 #: packages/admin/src/lib/api/users.ts:393
 msgid "Token verification failed"
 msgstr "La vérification du jeton a échoué"
+
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:98
+msgid "Tokens for mgneb desktop to manage sites, people, teams, plugins and settings, and read the audit history. Only Deployment Admins can create them, and they expire within 90 days."
+msgstr ""
 
 #: packages/admin/src/components/editor/codeBlockLanguages.ts:55
 msgid "TOML"
@@ -21675,8 +21815,8 @@ msgid "Until {0}"
 msgstr "Jusqu’au {0}"
 
 #: packages/admin/src/components/BlockListField.tsx:401
-#: packages/admin/src/components/Dashboard.tsx:1267
-#: packages/admin/src/components/Dashboard.tsx:1324
+#: packages/admin/src/components/Dashboard.tsx:1268
+#: packages/admin/src/components/Dashboard.tsx:1325
 #: packages/admin/src/components/dashboard/OpsWidgets.tsx:205
 #: packages/admin/src/components/MediaUsedIn.tsx:320
 msgid "Untitled"
@@ -21731,7 +21871,7 @@ msgstr "Mise à jour programmée"
 msgid "Update settings for {0}"
 msgstr "Mettre à jour les paramètres pour {0}"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:93
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:105
 msgid "Update site settings"
 msgstr "Mettre à jour les paramètres du site"
 
@@ -21833,7 +21973,7 @@ msgstr "Importer un fichier d'exportation"
 msgid "Upload an image to get started"
 msgstr "Téléversez une image pour commencer"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:63
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:75
 msgid "Upload and delete media"
 msgstr "Téléverser et supprimer des fichiers multimédias"
 
@@ -21871,7 +22011,7 @@ msgstr ""
 msgid "Upload images, videos, and documents to keep reusable assets in one place."
 msgstr "Téléversez des images, des vidéos et des documents pour conserver vos ressources réutilisables au même endroit."
 
-#: packages/admin/src/components/Dashboard.tsx:980
+#: packages/admin/src/components/Dashboard.tsx:981
 msgid "Upload Media"
 msgstr "Téléverser des fichiers multimédias"
 
@@ -21898,7 +22038,7 @@ msgstr ""
 msgid "Upload rules saved"
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:108
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:120
 msgid "Upload site packages and check whether they can be imported. Admin includes this; choose it instead of Admin to give an agent narrower access."
 msgstr "Téléverser des paquets de site et vérifier s’ils peuvent être importés. Admin inclut cette permission ; choisissez-la à la place d’Admin pour limiter l’accès d’un agent."
 
@@ -22514,6 +22654,10 @@ msgstr ""
 
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:65
 msgid "Webhook failed (HTTP {httpStatus})"
+msgstr ""
+
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:159
+msgid "Webhooks"
 msgstr ""
 
 #: packages/admin/src/components/MarketplacePluginDetail.tsx:247

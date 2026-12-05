@@ -15,7 +15,7 @@ import { isParseError, parseBody } from "#api/parse.js";
 import { groupMediaBulkBody } from "#api/schemas.js";
 
 export const POST: APIRoute = async ({ locals, request }) => {
-	const group = groupLibraryRequest(locals, request, createStorage);
+	const group = groupLibraryRequest(locals, "admin", request, createStorage);
 	if (group instanceof Response) return group;
 	const body = await parseBody(request, groupMediaBulkBody);
 	if (isParseError(body)) return body;

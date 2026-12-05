@@ -16,7 +16,7 @@ import { pluginStoreRequest } from "#api/plugin-store-route.js";
 import { pluginStoreTokenBody } from "#api/schemas.js";
 
 export const PUT: APIRoute = async ({ locals, request }) => {
-	const store = pluginStoreRequest(locals, request);
+	const store = pluginStoreRequest(locals, "admin", request);
 	if (store instanceof Response) return store;
 	const body = await parseBody(request, pluginStoreTokenBody);
 	if (isParseError(body)) return body;
@@ -24,7 +24,7 @@ export const PUT: APIRoute = async ({ locals, request }) => {
 };
 
 export const DELETE: APIRoute = async ({ locals, request }) => {
-	const store = pluginStoreRequest(locals, request);
+	const store = pluginStoreRequest(locals, "admin", request);
 	if (store instanceof Response) return store;
 	return unwrapResult(await handleStoreRemoveToken(store.deps, store.actor));
 };

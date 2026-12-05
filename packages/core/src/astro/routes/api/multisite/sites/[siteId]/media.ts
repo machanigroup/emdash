@@ -17,24 +17,18 @@ import { multiSiteRequest } from "#api/multisite-route.js";
 import { isParseError, parseQuery } from "#api/parse.js";
 import { sharedMediaListQuery } from "#api/schemas.js";
 
-export const GET: APIRoute = async ({ params, url, locals }) => {
-	const request = multiSiteRequest(locals);
-	if (request instanceof Response) return request;
+export const GET: APIRoute = async ({ params, url, locals, request }) => {
+	const scoped = multiSiteRequest(locals, "admin", request);
+	if (scoped instanceof Response) return scoped;
 	const router = locals.emdashMultiSite?.router;
 	if (!router) return apiError("NOT_FOUND", "Not found", 404);
 	if (!params.siteId) return apiError("MISSING_PARAM", "Missing site id", 400);
 	const query = parseQuery(url, sharedMediaListQuery);
 	if (isParseError(query)) return query;
 	return unwrapResult(
-		await handleListSharedMedia(
-			request.ctx,
-			request.actor,
-			params.siteId,
-			query,
-			async (siteId) => {
-				const site = await router.siteById(siteId);
-				return site ? siteMediaUrlResolver(site.config, createStorage) : null;
-			},
-		),
+		await handleListSharedMedia(scoped.ctx, scoped.actor, params.siteId, query, async (siteId) => {
+			const site = await router.siteById(siteId);
+			return site ? siteMediaUrlResolver(site.config, createStorage) : null;
+		}),
 	);
 };

@@ -622,7 +622,7 @@ msgid "{0, plural, one {field} other {fields}}"
 msgstr "{0, plural, one {欄位} other {欄位}}"
 
 #. placeholder {0}: stats.mediaCount
-#: packages/admin/src/components/Dashboard.tsx:1025
+#: packages/admin/src/components/Dashboard.tsx:1026
 msgid "{0, plural, one {Media file} other {Media files}}"
 msgstr "{0, plural, one {媒體檔案} other {媒體檔案}}"
 
@@ -632,7 +632,7 @@ msgid "{0, plural, one {new submission since your last visit} other {new submiss
 msgstr ""
 
 #. placeholder {0}: policyRejected - policyRejections.length
-#: packages/admin/src/components/Dashboard.tsx:762
+#: packages/admin/src/components/Dashboard.tsx:763
 msgid "{0, plural, one {One more entry is not shown.} other {# more entries are not shown.}}"
 msgstr "{0, plural, one {還有一筆內容未顯示。} other {還有 # 筆內容未顯示。}}"
 
@@ -662,7 +662,7 @@ msgid "{0, plural, one {The draft changed after an approval, so that approval no
 msgstr ""
 
 #. placeholder {0}: stats.userCount
-#: packages/admin/src/components/Dashboard.tsx:1033
+#: packages/admin/src/components/Dashboard.tsx:1034
 msgid "{0, plural, one {User} other {Users}}"
 msgstr "{0, plural, one {使用者} other {使用者}}"
 
@@ -1095,7 +1095,7 @@ msgstr "{hidden, plural, one {還有 +# 筆} other {還有 +# 筆}}"
 msgid "{hidden, plural, one {and # more change} other {and # more changes}}"
 msgstr ""
 
-#: packages/admin/src/components/Dashboard.tsx:1184
+#: packages/admin/src/components/Dashboard.tsx:1185
 msgid "{hiddenCount, plural, one {Show # more collection} other {Show # more collections}}"
 msgstr ""
 
@@ -1107,7 +1107,7 @@ msgstr ""
 msgid "{hiddenCount, plural, one {Show # more} other {Show # more}}"
 msgstr "{hiddenCount, plural, one {再顯示 # 個} other {再顯示 # 個}}"
 
-#: packages/admin/src/components/Dashboard.tsx:749
+#: packages/admin/src/components/Dashboard.tsx:750
 msgid "{hiddenRejectionCount, plural, one {Show # more entry} other {Show # more entries}}"
 msgstr ""
 
@@ -1392,11 +1392,11 @@ msgstr "{others, plural, one {其他 # 人} other {其他 # 人}}"
 msgid "{overdue} overdue"
 msgstr ""
 
-#: packages/admin/src/components/Dashboard.tsx:683
+#: packages/admin/src/components/Dashboard.tsx:684
 msgid "{overdueCount, plural, one {One scheduled item is overdue and the scheduler heartbeat is stale. Run `npx emdash doctor` and verify the deployed Cron Trigger.} other {# scheduled items are overdue and the scheduler heartbeat is stale. Run `npx emdash doctor` and verify the deployed Cron Trigger.}}"
 msgstr "{overdueCount, plural, one {1 個排程項目已逾時，排程器的心跳訊號也已過期。請執行 `npx emdash doctor`，並確認已部署的 Cron Trigger。} other {# 個排程項目已逾時，排程器的心跳訊號也已過期。請執行 `npx emdash doctor`，並確認已部署的 Cron Trigger。}}"
 
-#: packages/admin/src/components/Dashboard.tsx:678
+#: packages/admin/src/components/Dashboard.tsx:679
 msgid "{overdueCount, plural, one {One scheduled item is overdue, but no scheduler run has completed. Run `npx emdash doctor` and verify the deployed Cron Trigger.} other {# scheduled items are overdue, but no scheduler run has completed. Run `npx emdash doctor` and verify the deployed Cron Trigger.}}"
 msgstr "{overdueCount, plural, one {1 個排程項目已逾時，但排程器尚未完成任何一次執行。請執行 `npx emdash doctor`，並確認已部署的 Cron Trigger。} other {# 個排程項目已逾時，但排程器尚未完成任何一次執行。請執行 `npx emdash doctor`，並確認已部署的 Cron Trigger。}}"
 
@@ -1434,7 +1434,7 @@ msgstr "{pluginName} 設定"
 msgid "{plural} go live now; draft edits stay unpublished."
 msgstr "{plural} 會立即公開；草稿中的編輯內容仍不會發佈。"
 
-#: packages/admin/src/components/Dashboard.tsx:697
+#: packages/admin/src/components/Dashboard.tsx:698
 msgid "{policyRejected, plural, one {Open the affected entry, fix the reason shown, and schedule it again. A successful schedule or publish clears this notice.} other {Open the affected entries, fix the reasons shown, and schedule them again. A successful schedule or publish clears each notice.}}"
 msgstr "{policyRejected, plural, one {請開啟受影響的內容，依顯示的原因修正後重新排程。成功排程或發佈後，這則通知就會清除。} other {請開啟受影響的內容，依顯示的原因修正後重新排程。每筆內容成功排程或發佈後，對應的通知就會清除。}}"
 
@@ -1604,11 +1604,11 @@ msgstr ""
 msgid "{total, plural, one {# item} other {# items}}"
 msgstr "{total, plural, one {# 個項目} other {# 個項目}}"
 
-#: packages/admin/src/components/Dashboard.tsx:1009
+#: packages/admin/src/components/Dashboard.tsx:1010
 msgid "{totalDrafts, plural, one {Draft} other {Drafts}}"
 msgstr "{totalDrafts, plural, one {草稿} other {草稿}}"
 
-#: packages/admin/src/components/Dashboard.tsx:1015
+#: packages/admin/src/components/Dashboard.tsx:1016
 msgid "{totalScheduled, plural, one {Scheduled} other {Scheduled}}"
 msgstr "{totalScheduled, plural, one {已排程} other {已排程}}"
 
@@ -1626,6 +1626,10 @@ msgstr ""
 
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:110
 msgid "{unregisteredFiles, plural, one {At least # unregistered file} other {At least # unregistered files}}"
+msgstr ""
+
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:82
+msgid "{value} days"
 msgstr ""
 
 #: packages/admin/src/components/revisions/RevisionList.tsx:241
@@ -1824,7 +1828,7 @@ msgstr "<0>拖曳</0>以移動"
 msgid "1 post updated"
 msgstr "已更新 1 篇文章"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:37
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:44
 msgid "1 year"
 msgstr "1 年"
 
@@ -1860,7 +1864,7 @@ msgstr "3. 捲動至 [應用程式密碼]"
 msgid "3. Select \"All content\""
 msgstr "3. 選取「所有內容」"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:35
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:42
 msgid "30 days"
 msgstr "30 天"
 
@@ -1912,11 +1916,11 @@ msgstr "5. 複製產生的密碼"
 msgid "5. Upload the file here"
 msgstr "5. 在這裡上傳檔案"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:34
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:41
 msgid "7 days"
 msgstr "7 天"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:36
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:43
 msgid "90 days"
 msgstr "90 天"
 
@@ -2557,6 +2561,10 @@ msgstr "新增 SEO 中繼資料欄位 (標題、說明、圖片) 並納入網站
 msgid "Add site"
 msgstr ""
 
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:135
+msgid "Add sites and organizations, and change a site's name, hostnames, logo and status."
+msgstr ""
+
 #: packages/admin/src/components/FieldEditor.tsx:1623
 msgid "Add Sub-Field"
 msgstr "新增子欄位"
@@ -2721,7 +2729,7 @@ msgstr ""
 msgid "admin"
 msgstr "管理員"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:117
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:169
 #: packages/admin/src/components/users/roleDefinitions.ts:42
 msgid "Admin"
 msgstr "管理員"
@@ -3052,9 +3060,9 @@ msgstr ""
 #: packages/admin/src/components/review/ReviewQueue.tsx:47
 #: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:161
 #: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:191
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:232
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:233
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:497
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:304
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:305
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:611
 #: packages/admin/src/components/settings/BackupSettings.tsx:105
 #: packages/admin/src/components/settings/BackupSettings.tsx:125
 #: packages/admin/src/components/settings/BackupSettings.tsx:168
@@ -3068,6 +3076,7 @@ msgstr ""
 #: packages/admin/src/components/settings/GeneralSettings.tsx:227
 #: packages/admin/src/components/settings/GeneralSettings.tsx:333
 #: packages/admin/src/components/settings/GeneralSettings.tsx:334
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:194
 #: packages/admin/src/components/settings/RestoreBackupSection.tsx:193
 #: packages/admin/src/components/settings/ReviewSettings.tsx:77
 #: packages/admin/src/components/settings/ReviewSettings.tsx:106
@@ -3225,8 +3234,8 @@ msgstr "還原期間，在受影響欄位中輸入的所有內容都會遺失。
 
 #: packages/admin/src/components/Settings.tsx:149
 #: packages/admin/src/components/Settings.tsx:153
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:210
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:351
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:282
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:428
 #: packages/admin/src/router.tsx:3495
 msgid "API Tokens"
 msgstr "API 權杖"
@@ -3471,6 +3480,7 @@ msgstr "音訊"
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:276
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:536
 #: packages/admin/src/components/multisite/OrganizationsPage.tsx:172
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:164
 #: packages/admin/src/router.tsx:3829
 msgid "Audit history"
 msgstr ""
@@ -4030,8 +4040,9 @@ msgstr "無法連線至 EmDash"
 #: packages/admin/src/components/Sections.tsx:300
 #: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:277
 #: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:420
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:249
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:321
 #: packages/admin/src/components/settings/ChangeDomainDialog.tsx:216
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:102
 #: packages/admin/src/components/settings/SecuritySettings.tsx:178
 #: packages/admin/src/components/tasks/TaskDialog.tsx:135
 #: packages/admin/src/components/TaxonomyManager.tsx:524
@@ -4163,6 +4174,10 @@ msgstr "變更"
 msgid "Change <0>{0}</0> from <1>{1}</1> to <2>{2}</2>? They will lose access to higher-level features."
 msgstr "要將 <0>{0}</0> 從 <1>{1}</1> 變更為 <2>{2}</2> 嗎？該使用者將無法存取較高層級的功能。"
 
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:155
+msgid "Change deployment settings such as the invitation email."
+msgstr ""
+
 #: packages/admin/src/components/settings/ChangeDomainDialog.tsx:145
 #: packages/admin/src/components/settings/GeneralSettings.tsx:397
 msgid "Change domain"
@@ -4191,6 +4206,10 @@ msgstr "變更圖片"
 #: packages/admin/src/components/settings/GeneralSettings.tsx:473
 msgid "Change Logo"
 msgstr "變更標誌"
+
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:140
+msgid "Change members and their roles, invitations and custom roles, and sign people out."
+msgstr ""
 
 #: packages/admin/src/components/PublishingDateTimeEditor.tsx:685
 msgid "Change publication date"
@@ -4940,8 +4959,8 @@ msgstr "欄"
 msgid "Columns distributed evenly"
 msgstr "已平均分配欄寬"
 
-#: packages/admin/src/components/Dashboard.tsx:1240
-#: packages/admin/src/components/Dashboard.tsx:1243
+#: packages/admin/src/components/Dashboard.tsx:1241
+#: packages/admin/src/components/Dashboard.tsx:1244
 msgid "Coming up"
 msgstr ""
 
@@ -5123,11 +5142,13 @@ msgstr "設定欄位"
 msgid "Configure the email provider, view pipeline status, and send test emails"
 msgstr "設定電子郵件供應商、檢視寄送流程狀態，以及寄送測試郵件"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:437
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:528
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:297
 msgid "Confirm"
 msgstr "確認"
 
 #: packages/admin/src/components/auth/SecondFactorGate.tsx:38
+#: packages/admin/src/components/settings/ReauthenticateDialog.tsx:43
 msgid "Confirm it's you"
 msgstr ""
 
@@ -5211,8 +5232,8 @@ msgstr "內容"
 #: packages/admin/src/components/AdminCommandPalette.tsx:411
 #: packages/admin/src/components/comments/CommentDetail.tsx:106
 #: packages/admin/src/components/comments/CommentInbox.tsx:359
-#: packages/admin/src/components/Dashboard.tsx:1138
-#: packages/admin/src/components/Dashboard.tsx:1141
+#: packages/admin/src/components/Dashboard.tsx:1139
+#: packages/admin/src/components/Dashboard.tsx:1142
 #: packages/admin/src/components/SectionEditor.tsx:197
 #: packages/admin/src/components/Sidebar.tsx:470
 #: packages/admin/src/components/Widgets.tsx:986
@@ -5257,7 +5278,7 @@ msgstr "內容語言"
 msgid "Content languages"
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:47
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:59
 msgid "Content Read"
 msgstr "讀取內容"
 
@@ -5321,7 +5342,7 @@ msgstr "使用這個媒體項目的內容可能會出現失效的參照。"
 msgid "Content was skipped because it already exists"
 msgstr "因內容已存在而略過"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:52
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:64
 msgid "Content Write"
 msgstr "寫入內容"
 
@@ -5363,6 +5384,7 @@ msgid "Continue with {0}."
 msgstr "使用 {0} 繼續。"
 
 #: packages/admin/src/components/multisite/ProviderSignIn.tsx:31
+#: packages/admin/src/components/settings/ReauthenticateDialog.tsx:69
 msgid "Continue with {name}"
 msgstr ""
 
@@ -5371,6 +5393,7 @@ msgid "Continue with another device"
 msgstr "使用另一個裝置繼續"
 
 #: packages/admin/src/components/auth/SecondFactorGate.tsx:68
+#: packages/admin/src/components/settings/ReauthenticateDialog.tsx:61
 msgid "Continue with passkey"
 msgstr ""
 
@@ -5395,7 +5418,8 @@ msgstr "投稿者"
 msgid "Copied"
 msgstr "已複製"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:323
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:395
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:172
 #: packages/admin/src/components/users/InviteUserModal.tsx:169
 msgid "Copied to clipboard"
 msgstr "已複製到剪貼簿"
@@ -5442,12 +5466,18 @@ msgstr "複製移轉紀錄"
 msgid "Copy slug"
 msgstr "複製代稱"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:273
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:345
 msgid "Copy this token now — it won't be shown again."
 msgstr "請立即複製這個權杖 — 之後不會再次顯示。"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:307
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:314
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:129
+msgid "Copy this token now. It won't be shown again. Paste it into mgneb desktop. It is stored in your Keychain, never on disk."
+msgstr ""
+
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:379
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:386
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:157
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:164
 msgid "Copy token"
 msgstr "複製權杖"
 
@@ -5497,7 +5527,7 @@ msgstr "無法插入區段"
 msgid "Could not load {pluralLower}."
 msgstr "無法載入 {pluralLower}。"
 
-#: packages/admin/src/components/Dashboard.tsx:858
+#: packages/admin/src/components/Dashboard.tsx:859
 msgid "Could not load dashboard data"
 msgstr "無法載入控制台資料"
 
@@ -5525,7 +5555,7 @@ msgstr ""
 msgid "Could not load the calendar"
 msgstr "無法載入行事曆"
 
-#: packages/admin/src/components/Dashboard.tsx:1249
+#: packages/admin/src/components/Dashboard.tsx:1250
 msgid "Could not load the publishing calendar"
 msgstr ""
 
@@ -5824,7 +5854,7 @@ msgstr "建立選單"
 msgid "Create new {singularLower}"
 msgstr "建立新的 {singularLower}"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:244
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:316
 msgid "Create New Token"
 msgstr "建立新權杖"
 
@@ -5845,9 +5875,9 @@ msgid "Create passkey"
 msgstr "建立通行密鑰"
 
 #: packages/admin/src/components/Settings.tsx:154
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:211
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:245
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:344
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:283
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:317
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:421
 msgid "Create personal access tokens for programmatic API access"
 msgstr "建立個人存取權杖，以透過程式存取 API"
 
@@ -5915,8 +5945,9 @@ msgstr "建立分類項目，並變更內容的分類"
 msgid "Create team"
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:253
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:561
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:325
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:686
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:225
 msgid "Create Token"
 msgstr "建立權杖"
 
@@ -5944,20 +5975,24 @@ msgstr "建立第一個項目"
 msgid "Create your first reusable content section to get started."
 msgstr "建立第一個可重複使用的內容區段即可開始。"
 
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:145
+msgid "Create, change and delete teams and their members."
+msgstr ""
+
 #: packages/admin/src/lib/api/marketplace.ts:423
 #: packages/admin/src/lib/api/marketplace.ts:450
 msgid "Create, update, and delete content"
 msgstr "建立、更新及刪除內容"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:83
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:95
 msgid "Create, update, and delete navigation menus"
 msgstr "建立、更新及刪除導覽選單"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:78
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:90
 msgid "Create, update, and delete taxonomy terms"
 msgstr "建立、更新及刪除分類項目"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:53
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:65
 msgid "Create, update, delete content"
 msgstr "建立、更新、刪除內容"
 
@@ -5965,7 +6000,8 @@ msgstr "建立、更新、刪除內容"
 #: packages/admin/src/components/ContentSettingsPanel.tsx:1135
 #: packages/admin/src/components/ContentTypeEditor.tsx:667
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:33
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:379
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:456
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:244
 #: packages/admin/src/components/users/UserDetail.tsx:223
 msgid "Created"
 msgstr "建立時間"
@@ -5993,6 +6029,10 @@ msgstr "建立與更新時間"
 msgid "Created At"
 msgstr "建立時間"
 
+#: packages/admin/src/components/settings/ReauthenticateDialog.tsx:46
+msgid "Creating an IT dashboard token needs a sign-in from the last 5 minutes."
+msgstr ""
+
 #: packages/admin/src/components/settings/transfer/labels.ts:58
 msgid "Creating collections and fields"
 msgstr "正在建立集合與欄位"
@@ -6010,7 +6050,8 @@ msgstr "正在建立裁切副本..."
 #: packages/admin/src/components/Redirects.tsx:311
 #: packages/admin/src/components/RelationFormPanel.tsx:148
 #: packages/admin/src/components/Sections.tsx:306
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:561
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:686
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:225
 #: packages/admin/src/components/TaxonomyManager.tsx:1023
 #: packages/admin/src/components/Widgets.tsx:530
 msgid "Creating..."
@@ -6660,6 +6701,10 @@ msgstr "拒絕"
 msgid "Deployment Admin"
 msgstr ""
 
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:154
+msgid "Deployment settings"
+msgstr ""
+
 #: packages/admin/src/components/ContentList.tsx:1421
 msgid "Descending"
 msgstr "遞減"
@@ -6882,11 +6927,12 @@ msgid "Disconnecting..."
 msgstr ""
 
 #: packages/admin/src/components/CoreUpdateBanner.tsx:76
-#: packages/admin/src/components/Dashboard.tsx:741
+#: packages/admin/src/components/Dashboard.tsx:742
 #: packages/admin/src/components/editor/ImageUploadExtension.ts:117
 #: packages/admin/src/components/editorial/MarginComments.tsx:543
 #: packages/admin/src/components/EditorPreviewPane.tsx:495
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:282
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:354
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:133
 msgid "Dismiss"
 msgstr "關閉"
 
@@ -6895,7 +6941,7 @@ msgstr "關閉"
 msgid "Dismiss completed {0}"
 msgstr "清除已完成的 {0}"
 
-#: packages/admin/src/components/Dashboard.tsx:842
+#: packages/admin/src/components/Dashboard.tsx:843
 msgid "Dismiss import suggestion"
 msgstr "關閉匯入建議"
 
@@ -7028,7 +7074,7 @@ msgstr "下載 {0}"
 msgid "Download a complete backup of your site: all content (including drafts and trash), collections, taxonomies, menus, widgets, media metadata, and site settings. User accounts and secrets are never included."
 msgstr "下載完整網站備份: 所有內容 (包括草稿及回收桶中的內容)、內容集合、分類法、選單、小工具、媒體中繼資料及網站設定。絕不包含使用者帳號及機密資訊。"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:103
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:115
 msgid "Download a copy of the entire site, including drafts, media, settings, and author emails. Admin includes this; choose it instead of Admin to give an agent narrower access."
 msgstr "下載整個網站的副本，包含草稿、媒體、設定與作者的電子郵件地址。[管理員] 權限已包含這項功能；若要給予代理程式較小的存取範圍，請選擇這項權限，而非 [管理員]。"
 
@@ -7119,7 +7165,7 @@ msgid "draft, published, or archived"
 msgstr "草稿、已發佈或已封存"
 
 #: packages/admin/src/components/ContentTypeEditor.tsx:93
-#: packages/admin/src/components/Dashboard.tsx:1173
+#: packages/admin/src/components/Dashboard.tsx:1174
 #: packages/admin/src/components/tasks/ForMePage.tsx:451
 msgid "Drafts"
 msgstr "草稿"
@@ -7260,7 +7306,7 @@ msgstr "例如 application/zip 或 .pdf"
 msgid "e.g. import, blog"
 msgstr "例如 import、blog"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:505
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:619
 msgid "e.g., CI/CD Pipeline"
 msgstr "例如 CI/CD Pipeline"
 
@@ -7446,7 +7492,7 @@ msgstr "編輯圖片"
 msgid "Edit image {0}"
 msgstr "編輯圖片 {0}"
 
-#: packages/admin/src/components/Dashboard.tsx:900
+#: packages/admin/src/components/Dashboard.tsx:901
 msgid "Edit landing page"
 msgstr ""
 
@@ -8277,8 +8323,10 @@ msgstr ""
 msgid "Expires {expires}"
 msgstr "於 {expires} 到期"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:386
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:547
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:463
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:672
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:212
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:249
 msgid "Expiry"
 msgstr "到期日"
 
@@ -8509,7 +8557,8 @@ msgstr "無法建立管理員"
 msgid "Failed to create allowed domain"
 msgstr "無法建立允許的網域"
 
-#: packages/admin/src/lib/api/api-tokens.ts:91
+#: packages/admin/src/lib/api/api-tokens.ts:135
+#: packages/admin/src/lib/api/api-tokens.ts:162
 msgid "Failed to create API token"
 msgstr "無法建立 API 權杖"
 
@@ -8769,7 +8818,7 @@ msgstr "無法捨棄草稿"
 msgid "Failed to disconnect the application"
 msgstr ""
 
-#: packages/admin/src/components/Dashboard.tsx:771
+#: packages/admin/src/components/Dashboard.tsx:772
 #: packages/admin/src/lib/api/dashboard.ts:76
 msgid "Failed to dismiss scheduled publication rejection"
 msgstr "無法關閉排程發佈遭拒的通知"
@@ -8824,7 +8873,8 @@ msgstr "無法取得 404 摘要"
 msgid "Failed to fetch allowed domains"
 msgstr "無法取得允許的網域"
 
-#: packages/admin/src/lib/api/api-tokens.ts:76
+#: packages/admin/src/lib/api/api-tokens.ts:120
+#: packages/admin/src/lib/api/api-tokens.ts:148
 msgid "Failed to fetch API tokens"
 msgstr "無法取得 API 權杖"
 
@@ -9591,7 +9641,8 @@ msgstr ""
 msgid "Failed to revert the release"
 msgstr ""
 
-#: packages/admin/src/lib/api/api-tokens.ts:102
+#: packages/admin/src/lib/api/api-tokens.ts:167
+#: packages/admin/src/lib/api/api-tokens.ts:178
 msgid "Failed to revoke API token"
 msgstr "撤銷 API 權杖失敗"
 
@@ -10358,7 +10409,7 @@ msgstr "完整"
 msgid "Full access"
 msgstr "完整存取權"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:118
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:170
 msgid "Full admin access"
 msgstr "完整管理員存取權"
 
@@ -10727,8 +10778,10 @@ msgstr ""
 msgid "Hide the site beside the editor"
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:294
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:301
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:366
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:373
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:144
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:151
 msgid "Hide token"
 msgstr "隱藏權杖"
 
@@ -11060,11 +11113,11 @@ msgstr "匯入"
 msgid "Import {0}"
 msgstr "匯入 {0}"
 
-#: packages/admin/src/components/Dashboard.tsx:834
+#: packages/admin/src/components/Dashboard.tsx:835
 msgid "Import a site package"
 msgstr "匯入網站套件"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:113
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:125
 msgid "Import a site package into this site while it is empty, overwriting its initial setup. Admin includes this; choose it instead of Admin to give an agent narrower access."
 msgstr "在網站沒有內容時匯入網站套件，覆寫初始設定。[管理員] 權限已包含這項權限；若要縮小代理程式的存取範圍，請選擇這項權限，而非 [管理員]。"
 
@@ -11400,6 +11453,14 @@ msgstr "安裝"
 msgid "Install {0} on {1}"
 msgstr ""
 
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:149
+msgid "Install and remove plugins"
+msgstr ""
+
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:150
+msgid "Install and remove plugins from the plugin store on a site."
+msgstr ""
+
 #: packages/admin/src/components/MarketplacePluginDetail.tsx:208
 msgid "Install blocked"
 msgstr "安裝遭到封鎖"
@@ -11525,7 +11586,7 @@ msgstr "邀請第一位團隊成員"
 msgid "Invited"
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:98
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:110
 msgid "Invoke MCP tools from all enabled plugins"
 msgstr "呼叫所有已啟用外掛的 MCP 工具"
 
@@ -11533,7 +11594,7 @@ msgstr "呼叫所有已啟用外掛的 MCP 工具"
 msgid "Invoke MCP tools from the {pluginId} plugin"
 msgstr "呼叫 {pluginId} 外掛的 MCP 工具"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:538
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:663
 msgid "Invoke only this plugin's enabled MCP tools"
 msgstr "僅呼叫這個外掛已啟用的 MCP 工具"
 
@@ -11547,6 +11608,15 @@ msgstr ""
 
 #: packages/admin/src/components/multisite/GroupAssetPanel.tsx:333
 msgid "It can't be deleted while a site uses it."
+msgstr ""
+
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:627
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:114
+msgid "IT dashboard (mgneb desktop)"
+msgstr ""
+
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:97
+msgid "IT dashboard tokens"
 msgstr ""
 
 #: packages/admin/src/components/ContentEditor.tsx:3381
@@ -11786,7 +11856,7 @@ msgstr "標籤 (複數)"
 msgid "Label (Singular)"
 msgstr "標籤 (單數)"
 
-#: packages/admin/src/components/Dashboard.tsx:885
+#: packages/admin/src/components/Dashboard.tsx:886
 #: packages/admin/src/components/settings/LandingPageSetting.tsx:51
 #: packages/admin/src/components/Sidebar.tsx:526
 msgid "Landing page"
@@ -11877,7 +11947,8 @@ msgstr "上次更新時間"
 msgid "Last updated (default)"
 msgstr "最後更新時間 (預設)"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:394
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:471
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:254
 #: packages/admin/src/components/settings/PasskeyItem.tsx:134
 msgid "Last used"
 msgstr "上次使用時間"
@@ -12355,7 +12426,7 @@ msgstr "正在載入小工具…"
 #: packages/admin/src/components/revisions/RevisionRollbackDialog.tsx:138
 #: packages/admin/src/components/SandboxedPluginPage.tsx:184
 #: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:230
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:221
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:293
 #: packages/admin/src/components/settings/BackupSettings.tsx:156
 #: packages/admin/src/components/settings/EmailSettings.tsx:192
 #: packages/admin/src/components/settings/LandingPageSetting.tsx:72
@@ -12485,7 +12556,7 @@ msgstr ""
 msgid "Lua"
 msgstr "Lua"
 
-#: packages/admin/src/components/Dashboard.tsx:513
+#: packages/admin/src/components/Dashboard.tsx:514
 msgid "Main"
 msgstr ""
 
@@ -12541,9 +12612,21 @@ msgstr "管理網站導覽選單"
 msgid "Manage organizations"
 msgstr ""
 
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:139
+msgid "Manage people and roles"
+msgstr ""
+
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:134
+msgid "Manage sites"
+msgstr ""
+
 #: packages/admin/src/components/plugin-store/SitePluginStorePage.tsx:139
 #: packages/admin/src/components/plugin-store/SitePluginStorePage.tsx:174
 msgid "Manage store"
+msgstr ""
+
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:144
+msgid "Manage teams"
 msgstr ""
 
 #: packages/admin/src/routes/bylines.tsx:304
@@ -12744,7 +12827,7 @@ msgstr ""
 msgid "Media pagination"
 msgstr "媒體分頁導覽"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:57
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:69
 msgid "Media Read"
 msgstr "讀取媒體"
 
@@ -12786,7 +12869,7 @@ msgstr "媒體使用追蹤正在設定中"
 msgid "Media usage tracking needs attention"
 msgstr "媒體使用追蹤需要處理"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:62
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:74
 msgid "Media Write"
 msgstr "寫入媒體"
 
@@ -12883,7 +12966,7 @@ msgstr "選單"
 msgid "Menus ({0})"
 msgstr "選單 ({0})"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:82
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:94
 msgid "Menus Manage"
 msgstr "管理選單"
 
@@ -12912,6 +12995,11 @@ msgstr "用於 Google Search Console 驗證的中繼標籤內容"
 #: packages/admin/src/components/WordPressImport.tsx:1912
 msgid "Meta titles, descriptions, and social images"
 msgstr "Meta 標題、說明及社群圖片"
+
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:582
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:109
+msgid "mgneb desktop"
+msgstr ""
 
 #: packages/admin/src/components/MarketplaceMigrationBanner.tsx:18
 msgid "Migration guide"
@@ -12974,7 +13062,7 @@ msgstr "審核"
 msgid "Moderation Signals"
 msgstr "審核訊號"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:73
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:85
 msgid "Modify collection schemas"
 msgstr "修改內容集合結構描述"
 
@@ -12990,17 +13078,17 @@ msgstr "每月"
 msgid "Monthly/yearly archives"
 msgstr "每月/每年彙整"
 
-#: packages/admin/src/components/Dashboard.tsx:943
+#: packages/admin/src/components/Dashboard.tsx:944
 msgid "More"
 msgstr ""
 
 #. placeholder {0}: cardCount(index)
-#: packages/admin/src/components/Dashboard.tsx:515
+#: packages/admin/src/components/Dashboard.tsx:516
 msgid "More ({0})"
 msgstr ""
 
 #. placeholder {0}: cardCount(index)
-#: packages/admin/src/components/Dashboard.tsx:516
+#: packages/admin/src/components/Dashboard.tsx:517
 msgid "More {index} ({0})"
 msgstr ""
 
@@ -13252,7 +13340,7 @@ msgstr "正在將 {label} 移到 {1} 個位置中的第 {0} 個。"
 msgid "Moving {label} was cancelled."
 msgstr "已取消移動 {label}。"
 
-#: packages/admin/src/components/Dashboard.tsx:824
+#: packages/admin/src/components/Dashboard.tsx:825
 msgid "Moving from another EmDash site?"
 msgstr "要從另一個 EmDash 網站移轉嗎？"
 
@@ -13433,7 +13521,7 @@ msgstr "新增內容類型"
 msgid "New domain"
 msgstr "新網域"
 
-#: packages/admin/src/components/Dashboard.tsx:951
+#: packages/admin/src/components/Dashboard.tsx:952
 msgid "New entry"
 msgstr ""
 
@@ -13602,7 +13690,7 @@ msgstr ""
 msgid "No alt text"
 msgstr "沒有替代文字"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:423
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:500
 msgid "No API tokens yet. Create one to get started."
 msgstr "尚無 API 權杖。建立一個即可開始。"
 
@@ -13685,7 +13773,7 @@ msgstr "沒有變更"
 msgid "No changes match these filters."
 msgstr ""
 
-#: packages/admin/src/components/Dashboard.tsx:1146
+#: packages/admin/src/components/Dashboard.tsx:1147
 msgid "No collections configured"
 msgstr "尚未設定任何內容集合"
 
@@ -13790,7 +13878,7 @@ msgstr "尚未設定電子郵件服務提供者。請手動分享此連結。"
 msgid "No EmDash users found"
 msgstr "找不到 EmDash 使用者"
 
-#: packages/admin/src/components/Dashboard.tsx:1165
+#: packages/admin/src/components/Dashboard.tsx:1166
 msgid "No entries"
 msgstr ""
 
@@ -13811,7 +13899,7 @@ msgstr ""
 msgid "No exact match on this site"
 msgstr "這個網站沒有完全符合的項目"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:33
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:40
 msgid "No expiry"
 msgstr "永不到期"
 
@@ -13882,6 +13970,10 @@ msgstr ""
 #: packages/admin/src/components/InviteAcceptPage.tsx:224
 msgid "No invite token provided"
 msgstr "未提供邀請權杖"
+
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:232
+msgid "No IT dashboard tokens yet."
+msgstr ""
 
 #: packages/admin/src/components/BlockListField.tsx:885
 #: packages/admin/src/components/JsonShapeField.tsx:644
@@ -14090,7 +14182,7 @@ msgstr "找不到符合「{debouncedQuery}」的外掛。"
 msgid "No public URL available"
 msgstr "沒有可用的公開網址"
 
-#: packages/admin/src/components/Dashboard.tsx:1315
+#: packages/admin/src/components/Dashboard.tsx:1316
 msgid "No recent activity"
 msgstr "沒有近期活動"
 
@@ -14396,7 +14488,7 @@ msgstr ""
 msgid "Nothing has come in since {since}."
 msgstr ""
 
-#: packages/admin/src/components/Dashboard.tsx:1253
+#: packages/admin/src/components/Dashboard.tsx:1254
 msgid "Nothing is due to publish in the next two months"
 msgstr ""
 
@@ -14919,8 +15011,8 @@ msgstr ""
 msgid "Overrides the page title in search engine results"
 msgstr "取代搜尋引擎結果中的頁面標題"
 
-#: packages/admin/src/components/Dashboard.tsx:1042
-#: packages/admin/src/components/Dashboard.tsx:1045
+#: packages/admin/src/components/Dashboard.tsx:1043
+#: packages/admin/src/components/Dashboard.tsx:1046
 msgid "Overview"
 msgstr ""
 
@@ -15389,7 +15481,7 @@ msgid "Plugin MCP access updated"
 msgstr "外掛 MCP 存取權已更新"
 
 #: packages/admin/src/components/DeviceAuthorizePage.tsx:497
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:97
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:109
 msgid "Plugin MCP Tools"
 msgstr "外掛 MCP 工具"
 
@@ -15453,8 +15545,8 @@ msgid "Plugin store"
 msgstr ""
 
 #. placeholder {0}: plugin.name
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:533
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:536
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:658
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:661
 msgid "Plugin tools: {0}"
 msgstr "外掛工具: {0}"
 
@@ -15786,7 +15878,7 @@ msgstr "發佈、取消發佈、排程及取消排程內容"
 #: packages/admin/src/components/ContentList.tsx:1087
 #: packages/admin/src/components/ContentStatusBadge.tsx:59
 #: packages/admin/src/components/ContentTypeEditor.tsx:666
-#: packages/admin/src/components/Dashboard.tsx:1171
+#: packages/admin/src/components/Dashboard.tsx:1172
 #: packages/admin/src/components/dashboard/CompanyInsights.tsx:54
 #: packages/admin/src/components/dashboard/ContentInsights.tsx:168
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:36
@@ -15925,15 +16017,23 @@ msgstr ""
 msgid "Read and change email your site sends"
 msgstr "讀取及變更網站傳送的電子郵件"
 
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:165
+msgid "Read and export the audit history of every site."
+msgstr ""
+
 #: packages/admin/src/lib/api/marketplace.ts:425
 msgid "Read and restore trashed content"
 msgstr "讀取及還原回收桶中的內容"
+
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:160
+msgid "Read and retry webhook deliveries and change endpoints."
+msgstr ""
 
 #: packages/admin/src/lib/api/marketplace.ts:428
 msgid "Read collection and field definitions"
 msgstr "讀取集合及欄位定義"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:68
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:80
 msgid "Read collection schemas"
 msgstr "讀取內容集合結構描述"
 
@@ -15941,7 +16041,7 @@ msgstr "讀取內容集合結構描述"
 msgid "Read comment bodies, author email addresses, pseudonymous IP hashes, user agents, and moderation metadata"
 msgstr "讀取留言本文、作者電子郵件地址、假名化的 IP 雜湊值、使用者代理程式及審核中繼資料"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:48
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:60
 msgid "Read content entries"
 msgstr "讀取內容項目"
 
@@ -15949,7 +16049,7 @@ msgstr "讀取內容項目"
 msgid "Read media file contents"
 msgstr "讀取媒體檔案內容"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:58
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:70
 msgid "Read media files"
 msgstr "讀取媒體檔案"
 
@@ -15969,9 +16069,17 @@ msgstr "讀取保留的內容修訂歷程記錄"
 msgid "Read selected unsaved editor content after you explicitly invoke the plugin"
 msgstr "明確呼叫外掛後，讀取所選且尚未儲存的編輯器內容"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:88
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:100
 msgid "Read site settings"
 msgstr "讀取網站設定"
+
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:130
+msgid "Read sites, organizations, people, teams, roles, plugins and health. Deployment Admins only."
+msgstr ""
+
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:129
+msgid "Read sites, people and teams"
+msgstr ""
 
 #: packages/admin/src/lib/api/marketplace.ts:441
 #: packages/admin/src/lib/api/marketplace.ts:453
@@ -16036,8 +16144,8 @@ msgstr "正在重建搜尋及快取"
 msgid "Receipt digest"
 msgstr "移轉紀錄摘要值"
 
-#: packages/admin/src/components/Dashboard.tsx:1307
-#: packages/admin/src/components/Dashboard.tsx:1310
+#: packages/admin/src/components/Dashboard.tsx:1308
+#: packages/admin/src/components/Dashboard.tsx:1311
 msgid "Recent Activity"
 msgstr "近期活動"
 
@@ -16144,7 +16252,7 @@ msgstr "繼續前請先重新整理狀態。"
 msgid "Refresh the page or open Site health."
 msgstr ""
 
-#: packages/admin/src/components/Dashboard.tsx:859
+#: packages/admin/src/components/Dashboard.tsx:860
 msgid "Refresh the page or try again."
 msgstr "重新整理頁面或再試一次。"
 
@@ -17194,22 +17302,32 @@ msgstr "找不到內容修訂：{revisionId}"
 msgid "Revisions"
 msgstr "修訂版本"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:205
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:208
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:415
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:277
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:280
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:492
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:271
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:296
 msgid "Revoke token"
 msgstr "撤銷權杖"
 
 #. placeholder {0}: token.name
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:413
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:490
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:269
 msgid "Revoke token {0}"
 msgstr "撤銷認證權杖 {0}"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:435
+#. placeholder {0}: toRevoke.name
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:296
+msgid "Revoke token: {0}"
+msgstr ""
+
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:526
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:295
 msgid "Revoke?"
 msgstr "要撤銷嗎？"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:438
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:529
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:298
 msgid "Revoking..."
 msgstr "正在撤銷…"
 
@@ -17653,7 +17771,7 @@ msgstr "已排程"
 msgid "Scheduled changes"
 msgstr "已排程的變更"
 
-#: packages/admin/src/components/Dashboard.tsx:696
+#: packages/admin/src/components/Dashboard.tsx:697
 msgid "Scheduled content was not published"
 msgstr "排程內容未能發佈"
 
@@ -17675,7 +17793,7 @@ msgstr "已排程發佈"
 msgid "Scheduled publishing"
 msgstr ""
 
-#: packages/admin/src/components/Dashboard.tsx:779
+#: packages/admin/src/components/Dashboard.tsx:780
 msgid "Scheduled publishing needs attention"
 msgstr "排程發佈需要處理"
 
@@ -17705,16 +17823,17 @@ msgstr "結構描述變更"
 msgid "Schema preparation failed"
 msgstr "準備結構描述失敗"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:67
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:79
 msgid "Schema Read"
 msgstr "讀取結構描述"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:72
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:84
 msgid "Schema Write"
 msgstr "寫入結構描述"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:372
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:511
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:449
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:636
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:206
 msgid "Scopes"
 msgstr "權限範圍"
 
@@ -18306,6 +18425,10 @@ msgstr "選取"
 msgid "Selection actions"
 msgstr ""
 
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:630
+msgid "Selects the multi-site and audit scopes, for 30 days."
+msgstr ""
+
 #: packages/admin/src/components/Settings.tsx:130
 #: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:219
 #: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:241
@@ -18529,11 +18652,11 @@ msgstr "正在設定…"
 msgid "Settings"
 msgstr "設定"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:92
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:104
 msgid "Settings Manage"
 msgstr "管理設定"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:87
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:99
 msgid "Settings Read"
 msgstr "讀取設定"
 
@@ -18671,8 +18794,10 @@ msgstr ""
 msgid "Show thumbnails"
 msgstr "顯示縮圖"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:294
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:301
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:366
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:373
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:144
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:151
 msgid "Show token"
 msgstr "顯示權杖"
 
@@ -18789,6 +18914,10 @@ msgstr ""
 msgid "Sign out all other sessions"
 msgstr ""
 
+#: packages/admin/src/components/settings/ReauthenticateDialog.tsx:78
+msgid "Sign out and sign in again, then create the token within 5 minutes."
+msgstr ""
+
 #: packages/admin/src/components/multisite/PeoplePage.tsx:248
 #: packages/admin/src/components/multisite/PeoplePage.tsx:262
 msgid "Sign out everywhere"
@@ -18840,6 +18969,10 @@ msgstr ""
 msgid "Signing in failed. Please try again."
 msgstr "登入失敗。請再試一次。"
 
+#: packages/admin/src/components/settings/ReauthenticateDialog.tsx:72
+msgid "Signing in with a provider takes you back to the dashboard. Return to Settings, API tokens and create the token within 5 minutes."
+msgstr ""
+
 #: packages/admin/src/components/multisite/PeoplePage.tsx:263
 msgid "Signing out..."
 msgstr ""
@@ -18883,7 +19016,7 @@ msgstr ""
 msgid "Site didn't answer ({status})"
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:102
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:114
 msgid "Site Export"
 msgstr "網站匯出"
 
@@ -18911,11 +19044,11 @@ msgstr "已套用網站識別資訊 (標題、網站標語及標誌)"
 msgid "Site identity, logo, favicon, and reading preferences"
 msgstr "網站識別、標誌、網站圖示及閱讀偏好"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:112
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:124
 msgid "Site Import"
 msgstr "網站匯入"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:107
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:119
 msgid "Site Import Analysis"
 msgstr "網站匯入分析"
 
@@ -19385,7 +19518,7 @@ msgstr "狀態"
 msgid "Status code"
 msgstr "狀態碼"
 
-#: packages/admin/src/components/Dashboard.tsx:1382
+#: packages/admin/src/components/Dashboard.tsx:1383
 msgid "Status: {status}"
 msgstr "狀態: {status}"
 
@@ -19639,7 +19772,7 @@ msgstr ""
 msgid "Taxonomies"
 msgstr "分類法"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:77
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:89
 msgid "Taxonomies Manage"
 msgstr "管理分類法"
 
@@ -20947,7 +21080,7 @@ msgstr "這個網站無法匯入"
 msgid "This site has no content yet, so it can receive an import. Choose a .emdash package file. It is checked in your browser and uploaded in parts; nothing on this site changes until you review and confirm the import."
 msgstr "這個網站尚無內容，因此可以匯入。請選取 .emdash 套件檔案。瀏覽器會先檢查檔案，再分批上傳；在你檢查並確認匯入前，這個網站不會有任何變更。"
 
-#: packages/admin/src/components/Dashboard.tsx:825
+#: packages/admin/src/components/Dashboard.tsx:826
 msgid "This site has no content yet, so you can import a .emdash package exported from another EmDash site."
 msgstr "這個網站尚無內容，因此你可以匯入從其他 EmDash 網站匯出的 .emdash 套件。"
 
@@ -21150,12 +21283,15 @@ msgstr ""
 msgid "Token {0} · expires {expires}"
 msgstr "認證權杖 {0} · 於 {expires} 過期"
 
+#. placeholder {0}: created.info.name
 #. placeholder {0}: newToken.info.name
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:270
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:342
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:126
 msgid "Token created: {0}"
 msgstr "已建立權杖: {0}"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:502
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:616
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:200
 msgid "Token Name"
 msgstr "權杖名稱"
 
@@ -21170,6 +21306,10 @@ msgstr ""
 #: packages/admin/src/lib/api/users.ts:393
 msgid "Token verification failed"
 msgstr "權杖驗證失敗"
+
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:98
+msgid "Tokens for mgneb desktop to manage sites, people, teams, plugins and settings, and read the audit history. Only Deployment Admins can create them, and they expire within 90 days."
+msgstr ""
 
 #: packages/admin/src/components/editor/codeBlockLanguages.ts:55
 msgid "TOML"
@@ -21675,8 +21815,8 @@ msgid "Until {0}"
 msgstr "截至 {0}"
 
 #: packages/admin/src/components/BlockListField.tsx:401
-#: packages/admin/src/components/Dashboard.tsx:1267
-#: packages/admin/src/components/Dashboard.tsx:1324
+#: packages/admin/src/components/Dashboard.tsx:1268
+#: packages/admin/src/components/Dashboard.tsx:1325
 #: packages/admin/src/components/dashboard/OpsWidgets.tsx:205
 #: packages/admin/src/components/MediaUsedIn.tsx:320
 msgid "Untitled"
@@ -21731,7 +21871,7 @@ msgstr "已排程更新"
 msgid "Update settings for {0}"
 msgstr "更新 {0} 的設定"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:93
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:105
 msgid "Update site settings"
 msgstr "更新網站設定"
 
@@ -21833,7 +21973,7 @@ msgstr "上傳匯出檔案"
 msgid "Upload an image to get started"
 msgstr "上傳圖片即可開始使用"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:63
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:75
 msgid "Upload and delete media"
 msgstr "上傳及刪除媒體"
 
@@ -21871,7 +22011,7 @@ msgstr "在這裡上傳檔案，或從 [媒體詳細資料] 將媒體移至此�
 msgid "Upload images, videos, and documents to keep reusable assets in one place."
 msgstr "上傳圖片、影片及文件，將可重複使用的素材集中存放於一處。"
 
-#: packages/admin/src/components/Dashboard.tsx:980
+#: packages/admin/src/components/Dashboard.tsx:981
 msgid "Upload Media"
 msgstr "上傳媒體"
 
@@ -21898,7 +22038,7 @@ msgstr ""
 msgid "Upload rules saved"
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:108
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:120
 msgid "Upload site packages and check whether they can be imported. Admin includes this; choose it instead of Admin to give an agent narrower access."
 msgstr "上傳網站套件，並檢查是否可以匯入。管理員權限已包含此功能；若要限制代理程式的存取範圍，請選取此權限來取代管理員權限。"
 
@@ -22514,6 +22654,10 @@ msgstr ""
 
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:65
 msgid "Webhook failed (HTTP {httpStatus})"
+msgstr ""
+
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:159
+msgid "Webhooks"
 msgstr ""
 
 #: packages/admin/src/components/MarketplacePluginDetail.tsx:247

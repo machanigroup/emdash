@@ -15,14 +15,14 @@ import { handleListMySites } from "#api/handlers/multisite.js";
 import { siteMediaUrlResolver } from "#api/handlers/shared-media.js";
 import { multiSiteRequest } from "#api/multisite-route.js";
 
-export const GET: APIRoute = async ({ locals }) => {
-	const request = multiSiteRequest(locals);
-	if (request instanceof Response) return request;
+export const GET: APIRoute = async ({ locals, request }) => {
+	const scoped = multiSiteRequest(locals, "multisite:read", request);
+	if (scoped instanceof Response) return scoped;
 	const router = locals.emdashMultiSite?.router;
 	return unwrapResult(
 		await handleListMySites(
-			request.ctx,
-			request.actor,
+			scoped.ctx,
+			scoped.actor,
 			router
 				? async (siteId) => {
 						const site = await router.siteById(siteId);

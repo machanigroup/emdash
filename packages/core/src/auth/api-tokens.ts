@@ -18,13 +18,22 @@ export {
 	hashPrefixedToken,
 	hashPrefixedToken as hashApiToken,
 	VALID_SCOPES,
+	PERSONAL_TOKEN_SCOPES,
 	TRANSFER_SCOPES,
+	DEPLOYMENT_SCOPES,
+	DEPLOYMENT_TOKEN_MAX_DAYS,
+	isDeploymentScope,
+	type DeploymentScope,
 	validateScopes,
 	isValidScope,
+	isPersonalTokenScope,
 	hasScope,
 	computeS256Challenge,
 	type ApiTokenScope,
 } from "@emdash-cms/auth";
+
+/** What the request-level id of an OAuth access token starts with (`locals.tokenId`). */
+export const OAUTH_TOKEN_ID_PREFIX = "oauth:";
 
 /** OAuth access token TTL: 1 hour */
 export const ACCESS_TOKEN_TTL_SECONDS = 60 * 60;
