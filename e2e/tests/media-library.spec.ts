@@ -7,6 +7,7 @@
 
 import { writeFileSync, mkdirSync, existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import { crc32 } from "node:zlib";
 
 import type { Locator, Page } from "@playwright/test";
 
@@ -24,6 +25,21 @@ const CROP_TEST_PNG = Buffer.from(
 	"iVBORw0KGgoAAAANSUhEUgAAACgAAAAUCAYAAAD/Rn+7AAAACXBIWXMAAAPoAAAD6AG1e1JrAAAAOklEQVR4nO2WsQ0AAAjC+v/T9QkSlw6uxBCFIrgctnLOFWlBctBu0J7EYsaC2prEuthggXDLgNVvoj5sbjobLqOjWwAAAABJRU5ErkJggg==",
 	"base64",
 );
+
+/**
+ * The crop test image with a tEXt chunk naming the upload. The admin uploader deduplicates by
+ * content hash, so identical bytes uploaded by another spec on the same server (the per-use crop
+ * spec uses this same 40x20 PNG) would come back as that earlier item, under its filename.
+ */
+function uniqueCropTestPng(filename: string): Buffer {
+	const iend = CROP_TEST_PNG.length - 12;
+	const typeAndData = Buffer.concat([Buffer.from("tEXt"), Buffer.from(`Comment\0${filename}`)]);
+	const length = Buffer.alloc(4);
+	length.writeUInt32BE(typeAndData.length - 4);
+	const crc = Buffer.alloc(4);
+	crc.writeUInt32BE(crc32(typeAndData));
+	return Buffer.concat([CROP_TEST_PNG.subarray(0, iend), length, typeAndData, crc, CROP_TEST_PNG.subarray(iend)]);
+}
 
 function ensureTestAssets(): string {
 	if (!existsSync(TEST_ASSETS_DIR)) {
@@ -83,7 +99,7 @@ async function uploadCropTestImage(page: Page, filename: string) {
 	await dialog.getByLabel(BROWSE_FILES_LABEL).setInputFiles({
 		name: filename,
 		mimeType: "image/png",
-		buffer: CROP_TEST_PNG,
+		buffer: uniqueCropTestPng(filename),
 	});
 	await expect(dialog.getByText("Complete", { exact: true })).toBeVisible();
 	await dialog.getByRole("textbox", { name: ALT_TEXT_FOR_UPLOAD }).fill("E2E test image");

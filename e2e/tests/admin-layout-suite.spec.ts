@@ -111,18 +111,14 @@ const KNOWN_FAILURES: Record<
 	string,
 	{ checks: Check[]; only?: "phones" | "desktops"; why: string }
 > = {
-	"/": {
-		checks: ["clipping"],
-		only: "desktops",
-		why: "RTL desktop: Needs attention's metric values are cut off below",
-	},
 	"/media": {
 		checks: ["clipping"],
 		why: "the grid's alt-text and file-type badges are cut off below",
 	},
 	"/menus/$name": {
 		checks: ["clipping"],
-		why: "a long menu item label overflows its row instead of wrapping or truncating with a title",
+		only: "phones",
+		why: "phones: a long menu item label overflows its row instead of wrapping or truncating with a title",
 	},
 	"/settings/sidebars": {
 		checks: ["overlap"],
@@ -133,11 +129,6 @@ const KNOWN_FAILURES: Record<
 		checks: ["clipping"],
 		only: "phones",
 		why: "phones: a plugin's description is clamped without a title",
-	},
-	"/content-types": {
-		checks: ["tap targets"],
-		only: "phones",
-		why: "phones: collection name links are 19px tall",
 	},
 	"/content/$collection/new": {
 		checks: ["tap targets"],
@@ -163,7 +154,6 @@ const KNOWN_FAILURES: Record<
 	},
 	"/settings/backups": { checks: ["clipping"], only: "phones", why: TITLE_TRUNCATED },
 	"/settings/transfer": { checks: ["clipping"], only: "phones", why: TITLE_TRUNCATED },
-	"/settings/general": { checks: ["clipping"], only: "phones", why: TITLE_TRUNCATED },
 	"/settings/social": { checks: ["clipping"], only: "phones", why: TITLE_TRUNCATED },
 	"/organizations/health": { checks: ["clipping"], only: "phones", why: TITLE_TRUNCATED },
 	"/organizations/audit": { checks: ["clipping"], only: "phones", why: TITLE_TRUNCATED },
@@ -177,7 +167,6 @@ const KNOWN_FAILURES: Record<
 		only: "phones",
 		why: TITLE_TRUNCATED,
 	},
-	"/sections/$slug": { checks: ["clipping"], only: "phones", why: TITLE_TRUNCATED },
 };
 
 type Check = "window" | "sideways" | "overlap" | "clipping" | "alignment" | "tap targets";
