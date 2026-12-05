@@ -19,6 +19,15 @@ export {
 	fetchAuthMode,
 } from "./client.js";
 
+export {
+	CROP_PRESETS_QUERY_KEY,
+	fetchCropPresets,
+	saveCropPresets,
+	useCropPresets,
+	type CropPreset,
+	type CropPresetInput,
+} from "./crop-presets.js";
+
 // Content CRUD and revisions
 export {
 	type ContentSeo,

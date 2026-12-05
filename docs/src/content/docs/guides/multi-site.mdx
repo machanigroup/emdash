@@ -78,6 +78,46 @@ A team groups some of an organization's members, such as Marketing, Legal or Bra
 
 Every change is written to the audit log of the admin host. On a site, `GET /_emdash/api/teams` lists the teams of the site's organization with their members, for anyone who can read drafts there.
 
+## Group library
+
+The Group library holds media every company can use, such as group logos, leadership photos and
+group imagery, so it is uploaded once instead of once per site. It lives in its own storage, named in
+`multiSite.groupLibrary`, usually a bucket with a public URL:
+
+```js title="astro.config.mjs (excerpt)"
+multiSite: {
+	// ...
+	storages: {
+		group: { binding: "MEDIA_GROUP", publicUrl: "https://media.example.com" },
+	},
+	groupLibrary: { storage: "group" },
+},
+```
+
+**Organizations > Group library** manages it. Deployment Admins and the brand admins they name under
+**Brand admins** can add, edit, replace and delete its files; others see how to use it instead.
+
+- **Folders**: assets are group-wide or in a company's folder.
+- **Details**: alt text, caption, photographer, credit, licence and the date the licence ends, tags,
+  and the companies that may use the asset (none ticked means every company). **Edit selected**
+  changes several assets at once.
+- **Brand kit**: a company's folder has a brand kit with its colours and fonts, and the assets marked
+  as its light and dark logos, icon, and approved photography.
+- **Where it's used**: lists each site and entry that uses the asset, such as
+  "Used on Xarpie: 3 entries, Regalium: 1 entry", from each site's media usage index. An asset can't
+  be deleted while a site uses it.
+- **Replace file** keeps the asset's URL, so every use on every site shows the new file. The
+  confirmation names the sites that use it first.
+
+On a site, every media picker offers **Group library** next to the site's own library, with the assets
+the site's company may use. Search matches filenames, alt text, credit, licence and tags, and an asset
+whose licence has ended shows **Licence expired**. Content stores a pick as
+`{ provider: "group", id, src }` with the file's absolute URL, so the site renders it without another
+lookup.
+
+The Group library's API is under `/_emdash/api/multisite/group-media` on the admin host. Its tables
+are in the control-plane database (migration `007_group_library`).
+
 ## Work across sites
 
 The site switcher in the admin header lists every site you can reach. Switching reloads the admin on that site, with the role you hold there.

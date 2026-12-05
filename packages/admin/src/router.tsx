@@ -58,6 +58,7 @@ import { MenuEditor } from "./components/MenuEditor";
 import { MenuList } from "./components/MenuList";
 import { AuditHistoryPage } from "./components/multisite/AuditHistoryPage";
 import { ConnectedApplications } from "./components/multisite/ConnectedApplications";
+import { GroupLibraryPage } from "./components/multisite/GroupLibraryPage";
 import { OrganizationPage } from "./components/multisite/OrganizationPage";
 import { OrganizationsPage } from "./components/multisite/OrganizationsPage";
 import { PeoplePage } from "./components/multisite/PeoplePage";
@@ -82,6 +83,7 @@ import { Settings } from "./components/Settings";
 import { AllowedDomainsSettings } from "./components/settings/AllowedDomainsSettings";
 import { ApiTokenSettings } from "./components/settings/ApiTokenSettings";
 import { BackupSettings } from "./components/settings/BackupSettings";
+import { CropPresetSettings } from "./components/settings/CropPresetSettings";
 import { EmailSettings } from "./components/settings/EmailSettings";
 import { GeneralSettings } from "./components/settings/GeneralSettings";
 import { MediaUsageSettings } from "./components/settings/MediaUsageSettings";
@@ -3357,6 +3359,20 @@ const uploadSettingsRoute = createRoute({
 	},
 });
 
+const cropPresetSettingsRoute = createRoute({
+	getParentRoute: () => adminLayoutRoute,
+	path: "/settings/crop-shapes",
+	component: () => (
+		<RequireAdmin>
+			<CropPresetSettings />
+		</RequireAdmin>
+	),
+	staticData: {
+		pageTitle: msg`Crop shapes`,
+		breadcrumb: { parent: "/settings", label: msg`Crop shapes` },
+	},
+});
+
 const reviewSettingsRoute = createRoute({
 	getParentRoute: () => adminLayoutRoute,
 	path: "/settings/review",
@@ -3750,6 +3766,13 @@ const auditHistoryRoute = createRoute({
 		</RequireDeploymentAdmin>
 	),
 	staticData: { pageTitle: msg`Audit history`, breadcrumb: { parent: "/organizations" } },
+});
+
+const groupLibraryRoute = createRoute({
+	getParentRoute: () => adminLayoutRoute,
+	path: "/organizations/group-library",
+	component: GroupLibraryPage,
+	staticData: { pageTitle: msg`Group library`, breadcrumb: { parent: "/organizations" } },
 });
 
 const deploymentPluginStoreRoute = createRoute({
@@ -4322,6 +4345,7 @@ const adminRoutes = adminLayoutRoute.addChildren([
 	pluginRoute,
 	redirectsRoute,
 	organizationsRoute,
+	groupLibraryRoute,
 	siteHealthRoute,
 	auditHistoryRoute,
 	deploymentPluginStoreRoute,
@@ -4337,6 +4361,7 @@ const adminRoutes = adminLayoutRoute.addChildren([
 	settingsRoute,
 	mediaUsageSettingsRoute,
 	uploadSettingsRoute,
+	cropPresetSettingsRoute,
 	reviewSettingsRoute,
 	generalSettingsRoute,
 	socialSettingsRoute,

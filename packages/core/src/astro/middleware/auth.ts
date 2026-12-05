@@ -145,6 +145,7 @@ const PUBLIC_API_PREFIXES = [
 	"/_emdash/api/oauth/register",
 	"/_emdash/api/comments/",
 	"/_emdash/api/media/file/",
+	"/_emdash/api/multisite/group-media/file/",
 	"/_emdash/.well-known/",
 ];
 

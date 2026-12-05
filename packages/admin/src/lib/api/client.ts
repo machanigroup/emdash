@@ -295,7 +295,7 @@ export interface AdminManifest {
 	 * Present on the shared admin of a multi-site deployment. `siteId` is the
 	 * site the admin is managing, or null when it shows the control plane.
 	 */
-	multiSite?: { siteId: string | null; orgId: string | null };
+	multiSite?: { siteId: string | null; orgId: string | null; groupLibrary?: boolean };
 	/** Whether the site is in staging (hidden from search engines). */
 	staging?: boolean;
 	/** The entry the Landing page item opens, when the site has chosen one. */

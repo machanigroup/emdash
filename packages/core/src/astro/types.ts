@@ -192,7 +192,12 @@ export interface EmDashManifest {
 	 * site the admin is managing and `orgId` its organization, both null when
 	 * it shows the control plane.
 	 */
-	multiSite?: { siteId: string | null; orgId: string | null };
+	multiSite?: {
+		siteId: string | null;
+		orgId: string | null;
+		/** Whether the deployment has a Group library every site can pick from. */
+		groupLibrary?: boolean;
+	};
 	/** Whether the site is in staging (hidden from search engines). */
 	staging?: boolean;
 	/** The entry the admin's Landing page item opens, when the site has chosen one. */

@@ -14,12 +14,12 @@ import {
 } from "@cloudflare/kumo";
 import { plural } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
-import { ClockCounterClockwise, Heartbeat, Plus } from "@phosphor-icons/react";
+import { ClockCounterClockwise, Heartbeat, ImagesSquare, Plus } from "@phosphor-icons/react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link, useNavigate } from "@tanstack/react-router";
 import * as React from "react";
 
-import { createOrganization, fetchOrganizations } from "../../lib/api";
+import { createOrganization, fetchManifest, fetchOrganizations } from "../../lib/api";
 import { DialogError, getMutationError } from "../DialogError.js";
 import { RouterLinkButton } from "../RouterLinkButton.js";
 import { SettingRow, SettingsFrame, SettingsSection } from "../settings/SettingsLayout.js";
@@ -28,6 +28,8 @@ import { slugFromName } from "./slug.js";
 
 export function OrganizationsPage() {
 	const { t } = useLingui();
+	const { data: manifest } = useQuery({ queryKey: ["manifest"], queryFn: fetchManifest });
+	const groupLibrary = manifest?.multiSite?.groupLibrary === true;
 	const { getRoleLabel } = useRolesConfig();
 	const queryClient = useQueryClient();
 	const navigate = useNavigate();
@@ -99,8 +101,17 @@ export function OrganizationsPage() {
 			title={title}
 			description={description}
 			actions={
-				data.canCreate || data.canMonitor ? (
+				data.canCreate || data.canMonitor || groupLibrary ? (
 					<div className="flex flex-wrap gap-2">
+						{groupLibrary && (
+							<RouterLinkButton
+								to="/organizations/group-library"
+								variant="secondary"
+								icon={<ImagesSquare />}
+							>
+								{t`Group library`}
+							</RouterLinkButton>
+						)}
 						{data.canMonitor && (
 							<>
 								<RouterLinkButton
