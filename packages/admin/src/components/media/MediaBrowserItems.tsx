@@ -68,8 +68,8 @@ export function MediaBrowserItem({
 	const missingAltId = React.useId();
 	const missingAltBadge =
 		notice || missingAlt ? (
-			<Badge variant="warning" className="h-5 shrink-0 rounded-md px-2 py-0">
-				<span id={missingAltId} className="text-[11px] leading-none">
+			<Badge variant="warning" className="min-h-5 shrink-0 rounded-md px-2 py-0">
+				<span id={missingAltId} className="text-[11px] leading-4">
 					{notice ?? t`No alt text`}
 				</span>
 			</Badge>
@@ -137,8 +137,8 @@ export function MediaBrowserItem({
 						<Check className="size-4" weight="bold" aria-hidden="true" />
 					</span>
 				) : (
-					<Badge variant="secondary" className="hidden h-5 min-w-11 justify-center sm:flex">
-						<span className="text-[11px] leading-none text-kumo-default/75">
+					<Badge variant="secondary" className="hidden min-h-5 min-w-11 justify-center sm:flex">
+						<span className="text-[11px] leading-4 text-kumo-default/75">
 							{formatFileFormat(item.mimeType)}
 						</span>
 					</Badge>
@@ -178,8 +178,8 @@ export function MediaBrowserItem({
 				>
 					{item.filename}
 				</span>
-				<Badge variant="secondary" className="h-5 min-w-11 justify-center rounded-md px-2 py-0">
-					<span className="text-[11px] leading-none text-kumo-default/75">
+				<Badge variant="secondary" className="min-h-5 min-w-11 justify-center rounded-md px-2 py-0">
+					<span className="text-[11px] leading-4 text-kumo-default/75">
 						{formatFileFormat(item.mimeType)}
 					</span>
 				</Badge>

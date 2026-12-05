@@ -103,82 +103,17 @@ const VARIANTS: Variant[] = FULL
 /**
  * Screens that fail today, by router path and check, so the suite is green on main while still
  * failing the moment any other route regresses. Each entry runs as an expected failure: when it
- * is fixed, the test reports it and the entry has to go.
+ * is fixed, the test reports it and the entry has to go. Each names the issue that tracks it.
  */
-const TITLE_TRUNCATED =
-	"phones: the header's page title is truncated without a title attribute (AdminBreadcrumbs)";
-
 const KNOWN_FAILURES: Record<
 	string,
 	{ checks: Check[]; only?: "phones" | "desktops"; why: string }
 > = {
-	"/": {
-		checks: ["clipping"],
-		only: "desktops",
-		why: "RTL desktop: Needs attention's metric values are cut off below",
-	},
-	"/media": {
-		checks: ["clipping"],
-		why: "the grid's alt-text and file-type badges are cut off below",
-	},
-	"/menus/$name": {
-		checks: ["clipping"],
-		why: "a long menu item label overflows its row instead of wrapping or truncating with a title",
-	},
-	"/settings/sidebars": {
-		checks: ["overlap"],
-		only: "phones",
-		why: "phones: each item's reorder handle overlaps its show switch",
-	},
-	"/plugins-manager": {
-		checks: ["clipping"],
-		only: "phones",
-		why: "phones: a plugin's description is clamped without a title",
-	},
-	"/content-types": {
-		checks: ["tap targets"],
-		only: "phones",
-		why: "phones: collection name links are 19px tall",
-	},
-	"/content/$collection/new": {
-		checks: ["tap targets"],
-		only: "phones",
-		why: "phones: the editor bar's back link is 32px wide",
-	},
 	"/content/$collection/$id": {
-		checks: ["overlap", "alignment", "tap targets"],
+		checks: ["alignment"],
 		only: "phones",
-		why: "phones: comment buttons overlap the title and toolbar, the save status row has uneven gaps, and editor bar buttons are under 40px wide",
+		why: "phones: the editor bar's action grid has uneven gaps around the save button (TRACKING_ISSUE)",
 	},
-	"/settings/media-usage": { checks: ["clipping"], only: "phones", why: TITLE_TRUNCATED },
-	"/settings/uploads": { checks: ["clipping"], only: "phones", why: TITLE_TRUNCATED },
-	"/settings/crop-shapes": { checks: ["clipping"], only: "phones", why: TITLE_TRUNCATED },
-	"/settings/review": { checks: ["clipping"], only: "phones", why: TITLE_TRUNCATED },
-	"/settings/security": { checks: ["clipping"], only: "phones", why: TITLE_TRUNCATED },
-	"/settings/allowed-domains": { checks: ["clipping"], only: "phones", why: TITLE_TRUNCATED },
-	"/settings/api-tokens": { checks: ["clipping"], only: "phones", why: TITLE_TRUNCATED },
-	"/settings/connected-applications": {
-		checks: ["clipping"],
-		only: "phones",
-		why: TITLE_TRUNCATED,
-	},
-	"/settings/backups": { checks: ["clipping"], only: "phones", why: TITLE_TRUNCATED },
-	"/settings/transfer": { checks: ["clipping"], only: "phones", why: TITLE_TRUNCATED },
-	"/settings/general": { checks: ["clipping"], only: "phones", why: TITLE_TRUNCATED },
-	"/settings/social": { checks: ["clipping"], only: "phones", why: TITLE_TRUNCATED },
-	"/organizations/health": { checks: ["clipping"], only: "phones", why: TITLE_TRUNCATED },
-	"/organizations/audit": { checks: ["clipping"], only: "phones", why: TITLE_TRUNCATED },
-	"/organizations/group-library": { checks: ["clipping"], only: "phones", why: TITLE_TRUNCATED },
-	"/organizations/plugin-store": { checks: ["clipping"], only: "phones", why: TITLE_TRUNCATED },
-	"/content-types/new": { checks: ["clipping"], only: "phones", why: TITLE_TRUNCATED },
-	"/content-types/relations": { checks: ["clipping"], only: "phones", why: TITLE_TRUNCATED },
-	"/content-types/$slug": { checks: ["clipping"], only: "phones", why: TITLE_TRUNCATED },
-	"/plugins-manager/$pluginId/settings": {
-		checks: ["clipping"],
-		only: "phones",
-		why: TITLE_TRUNCATED,
-	},
-	"/sections/$slug": { checks: ["clipping"], only: "phones", why: TITLE_TRUNCATED },
 };
 
 type Check = "window" | "sideways" | "overlap" | "clipping" | "alignment" | "tap targets";
