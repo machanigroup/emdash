@@ -47,6 +47,11 @@ export type AuditAction =
 	| "plugin_store_repo_remove"
 	| "plugin_store_token_set"
 	| "plugin_store_token_remove"
+	| "team_create"
+	| "team_update"
+	| "team_delete"
+	| "team_member_add"
+	| "team_member_remove"
 	| "security_alert";
 
 export type AuditStatus = "success" | "failure" | "denied";

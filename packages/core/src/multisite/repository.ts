@@ -5,6 +5,7 @@ import { ulid } from "ulidx";
 import { MultiSiteError } from "./errors.js";
 import { requireHostname } from "./hosts.js";
 import { parseSiteLocales } from "./locales.js";
+import { removeFromOrgTeams } from "./teams.js";
 import type { ControlPlaneDatabase, Organization, Site } from "./types.js";
 
 /** How long an organization invitation can be accepted. */
@@ -103,7 +104,7 @@ export async function setOrgMember(
 		.execute();
 }
 
-/** Removes a member and the member's role overrides on the organization's sites. */
+/** Removes a member, the member's role overrides on the organization's sites, and their places in its teams. */
 export async function removeOrgMember(
 	db: Kysely<ControlPlaneDatabase>,
 	orgId: string,
@@ -119,6 +120,7 @@ export async function removeOrgMember(
 				trx.selectFrom("_emdash_sites").select("id").where("org_id", "=", orgId),
 			)
 			.execute();
+		await removeFromOrgTeams(trx, orgId, userId);
 		await trx
 			.deleteFrom("_emdash_org_members")
 			.where("org_id", "=", orgId)
@@ -236,6 +238,8 @@ export async function listSitesForUser(
  * membership the next time an account with that email signs in on the admin
  * host, so people can be invited before they have an account. It expires
  * after {@link ORG_INVITE_TTL_MS}; inviting the same address again renews it.
+ * `teamIds`, teams of the organization, replaces the teams the person joins
+ * on accepting; left out, a renewed invitation keeps its teams.
  */
 export async function inviteToOrg(
 	db: Kysely<ControlPlaneDatabase>,
@@ -244,6 +248,7 @@ export async function inviteToOrg(
 		email: string;
 		role: number;
 		invitedBy: string | null;
+		teamIds?: readonly string[];
 		now?: number;
 	},
 ): Promise<{ expiresAt: string }> {
@@ -252,25 +257,41 @@ export async function inviteToOrg(
 	const now = input.now ?? Date.now();
 	const createdAt = new Date(now).toISOString();
 	const expiresAt = new Date(now + ORG_INVITE_TTL_MS).toISOString();
-	await db
-		.insertInto("_emdash_org_invites")
-		.values({
-			org_id: input.orgId,
-			email,
-			role,
-			invited_by: input.invitedBy,
-			created_at: createdAt,
-			expires_at: expiresAt,
-		})
-		.onConflict((oc) =>
-			oc.columns(["org_id", "email"]).doUpdateSet({
+	const teamIds = input.teamIds;
+	await db.transaction().execute(async (trx) => {
+		await trx
+			.insertInto("_emdash_org_invites")
+			.values({
+				org_id: input.orgId,
+				email,
 				role,
 				invited_by: input.invitedBy,
 				created_at: createdAt,
 				expires_at: expiresAt,
-			}),
-		)
-		.execute();
+			})
+			.onConflict((oc) =>
+				oc.columns(["org_id", "email"]).doUpdateSet({
+					role,
+					invited_by: input.invitedBy,
+					created_at: createdAt,
+					expires_at: expiresAt,
+				}),
+			)
+			.execute();
+		if (!teamIds) return;
+		await trx
+			.deleteFrom("_emdash_org_invite_teams")
+			.where("org_id", "=", input.orgId)
+			.where("email", "=", email)
+			.execute();
+		if (teamIds.length === 0) return;
+		await trx
+			.insertInto("_emdash_org_invite_teams")
+			.values(
+				Array.from(new Set(teamIds), (teamId) => ({ org_id: input.orgId, email, team_id: teamId })),
+			)
+			.execute();
+	});
 	return { expiresAt };
 }
 
@@ -295,12 +316,20 @@ export async function cancelOrgInvite(
 	orgId: string,
 	email: string,
 ): Promise<boolean> {
-	const result = await db
-		.deleteFrom("_emdash_org_invites")
-		.where("org_id", "=", orgId)
-		.where("email", "=", email.trim().toLowerCase())
-		.executeTakeFirst();
-	return result.numDeletedRows > 0n;
+	const normalized = email.trim().toLowerCase();
+	return db.transaction().execute(async (trx) => {
+		await trx
+			.deleteFrom("_emdash_org_invite_teams")
+			.where("org_id", "=", orgId)
+			.where("email", "=", normalized)
+			.execute();
+		const result = await trx
+			.deleteFrom("_emdash_org_invites")
+			.where("org_id", "=", orgId)
+			.where("email", "=", normalized)
+			.executeTakeFirst();
+		return result.numDeletedRows > 0n;
+	});
 }
 
 /** Whether `email` has an unexpired invitation to any organization that hasn't been accepted yet. */
@@ -322,12 +351,15 @@ export interface AcceptedOrgInvite {
 	orgId: string;
 	role: RoleLevel;
 	invitedBy: string | null;
+	/** Teams of the organization the person joined with the invitation. */
+	teamIds: string[];
 }
 
 /**
  * Turns unexpired invitations for `email` into memberships for `userId`, and
  * deletes every invitation for `email`, expired ones included. Returns the
- * number of organizations joined. Existing memberships keep their role.
+ * number of organizations joined. Existing memberships keep their role. The
+ * person also joins the teams each invitation names that still exist.
  * `onAccepted` runs after the memberships are written.
  */
 export async function acceptOrgInvites(
@@ -344,6 +376,19 @@ export async function acceptOrgInvites(
 		.where(unexpired(options.now ?? Date.now()))
 		.execute();
 	if (invites.length === 0) return 0;
+	const inviteTeams = await db
+		.selectFrom("_emdash_org_invite_teams as it")
+		.innerJoin("_emdash_teams as t", (join) =>
+			join.onRef("t.id", "=", "it.team_id").onRef("t.org_id", "=", "it.org_id"),
+		)
+		.select(["it.org_id", "it.team_id"])
+		.where("it.email", "=", normalized)
+		.where(
+			"it.org_id",
+			"in",
+			invites.map((invite) => invite.org_id),
+		)
+		.execute();
 	await db.transaction().execute(async (trx) => {
 		for (const invite of invites) {
 			// oxlint-disable-next-line no-await-in-loop -- a handful of invitations, inside one transaction
@@ -353,6 +398,14 @@ export async function acceptOrgInvites(
 				.onConflict((oc) => oc.columns(["org_id", "user_id"]).doNothing())
 				.execute();
 		}
+		if (inviteTeams.length > 0) {
+			await trx
+				.insertInto("_emdash_team_members")
+				.values(inviteTeams.map((row) => ({ team_id: row.team_id, user_id: userId })))
+				.onConflict((oc) => oc.columns(["team_id", "user_id"]).doNothing())
+				.execute();
+		}
+		await trx.deleteFrom("_emdash_org_invite_teams").where("email", "=", normalized).execute();
 		await trx.deleteFrom("_emdash_org_invites").where("email", "=", normalized).execute();
 	});
 	await options.onAccepted?.(
@@ -360,6 +413,7 @@ export async function acceptOrgInvites(
 			orgId: invite.org_id,
 			role: toRoleLevel(invite.role),
 			invitedBy: invite.invited_by,
+			teamIds: inviteTeams.filter((row) => row.org_id === invite.org_id).map((row) => row.team_id),
 		})),
 	);
 	return invites.length;
@@ -632,6 +686,8 @@ export interface OrgInvite {
 	expiresAt: string;
 	expired: boolean;
 	invitedBy: string | null;
+	/** Teams the person joins on accepting. */
+	teamIds: string[];
 }
 
 /** An organization's invitations that haven't been accepted, including expired ones. */
@@ -640,12 +696,19 @@ export async function listOrgInvites(
 	orgId: string,
 	now = Date.now(),
 ): Promise<OrgInvite[]> {
-	const rows = await db
-		.selectFrom("_emdash_org_invites")
-		.select(["email", "role", "created_at", "expires_at", "invited_by"])
-		.where("org_id", "=", orgId)
-		.orderBy("created_at")
-		.execute();
+	const [rows, teams] = await Promise.all([
+		db
+			.selectFrom("_emdash_org_invites")
+			.select(["email", "role", "created_at", "expires_at", "invited_by"])
+			.where("org_id", "=", orgId)
+			.orderBy("created_at")
+			.execute(),
+		db
+			.selectFrom("_emdash_org_invite_teams")
+			.select(["email", "team_id"])
+			.where("org_id", "=", orgId)
+			.execute(),
+	]);
 	return rows.map((row) => {
 		const expiresAt =
 			row.expires_at ?? new Date(Date.parse(row.created_at) + ORG_INVITE_TTL_MS).toISOString();
@@ -656,6 +719,7 @@ export async function listOrgInvites(
 			expiresAt,
 			expired: Date.parse(expiresAt) <= now,
 			invitedBy: row.invited_by,
+			teamIds: teams.filter((team) => team.email === row.email).map((team) => team.team_id),
 		};
 	});
 }

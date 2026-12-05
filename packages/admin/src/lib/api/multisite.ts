@@ -67,6 +67,18 @@ export interface OrganizationInvite {
 	/** Absent from older servers, whose invitations don't expire. */
 	expiresAt?: string;
 	expired?: boolean;
+	/** Teams the person joins on accepting. Absent from older servers. */
+	teamIds?: string[];
+}
+
+/** A group of an organization's members, such as Marketing or Legal. */
+export interface OrganizationTeam {
+	id: string;
+	orgId: string;
+	slug: string;
+	name: string;
+	/** Members of the team, in the order they joined it. */
+	memberIds: string[];
 }
 
 export interface OrganizationDetail {
@@ -81,6 +93,8 @@ export interface OrganizationDetail {
 	sites: OrganizationSite[];
 	members: OrganizationMember[];
 	invites: OrganizationInvite[];
+	/** The organization's teams, ordered by name. Absent from older servers. */
+	teams?: OrganizationTeam[];
 	/** Whether adding members sends them an invitation email. Absent from older servers. */
 	inviteEmail?: boolean;
 }
@@ -231,15 +245,64 @@ export async function uploadSiteLogo(siteId: string, file: File): Promise<SiteLo
 	return data.logo;
 }
 
+/** Adds a member, or invites the email; `teamIds` puts them in those teams, now or when they accept. */
 export async function addMember(
 	orgId: string,
-	input: { email: string; role: number },
+	input: { email: string; role: number; teamIds?: string[] },
 ): Promise<AddMemberResult> {
 	const response = await apiFetch(
 		`${BASE}/orgs/${encodeURIComponent(orgId)}/members`,
 		json("POST", input),
 	);
 	return parseApiResponse(response, i18n._(msg`Failed to add member`));
+}
+
+function teamPath(orgId: string, teamId?: string): string {
+	const base = `${BASE}/orgs/${encodeURIComponent(orgId)}/teams`;
+	return teamId ? `${base}/${encodeURIComponent(teamId)}` : base;
+}
+
+export async function createTeam(
+	orgId: string,
+	input: { name: string; slug: string },
+): Promise<OrganizationTeam> {
+	const response = await apiFetch(teamPath(orgId), json("POST", input));
+	return parseApiResponse(response, i18n._(msg`Failed to create the team`));
+}
+
+/** Renames a team or changes its slug. */
+export async function updateTeam(
+	orgId: string,
+	teamId: string,
+	input: { name?: string; slug?: string },
+): Promise<OrganizationTeam> {
+	const response = await apiFetch(teamPath(orgId, teamId), json("PATCH", input));
+	return parseApiResponse(response, i18n._(msg`Failed to save the team`));
+}
+
+export async function deleteTeam(orgId: string, teamId: string): Promise<void> {
+	const response = await apiFetch(teamPath(orgId, teamId), json("DELETE"));
+	await parseApiResponse(response, i18n._(msg`Failed to delete the team`));
+}
+
+export async function addTeamMember(orgId: string, teamId: string, userId: string): Promise<void> {
+	const response = await apiFetch(
+		`${teamPath(orgId, teamId)}/members/${encodeURIComponent(userId)}`,
+		json("PUT"),
+	);
+	await parseApiResponse(response, i18n._(msg`Failed to add the team member`));
+}
+
+export async function removeTeamMember(
+	orgId: string,
+	teamId: string,
+	userId: string,
+): Promise<void> {
+	const response = await apiFetch(
+		`${teamPath(orgId, teamId)}/members/${encodeURIComponent(userId)}`,
+		json("DELETE"),
+	);
+	await parseApiResponse(response, i18n._(msg`Failed to remove the team member`));
 }
 
 export async function updateMemberRole(orgId: string, userId: string, role: number): Promise<void> {

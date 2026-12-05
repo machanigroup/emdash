@@ -25,6 +25,11 @@ const api = vi.hoisted(() => ({
 	renameOrganization: vi.fn(),
 	switchToSite: vi.fn(),
 	createSiteSignInLink: vi.fn(),
+	createTeam: vi.fn(),
+	updateTeam: vi.fn(),
+	deleteTeam: vi.fn(),
+	addTeamMember: vi.fn(),
+	removeTeamMember: vi.fn(),
 }));
 
 const siteApi = vi.hoisted(() => ({
@@ -534,5 +539,132 @@ describe("OrganizationPage", () => {
 			);
 			await expect.element(screen.getByText(/media has no public address yet/)).toBeVisible();
 		});
+	});
+});
+
+describe("OrganizationPage teams", () => {
+	const brand = {
+		id: "team-brand",
+		orgId: "org-1",
+		slug: "brand",
+		name: "Brand",
+		memberIds: ["u-ravi"],
+	};
+
+	beforeEach(() => {
+		api.fetchOrganization.mockResolvedValue(org({ teams: [brand] }));
+		api.createTeam.mockResolvedValue({ ...brand, id: "team-legal", slug: "legal", name: "Legal" });
+		api.updateTeam.mockResolvedValue(brand);
+		api.deleteTeam.mockResolvedValue(undefined);
+		api.addTeamMember.mockResolvedValue(undefined);
+		api.removeTeamMember.mockResolvedValue(undefined);
+	});
+
+	it("lists each team with its handle and members", async () => {
+		const screen = await renderPage();
+		await expect.element(screen.getByRole("heading", { name: "Teams" })).toBeInTheDocument();
+		await expect.element(screen.getByText("@brand")).toBeInTheDocument();
+		await expect.element(screen.getByText("1 member")).toBeInTheDocument();
+	});
+
+	it("creates a team with a slug taken from its name", async () => {
+		const screen = await renderPage();
+		await screen.getByRole("button", { name: "Create team" }).click();
+		await userEvent.fill(screen.getByRole("dialog").getByLabelText("Name"), "Legal and Compliance");
+		await screen.getByRole("dialog").getByRole("button", { name: "Create team" }).click();
+		await vi.waitFor(() =>
+			expect(api.createTeam).toHaveBeenCalledWith("org-1", {
+				name: "Legal and Compliance",
+				slug: "legal-and-compliance",
+			}),
+		);
+	});
+
+	it("sends only what changed when a team is renamed", async () => {
+		const screen = await renderPage();
+		await screen.getByRole("button", { name: "Edit Brand", exact: true }).click();
+		await userEvent.fill(screen.getByRole("dialog").getByLabelText("Name"), "Brand and design");
+		await screen.getByRole("dialog").getByRole("button", { name: "Save" }).click();
+		await vi.waitFor(() =>
+			expect(api.updateTeam).toHaveBeenCalledWith("org-1", "team-brand", {
+				name: "Brand and design",
+			}),
+		);
+	});
+
+	it("adds an organization member to a team and takes another out", async () => {
+		const screen = await renderPage();
+		await screen.getByRole("button", { name: "Members", exact: true }).click();
+		const dialog = screen.getByRole("dialog");
+		await expect.element(dialog.getByRole("list", { name: "Team members" })).toBeInTheDocument();
+		await dialog.getByRole("button", { name: "Remove Ravi from the team" }).click();
+		await vi.waitFor(() =>
+			expect(api.removeTeamMember).toHaveBeenCalledWith("org-1", "team-brand", "u-ravi"),
+		);
+
+		await dialog.getByLabelText("Add a member").click();
+		await screen.getByRole("option", { name: "Priya" }).click();
+		await dialog.getByRole("button", { name: "Add to team" }).click();
+		await vi.waitFor(() =>
+			expect(api.addTeamMember).toHaveBeenCalledWith("org-1", "team-brand", "u-priya"),
+		);
+	});
+
+	it("deletes a team after confirming", async () => {
+		const screen = await renderPage();
+		await screen.getByRole("button", { name: "Delete Brand" }).click();
+		await expect.element(screen.getByRole("heading", { name: "Delete team?" })).toBeInTheDocument();
+		await screen.getByRole("button", { name: "Delete", exact: true }).click();
+		await vi.waitFor(() => expect(api.deleteTeam).toHaveBeenCalledWith("org-1", "team-brand"));
+	});
+
+	it("invites people straight into the teams chosen in Add member", async () => {
+		const screen = await renderPage();
+		await screen.getByRole("button", { name: "Add member" }).click();
+		const dialog = screen.getByRole("dialog");
+		await userEvent.fill(dialog.getByLabelText("Email addresses"), "sam@example.com");
+		await dialog.getByRole("checkbox", { name: "Brand" }).click();
+		await dialog.getByRole("button", { name: "Add 1 member" }).click();
+		await vi.waitFor(() =>
+			expect(api.addMember).toHaveBeenCalledWith("org-1", {
+				email: "sam@example.com",
+				role: 30,
+				teamIds: ["team-brand"],
+			}),
+		);
+	});
+
+	it("names the teams a pending invitation joins", async () => {
+		api.fetchOrganization.mockResolvedValue(
+			org({
+				teams: [brand],
+				invites: [
+					{
+						email: "new@example.com",
+						role: 30,
+						createdAt: "2026-11-24T00:00:00.000Z",
+						teamIds: ["team-brand"],
+					},
+				],
+			}),
+		);
+		const screen = await renderPage();
+		await expect.element(screen.getByText("Joins Brand")).toBeInTheDocument();
+	});
+
+	it("shows teams without controls to members who can't manage the organization", async () => {
+		api.fetchOrganization.mockResolvedValue(
+			org({
+				canManageMembers: false,
+				canManageSites: false,
+				viewerRole: 40,
+				invites: [],
+				teams: [brand],
+			}),
+		);
+		const screen = await renderPage();
+		await expect.element(screen.getByText("@brand")).toBeInTheDocument();
+		expect(screen.getByRole("button", { name: "Create team" }).elements()).toHaveLength(0);
+		expect(screen.getByRole("button", { name: "Delete Brand" }).elements()).toHaveLength(0);
 	});
 });

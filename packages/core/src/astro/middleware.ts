@@ -1547,7 +1547,12 @@ async function routeAdminHost(
 										action: "org_invite_accept",
 										resourceType: "organization",
 										resourceId: invite.orgId,
-										details: { email: user.email, role: invite.role, invitedBy: invite.invitedBy },
+										details: {
+											email: user.email,
+											role: invite.role,
+											invitedBy: invite.invitedBy,
+											...(invite.teamIds.length > 0 ? { teamIds: invite.teamIds } : {}),
+										},
 										status: "success",
 									}),
 								),

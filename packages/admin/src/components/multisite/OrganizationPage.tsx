@@ -1,12 +1,13 @@
 /**
- * One organization of a multi-site deployment: its sites, members, pending
- * invitations, and members' roles on individual sites.
+ * One organization of a multi-site deployment: its sites, members, teams,
+ * pending invitations, and members' roles on individual sites.
  */
 
 import {
 	Badge,
 	Banner,
 	Button,
+	Checkbox,
 	Input,
 	InputArea,
 	LayerDialog,
@@ -73,6 +74,7 @@ import {
 	type HostnameConflict,
 } from "./SiteSettingsFields.js";
 import { slugFromName } from "./slug.js";
+import { TeamsSection } from "./TeamsSection.js";
 
 const ORG_ROLE_VALUE = "org";
 const HOSTNAME_SEPARATORS = /[\s,]+/;
@@ -176,6 +178,7 @@ export function OrganizationPage({ orgId }: { orgId: string }) {
 			<div className="grid grid-cols-1 gap-8">
 				<SitesSection org={org} />
 				<MembersSection org={org} />
+				{org.teams && <TeamsSection org={org} />}
 				{org.canManageMembers && org.invites.length > 0 && <InvitesSection org={org} />}
 			</div>
 			<RenameDialog org={org} open={renaming} onClose={() => setRenaming(false)} />
@@ -786,6 +789,8 @@ function AddMemberDialog({
 	const formId = React.useId();
 	const [emails, setEmails] = React.useState("");
 	const [role, setRole] = React.useState("30");
+	const [teamIds, setTeamIds] = React.useState<ReadonlySet<string>>(new Set());
+	const teams = org.teams ?? [];
 	const [results, setResults] = React.useState<InviteResult[] | null>(null);
 	const [subject, setSubject] = React.useState("");
 	const [message, setMessage] = React.useState("");
@@ -809,7 +814,11 @@ function AddMemberDialog({
 				for (let attempt = 1; ; attempt++) {
 					try {
 						// oxlint-disable-next-line no-await-in-loop -- one request at a time keeps the order and the server's rate limits
-						const result = await addMember(org.id, { email, role: Number(role) });
+						const result = await addMember(org.id, {
+							email,
+							role: Number(role),
+							...(teamIds.size > 0 ? { teamIds: [...teamIds] } : {}),
+						});
 						done.push({ email, ...result });
 						break;
 					} catch (error) {
@@ -854,6 +863,7 @@ If you have any trouble, reply to this email.`,
 		if (!open) return;
 		setEmails("");
 		setRole("30");
+		setTeamIds(new Set());
 		setResults(null);
 		setCopied(null);
 		setPreviewing(false);
@@ -957,6 +967,31 @@ If you have any trouble, reply to this email.`,
 								<span className="text-sm font-medium">{t`Role`}</span>
 								<RoleSelect label={t`Role`} value={role} onChange={setRole} />
 							</div>
+							{teams.length > 0 && (
+								<fieldset className="grid gap-2">
+									<legend className="mb-1.5 text-sm font-medium">{t`Teams`}</legend>
+									<p className="text-sm text-kumo-subtle">
+										{t`Optional. Someone invited joins these teams when they accept.`}
+									</p>
+									<div className="grid gap-2 sm:grid-cols-2">
+										{teams.map((team) => (
+											<Checkbox
+												key={team.id}
+												label={team.name}
+												checked={teamIds.has(team.id)}
+												onCheckedChange={(checked) =>
+													setTeamIds((current) => {
+														const next = new Set(current);
+														if (checked) next.add(team.id);
+														else next.delete(team.id);
+														return next;
+													})
+												}
+											/>
+										))}
+									</div>
+								</fieldset>
+							)}
 							{emailing && (
 								<div className="grid gap-3">
 									<Button
@@ -1243,6 +1278,10 @@ function SiteRolesDialog({
 
 function InvitesSection({ org }: { org: OrganizationDetail }) {
 	const { t, i18n } = useLingui();
+	const teamNames = (ids: string[]) =>
+		new Intl.ListFormat(i18n.locale, { style: "long", type: "conjunction" }).format(
+			ids.flatMap((id) => org.teams?.find((team) => team.id === id)?.name ?? []),
+		);
 	const expiryDate = new Intl.DateTimeFormat(i18n.locale, { dateStyle: "medium" });
 	const { getRoleLabel } = useRolesConfig();
 	const queryClient = useQueryClient();
@@ -1310,6 +1349,9 @@ function InvitesSection({ org }: { org: OrganizationDetail }) {
 							</div>
 							<div className="flex flex-wrap items-center gap-2 text-sm text-kumo-subtle">
 								<span>{getRoleLabel(invite.role)}</span>
+								{invite.teamIds && invite.teamIds.length > 0 && (
+									<span>{t`Joins ${teamNames(invite.teamIds)}`}</span>
+								)}
 								{invite.expired ? (
 									<Badge variant="warning">{t`Expired`}</Badge>
 								) : invite.expiresAt ? (

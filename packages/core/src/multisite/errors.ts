@@ -6,7 +6,9 @@ export type MultiSiteErrorCode =
 	| "NOT_FOUND"
 	| "NOT_A_MEMBER"
 	| "ACCOUNT_CONFLICT"
-	| "INVALID_DATABASE";
+	| "INVALID_DATABASE"
+	| "SLUG_TAKEN"
+	| "UNKNOWN_TEAM";
 
 export class MultiSiteError extends Error {
 	constructor(
