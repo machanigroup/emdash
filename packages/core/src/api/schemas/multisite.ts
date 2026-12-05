@@ -81,6 +81,28 @@ export const customRoleAssignBody = z
 		"Give the role to one person or one team",
 	);
 
+const fgaRef = z.string().min(3).max(400);
+
+/** A grant on a resource: `subject` gets `relation` on `object`, such as `user:{id}` editor on `collection:{siteId}/posts`. */
+export const accessTupleBody = z.object({
+	object: fgaRef,
+	relation: z.string().min(1).max(32),
+	subject: fgaRef,
+});
+
+export const accessListQuery = z.object({
+	siteId: z.string().min(1).max(200).optional(),
+	object: fgaRef.optional(),
+	cursor: z.string().max(20).optional(),
+	limit: z.coerce.number().int().min(1).max(100).optional(),
+});
+
+export const accessCheckQuery = z.object({
+	userId: z.string().min(1).max(200),
+	relation: z.string().min(1).max(32),
+	object: fgaRef,
+});
+
 export const inviteEmailPreviewQuery = z.object({
 	role: z.coerce.number().pipe(role),
 	email: z.email().optional(),

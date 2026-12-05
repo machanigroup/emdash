@@ -577,7 +577,7 @@ msgid "{0, plural, one {Add # image} other {Add # images}}"
 msgstr "{0, plural, one {#件の画像を追加} other {#件の画像を追加}}"
 
 #. placeholder {0}: parsed.valid.length
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1223
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1230
 msgid "{0, plural, one {Add # member} other {Add # members}}"
 msgstr ""
 
@@ -587,7 +587,7 @@ msgid "{0, plural, one {Add # video} other {Add # videos}}"
 msgstr "{0, plural, one {#件の動画を追加} other {#件の動画を追加}}"
 
 #. placeholder {0}: parsed.valid.length
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1219
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1226
 msgid "{0, plural, one {Add and email # person} other {Add and email # people}}"
 msgstr ""
 
@@ -602,7 +602,7 @@ msgid "{0, plural, one {Column deleted} other {# columns deleted}}"
 msgstr "{0, plural, one {列を削除しました} other {#列を削除しました}}"
 
 #. placeholder {0}: member.siteRoles.length
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:837
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:844
 msgid "{0, plural, one {Differs on # site} other {Differs on # sites}}"
 msgstr ""
 
@@ -780,9 +780,16 @@ msgstr "{0}件 → {1}"
 msgid "{0} items will be imported"
 msgstr "{0}件がインポートされます"
 
+#. placeholder {0}: describeSubject(revoking.subject)
+#. placeholder {1}: relationLabels[revoking.relation] ?? revoking.relation
+#. placeholder {2}: describeResource(revoking.object)
+#: packages/admin/src/components/multisite/AccessSection.tsx:249
+msgid "{0} loses \"{1}\" on {2} from their next request. Their role stays."
+msgstr ""
+
 #. placeholder {0}: removing?.name || removing?.email || ""
 #. placeholder {1}: org.name
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:926
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:933
 msgid "{0} loses access to every site in {1}, including any API tokens they created there."
 msgstr ""
 
@@ -964,6 +971,10 @@ msgstr ""
 #: packages/admin/src/components/ContentList.tsx:964
 msgid "{collectionLabel} pagination"
 msgstr "{collectionLabel}一覧のページ切り替え"
+
+#: packages/admin/src/components/multisite/AccessSection.tsx:112
+msgid "{collectionName} on {siteName}"
+msgstr ""
 
 #: packages/admin/src/components/multisite/RolesSection.tsx:245
 msgid "{collections, plural, one {# collection} other {# collections}}"
@@ -1986,7 +1997,7 @@ msgstr "メディアファイルがこのサイトのサイズ上限を超えて
 msgid "A media file is missing from the package"
 msgstr "パッケージにメディアファイルがありません"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:186
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:188
 msgid "A member's role here applies to every site in the organization, unless a site gives them a different role."
 msgstr ""
 
@@ -2041,7 +2052,7 @@ msgstr ""
 msgid "A short description of your site"
 msgstr "サイトの概要"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:716
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:723
 msgid "A site that isn't online answers every request with \"Site not found\", and nobody can manage it until it is back online."
 msgstr ""
 
@@ -2126,6 +2137,17 @@ msgstr "招待を承諾"
 msgid "Accept Invite"
 msgstr "招待を承諾"
 
+#: packages/admin/src/components/multisite/AccessSection.tsx:139
+#: packages/admin/src/components/multisite/AccessSection.tsx:190
+#: packages/admin/src/components/multisite/AccessSection.tsx:410
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:231
+msgid "Access"
+msgstr ""
+
+#: packages/admin/src/components/multisite/AccessSection.tsx:346
+msgid "Access adds to a member's role on the resource and everything inside it. It never takes access away."
+msgstr ""
+
 #: packages/admin/src/components/RequireAdmin.tsx:22
 #: packages/admin/src/components/settings/MediaUsageSettings.tsx:305
 #: packages/admin/src/components/settings/TransferSettings.tsx:70
@@ -2173,8 +2195,9 @@ msgstr ""
 #: packages/admin/src/components/ContentList.tsx:841
 #: packages/admin/src/components/ContentList.tsx:984
 #: packages/admin/src/components/ContentTypeList.tsx:227
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:405
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1582
+#: packages/admin/src/components/multisite/AccessSection.tsx:158
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:412
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1589
 #: packages/admin/src/components/Redirects.tsx:362
 #: packages/admin/src/components/Redirects.tsx:843
 #: packages/admin/src/components/RelationList.tsx:99
@@ -2476,11 +2499,11 @@ msgstr "リンクを追加"
 msgid "Add links to build your navigation menu"
 msgstr "リンクを追加してナビゲーションメニューを作成します"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:911
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:918
 msgid "Add member"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1058
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1065
 msgid "Add members"
 msgstr ""
 
@@ -2488,7 +2511,7 @@ msgstr ""
 msgid "Add MIME type or extension"
 msgstr "MIMEタイプまたは拡張子を追加"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1206
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1213
 msgid "Add more"
 msgstr ""
 
@@ -2507,12 +2530,12 @@ msgid "Add noindex meta tag"
 msgstr "noindexメタタグを追加"
 
 #. placeholder {0}: org.name
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1068
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1075
 msgid "Add one address or many. Each person gets their own invitation email; people without an account are invited to create one and join {0}."
 msgstr ""
 
 #. placeholder {0}: org.name
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1069
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1076
 msgid "Add one address or many. People without an account are invited to create one and join {0}."
 msgstr ""
 
@@ -2555,9 +2578,9 @@ msgstr "選択した項目を追加"
 msgid "Add SEO metadata fields (title, description, image) and include in sitemap"
 msgstr "SEOメタデータフィールド（タイトル、説明、画像）を追加し、サイトマップに含めます"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:461
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:539
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:610
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:468
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:546
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:617
 msgid "Add site"
 msgstr ""
 
@@ -2611,7 +2634,7 @@ msgid "Add your social media profiles. These are available to your site's theme 
 msgstr "SNSアカウントを設定します。設定したアカウントへのリンクは、サイトのヘッダーやフッター、執筆者プロフィールなどに表示できます。"
 
 #: packages/admin/src/components/BulkTagDialog.tsx:66
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1266
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1273
 #: packages/admin/src/components/settings/RestoreBackupSection.tsx:84
 msgid "Added"
 msgstr "追加済み"
@@ -2620,7 +2643,7 @@ msgstr "追加済み"
 msgid "Added “{snippet}”"
 msgstr "「{snippet}」を追加しました"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1255
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1262
 msgid "Added (email sent)"
 msgstr ""
 
@@ -2692,14 +2715,14 @@ msgstr "追加："
 
 #. placeholder {0}: progress.done + 1
 #. placeholder {1}: progress.total
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1188
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1195
 msgid "Adding {0} of {1}..."
 msgstr ""
 
 #: packages/admin/src/components/MediaStorageImportDialog.tsx:267
 #: packages/admin/src/components/MenuEditor.tsx:670
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:610
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1217
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:617
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1224
 #: packages/admin/src/components/multisite/TeamsSection.tsx:364
 #: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:384
 msgid "Adding..."
@@ -2729,6 +2752,7 @@ msgstr ""
 msgid "admin"
 msgstr "管理者"
 
+#: packages/admin/src/components/multisite/AccessSection.tsx:44
 #: packages/admin/src/components/settings/ApiTokenSettings.tsx:169
 #: packages/admin/src/components/users/roleDefinitions.ts:42
 msgid "Admin"
@@ -2901,6 +2925,8 @@ msgstr ""
 msgid "All roles"
 msgstr "すべての権限"
 
+#: packages/admin/src/components/multisite/AccessSection.tsx:182
+#: packages/admin/src/components/multisite/AccessSection.tsx:223
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:444
 msgid "All sites"
 msgstr ""
@@ -3975,17 +4001,37 @@ msgstr "C++"
 msgid "Calendar"
 msgstr "カレンダー"
 
+#: packages/admin/src/components/multisite/AccessSection.tsx:43
+msgid "Can approve"
+msgstr ""
+
 #: packages/admin/src/components/users/roleDefinitions.ts:25
 msgid "Can create content"
 msgstr "コンテンツを作成できます"
+
+#: packages/admin/src/components/multisite/AccessSection.tsx:41
+msgid "Can edit"
+msgstr ""
 
 #: packages/admin/src/components/users/roleDefinitions.ts:37
 msgid "Can manage all content"
 msgstr "すべてのコンテンツを管理できます"
 
+#: packages/admin/src/components/multisite/AccessSection.tsx:42
+msgid "Can publish"
+msgstr ""
+
 #: packages/admin/src/components/users/roleDefinitions.ts:31
 msgid "Can publish own content"
 msgstr "自分のコンテンツを公開できます"
+
+#: packages/admin/src/components/multisite/AccessSection.tsx:46
+msgid "Can upload"
+msgstr ""
+
+#: packages/admin/src/components/multisite/AccessSection.tsx:40
+msgid "Can view"
+msgstr ""
 
 #: packages/admin/src/components/users/roleDefinitions.ts:19
 msgid "Can view content"
@@ -4019,11 +4065,12 @@ msgstr "EmDashに接続できません"
 #: packages/admin/src/components/MenuEditor.tsx:664
 #: packages/admin/src/components/MenuEditor.tsx:895
 #: packages/admin/src/components/MenuList.tsx:238
+#: packages/admin/src/components/multisite/AccessSection.tsx:424
 #: packages/admin/src/components/multisite/GroupBulkEditDialog.tsx:178
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:309
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:608
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:737
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1210
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:316
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:615
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:744
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1217
 #: packages/admin/src/components/multisite/OrganizationsPage.tsx:261
 #: packages/admin/src/components/multisite/RolesSection.tsx:504
 #: packages/admin/src/components/multisite/SiteSettingsFields.tsx:216
@@ -4069,9 +4116,9 @@ msgstr "{0}をキャンセル"
 msgid "Cancel import"
 msgstr "インポートをキャンセル"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1542
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1543
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1662
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1549
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1550
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1669
 msgid "Cancel invitation"
 msgstr ""
 
@@ -4512,6 +4559,11 @@ msgstr ""
 msgid "Choose a member"
 msgstr ""
 
+#: packages/admin/src/components/multisite/AccessSection.tsx:334
+#: packages/admin/src/components/multisite/AccessSection.tsx:364
+msgid "Choose a member or a team"
+msgstr ""
+
 #: packages/admin/src/components/multisite/RolesSection.tsx:572
 msgid "Choose a member or team"
 msgstr ""
@@ -4868,6 +4920,7 @@ msgstr "colleague@example.com"
 
 #: packages/admin/src/components/calendar/CalendarFilters.tsx:70
 #: packages/admin/src/components/ContentPickerModal.tsx:265
+#: packages/admin/src/components/multisite/AccessSection.tsx:387
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:253
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:357
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:492
@@ -5410,9 +5463,9 @@ msgstr "寄稿者"
 #: packages/admin/src/components/co-editing/SyncStatus.tsx:240
 #: packages/admin/src/components/editor/CodeBlockNode.tsx:254
 #: packages/admin/src/components/editor/CodeBlockNode.tsx:278
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1104
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1291
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1641
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1111
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1298
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1648
 #: packages/admin/src/components/settings/transfer/CopyableDigest.tsx:43
 #: packages/admin/src/components/settings/transfer/ImportSection.tsx:576
 msgid "Copied"
@@ -5445,12 +5498,12 @@ msgstr "コピーできませんでした"
 msgid "Copy invite link"
 msgstr "招待リンクをコピー"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1291
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1641
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1298
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1648
 msgid "Copy link"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1104
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1111
 msgid "Copy message"
 msgstr ""
 
@@ -5599,7 +5652,7 @@ msgstr ""
 msgid "Couldn’t add the menu item"
 msgstr "メニュー項目を追加できませんでした"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1005
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1012
 msgid "Couldn't add this address"
 msgstr ""
 
@@ -6218,7 +6271,7 @@ msgid "Dashboard"
 msgstr "ダッシュボード"
 
 #: packages/admin/src/components/dashboard/OpsWidgets.tsx:438
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:582
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:589
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:178
 msgid "Database"
 msgstr ""
@@ -6797,7 +6850,7 @@ msgstr "デバイスに紐付け"
 msgid "Device-bound passkey"
 msgstr "デバイスに紐付けられたパスキー"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:722
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:729
 msgid "Did this site have its own accounts before it joined? Import them so those people can sign in here, with the roles they had on the site."
 msgstr ""
 
@@ -6850,7 +6903,7 @@ msgstr "ユーザーを無効化"
 msgid "Disable User?"
 msgstr "ユーザーを無効化しますか？"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:386
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:393
 #: packages/admin/src/components/multisite/PeoplePage.tsx:86
 #: packages/admin/src/components/multisite/PeoplePage.tsx:196
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:40
@@ -7033,7 +7086,7 @@ msgstr "ドメインを削除しました"
 msgid "Domain updated"
 msgstr "ドメインの設定を更新しました"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:393
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:400
 msgid "Domains"
 msgstr ""
 
@@ -7050,8 +7103,8 @@ msgstr "割り当てない"
 #: packages/admin/src/components/ContentList.tsx:1284
 #: packages/admin/src/components/MediaUploadDialog.tsx:498
 #: packages/admin/src/components/multisite/BrandAdminsDialog.tsx:113
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1195
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1441
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1202
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1448
 #: packages/admin/src/components/multisite/RolesSection.tsx:658
 #: packages/admin/src/components/multisite/TeamsSection.tsx:358
 #: packages/admin/src/components/tasks/ForMePage.tsx:470
@@ -7335,7 +7388,7 @@ msgstr ""
 msgid "Each path segment can contain at most one placeholder, e.g. {0}"
 msgstr "パスの各区切りに指定できるプレースホルダーは1つまでです（例：{0}）"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1063
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1070
 msgid "Each person got their own email with a link to accept. They sign in using the address it was sent to."
 msgstr ""
 
@@ -7381,8 +7434,8 @@ msgstr "編集"
 #. placeholder {0}: collection.label
 #. placeholder {0}: domain.domain
 #: packages/admin/src/components/ContentTypeList.tsx:384
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:444
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:682
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:451
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:689
 #: packages/admin/src/components/multisite/RolesSection.tsx:161
 #: packages/admin/src/components/multisite/TeamsSection.tsx:101
 #: packages/admin/src/components/PortableTextEditor.tsx:1401
@@ -7694,8 +7747,8 @@ msgstr "em1.…"
 
 #: packages/admin/src/components/InviteAcceptPage.tsx:69
 #: packages/admin/src/components/multisite/BrandAdminsDialog.tsx:104
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:825
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1554
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:832
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1561
 #: packages/admin/src/components/multisite/PeoplePage.tsx:93
 #: packages/admin/src/components/multisite/PeoplePage.tsx:186
 #: packages/admin/src/components/Settings.tsx:165
@@ -7711,7 +7764,7 @@ msgstr "メール"
 msgid "Email address"
 msgstr "メールアドレス"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1123
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1130
 msgid "Email addresses"
 msgstr ""
 
@@ -8169,6 +8222,12 @@ msgstr ""
 msgid "Entries you publish show up here."
 msgstr ""
 
+#. placeholder {0}: entry ?? ""
+#: packages/admin/src/components/multisite/AccessSection.tsx:114
+msgid "Entry {0} in {collectionName} on {siteName}"
+msgstr ""
+
+#: packages/admin/src/components/multisite/AccessSection.tsx:402
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:359
 msgid "Entry ID"
 msgstr ""
@@ -8308,7 +8367,7 @@ msgstr "すべて展開"
 msgid "Expand details"
 msgstr "詳細を展開"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1517
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1524
 #: packages/admin/src/components/settings/transfer/ExportSection.tsx:303
 #: packages/admin/src/components/settings/transfer/ExportSection.tsx:307
 msgid "Expired"
@@ -8318,8 +8377,8 @@ msgstr "有効期限切れ"
 msgid "Expired licences"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1579
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1622
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1586
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1629
 msgid "Expires"
 msgstr ""
 
@@ -8492,7 +8551,7 @@ msgstr "インポートのキャンセルに失敗しました"
 msgid "Failed to cancel invitation"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:804
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:811
 #: packages/admin/src/lib/api/multisite.ts:440
 msgid "Failed to change role"
 msgstr ""
@@ -9156,6 +9215,10 @@ msgstr "アップロードURLの取得に失敗しました"
 msgid "Failed to give the role"
 msgstr ""
 
+#: packages/admin/src/lib/api/multisite.ts:648
+msgid "Failed to grant access"
+msgstr ""
+
 #: packages/admin/src/lib/api/import.ts:440
 msgid "Failed to import"
 msgstr "インポートに失敗しました"
@@ -9200,6 +9263,10 @@ msgstr "執筆者情報の項目一覧の取得に失敗しました"
 #: packages/admin/src/lib/api/transfer.ts:422
 msgid "Failed to list files to upload"
 msgstr "アップロードするファイルの一覧の取得に失敗しました"
+
+#: packages/admin/src/lib/api/multisite.ts:640
+msgid "Failed to load access"
+msgstr ""
 
 #: packages/admin/src/router.tsx:603
 msgid "Failed to load admin"
@@ -9297,7 +9364,7 @@ msgstr "メディアの読み込みに失敗しました"
 msgid "Failed to load notifications"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:166
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:167
 #: packages/admin/src/lib/api/multisite.ts:254
 msgid "Failed to load organization"
 msgstr ""
@@ -9387,7 +9454,7 @@ msgstr ""
 msgid "Failed to load the dashboard overview"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1355
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1362
 #: packages/admin/src/lib/api/multisite.ts:478
 msgid "Failed to load the email preview"
 msgstr ""
@@ -9475,7 +9542,7 @@ msgstr ""
 msgid "Failed to notify the live site"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:130
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:131
 #: packages/admin/src/lib/api/multisite.ts:525
 msgid "Failed to open the site"
 msgstr ""
@@ -9531,6 +9598,10 @@ msgstr "未登録テーブルの登録に失敗しました"
 #: packages/admin/src/lib/api/entry-lock.ts:72
 msgid "Failed to release the entry lock"
 msgstr "コンテンツのロック解除に失敗しました"
+
+#: packages/admin/src/lib/api/multisite.ts:653
+msgid "Failed to remove access"
+msgstr ""
 
 #: packages/admin/src/lib/api/multisite.ts:448
 msgid "Failed to remove member"
@@ -9619,7 +9690,7 @@ msgstr "返信できませんでした"
 msgid "Failed to request changes"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1501
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1508
 #: packages/admin/src/lib/api/multisite.ts:465
 msgid "Failed to resend the invitation"
 msgstr ""
@@ -10455,7 +10526,7 @@ msgstr "GitHub"
 msgid "GitHub access"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1413
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1420
 msgid "Give {label} a different role on a site, or keep their organization role."
 msgstr ""
 
@@ -10559,6 +10630,20 @@ msgstr ""
 #: packages/admin/src/components/settings/SeoSettings.tsx:246
 msgid "Google Verification"
 msgstr "Googleの所有権確認"
+
+#: packages/admin/src/components/multisite/AccessSection.tsx:231
+#: packages/admin/src/components/multisite/AccessSection.tsx:344
+#: packages/admin/src/components/multisite/AccessSection.tsx:426
+msgid "Grant access"
+msgstr ""
+
+#: packages/admin/src/components/multisite/AccessSection.tsx:151
+msgid "Granted"
+msgstr ""
+
+#: packages/admin/src/components/multisite/AccessSection.tsx:426
+msgid "Granting..."
+msgstr ""
 
 #: packages/admin/src/components/editor/codeBlockLanguages.ts:37
 msgid "GraphQL"
@@ -10715,7 +10800,7 @@ msgid "Height"
 msgstr "高さ"
 
 #. placeholder {0}: org.name
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1018
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1025
 msgid ""
 "Hello,\n"
 "\n"
@@ -10757,7 +10842,7 @@ msgstr "コメントを非表示"
 msgid "Hide earlier entries"
 msgstr "以前のコンテンツを非表示"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1173
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1180
 msgid "Hide email preview"
 msgstr ""
 
@@ -10859,7 +10944,7 @@ msgstr "ホスト"
 msgid "Host and user are required."
 msgstr "ホストとユーザー名は必須です。"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:574
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:581
 #: packages/admin/src/components/multisite/SiteSettingsFields.tsx:257
 msgid "Hostnames"
 msgstr ""
@@ -11125,7 +11210,7 @@ msgstr "サイトパッケージをインポート"
 msgid "Import a site package into this site while it is empty, overwriting its initial setup. Admin includes this; choose it instead of Admin to give an agent narrower access."
 msgstr "このサイトが空の状態でサイトパッケージをインポートし、初期設定を上書きします。管理者権限にも含まれています。エージェントのアクセス範囲を制限するには、管理者権限の代わりにこの権限を選択してください。"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:730
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:737
 msgid "Import accounts"
 msgstr ""
 
@@ -11205,7 +11290,7 @@ msgstr "EmDash Exporterでインポート"
 msgid "Imported"
 msgstr "インポート済み"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:640
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:647
 msgid "Imported {imported} accounts, {linked} already here"
 msgstr ""
 
@@ -11260,7 +11345,7 @@ msgstr "再利用可能なブロックをインポートしています..."
 msgid "Importing terms and bylines"
 msgstr "分類項目と執筆者をインポート中"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:730
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:737
 msgid "Importing..."
 msgstr ""
 
@@ -11431,6 +11516,10 @@ msgstr "テーブルを挿入"
 msgid "Insert video"
 msgstr "動画を挿入"
 
+#: packages/admin/src/components/multisite/AccessSection.tsx:48
+msgid "Inside"
+msgstr ""
+
 #: packages/admin/src/components/dashboard/ContentInsights.tsx:309
 #: packages/admin/src/components/dashboard/ContentInsights.tsx:325
 msgid "Insights"
@@ -11532,24 +11621,24 @@ msgstr "無効なリンク"
 msgid "Invalid port"
 msgstr "無効なポート番号"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1364
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1371
 msgid "Invitation email preview"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1627
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1634
 msgid "Invitation link"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1493
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1500
 msgid "Invitation renewed until {until}"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1483
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1490
 msgid "Invitation renewed, but the email wasn't sent"
 msgstr ""
 
 #. placeholder {0}: result.email
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1476
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1483
 msgid "Invitation sent to {0}"
 msgstr ""
 
@@ -11557,11 +11646,11 @@ msgstr ""
 msgid "Invitation sent to {email}"
 msgstr "{email}に招待を送信しました"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:232
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:237
 msgid "Invitations"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1058
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1065
 msgid "Invitations sent"
 msgstr ""
 
@@ -11590,7 +11679,7 @@ msgstr "招待の検証に失敗しました"
 msgid "Invite your first team member"
 msgstr "最初のチームメンバーを招待"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1266
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1273
 msgid "Invited"
 msgstr ""
 
@@ -11635,7 +11724,7 @@ msgstr "このエディターでは保持できない書式が含まれていま
 msgid "It is stored by the authenticator or credential manager you selected in the secure system prompt."
 msgstr "システムの安全な確認画面で選択した認証器または認証情報マネージャーに保存されます。"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1477
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1484
 msgid "It now expires {until}."
 msgstr ""
 
@@ -11748,12 +11837,12 @@ msgstr "参加中…"
 msgid "Joining…"
 msgstr "参加中…"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1617
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1624
 msgid "Joins"
 msgstr ""
 
 #. placeholder {0}: teamNames(invite.teamIds)
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1573
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1580
 msgid "Joins {0}"
 msgstr ""
 
@@ -12343,7 +12432,7 @@ msgstr "プラグインを読み込み中…"
 msgid "Loading preview"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1350
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1357
 msgid "Loading preview..."
 msgstr ""
 
@@ -12420,7 +12509,7 @@ msgstr "ウィジェットを読み込み中…"
 #: packages/admin/src/components/multisite/BrandKitPanel.tsx:72
 #: packages/admin/src/components/multisite/GroupLibraryPage.tsx:70
 #: packages/admin/src/components/multisite/GroupLibraryPage.tsx:472
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:158
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:159
 #: packages/admin/src/components/multisite/SiteSettingsFields.tsx:173
 #: packages/admin/src/components/multisite/SiteSettingsFields.tsx:209
 #: packages/admin/src/components/PagedDataTable.tsx:222
@@ -12581,7 +12670,7 @@ msgstr "メインサイドバー"
 msgid "Make primary"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:413
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:420
 #: packages/admin/src/components/Sidebar.tsx:471
 msgid "Manage"
 msgstr "管理"
@@ -12843,7 +12932,7 @@ msgstr "メディア読み取り"
 msgid "Media results"
 msgstr "メディアの検索結果"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:594
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:601
 msgid "Media storage"
 msgstr ""
 
@@ -12885,8 +12974,12 @@ msgstr "メディア書き込み"
 msgid "Medium section heading"
 msgstr "レベル2の見出し"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:210
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:897
+#: packages/admin/src/components/multisite/AccessSection.tsx:47
+msgid "Member"
+msgstr ""
+
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:212
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:904
 #: packages/admin/src/components/multisite/OrganizationsPage.tsx:119
 #: packages/admin/src/components/multisite/TeamsSection.tsx:96
 #: packages/admin/src/components/multisite/TeamsSection.tsx:290
@@ -12982,7 +13075,7 @@ msgstr "メニュー管理"
 msgid "Merge selected cells"
 msgstr "選択したセルを結合"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1083
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1090
 msgid "Message"
 msgstr ""
 
@@ -13380,10 +13473,10 @@ msgstr "マイブログ"
 #: packages/admin/src/components/MenuList.tsx:220
 #: packages/admin/src/components/MenuList.tsx:223
 #: packages/admin/src/components/multisite/BrandKitPanel.tsx:109
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:301
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:554
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:695
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:822
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:308
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:561
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:702
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:829
 #: packages/admin/src/components/multisite/OrganizationsPage.tsx:102
 #: packages/admin/src/components/multisite/OrganizationsPage.tsx:239
 #: packages/admin/src/components/multisite/RolesSection.tsx:381
@@ -13841,7 +13934,7 @@ msgstr "説明はまだありません"
 msgid "No detailed description available."
 msgstr "詳細な説明はありません。"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:399
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:406
 #: packages/admin/src/components/multisite/SiteSwitcher.tsx:57
 msgid "No domain yet"
 msgstr ""
@@ -13971,7 +14064,7 @@ msgstr "このギャラリーにはまだ画像がありません。"
 msgid "No installable releases"
 msgstr "インストール可能なリリースがありません"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1605
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1612
 msgid "No invitations match."
 msgstr ""
 
@@ -14059,7 +14152,7 @@ msgstr "この連携先で利用できるメディアがありません。"
 msgid "No media found"
 msgstr "メディアが見つかりません"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:903
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:910
 msgid "No members match."
 msgstr ""
 
@@ -14067,7 +14160,7 @@ msgstr ""
 msgid "No members yet"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:903
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:910
 msgid "No members yet."
 msgstr ""
 
@@ -14094,6 +14187,10 @@ msgstr ""
 
 #: packages/admin/src/components/tasks/AssigneeField.tsx:103
 msgid "No one found"
+msgstr ""
+
+#: packages/admin/src/components/multisite/AccessSection.tsx:210
+msgid "No one has access beyond their role yet. Grant access to let a member or a team view, edit, publish or approve particular collections or entries."
 msgstr ""
 
 #: packages/admin/src/components/multisite/RolesSection.tsx:619
@@ -14154,7 +14251,7 @@ msgstr "パスキーは登録されていません"
 msgid "No passkeys registered yet."
 msgstr "パスキーはまだ登録されていません。"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1605
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1612
 msgid "No pending invitations."
 msgstr ""
 
@@ -14267,7 +14364,7 @@ msgstr ""
 msgid "No site uses this asset yet. The URL stays the same."
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:449
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:456
 msgid "No sites match."
 msgstr ""
 
@@ -14279,11 +14376,11 @@ msgstr ""
 msgid "No sites yet."
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:452
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:459
 msgid "No sites yet. A deployment Admin can add them."
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:451
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:458
 msgid "No sites yet. Add one to start publishing."
 msgstr ""
 
@@ -14401,7 +14498,7 @@ msgid "noreply@example.com"
 msgstr "noreply@example.com"
 
 #. placeholder {0}: parsed.invalid.join(", ")
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1131
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1138
 msgid "Not an email address: {0}"
 msgstr ""
 
@@ -14452,7 +14549,7 @@ msgstr "未保存"
 msgid "Not saved yet"
 msgstr "まだ保存されていません"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1261
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1268
 msgid "Not sent"
 msgstr ""
 
@@ -14652,7 +14749,7 @@ msgstr "1件"
 msgid "One MIME type per line, such as image/png. End a line with a slash, such as video/, to allow every type in that group."
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1124
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1131
 msgid "One per line, or separated by commas."
 msgstr ""
 
@@ -14754,11 +14851,11 @@ msgstr "管理画面で開く"
 msgid "Open in editor"
 msgstr "エディターで開く"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1098
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1105
 msgid "Open in email app"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1095
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1102
 msgid "Open in Gmail"
 msgstr ""
 
@@ -14859,11 +14956,15 @@ msgstr "ホバー時に表示（任意）"
 msgid "Optional tooltip on hover"
 msgstr "ホバー時のツールチップ（任意）"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:575
+#: packages/admin/src/components/multisite/AccessSection.tsx:403
+msgid "Optional. Leave empty for the whole collection."
+msgstr ""
+
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:582
 msgid "Optional. One per line; the first is the site's main address. Point each domain at this deployment."
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1143
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1150
 msgid "Optional. Someone invited joins these teams when they accept."
 msgstr ""
 
@@ -14920,7 +15021,7 @@ msgid "Ordered page-building blocks"
 msgstr "順序を指定してページを構成するブロック"
 
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:488
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:152
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:153
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:175
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:240
 #: packages/admin/src/router.tsx:3880
@@ -14931,8 +15032,8 @@ msgstr ""
 msgid "Organization created"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:763
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:775
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:770
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:782
 msgid "Organization role"
 msgstr ""
 
@@ -15024,6 +15125,10 @@ msgstr "検索エンジンの結果でページタイトルを上書き"
 msgid "Overview"
 msgstr ""
 
+#: packages/admin/src/components/multisite/AccessSection.tsx:45
+msgid "Owner"
+msgstr ""
+
 #: packages/admin/src/components/ContentSettingsPanel.tsx:1208
 #: packages/admin/src/lib/editor-sections.ts:33
 msgid "Ownership"
@@ -15101,7 +15206,7 @@ msgid "Parent"
 msgstr "親"
 
 #. placeholder {0}: org.name
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:683
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:690
 msgid "Part of {0}."
 msgstr ""
 
@@ -15271,7 +15376,7 @@ msgstr "承認待ち"
 msgid "Pending changes"
 msgstr "未公開の変更"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1596
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1603
 msgid "Pending invitations"
 msgstr ""
 
@@ -15708,7 +15813,7 @@ msgstr "公開前にコンテンツをプレビュー"
 msgid "Preview draft"
 msgstr "下書きをプレビュー"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1173
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1180
 msgid "Preview email"
 msgstr ""
 
@@ -16408,7 +16513,8 @@ msgstr "削除"
 #: packages/admin/src/components/ImageFieldRenderer.tsx:684
 #: packages/admin/src/components/ImageFieldRenderer.tsx:925
 #: packages/admin/src/components/media/MediaBrowserItems.tsx:250
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:927
+#: packages/admin/src/components/multisite/AccessSection.tsx:252
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:934
 #: packages/admin/src/components/multisite/SiteSettingsFields.tsx:110
 #: packages/admin/src/components/plugin-store/DeploymentPluginStorePage.tsx:134
 #: packages/admin/src/components/plugin-store/DeploymentPluginStorePage.tsx:230
@@ -16477,7 +16583,7 @@ msgstr ""
 #: packages/admin/src/components/ContentEditor.tsx:5821
 #: packages/admin/src/components/ContentEditor.tsx:5887
 #: packages/admin/src/components/ImageFieldRenderer.tsx:912
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:877
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:884
 #: packages/admin/src/components/SeoImageField.tsx:206
 #: packages/admin/src/components/SeoImageField.tsx:207
 msgid "Remove {label}"
@@ -16490,6 +16596,15 @@ msgstr ""
 #: packages/admin/src/components/multisite/BrandKitPanel.tsx:136
 #: packages/admin/src/components/settings/CropPresetSettings.tsx:228
 msgid "Remove {name}"
+msgstr ""
+
+#. placeholder {0}: describeSubject(grant.subject)
+#: packages/admin/src/components/multisite/AccessSection.tsx:166
+msgid "Remove access for {0}"
+msgstr ""
+
+#: packages/admin/src/components/multisite/AccessSection.tsx:246
+msgid "Remove access?"
 msgstr ""
 
 #: packages/admin/src/components/TaxonomySidebar.tsx:957
@@ -16548,7 +16663,7 @@ msgstr ""
 msgid "Remove link"
 msgstr "リンクを解除"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:925
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:932
 msgid "Remove member?"
 msgstr ""
 
@@ -16677,7 +16792,8 @@ msgid "Removing starter content"
 msgstr "初期コンテンツを削除中"
 
 #: packages/admin/src/components/editor/ImageDetailPanel.tsx:360
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:928
+#: packages/admin/src/components/multisite/AccessSection.tsx:253
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:935
 #: packages/admin/src/components/plugin-store/DeploymentPluginStorePage.tsx:147
 #: packages/admin/src/components/plugin-store/DeploymentPluginStorePage.tsx:231
 #: packages/admin/src/components/plugin-store/SitePluginStorePage.tsx:108
@@ -16686,7 +16802,7 @@ msgstr "初期コンテンツを削除中"
 msgid "Removing..."
 msgstr "削除中…"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:190
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:192
 #: packages/admin/src/components/settings/PasskeyItem.tsx:149
 msgid "Rename"
 msgstr "名前を変更"
@@ -16701,7 +16817,7 @@ msgstr "{0}の名前を変更"
 msgid "Rename menu"
 msgstr "メニューの名前を変更"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:289
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:296
 msgid "Rename organization"
 msgstr ""
 
@@ -16957,7 +17073,7 @@ msgstr "メールを再送信"
 msgid "Resend in {resendCooldown}s"
 msgstr "{resendCooldown}秒後に再送信"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1524
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1531
 msgid "Resend invitation"
 msgstr ""
 
@@ -17047,6 +17163,10 @@ msgstr "解決済み"
 msgid "Resolving publisher handle..."
 msgstr "公開者のハンドルを解決中..."
 
+#: packages/admin/src/components/multisite/AccessSection.tsx:145
+msgid "Resource"
+msgstr ""
+
 #: packages/admin/src/components/editor/BlockMenu.tsx:209
 #: packages/admin/src/components/PortableTextEditor.tsx:5397
 msgid "Restart numbering"
@@ -17127,7 +17247,7 @@ msgid "Resubmit for review"
 msgstr ""
 
 #: packages/admin/src/components/BulkTagDialog.tsx:446
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1269
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1276
 msgid "Results"
 msgstr "結果"
 
@@ -17373,11 +17493,11 @@ msgstr "リスクスコア：{0}/100"
 msgid "robots.txt"
 msgstr "robots.txt"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:847
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1136
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1137
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1560
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1612
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:854
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1143
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1144
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1567
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1619
 #: packages/admin/src/components/multisite/RolesSection.tsx:373
 #: packages/admin/src/components/users/InviteUserModal.tsx:200
 #: packages/admin/src/components/users/InviteUserModal.tsx:203
@@ -17395,12 +17515,12 @@ msgstr "ユーザー権限：{role}"
 msgid "Role holders"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:855
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:862
 msgid "Role of {label}"
 msgstr ""
 
 #. placeholder {0}: site.name
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1423
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1430
 msgid "Role on {0}"
 msgstr ""
 
@@ -17413,7 +17533,7 @@ msgstr "この投稿での役割（任意）"
 msgid "Role updated for {0}."
 msgstr "{0}の役割を更新しました。"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:224
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:226
 #: packages/admin/src/components/multisite/RolesSection.tsx:128
 #: packages/admin/src/components/RelationForm.tsx:361
 msgid "Roles"
@@ -17518,7 +17638,7 @@ msgstr "Rust"
 msgid "Same as current version"
 msgstr "現在の版と同じ"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:842
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:849
 msgid "Same everywhere"
 msgstr ""
 
@@ -17543,8 +17663,8 @@ msgstr "サンプルコンテンツ"
 #: packages/admin/src/components/MenuEditor.tsx:571
 #: packages/admin/src/components/MenuEditor.tsx:897
 #: packages/admin/src/components/multisite/GroupAssetPanel.tsx:278
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:315
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:739
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:322
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:746
 #: packages/admin/src/components/multisite/RolesSection.tsx:506
 #: packages/admin/src/components/multisite/TeamsSection.tsx:237
 #: packages/admin/src/components/PortableTextEditor.tsx:1461
@@ -17689,8 +17809,8 @@ msgstr "保存すると、サイトには表示されない下書きが作成さ
 #: packages/admin/src/components/MenuEditor.tsx:571
 #: packages/admin/src/components/MenuEditor.tsx:897
 #: packages/admin/src/components/multisite/GroupBulkEditDialog.tsx:180
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:315
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:739
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:322
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:746
 #: packages/admin/src/components/multisite/RolesSection.tsx:506
 #: packages/admin/src/components/multisite/TeamsSection.tsx:237
 #: packages/admin/src/components/PluginSettings.tsx:154
@@ -18004,7 +18124,7 @@ msgstr "IANAタイムゾーンを検索（例：Europe/London）"
 msgid "Search form"
 msgstr "検索フォームを表示"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1606
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1613
 msgid "Search invitations"
 msgstr ""
 
@@ -18013,7 +18133,7 @@ msgstr ""
 msgid "Search media"
 msgstr "メディアを検索"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:906
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:913
 msgid "Search members"
 msgstr ""
 
@@ -18063,7 +18183,7 @@ msgstr "複数のコンテンツで使える公開プロフィールを検索し
 msgid "Search sections..."
 msgstr "セクションを検索…"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:456
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:463
 msgid "Search sites"
 msgstr ""
 
@@ -18480,7 +18600,7 @@ msgstr "招待を送信"
 msgid "Send magic link"
 msgstr "マジックリンクを送信"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1377
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1384
 msgid "Send me a test"
 msgstr ""
 
@@ -18496,7 +18616,7 @@ msgstr "テストを送信"
 msgid "Send Test Email"
 msgstr "テストメールを送信"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1058
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1065
 msgid "Send the invitation"
 msgstr ""
 
@@ -18513,8 +18633,8 @@ msgid "Sender name (optional)"
 msgstr "送信者名（任意）"
 
 #: packages/admin/src/components/LoginPage.tsx:153
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1377
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1524
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1384
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1531
 #: packages/admin/src/components/review/EntryReviewBar.tsx:262
 #: packages/admin/src/components/settings/EmailSettings.tsx:410
 #: packages/admin/src/components/settings/GeneralSettings.tsx:672
@@ -18525,13 +18645,13 @@ msgstr "送信者名（任意）"
 msgid "Sending..."
 msgstr "送信中…"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1255
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1262
 msgid "Sent"
 msgstr ""
 
 #. placeholder {0}: progress.done
 #. placeholder {1}: progress.total
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1187
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1194
 msgid "Sent {0} of {1}. Waiting a minute to stay within the email limit..."
 msgstr ""
 
@@ -18798,7 +18918,7 @@ msgid "Show the change to {0}"
 msgstr ""
 
 #. placeholder {0}: invite.email
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1602
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1609
 msgid "Show the invitation for {0}"
 msgstr ""
 
@@ -19009,18 +19129,20 @@ msgstr "選択肢から1つ選択"
 msgid "Single line text input"
 msgstr "1行テキスト入力"
 
+#: packages/admin/src/components/multisite/AccessSection.tsx:215
+#: packages/admin/src/components/multisite/AccessSection.tsx:372
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:223
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:355
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:489
 #: packages/admin/src/components/multisite/ConnectedApplications.tsx:68
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:382
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:389
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:216
 #: packages/admin/src/components/Settings.tsx:61
 #: packages/admin/src/components/SetupWizard.tsx:415
 msgid "Site"
 msgstr "サイト"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:513
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:520
 msgid "Site added"
 msgstr ""
 
@@ -19068,7 +19190,7 @@ msgstr "サイトのインポート"
 msgid "Site Import Analysis"
 msgstr "サイトのインポート分析"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:713
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:720
 msgid "Site is online"
 msgstr ""
 
@@ -19076,12 +19198,12 @@ msgstr ""
 msgid "Site Name"
 msgstr "サイト名"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:832
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:839
 msgid "Site roles"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:867
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1411
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:874
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1418
 msgid "Site roles of {label}"
 msgstr ""
 
@@ -19137,8 +19259,8 @@ msgid "Sitemaps and absolute URLs in search and social metadata will use the new
 msgstr "サイトマップ、検索用・ソーシャル用メタデータの絶対URLには、新しいドメインが使用されます。メールとプラグイン内のリンクには、引き続きデプロイ設定で指定された{configuredUrl}が使用されます。"
 
 #: packages/admin/src/components/dashboard/AllCompanies.tsx:132
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:207
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:438
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:209
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:445
 #: packages/admin/src/components/multisite/OrganizationsPage.tsx:112
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:321
 msgid "Sites"
@@ -19179,7 +19301,7 @@ msgid "Skipped"
 msgstr "スキップ済み"
 
 #. placeholder {0}: conflicts.join(", ")
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:643
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:650
 msgid "Skipped because another account uses the email: {0}"
 msgstr ""
 
@@ -19201,7 +19323,7 @@ msgstr ""
 #: packages/admin/src/components/FieldEditor.tsx:1675
 #: packages/admin/src/components/FieldEditor.tsx:1678
 #: packages/admin/src/components/FieldEditor.tsx:1681
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:564
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:571
 #: packages/admin/src/components/multisite/OrganizationsPage.tsx:105
 #: packages/admin/src/components/multisite/OrganizationsPage.tsx:249
 #: packages/admin/src/components/multisite/RolesSection.tsx:392
@@ -19313,7 +19435,7 @@ msgstr "一部のコンテンツは投稿者が未設定になります"
 msgid "Some decimal numbers will be rounded"
 msgstr "一部の小数は丸められます"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1065
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1072
 msgid "Some emails didn't go out. Send those people the invitation from your own email, or resend it later from Pending invitations."
 msgstr ""
 
@@ -19601,11 +19723,11 @@ msgstr "サブフィールドのスラッグは作成後に変更できません
 msgid "Sub-Fields"
 msgstr "サブフィールド"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1078
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1085
 msgid "Subject"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1360
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1367
 msgid "Subject:"
 msgstr ""
 
@@ -19823,6 +19945,9 @@ msgstr "分類グループ：{taxonomyName}"
 
 #. placeholder {0}: team.name
 #. placeholder {0}: teamName(assignment.teamId)
+#. placeholder {0}: teams.get(id)?.name ?? id
+#: packages/admin/src/components/multisite/AccessSection.tsx:126
+#: packages/admin/src/components/multisite/AccessSection.tsx:331
 #: packages/admin/src/components/multisite/RolesSection.tsx:568
 #: packages/admin/src/components/multisite/RolesSection.tsx:574
 msgid "Team {0}"
@@ -19836,9 +19961,9 @@ msgstr ""
 msgid "Team members"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:216
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1141
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1569
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:218
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1148
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1576
 #: packages/admin/src/components/multisite/TeamsSection.tsx:53
 msgid "Teams"
 msgstr ""
@@ -19901,7 +20026,7 @@ msgstr "分類項目を更新しました"
 msgid "Terms"
 msgstr "分類項目"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1326
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1333
 #: packages/admin/src/components/settings/EmailSettings.tsx:99
 msgid "Test email sent to {to}"
 msgstr "{to}にテストメールを送信しました"
@@ -20082,12 +20207,12 @@ msgstr ""
 msgid "The download stopped"
 msgstr "ダウンロードが停止しました"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1248
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1331
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1255
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1338
 msgid "The email provider refused it."
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1486
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1493
 msgid "The email provider refused it. Copy the link and send it yourself."
 msgstr ""
 
@@ -20234,11 +20359,11 @@ msgstr "サイトの名前。ヘッダーとメタデータに使用されます
 msgid "The order controls how block types appear in the picker."
 msgstr "ブロック選択画面での表示順序を指定します。"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1487
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1494
 msgid "The organization has reached its email limit. Try again later, or copy the link and send it yourself."
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1332
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1339
 msgid "The organization has reached its email limit. Try again later."
 msgstr ""
 
@@ -20429,7 +20554,7 @@ msgstr "署名付きの公開者レコードとパッケージは有効です。
 msgid "The site as it was before is saved as {safetyBackup}."
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:541
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:548
 msgid "The site gets its own content and media, kept in the database and storage you choose. You can add its domain now or later."
 msgstr ""
 
@@ -20473,8 +20598,8 @@ msgstr ""
 msgid "The stored value doesn't match this field's type"
 msgstr "保存されている値がこのフィールドの型と一致しません"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1328
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1339
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1335
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1346
 msgid "The test email wasn't sent"
 msgstr ""
 
@@ -20535,6 +20660,11 @@ msgstr "{when}の版を下書きにしました。準備ができたら公開し
 #: packages/admin/src/components/editor/ImageUploadExtension.ts:212
 msgid "The video is in the Media Library, but this entry is now read-only."
 msgstr "動画はメディアライブラリに追加されましたが、このコンテンツは閲覧のみになっています。"
+
+#: packages/admin/src/components/multisite/AccessSection.tsx:319
+#: packages/admin/src/components/multisite/AccessSection.tsx:392
+msgid "The whole site"
+msgstr ""
 
 #: packages/admin/src/components/auth/PasskeyRegistration.tsx:179
 msgid "the Windows passkey prompt"
@@ -20597,7 +20727,7 @@ msgstr "これらのコンテンツはWordPressでパスワード保護されて
 msgid "These may not be the latest comments."
 msgstr "最新のコメントではない可能性があります。"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1592
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1599
 msgid "These people join when they first sign in with the invited email. Invitations expire after 7 days; resend one to renew it for 7 more days."
 msgstr ""
 
@@ -21270,7 +21400,7 @@ msgstr "選択"
 msgid "Today"
 msgstr "今日"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1245
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1252
 msgid "Today's email limit is reached. Resend the invitation tomorrow."
 msgstr ""
 
@@ -21331,11 +21461,11 @@ msgstr "TOML"
 msgid "Tomorrow"
 msgstr "明日"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1247
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1254
 msgid "Too many emails this minute. Resend the invitation in a minute."
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1504
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1511
 msgid "Too many emails this minute. Try again in a minute."
 msgstr ""
 
@@ -21668,7 +21798,7 @@ msgid "Unique identifier (ULID)"
 msgstr "一意の識別子（ULID）"
 
 #: packages/admin/src/components/dashboard/OpsWidgets.tsx:497
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1623
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1630
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:77
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:94
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:127
@@ -22258,6 +22388,10 @@ msgstr "先頭は半角英小文字にし、半角英小文字・数字・アン
 msgid "Use the default file types"
 msgstr ""
 
+#: packages/admin/src/components/multisite/AccessSection.tsx:405
+msgid "Use the entry's ID, such as 01JABCDEF."
+msgstr ""
+
 #: packages/admin/src/components/MediaPickerModal.tsx:1285
 msgid "Use URL"
 msgstr "URLを使う"
@@ -22498,7 +22632,7 @@ msgid "View"
 msgstr ""
 
 #. placeholder {0}: site.name
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:420
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:427
 msgid "View {0}"
 msgstr ""
 
@@ -22820,6 +22954,8 @@ msgstr "この分類グループを使用するコンテンツタイプを選択
 msgid "While you edit, Show the site beside the editor previews your draft on the website."
 msgstr ""
 
+#: packages/admin/src/components/multisite/AccessSection.tsx:133
+#: packages/admin/src/components/multisite/AccessSection.tsx:359
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:237
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:348
 msgid "Who"
@@ -23003,7 +23139,7 @@ msgstr "HTMLを入力…"
 msgid "Write JavaScript…"
 msgstr "JavaScriptを入力…"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1066
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1073
 msgid "Write the invitation once and send it to everyone from your own email. Each person signs in with Google using the address it was sent to."
 msgstr ""
 
@@ -23194,7 +23330,7 @@ msgid "You're all caught up"
 msgstr ""
 
 #. placeholder {0}: org.name
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1016
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1023
 msgid "You're invited to {0}'s website"
 msgstr ""
 

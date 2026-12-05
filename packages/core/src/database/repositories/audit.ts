@@ -58,6 +58,8 @@ export type AuditAction =
 	| "custom_role_delete"
 	| "custom_role_assign"
 	| "custom_role_unassign"
+	| "fga_tuple_write"
+	| "fga_tuple_delete"
 	| "security_alert"
 	| "api_token_create"
 	| "api_token_revoke";

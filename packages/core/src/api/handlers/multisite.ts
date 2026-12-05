@@ -46,6 +46,21 @@ import {
 	updateRole,
 } from "../../multisite/custom-roles.js";
 import { MultiSiteError } from "../../multisite/errors.js";
+import { type CheckResult, createFgaEvaluator } from "../../multisite/fga/evaluator.js";
+import {
+	type FgaTuple,
+	formatObject,
+	formatSubject,
+	parseObject,
+	parseSubject,
+} from "../../multisite/fga/model.js";
+import {
+	deleteTuple,
+	objectScope,
+	readTuples,
+	type StoredTuple,
+	writeTuple,
+} from "../../multisite/fga/tuples.js";
 import { normalizeHostname } from "../../multisite/hosts.js";
 import { importSiteAccounts, type SiteAccountImport } from "../../multisite/identity.js";
 import { requireSiteLocales } from "../../multisite/locales.js";
@@ -208,6 +223,7 @@ function fromError(error: unknown, fallback: string): Failure {
 			case "SLUG_TAKEN":
 				return fail("SLUG_TAKEN", error.message, 409);
 			case "UNKNOWN_TEAM":
+			case "INVALID_TUPLE":
 				return fail("VALIDATION_ERROR", error.message, 400);
 			case "INVALID_DATABASE":
 				return fail("VALIDATION_ERROR", error.message);
@@ -1986,5 +2002,195 @@ export async function handleListOrgCollections(
 		};
 	} catch (error) {
 		return fromError(error, "Failed to list collections");
+	}
+}
+
+/** A grant on one of an organization's resources, as the Access screen shows it. */
+export interface AccessGrant {
+	/** Such as `collection:{siteId}/posts`. */
+	object: string;
+	relation: string;
+	/** `user:{id}`, or `team:{id}#member` for everyone in a team. */
+	subject: string;
+	siteId: string | null;
+	createdBy: string | null;
+	createdAt: string;
+}
+
+function toGrant(tuple: StoredTuple): AccessGrant {
+	return {
+		object: formatObject(tuple.object),
+		relation: tuple.relation,
+		subject: formatSubject(tuple.subject),
+		siteId: tuple.siteId,
+		createdBy: tuple.createdBy,
+		createdAt: tuple.createdAt,
+	};
+}
+
+/** A grant from the request, or the failure to return when it isn't one. */
+function parseGrant(input: {
+	object: string;
+	relation: string;
+	subject: string;
+}): FgaTuple | Failure {
+	const object = parseObject(input.object);
+	if (!object) return fail("VALIDATION_ERROR", "Unknown resource", 400);
+	const subject = parseSubject(input.subject);
+	if (!subject) return fail("VALIDATION_ERROR", "Unknown person or team", 400);
+	return { object, relation: input.relation, subject };
+}
+
+function isGrantFailure(value: FgaTuple | Failure): value is Failure {
+	return "success" in value;
+}
+
+/**
+ * Null when the resource belongs to the organization and the subject may hold
+ * a grant there: a member, one of its teams, or (for a parent) another of its
+ * resources. Otherwise the failure to return.
+ */
+async function checkGrantScope(
+	ctx: MultiSiteHandlerContext,
+	orgId: string,
+	tuple: FgaTuple,
+): Promise<Failure | null> {
+	const scope = await objectScope(ctx.controlPlane, tuple.object);
+	if (!scope || scope.orgId !== orgId) return fail("NOT_FOUND", "Resource not found");
+	const { subject } = tuple;
+	if (subject.type === "user") {
+		if ((await orgRoleFor(ctx.controlPlane, orgId, subject.id)) === null) {
+			return fail("NOT_A_MEMBER", "Only members of the organization can be given access", 400);
+		}
+		return null;
+	}
+	const subjectScope = await objectScope(ctx.controlPlane, {
+		type: subject.type,
+		id: subject.id,
+	});
+	if (!subjectScope || subjectScope.orgId !== orgId) {
+		return fail("VALIDATION_ERROR", "The organization has no such team or resource", 400);
+	}
+	return null;
+}
+
+/** An organization's grants, newest first and paged, optionally on one site or inside one resource. */
+export async function handleListAccess(
+	ctx: MultiSiteHandlerContext,
+	actor: MultiSiteActor,
+	orgId: string,
+	query: { siteId?: string; object?: string; cursor?: string; limit?: number },
+): Promise<ApiResult<{ items: AccessGrant[]; nextCursor?: string }>> {
+	try {
+		const denied = await checkOrgPermission(ctx, actor, orgId, "orgs:members");
+		if (denied) return denied;
+		const within = query.object ? parseObject(query.object) : undefined;
+		if (within === null) return fail("VALIDATION_ERROR", "Unknown resource", 400);
+		const page = await readTuples(
+			ctx.controlPlane,
+			{ orgId, ...(query.siteId ? { siteId: query.siteId } : {}), ...(within ? { within } : {}) },
+			{ limit: query.limit, cursor: query.cursor },
+		);
+		return {
+			success: true,
+			data: {
+				items: page.items.map(toGrant),
+				...(page.nextCursor ? { nextCursor: page.nextCursor } : {}),
+			},
+		};
+	} catch (error) {
+		return fromError(error, "Failed to list access");
+	}
+}
+
+/** Gives a member or a team a relation on one of the organization's resources. Audited. */
+export async function handleGrantAccess(
+	ctx: MultiSiteHandlerContext,
+	actor: MultiSiteActor,
+	orgId: string,
+	input: { object: string; relation: string; subject: string },
+): Promise<ApiResult<{ grant: AccessGrant; created: boolean }>> {
+	try {
+		const denied = await checkOrgPermission(ctx, actor, orgId, "orgs:members");
+		if (denied) return denied;
+		const tuple = parseGrant(input);
+		if (isGrantFailure(tuple)) return tuple;
+		const outside = await checkGrantScope(ctx, orgId, tuple);
+		if (outside) return outside;
+		const result = await writeTuple(ctx.controlPlane, tuple, actor.id);
+		const grant = toGrant(result.tuple);
+		if (result.created) {
+			await audit(ctx, actor, {
+				action: "fga_tuple_write",
+				resourceType: "fga_tuple",
+				resourceId: `${grant.object}#${grant.relation}@${grant.subject}`,
+				details: { orgId, object: grant.object, relation: grant.relation, subject: grant.subject },
+			});
+		}
+		return { success: true, data: { grant, created: result.created } };
+	} catch (error) {
+		return fromError(error, "Failed to grant access");
+	}
+}
+
+/** Takes a grant back. It applies on the person's next request. Audited. */
+export async function handleRevokeAccess(
+	ctx: MultiSiteHandlerContext,
+	actor: MultiSiteActor,
+	orgId: string,
+	input: { object: string; relation: string; subject: string },
+): Promise<ApiResult<{ removed: boolean }>> {
+	try {
+		const denied = await checkOrgPermission(ctx, actor, orgId, "orgs:members");
+		if (denied) return denied;
+		const tuple = parseGrant(input);
+		if (isGrantFailure(tuple)) return tuple;
+		const scope = await objectScope(ctx.controlPlane, tuple.object);
+		if (!scope || scope.orgId !== orgId) return fail("NOT_FOUND", "Resource not found");
+		const removed = await deleteTuple(ctx.controlPlane, tuple);
+		if (removed) {
+			const grant = toGrant(removed);
+			await audit(ctx, actor, {
+				action: "fga_tuple_delete",
+				resourceType: "fga_tuple",
+				resourceId: `${grant.object}#${grant.relation}@${grant.subject}`,
+				details: {
+					orgId,
+					object: grant.object,
+					relation: grant.relation,
+					subject: grant.subject,
+					grantedBy: grant.createdBy,
+					grantedAt: grant.createdAt,
+				},
+			});
+		}
+		return { success: true, data: { removed: removed !== null } };
+	} catch (error) {
+		return fromError(error, "Failed to revoke access");
+	}
+}
+
+/** Whether a person has a relation on one of the organization's resources, and why. */
+export async function handleCheckAccess(
+	ctx: MultiSiteHandlerContext,
+	actor: MultiSiteActor,
+	orgId: string,
+	input: { userId: string; relation: string; object: string },
+): Promise<ApiResult<CheckResult>> {
+	try {
+		const denied = await checkOrgPermission(ctx, actor, orgId, "orgs:members");
+		if (denied) return denied;
+		const object = parseObject(input.object);
+		if (!object) return fail("VALIDATION_ERROR", "Unknown resource", 400);
+		const scope = await objectScope(ctx.controlPlane, object);
+		if (!scope || scope.orgId !== orgId) return fail("NOT_FOUND", "Resource not found");
+		const result = await createFgaEvaluator(ctx.controlPlane).explain(
+			input.userId,
+			input.relation,
+			object,
+		);
+		return { success: true, data: result };
+	} catch (error) {
+		return fromError(error, "Failed to check access");
 	}
 }

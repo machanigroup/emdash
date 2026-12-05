@@ -600,3 +600,55 @@ export async function revokeConnectedApplication(id: string): Promise<void> {
 	const response = await apiFetch(`${BASE}/connections/${encodeURIComponent(id)}`, json("DELETE"));
 	await parseApiResponse(response, i18n._(msg`Failed to disconnect the application`));
 }
+
+/** A grant on one of an organization's resources. */
+export interface AccessGrant {
+	/** Such as `collection:{siteId}/posts` or `entry:{siteId}/posts/{entryId}`. */
+	object: string;
+	relation: string;
+	/** `user:{id}`, or `team:{id}#member` for everyone in a team. */
+	subject: string;
+	siteId: string | null;
+	createdBy: string | null;
+	createdAt: string;
+}
+
+export interface AccessGrantInput {
+	object: string;
+	relation: string;
+	subject: string;
+}
+
+export interface AccessPage {
+	items: AccessGrant[];
+	nextCursor?: string;
+}
+
+function accessPath(orgId: string): string {
+	return `${BASE}/orgs/${encodeURIComponent(orgId)}/access`;
+}
+
+export async function fetchAccessGrants(
+	orgId: string,
+	query: { siteId?: string; cursor?: string; limit?: number },
+): Promise<AccessPage> {
+	const params = new URLSearchParams();
+	if (query.siteId) params.set("siteId", query.siteId);
+	if (query.cursor) params.set("cursor", query.cursor);
+	if (query.limit) params.set("limit", String(query.limit));
+	const response = await apiFetch(`${accessPath(orgId)}?${params}`);
+	return parseApiResponse(response, i18n._(msg`Failed to load access`));
+}
+
+export async function grantAccess(
+	orgId: string,
+	input: AccessGrantInput,
+): Promise<{ grant: AccessGrant; created: boolean }> {
+	const response = await apiFetch(accessPath(orgId), json("POST", input));
+	return parseApiResponse(response, i18n._(msg`Failed to grant access`));
+}
+
+export async function revokeAccess(orgId: string, input: AccessGrantInput): Promise<void> {
+	const response = await apiFetch(accessPath(orgId), json("DELETE", input));
+	await parseApiResponse(response, i18n._(msg`Failed to remove access`));
+}

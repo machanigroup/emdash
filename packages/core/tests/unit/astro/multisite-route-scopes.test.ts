@@ -40,6 +40,12 @@ const ROUTE_SCOPES: Record<string, Record<string, string>> = {
 	"health.ts": { GET: "multisite:read" },
 	"insights.ts": { GET: "admin" },
 	"media-sources.ts": { GET: "admin" },
+	"orgs/[orgId]/access/check.ts": { GET: "multisite:read" },
+	"orgs/[orgId]/access/index.ts": {
+		GET: "multisite:read",
+		POST: "multisite:people",
+		DELETE: "multisite:people",
+	},
 	"orgs/[orgId]/collections.ts": { GET: "multisite:read" },
 	"orgs/[orgId]/index.ts": { GET: "multisite:read", PATCH: "multisite:sites" },
 	"orgs/[orgId]/invite-email.ts": { GET: "multisite:read", POST: "multisite:settings" },
