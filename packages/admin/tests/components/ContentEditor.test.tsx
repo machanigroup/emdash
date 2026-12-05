@@ -1818,50 +1818,95 @@ describe("ContentEditor", () => {
 			expect(onSave).not.toHaveBeenCalled();
 		});
 
-		it("renders json fields as a textarea", async () => {
+		it("draws a json field with no shape as a form built from its value", async () => {
+			const onSave = vi.fn();
+			const screen = await renderEditor({
+				fields: { metadata: { kind: "json", label: "Metadata" } },
+				item: makeItem({
+					data: {
+						title: "Test",
+						body: "",
+						metadata: { foo: "bar", num: 42, prices: { "12T": 25 } },
+					},
+				}),
+				onSave,
+			});
+			await expect.element(screen.getByLabelText("Foo")).toHaveValue("bar");
+			await expect.element(screen.getByLabelText("Num")).toHaveValue(42);
+			await expect.element(screen.getByLabelText("Key", { exact: true })).toHaveValue("12T");
+			await expect
+				.element(screen.getByText("No structure is defined for this field", { exact: false }))
+				.toBeVisible();
+			expect(document.querySelector("textarea#field-metadata")).toBeNull();
+			await screen.getByLabelText("Foo").fill("baz");
+			await screen.getByRole("button", { name: "Save" }).first().click();
+			expect(onSave.mock.calls[0]![0].data.metadata).toEqual({
+				foo: "baz",
+				num: 42,
+				prices: { "12T": 25 },
+			});
+		});
+
+		it("says an empty json field with no shape has nothing to fill in", async () => {
 			const screen = await renderEditor({
 				fields: { metadata: { kind: "json", label: "Metadata" } },
 				isNew: true,
 			});
-			const textarea = screen.getByLabelText("Metadata");
-			await expect.element(textarea).toBeInTheDocument();
-			// JSON field uses a textarea element
-			expect(textarea.element().tagName).toBe("TEXTAREA");
+			await expect
+				.element(screen.getByText("This field has no structure yet", { exact: false }))
+				.toBeVisible();
+			await expect
+				.element(screen.getByRole("button", { name: "Advanced" }))
+				.not.toBeInTheDocument();
 		});
 
-		it("renders json fields with object values as formatted JSON", async () => {
-			const jsonData = { foo: "bar", num: 42 };
-			const screen = await renderEditor({
-				fields: { metadata: { kind: "json", label: "Metadata" } },
-				item: makeItem({ data: { title: "Test", body: "", metadata: jsonData } }),
-			});
-			const textarea = screen.getByLabelText("Metadata");
-			await expect.element(textarea).toHaveValue(JSON.stringify(jsonData, null, 2));
-		});
-
-		it("renders json fields with a shape as a form, and as JSON on request", async () => {
-			const screen = await renderEditor({
-				fields: {
-					metadata: {
-						kind: "json",
-						label: "Metadata",
-						validation: {
-							shape: {
-								type: "object",
-								fields: [{ key: "tagline", type: "text", label: "Tagline" }],
-							},
-						},
+		const shapedJson: Record<string, FieldDescriptor> = {
+			metadata: {
+				kind: "json",
+				label: "Metadata",
+				validation: {
+					shape: {
+						type: "object",
+						fields: [{ key: "tagline", type: "text", label: "Tagline" }],
 					},
 				},
+			},
+		};
+
+		it("lets an admin edit a json field as JSON under Advanced", async () => {
+			const screen = await renderEditor({
+				fields: shapedJson,
+				currentUser: { id: "u-1", role: 50 },
 				item: makeItem({
 					data: { title: "Test", body: "", metadata: { tagline: "Hi", extra: 1 } },
 				}),
 			});
 			await screen.getByLabelText("Tagline").fill("Hello");
-			await screen.getByRole("button", { name: "Edit as JSON" }).click();
+			await expect
+				.element(screen.getByRole("switch", { name: "Edit as JSON" }))
+				.not.toBeInTheDocument();
+			const advanced = screen.getByRole("button", { name: "Advanced" });
+			await expect.element(advanced).toHaveAttribute("aria-expanded", "false");
+			await advanced.click();
+			await screen.getByRole("switch", { name: "Edit as JSON" }).click();
 			await expect
 				.element(screen.getByLabelText("Metadata"))
 				.toHaveValue(JSON.stringify({ tagline: "Hello", extra: 1 }, null, 2));
+		});
+
+		it("never offers JSON to editors", async () => {
+			const screen = await renderEditor({
+				fields: shapedJson,
+				currentUser: { id: "u-2", role: 40 },
+				item: makeItem({ data: { title: "Test", body: "", metadata: { tagline: "Hi" } } }),
+			});
+			await expect.element(screen.getByLabelText("Tagline")).toHaveValue("Hi");
+			await expect
+				.element(screen.getByRole("button", { name: "Advanced" }))
+				.not.toBeInTheDocument();
+			await expect
+				.element(screen.getByRole("button", { name: "Edit as JSON" }))
+				.not.toBeInTheDocument();
 		});
 
 		it("sizes text field textareas from the rows option", async () => {

@@ -59,6 +59,22 @@ export function moveBlockValue(
 	return next;
 }
 
+/**
+ * Moves the block with `key` to position `to`. The blocks field and the preview beside the
+ * editor both move blocks through this, so a move made in either is the same change.
+ */
+export function moveBlockByKey(
+	blocks: readonly StoredBlockValue[],
+	key: string,
+	to: number,
+): StoredBlockValue[] {
+	return moveBlockValue(
+		blocks,
+		blocks.findIndex((block) => block._key === key),
+		to,
+	);
+}
+
 export function updateBlockFieldValue(
 	blocks: readonly StoredBlockValue[],
 	key: string,

@@ -5,12 +5,64 @@
 
 import type { BylineSummary, ContentBylineCredit, TaxonomyTerm, PortableTextBlock } from "emdash";
 
+export interface PageSectionsPageHeadingV1Block {
+  _type: "page_heading";
+  _version: 1;
+  _key: string;
+  "heading"?: string | null;
+  "intro"?: string | null;
+}
+
+export type PageSectionsPageHeadingBlock = PageSectionsPageHeadingV1Block;
+
+export interface PageSectionsPhotoV1Block {
+  _type: "photo";
+  _version: 1;
+  _key: string;
+  "caption"?: string | null;
+}
+
+export type PageSectionsPhotoBlock = PageSectionsPhotoV1Block;
+
+export interface PageSectionsCallToActionV1Block {
+  _type: "call_to_action";
+  _version: 1;
+  _key: string;
+  "heading"?: string | null;
+  "button"?: string | null;
+}
+
+export type PageSectionsCallToActionBlock = PageSectionsCallToActionV1Block;
+
+export interface PageSectionsFaqV1Block {
+  _type: "faq";
+  _version: 1;
+  _key: string;
+  "heading"?: string | null;
+}
+
+export type PageSectionsFaqBlock = PageSectionsFaqV1Block;
+
+export interface PageSectionsStatsV1Block {
+  _type: "stats";
+  _version: 1;
+  _key: string;
+  "heading"?: string | null;
+}
+
+export type PageSectionsStatsBlock = PageSectionsStatsV1Block;
+
+export type PageSectionsBlock = PageSectionsPageHeadingBlock | PageSectionsPhotoBlock | PageSectionsCallToActionBlock | PageSectionsFaqBlock | PageSectionsStatsBlock;
+
 export interface Page {
   id: string;
   slug: string | null;
   status: string;
   title: string;
   content?: PortableTextBlock[];
+  sections?: PageSectionsBlock[];
+  figures?: { "dieselPrice"?: number | null; "icePriceLakh"?: Record<string, number | null> | null; "dieselKmpl"?: Record<string, Array<number | null> | null> | null; "loads"?: Record<string, string | null> | null };
+  page_content?: { "heading"?: string | null; "faqs"?: Array<{ "question"?: string | null; "answer"?: string | null } | null> | null };
   createdAt: Date;
   updatedAt: Date;
   publishedAt: Date | null;
