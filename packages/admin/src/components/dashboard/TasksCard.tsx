@@ -5,8 +5,10 @@ import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 
 import { fetchTaskSummary, TASKS_QUERY_KEY } from "../../lib/api/tasks.js";
+import { cn } from "../../lib/utils.js";
 import { ArrowNext } from "../ArrowIcons";
 import { UserAvatar } from "../UserAvatar.js";
+import { DASHBOARD_CARD_BODY_CLASSES, DASHBOARD_CARD_CLASSES } from "./DashboardCard.js";
 
 const PEOPLE_SHOWN = 8;
 
@@ -21,7 +23,7 @@ export function TasksCard() {
 	const data = summary.data;
 
 	return (
-		<LayerCard className="min-w-0" data-testid="dashboard-tasks">
+		<LayerCard className={cn("min-w-0", DASHBOARD_CARD_CLASSES)} data-testid="dashboard-tasks">
 			<LayerCard.Secondary className="flex min-w-0 items-center justify-between gap-3">
 				<h2 className="min-w-0 truncate">{t`Open tasks`}</h2>
 				<Link
@@ -32,7 +34,7 @@ export function TasksCard() {
 					<ArrowNext aria-hidden="true" className="size-3.5" />
 				</Link>
 			</LayerCard.Secondary>
-			<LayerCard.Primary className="gap-0 p-0">
+			<LayerCard.Primary className={cn("gap-0 p-0", DASHBOARD_CARD_BODY_CLASSES)}>
 				{summary.isLoading ? (
 					<div className="space-y-3 p-4" aria-hidden="true">
 						<SkeletonLine blockHeight={20} minWidth={55} maxWidth={95} />

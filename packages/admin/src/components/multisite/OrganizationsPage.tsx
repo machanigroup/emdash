@@ -5,7 +5,13 @@
 
 import { Badge, Banner, Button, Input, LayerDialog, useKumoToastManager } from "@cloudflare/kumo";
 import { useLingui } from "@lingui/react/macro";
-import { ClockCounterClockwise, Heartbeat, ImagesSquare, MagnifyingGlass, Plus } from "@phosphor-icons/react";
+import {
+	ClockCounterClockwise,
+	Heartbeat,
+	ImagesSquare,
+	MagnifyingGlass,
+	Plus,
+} from "@phosphor-icons/react";
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
 import * as React from "react";

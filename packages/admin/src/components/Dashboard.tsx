@@ -47,6 +47,8 @@ import { ArrowNext } from "./ArrowIcons";
 import { ContentStatusIcon, type ContentStatusState } from "./ContentStatusBadge.js";
 import { CoreUpdateBanner } from "./CoreUpdateBanner.js";
 import { AllCompanies } from "./dashboard/AllCompanies.js";
+import { CompanyInsights } from "./dashboard/CompanyInsights.js";
+import { ContentInsights } from "./dashboard/ContentInsights.js";
 import { DASHBOARD_CARD_BODY_CLASSES, DASHBOARD_CARD_CLASSES } from "./dashboard/DashboardCard.js";
 import { DashboardGreeting } from "./dashboard/DashboardGreeting.js";
 import {
@@ -59,8 +61,6 @@ import {
 	TeamActivity,
 	type AttentionCounts,
 } from "./dashboard/OpsWidgets.js";
-import { CompanyInsights } from "./dashboard/CompanyInsights.js";
-import { ContentInsights } from "./dashboard/ContentInsights.js";
 import { TasksCard } from "./dashboard/TasksCard.js";
 import { getMutationError } from "./DialogError.js";
 import { MarketplaceMigrationBanner } from "./MarketplaceMigrationBanner.js";
@@ -300,6 +300,7 @@ export function Dashboard({ manifest }: DashboardProps) {
 									weight: 2,
 									node: (
 										<ContentInsights
+											card
 											showCalendar={!manifest.admin?.hiddenNavItems?.includes("calendar")}
 										/>
 									),

@@ -394,8 +394,7 @@ export const onRequest = defineMiddleware(async (context, next) => {
 			async () => {
 				let response = keepDraftsUncached(await next(), {
 					hasPreviewToken,
-					servesDrafts:
-						!!preview || !!release || (editMode && !isStoredMediaImageRequest(context)),
+					servesDrafts: !!preview || !!release || (editMode && !isStoredMediaImageRequest(context)),
 					routeCache,
 				});
 				if (previewAnnotations) response = await injectPreviewBridge(response);

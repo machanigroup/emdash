@@ -9,6 +9,8 @@ import { useQuery } from "@tanstack/react-query";
 import * as React from "react";
 
 import { fetchSiteInsights, siteAdminHref, type SiteInsights } from "../../lib/api/tasks.js";
+import { cn } from "../../lib/utils.js";
+import { DASHBOARD_CARD_BODY_CLASSES, DASHBOARD_CARD_CLASSES } from "./DashboardCard.js";
 
 const PAGE_SIZE = 10;
 
@@ -38,11 +40,11 @@ export function CompanyInsights({ minSites = 2 }: { minSites?: number }) {
 	];
 
 	return (
-		<LayerCard className="min-w-0" data-testid="company-insights">
+		<LayerCard className={cn("min-w-0", DASHBOARD_CARD_CLASSES)} data-testid="company-insights">
 			<LayerCard.Secondary className="flex min-w-0 items-center justify-between gap-3">
 				<h2 className="min-w-0 truncate">{t`Compare companies`}</h2>
 			</LayerCard.Secondary>
-			<LayerCard.Primary className="gap-0 p-0">
+			<LayerCard.Primary className={cn("gap-0 p-0", DASHBOARD_CARD_BODY_CLASSES)}>
 				<div className="overflow-x-auto">
 					<Table>
 						<Table.Header>

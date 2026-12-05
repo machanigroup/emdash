@@ -17,6 +17,7 @@ import {
 } from "../../lib/api/tasks.js";
 import { formatDate, formatRelativeTime } from "../../lib/utils.js";
 import { UserAvatar } from "../UserAvatar.js";
+import { DashboardCard } from "./DashboardCard.js";
 
 export const INSIGHTS_QUERY_KEY = ["dashboard", "insights"] as const;
 
@@ -185,7 +186,14 @@ function PublishedChart({ weeks }: { weeks: DashboardInsights["publishedPerWeek"
  * pages not updated for six months, what's scheduled this week, and missing
  * SEO descriptions and alt text. Each item opens the entry or the list it is in.
  */
-export function ContentInsights({ showCalendar = true }: { showCalendar?: boolean }) {
+export function ContentInsights({
+	showCalendar = true,
+	card = false,
+}: {
+	showCalendar?: boolean;
+	/** Render as a dashboard card that fills its grid cell and scrolls inside itself. */
+	card?: boolean;
+}) {
 	const { t, i18n } = useLingui();
 	const insights = useQuery({
 		queryKey: INSIGHTS_QUERY_KEY,
@@ -194,6 +202,118 @@ export function ContentInsights({ showCalendar = true }: { showCalendar?: boolea
 	});
 	const data = insights.data;
 	const since = (entry: InsightEntry) => t`saved ${formatRelativeTime(entry.at, i18n.locale)}`;
+
+	const body = insights.isLoading ? (
+		<div className="space-y-3" aria-hidden="true">
+			<SkeletonLine blockHeight={64} minWidth={90} maxWidth={100} />
+			<SkeletonLine blockHeight={160} minWidth={90} maxWidth={100} />
+		</div>
+	) : insights.isError || !data ? (
+		<p className="text-sm text-kumo-subtle">{t`Insights couldn't be loaded.`}</p>
+	) : (
+		<>
+			<div className="grid grid-cols-1 gap-3 @md:grid-cols-2 @3xl:grid-cols-3">
+				<Tile
+					label={t`Drafts idle for 14+ days`}
+					count={data.staleDrafts.total}
+					hint={t`Stuck`}
+					tone="warning"
+				/>
+				<Tile
+					label={t`In review`}
+					count={data.inReview.total}
+					hint={t`Waiting`}
+					tone="warning"
+					to="/reviews"
+				/>
+				<Tile
+					label={t`Not updated for 6+ months`}
+					count={data.notUpdated.total}
+					hint={t`Stale`}
+					tone="warning"
+				/>
+				<Tile
+					label={t`Scheduled this week`}
+					count={data.scheduledThisWeek.total}
+					hint=""
+					tone="neutral"
+					to={showCalendar ? "/calendar" : undefined}
+				/>
+				<Tile
+					label={t`Missing SEO description`}
+					count={data.missingSeoDescription.total}
+					hint={t`Fix`}
+					tone="warning"
+				/>
+				<Tile
+					label={t`Images without alt text`}
+					count={data.imagesMissingAlt}
+					hint={t`Fix`}
+					tone="warning"
+					to="/media"
+				/>
+			</div>
+			<div className="grid grid-cols-1 items-start gap-4 @3xl:grid-cols-2">
+				<Card title={t`Published per week`} testId="insights-published">
+					<PublishedChart weeks={data.publishedPerWeek} />
+				</Card>
+				<Card title={t`Drafts idle for 14+ days`} testId="insights-stale-drafts">
+					<EntryList
+						list={data.staleDrafts}
+						empty={t`No draft has been idle that long.`}
+						at={since}
+					/>
+				</Card>
+				<Card title={t`Not updated for 6+ months`} testId="insights-not-updated">
+					<EntryList
+						list={data.notUpdated}
+						empty={t`Everything published was updated recently.`}
+						at={since}
+					/>
+				</Card>
+				<Card title={t`Scheduled this week`} testId="insights-scheduled">
+					<EntryList
+						list={data.scheduledThisWeek}
+						empty={t`Nothing is scheduled for the next 7 days.`}
+						at={(entry) =>
+							formatDate(entry.at, i18n.locale, { dateStyle: "medium", timeStyle: "short" })
+						}
+					/>
+				</Card>
+				{data.missingSeoDescription.byCollection.length > 0 && (
+					<Card title={t`Missing SEO description`} testId="insights-seo">
+						<ul className="divide-y divide-kumo-line">
+							{data.missingSeoDescription.byCollection.map((row) => (
+								<li key={row.collection}>
+									<Link
+										to="/content/$collection"
+										params={{ collection: row.collection }}
+										search={{ locale: undefined }}
+										className="flex min-h-11 items-center justify-between gap-3 px-4 py-2 text-sm no-underline hover:bg-kumo-tint"
+									>
+										<span className="truncate">{row.label}</span>
+										<span className="tabular-nums text-kumo-subtle">{i18n.number(row.count)}</span>
+									</Link>
+								</li>
+							))}
+						</ul>
+					</Card>
+				)}
+			</div>
+		</>
+	);
+
+	if (card) {
+		return (
+			<DashboardCard
+				title={t`Insights`}
+				data-testid="content-insights"
+				bodyClassName="@container space-y-4 p-4"
+			>
+				{body}
+			</DashboardCard>
+		);
+	}
 
 	return (
 		<section
@@ -204,107 +324,7 @@ export function ContentInsights({ showCalendar = true }: { showCalendar?: boolea
 			<h2 id="content-insights-heading" className="text-lg font-semibold">
 				{t`Insights`}
 			</h2>
-			{insights.isLoading ? (
-				<div className="space-y-3" aria-hidden="true">
-					<SkeletonLine blockHeight={64} minWidth={90} maxWidth={100} />
-					<SkeletonLine blockHeight={160} minWidth={90} maxWidth={100} />
-				</div>
-			) : insights.isError || !data ? (
-				<p className="text-sm text-kumo-subtle">{t`Insights couldn't be loaded.`}</p>
-			) : (
-				<>
-					<div className="grid grid-cols-1 gap-3 @md:grid-cols-2 @3xl:grid-cols-3">
-						<Tile
-							label={t`Drafts idle for 14+ days`}
-							count={data.staleDrafts.total}
-							hint={t`Stuck`}
-							tone="warning"
-						/>
-						<Tile
-							label={t`In review`}
-							count={data.inReview.total}
-							hint={t`Waiting`}
-							tone="warning"
-							to="/reviews"
-						/>
-						<Tile
-							label={t`Not updated for 6+ months`}
-							count={data.notUpdated.total}
-							hint={t`Stale`}
-							tone="warning"
-						/>
-						<Tile
-							label={t`Scheduled this week`}
-							count={data.scheduledThisWeek.total}
-							hint=""
-							tone="neutral"
-							to={showCalendar ? "/calendar" : undefined}
-						/>
-						<Tile
-							label={t`Missing SEO description`}
-							count={data.missingSeoDescription.total}
-							hint={t`Fix`}
-							tone="warning"
-						/>
-						<Tile
-							label={t`Images without alt text`}
-							count={data.imagesMissingAlt}
-							hint={t`Fix`}
-							tone="warning"
-							to="/media"
-						/>
-					</div>
-					<div className="grid grid-cols-1 items-start gap-4 @3xl:grid-cols-2">
-						<Card title={t`Published per week`} testId="insights-published">
-							<PublishedChart weeks={data.publishedPerWeek} />
-						</Card>
-						<Card title={t`Drafts idle for 14+ days`} testId="insights-stale-drafts">
-							<EntryList
-								list={data.staleDrafts}
-								empty={t`No draft has been idle that long.`}
-								at={since}
-							/>
-						</Card>
-						<Card title={t`Not updated for 6+ months`} testId="insights-not-updated">
-							<EntryList
-								list={data.notUpdated}
-								empty={t`Everything published was updated recently.`}
-								at={since}
-							/>
-						</Card>
-						<Card title={t`Scheduled this week`} testId="insights-scheduled">
-							<EntryList
-								list={data.scheduledThisWeek}
-								empty={t`Nothing is scheduled for the next 7 days.`}
-								at={(entry) =>
-									formatDate(entry.at, i18n.locale, { dateStyle: "medium", timeStyle: "short" })
-								}
-							/>
-						</Card>
-						{data.missingSeoDescription.byCollection.length > 0 && (
-							<Card title={t`Missing SEO description`} testId="insights-seo">
-								<ul className="divide-y divide-kumo-line">
-									{data.missingSeoDescription.byCollection.map((row) => (
-										<li key={row.collection}>
-											<Link
-												to="/content/$collection"
-												params={{ collection: row.collection }}
-												search={{ locale: undefined }}
-												className="flex min-h-11 items-center justify-between gap-3 px-4 py-2 text-sm no-underline hover:bg-kumo-tint"
-											>
-												<span className="truncate">{row.label}</span>
-												<span className="tabular-nums text-kumo-subtle">
-													{i18n.number(row.count)}
-												</span>
-											</Link>
-										</li>
-									))}
-								</ul>
-							</Card>
-						)}
-					</div>
-				</>
-			)}
+			{body}
 		</section>
 	);
 }
