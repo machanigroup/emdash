@@ -24,7 +24,7 @@ export interface PluginInfo {
 	activatedAt?: string;
 	deactivatedAt?: string;
 	/** Plugin source: 'config' (declared in astro.config), 'marketplace', or 'registry' */
-	source?: "config" | "marketplace" | "registry";
+	source?: "config" | "marketplace" | "registry" | "store";
 	/** Installed marketplace version (set when source = 'marketplace') */
 	marketplaceVersion?: string;
 	/** Publisher DID, for registry-source plugins. */

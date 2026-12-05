@@ -227,7 +227,7 @@ function validateBundleIdentity(
  * key prefix and is used to keep marketplace and registry installs
  * cleanly separated in object listings.
  */
-export type PluginBundleSource = "marketplace" | "registry";
+export type PluginBundleSource = "marketplace" | "registry" | "store";
 
 function bundlePrefix(source: PluginBundleSource, pluginId: string, version: string): string {
 	return `${source}/${pluginId}/${version}`;

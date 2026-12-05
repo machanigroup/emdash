@@ -88,6 +88,10 @@ export interface PluginStoreListingTable {
 	published_at: string | null;
 	/** JSON array of the capabilities the latest release's manifest declares. */
 	capabilities: string | null;
+	/** JSON array of `{ name, public }` for the routes the latest release declares. */
+	routes: string | null;
+	/** JSON array of `{ type, label }` for the Portable Text blocks the latest release declares. */
+	blocks: string | null;
 	bundle_sha256: string | null;
 	/** Why the latest release couldn't be read, or null. */
 	error: string | null;

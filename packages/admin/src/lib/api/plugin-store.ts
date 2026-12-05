@@ -26,6 +26,10 @@ export interface StoreItem {
 	releaseNotes: string | null;
 	publishedAt: string | null;
 	capabilities: string[];
+	/** The routes the release declares; `public` ones answer without signing in. */
+	routes: Array<{ name: string; public: boolean }>;
+	/** The Portable Text blocks the release declares. */
+	blocks: Array<{ type: string; label: string }>;
 	error: string | null;
 	approved: boolean;
 	approvedAt: string | null;

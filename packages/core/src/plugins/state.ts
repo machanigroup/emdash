@@ -63,7 +63,7 @@ function parseGeneration(value: string | null | undefined): bigint {
 }
 
 export type PluginStatus = "active" | "inactive";
-export type PluginSource = "config" | "marketplace" | "registry";
+export type PluginSource = "config" | "marketplace" | "registry" | "store";
 
 const TIMEZONE_SUFFIX = /(?:z|[+-]\d{2}(?::?\d{2})?)$/i;
 const HOUR_OFFSET_SUFFIX = /\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?[+-]\d{2}$/i;
@@ -83,6 +83,7 @@ function toPluginStatus(value: string): PluginStatus {
 function toPluginSource(value: string | undefined | null): PluginSource {
 	if (value === "marketplace") return "marketplace";
 	if (value === "registry") return "registry";
+	if (value === "store") return "store";
 	return "config";
 }
 

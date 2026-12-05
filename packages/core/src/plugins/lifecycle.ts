@@ -3,6 +3,7 @@ import type { Kysely } from "kysely";
 import { handlePluginDisable, handlePluginEnable } from "../api/handlers/plugins.js";
 import type { Database } from "../database/types.js";
 import type { SandboxedPluginEntry } from "../emdash-runtime.js";
+import type { Storage } from "../storage/types.js";
 import { setCronTasksEnabled } from "./cron.js";
 import { PluginStateRepository } from "./state.js";
 import type { ResolvedPlugin } from "./types.js";
@@ -18,6 +19,10 @@ export interface PluginLifecycleRuntime {
 	): Promise<void>;
 	syncMarketplacePlugins(): Promise<void>;
 	syncRegistryPlugins(): Promise<void>;
+	/** Present on runtimes that can load plugins installed from the internal plugin store. */
+	syncStorePlugins?(): Promise<void>;
+	/** The site's own storage, where plugin store bundles are kept. */
+	storage?: Storage | null;
 }
 
 export async function enableRuntimePlugin(runtime: PluginLifecycleRuntime, pluginId: string) {
@@ -33,6 +38,7 @@ export async function enableRuntimePlugin(runtime: PluginLifecycleRuntime, plugi
 	const source = result.data.item.source;
 	if (source === "registry") await runtime.syncRegistryPlugins();
 	else if (source === "marketplace") await runtime.syncMarketplacePlugins();
+	else if (source === "store") await runtime.syncStorePlugins?.();
 	try {
 		await runtime.setPluginStatus(pluginId, "active", generation);
 	} catch (error) {
