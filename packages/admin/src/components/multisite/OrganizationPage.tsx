@@ -1557,7 +1557,9 @@ function InvitesSection({ org, state }: { org: OrganizationDetail; state: ListUr
 						label: t`Teams`,
 						width: "10rem",
 						render: (invite: OrganizationInvite) =>
-							invite.teamIds && invite.teamIds.length > 0 ? t`Joins ${teamNames(invite.teamIds)}` : null,
+							invite.teamIds && invite.teamIds.length > 0
+								? t`Joins ${teamNames(invite.teamIds)}`
+								: null,
 						hideable: true,
 					} satisfies PagedColumn<OrganizationInvite>,
 				]
