@@ -81,6 +81,7 @@ export function BlockKitTable({ block, onAction, resolveLinkTarget }: TableOverr
 
 	return (
 		<PagedDataTable
+			fill
 			label={block.label ?? t`Table`}
 			columns={columns}
 			rows={indexed}

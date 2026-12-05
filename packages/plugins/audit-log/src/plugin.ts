@@ -143,24 +143,71 @@ async function namesFor(entries: AuditEntry[], ctx: PluginContext): Promise<Map<
 	return names;
 }
 
-function entryLabel(e: AuditEntry): string {
-	const title = typeof e.metadata?.title === "string" ? e.metadata.title : undefined;
-	return title ?? e.resourceId;
-}
-
 /** What the Action column says, naming the restored version's date for a restore or rollback. */
 function actionLabel(e: AuditEntry): string {
 	const restoredFrom = e.metadata?.revisionCreatedAt;
 	if (e.action === "restore_version" && typeof restoredFrom === "string") {
-		return `restored version from ${formatTimestamp(restoredFrom)}`;
+		return `Restored the version from ${formatTimestamp(restoredFrom)}`;
 	}
 	if (e.action === "rollback" && typeof restoredFrom === "string") {
 		const when = formatTimestamp(restoredFrom);
 		return e.metadata?.published === false
-			? `rolled back to the version from ${when}, as a draft`
-			: `rolled back to the version from ${when}`;
+			? `Rolled back to the version from ${when}, as a draft`
+			: `Rolled back to the version from ${when}`;
 	}
-	return e.action;
+	return ACTION_WORDS[e.action] ?? e.action;
+}
+
+const ACTION_WORDS: Record<AuditEntry["action"], string> = {
+	create: "Created",
+	update: "Edited",
+	delete: "Deleted",
+	publish: "Published",
+	unpublish: "Unpublished",
+	schedule: "Scheduled",
+	unschedule: "Cancelled scheduling",
+	restore: "Restored from the trash",
+	restore_version: "Restored an earlier version",
+	rollback: "Rolled back",
+	"media:upload": "Uploaded",
+	"media:delete": "Deleted a file",
+};
+
+const SENTENCES: Record<AuditEntry["action"], string> = {
+	create: "{who} created {entry}",
+	update: "{who} edited {entry}",
+	delete: "{who} deleted {entry}",
+	publish: "{who} published {entry}",
+	unpublish: "{who} unpublished {entry}",
+	schedule: "{who} scheduled {entry} to publish later",
+	unschedule: "{who} cancelled the scheduled publishing of {entry}",
+	restore: "{who} restored {entry} from the trash",
+	restore_version: "{who} restored an earlier version of {entry}",
+	rollback: "{who} rolled {entry} back to an earlier version",
+	"media:upload": "{who} uploaded {entry}",
+	"media:delete": "{who} deleted the file {entry}",
+};
+
+/** Who made a change: their name, or EmDash for changes nobody made by hand. */
+function whoLabel(e: AuditEntry, names: Map<string, string>): string {
+	return e.userId ? (names.get(e.userId) ?? e.userId) : "EmDash";
+}
+
+/** A change in one sentence, such as `Priya published "Old news"`. */
+function changeSentence(e: AuditEntry, names: Map<string, string>): string {
+	const title = typeof e.metadata?.title === "string" ? e.metadata.title : undefined;
+	const entry = title ? `“${title}”` : e.resourceType === "media" ? "a file" : "an entry";
+	const template = SENTENCES[e.action] ?? `{who}: ${e.action} {entry}`;
+	let sentence = template.replace("{who}", whoLabel(e, names)).replace("{entry}", entry);
+	const restoredFrom = e.metadata?.revisionCreatedAt;
+	if (
+		(e.action === "restore_version" || e.action === "rollback") &&
+		typeof restoredFrom === "string"
+	) {
+		sentence += `, from ${formatTimestamp(restoredFrom)}`;
+		if (e.action === "rollback" && e.metadata?.published === false) sentence += ", as a draft";
+	}
+	return sentence;
 }
 
 function formatTimestamp(value: string): string {
@@ -436,18 +483,39 @@ export default {
 					type: string;
 					page?: string;
 					action_id?: string;
-					value?: { cursor?: string };
+					value?: { cursor?: string; page_size?: number; id?: string };
+					query?: Record<string, string>;
 				};
 
 				const canRollBack = (routeCtx.user?.role ?? 0) >= ADMIN_ROLE;
+				const state = readState(interaction.query);
 				if (interaction.type === "page_load" && interaction.page === "/history") {
-					return buildHistoryBlocks(ctx, undefined, canRollBack);
+					return buildHistoryBlocks(ctx, state, canRollBack);
 				}
 				if (interaction.type === "page_load" && interaction.page === "widget:recent-activity") {
 					return buildRecentBlocks(ctx);
 				}
 				if (interaction.type === "block_action" && interaction.action_id === "load-page") {
-					return buildHistoryBlocks(ctx, interaction.value?.cursor, canRollBack);
+					const size = Number(interaction.value?.page_size);
+					return buildHistoryBlocks(
+						ctx,
+						{
+							pages: readCursors(interaction.value?.cursor),
+							size: PAGE_SIZES.includes(size) ? size : state.size,
+						},
+						canRollBack,
+					);
+				}
+				if (interaction.type === "block_action" && interaction.action_id === "open-entry") {
+					const id = interaction.value?.id;
+					return buildHistoryBlocks(
+						ctx,
+						{ ...state, entry: typeof id === "string" ? id : undefined },
+						canRollBack,
+					);
+				}
+				if (interaction.type === "block_action" && interaction.action_id === "close-entry") {
+					return buildHistoryBlocks(ctx, { ...state, entry: undefined }, canRollBack);
 				}
 				return { blocks: [] };
 			},
@@ -508,60 +576,171 @@ export default {
 
 // ── Block Kit helpers (plain objects, no @emdash-cms/blocks import) ──
 
-async function buildHistoryBlocks(ctx: PluginContext, cursor?: string, canRollBack = false) {
+const PAGE_SIZES = [25, 50, 100];
+const DEFAULT_PAGE_SIZE = 50;
+const PAGE_QUERY_MAX_LENGTH = 512;
+
+/**
+ * Where the history page is, kept in the admin page's URL query: the cursors that led to the
+ * current page (empty on the first), the page size and the change whose details are open.
+ */
+interface HistoryState {
+	pages: string[];
+	size: number;
+	entry?: string;
+}
+
+type PageQuery = Record<string, string> | undefined;
+
+function readCursors(value: unknown): string[] {
+	if (typeof value !== "string" || !value) return [];
 	try {
-		const result = await ctx.storage.entries!.query({
-			orderBy: { timestamp: "desc" },
-			limit: 50,
-			cursor,
-		});
-		const entries = result.items
-			.filter((item: { id: string; data: unknown }) => isAuditEntry(item.data))
-			.map((item: { id: string; data: unknown }) => ({
-				id: item.id,
-				...(item.data as AuditEntry),
-			}));
+		const parsed: unknown = JSON.parse(value);
+		return Array.isArray(parsed)
+			? parsed.filter((item): item is string => typeof item === "string")
+			: [];
+	} catch {
+		return [];
+	}
+}
+
+function readState(query: PageQuery): HistoryState {
+	const size = Number(query?.size);
+	return {
+		pages: readCursors(query?.pages),
+		size: PAGE_SIZES.includes(size) ? size : DEFAULT_PAGE_SIZE,
+		entry: query?.entry || undefined,
+	};
+}
+
+function stateQuery(state: HistoryState): Record<string, string> {
+	const query: Record<string, string> = {};
+	const pages = JSON.stringify(state.pages);
+	// A page query value holds at most 512 characters; deeper pages reload at the first page.
+	if (state.pages.length > 0 && pages.length <= PAGE_QUERY_MAX_LENGTH) query.pages = pages;
+	if (state.size !== DEFAULT_PAGE_SIZE) query.size = String(state.size);
+	if (state.entry) query.entry = state.entry;
+	return query;
+}
+
+async function loadPage(ctx: PluginContext, state: HistoryState) {
+	const result = await ctx.storage.entries!.query({
+		orderBy: { timestamp: "desc" },
+		limit: state.size,
+		cursor: state.pages.at(-1),
+	});
+	const entries = result.items
+		.filter((item: { id: string; data: unknown }) => isAuditEntry(item.data))
+		.map((item: { id: string; data: unknown }) => ({
+			id: item.id,
+			...(item.data as AuditEntry),
+		}));
+	let total: number | undefined;
+	try {
+		total = await ctx.storage.entries!.count?.();
+	} catch {
+		total = undefined;
+	}
+	return { entries, nextCursor: result.hasMore === false ? undefined : result.cursor, total };
+}
+
+/** The details panel of one change: what happened in words, its facts, and its versions. */
+function entryPanel(
+	e: AuditEntry & { id: string },
+	names: Map<string, string>,
+	kept: Set<string>,
+	canRollBack: boolean,
+) {
+	const title = typeof e.metadata?.title === "string" ? e.metadata.title : undefined;
+	const links = [versionLink(e), canRollBack ? rollbackLink(e, kept) : null].filter(
+		(link): link is NonNullable<typeof link> => link !== null,
+	);
+	return {
+		title: title ?? "Change",
+		close_action_id: "close-entry",
+		blocks: [
+			{ type: "section", text: changeSentence(e, names) },
+			{
+				type: "fields",
+				fields: [
+					{ label: "When", value: formatTimestamp(e.timestamp) },
+					{ label: "Who", value: whoLabel(e, names) },
+					{ label: "Action", value: actionLabel(e) },
+					...(e.collection ? [{ label: "Collection", value: e.collection }] : []),
+					{ label: e.resourceType === "media" ? "File ID" : "Entry ID", value: e.resourceId },
+				],
+			},
+			...(links.length > 0 ? [{ type: "actions", elements: links }] : []),
+		],
+	};
+}
+
+async function buildHistoryBlocks(ctx: PluginContext, state: HistoryState, canRollBack = false) {
+	try {
+		const { entries, nextCursor, total } = await loadPage(ctx, state);
+		const open = state.entry ? entries.find((e) => e.id === state.entry) : undefined;
+		const shownState = open ? state : { ...state, entry: undefined };
 
 		const [names, kept] = await Promise.all([
 			namesFor(entries, ctx),
-			canRollBack ? keptRevisions(entries, ctx) : new Set<string>(),
+			canRollBack && open ? keptRevisions([open], ctx) : new Set<string>(),
 		]);
+
+		const start = state.pages.length * state.size + 1;
+		const end = start + entries.length - 1;
+		const summary =
+			entries.length === 0
+				? undefined
+				: total !== undefined
+					? `${start}–${end} of ${total}`
+					: `${start}–${end}`;
 
 		return {
 			blocks: [
 				{ type: "header", text: "Audit History" },
 				{
 					type: "context",
-					text: "Who changed what, and when: saves, publishing, restored versions, rollbacks, scheduling, deletions and uploads",
+					text: "Every change to this site's content and media, newest first. Select a change to see its details and its versions.",
 				},
-				{ type: "divider" },
 				{
 					type: "table",
 					block_id: "history-table",
+					label: "Audit history",
 					columns: [
-						{ key: "time", label: "When", format: "relative_time" },
-						{ key: "who", label: "Who", format: "text" },
-						{ key: "action", label: "Action", format: "badge" },
-						{ key: "collection", label: "Collection", format: "text" },
-						{ key: "entry", label: "Entry", format: "text" },
-						{ key: "version", label: "Version", format: "element" },
-						...(canRollBack ? [{ key: "rollback", label: "Roll back", format: "element" }] : []),
+						{ key: "change", label: "What happened", format: "text" },
+						{
+							key: "collection",
+							label: "Collection",
+							format: "text",
+							width: "10rem",
+							hideable: true,
+						},
+						{ key: "time", label: "When", format: "relative_time", width: "10rem" },
 					],
 					rows: entries.map((e) => ({
+						id: e.id,
+						change: changeSentence(e, names),
+						collection: e.collection ?? "",
 						time: e.timestamp,
-						who: e.userId ? (names.get(e.userId) ?? e.userId) : "System",
-						action: actionLabel(e),
-						collection: e.collection ?? "-",
-						entry: entryLabel(e),
-						version: versionLink(e),
-						...(canRollBack ? { rollback: rollbackLink(e, kept) } : {}),
 					})),
+					row_key: "id",
+					row_action_id: "open-entry",
+					...(open ? { selected_row: open.id } : {}),
 					page_action_id: "load-page",
-					next_cursor: result.cursor,
-					empty_text: "No audit entries yet",
+					pagination: {
+						page_size: state.size,
+						page_sizes: PAGE_SIZES,
+						...(state.pages.length > 0
+							? { first: "", previous: JSON.stringify(state.pages.slice(0, -1)) }
+							: {}),
+						...(nextCursor ? { next: JSON.stringify([...state.pages, nextCursor]) } : {}),
+						...(summary ? { summary } : {}),
+					},
+					empty_text: "No changes yet. Saves, publishing, deletions and uploads show up here.",
 				},
-				{ type: "context", text: `Showing ${entries.length} entries` },
 			],
+			query: stateQuery(shownState),
+			...(open ? { panel: entryPanel(open, names, kept, canRollBack) } : {}),
 		};
 	} catch (error) {
 		ctx.log.error("Failed to fetch history", error);
@@ -590,13 +769,15 @@ async function buildRecentBlocks(ctx: PluginContext) {
 		return {
 			blocks: [
 				{
-					type: "fields",
-					fields: entries.slice(0, 4).map((e) => ({
-						label: `${e.action} · ${e.userId ? (names.get(e.userId) ?? e.userId) : "System"}`,
-						value: `${e.collection ? `${e.collection}: ` : ""}${entryLabel(e)}`,
+					type: "timeline",
+					items: entries.map((e) => ({
+						id: e.id,
+						timestamp: e.timestamp,
+						actor: { name: whoLabel(e, names) },
+						text: changeSentence(e, names),
+						...(e.collection ? { context: e.collection } : {}),
 					})),
 				},
-				{ type: "context", text: `${entries.length} changes` },
 			],
 		};
 	} catch (error) {

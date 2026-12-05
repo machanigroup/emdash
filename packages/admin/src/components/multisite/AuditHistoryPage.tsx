@@ -20,7 +20,7 @@ import {
 } from "../../lib/api/multisite-ops.js";
 import type { RollbackTarget } from "../../lib/api/rollback.js";
 import { cursorQuery, useCursorPages, useListUrlState } from "../../lib/list-url-state.js";
-import { formatDate } from "../../lib/utils.js";
+import { cn, formatDate } from "../../lib/utils.js";
 import { DetailsPanel } from "../DetailsPanel.js";
 import { getMutationError } from "../DialogError.js";
 import { PagedDataTable, type CursorPagination, type PagedColumn } from "../PagedDataTable.js";
@@ -42,6 +42,24 @@ const ACTION_LABELS: Record<string, MessageDescriptor> = {
 	rollback: msg`Rolled back to an earlier version`,
 	"media:upload": msg`Uploaded media`,
 	"media:delete": msg`Deleted media`,
+};
+
+type Sentence = (who: string, entry: string) => MessageDescriptor;
+
+/** Each action said in words, such as "Priya published “Old news”". */
+const ACTION_SENTENCES: Record<string, Sentence> = {
+	create: (who, entry) => msg`${who} created ${entry}`,
+	update: (who, entry) => msg`${who} edited ${entry}`,
+	delete: (who, entry) => msg`${who} deleted ${entry}`,
+	publish: (who, entry) => msg`${who} published ${entry}`,
+	unpublish: (who, entry) => msg`${who} unpublished ${entry}`,
+	schedule: (who, entry) => msg`${who} scheduled ${entry} to publish later`,
+	unschedule: (who, entry) => msg`${who} cancelled the scheduled publishing of ${entry}`,
+	restore: (who, entry) => msg`${who} restored ${entry} from the trash`,
+	restore_version: (who, entry) => msg`${who} restored an earlier version of ${entry}`,
+	rollback: (who, entry) => msg`${who} rolled ${entry} back to an earlier version`,
+	"media:upload": (who, entry) => msg`${who} uploaded ${entry}`,
+	"media:delete": (who, entry) => msg`${who} deleted the file ${entry}`,
 };
 
 /** The start of a local calendar day as an ISO datetime, or undefined for an empty input. */
@@ -132,6 +150,39 @@ function useActionLabel() {
 	};
 }
 
+/** Who made a change, in words: their name, or EmDash for changes nobody made by hand. */
+function useWho() {
+	const { t } = useLingui();
+	return (entry: AuditEntry) => (entry.userId ? (entry.userName ?? entry.userId) : t`EmDash`);
+}
+
+/** A change in one sentence, such as "Priya published “Old news”". */
+export function useActionSentence() {
+	const { t, i18n } = useLingui();
+	const who = useWho();
+	return (entry: AuditEntry) => {
+		const name = who(entry);
+		const subject = entry.title
+			? t`“${entry.title}”`
+			: entry.resourceType === "media"
+				? t`a file`
+				: t`an entry`;
+		if (entry.restoredFrom && (entry.action === "restore_version" || entry.action === "rollback")) {
+			const date = formatDate(entry.restoredFrom, i18n.locale, {
+				dateStyle: "medium",
+				timeStyle: "short",
+			});
+			return entry.action === "rollback"
+				? t`${name} rolled ${subject} back to the version from ${date}`
+				: t`${name} restored the version of ${subject} from ${date}`;
+		}
+		const sentence = ACTION_SENTENCES[entry.action];
+		if (sentence) return t(sentence(name, subject));
+		const action = entry.action;
+		return t`${name}: ${action} ${subject}`;
+	};
+}
+
 function When({ at }: { at: string }) {
 	const { i18n } = useLingui();
 	return (
@@ -159,35 +210,43 @@ export function AuditHistoryTable({
 }) {
 	const { t } = useLingui();
 	const actionLabel = useActionLabel();
+	const sentence = useActionSentence();
+	const who = useWho();
 	const columns: PagedColumn<AuditEntry>[] = [
 		{
-			key: "entry",
-			label: t`Entry`,
-			render: (entry) => entry.title ?? entry.resourceId,
+			key: "change",
+			label: t`What happened`,
+			render: sentence,
 		},
 		{
 			key: "site",
 			label: t`Site`,
+			width: "14rem",
 			render: (entry) => t`${entry.siteName} · ${entry.orgName}`,
 			hideable: true,
 		},
 		{
-			key: "action",
-			label: t`Action`,
-			render: actionLabel,
-			hideable: true,
+			key: "when",
+			label: t`When`,
+			width: "11rem",
+			render: (entry) => <When at={entry.timestamp} />,
+			title: (entry) => entry.timestamp,
 		},
 		{
 			key: "who",
 			label: t`Who`,
-			render: (entry) =>
-				entry.userId ? (
-					(entry.userName ?? entry.userId)
-				) : (
-					<span className="text-kumo-subtle">{t`System`}</span>
-				),
-			title: (entry) => entry.userName ?? entry.userId ?? undefined,
+			width: "10rem",
+			render: who,
 			hideable: true,
+			hiddenByDefault: true,
+		},
+		{
+			key: "action",
+			label: t`Action`,
+			width: "10rem",
+			render: actionLabel,
+			hideable: true,
+			hiddenByDefault: true,
 		},
 		{
 			key: "collection",
@@ -198,14 +257,19 @@ export function AuditHistoryTable({
 			hideable: true,
 			hiddenByDefault: true,
 		},
-		{
-			key: "when",
-			label: t`When`,
-			width: "9rem",
-			render: (entry) => <When at={entry.timestamp} />,
-			title: (entry) => entry.timestamp,
-		},
 	];
+	const card = (entry: AuditEntry) => (
+		<>
+			<span className="line-clamp-2 font-medium text-pretty text-kumo-default">
+				<bdi>{sentence(entry)}</bdi>
+			</span>
+			<span className="flex min-w-0 flex-wrap items-center gap-x-2 text-xs text-kumo-subtle">
+				<When at={entry.timestamp} />
+				<span aria-hidden="true">·</span>
+				<bdi className="min-w-0 truncate">{t`${entry.siteName} · ${entry.orgName}`}</bdi>
+			</span>
+		</>
+	);
 	return (
 		<PagedDataTable
 			fill
@@ -216,12 +280,36 @@ export function AuditHistoryTable({
 			loading={loading}
 			preferencesKey="audit-history"
 			onRowOpen={onOpen}
+			card={card}
 			openLabel={(entry) => t`Show the change to ${entry.title ?? entry.resourceId}`}
 			selectedKey={selectedKey}
 			pagination={pagination}
 			toolbar={toolbar}
 			empty={t`No changes match these filters.`}
 		/>
+	);
+}
+
+/**
+ * One filter. In the toolbar its control says what it filters; in the phone's filter sheet, where
+ * the filters stack, its name shows above it too.
+ */
+function FilterField({
+	label,
+	className,
+	children,
+}: {
+	label: string;
+	className?: string;
+	children: React.ReactNode;
+}) {
+	return (
+		<div className={cn("grid w-full min-w-0 gap-1", className)}>
+			<span aria-hidden="true" className="text-xs text-kumo-subtle @3xl:hidden">
+				{label}
+			</span>
+			{children}
+		</div>
 	);
 }
 
@@ -246,8 +334,13 @@ function AuditEntryDetails({
 }) {
 	const { t } = useLingui();
 	const actionLabel = useActionLabel();
+	const sentence = useActionSentence();
+	const siteName = entry.siteName;
 	return (
 		<div className="grid gap-6">
+			<p className="text-base leading-6 text-pretty">
+				<bdi>{sentence(entry)}</bdi> {t`on ${siteName}`}
+			</p>
 			<dl className="grid gap-4">
 				{detailRow(t`Action`, actionLabel(entry))}
 				{detailRow(t`When`, <When at={entry.timestamp} />)}
@@ -256,7 +349,7 @@ function AuditEntryDetails({
 					entry.userId ? (
 						(entry.userName ?? entry.userId)
 					) : (
-						<span className="text-kumo-subtle">{t`System`}</span>
+						<span className="text-kumo-subtle">{t`EmDash`}</span>
 					),
 				)}
 				{detailRow(t`Site`, t`${entry.siteName} · ${entry.orgName}`)}
@@ -362,7 +455,7 @@ export function AuditHistoryPage() {
 		options: Record<string, string>,
 		onChange: (value: string | null) => void,
 	) => (
-		<div className="w-full min-w-0 @md:w-40">
+		<FilterField label={label} className="@md:w-40">
 			<Select
 				size="sm"
 				className="w-full min-w-0"
@@ -371,36 +464,50 @@ export function AuditHistoryPage() {
 				items={options}
 				onValueChange={(next) => onChange(filterValue(next))}
 			/>
-		</div>
+		</FilterField>
 	);
 
 	const activeFilters =
 		[orgId, siteId, userId, action].filter((value) => value !== ANY).length +
 		[collection, from, to].filter(Boolean).length;
 	const toolbar = (
-		<ToolbarFilters active={activeFilters}>
+		<ToolbarFilters
+			active={activeFilters}
+			onClear={() =>
+				setFilter({
+					org: null,
+					site: null,
+					user: null,
+					action: null,
+					collection: null,
+					from: null,
+					to: null,
+				})
+			}
+		>
 			{filter(t`Organization`, orgId, orgItems, (next) => setFilter({ org: next, site: null }))}
 			{filter(t`Site`, siteId, siteItems, (next) => setFilter({ site: next }))}
 			{filter(t`User`, userId, userItems, (next) => setFilter({ user: next }))}
 			{filter(t`Action`, action, actionItems, (next) => setFilter({ action: next }))}
-			<form
-				className="w-full min-w-0 @md:w-36"
-				onSubmit={(event) => {
-					event.preventDefault();
-					setFilter({ collection: collectionDraft.trim() || null });
-				}}
-			>
-				<Input
-					size="sm"
-					dir="ltr"
-					aria-label={t`Collection`}
-					placeholder={t`Collection`}
-					value={collectionDraft}
-					onChange={(event) => setCollectionDraft(event.target.value)}
-					onBlur={() => setFilter({ collection: collectionDraft.trim() || null })}
-				/>
-			</form>
-			<div className="w-full min-w-0 @md:w-36">
+			<FilterField label={t`Collection`} className="@md:w-36">
+				<form
+					onSubmit={(event) => {
+						event.preventDefault();
+						setFilter({ collection: collectionDraft.trim() || null });
+					}}
+				>
+					<Input
+						size="sm"
+						dir="ltr"
+						aria-label={t`Collection`}
+						placeholder={t`Collection`}
+						value={collectionDraft}
+						onChange={(event) => setCollectionDraft(event.target.value)}
+						onBlur={() => setFilter({ collection: collectionDraft.trim() || null })}
+					/>
+				</form>
+			</FilterField>
+			<FilterField label={t`From`} className="@md:w-36">
 				<Input
 					size="sm"
 					type="date"
@@ -408,8 +515,8 @@ export function AuditHistoryPage() {
 					value={from}
 					onChange={(event) => setFilter({ from: event.target.value || null })}
 				/>
-			</div>
-			<div className="w-full min-w-0 @md:w-36">
+			</FilterField>
+			<FilterField label={t`To`} className="@md:w-36">
 				<Input
 					size="sm"
 					type="date"
@@ -417,21 +524,28 @@ export function AuditHistoryPage() {
 					value={to}
 					onChange={(event) => setFilter({ to: event.target.value || null })}
 				/>
-			</div>
+			</FilterField>
 		</ToolbarFilters>
 	);
 
 	return (
-		<div className="space-y-6 pb-6">
-			<div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-				<div>
-					<h1 className="text-2xl font-semibold leading-tight text-balance">{t`Audit history`}</h1>
-					<p className="mt-1.5 max-w-2xl text-sm leading-5 text-pretty text-kumo-subtle">
-						{t`Who changed what on every site, from each site's audit log. Sites without the Audit Log plugin have no entries.`}
+		<div className="space-y-4 sm:space-y-6">
+			<div className="flex items-start justify-between gap-3">
+				<div className="min-w-0">
+					<h1 className="text-xl font-semibold leading-tight text-balance sm:text-2xl">
+						{t`Audit history`}
+					</h1>
+					<p className="mt-1 max-w-2xl text-sm leading-5 text-pretty text-kumo-subtle">
+						{t`Every change on every site, newest first. Select a change to see its details. Sites without the Audit Log plugin have no entries.`}
 					</p>
 				</div>
-				<LinkButton href={auditCsvUrl(filters)} variant="secondary" icon={<DownloadSimple />}>
-					{t`Download CSV`}
+				<LinkButton
+					href={auditCsvUrl(filters)}
+					variant="secondary"
+					icon={<DownloadSimple aria-hidden="true" />}
+					className="shrink-0"
+				>
+					<span className="max-sm:sr-only">{t`Download CSV`}</span>
 				</LinkButton>
 			</div>
 

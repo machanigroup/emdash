@@ -110,7 +110,7 @@ describe("Dashboard layout", () => {
 		expect(overflowing.map((element) => element.outerHTML.slice(0, 80))).toEqual([]);
 	});
 
-	it("places plugin widgets by size, keeping Content above them on narrow screens", async () => {
+	it("spreads widgets over balanced columns, keeping Content above plugin widgets", async () => {
 		mockFetchDashboardStats.mockResolvedValue({
 			collections: [
 				{
@@ -140,7 +140,6 @@ describe("Dashboard layout", () => {
 		};
 		const card = (name: string) =>
 			screen.getByRole("heading", { name }).element().parentElement!.parentElement!;
-		const left = (name: string) => card(name).getBoundingClientRect().left;
 		const top = (name: string) => card(name).getBoundingClientRect().top;
 
 		await page.viewport(1440, 900);
@@ -153,12 +152,26 @@ describe("Dashboard layout", () => {
 		);
 		await expect.element(screen.getByRole("heading", { name: "Submissions" })).toBeInTheDocument();
 
-		expect(left("Submissions")).toBeCloseTo(left("Overview"), 0);
-		expect(left("Status")).toBeCloseTo(left("Content"), 0);
-		expect(left("Content")).toBeGreaterThan(left("Overview"));
+		const columns = () =>
+			screen.getByTestId("dashboard-grid").element().getAttribute("data-columns");
+		const lefts = () =>
+			new Set(
+				Array.from(
+					screen.getByTestId("dashboard-grid").element().querySelectorAll("h2"),
+					(heading) => Math.round(heading.getBoundingClientRect().left),
+				),
+			).size;
+		await expect.poll(columns).toBe("3");
+		expect(lefts()).toBe(3);
 
-		await page.viewport(900, 900);
-		await expect.poll(() => left("Content")).toBeCloseTo(left("Overview"), 0);
-		expect(top("Content")).toBeLessThan(top("Submissions"));
+		await page.viewport(600, 900);
+		await expect.poll(columns).toBe("2");
+		expect(lefts()).toBe(2);
+
+		await page.viewport(400, 900);
+		await expect.poll(columns).toBe("1");
+		expect(lefts()).toBe(1);
+		expect(top("Content")).toBeLessThan(top("Status"));
+		expect(top("Status")).toBeLessThan(top("Submissions"));
 	});
 });

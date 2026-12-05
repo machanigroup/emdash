@@ -228,7 +228,10 @@ describe("multi-site screens fit the admin's main column", () => {
 				pagination={{ pageSize: 50, onPageSizeChange: () => {}, onNext: () => {} }}
 			/>,
 		);
-		await expectVisibleText(screen, auditEntry.title!);
+		await expectVisibleText(
+			screen,
+			`Priya Venkataramana Subramanian published “${auditEntry.title}”`,
+		);
 		expect(layoutOverflow(column)).toEqual(FITS);
 	});
 });
