@@ -3,6 +3,16 @@ import * as React from "react";
 
 import { cn } from "../../lib/utils.js";
 
+/** A dashboard card fills its grid cell. */
+export const DASHBOARD_CARD_CLASSES = "min-h-0 flex-1";
+
+/**
+ * A dashboard card's body takes the card's height under its title and scrolls when its content is
+ * longer. On phones, where the dashboard itself scrolls, it stops at 20rem.
+ */
+export const DASHBOARD_CARD_BODY_CLASSES =
+	"max-h-80 min-h-0 flex-1 shrink overflow-y-auto overscroll-contain @md:max-h-none";
+
 /** A dashboard widget: a titled card whose body fills the rest. */
 export function DashboardCard({
 	title,
@@ -19,12 +29,14 @@ export function DashboardCard({
 	bodyClassName?: string;
 } & Omit<React.HTMLAttributes<HTMLDivElement>, "title">) {
 	return (
-		<LayerCard className={cn("min-w-0", className)} {...props}>
+		<LayerCard className={cn("min-w-0", DASHBOARD_CARD_CLASSES, className)} {...props}>
 			<LayerCard.Secondary className="flex min-w-0 items-center justify-between gap-3">
 				<h2 className="min-w-0 truncate">{title}</h2>
 				{action && <div className="shrink-0 text-sm font-normal">{action}</div>}
 			</LayerCard.Secondary>
-			<LayerCard.Primary className={cn("gap-0 p-0", bodyClassName)}>{children}</LayerCard.Primary>
+			<LayerCard.Primary className={cn("gap-0 p-0", DASHBOARD_CARD_BODY_CLASSES, bodyClassName)}>
+				{children}
+			</LayerCard.Primary>
 		</LayerCard>
 	);
 }

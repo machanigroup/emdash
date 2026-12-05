@@ -47,6 +47,7 @@ import { ArrowNext } from "./ArrowIcons";
 import { ContentStatusIcon, type ContentStatusState } from "./ContentStatusBadge.js";
 import { CoreUpdateBanner } from "./CoreUpdateBanner.js";
 import { AllCompanies } from "./dashboard/AllCompanies.js";
+import { DASHBOARD_CARD_BODY_CLASSES, DASHBOARD_CARD_CLASSES } from "./dashboard/DashboardCard.js";
 import { DashboardGreeting } from "./dashboard/DashboardGreeting.js";
 import {
 	attentionTotal,
@@ -151,148 +152,248 @@ export function Dashboard({ manifest }: DashboardProps) {
 		: [manifest.admin?.siteName ?? manifest.siteTitle ?? ""].filter(Boolean);
 
 	return (
-		<div className="@container space-y-6">
-			{manifest.marketplace && role >= ROLE_ADMIN && <MarketplaceMigrationBanner />}
-			<div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-				<DashboardGreeting
-					user={user}
-					context={context}
-					attention={attentionKnown ? attentionTotal(attention) : undefined}
-				/>
-				{manifest.admin?.quickActions !== false && <QuickActions manifest={manifest} />}
-			</div>
-
-			{canMonitor && (
-				<Tabs
-					value={view}
-					onValueChange={(value) => setView(value === "all" ? "all" : "site")}
-					tabs={[
-						{ value: "site", label: t`This site` },
-						{ value: "all", label: t`All companies` },
-					]}
-					className="w-full max-w-full sm:w-fit"
-					listClassName="w-full"
-				/>
-			)}
-
-			{view === "all" && canMonitor ? (
-				<AllCompanies orgs={orgs?.items ?? []} />
-			) : (
-				<>
-					<LandingPageCard manifest={manifest} />
-
-					<CoreUpdateBanner />
-
-					{isError && <DashboardDataError />}
-
-					{showDashboardData && stats && role >= ROLE_ADMIN && <SiteImportHint stats={stats} />}
-					{showDashboardData && stats && (
-						<SchedulerWarning stats={stats} canDismissPolicy={role >= ROLE_EDITOR} />
-					)}
-
-					{showAttention && (
-						<div
-							data-testid="dashboard-ops"
-							className="grid grid-cols-1 items-start gap-6 @xl:grid-cols-2 @4xl:grid-cols-3"
-						>
-							<div className={OPS_STACK_CLASSES}>
-								<NeedsAttention counts={attention} loading={!attentionKnown} />
-								{ops.showLeads && (
-									<Leads
-										data={ops.overview.data?.leads}
-										loading={ops.overview.isLoading}
-										error={ops.overview.isError}
-									/>
-								)}
-							</div>
-							<div className={OPS_STACK_CLASSES}>
-								<Publishing
-									data={ops.overview.data?.publishing}
-									loading={ops.overview.isLoading}
-									error={ops.overview.isError}
-									showCalendar={!manifest.admin?.hiddenNavItems?.includes("calendar")}
-								/>
-							</div>
-							<div className={OPS_STACK_CLASSES}>
-								{ops.showHealth && (
-									<SiteHealthCard
-										data={ops.overview.data?.health}
-										loading={ops.overview.isLoading}
-										error={ops.overview.isError}
-									/>
-								)}
-								{ops.showActivity && (
-									<TeamActivity
-										items={ops.overview.data?.activity?.items}
-										loading={ops.overview.isLoading}
-										error={ops.overview.isError}
-									/>
-								)}
-							</div>
-						</div>
-					)}
-
-					<div
-						className={cn(
-							"grid grid-cols-1 items-start gap-6 xl:grid-cols-3",
-							mainWidgets.length > 0 && "xl:grid-rows-[auto_1fr]",
+		<div data-testid="dashboard" className="@container h-full overflow-y-auto overscroll-contain">
+			<div className="flex min-h-full flex-col gap-4 p-4 @md:h-full @md:p-6">
+				{manifest.marketplace && role >= ROLE_ADMIN && <MarketplaceMigrationBanner />}
+				<div className="flex shrink-0 flex-col gap-3 @4xl:flex-row @4xl:items-end @4xl:justify-between">
+					<DashboardGreeting
+						user={user}
+						context={context}
+						attention={attentionKnown ? attentionTotal(attention) : undefined}
+					/>
+					<div className="flex min-w-0 flex-wrap items-center gap-2">
+						{canMonitor && (
+							<Tabs
+								value={view}
+								onValueChange={(value) => setView(value === "all" ? "all" : "site")}
+								tabs={[
+									{ value: "site", label: t`This site` },
+									{ value: "all", label: t`All companies` },
+								]}
+								className="w-full max-w-full sm:w-fit"
+								listClassName="w-full"
+							/>
 						)}
-					>
-						{showDashboardData && (
-							<div className="min-w-0 space-y-6 xl:col-span-2">
-								<SummaryMetrics
-									stats={stats}
-									loading={isLoading}
-									linkCalendar={
-										role >= ROLE_CONTRIBUTOR &&
-										!manifest.admin?.hiddenNavItems?.includes("calendar")
-									}
-								/>
-								<RecentActivity
-									items={stats?.recentItems ?? []}
-									loading={isLoading}
-									multipleCollections={visibleCollectionEntries(manifest.collections).length > 1}
-								/>
-								{stats &&
-									role >= ROLE_CONTRIBUTOR &&
-									stats.collections.some((collection) => collection.scheduled > 0) && (
-										<UpcomingScheduled manifest={manifest} />
-									)}
-							</div>
-						)}
-						{(showDashboardData || sideWidgets.length > 0) && (
-							<div
-								className={cn(
-									"min-w-0 space-y-6 xl:col-start-3 xl:row-start-1",
-									mainWidgets.length > 0 && "xl:row-span-2",
-								)}
-							>
-								{showDashboardData && (
-									<CollectionList
-										collections={stats?.collections ?? []}
-										manifest={manifest}
-										loading={isLoading}
-									/>
-								)}
-								<PluginWidgetCards widgets={sideWidgets} />
-							</div>
-						)}
-						{mainWidgets.length > 0 && (
-							<div className="min-w-0 space-y-6 xl:col-span-2 xl:col-start-1">
-								<PluginWidgetCards widgets={mainWidgets} />
-							</div>
-						)}
+						{manifest.admin?.quickActions !== false && <QuickActions manifest={manifest} />}
 					</div>
-				</>
-			)}
+				</div>
+
+				{view === "all" && canMonitor ? (
+					<div className="min-h-0 flex-1 @md:overflow-y-auto">
+						<AllCompanies orgs={orgs?.items ?? []} />
+					</div>
+				) : (
+					<>
+						<div className="flex shrink-0 flex-col gap-3 empty:hidden @md:max-h-[40%] @md:overflow-y-auto">
+							<LandingPageCard manifest={manifest} />
+							<CoreUpdateBanner />
+							{isError && <DashboardDataError />}
+							{showDashboardData && stats && role >= ROLE_ADMIN && <SiteImportHint stats={stats} />}
+							{showDashboardData && stats && (
+								<SchedulerWarning stats={stats} canDismissPolicy={role >= ROLE_EDITOR} />
+							)}
+						</div>
+
+						<DashboardGrid
+							cells={[
+								showAttention && {
+									key: "attention",
+									testId: "dashboard-ops",
+									node: <NeedsAttention counts={attention} loading={!attentionKnown} />,
+								},
+								showAttention && {
+									key: "publishing",
+									weight: 2,
+									node: (
+										<Publishing
+											data={ops.overview.data?.publishing}
+											loading={ops.overview.isLoading}
+											error={ops.overview.isError}
+											showCalendar={!manifest.admin?.hiddenNavItems?.includes("calendar")}
+										/>
+									),
+								},
+								showAttention &&
+									ops.showHealth && {
+										key: "health",
+										node: (
+											<SiteHealthCard
+												data={ops.overview.data?.health}
+												loading={ops.overview.isLoading}
+												error={ops.overview.isError}
+											/>
+										),
+									},
+								showAttention &&
+									ops.showActivity && {
+										key: "activity",
+										weight: 2,
+										node: (
+											<TeamActivity
+												items={ops.overview.data?.activity?.items}
+												loading={ops.overview.isLoading}
+												error={ops.overview.isError}
+											/>
+										),
+									},
+								showAttention &&
+									ops.showLeads && {
+										key: "leads",
+										node: (
+											<Leads
+												data={ops.overview.data?.leads}
+												loading={ops.overview.isLoading}
+												error={ops.overview.isError}
+											/>
+										),
+									},
+								showDashboardData && {
+									key: "overview",
+									node: (
+										<SummaryMetrics
+											stats={stats}
+											loading={isLoading}
+											linkCalendar={
+												role >= ROLE_CONTRIBUTOR &&
+												!manifest.admin?.hiddenNavItems?.includes("calendar")
+											}
+										/>
+									),
+								},
+								showDashboardData && {
+									key: "content",
+									node: (
+										<CollectionList
+											collections={stats?.collections ?? []}
+											manifest={manifest}
+											loading={isLoading}
+										/>
+									),
+								},
+								...pluginCells(sideWidgets),
+								showDashboardData && {
+									key: "recent",
+									weight: 2,
+									node: (
+										<RecentActivity
+											items={stats?.recentItems ?? []}
+											loading={isLoading}
+											multipleCollections={
+												visibleCollectionEntries(manifest.collections).length > 1
+											}
+										/>
+									),
+								},
+								showDashboardData &&
+									stats &&
+									role >= ROLE_CONTRIBUTOR &&
+									stats.collections.some((collection) => collection.scheduled > 0) && {
+										key: "upcoming",
+										node: <UpcomingScheduled manifest={manifest} />,
+									},
+								...pluginCells(mainWidgets),
+							]}
+						/>
+					</>
+				)}
+			</div>
+		</div>
+	);
+}
+
+/** Plugin widgets as dashboard cards: half and full widgets ask for as much room as a list. */
+function pluginCells(list: DashboardWidget[]): DashboardGridCell[] {
+	return list.map((widget) => ({
+		key: `plugin:${widget.pluginId}:${widget.id}`,
+		weight: widget.size === "third" ? 1 : 2,
+		node: <PluginWidgetCard widget={widget} />,
+	}));
+}
+
+interface DashboardGridCell {
+	key: string;
+	node: React.ReactNode;
+	/** How much of a column the card asks for: 2 for lists, 1 for summaries. */
+	weight?: number;
+	testId?: string;
+}
+
+/** Lists share what a column has left, keeping at least 8rem; summaries keep their size if they can. */
+const LIST_CELL_CLASSES = "@md:min-h-32 @md:flex-[1_1_0]";
+const SUMMARY_CELL_CLASSES = "min-h-0 @md:flex-[0_1_auto]";
+
+/** Container widths, in rem, from which the dashboard has two and three columns. */
+const TWO_COLUMNS_REM = 28;
+const THREE_COLUMNS_REM = 56;
+
+/** How many columns of cards fit the element's width. */
+function useColumnCount(ref: React.RefObject<HTMLElement | null>) {
+	const [count, setCount] = React.useState(1);
+	React.useLayoutEffect(() => {
+		const element = ref.current;
+		if (!element) return;
+		const update = () => {
+			const rem = Number.parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+			const width = element.clientWidth / rem;
+			setCount(width >= THREE_COLUMNS_REM ? 3 : width >= TWO_COLUMNS_REM ? 2 : 1);
+		};
+		update();
+		const observer = new ResizeObserver(update);
+		observer.observe(element);
+		return () => observer.disconnect();
+	}, [ref]);
+	return count;
+}
+
+/**
+ * The dashboard's cards in one column on phones, two from 28rem and three from 56rem. Each card
+ * goes, in order, to the column with the least asked for so far, so columns stay balanced and
+ * never leave holes. From 28rem the grid takes the height left under the greeting: the cards of
+ * a column share it: summaries keep their size while they fit, lists share the rest, the last card
+ * of a column grows to its end, and a card whose content is longer scrolls inside itself, so the
+ * dashboard always fits the screen.
+ */
+function DashboardGrid({ cells }: { cells: Array<DashboardGridCell | false | null | undefined> }) {
+	const ref = React.useRef<HTMLDivElement>(null);
+	const count = useColumnCount(ref);
+	const columns: DashboardGridCell[][] = Array.from({ length: count }, () => []);
+	const load: number[] = Array.from({ length: count }).fill(0) as number[];
+	for (const cell of cells) {
+		if (!cell) continue;
+		const index = load.indexOf(Math.min(...load));
+		columns[index]!.push(cell);
+		load[index]! += cell.weight ?? 1;
+	}
+	return (
+		<div
+			ref={ref}
+			data-testid="dashboard-grid"
+			data-columns={count}
+			className="grid gap-4 @md:min-h-0 @md:flex-1"
+			style={{ gridTemplateColumns: `repeat(${count}, minmax(0, 1fr))` }}
+		>
+			{columns.map((column, index) => (
+				<div key={index} className="flex min-h-0 min-w-0 flex-col gap-4">
+					{column.map((cell, row) => (
+						<div
+							key={cell.key}
+							data-testid={cell.testId}
+							className={cn(
+								"flex min-w-0 flex-col",
+								(cell.weight ?? 1) > 1 ? LIST_CELL_CLASSES : SUMMARY_CELL_CLASSES,
+								row === column.length - 1 && "@md:grow",
+							)}
+						>
+							{cell.node}
+						</div>
+					))}
+				</div>
+			))}
 		</div>
 	);
 }
 
 const FORMS_PLUGIN_ID = "emdash-forms";
-
-/** In a column narrower than @4xl the stacks dissolve, so their cards flow through the two-column grid. */
-const OPS_STACK_CLASSES = "contents @4xl:flex @4xl:min-w-0 @4xl:flex-col @4xl:gap-6";
 
 /**
  * The operations overview and the optional sources behind Needs attention, all
@@ -778,9 +879,9 @@ function SummaryMetrics({
 	}
 
 	return (
-		<LayerCard>
+		<LayerCard className={DASHBOARD_CARD_CLASSES}>
 			<DashboardCardHeading>{t`Overview`}</DashboardCardHeading>
-			<LayerCard.Primary className="p-0">
+			<LayerCard.Primary className={cn("p-0", DASHBOARD_CARD_BODY_CLASSES)}>
 				{loading ? (
 					<div className={METRIC_GRID_CLASSES}>
 						{[1, 2, 3].map((i) => (
@@ -871,9 +972,9 @@ function CollectionList({
 	const hiddenCount = visibleCollections.length - shownCollections.length;
 
 	return (
-		<LayerCard>
+		<LayerCard className={DASHBOARD_CARD_CLASSES}>
 			<DashboardCardHeading>{t`Content`}</DashboardCardHeading>
-			<LayerCard.Primary className="gap-0 p-0">
+			<LayerCard.Primary className={cn("gap-0 p-0", DASHBOARD_CARD_BODY_CLASSES)}>
 				{loading ? (
 					<SkeletonRows count={3} />
 				) : visibleCollections.length === 0 ? (
@@ -970,9 +1071,9 @@ function UpcomingScheduled({ manifest }: { manifest: AdminManifest }) {
 		.slice(0, UPCOMING_LIMIT);
 
 	return (
-		<LayerCard data-testid="dashboard-upcoming-scheduled">
+		<LayerCard data-testid="dashboard-upcoming-scheduled" className={DASHBOARD_CARD_CLASSES}>
 			<DashboardCardHeading>{t`Coming up`}</DashboardCardHeading>
-			<LayerCard.Primary>
+			<LayerCard.Primary className={DASHBOARD_CARD_BODY_CLASSES}>
 				{isLoading ? (
 					<SkeletonRows count={3} />
 				) : isError ? (
@@ -1034,9 +1135,9 @@ function RecentActivity({
 		multipleCollections || new Set(items.map((item) => item.collection)).size > 1;
 
 	return (
-		<LayerCard>
+		<LayerCard className={DASHBOARD_CARD_CLASSES}>
 			<DashboardCardHeading>{t`Recent Activity`}</DashboardCardHeading>
-			<LayerCard.Primary className="gap-0 p-0">
+			<LayerCard.Primary className={cn("@container gap-0 p-0", DASHBOARD_CARD_BODY_CLASSES)}>
 				{loading ? (
 					<SkeletonRows count={5} />
 				) : items.length === 0 ? (
@@ -1045,7 +1146,7 @@ function RecentActivity({
 					<ul
 						className={cn(
 							"grid grid-cols-[minmax(0,1fr)_auto] gap-x-4 divide-y divide-kumo-line",
-							showCollection && "sm:grid-cols-[minmax(0,1fr)_auto_auto]",
+							showCollection && "@sm:grid-cols-[minmax(0,1fr)_auto_auto]",
 						)}
 					>
 						{items.map((item) => {
@@ -1073,7 +1174,7 @@ function RecentActivity({
 											<span
 												dir="auto"
 												title={item.collectionLabel}
-												className="hidden max-w-40 truncate text-kumo-subtle sm:block"
+												className="hidden max-w-40 truncate text-kumo-subtle @sm:block"
 											>
 												{item.collectionLabel}
 											</span>
@@ -1142,12 +1243,6 @@ function dashboardWidgets(manifest: AdminManifest): DashboardWidget[] {
 	return widgets;
 }
 
-function PluginWidgetCards({ widgets }: { widgets: DashboardWidget[] }) {
-	return widgets.map((widget) => (
-		<PluginWidgetCard key={`${widget.pluginId}:${widget.id}`} widget={widget} />
-	));
-}
-
 function PluginWidgetCard({
 	widget,
 }: {
@@ -1162,9 +1257,9 @@ function PluginWidgetCard({
 	);
 
 	return (
-		<LayerCard>
+		<LayerCard className={DASHBOARD_CARD_CLASSES}>
 			<DashboardCardHeading>{title}</DashboardCardHeading>
-			<LayerCard.Primary>
+			<LayerCard.Primary className={DASHBOARD_CARD_BODY_CLASSES}>
 				{WidgetComponent ? (
 					<WidgetComponent />
 				) : (

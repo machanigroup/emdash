@@ -1,26 +1,30 @@
-import { Badge, Button } from "@cloudflare/kumo";
+import { Badge, Button, Dialog } from "@cloudflare/kumo";
 import { useLingui } from "@lingui/react/macro";
-import { Funnel } from "@phosphor-icons/react";
+import { Funnel, X } from "@phosphor-icons/react";
 import * as React from "react";
 
-import { cn } from "../lib/utils.js";
+/** A dialog that rises from the bottom of the screen, full width, as a phone's sheet does. */
+const SHEET_CLASSES =
+	"top-auto bottom-0 flex max-h-[85dvh] w-full max-w-full flex-col overflow-hidden rounded-b-none p-0 sm:top-auto sm:max-h-[85dvh]";
 
 /**
  * Filters for a `PagedDataTable` toolbar. In a table at least 48rem wide they sit in the
- * toolbar's line; in a narrower one a Filters button, with the number of filters in use,
- * shows and hides them, so a phone's screen isn't taken up by filters.
+ * toolbar's line; in a narrower one a Filter button, with the number of filters in use, opens
+ * them in a sheet, one under another, so a phone's screen isn't taken up by filters.
  */
 export function ToolbarFilters({
 	active,
 	children,
+	onClear,
 }: {
 	/** How many of the filters are set. */
 	active: number;
 	children: React.ReactNode;
+	/** Clears every filter, offered in the sheet while any is set. */
+	onClear?: () => void;
 }) {
 	const { t } = useLingui();
 	const [open, setOpen] = React.useState(false);
-	const id = React.useId();
 	return (
 		<>
 			<Button
@@ -28,22 +32,40 @@ export function ToolbarFilters({
 				size="sm"
 				className="@3xl:hidden"
 				icon={<Funnel aria-hidden="true" />}
-				aria-expanded={open}
-				aria-controls={id}
-				onClick={() => setOpen((value) => !value)}
+				aria-haspopup="dialog"
+				onClick={() => setOpen(true)}
 			>
-				{t`Filters`}
+				{t`Filter`}
 				{active > 0 && <Badge variant="primary">{active}</Badge>}
 			</Button>
-			<div
-				id={id}
-				className={cn(
-					"min-w-0 flex-wrap items-center gap-2 @3xl:contents",
-					open ? "flex basis-full" : "hidden",
-				)}
-			>
-				{children}
-			</div>
+			<div className="hidden min-w-0 flex-wrap items-center gap-2 @3xl:contents">{children}</div>
+			<Dialog.Root open={open} onOpenChange={setOpen}>
+				<Dialog className={SHEET_CLASSES} style={{ maxWidth: "none" }}>
+					<div className="flex shrink-0 items-center justify-between gap-2 border-b border-kumo-line px-4 py-3">
+						<Dialog.Title className="text-base font-semibold">{t`Filter`}</Dialog.Title>
+						<Button
+							variant="ghost"
+							size="sm"
+							shape="square"
+							aria-label={t`Close`}
+							onClick={() => setOpen(false)}
+						>
+							<X aria-hidden="true" size={16} />
+						</Button>
+					</div>
+					<div className="grid min-h-0 flex-1 gap-3 overflow-y-auto p-4">{open && children}</div>
+					<div className="flex shrink-0 items-center justify-end gap-2 border-t border-kumo-line px-4 py-3">
+						{onClear && active > 0 && (
+							<Button variant="ghost" onClick={onClear}>
+								{t`Clear filters`}
+							</Button>
+						)}
+						<Button variant="primary" onClick={() => setOpen(false)}>
+							{t`Done`}
+						</Button>
+					</div>
+				</Dialog>
+			</Dialog.Root>
 		</>
 	);
 }

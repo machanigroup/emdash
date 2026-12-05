@@ -76,39 +76,17 @@ describe("audit-log admin responses", () => {
 		const response = await admin({ type: "page_load", page: "/history" });
 		expectValid(response);
 
-		const table = response.blocks[3] as Record<string, unknown>;
+		const table = response.blocks[2] as Record<string, unknown>;
 		expect(table).toMatchObject({
 			type: "table",
 			page_action_id: "load-page",
-			empty_text: "No audit entries yet",
+			row_action_id: "open-entry",
+			pagination: { page_size: 50 },
 		});
 		expect(table.rows).toEqual([]);
 	});
 
-	it("returns a valid populated history table and its cursor", async () => {
-		const ctx = createCtx(async () => ({ items: [firstEntry], cursor: "cursor-2", hasMore: true }));
-		const response = await admin({ type: "page_load", page: "/history" }, ctx);
-		expectValid(response);
-
-		const table = response.blocks[3] as Record<string, unknown>;
-		expect(table).toMatchObject({
-			block_id: "history-table",
-			page_action_id: "load-page",
-			next_cursor: "cursor-2",
-		});
-		expect(table.rows).toEqual([
-			{
-				action: "create",
-				entry: "post-1",
-				collection: "posts",
-				time: firstEntry.data.timestamp,
-				version: null,
-				who: "System",
-			},
-		]);
-	});
-
-	it("uses the cursor from a table action to load the next page", async () => {
+	it("says each change in words and pages forward and back", async () => {
 		const query = vi.fn(async ({ cursor }: QueryOptions) =>
 			cursor === "cursor-2"
 				? { items: [secondEntry], cursor: undefined, hasMore: false }
@@ -117,32 +95,76 @@ describe("audit-log admin responses", () => {
 		const ctx = createCtx(query);
 		const firstPage = await admin({ type: "page_load", page: "/history" }, ctx);
 		expectValid(firstPage);
-		const table = firstPage.blocks[3] as Record<string, unknown>;
-		const response = await admin(
+		const table = firstPage.blocks[2] as {
+			rows: unknown[];
+			pagination: { next?: string; previous?: string; first?: string };
+			page_action_id: string;
+			block_id: string;
+		};
+		expect(table.rows).toEqual([
+			{
+				id: "entry-1",
+				change: "EmDash created an entry",
+				collection: "posts",
+				time: firstEntry.data.timestamp,
+			},
+		]);
+		expect(table.pagination.previous).toBeUndefined();
+		expect(table.pagination.next).toBeDefined();
+
+		const second = await admin(
 			{
 				type: "block_action",
 				action_id: table.page_action_id,
 				block_id: table.block_id,
-				value: { cursor: table.next_cursor, sort: null },
+				value: { cursor: table.pagination.next, page_size: 50 },
+			},
+			ctx,
+		);
+		expectValid(second);
+		expect(query).toHaveBeenLastCalledWith(expect.objectContaining({ cursor: "cursor-2" }));
+		const secondTable = second.blocks[2] as typeof table;
+		expect(secondTable.rows).toEqual([
+			{
+				id: "entry-2",
+				change: "EmDash edited an entry",
+				collection: "posts",
+				time: secondEntry.data.timestamp,
+			},
+		]);
+		expect(secondTable.pagination.next).toBeUndefined();
+		expect(secondTable.pagination.previous).toBe("[]");
+		expect(second.query).toEqual({ pages: JSON.stringify(["cursor-2"]) });
+	});
+
+	it("opens a change's details in a panel and keeps the page in the query", async () => {
+		const ctx = createCtx(async () => ({ items: [firstEntry], hasMore: false }));
+		const response = await admin(
+			{
+				type: "block_action",
+				action_id: "open-entry",
+				value: { id: "entry-1" },
+				query: { size: "25" },
 			},
 			ctx,
 		);
 		expectValid(response);
-		expect((response.blocks[3] as Record<string, unknown>).next_cursor).toBeUndefined();
-		expect((response.blocks[3] as Record<string, unknown>).rows).toEqual([
-			{
-				action: "update",
-				entry: "post-2",
-				collection: "posts",
-				time: secondEntry.data.timestamp,
-				version: null,
-				who: "System",
-			},
-		]);
+		expect(response.query).toEqual({ size: "25", entry: "entry-1" });
+		expect(response.panel).toMatchObject({ title: "Change", close_action_id: "close-entry" });
+		expect(response.panel.blocks[0]).toEqual({ type: "section", text: "EmDash created an entry" });
+		expect((response.blocks[2] as Record<string, unknown>).selected_row).toBe("entry-1");
+
+		const closed = await admin(
+			{ type: "block_action", action_id: "close-entry", query: response.query },
+			ctx,
+		);
+		expectValid(closed);
+		expect(closed.panel).toBeUndefined();
+		expect(closed.query).toEqual({ size: "25" });
 	});
 
 	it.each([
-		["populated", [firstEntry], { type: "fields" }],
+		["populated", [firstEntry], { type: "timeline" }],
 		["empty", [], { type: "context", text: "No recent activity" }],
 	])("returns a valid %s recent-activity widget", async (_name, items, expected) => {
 		const response = await admin(

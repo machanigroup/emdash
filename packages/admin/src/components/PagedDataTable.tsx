@@ -55,6 +55,11 @@ export interface PagedDataTableProps<Row> {
 	rowKey: (row: Row) => string;
 	/** Opens a row's details, such as in a side panel. Rows then open on click or Enter. */
 	onRowOpen?: (row: Row) => void;
+	/**
+	 * What a row shows as a card below 28rem of width, such as a sentence and a line of details.
+	 * Defaults to the first column's value over the other columns' labels and values.
+	 */
+	card?: (row: Row) => React.ReactNode;
 	/** Label for the button that opens a row on phones and for screen readers. */
 	openLabel?: (row: Row) => string;
 	selectedKey?: string | null;
@@ -181,6 +186,7 @@ export function PagedDataTable<Row>({
 	rows,
 	rowKey,
 	onRowOpen,
+	card,
 	openLabel,
 	selectedKey,
 	pagination,
@@ -363,7 +369,9 @@ export function PagedDataTable<Row>({
 						<ul className="hidden flex-col @max-md:flex">
 							{rows.map((row) => {
 								const key = rowKey(row);
-								const body = (
+								const body = card ? (
+									card(row)
+								) : (
 									<>
 										<span className="block truncate font-medium text-kumo-default">
 											<bdi>{primary?.render(row)}</bdi>
@@ -434,7 +442,12 @@ function PaginationBar({
 }) {
 	const { t } = useLingui();
 	const sizes = pagination.pageSizes ?? DEFAULT_PAGE_SIZES;
-	const control = (labelText: string, icon: React.ReactNode, handler: (() => void) | undefined) => (
+	const control = (
+		labelText: string,
+		icon: React.ReactNode,
+		handler: (() => void) | undefined,
+		edge = false,
+	) => (
 		<Button
 			variant="ghost"
 			size="sm"
@@ -442,7 +455,7 @@ function PaginationBar({
 			aria-label={labelText}
 			disabled={disabled || !handler}
 			onClick={handler}
-			className="rtl:[&_svg]:-scale-x-100"
+			className={cn("rtl:[&_svg]:-scale-x-100", edge && "@max-md:hidden")}
 		>
 			{icon}
 		</Button>
@@ -450,13 +463,13 @@ function PaginationBar({
 	return (
 		<nav
 			aria-label={t`Pages`}
-			className="flex flex-wrap items-center justify-between gap-2 border-t border-kumo-line px-3 py-1.5"
+			className="flex items-center justify-between gap-2 border-t border-kumo-line px-3 py-1.5"
 		>
-			<span role="status" className="min-w-0 truncate text-sm text-kumo-subtle">
+			<span role="status" className="min-w-0 flex-1 truncate text-sm text-kumo-subtle">
 				{pagination.summary ?? ""}
 			</span>
-			<div className="flex flex-wrap items-center gap-1">
-				<div className="w-24">
+			<div className="flex items-center gap-1">
+				<div className="w-24 @max-md:hidden">
 					<Select
 						size="sm"
 						aria-label={t`Rows per page`}
@@ -470,6 +483,7 @@ function PaginationBar({
 					t`First page`,
 					<CaretDoubleLeft aria-hidden="true" size={16} />,
 					pagination.onFirst,
+					true,
 				)}
 				{control(
 					t`Previous page`,
@@ -481,6 +495,7 @@ function PaginationBar({
 					t`Last page`,
 					<CaretDoubleRight aria-hidden="true" size={16} />,
 					pagination.onLast,
+					true,
 				)}
 			</div>
 		</nav>

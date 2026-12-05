@@ -612,7 +612,7 @@ const dashboardRoute = createRoute({
 	getParentRoute: () => adminLayoutRoute,
 	path: "/",
 	component: DashboardPage,
-	staticData: { pageTitle: msg`Dashboard` },
+	staticData: { pageTitle: msg`Dashboard`, fullBleed: true },
 });
 
 function DashboardPage() {

@@ -69,10 +69,9 @@ describe("AuditHistoryPage", () => {
 		const screen = await render(<AuditHistoryPage />);
 		const launch = screen.getByRole("row", { name: /Launch/ });
 		await expect.element(launch).toHaveTextContent("Machani Group");
-		await expect.element(launch).toHaveTextContent("Published");
+		await expect.element(launch).toHaveTextContent(/published “Launch”/);
 		const upload = screen.getByRole("row", { name: /Svasa Life/ });
-		await expect.element(upload).toHaveTextContent("System");
-		await expect.element(upload).toHaveTextContent("Uploaded media");
+		await expect.element(upload).toHaveTextContent(/^EmDash uploaded/);
 	});
 
 	it("names the date of a restored version", async () => {
@@ -82,7 +81,7 @@ describe("AuditHistoryPage", () => {
 		const screen = await render(<AuditHistoryPage />);
 		await expect
 			.element(screen.getByRole("row", { name: /Launch/ }))
-			.toHaveTextContent(/Restored version from .*2026/);
+			.toHaveTextContent(/restored the version of “Launch” from .*2026/);
 	});
 
 	it("offers Roll back on publish rows, and explains when the version is gone", async () => {

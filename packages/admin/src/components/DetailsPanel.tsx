@@ -36,6 +36,7 @@ export function DetailsPanel({
 			aria-modal="false"
 			aria-labelledby={titleId}
 			tabIndex={-1}
+			style={{ maxWidth: "none" }}
 			onKeyDown={(event) => {
 				if (event.key === "Escape") {
 					event.stopPropagation();
