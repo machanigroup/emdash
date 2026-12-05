@@ -105,16 +105,25 @@ const VARIANTS: Variant[] = FULL
  * failing the moment any other route regresses. Each entry runs as an expected failure: when it
  * is fixed, the test reports it and the entry has to go. Each names the issue that tracks it.
  */
-const KNOWN_FAILURES: Record<
-	string,
-	{ checks: Check[]; only?: "phones" | "desktops"; why: string }
-> = {
+const KNOWN_FAILURES: Record<string, { checks: Check[]; only?: Device; why: string }> = {
+	"/": {
+		checks: ["overlap"],
+		only: "tablets",
+		why: "tablets: a Recent activity link overlaps the For me link and the Open tasks heading (machanigroup/cms#156)",
+	},
 	"/content/$collection/$id": {
 		checks: ["alignment"],
 		only: "phones",
-		why: "phones: the editor bar's action grid has uneven gaps around the save button (TRACKING_ISSUE)",
+		why: "phones: the editor bar's action grid has uneven gaps around the save button (machanigroup/cms#156)",
 	},
 };
+
+type Device = "phones" | "tablets" | "desktops";
+
+/** Phones are narrower than 768, tablets from 768 up to 1024, desktops 1024 and up. */
+function deviceOf(width: number): Device {
+	return width < 768 ? "phones" : width < 1024 ? "tablets" : "desktops";
+}
 
 type Check = "window" | "sideways" | "overlap" | "clipping" | "alignment" | "tap targets";
 
@@ -203,8 +212,12 @@ async function resolveParams(serverInfo: ServerInfo): Promise<Params> {
 	]);
 	const first = (value: any) => (Array.isArray(value) ? value[0] : undefined);
 	const plugins: Record<string, any> = manifest?.data?.plugins ?? manifest?.plugins ?? {};
-	const withPage = Object.entries(plugins).find(([, plugin]) => plugin?.adminPages?.length);
-	const withSettings = Object.entries(plugins).find(
+	// The Webhooks plugin is a real plugin, so its pages are the ones opened when it's installed.
+	const byPreference = Object.entries(plugins).toSorted(
+		([a], [b]) => Number(b === "webhook-notifier") - Number(a === "webhook-notifier"),
+	);
+	const withPage = byPreference.find(([, plugin]) => plugin?.adminPages?.length);
+	const withSettings = byPreference.find(
 		([, plugin]) => plugin?.settingsSchema || plugin?.hasSettings,
 	);
 	return {
@@ -602,8 +615,7 @@ test.describe("admin layout suite", () => {
 				const target = urlFor(path, params!);
 				test.skip("skip" in target, "skip" in target ? target.skip : "");
 				const known = KNOWN_FAILURES[path];
-				const expectFail =
-					!!known && (!known.only || (known.only === "phones" ? phone : screen.width >= 1024));
+				const expectFail = !!known && (!known.only || known.only === deviceOf(screen.width));
 				if (expectFail)
 					testInfo.annotations.push({ type: "known layout failure", description: known.why });
 				test.fail(expectFail);
