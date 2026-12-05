@@ -1637,6 +1637,23 @@ function ContentEditPage() {
 		void navigate({ search: preservedSearch as never, replace: true });
 	}, [searchParams, navigate]);
 
+	const handleRequestFieldFocus = React.useCallback(
+		(field: string) => {
+			void navigate({ search: { ...searchParams, field } as never, replace: true });
+		},
+		[searchParams, navigate],
+	);
+	const handleOpenEntry = React.useCallback(
+		(target: { collection: string; id: string; field?: string }) => {
+			void navigate({
+				to: "/content/$collection/$id",
+				params: { collection: target.collection, id: target.id },
+				search: target.field ? { field: target.field } : {},
+			});
+		},
+		[navigate],
+	);
+
 	const handleRevisionOpened = React.useCallback(() => {
 		const { revision: _, ...preservedSearch } = searchParams;
 		void navigate({ search: preservedSearch as never, replace: true });
@@ -2727,6 +2744,8 @@ function ContentEditPage() {
 				fieldLinkReady && typeof searchParams.field === "string" ? searchParams.field : undefined
 			}
 			onFieldFocused={handleFieldFocused}
+			onRequestFieldFocus={handleRequestFieldFocus}
+			onOpenEntry={handleOpenEntry}
 			openRevisionId={
 				typeof searchParams.revision === "string" && !rollbackRevisionId
 					? searchParams.revision

@@ -236,6 +236,65 @@ Use the `isPreview` flag returned by `getEmDashEntry` to show that the page came
 	that indicates edit/preview mode. You only need a custom preview banner for shared preview links.
 </Aside>
 
+## Click to edit in the editor's preview
+
+The content editor can show the entry's preview beside its fields. With click-to-edit turned on, an editor can click a heading, paragraph, image, or section in that preview to focus its field in the editor. Text they type shows in the preview before it is saved, and they can drag sections in the preview to reorder them. Public responses don't change: annotations and the bridge script are only added to renders with a valid preview token.
+
+### Sites that use the EmDash runtime
+
+Turn on `clickToEdit` in the integration:
+
+```ts title="astro.config.mjs"
+emdash({
+	// ...
+	clickToEdit: true,
+});
+```
+
+Then spread the entry's `edit` annotations onto the elements that show its fields. Use the editor's field-link path for a field inside a section (`layout.<section key>.heading`), and `editSection()` for each section's wrapper so it can be dragged:
+
+```astro title="src/pages/[slug].astro"
+---
+import { editSection, getEmDashEntry } from "emdash";
+
+const { entry: page } = await getEmDashEntry("pages", Astro.params.slug);
+---
+
+<h1 {...page.edit.title}>{page.data.title}</h1>
+{page.data.layout.map((section) => (
+	<section {...editSection(page.edit, "layout", section._key)}>
+		<h2 {...page.edit[`layout.${section._key}.heading`]}>{section.heading}</h2>
+	</section>
+))}
+```
+
+Outside a preview, `entry.edit` and `editSection()` produce no attributes.
+
+### Sites that read the database directly
+
+`emdash/preview-bridge` has no runtime dependencies. Verify the preview token as your site already does, then annotate elements with `previewRef()` and `previewSectionRef()`, and add the bridge script from `renderPreviewBridge()` before `</body>` on preview renders only. List the admin's origin when the admin is on another host:
+
+```astro title="src/layouts/Page.astro"
+---
+import { previewRef, previewSectionRef, renderPreviewBridge } from "emdash/preview-bridge";
+
+const { page, isPreview } = Astro.props;
+const entry = { collection: "pages", id: page.id, locale: page.locale };
+---
+
+<h1 {...previewRef({ ...entry, field: "title" }, isPreview)}>{page.title}</h1>
+{page.layout.map((section) => (
+	<section {...previewSectionRef({ ...entry, field: "layout", key: section._key }, isPreview)}>
+		<h2 {...previewRef({ ...entry, field: `layout.${section._key}.heading` }, isPreview)}>
+			{section.heading}
+		</h2>
+	</section>
+))}
+{isPreview && <Fragment set:html={renderPreviewBridge({ adminOrigins: ["https://cms.example.com"] })} />}
+```
+
+The bridge only acts when the page is framed by one of those origins or its own. Live text replaces an element's text only when the element has no child elements and still shows the field's previous value; everything else updates when the preview reloads after a save. Clicking a link in the preview keeps the preview on the page and offers to open the linked page's entry when a collection's URL pattern matches it.
+
 ## Inspect preview URLs
 
 ### `isPreviewRequest(url)`

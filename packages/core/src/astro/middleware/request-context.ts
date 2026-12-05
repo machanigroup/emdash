@@ -29,12 +29,14 @@ import { matchInternalMediaKey } from "../../media/image-endpoint.js";
 import { verifyPreviewToken, parseContentId } from "../../preview/tokens.js";
 import { getRequestContext, runWithContext } from "../../request-context.js";
 import { generateVisualEditingActionToken } from "../../visual-editing/action-token.js";
+import { PREVIEW_BRIDGE_MARKER, renderPreviewBridge } from "../../visual-editing/preview-bridge.js";
 import { EDIT_PARAM, renderToolbarBootstrap } from "../../visual-editing/toolbar-bootstrap.js";
 import { renderToolbar } from "../../visual-editing/toolbar.js";
 
 type ToolbarMode = "server" | "client" | false;
 
 const toolbarMode: ToolbarMode = virtualConfig?.toolbar ?? "server";
+const clickToEdit: boolean = virtualConfig?.clickToEdit === true;
 
 /**
  * Astro's route-cache handle. Astro defines `context.cache` only on requests
@@ -213,6 +215,17 @@ async function injectBootstrap(response: Response): Promise<Response> {
 }
 
 /**
+ * Inject the click-to-edit bridge into a preview render. The response is
+ * already `private, no-store` and out of the route cache, as every response
+ * that serves a draft is.
+ */
+async function injectPreviewBridge(response: Response): Promise<Response> {
+	const adminUrl = virtualConfig?.multiSite?.adminUrl;
+	const html = renderPreviewBridge({ adminOrigins: adminUrl ? [adminUrl] : [] });
+	return (await injectBeforeBodyEnd(response, html, PREVIEW_BRIDGE_MARKER)).response;
+}
+
+/**
  * Redirect an `_edit` URL to its canonical form (same URL without the param).
  * Applied when the requester is not an authenticated editor, so a shared
  * `?_edit` link degrades gracefully for everyone else.
@@ -362,33 +375,38 @@ export const onRequest = defineMiddleware(async (context, next) => {
 		// wholesale, so without the spread the outer `db` would be lost and
 		// loaders would fall back to the singleton non-session dialect.
 		const parent = getRequestContext();
-		return runWithContext({ ...parent, editMode, preview, locale }, async () => {
-			const response = keepDraftsUncached(await next(), {
-				hasPreviewToken,
-				servesDrafts: !!preview || (editMode && !isStoredMediaImageRequest(context)),
-				routeCache,
-			});
-
-			// Inject toolbar for authenticated editors. Preview and edit-mode
-			// responses are session-specific (`private, no-store` + route-cache
-			// opt-out) in every toolbar mode, so the server toolbar is safe to
-			// inject here even in client mode.
-			if (isEditor && toolbarMode !== false) {
-				return injectToolbar(
-					response,
-					() => renderEditorToolbar(context, { editMode, isPreview: !!preview }),
+		const previewAnnotations = clickToEdit && !!preview;
+		return runWithContext(
+			{ ...parent, editMode, preview, locale, previewAnnotations },
+			async () => {
+				let response = keepDraftsUncached(await next(), {
+					hasPreviewToken,
+					servesDrafts: !!preview || (editMode && !isStoredMediaImageRequest(context)),
 					routeCache,
-				);
-			}
+				});
+				if (previewAnnotations) response = await injectPreviewBridge(response);
 
-			// Stale edit cookie without a session (client mode): still serve the
-			// shareable bootstrap variant.
-			if (toolbarMode === "client" && !isEditor && !preview) {
-				return injectBootstrap(response);
-			}
+				// Inject toolbar for authenticated editors. Preview and edit-mode
+				// responses are session-specific (`private, no-store` + route-cache
+				// opt-out) in every toolbar mode, so the server toolbar is safe to
+				// inject here even in client mode.
+				if (isEditor && toolbarMode !== false) {
+					return injectToolbar(
+						response,
+						() => renderEditorToolbar(context, { editMode, isPreview: !!preview }),
+						routeCache,
+					);
+				}
 
-			return response;
-		});
+				// Stale edit cookie without a session (client mode): still serve the
+				// shareable bootstrap variant.
+				if (toolbarMode === "client" && !isEditor && !preview) {
+					return injectBootstrap(response);
+				}
+
+				return response;
+			},
+		);
 	}
 
 	// Editor without preview/edit-mode signals.

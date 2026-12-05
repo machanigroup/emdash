@@ -205,6 +205,7 @@ export type { I18nConfig } from "./i18n/config.js";
 export {
 	createEditable,
 	createNoop,
+	editSection,
 	type CMSAnnotation,
 	type EditProxy,
 	type FieldAnnotation,

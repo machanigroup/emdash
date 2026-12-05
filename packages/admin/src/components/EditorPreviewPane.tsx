@@ -10,12 +10,21 @@ import {
 } from "@phosphor-icons/react";
 import * as React from "react";
 
+import {
+	type PreviewEntry,
+	type PreviewRef,
+	postToPreview,
+	previewOriginOf,
+	readPreviewBridgeMessage,
+} from "../lib/preview-bridge.js";
 import { cn } from "../lib/utils.js";
 
 const PREVIEW_PANE_STORAGE_KEY = "emdash-editor-preview-pane";
 /** Reloads wait this long after the last save, so a run of autosaves reloads the page once. */
 const RELOAD_DELAY_MS = 600;
 const MOBILE_WIDTH_PX = 390;
+/** Typing reaches the preview this long after the last keystroke. */
+const DRAFT_DELAY_MS = 120;
 
 type Width = "desktop" | "mobile";
 
@@ -79,6 +88,35 @@ export function PreviewPaneToggle({ open, onClick, controls, disabled }: Preview
 	);
 }
 
+/** An entry the preview offers to open: one a link leads to, or one a click landed on. */
+export interface PreviewEntryTarget extends PreviewEntry {
+	field?: string;
+	/** The entry's title, when known. */
+	label?: string;
+}
+
+/** Click-to-edit: what the pane exchanges with a site that runs the preview bridge. */
+export interface PreviewBridgeProps {
+	/** The entry being edited. */
+	entry: PreviewEntry;
+	/** The form's text values by field path, shown live in the preview while typing. */
+	textValues: Record<string, string>;
+	/** The field the editor is in, outlined in the preview. */
+	highlightField: string | null;
+	/** A click in the preview on one of this entry's fields. */
+	onSelectField: (field: string) => void;
+	/** Sections dragged into a new order in the preview. */
+	onReorder: (field: string, keys: string[]) => void;
+	/** Finds the entry shown at a path on the site, if any. */
+	resolvePath: (path: string) => Promise<PreviewEntryTarget | null>;
+	onOpenEntry: (target: PreviewEntryTarget) => void;
+}
+
+type Offer =
+	| { status: "loading"; path: string }
+	| { status: "found"; path?: string; target: PreviewEntryTarget }
+	| { status: "missing"; path: string };
+
 export interface EditorPreviewPaneProps {
 	id: string;
 	/** Resolves a fresh, signed preview URL for the entry's saved draft. */
@@ -87,15 +125,39 @@ export interface EditorPreviewPaneProps {
 	version: string | number | null;
 	onClose: () => void;
 	className?: string;
+	bridge?: PreviewBridgeProps;
 }
 
-/** The entry's preview, beside the editor, reloaded after each save. */
+function sameEntry(a: PreviewEntry, b: PreviewEntry): boolean {
+	return a.collection === b.collection && a.id === b.id;
+}
+
+function changedValues(
+	previous: Record<string, string>,
+	values: Record<string, string>,
+): { previous: Record<string, string>; values: Record<string, string> } | null {
+	const before: Record<string, string> = {};
+	const after: Record<string, string> = {};
+	for (const [path, value] of Object.entries(values)) {
+		const old = previous[path];
+		if (old === undefined || old === value) continue;
+		before[path] = old;
+		after[path] = value;
+	}
+	return Object.keys(after).length > 0 ? { previous: before, values: after } : null;
+}
+
+/**
+ * The entry's preview, beside the editor, reloaded after each save. With `bridge`, a site that
+ * runs the preview bridge also gets click-to-edit, live text and section dragging.
+ */
 export function EditorPreviewPane({
 	id,
 	resolveUrl,
 	version,
 	onClose,
 	className,
+	bridge,
 }: EditorPreviewPaneProps) {
 	const { t } = useLingui();
 	const [url, setUrl] = React.useState<string | null>(null);
@@ -106,6 +168,102 @@ export function EditorPreviewPane({
 	const resolveRef = React.useRef(resolveUrl);
 	resolveRef.current = resolveUrl;
 	const firstLoadRef = React.useRef(true);
+	const frameRef = React.useRef<HTMLIFrameElement>(null);
+	const [connected, setConnected] = React.useState(false);
+	const [offer, setOffer] = React.useState<Offer | null>(null);
+	const bridgeRef = React.useRef(bridge);
+	bridgeRef.current = bridge;
+	const sentTextRef = React.useRef<Record<string, string>>({});
+	const previewOrigin = previewOriginOf(url);
+	const reorderLabel = t`Drag to reorder this section`;
+
+	React.useEffect(() => {
+		if (!bridgeRef.current) return;
+		const onMessage = (event: MessageEvent) => {
+			const current = bridgeRef.current;
+			const message = readPreviewBridgeMessage(
+				event,
+				frameRef.current?.contentWindow,
+				previewOrigin,
+			);
+			if (!current || !message) return;
+			if (message.type === "ready") {
+				sentTextRef.current = current.textValues;
+				setConnected(true);
+				return;
+			}
+			if (message.type === "select") {
+				const ref: PreviewRef = message.ref;
+				if (sameEntry(ref, current.entry)) {
+					setOffer(null);
+					if (ref.field) current.onSelectField(ref.field);
+				} else {
+					setOffer({
+						status: "found",
+						target: { collection: ref.collection, id: ref.id, field: ref.field },
+					});
+				}
+				return;
+			}
+			if (message.type === "reorder") {
+				if (sameEntry(message, current.entry)) current.onReorder(message.field, message.keys);
+				return;
+			}
+			const path = message.path;
+			setOffer({ status: "loading", path });
+			const showResult = async () => {
+				const target = await current.resolvePath(path).catch(() => null);
+				setOffer((shown) =>
+					shown?.status === "loading" && shown.path === path
+						? target
+							? { status: "found", path, target }
+							: { status: "missing", path }
+						: shown,
+				);
+			};
+			void showResult();
+		};
+		window.addEventListener("message", onMessage);
+		return () => window.removeEventListener("message", onMessage);
+	}, [previewOrigin]);
+
+	const highlightField = bridge?.highlightField ?? null;
+	React.useEffect(() => {
+		const current = bridgeRef.current;
+		if (!connected || !current) return;
+		postToPreview(frameRef.current?.contentWindow, previewOrigin, {
+			type: "highlight",
+			entry: current.entry,
+			field: highlightField,
+		});
+	}, [connected, highlightField, previewOrigin]);
+
+	const textValues = bridge?.textValues;
+	React.useEffect(() => {
+		const current = bridgeRef.current;
+		if (!connected || !current || !textValues) return;
+		const timer = setTimeout(() => {
+			const changed = changedValues(sentTextRef.current, textValues);
+			sentTextRef.current = textValues;
+			if (!changed) return;
+			postToPreview(frameRef.current?.contentWindow, previewOrigin, {
+				type: "draft",
+				entry: current.entry,
+				...changed,
+			});
+		}, DRAFT_DELAY_MS);
+		return () => clearTimeout(timer);
+	}, [connected, textValues, previewOrigin]);
+
+	const handleFrameLoad = () => {
+		setLoading(false);
+		setConnected(false);
+		if (!bridgeRef.current) return;
+		postToPreview(frameRef.current?.contentWindow, previewOrigin, {
+			type: "init",
+			labels: { reorder: reorderLabel },
+		});
+	};
 
 	React.useEffect(() => {
 		let cancelled = false;
@@ -210,6 +368,16 @@ export function EditorPreviewPane({
 					icon={<X />}
 				/>
 			</div>
+			{offer ? (
+				<PreviewOffer
+					offer={offer}
+					onOpen={(target) => {
+						setOffer(null);
+						bridgeRef.current?.onOpenEntry(target);
+					}}
+					onDismiss={() => setOffer(null)}
+				/>
+			) : null}
 			<div className="relative flex min-h-0 flex-1 justify-center overflow-auto bg-kumo-tint">
 				{failed ? (
 					<p role="alert" className="m-auto max-w-xs p-6 text-center text-sm text-kumo-subtle">
@@ -217,10 +385,12 @@ export function EditorPreviewPane({
 					</p>
 				) : url ? (
 					<iframe
+						ref={frameRef}
 						key={url}
 						src={url}
 						title={t`Preview of this entry`}
-						onLoad={() => setLoading(false)}
+						onLoad={handleFrameLoad}
+						data-click-to-edit={connected ? "" : undefined}
 						className={cn(
 							"h-full border-0 bg-white",
 							width === "mobile" ? "shrink-0 border-x border-kumo-line" : "w-full",
@@ -234,6 +404,44 @@ export function EditorPreviewPane({
 				)}
 			</div>
 		</section>
+	);
+}
+
+function PreviewOffer({
+	offer,
+	onOpen,
+	onDismiss,
+}: {
+	offer: Offer;
+	onOpen: (target: PreviewEntryTarget) => void;
+	onDismiss: () => void;
+}) {
+	const { t } = useLingui();
+	const path = offer.path;
+	const title = offer.status === "found" ? offer.target.label : undefined;
+	let message: string;
+	if (offer.status === "loading") message = t`Finding the entry for ${path}…`;
+	else if (offer.status === "missing") message = t`${path} isn’t an entry you can edit here.`;
+	else if (path && title) message = t`${path} shows “${title}”.`;
+	else if (path) message = t`${path} shows another entry.`;
+	else message = t`That part of the page belongs to another entry.`;
+	return (
+		<div
+			role="status"
+			className="flex shrink-0 items-center gap-2 border-b border-kumo-line bg-kumo-elevated px-3 py-2 text-sm"
+		>
+			<span className="min-w-0 flex-1 truncate" title={message}>
+				{message}
+			</span>
+			{offer.status === "found" ? (
+				<Button size="sm" variant="primary" type="button" onClick={() => onOpen(offer.target)}>
+					{t`Edit that entry`}
+				</Button>
+			) : null}
+			<Button size="sm" variant="ghost" type="button" onClick={onDismiss}>
+				{t`Dismiss`}
+			</Button>
+		</div>
 	);
 }
 

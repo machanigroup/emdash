@@ -764,6 +764,18 @@ export interface EmDashConfig {
 	toolbar?: "server" | "client" | false;
 
 	/**
+	 * Click-to-edit in the admin's preview pane. On renders with a valid
+	 * `_preview` token only, entries' `edit` annotations are emitted and a small
+	 * bridge script is injected, so editors can click any annotated heading,
+	 * image or section in the preview to open that field in the editor, see
+	 * their typing live, and drag sections to reorder them. Public responses
+	 * are unchanged.
+	 *
+	 * @default false
+	 */
+	clickToEdit?: boolean;
+
+	/**
 	 * Version of Astro the host project is building with. Populated by the
 	 * integration's `astro:config:setup` hook (not authored by the user) and
 	 * surfaced to the admin and the registry install gate so a plugin's
