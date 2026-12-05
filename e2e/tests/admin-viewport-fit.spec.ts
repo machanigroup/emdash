@@ -68,6 +68,10 @@ const CARD_PRIORITY = [
 
 /** The least height of a dashboard card: its header and about three rows (11rem). */
 const CARD_MIN_HEIGHT = 176;
+/** Cards whose key content needs more: Needs attention's counts and Site health's five checks (17rem). */
+const CARD_MIN_HEIGHTS: Record<string, number> = { attention: 272, health: 272 };
+/** Cards that show all their content without scrolling from 1280 wide. */
+const FULLY_SHOWN_ON_DESKTOP = new Set(["health"]);
 
 /**
  * Every dashboard card on the grid's current page: whether its header shows, its height, and
@@ -106,6 +110,7 @@ function dashboardCards(page: Page) {
 				// Past the bottom of the dashboard region, the card would be cut off (a region that
 				// scrolls, as on phones, can show it).
 				belowRegion: box.bottom > region.bottom + 1,
+				bodyScrolls: !!body && body.scrollHeight > body.clientHeight + 1,
 				clipped,
 			};
 		});
@@ -211,8 +216,11 @@ test.describe("the admin fits the screen", () => {
 				for (const card of cards) {
 					expect(card.header, `${card.key}: header shows`).toBe(true);
 					expect(card.height, `${card.key}: at least the minimum height`).toBeGreaterThanOrEqual(
-						CARD_MIN_HEIGHT,
+						CARD_MIN_HEIGHTS[card.key] ?? CARD_MIN_HEIGHT,
 					);
+					if (screen.width >= 1280 && FULLY_SHOWN_ON_DESKTOP.has(card.key)) {
+						expect(card.bodyScrolls, `${card.key}: all of it shows`).toBe(false);
+					}
 					expect(card.clipped, `${card.key}: nothing clipped outside its body`).toEqual([]);
 					if (!phone) expect(card.belowRegion, `${card.key}: inside the screen`).toBe(false);
 				}

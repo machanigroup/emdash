@@ -237,6 +237,7 @@ export function Dashboard({ manifest }: DashboardProps) {
 								showAttention &&
 									ops.showHealth && {
 										key: "health",
+										minRem: SITE_HEALTH_MIN_REM,
 										node: (
 											<SiteHealthCard
 												data={ops.overview.data?.health}
@@ -374,6 +375,8 @@ const SUMMARY_CELL_CLASSES = "flex-[0_1_auto]";
 
 /** Needs attention keeps room for its message and its three counts. */
 const NEEDS_ATTENTION_MIN_REM = 17;
+/** Site health keeps room for all five checks, so none is hidden behind a scroll. */
+const SITE_HEALTH_MIN_REM = 17;
 
 /** Container widths, in rem, from which the dashboard has two and three columns. */
 const TWO_COLUMNS_REM = 28;
