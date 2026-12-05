@@ -22,6 +22,7 @@ import { AsyncLocalStorage } from "node:async_hooks";
 import type { SessionCheck } from "./auth/user-sessions.js";
 import type { QueryRecorder } from "./database/instrumentation.js";
 import { createDeferredTaskTracker, type DeferredTaskTracker } from "./deferred-tasks.js";
+import type { CustomAccess } from "./multisite/custom-access.js";
 import type { SiteServices } from "./multisite/site-services.js";
 import type { SiteSettings } from "./settings/types.js";
 
@@ -135,6 +136,12 @@ export interface EmDashRequestContext {
 	 * of a deployment that signs people in on a shared admin host.
 	 */
 	refreshSiteAccount?: (userId: string) => Promise<number | null>;
+	/**
+	 * The custom role permissions that `refreshSiteAccount` last found for a
+	 * user in this request, or null when their role on the site is built in.
+	 * Requests run with the role narrowed to what the custom role grants.
+	 */
+	customAccessFor?: (userId: string) => CustomAccess | null;
 	/**
 	 * The control plane's people, access checks, admin host and fallback email
 	 * provider for `siteId`. Set whenever a multi-site deployment runs a

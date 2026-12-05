@@ -33,6 +33,18 @@ import {
 } from "../../database/repositories/types.js";
 import type { Database } from "../../database/types.js";
 import { getI18nConfig } from "../../i18n/config.js";
+import {
+	assignRole,
+	createRole,
+	type CustomRole,
+	type CustomRoleInput,
+	deleteRole,
+	getRole,
+	listOrgRoles,
+	type RoleAssignmentTarget,
+	unassignRole,
+	updateRole,
+} from "../../multisite/custom-roles.js";
 import { MultiSiteError } from "../../multisite/errors.js";
 import { normalizeHostname } from "../../multisite/hosts.js";
 import { importSiteAccounts, type SiteAccountImport } from "../../multisite/identity.js";
@@ -426,6 +438,8 @@ export interface OrgDetail {
 	invites: OrgInvite[];
 	/** The organization's teams, ordered by name. */
 	teams: Team[];
+	/** The organization's custom roles with who holds them, ordered by name. */
+	roles: CustomRole[];
 	/** Whether adding members sends them an invitation email: an email provider is active and the viewer manages members. */
 	inviteEmail: boolean;
 }
@@ -445,11 +459,12 @@ export async function handleGetOrg(
 		const canManageMembers =
 			isDeploymentAdmin(actor) ||
 			(viewerRole !== null && hasPermission({ role: viewerRole }, "orgs:members"));
-		const [sites, members, invites, teams] = await Promise.all([
+		const [sites, members, invites, teams, roles] = await Promise.all([
 			listOrgSites(ctx.controlPlane, orgId),
 			listOrgMembers(ctx.controlPlane, orgId),
 			canManageMembers ? listOrgInvites(ctx.controlPlane, orgId) : Promise.resolve([]),
 			listOrgTeams(ctx.controlPlane, orgId),
+			listOrgRoles(ctx.controlPlane, orgId),
 		]);
 		const accounts =
 			members.length > 0
@@ -497,6 +512,7 @@ export async function handleGetOrg(
 				})),
 				invites,
 				teams,
+				roles,
 				inviteEmail: canManageMembers && Boolean(await ctx.mail?.sender()),
 			},
 		};
@@ -1708,5 +1724,235 @@ export async function handleListSiteTeams(
 		};
 	} catch (error) {
 		return fromError(error, "Failed to list teams");
+	}
+}
+
+export interface RoleList {
+	items: CustomRole[];
+	/** Whether the viewer can create, change, give and delete the organization's roles. */
+	canManage: boolean;
+}
+
+/** An organization's custom roles, for anyone in the organization and deployment Admins. */
+export async function handleListRoles(
+	ctx: MultiSiteHandlerContext,
+	actor: MultiSiteActor,
+	orgId: string,
+): Promise<ApiResult<RoleList>> {
+	try {
+		const denied = await checkOrgPermission(ctx, actor, orgId, "orgs:read");
+		if (denied) return denied;
+		const canManage = (await checkOrgPermission(ctx, actor, orgId, "orgs:members")) === null;
+		return {
+			success: true,
+			data: { items: await listOrgRoles(ctx.controlPlane, orgId), canManage },
+		};
+	} catch (error) {
+		return fromError(error, "Failed to list roles");
+	}
+}
+
+/** The role when it belongs to the organization, after checking that the actor manages its members. */
+async function managedRole(
+	ctx: MultiSiteHandlerContext,
+	actor: MultiSiteActor,
+	orgId: string,
+	roleId: string,
+): Promise<CustomRole | Failure> {
+	const denied = await checkOrgPermission(ctx, actor, orgId, "orgs:members");
+	if (denied) return denied;
+	const role = await getRole(ctx.controlPlane, roleId);
+	if (!role || role.orgId !== orgId) return fail("NOT_FOUND", "Role not found");
+	return role;
+}
+
+function isRoleFailure(value: CustomRole | Failure): value is Failure {
+	return "success" in value;
+}
+
+function rolePermissions(role: Pick<CustomRole, "grants" | "media" | "settings">) {
+	return { grants: role.grants, media: role.media, settings: role.settings };
+}
+
+export async function handleCreateRole(
+	ctx: MultiSiteHandlerContext,
+	actor: MultiSiteActor,
+	orgId: string,
+	input: CustomRoleInput,
+): Promise<ApiResult<CustomRole>> {
+	try {
+		const denied = await checkOrgPermission(ctx, actor, orgId, "orgs:members");
+		if (denied) return denied;
+		const role = await createRole(ctx.controlPlane, orgId, input);
+		await audit(ctx, actor, {
+			action: "custom_role_create",
+			resourceType: "custom_role",
+			resourceId: role.id,
+			details: { orgId, name: role.name, slug: role.slug, ...rolePermissions(role) },
+		});
+		return { success: true, data: role };
+	} catch (error) {
+		return fromError(error, "Failed to create role");
+	}
+}
+
+/** Replaces a role's name, slug, description and permissions. It applies on each holder's next request. */
+export async function handleUpdateRole(
+	ctx: MultiSiteHandlerContext,
+	actor: MultiSiteActor,
+	orgId: string,
+	roleId: string,
+	input: CustomRoleInput,
+): Promise<ApiResult<CustomRole>> {
+	try {
+		const role = await managedRole(ctx, actor, orgId, roleId);
+		if (isRoleFailure(role)) return role;
+		await updateRole(ctx.controlPlane, roleId, input);
+		const updated = await getRole(ctx.controlPlane, roleId);
+		if (!updated) return fail("NOT_FOUND", "Role not found");
+		await audit(ctx, actor, {
+			action: "custom_role_update",
+			resourceType: "custom_role",
+			resourceId: roleId,
+			details: {
+				orgId,
+				from: { name: role.name, slug: role.slug, ...rolePermissions(role) },
+				to: { name: updated.name, slug: updated.slug, ...rolePermissions(updated) },
+			},
+		});
+		return { success: true, data: updated };
+	} catch (error) {
+		return fromError(error, "Failed to update role");
+	}
+}
+
+/** Deletes a role. Its holders fall back to their built-in role on their next request. */
+export async function handleDeleteRole(
+	ctx: MultiSiteHandlerContext,
+	actor: MultiSiteActor,
+	orgId: string,
+	roleId: string,
+): Promise<ApiResult<{ id: string }>> {
+	try {
+		const role = await managedRole(ctx, actor, orgId, roleId);
+		if (isRoleFailure(role)) return role;
+		await deleteRole(ctx.controlPlane, roleId);
+		await audit(ctx, actor, {
+			action: "custom_role_delete",
+			resourceType: "custom_role",
+			resourceId: roleId,
+			details: { orgId, name: role.name, slug: role.slug, assignments: role.assignments },
+		});
+		return { success: true, data: { id: roleId } };
+	} catch (error) {
+		return fromError(error, "Failed to delete role");
+	}
+}
+
+/** Gives a role to a member or a team, on one site or the whole organization. */
+export async function handleAssignRole(
+	ctx: MultiSiteHandlerContext,
+	actor: MultiSiteActor,
+	orgId: string,
+	roleId: string,
+	target: RoleAssignmentTarget,
+): Promise<ApiResult<{ assignment: CustomRole["assignments"][number]; created: boolean }>> {
+	try {
+		const role = await managedRole(ctx, actor, orgId, roleId);
+		if (isRoleFailure(role)) return role;
+		const result = await assignRole(ctx.controlPlane, roleId, target);
+		if (result.created) {
+			await audit(ctx, actor, {
+				action: "custom_role_assign",
+				resourceType: "custom_role",
+				resourceId: roleId,
+				details: { orgId, name: role.name, ...result.assignment },
+			});
+		}
+		return { success: true, data: result };
+	} catch (error) {
+		return fromError(error, "Failed to give the role");
+	}
+}
+
+/** Takes a role back from a member or a team. It applies on their next request. */
+export async function handleUnassignRole(
+	ctx: MultiSiteHandlerContext,
+	actor: MultiSiteActor,
+	orgId: string,
+	roleId: string,
+	assignmentId: string,
+): Promise<ApiResult<{ id: string; removed: boolean }>> {
+	try {
+		const role = await managedRole(ctx, actor, orgId, roleId);
+		if (isRoleFailure(role)) return role;
+		const removed = await unassignRole(ctx.controlPlane, roleId, assignmentId);
+		if (removed) {
+			await audit(ctx, actor, {
+				action: "custom_role_unassign",
+				resourceType: "custom_role",
+				resourceId: roleId,
+				details: { orgId, name: role.name, ...removed },
+			});
+		}
+		return { success: true, data: { id: assignmentId, removed: removed !== null } };
+	} catch (error) {
+		return fromError(error, "Failed to take the role back");
+	}
+}
+
+/** A collection of one or more of an organization's sites, for the role form. */
+export interface OrgCollection {
+	slug: string;
+	label: string;
+	/** The active sites that have the collection. */
+	siteIds: string[];
+}
+
+/** The collections of an organization's active sites, by slug, for anyone who manages its members. */
+export async function handleListOrgCollections(
+	ctx: MultiSiteHandlerContext,
+	actor: MultiSiteActor,
+	orgId: string,
+): Promise<ApiResult<{ items: OrgCollection[] }>> {
+	try {
+		const denied = await checkOrgPermission(ctx, actor, orgId, "orgs:members");
+		if (denied) return denied;
+		const sites = (await listOrgSites(ctx.controlPlane, orgId)).filter(
+			(site) => site.status === "active",
+		);
+		const bySlug = new Map<string, OrgCollection>();
+		const perSite = await Promise.all(
+			sites.map(async (site) => {
+				try {
+					const siteDb = await ctx.siteDatabase(site.id);
+					if (!siteDb) return { siteId: site.id, rows: [] };
+					const rows = await siteDb
+						.selectFrom("_emdash_collections")
+						.select(["slug", "label"])
+						.orderBy("slug")
+						.execute();
+					return { siteId: site.id, rows };
+				} catch (error) {
+					console.error("[emdash:multisite] reading a site's collections failed:", error);
+					return { siteId: site.id, rows: [] };
+				}
+			}),
+		);
+		for (const { siteId, rows } of perSite) {
+			for (const row of rows) {
+				const existing = bySlug.get(row.slug);
+				if (existing) existing.siteIds.push(siteId);
+				else bySlug.set(row.slug, { slug: row.slug, label: row.label, siteIds: [siteId] });
+			}
+		}
+		return {
+			success: true,
+			data: {
+				items: [...bySlug.values()].toSorted((a, b) => a.label.localeCompare(b.label)),
+			},
+		};
+	} catch (error) {
+		return fromError(error, "Failed to list collections");
 	}
 }

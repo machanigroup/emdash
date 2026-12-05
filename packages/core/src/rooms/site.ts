@@ -15,6 +15,7 @@ import { encodeRev } from "../api/rev.js";
 import { ContentRepository } from "../database/repositories/content.js";
 import { RevisionRepository } from "../database/repositories/revision.js";
 import type { EmDashRuntime } from "../emdash-runtime.js";
+import { levelForCollection } from "../multisite/custom-access.js";
 import { getRequestContext } from "../request-context.js";
 import { assertSiteWriteAllowed } from "../transfer/fence.js";
 import { isMissingTableError } from "../utils/db-errors.js";
@@ -117,7 +118,14 @@ async function saveCheckpoint(
 	if (!actor || actor.disabled) {
 		return refused({ code: "FORBIDDEN", message: "The user can't edit this entry" });
 	}
-	const user = { id: actor.id, role: toRoleLevel(actor.role) };
+	const custom = getRequestContext()?.customAccessFor?.(actor.id);
+	const role = custom
+		? levelForCollection(custom, entry.collection, "write")
+		: toRoleLevel(actor.role);
+	if (role === null) {
+		return refused({ code: "FORBIDDEN", message: "The user can't edit this entry" });
+	}
+	const user = { id: actor.id, role };
 
 	if (
 		checkpoint.kept &&

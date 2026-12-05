@@ -26,6 +26,47 @@ export interface OwnedEntry {
 	status: string;
 }
 
+/** A user whose role on the site may be a custom role, as `/auth/me` reports it. */
+export interface CustomRoleUser extends PermissionUser {
+	customRole?: { collections: Record<string, string[]> };
+}
+
+const ROLE_CONTRIBUTOR = 20;
+const ROLE_EDITOR = 40;
+
+/**
+ * The user as the server sees them for `request` on `collection`. A custom
+ * role runs each request at the built-in level its grant on the collection
+ * allows, mirroring `levelForCollection` in core:
+ * "view" at Contributor, "create" at Contributor or at Editor with `edit` and
+ * `publish` too, "write" at Editor with `edit` or Contributor with only
+ * `create`, and "publish" at Editor with `publish`. Users with a built-in
+ * role are returned unchanged.
+ */
+export function collectionUser(
+	user: CustomRoleUser,
+	collection: string,
+	request: "view" | "create" | "write" | "publish",
+): PermissionUser {
+	if (!user.customRole) return user;
+	const actions = new Set([
+		...(user.customRole.collections[collection] ?? []),
+		...(user.customRole.collections["*"] ?? []),
+	]);
+	let role = 0;
+	if (actions.size > 0) {
+		if (request === "view") role = ROLE_CONTRIBUTOR;
+		else if (request === "create") {
+			if (actions.has("create")) {
+				role = actions.has("edit") && actions.has("publish") ? ROLE_EDITOR : ROLE_CONTRIBUTOR;
+			}
+		} else if (request === "write") {
+			role = actions.has("edit") ? ROLE_EDITOR : actions.has("create") ? ROLE_CONTRIBUTOR : 0;
+		} else role = actions.has("publish") ? ROLE_EDITOR : 0;
+	}
+	return { id: user.id, role };
+}
+
 export function hasContentPermission(
 	user: PermissionUser | null | undefined,
 	permission: ContentPermission,

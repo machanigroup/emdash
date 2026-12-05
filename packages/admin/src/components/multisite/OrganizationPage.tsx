@@ -67,6 +67,7 @@ import {
 	rateLimitRetryAfter,
 	type InviteResult,
 } from "./invite-email.js";
+import { RolesSection } from "./RolesSection.js";
 import {
 	HostnamesField,
 	SiteLanguagesField,
@@ -179,6 +180,7 @@ export function OrganizationPage({ orgId }: { orgId: string }) {
 				<SitesSection org={org} />
 				<MembersSection org={org} />
 				{org.teams && <TeamsSection org={org} />}
+				{org.roles && <RolesSection org={org} />}
 				{org.canManageMembers && org.invites.length > 0 && <InvitesSection org={org} />}
 			</div>
 			<RenameDialog org={org} open={renaming} onClose={() => setRenaming(false)} />

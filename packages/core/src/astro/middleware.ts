@@ -69,6 +69,7 @@ import {
 import { setI18nConfig } from "../i18n/config.js";
 import type { Database, Storage } from "../index.js";
 import { createPublicMediaUrlResolver } from "../media/url.js";
+import type { CustomAccess } from "../multisite/custom-access.js";
 import { MultiSiteError } from "../multisite/errors.js";
 import { consumeHandoff, createHandoff, safeReturnPath } from "../multisite/handoff.js";
 import { normalizeHostname } from "../multisite/hosts.js";
@@ -525,19 +526,9 @@ async function runOnSiteById<T>(
 				const site = await router.siteById(siteId);
 				if (!site) throw new Error(`[emdash:multisite] Site ${siteId} isn't active`);
 				return runOnSite(site, (runtime) => {
-					const refreshSiteAccount = (userId: string) =>
-						refreshAccountFromControlPlane(
-							router.controlPlane,
-							router.controlAccounts,
-							runtime.db,
-							site.siteId,
-							userId,
-						).catch((error: unknown) => {
-							console.error("[emdash:multisite] rechecking a user's site access failed:", error);
-							return null;
-						});
+					const checks = siteAccountChecks(router, runtime.db, site.siteId);
 					const inner = getRequestContext() ?? { editMode: false };
-					return runWithContext({ ...inner, refreshSiteAccount }, () => fn(runtime));
+					return runWithContext({ ...inner, ...checks }, () => fn(runtime));
 				});
 			},
 		);
@@ -1809,6 +1800,38 @@ function orgManagedUsersResponse(): Response {
 }
 
 /**
+ * The request-context hooks that recheck a signed-in user's access to a site
+ * against the control plane, and remember the custom role each recheck found.
+ */
+function siteAccountChecks(
+	router: SiteRouter,
+	siteDb: Kysely<Database>,
+	siteId: string,
+): {
+	refreshSiteAccount: (userId: string) => Promise<number | null>;
+	customAccessFor: (userId: string) => CustomAccess | null;
+} {
+	const custom = new Map<string, CustomAccess | null>();
+	return {
+		refreshSiteAccount: (userId) => {
+			custom.delete(userId);
+			return refreshAccountFromControlPlane(
+				router.controlPlane,
+				router.controlAccounts,
+				siteDb,
+				siteId,
+				userId,
+				(access) => custom.set(userId, access.custom),
+			).catch((error: unknown) => {
+				console.error("[emdash:multisite] rechecking a user's site access failed:", error);
+				return null;
+			});
+		},
+		customAccessFor: (userId) => custom.get(userId) ?? null,
+	};
+}
+
+/**
  * Runs a request as a site, with every signed-in user's role rechecked
  * against the control plane before the request trusts the site's copy of
  * their account.
@@ -1826,21 +1849,11 @@ function runAsSiteCheckingAccess(
 		siteId,
 		siteConfig,
 		(runtime) => {
-			const refreshSiteAccount = (userId: string) =>
-				refreshAccountFromControlPlane(
-					router.controlPlane,
-					router.controlAccounts,
-					runtime.db,
-					siteId,
-					userId,
-				).catch((error: unknown) => {
-					console.error("[emdash:multisite] rechecking a user's site access failed:", error);
-					return null;
-				});
+			const checks = siteAccountChecks(router, runtime.db, siteId);
 			const parent = getRequestContext();
 			const ctx = parent
-				? { ...parent, refreshSiteAccount, controlPlaneGrant }
-				: { editMode: false, siteId, db: runtime.db, refreshSiteAccount, controlPlaneGrant };
+				? { ...parent, ...checks, controlPlaneGrant }
+				: { editMode: false, siteId, db: runtime.db, ...checks, controlPlaneGrant };
 			return runWithContext(ctx, () => run(siteConfig));
 		},
 		site.orgId,

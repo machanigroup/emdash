@@ -870,6 +870,7 @@ describe("site lifecycle", () => {
 			expect.anything(),
 			"site-b",
 			"user-1",
+			expect.any(Function),
 		);
 	});
 

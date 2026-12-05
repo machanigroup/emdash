@@ -17,6 +17,7 @@ import { MediaRepository } from "#db/repositories/media.js";
 import { OptionsRepository } from "#db/repositories/options.js";
 import type { LandingPageReference } from "#settings/types.js";
 
+import { canViewCollection } from "../../../multisite/custom-access.js";
 import { getRequestContext } from "../../../request-context.js";
 import { COMMIT, VERSION } from "../../../version.js";
 import { CONTROL_PLANE_SITE_ID } from "../../middleware/site.js";
@@ -25,7 +26,7 @@ import type { EmDashManifest } from "../../types.js";
 export const prerender = false;
 
 export const GET: APIRoute = async ({ locals }) => {
-	const { emdash } = locals;
+	const { emdash, user } = locals;
 
 	try {
 		// Manifest is built fresh from the live database per admin request.
@@ -142,9 +143,17 @@ export const GET: APIRoute = async ({ locals }) => {
 				}
 			: undefined;
 
+		const customRole = user ? requestContext?.customAccessFor?.(user.id) : null;
 		const manifest: EmDashManifest = emdashManifest
 			? {
 					...emdashManifest,
+					collections: customRole
+						? Object.fromEntries(
+								Object.entries(emdashManifest.collections).filter(([slug]) =>
+									canViewCollection(customRole, slug),
+								),
+							)
+						: emdashManifest.collections,
 					siteTitle,
 					timezone: siteTimezone,
 					staging,

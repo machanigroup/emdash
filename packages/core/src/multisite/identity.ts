@@ -3,8 +3,8 @@ import type { Kysely } from "kysely";
 
 import { OptionsRepository } from "../database/repositories/options.js";
 import type { Database } from "../database/types.js";
+import { resolveSiteAccess, type SiteAccess } from "./custom-roles.js";
 import { MultiSiteError } from "./errors.js";
-import { resolveEffectiveRole } from "./roles.js";
 import type { ControlPlaneDatabase } from "./types.js";
 
 /** A user account in the control plane, where sign-in happens. */
@@ -40,18 +40,30 @@ export async function findControlPlaneUser(
 }
 
 /**
- * The role a control-plane user holds on a site. Deployment Admins (Admin in
- * the control plane) are Admin on every site; everyone else gets their
- * organization role or the site's override, or nothing.
+ * What a control-plane user can do on a site. Deployment Admins (Admin in the
+ * control plane) are Admin on every site; everyone else gets their
+ * organization role, the site's override, or a custom role, or nothing.
+ */
+export async function siteAccessFor(
+	controlPlane: Kysely<ControlPlaneDatabase>,
+	user: ControlPlaneUser,
+	siteId: string,
+): Promise<SiteAccess | null> {
+	if (user.disabled) return null;
+	if (user.role >= Role.ADMIN) return { role: Role.ADMIN, custom: null };
+	return resolveSiteAccess(controlPlane, siteId, user.id);
+}
+
+/**
+ * The role a control-plane user holds on a site. For a custom role, the
+ * highest built-in level it needs; requests on the site are narrowed further.
  */
 export async function siteRoleFor(
 	controlPlane: Kysely<ControlPlaneDatabase>,
 	user: ControlPlaneUser,
 	siteId: string,
 ): Promise<RoleLevel | null> {
-	if (user.disabled) return null;
-	if (user.role >= Role.ADMIN) return Role.ADMIN;
-	return resolveEffectiveRole(controlPlane, siteId, user.id);
+	return (await siteAccessFor(controlPlane, user, siteId))?.role ?? null;
 }
 
 /**
@@ -137,7 +149,8 @@ export async function ensureSiteSetUp(siteDb: Kysely<Database>, siteName: string
  * role change in the control plane must reach the copy before the request is
  * trusted. Returns the role to use, or null when the account has no access.
  * A copy whose control-plane account lost access is disabled; an account the
- * control plane doesn't know is denied without changing the site.
+ * control plane doesn't know is denied without changing the site. `onAccess`
+ * receives the access found, including a custom role's permissions.
  */
 export async function refreshSiteAccount(
 	controlPlane: Kysely<ControlPlaneDatabase>,
@@ -145,13 +158,15 @@ export async function refreshSiteAccount(
 	siteDb: Kysely<Database>,
 	siteId: string,
 	userId: string,
+	onAccess?: (access: SiteAccess) => void,
 ): Promise<RoleLevel | null> {
 	const user = await findControlPlaneUser(controlAccounts, userId);
 	if (!user) return null;
-	const role = await siteRoleFor(controlPlane, user, siteId);
-	if (role !== null) {
-		await syncSiteUser(siteDb, user, role);
-		return role;
+	const access = await siteAccessFor(controlPlane, user, siteId);
+	if (access !== null) {
+		await syncSiteUser(siteDb, user, access.role);
+		onAccess?.(access);
+		return access.role;
 	}
 	await siteDb
 		.updateTable("users")

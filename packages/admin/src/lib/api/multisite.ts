@@ -81,6 +81,55 @@ export interface OrganizationTeam {
 	memberIds: string[];
 }
 
+/** What a custom role can do on a collection. */
+export type CollectionAction = "view" | "create" | "edit" | "publish" | "delete" | "approve";
+export type MediaAccess = "none" | "upload" | "manage";
+export type SettingsAccess = "none" | "view";
+
+/** The actions a custom role allows on one collection, or on every collection when `collection` is "*". */
+export interface CustomRoleGrant {
+	collection: string;
+	actions: CollectionAction[];
+}
+
+/** Who holds a custom role: a person or a team, on one site or the whole organization when `siteId` is null. */
+export interface CustomRoleAssignment {
+	id: string;
+	roleId: string;
+	siteId: string | null;
+	userId: string | null;
+	teamId: string | null;
+}
+
+/** A role an organization defines on top of the built-in ones. */
+export interface CustomRole {
+	id: string;
+	orgId: string;
+	slug: string;
+	name: string;
+	description: string | null;
+	grants: CustomRoleGrant[];
+	media: MediaAccess;
+	settings: SettingsAccess;
+	assignments: CustomRoleAssignment[];
+}
+
+export interface CustomRoleInput {
+	name: string;
+	slug: string;
+	description: string | null;
+	grants: CustomRoleGrant[];
+	media: MediaAccess;
+	settings: SettingsAccess;
+}
+
+/** A collection of one or more of an organization's sites. */
+export interface OrganizationCollection {
+	slug: string;
+	label: string;
+	siteIds: string[];
+}
+
 export interface OrganizationDetail {
 	id: string;
 	slug: string;
@@ -97,6 +146,8 @@ export interface OrganizationDetail {
 	teams?: OrganizationTeam[];
 	/** Whether adding members sends them an invitation email. Absent from older servers. */
 	inviteEmail?: boolean;
+	/** The organization's custom roles, ordered by name. Absent from older servers. */
+	roles?: CustomRole[];
 }
 
 /**
@@ -303,6 +354,64 @@ export async function removeTeamMember(
 		json("DELETE"),
 	);
 	await parseApiResponse(response, i18n._(msg`Failed to remove the team member`));
+}
+
+function rolePath(orgId: string, roleId?: string): string {
+	const base = `${BASE}/orgs/${encodeURIComponent(orgId)}/roles`;
+	return roleId ? `${base}/${encodeURIComponent(roleId)}` : base;
+}
+
+export async function fetchOrganizationCollections(
+	orgId: string,
+): Promise<OrganizationCollection[]> {
+	const response = await apiFetch(`${BASE}/orgs/${encodeURIComponent(orgId)}/collections`);
+	const data = await parseApiResponse<{ items: OrganizationCollection[] }>(
+		response,
+		i18n._(msg`Failed to load collections`),
+	);
+	return data.items;
+}
+
+export async function createCustomRole(orgId: string, input: CustomRoleInput): Promise<CustomRole> {
+	const response = await apiFetch(rolePath(orgId), json("POST", input));
+	return parseApiResponse(response, i18n._(msg`Failed to create the role`));
+}
+
+/** Replaces a role's name and permissions. It applies on each holder's next request. */
+export async function updateCustomRole(
+	orgId: string,
+	roleId: string,
+	input: CustomRoleInput,
+): Promise<CustomRole> {
+	const response = await apiFetch(rolePath(orgId, roleId), json("PUT", input));
+	return parseApiResponse(response, i18n._(msg`Failed to save the role`));
+}
+
+export async function deleteCustomRole(orgId: string, roleId: string): Promise<void> {
+	const response = await apiFetch(rolePath(orgId, roleId), json("DELETE"));
+	await parseApiResponse(response, i18n._(msg`Failed to delete the role`));
+}
+
+/** Gives a role to a member or a team, on one site or, with `siteId` null, the whole organization. */
+export async function assignCustomRole(
+	orgId: string,
+	roleId: string,
+	target: { siteId: string | null; userId?: string; teamId?: string },
+): Promise<void> {
+	const response = await apiFetch(`${rolePath(orgId, roleId)}/assignments`, json("POST", target));
+	await parseApiResponse(response, i18n._(msg`Failed to give the role`));
+}
+
+export async function unassignCustomRole(
+	orgId: string,
+	roleId: string,
+	assignmentId: string,
+): Promise<void> {
+	const response = await apiFetch(
+		`${rolePath(orgId, roleId)}/assignments/${encodeURIComponent(assignmentId)}`,
+		json("DELETE"),
+	);
+	await parseApiResponse(response, i18n._(msg`Failed to take the role back`));
 }
 
 export async function updateMemberRole(orgId: string, userId: string, role: number): Promise<void> {

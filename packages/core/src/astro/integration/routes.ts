@@ -1373,6 +1373,23 @@ export function injectMultiSiteRoutes(injectRoute: InjectRoute): void {
 			"api/multisite/orgs/[orgId]/teams/[teamId]/members/[userId].ts",
 		],
 		["/_emdash/api/teams", "api/teams.ts"],
+		["/_emdash/api/multisite/orgs/[orgId]/roles", "api/multisite/orgs/[orgId]/roles/index.ts"],
+		[
+			"/_emdash/api/multisite/orgs/[orgId]/roles/[roleId]",
+			"api/multisite/orgs/[orgId]/roles/[roleId]/index.ts",
+		],
+		[
+			"/_emdash/api/multisite/orgs/[orgId]/roles/[roleId]/assignments",
+			"api/multisite/orgs/[orgId]/roles/[roleId]/assignments/index.ts",
+		],
+		[
+			"/_emdash/api/multisite/orgs/[orgId]/roles/[roleId]/assignments/[assignmentId]",
+			"api/multisite/orgs/[orgId]/roles/[roleId]/assignments/[assignmentId].ts",
+		],
+		[
+			"/_emdash/api/multisite/orgs/[orgId]/collections",
+			"api/multisite/orgs/[orgId]/collections.ts",
+		],
 		["/_emdash/api/multisite/people", "api/multisite/people/index.ts"],
 		[
 			"/_emdash/api/multisite/people/[userId]/sessions",

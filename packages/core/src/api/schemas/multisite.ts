@@ -47,6 +47,40 @@ export const teamUpdateBody = z
 
 export const orgMemberUpdateBody = z.object({ role });
 
+const collectionKey = z
+	.string()
+	.trim()
+	.regex(/^(\*|[a-z][a-z0-9_]{0,62})$/, "Use a collection slug, or * for every collection");
+
+export const customRoleBody = z.object({
+	name,
+	slug,
+	description: z.string().trim().max(500).nullable().optional(),
+	grants: z
+		.array(
+			z.object({
+				collection: collectionKey,
+				actions: z.array(z.enum(["view", "create", "edit", "publish", "delete", "approve"])).max(6),
+			}),
+		)
+		.max(200),
+	media: z.enum(["none", "upload", "manage"]),
+	settings: z.enum(["none", "view"]),
+});
+
+const assignmentTargetId = z.string().min(1).max(100);
+
+export const customRoleAssignBody = z
+	.object({
+		siteId: assignmentTargetId.nullable(),
+		userId: assignmentTargetId.optional(),
+		teamId: assignmentTargetId.optional(),
+	})
+	.refine(
+		(body) => (body.userId === undefined) !== (body.teamId === undefined),
+		"Give the role to one person or one team",
+	);
+
 export const inviteEmailPreviewQuery = z.object({
 	role: z.coerce.number().pipe(role),
 	email: z.email().optional(),
