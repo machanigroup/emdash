@@ -13,8 +13,8 @@ import { apiError, unwrapResult } from "#api/error.js";
 import { handleRevokeOAuthConnection } from "#api/handlers/oauth-connections.js";
 import { multiSiteRequest } from "#api/multisite-route.js";
 
-export const DELETE: APIRoute = async ({ params, locals }) => {
-	const multiSite = multiSiteRequest(locals, "admin");
+export const DELETE: APIRoute = async ({ params, locals, request }) => {
+	const multiSite = multiSiteRequest(locals, "admin", request);
 	if (multiSite instanceof Response) return multiSite;
 	const denied = requirePerm(locals.user, "auth:manage_own_credentials");
 	if (denied) return denied;

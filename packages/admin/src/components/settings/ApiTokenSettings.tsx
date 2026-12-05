@@ -20,13 +20,16 @@ import {
 	API_TOKEN_SCOPES,
 	IT_DASHBOARD_PRESET,
 	isDeploymentTokenScope,
+	needsPasskeyConfirmation,
 	type ApiTokenCreateResult,
+	type CreateApiTokenInput,
 	type ApiTokenScopeValue,
 } from "../../lib/api/api-tokens.js";
 import { fetchPlugins } from "../../lib/api/plugins.js";
 import { parseTimestamp } from "../../lib/utils.js";
 import { ConfirmDialog } from "../ConfirmDialog.js";
 import { ItDashboardTokens } from "./ItDashboardTokens.js";
+import { PasskeyStepUpDialog } from "./PasskeyStepUpDialog.js";
 import { SettingRow, SettingsFrame, SettingsSection } from "./SettingsLayout.js";
 
 // =============================================================================
@@ -123,37 +126,37 @@ export const API_TOKEN_SCOPE_VALUES: {
 	},
 	{
 		scope: API_TOKEN_SCOPES.MultisiteRead,
-		label: msg`Multi-site: read`,
+		label: msg`Read sites, people and teams`,
 		description: msg`Read sites, organizations, people, teams, roles, plugins and health. Deployment Admins only.`,
 	},
 	{
 		scope: API_TOKEN_SCOPES.MultisiteSites,
-		label: msg`Multi-site: sites`,
+		label: msg`Manage sites`,
 		description: msg`Add sites and organizations, and change a site's name, hostnames, logo and status.`,
 	},
 	{
 		scope: API_TOKEN_SCOPES.MultisitePeople,
-		label: msg`Multi-site: people`,
+		label: msg`Manage people and roles`,
 		description: msg`Change members and their roles, invitations and custom roles, and sign people out.`,
 	},
 	{
 		scope: API_TOKEN_SCOPES.MultisiteTeams,
-		label: msg`Multi-site: teams`,
+		label: msg`Manage teams`,
 		description: msg`Create, change and delete teams and their members.`,
 	},
 	{
 		scope: API_TOKEN_SCOPES.MultisitePlugins,
-		label: msg`Multi-site: plugins`,
+		label: msg`Install and remove plugins`,
 		description: msg`Install and remove plugins from the plugin store on a site.`,
 	},
 	{
 		scope: API_TOKEN_SCOPES.MultisiteSettings,
-		label: msg`Multi-site: settings`,
+		label: msg`Deployment settings`,
 		description: msg`Change deployment settings such as the invitation email.`,
 	},
 	{
 		scope: API_TOKEN_SCOPES.MultisiteWebhooks,
-		label: msg`Multi-site: webhooks`,
+		label: msg`Webhooks`,
 		description: msg`Read and retry webhook deliveries and change endpoints.`,
 	},
 	{
@@ -167,6 +170,17 @@ export const API_TOKEN_SCOPE_VALUES: {
 		description: msg`Full admin access`,
 	},
 ];
+
+/** The label a token list shows for a scope: its name on the form, a plugin's name, or the scope itself. */
+export function apiTokenScopeLabel(
+	scope: string,
+	translate: (descriptor: MessageDescriptor) => string,
+	pluginNames: ReadonlyMap<string, string> = new Map(),
+): string {
+	const row = API_TOKEN_SCOPE_VALUES.find((candidate) => candidate.scope === scope);
+	if (row) return translate(row.label);
+	return pluginNames.get(scope) ?? scope;
+}
 
 /** Wire scopes shown on the create-token form (contract-tested vs `API_TOKEN_SCOPES` and `@emdash-cms/auth`). */
 export const API_TOKEN_SCOPE_FORM_SCOPES: readonly ApiTokenScopeValue[] =
@@ -193,6 +207,7 @@ export function ApiTokenSettings() {
 	const [tokenVisible, setTokenVisible] = React.useState(false);
 	const [copied, setCopied] = React.useState(false);
 	const [revokeConfirmId, setRevokeConfirmId] = React.useState<string | null>(null);
+	const [awaitingPasskey, setAwaitingPasskey] = React.useState<CreateApiTokenInput | null>(null);
 
 	const {
 		data: tokens,
@@ -208,9 +223,15 @@ export function ApiTokenSettings() {
 	});
 	const { data: manifest } = useQuery({ queryKey: ["manifest"], queryFn: fetchManifest });
 	const multiSite = !!manifest?.multiSite;
+	const pluginNames = new Map(plugins.map((plugin) => [`mcp:tools:${plugin.id}`, plugin.name]));
+	const scopeLabel = (scope: string) =>
+		apiTokenScopeLabel(scope, (descriptor) => t(descriptor), pluginNames);
 
 	const createMutation = useMutation({
 		mutationFn: createApiToken,
+		onError: (error, input) => {
+			if (needsPasskeyConfirmation(error)) setAwaitingPasskey(input);
+		},
 		onSuccess: (result) => {
 			setNewToken(result);
 			setShowCreateForm(false);
@@ -382,7 +403,11 @@ export function ApiTokenSettings() {
 							<CreateTokenForm
 								expirySelectItems={expirySelectItems}
 								isCreating={createMutation.isPending}
-								error={createMutation.error?.message ?? null}
+								error={
+									createMutation.error && !needsPasskeyConfirmation(createMutation.error)
+										? createMutation.error.message
+										: null
+								}
 								pluginScopes={plugins
 									.filter((plugin) => (plugin.mcpTools?.length ?? 0) > 0)
 									.map((plugin) => ({ scope: `mcp:tools:${plugin.id}`, name: plugin.name }))}
@@ -423,7 +448,7 @@ export function ApiTokenSettings() {
 											<div className="flex min-w-0 flex-col gap-0.5 sm:flex-row sm:gap-2">
 												<dt className="shrink-0 font-medium">{t(msg`Scopes`)}</dt>
 												<dd className="min-w-0 break-words text-kumo-subtle">
-													{token.scopes.join(", ")}
+													{token.scopes.map((scope) => scopeLabel(scope)).join(", ")}
 												</dd>
 											</div>
 											<div className="flex flex-wrap gap-x-4 gap-y-1 text-kumo-subtle">
@@ -477,7 +502,19 @@ export function ApiTokenSettings() {
 					)}
 				</SettingsSection>
 
-				{multiSite && <ItDashboardTokens />}
+				{multiSite && <ItDashboardTokens scopeLabel={scopeLabel} />}
+				<PasskeyStepUpDialog
+					open={awaitingPasskey !== null}
+					onClose={() => {
+						setAwaitingPasskey(null);
+						createMutation.reset();
+					}}
+					onConfirmed={() => {
+						const input = awaitingPasskey;
+						setAwaitingPasskey(null);
+						if (input) createMutation.mutate(input);
+					}}
+				/>
 			</div>
 
 			<ConfirmDialog

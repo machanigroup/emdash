@@ -33,7 +33,7 @@ import {
 	getApproveGuardVersion,
 } from "#api/oauth-approve-guard.js";
 import { getPublicOrigin, withBase } from "#api/public-url.js";
-import { isDeploymentScope, isValidScope } from "#auth/api-tokens.js";
+import { isValidScope } from "#auth/api-tokens.js";
 
 import { ADMIN_SITE_COOKIE } from "../../../../multisite/ids.js";
 import { oauthSiteRole } from "../../../../multisite/oauth.js";
@@ -83,7 +83,7 @@ const SCOPE_LABELS: Record<string, string> = {
 // GET: Render consent page
 // ---------------------------------------------------------------------------
 
-export const GET: APIRoute = async ({ url, locals, cookies, session }) => {
+export const GET: APIRoute = async ({ url, locals, cookies, session, request }) => {
 	const { emdash, user } = locals;
 
 	// Validate required OAuth params before rendering
@@ -144,12 +144,7 @@ export const GET: APIRoute = async ({ url, locals, cookies, session }) => {
 
 	// Parse and validate scopes
 	const requestedScopes = [
-		...new Set(
-			(scope ?? "")
-				.split(" ")
-				.filter(Boolean)
-				.filter((requested) => isValidScope(requested) && !isDeploymentScope(requested)),
-		),
+		...new Set((scope ?? "").split(" ").filter(Boolean).filter(isValidScope)),
 	];
 
 	if (requestedScopes.length === 0) {
@@ -165,7 +160,7 @@ export const GET: APIRoute = async ({ url, locals, cookies, session }) => {
 	let selectedSite: string | undefined;
 	if (locals.emdashMultiSite) {
 		selectedSite = cookies.get(ADMIN_SITE_COOKIE)?.value;
-		const multiSite = multiSiteRequest(locals, "admin");
+		const multiSite = multiSiteRequest(locals, "admin", request);
 		if (multiSite instanceof Response) return multiSite;
 		const listed = await handleListMySites(multiSite.ctx, multiSite.actor);
 		sites = listed.success

@@ -9,6 +9,7 @@
  */
 
 import { test, expect } from "../fixtures";
+import { addVirtualWebAuthnAuthenticator } from "../fixtures/virtual-authenticator";
 
 // Regex patterns
 const MASKED_TOKEN_PATTERN = /^[•]+$/;
@@ -218,36 +219,54 @@ test.describe("API Tokens", () => {
 			page.getByRole("button", { name: `Revoke token ${tokenName}`, exact: true }),
 		).toBeVisible();
 	});
-	test("the IT dashboard preset creates a 30-day token limited to multi-site scopes", async ({
+	test("the IT dashboard preset asks for a passkey, then creates a 30-day token limited to multi-site scopes", async ({
 		admin,
 		page,
 	}) => {
-		await admin.goto("/settings/api-tokens");
-		await admin.waitForShell();
-		await admin.waitForLoading();
+		const removeAuthenticator = await addVirtualWebAuthnAuthenticator(page);
+		try {
+			await admin.goto("/settings/security");
+			await admin.waitForShell();
+			await page.getByRole("button", { name: "Add Passkey" }).click();
+			await page.getByRole("button", { name: "Register Passkey" }).click();
+			await expect(page.getByText("Passkey added successfully")).toBeVisible({ timeout: 15000 });
 
-		await page.getByRole("button", { name: "Create Token" }).click();
-		await page.getByRole("button", { name: "IT dashboard (mgneb desktop)" }).click();
-		await expect(page.getByLabel("Token Name")).toHaveValue("mgneb desktop");
-		await expect(page.getByRole("checkbox", { name: "Multi-site: people" })).toBeChecked();
-		await expect(page.getByRole("checkbox", { name: "Audit history" })).toBeChecked();
-		await expect(page.getByRole("checkbox", { name: "Content Read" })).not.toBeChecked();
-		await page.getByRole("button", { name: "Create Token" }).last().click();
+			await admin.goto("/settings/api-tokens");
+			await admin.waitForShell();
+			await admin.waitForLoading();
 
-		await expect(page.getByText("Token created: mgneb desktop")).toBeVisible({ timeout: 10000 });
-		await page.getByLabel("Show token").click();
-		const token = (await page
-			.locator("code")
-			.filter({ hasText: TOKEN_PREFIX_PATTERN })
-			.first()
-			.textContent())!;
+			await page.getByRole("button", { name: "Create Token" }).click();
+			await page.getByRole("button", { name: "IT dashboard (mgneb desktop)" }).click();
+			await expect(page.getByLabel("Token Name")).toHaveValue("mgneb desktop");
+			await expect(page.getByRole("checkbox", { name: "Manage people and roles" })).toBeChecked();
+			await expect(page.getByRole("checkbox", { name: "Audit history" })).toBeChecked();
+			await expect(page.getByRole("checkbox", { name: "Content Read" })).not.toBeChecked();
+			await page.getByRole("button", { name: "Create Token" }).last().click();
 
-		const content = await page.request.get("/_emdash/api/content/posts", {
-			headers: { Authorization: `Bearer ${token.trim()}` },
-		});
-		expect(content.status()).toBe(403);
-		expect(((await content.json()) as { error: { code: string } }).error.code).toBe(
-			"INSUFFICIENT_SCOPE",
-		);
+			const confirm = page.getByRole("dialog", { name: "Confirm it's you" });
+			await expect(confirm).toBeVisible({ timeout: 10000 });
+			await confirm.getByRole("button", { name: "Continue with passkey" }).click();
+
+			await expect(page.getByText("Token created: mgneb desktop")).toBeVisible({ timeout: 15000 });
+			await page.getByLabel("Show token").click();
+			const token = (await page
+				.locator("code")
+				.filter({ hasText: TOKEN_PREFIX_PATTERN })
+				.first()
+				.textContent())!;
+
+			const tokenList = page.getByRole("region", { name: "API Tokens", exact: true });
+			await expect(tokenList.getByText(/Manage people and roles/)).toBeVisible();
+
+			const content = await page.request.get("/_emdash/api/content/posts", {
+				headers: { Authorization: `Bearer ${token.trim()}` },
+			});
+			expect(content.status()).toBe(403);
+			expect(((await content.json()) as { error: { code: string } }).error.code).toBe(
+				"INSUFFICIENT_SCOPE",
+			);
+		} finally {
+			await removeAuthenticator();
+		}
 	});
 });

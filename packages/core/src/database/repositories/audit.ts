@@ -58,7 +58,9 @@ export type AuditAction =
 	| "custom_role_delete"
 	| "custom_role_assign"
 	| "custom_role_unassign"
-	| "security_alert";
+	| "security_alert"
+	| "api_token_create"
+	| "api_token_revoke";
 
 export type AuditStatus = "success" | "failure" | "denied";
 

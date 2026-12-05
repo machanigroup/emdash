@@ -12,7 +12,13 @@ import { z } from "zod";
 import { apiError, handleError, unwrapResult } from "#api/error.js";
 import { handleApiTokenCreate, handleApiTokenList } from "#api/handlers/api-tokens.js";
 import { isParseError, parseBody } from "#api/parse.js";
-import { isValidScope } from "#auth/api-tokens.js";
+import { isPersonalTokenScope } from "#auth/api-tokens.js";
+import {
+	auditDeploymentToken,
+	isPrintableTokenName,
+	passkeyConfirmationRequired,
+	passkeyConfirmedRecently,
+} from "#auth/deployment-token-guard.js";
 import { deploymentTokenExpiryError, holdsDeploymentScope } from "#auth/deployment-tokens.js";
 
 import { getRequestContext } from "../../../../../request-context.js";
@@ -20,8 +26,12 @@ import { getRequestContext } from "../../../../../request-context.js";
 export const prerender = false;
 
 const createTokenSchema = z.object({
-	name: z.string().min(1).max(100),
-	scopes: z.array(z.string().refine(isValidScope)).min(1),
+	name: z
+		.string()
+		.min(1)
+		.max(100)
+		.refine(isPrintableTokenName, "Token names can't contain control characters"),
+	scopes: z.array(z.string().refine(isPersonalTokenScope)).min(1),
 	expiresAt: z.iso
 		.datetime()
 		.or(z.iso.datetime({ precision: -1 }))
@@ -51,7 +61,7 @@ export const GET: APIRoute = async ({ locals }) => {
  * Create a new API token.
  * Returns the raw token once — it cannot be retrieved again.
  */
-export const POST: APIRoute = async ({ request, locals }) => {
+export const POST: APIRoute = async ({ request, locals, session }) => {
 	const { emdash, user } = locals;
 
 	if (!emdash?.db) {
@@ -81,9 +91,21 @@ export const POST: APIRoute = async ({ request, locals }) => {
 			}
 			const expiryError = deploymentTokenExpiryError(body.scopes, body.expiresAt);
 			if (expiryError) return apiError("VALIDATION_ERROR", expiryError, 400);
+			if (!(await passkeyConfirmedRecently(emdash.db, session, user.id))) {
+				return passkeyConfirmationRequired();
+			}
 		}
 
 		const result = await handleApiTokenCreate(emdash.db, user.id, body);
+		if (result.success && holdsDeploymentScope(body.scopes)) {
+			await auditDeploymentToken(emdash.db, {
+				action: "api_token_create",
+				actorId: user.id,
+				request,
+				config: emdash.config,
+				token: result.data.info,
+			});
+		}
 		return unwrapResult(result, 201);
 	} catch (error) {
 		return handleError(error, "Failed to create API token", "TOKEN_CREATE_ERROR");

@@ -12,8 +12,8 @@ import { unwrapResult } from "#api/error.js";
 import { handleSiteRefs } from "#api/handlers/multisite.js";
 import { multiSiteRequest } from "#api/multisite-route.js";
 
-export const GET: APIRoute = ({ locals }) => {
-	const request = multiSiteRequest(locals, "multisite:read");
-	if (request instanceof Response) return request;
-	return unwrapResult(handleSiteRefs(request.ctx, request.actor));
+export const GET: APIRoute = ({ locals, request }) => {
+	const scoped = multiSiteRequest(locals, "multisite:read", request);
+	if (scoped instanceof Response) return scoped;
+	return unwrapResult(handleSiteRefs(scoped.ctx, scoped.actor));
 };

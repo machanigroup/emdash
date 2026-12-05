@@ -13,11 +13,11 @@ import { multiSiteRequest } from "#api/multisite-route.js";
 
 export const prerender = false;
 
-export const GET: APIRoute = async ({ locals }) => {
-	const request = multiSiteRequest(locals, "admin");
-	if (request instanceof Response) return request;
+export const GET: APIRoute = async ({ locals, request }) => {
+	const scoped = multiSiteRequest(locals, "admin", request);
+	if (scoped instanceof Response) return scoped;
 
-	const response = unwrapResult(await handleInsightsAcrossSites(request.ctx, request.actor));
+	const response = unwrapResult(await handleInsightsAcrossSites(scoped.ctx, scoped.actor));
 	response.headers.set("Cache-Control", "private, no-store");
 	return response;
 };

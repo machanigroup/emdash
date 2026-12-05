@@ -64,6 +64,7 @@ export {
 	hashPrefixedToken,
 	// Scopes
 	VALID_SCOPES,
+	PERSONAL_TOKEN_SCOPES,
 	TRANSFER_SCOPES,
 	DEPLOYMENT_SCOPES,
 	DEPLOYMENT_TOKEN_MAX_DAYS,
@@ -71,6 +72,7 @@ export {
 	type DeploymentScope,
 	validateScopes,
 	isValidScope,
+	isPersonalTokenScope,
 	isTransferScope,
 	hasScope,
 	type ApiTokenScope,

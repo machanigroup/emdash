@@ -4,6 +4,22 @@ import { describe, expect, it, vi } from "vitest";
 vi.mock("virtual:emdash/storage", () => ({ createStorage: null }), { virtual: true });
 
 /**
+ * Every call to the scope check, so the tests can tell that a route went
+ * through it, with which scope, and with the request (for the audit log's IP).
+ */
+const scopeChecks = vi.hoisted(() => [] as Array<{ scope: string; request: unknown }>);
+vi.mock(import("../../../src/api/multisite-route.js"), async (importOriginal) => {
+	const actual = await importOriginal();
+	return {
+		...actual,
+		multiSiteRequest: (...args: Parameters<typeof actual.multiSiteRequest>) => {
+			scopeChecks.push({ scope: args[1], request: args[2] });
+			return actual.multiSiteRequest(...args);
+		},
+	};
+});
+
+/**
  * The token scope each multi-site route method requires. A route that isn't
  * part of the IT dashboard's areas requires `admin`. Adding a route file
  * without an entry here fails the first test.
@@ -109,7 +125,11 @@ const PARAMS = {
 	revisionId: "rev-1",
 };
 
-function context(method: string, tokenScopes: string[] | undefined) {
+function context(
+	method: string,
+	tokenScopes: string[] | undefined,
+	tokenId = tokenScopes ? "token-1" : undefined,
+) {
 	const request = new Request("https://admin.example.com/_emdash/api/multisite/x?userId=user-2", {
 		method,
 		headers: { "Content-Type": "application/json", "X-EmDash-Request": "1" },
@@ -121,7 +141,7 @@ function context(method: string, tokenScopes: string[] | undefined) {
 		params: PARAMS,
 		locals: {
 			user: { id: "admin-1", role: 50, disabled: false },
-			...(tokenScopes ? { tokenScopes, tokenId: "token-1" } : {}),
+			...(tokenScopes ? { tokenScopes, tokenId } : {}),
 			emdashMultiSite: {
 				router: {},
 				config: { multiSite: { adminUrl: "https://admin.example.com" } },
@@ -204,6 +224,39 @@ describe("multi-site route token scopes", async () => {
 			expect(await outcome(handler, context(method, ["admin"]))).not.toBe("INSUFFICIENT_SCOPE");
 			expect(await outcome(handler, context(method, undefined))).not.toBe("INSUFFICIENT_SCOPE");
 		});
+
+		it("refuses an OAuth (ec_oat_) token, even an admin one", async () => {
+			const oauth = context(method, ["admin"], "oauth:approved-for-one-site");
+			expect(await outcome(handler, oauth)).toBe("OAUTH_TOKEN_NOT_ALLOWED");
+			const withScopes = context(
+				method,
+				[scope, ...DEPLOYMENT_SCOPES],
+				"oauth:approved-for-one-site",
+			);
+			expect(await outcome(handler, withScopes)).toBe("OAUTH_TOKEN_NOT_ALLOWED");
+		});
+	});
+
+	describe.each(routes.filter((route) => !PUBLIC.has(route.file)))(
+		"$method $file",
+		({ file, method, handler }) => {
+			it("goes through the scope check with its scope and the request", async () => {
+				scopeChecks.length = 0;
+				const ctx = context(method, undefined);
+				await outcome(handler, ctx);
+				expect(scopeChecks[0]).toEqual({
+					scope: SESSION_ONLY[file] ? "admin" : ROUTE_SCOPES[file]?.[method],
+					request: ctx.request,
+				});
+			});
+		},
+	);
+
+	it("finds every route file under api/multisite", () => {
+		const files = Object.keys(modules).map((path) => path.slice(PREFIX.length));
+		expect(files.toSorted()).toEqual(
+			[...Object.keys(ROUTE_SCOPES), ...Object.keys(SESSION_ONLY), ...PUBLIC].toSorted(),
+		);
 	});
 
 	describe.each(routes.filter((route) => SESSION_ONLY[route.file]))(

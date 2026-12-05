@@ -16,13 +16,13 @@ import { apiError, unwrapResult } from "#api/error.js";
 import { handleSiteHealth, openSiteStorage } from "#api/handlers/multisite-ops.js";
 import { multiSiteRequest } from "#api/multisite-route.js";
 
-export const GET: APIRoute = async ({ locals }) => {
-	const request = multiSiteRequest(locals, "multisite:read");
-	if (request instanceof Response) return request;
+export const GET: APIRoute = async ({ locals, request }) => {
+	const scoped = multiSiteRequest(locals, "multisite:read", request);
+	if (scoped instanceof Response) return scoped;
 	const router = locals.emdashMultiSite?.router;
 	if (!router) return apiError("NOT_FOUND", "Not found", 404);
 	const response = unwrapResult(
-		await handleSiteHealth(request.ctx, request.actor, {
+		await handleSiteHealth(scoped.ctx, scoped.actor, {
 			siteStorage: async (siteId) => {
 				const site = await router.siteById(siteId);
 				return site ? openSiteStorage(site.config, createStorage) : null;

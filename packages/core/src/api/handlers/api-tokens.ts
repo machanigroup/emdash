@@ -10,7 +10,11 @@ import type { Kysely } from "kysely";
 import { ulid } from "ulidx";
 
 import { after } from "../../after.js";
-import { hashApiToken, generatePrefixedToken } from "../../auth/api-tokens.js";
+import {
+	hashApiToken,
+	generatePrefixedToken,
+	OAUTH_TOKEN_ID_PREFIX,
+} from "../../auth/api-tokens.js";
 import type { Database } from "../../database/types.js";
 import type { ApiResult } from "../types.js";
 
@@ -142,6 +146,27 @@ export async function handleApiTokenList(
 /**
  * Revoke (delete) an API token.
  */
+/** One of `userId`'s tokens, for the audit entry its revocation writes. Null when there is none. */
+export async function findOwnApiToken(
+	db: Kysely<Database>,
+	tokenId: string,
+	userId: string,
+): Promise<{ id: string; name: string; scopes: string[]; expiresAt: string | null } | null> {
+	const row = await db
+		.selectFrom("_emdash_api_tokens")
+		.select(["id", "name", "scopes", "expires_at"])
+		.where("id", "=", tokenId)
+		.where("user_id", "=", userId)
+		.executeTakeFirst();
+	if (!row) return null;
+	return {
+		id: row.id,
+		name: row.name,
+		scopes: JSON.parse(row.scopes) as string[],
+		expiresAt: row.expires_at,
+	};
+}
+
 export async function handleApiTokenRevoke(
 	db: Kysely<Database>,
 	tokenId: string,
@@ -281,6 +306,6 @@ export async function resolveOAuthToken(
 		userId: row.user_id,
 		scopes: JSON.parse(row.scopes) as string[],
 		// Hashing the stored hash again keeps the id from being a token lookup key.
-		tokenId: `oauth:${hashApiToken(row.refresh_token_hash ?? hash)}`,
+		tokenId: `${OAUTH_TOKEN_ID_PREFIX}${hashApiToken(row.refresh_token_hash ?? hash)}`,
 	};
 }

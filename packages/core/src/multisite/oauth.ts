@@ -1,7 +1,7 @@
 import type { RoleLevel } from "@emdash-cms/auth";
 import type { Kysely } from "kysely";
 
-import { hashApiToken } from "../auth/api-tokens.js";
+import { hashApiToken, OAUTH_TOKEN_ID_PREFIX } from "../auth/api-tokens.js";
 import type { Database } from "../database/types.js";
 import { findControlPlaneUser, siteRoleFor } from "./identity.js";
 import type { ControlPlaneDatabase } from "./types.js";
@@ -53,7 +53,7 @@ export async function resolveControlPlaneGrant(
 	return {
 		userId: row.user_id,
 		scopes: parseScopes(row.scopes),
-		tokenId: `oauth:${hashApiToken(row.refresh_token_hash ?? hash)}`,
+		tokenId: `${OAUTH_TOKEN_ID_PREFIX}${hashApiToken(row.refresh_token_hash ?? hash)}`,
 		siteId: row.site_id ?? null,
 	};
 }

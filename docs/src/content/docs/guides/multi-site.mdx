@@ -170,9 +170,11 @@ Sign the CLI in against a site's hostname. Its approval page opens on the admin 
 The IT team's desktop app manages the deployment through the `/_emdash/api/multisite` routes with a token made for it. A Deployment Admin creates one on the admin host under **Settings, API tokens, IT dashboard tokens**, with the **IT dashboard (mgneb desktop)** button. The token is shown once.
 
 - Only Deployment Admins can create these tokens, and only while signed in. A request made with any API token can't create, list or revoke them.
+- Creating one asks you to confirm it's you with your passkey, unless you signed in with your passkey in the last 5 minutes.
 - Each token expires within 90 days, 30 by default.
 - A token stops working on its next request when its holder is no longer a Deployment Admin, is disabled, or revokes it.
-- Changes made with a token are recorded in the audit log with the token's id and name.
+- Creating and revoking a token are recorded in the audit log (`api_token_create`, `api_token_revoke`) with who did it, their IP address, and the token's id, name, scopes and expiry. Changes made with a token are recorded with the token's id and name, and the IP address.
+- OAuth tokens, such as those MCP clients and the CLI get, never reach the multi-site routes, whatever scopes they hold. They are refused with `403 OAUTH_TOKEN_NOT_ALLOWED`.
 - On a single-site deployment, Admins create the same token from the usual API token form.
 
 | Scope | Allows | Routes |

@@ -10,8 +10,8 @@ import { apiError, unwrapResult } from "#api/error.js";
 import { handleListOrgCollections } from "#api/handlers/multisite.js";
 import { multiSiteRequest } from "#api/multisite-route.js";
 
-export const GET: APIRoute = async ({ params, locals }) => {
-	const multiSite = multiSiteRequest(locals, "multisite:read");
+export const GET: APIRoute = async ({ params, locals, request }) => {
+	const multiSite = multiSiteRequest(locals, "multisite:read", request);
 	if (multiSite instanceof Response) return multiSite;
 	if (!params.orgId) return apiError("MISSING_PARAM", "Missing organization id", 400);
 	return unwrapResult(await handleListOrgCollections(multiSite.ctx, multiSite.actor, params.orgId));

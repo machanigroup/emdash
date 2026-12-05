@@ -34,7 +34,7 @@ function mediaUrls(router: SiteRouter) {
 }
 
 export const PUT: APIRoute = async ({ params, request, locals, cache }) => {
-	const multiSite = multiSiteRequest(locals, "multisite:sites");
+	const multiSite = multiSiteRequest(locals, "multisite:sites", request);
 	if (multiSite instanceof Response) return multiSite;
 	const router = locals.emdashMultiSite?.router;
 	if (!router) return apiError("NOT_FOUND", "Not found", 404);
@@ -53,7 +53,7 @@ export const PUT: APIRoute = async ({ params, request, locals, cache }) => {
 };
 
 export const POST: APIRoute = async ({ params, request, locals, cache }) => {
-	const multiSite = multiSiteRequest(locals, "multisite:sites");
+	const multiSite = multiSiteRequest(locals, "multisite:sites", request);
 	if (multiSite instanceof Response) return multiSite;
 	const router = locals.emdashMultiSite?.router;
 	if (!router) return apiError("NOT_FOUND", "Not found", 404);

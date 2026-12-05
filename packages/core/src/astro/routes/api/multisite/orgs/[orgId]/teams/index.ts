@@ -13,8 +13,8 @@ import { multiSiteRequest } from "#api/multisite-route.js";
 import { isParseError, parseBody } from "#api/parse.js";
 import { teamCreateBody } from "#api/schemas.js";
 
-export const GET: APIRoute = async ({ params, locals }) => {
-	const multiSite = multiSiteRequest(locals, "multisite:read");
+export const GET: APIRoute = async ({ params, locals, request }) => {
+	const multiSite = multiSiteRequest(locals, "multisite:read", request);
 	if (multiSite instanceof Response) return multiSite;
 	if (!params.orgId) return apiError("MISSING_PARAM", "Missing organization id", 400);
 	return unwrapResult(await handleListTeams(multiSite.ctx, multiSite.actor, params.orgId));

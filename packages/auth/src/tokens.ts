@@ -67,7 +67,11 @@ export function isDeploymentScope(scope: string): scope is DeploymentScope {
 /** The longest a token holding a deployment scope may live. */
 export const DEPLOYMENT_TOKEN_MAX_DAYS = 90;
 
-/** All valid API token scopes */
+/**
+ * The scopes an OAuth client can be granted and that discovery advertises.
+ * Deployment scopes are not among them: only a personal access token that a
+ * Deployment Admin creates can hold one.
+ */
 export const VALID_SCOPES = [
 	"content:read",
 	"content:write",
@@ -81,18 +85,26 @@ export const VALID_SCOPES = [
 	"settings:manage",
 	"mcp:tools",
 	...TRANSFER_SCOPES,
-	...DEPLOYMENT_SCOPES,
 	"admin",
 ] as const;
 
-export type ApiTokenScope = (typeof VALID_SCOPES)[number] | `mcp:tools:${string}`;
+/** Every scope a personal access token can hold: `VALID_SCOPES` and the deployment scopes. */
+export const PERSONAL_TOKEN_SCOPES = [...VALID_SCOPES, ...DEPLOYMENT_SCOPES] as const;
+
+export type ApiTokenScope = (typeof PERSONAL_TOKEN_SCOPES)[number] | `mcp:tools:${string}`;
 
 const PLUGIN_MCP_SCOPE_PATTERN = /^mcp:tools:[a-z][a-z0-9_-]*$/;
 
+/** Whether an OAuth client may be granted `scope`. Deployment scopes never are. */
 export function isValidScope(scope: string): scope is ApiTokenScope {
 	return (
 		(VALID_SCOPES as readonly string[]).includes(scope) || PLUGIN_MCP_SCOPE_PATTERN.test(scope)
 	);
+}
+
+/** Whether a personal access token may hold `scope`. */
+export function isPersonalTokenScope(scope: string): scope is ApiTokenScope {
+	return isValidScope(scope) || isDeploymentScope(scope);
 }
 
 /**

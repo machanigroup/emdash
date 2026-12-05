@@ -5,7 +5,13 @@
 import { i18n } from "@lingui/core";
 import { msg } from "@lingui/core/macro";
 
-import { API_BASE, apiFetch, parseApiResponse, throwResponseError } from "./client.js";
+import {
+	API_BASE,
+	ApiResponseError,
+	apiFetch,
+	parseApiResponse,
+	throwResponseError,
+} from "./client.js";
 
 // =============================================================================
 // Types
@@ -90,6 +96,11 @@ export const IT_DASHBOARD_PRESET = {
 	scopes: DEPLOYMENT_TOKEN_SCOPES,
 	expiryDays: 30,
 } as const;
+
+/** Whether creating a token failed because the server wants a fresh passkey confirmation first. */
+export function needsPasskeyConfirmation(error: unknown): boolean {
+	return error instanceof ApiResponseError && error.code === "PASSKEY_CONFIRMATION_REQUIRED";
+}
 
 export function isDeploymentTokenScope(scope: string): boolean {
 	return (DEPLOYMENT_TOKEN_SCOPES as readonly string[]).includes(scope);

@@ -14,11 +14,14 @@ import {
 	createDeploymentToken,
 	fetchDeploymentTokens,
 	IT_DASHBOARD_PRESET,
+	needsPasskeyConfirmation,
 	revokeDeploymentToken,
 	type ApiTokenCreateResult,
+	type CreateApiTokenInput,
 } from "../../lib/api/api-tokens.js";
 import { parseTimestamp } from "../../lib/utils.js";
 import { ConfirmDialog } from "../ConfirmDialog.js";
+import { PasskeyStepUpDialog } from "./PasskeyStepUpDialog.js";
 import { SettingRow, SettingsSection } from "./SettingsLayout.js";
 
 const QUERY_KEY = ["multisite", "tokens"];
@@ -30,7 +33,12 @@ function expiresIn(days: number): string {
 	return date.toISOString();
 }
 
-export function ItDashboardTokens() {
+export interface ItDashboardTokensProps {
+	/** The label to show for a scope instead of its identifier. */
+	scopeLabel: (scope: string) => string;
+}
+
+export function ItDashboardTokens({ scopeLabel }: ItDashboardTokensProps) {
 	const { t, i18n } = useLingui();
 	const queryClient = useQueryClient();
 	const [creating, setCreating] = React.useState(false);
@@ -40,10 +48,15 @@ export function ItDashboardTokens() {
 	const [visible, setVisible] = React.useState(false);
 	const [copied, setCopied] = React.useState(false);
 	const [revokeId, setRevokeId] = React.useState<string | null>(null);
+	const [awaitingPasskey, setAwaitingPasskey] =
+		React.useState<Required<CreateApiTokenInput> | null>(null);
 
 	const tokens = useQuery({ queryKey: QUERY_KEY, queryFn: fetchDeploymentTokens, retry: false });
 	const create = useMutation({
 		mutationFn: createDeploymentToken,
+		onError: (error, input) => {
+			if (needsPasskeyConfirmation(error)) setAwaitingPasskey(input);
+		},
 		onSuccess: (result) => {
 			setCreated(result);
 			setCreating(false);
@@ -174,7 +187,7 @@ export function ItDashboardTokens() {
 							});
 						}}
 					>
-						{create.error && (
+						{create.error && !needsPasskeyConfirmation(create.error) && (
 							<Banner
 								variant="error"
 								title={t`An error occurred`}
@@ -190,8 +203,8 @@ export function ItDashboardTokens() {
 						/>
 						<div className="grid gap-1 text-sm">
 							<span className="font-medium">{t`Scopes`}</span>
-							<span className="break-words text-kumo-subtle" dir="ltr">
-								{IT_DASHBOARD_PRESET.scopes.join(", ")}
+							<span className="break-words text-kumo-subtle">
+								{IT_DASHBOARD_PRESET.scopes.map((scope) => scopeLabel(scope)).join(", ")}
 							</span>
 						</div>
 						<Select
@@ -222,8 +235,8 @@ export function ItDashboardTokens() {
 						<div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
 							<div className="min-w-0 flex-1 text-sm">
 								<p className="truncate font-medium">{token.name}</p>
-								<p className="mt-1 break-words text-kumo-subtle" dir="ltr">
-									{token.scopes.join(", ")}
+								<p className="mt-1 break-words text-kumo-subtle">
+									{token.scopes.map((scope) => scopeLabel(scope)).join(", ")}
 								</p>
 								<p className="mt-1 flex flex-wrap gap-x-4 text-kumo-subtle tabular-nums">
 									<span>
@@ -260,6 +273,18 @@ export function ItDashboardTokens() {
 					</SettingRow>
 				))
 			)}
+			<PasskeyStepUpDialog
+				open={awaitingPasskey !== null}
+				onClose={() => {
+					setAwaitingPasskey(null);
+					create.reset();
+				}}
+				onConfirmed={() => {
+					const input = awaitingPasskey;
+					setAwaitingPasskey(null);
+					if (input) create.mutate(input);
+				}}
+			/>
 			<ConfirmDialog
 				open={revokeId !== null}
 				onClose={() => {

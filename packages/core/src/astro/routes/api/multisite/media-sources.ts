@@ -13,8 +13,8 @@ import { unwrapResult } from "#api/error.js";
 import { handleListSharedMediaSources } from "#api/handlers/shared-media.js";
 import { multiSiteRequest } from "#api/multisite-route.js";
 
-export const GET: APIRoute = async ({ locals }) => {
-	const request = multiSiteRequest(locals, "admin");
-	if (request instanceof Response) return request;
-	return unwrapResult(await handleListSharedMediaSources(request.ctx, request.actor));
+export const GET: APIRoute = async ({ locals, request }) => {
+	const scoped = multiSiteRequest(locals, "admin", request);
+	if (scoped instanceof Response) return scoped;
+	return unwrapResult(await handleListSharedMediaSources(scoped.ctx, scoped.actor));
 };

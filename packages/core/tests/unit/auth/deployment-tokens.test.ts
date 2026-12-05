@@ -10,8 +10,11 @@ vi.mock("virtual:emdash/auth", () => ({ authenticate: vi.fn() }), { virtual: tru
 
 import { handleApiTokenCreate } from "../../../src/api/handlers/api-tokens.js";
 import { onRequest as authMiddleware } from "../../../src/astro/middleware/auth.js";
+import { DELETE as revokeSiteToken } from "../../../src/astro/routes/api/admin/api-tokens/[id].js";
 import { POST as createSiteToken } from "../../../src/astro/routes/api/admin/api-tokens/index.js";
+import { DELETE as revokeDeploymentToken } from "../../../src/astro/routes/api/multisite/tokens/[id].js";
 import { POST as createDeploymentToken } from "../../../src/astro/routes/api/multisite/tokens/index.js";
+import { PASSKEY_CONFIRMATION_MAX_AGE_MS } from "../../../src/auth/deployment-token-guard.js";
 import {
 	deploymentTokenExpiryError,
 	deploymentTokenUsable,
@@ -244,13 +247,54 @@ describe("issuing IT dashboard tokens", () => {
 		await teardownTestDatabase(db);
 	});
 
+	const CLIENT_IP = "203.0.113.7";
+	const config = { trustedProxyHeaders: ["x-real-ip"] };
+
+	/** A session that signed in with `method` `ageMs` ago, as the session store hands it to routes. */
+	let sessionCount = 0;
+
+	async function signedIn(userId: string, method = "passkey", ageMs = 0) {
+		const sid = `session-${(sessionCount += 1)}`;
+		const created = new Date(Date.now() - ageMs).toISOString();
+		await db
+			.insertInto("_emdash_user_sessions")
+			.values({
+				id: sid,
+				user_id: userId,
+				method,
+				second_factor: method === "passkey" ? 1 : 0,
+				ip: null,
+				user_agent: null,
+				created_at: created,
+				last_seen_at: created,
+				expires_at: inDays(30),
+				revoked_at: null,
+			})
+			.execute();
+		return { get: vi.fn(async () => ({ id: userId, sid })) };
+	}
+
+	let session: Awaited<ReturnType<typeof signedIn>> | undefined;
+
+	beforeEach(async () => {
+		session = await signedIn("admin-1");
+	});
+
 	function post(body: unknown, locals: Record<string, unknown>) {
 		const request = new Request("http://localhost/_emdash/api/x", {
 			method: "POST",
-			headers: { "Content-Type": "application/json" },
+			headers: { "Content-Type": "application/json", "X-Real-IP": CLIENT_IP },
 			body: JSON.stringify(body),
 		});
-		return { request, url: new URL(request.url), params: {}, locals } as never;
+		return { request, url: new URL(request.url), params: {}, locals, session } as never;
+	}
+
+	function remove(id: string, locals: Record<string, unknown>) {
+		const request = new Request(`http://localhost/_emdash/api/x/${id}`, {
+			method: "DELETE",
+			headers: { "X-Real-IP": CLIENT_IP },
+		});
+		return { request, url: new URL(request.url), params: { id }, locals, session } as never;
 	}
 
 	const adminHost = (userId: string, role: number, extra: Record<string, unknown> = {}) => ({
@@ -258,10 +302,28 @@ describe("issuing IT dashboard tokens", () => {
 		emdash: { db },
 		emdashMultiSite: {
 			router: { controlAccounts: db, controlPlane: db },
-			config: { multiSite: {} },
+			config: { multiSite: {}, ...config },
 		},
 		...extra,
 	});
+
+	const singleSite = (userId: string, role: number) => ({
+		user: { id: userId, role },
+		emdash: { db, config },
+	});
+
+	async function code(response: Response) {
+		return ((await response.json()) as { error: { code: string } }).error.code;
+	}
+
+	async function auditEntries() {
+		return (await new AuditRepository(db).findMany()).items;
+	}
+
+	async function createdToken(response: Response) {
+		expect(response.status).toBe(201);
+		return ((await response.json()) as { data: { token: string; info: { id: string } } }).data;
+	}
 
 	const body = (expiresAt?: string) => ({
 		name: "mgneb desktop",
@@ -299,6 +361,93 @@ describe("issuing IT dashboard tokens", () => {
 		const locals = adminHost("admin-1", Role.ADMIN);
 		expect((await createDeploymentToken(post(body(), locals))).status).toBe(400);
 		expect((await createDeploymentToken(post(body(inDays(120)), locals))).status).toBe(400);
+	});
+
+	it("needs a passkey confirmation from the last few minutes", async () => {
+		const locals = adminHost("admin-1", Role.ADMIN);
+		const refused = async () => {
+			const response = await createDeploymentToken(post(body(inDays(30)), locals));
+			expect(response.status).toBe(403);
+			expect(await code(response)).toBe("PASSKEY_CONFIRMATION_REQUIRED");
+		};
+
+		session = undefined;
+		await refused();
+		session = await signedIn("admin-1", "magic_link");
+		await refused();
+		session = await signedIn("admin-1", "passkey", PASSKEY_CONFIRMATION_MAX_AGE_MS + 60_000);
+		await refused();
+		const editorSession = await signedIn("editor-1", "passkey");
+		session = await signedIn("admin-1", "magic_link");
+		session.get.mockResolvedValue({ id: "admin-1", sid: (await editorSession.get())!.sid });
+		await refused();
+		session = await signedIn("admin-1", "oauth");
+		await refused();
+
+		expect(await auditEntries()).toEqual([]);
+		session = await signedIn("admin-1", "passkey", 60_000);
+		await createdToken(await createDeploymentToken(post(body(inDays(30)), locals)));
+	});
+
+	it("audits creating and revoking one, with who, the IP, scopes and expiry", async () => {
+		const expiresAt = inDays(30);
+		const locals = adminHost("admin-1", Role.ADMIN);
+		const { token, info } = await createdToken(
+			await createDeploymentToken(post(body(expiresAt), locals)),
+		);
+		expect((await revokeDeploymentToken(remove(info.id, locals))).status).toBe(200);
+
+		const entries = await auditEntries();
+		const expected = {
+			actorId: "admin-1",
+			actorIp: CLIENT_IP,
+			actorTokenId: null,
+			resourceType: "api_token",
+			resourceId: info.id,
+			details: { name: "mgneb desktop", scopes: IT_SCOPES, expiresAt },
+		};
+		expect(entries.find((entry) => entry.action === "api_token_create")).toMatchObject(expected);
+		expect(entries.find((entry) => entry.action === "api_token_revoke")).toMatchObject(expected);
+		const stored = JSON.stringify(entries);
+		expect(stored).not.toContain(token);
+		expect(stored).not.toContain(token.slice("ec_pat_".length));
+	});
+
+	it("refuses names with control characters", async () => {
+		const locals = adminHost("admin-1", Role.ADMIN);
+		const named = { ...body(inDays(30)), name: "mgneb\ndesktop" };
+		expect((await createDeploymentToken(post(named, locals))).status).toBe(400);
+		expect((await createSiteToken(post(named, singleSite("admin-1", Role.ADMIN)))).status).toBe(
+			400,
+		);
+	});
+
+	it("on a single site, needs a passkey confirmation and audits creating and revoking", async () => {
+		const admin = singleSite("admin-1", Role.ADMIN);
+		session = await signedIn("admin-1", "magic_link");
+		const refused = await createSiteToken(post(body(inDays(30)), admin));
+		expect(await code(refused)).toBe("PASSKEY_CONFIRMATION_REQUIRED");
+
+		session = await signedIn("admin-1", "passkey");
+		const { info } = await createdToken(await createSiteToken(post(body(inDays(30)), admin)));
+		expect((await revokeSiteToken(remove(info.id, admin))).status).toBe(200);
+		expect(
+			(await auditEntries())
+				.map((entry) => [entry.action, entry.resourceId, entry.actorIp])
+				.toSorted((a, b) => String(a[0]).localeCompare(String(b[0]))),
+		).toEqual([
+			["api_token_create", info.id, CLIENT_IP],
+			["api_token_revoke", info.id, CLIENT_IP],
+		]);
+	});
+
+	it("on a single site, leaves other tokens out of the step-up and the audit", async () => {
+		session = undefined;
+		const admin = singleSite("admin-1", Role.ADMIN);
+		const content = { name: "Deploy", scopes: ["content:read"] };
+		const { info } = await createdToken(await createSiteToken(post(content, admin)));
+		expect((await revokeSiteToken(remove(info.id, admin))).status).toBe(200);
+		expect(await auditEntries()).toEqual([]);
 	});
 
 	it("on a single site, needs an Admin and an expiry", async () => {
