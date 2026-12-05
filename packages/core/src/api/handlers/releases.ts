@@ -961,7 +961,8 @@ export async function publishDueReleases(
 	try {
 		due = await new ReleaseRepository(site.db).listDue(now.toISOString(), DUE_RELEASES_PER_SWEEP);
 	} catch (error) {
-		if (!isMissingTableError(error)) console.error("[releases] Failed to find due releases:", error);
+		if (!isMissingTableError(error))
+			console.error("[releases] Failed to find due releases:", error);
 		return [];
 	}
 	const published: Array<{ collection: string; id: string }> = [];
