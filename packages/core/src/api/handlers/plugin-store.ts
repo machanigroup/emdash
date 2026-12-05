@@ -15,6 +15,7 @@ import { findControlPlaneUser, siteRoleFor } from "../../multisite/identity.js";
 import { getSite, listOrganizations, listOrgSites } from "../../multisite/repository.js";
 import {
 	createGitHubReleasesClient,
+	GitHubError,
 	type GitHubReleasesClient,
 	isValidRepo,
 } from "../../plugin-store/github.js";
@@ -22,6 +23,7 @@ import {
 	addRepo,
 	type CatalogCheck,
 	checkCatalog,
+	downloadListedBundle,
 	getLastCheck,
 	getListing,
 	getTokenStatus,
@@ -33,6 +35,7 @@ import {
 	removeToken,
 	saveToken,
 	setApproval,
+	StoreBundleError,
 	type StoreListing,
 	type TokenStatus,
 } from "../../plugin-store/store.js";
@@ -41,9 +44,12 @@ import {
 	enableRuntimePlugin,
 	type PluginLifecycleRuntime,
 } from "../../plugins/lifecycle.js";
+import { extractBundle, MarketplaceError, type PluginBundle } from "../../plugins/marketplace.js";
 import { PluginSettingEncryptionError } from "../../plugins/settings.js";
 import { PluginStateRepository } from "../../plugins/state.js";
+import { syncDeclaredStorageIndexes } from "../../plugins/storage-indexes.js";
 import type { ApiResult } from "../types.js";
+import { deleteBundleFromR2, storeBundleInR2 } from "./marketplace.js";
 import type { MultiSiteActor, MultiSiteHandlerContext } from "./multisite.js";
 import { isNewerVersion } from "./update-check.js";
 
@@ -79,7 +85,7 @@ export interface SitePluginStatus {
 }
 
 export interface StoreItem extends StoreListing {
-	/** "built-in" when the plugin is in this CMS build; "not-in-build" when adding it needs a CMS release. */
+	/** "built-in" when the plugin is in this CMS build; "not-in-build" when sites install its release bundle in their sandbox. */
 	availability: "built-in" | "not-in-build";
 	builtInVersion: string | null;
 	/** The latest release is newer than the version in the build, which only a CMS release can install. */
@@ -192,7 +198,9 @@ async function refreshIfStale(deps: PluginStoreDeps): Promise<CatalogCheck | nul
 	try {
 		const github = await client(deps);
 		if (!github) return last;
-		return await checkCatalog(deps.ctx.controlPlane, github, now(deps));
+		return await checkCatalog(deps.ctx.controlPlane, github, now(deps), {
+			keepsApproval: (slug) => deps.builtIn.some((plugin) => plugin.id === slug),
+		});
 	} catch (error) {
 		console.error("[emdash:plugin-store] checking for releases failed:", error);
 		return last;
@@ -235,13 +243,20 @@ export async function handleSiteStore(
 	if ("denied" in access) return access.denied;
 	try {
 		const lastCheck = await refreshIfStale(deps);
-		const listings = await listListings(deps.ctx.controlPlane, { approvedOnly: true });
+		const all = await listListings(deps.ctx.controlPlane);
 		const statuses =
 			(await siteStatuses(
 				deps,
 				siteId,
-				listings.map((l) => l.slug),
+				all.map((l) => l.slug),
 			)) ?? {};
+		// A store-installed plugin whose new release awaits approval stays listed, so it can be removed.
+		const listings = all.filter(
+			(listing) =>
+				listing.approved ||
+				(statuses[listing.slug]?.installed &&
+					!deps.builtIn.some((plugin) => plugin.id === listing.slug)),
+		);
 		return {
 			success: true,
 			data: {
@@ -276,11 +291,21 @@ async function changeSitePlugin(
 	}
 	const plugin = deps.builtIn.find((candidate) => candidate.id === slug);
 	if (!plugin) {
-		return fail(
-			"NEEDS_CMS_RELEASE",
-			"This plugin isn't part of this CMS build yet. Adding it needs a CMS release.",
-			409,
-		);
+		const result = install
+			? await installFromStore(deps, siteId, listing)
+			: await deps.withSite(siteId, (runtime) => removeStorePlugin(runtime, slug));
+		if (result === null) return fail("SITE_UNAVAILABLE", "This site isn't active", 409);
+		if (!result.success) return result;
+		await audit(deps, actor, install ? "plugin_store_install" : "plugin_store_remove", slug, {
+			siteId,
+			siteName: access.site.name,
+			version: result.data.version,
+			repo: listing.repo,
+		});
+		return {
+			success: true,
+			data: { installed: install, installedVersion: install ? result.data.version : null },
+		};
 	}
 	const result = await deps.withSite(siteId, (runtime) =>
 		install ? enableRuntimePlugin(runtime, slug) : disableRuntimePlugin(runtime, slug),
@@ -297,6 +322,102 @@ async function changeSitePlugin(
 		success: true,
 		data: { installed: install, installedVersion: install ? plugin.version : null },
 	};
+}
+
+type StoreChange = ApiResult<{ version: string }>;
+
+/**
+ * Installs a plugin that isn't in the CMS build: the approved release's bundle
+ * goes into the site's own storage and runs in that site's sandbox.
+ */
+async function installFromStore(
+	deps: PluginStoreDeps,
+	siteId: string,
+	listing: StoreListing,
+): Promise<StoreChange | null> {
+	if (listing.error) return fail("RELEASE_UNREADABLE", listing.error, 409);
+	const github = await client(deps);
+	if (!github) {
+		return fail("TOKEN_MISSING", "The plugin store has no GitHub token to download with", 409);
+	}
+	let bundle: PluginBundle;
+	let version: string;
+	try {
+		const download = await downloadListedBundle(deps.ctx.controlPlane, github, listing.slug);
+		version = download.version;
+		bundle = await extractBundle(download.bytes);
+	} catch (error) {
+		if (error instanceof StoreBundleError) return fail(error.code, error.message, 409);
+		if (error instanceof GitHubError) return fail(error.code, error.message, 502);
+		if (error instanceof MarketplaceError) {
+			return fail("INVALID_BUNDLE", "The plugin bundle isn't a valid sandboxed plugin", 409);
+		}
+		throw error;
+	}
+	if (bundle.manifest.id !== listing.slug || bundle.manifest.version !== version) {
+		return fail("MANIFEST_MISMATCH", "The plugin bundle doesn't match its release", 409);
+	}
+	if (bundle.adminCode || bundle.manifest.admin.entry) {
+		return fail(
+			"NEEDS_CMS_RELEASE",
+			"This plugin has its own admin code, so it can only arrive with a CMS release.",
+			409,
+		);
+	}
+	return deps.withSite(siteId, (runtime) => installStoreBundle(runtime, listing, bundle));
+}
+
+async function installStoreBundle(
+	runtime: PluginLifecycleRuntime,
+	listing: StoreListing,
+	bundle: PluginBundle,
+): Promise<StoreChange> {
+	const { storage } = runtime;
+	if (!storage || !runtime.syncStorePlugins) {
+		return fail("STORAGE_NOT_CONFIGURED", "This site has no storage for plugin bundles", 409);
+	}
+	const pluginId = bundle.manifest.id;
+	const { version } = bundle.manifest;
+	const stateRepo = new PluginStateRepository(runtime.db);
+	const existing = await stateRepo.get(pluginId);
+	if (existing && existing.source !== "store") {
+		return fail(
+			"PLUGIN_ID_CONFLICT",
+			`A ${existing.source} plugin with the ID "${pluginId}" is already installed on this site`,
+			409,
+		);
+	}
+	await storeBundleInR2(storage, pluginId, version, bundle, "store");
+	await stateRepo.upsert(pluginId, version, existing?.status ?? "inactive", {
+		source: "store",
+		displayName: listing.name,
+		description: listing.description ?? undefined,
+	});
+	await syncDeclaredStorageIndexes(runtime.db, [bundle.manifest]);
+	const enabled = await enableRuntimePlugin(runtime, pluginId);
+	if (!enabled.success) return enabled;
+	if (existing && existing.version !== version) {
+		try {
+			await deleteBundleFromR2(storage, pluginId, existing.version, "store");
+		} catch (error) {
+			console.error("[emdash:plugin-store] removing the previous bundle failed:", error);
+		}
+	}
+	return { success: true, data: { version } };
+}
+
+/** Stops a store-installed plugin. Its bundle, settings and data stay on the site. */
+async function removeStorePlugin(
+	runtime: PluginLifecycleRuntime,
+	pluginId: string,
+): Promise<StoreChange> {
+	const state = await new PluginStateRepository(runtime.db).get(pluginId);
+	if (!state || state.source !== "store") {
+		return fail("NOT_FOUND", "This plugin isn't installed on this site", 404);
+	}
+	const result = await disableRuntimePlugin(runtime, pluginId);
+	if (!result.success) return result;
+	return { success: true, data: { version: state.version } };
 }
 
 export function handleStoreInstall(
@@ -334,7 +455,12 @@ export async function handleStoreCheck(
 	try {
 		const github = await client(deps);
 		if (!github) return fail("TOKEN_NOT_SET", "The plugin store has no GitHub token yet", 409);
-		return { success: true, data: await checkCatalog(deps.ctx.controlPlane, github, now(deps)) };
+		return {
+			success: true,
+			data: await checkCatalog(deps.ctx.controlPlane, github, now(deps), {
+				keepsApproval: (slug) => deps.builtIn.some((plugin) => plugin.id === slug),
+			}),
+		};
 	} catch (error) {
 		if (error instanceof PluginSettingEncryptionError) {
 			return fail(

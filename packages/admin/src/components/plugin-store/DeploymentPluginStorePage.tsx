@@ -280,7 +280,7 @@ function SiteInstallRow({ item, site }: { item: StoreItem; site: StoreOverview["
 					<Button
 						size="sm"
 						variant="primary"
-						disabled={!item.approved || item.availability !== "built-in"}
+						disabled={!item.approved || !!item.error}
 						loading={change.isPending}
 						onClick={() => change.mutate(true)}
 						aria-label={t`Install ${item.name} on ${site.name}`}

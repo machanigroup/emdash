@@ -622,7 +622,7 @@ msgid "{0, plural, one {field} other {fields}}"
 msgstr "{0, plural, one {polje} few {polja} other {polja}}"
 
 #. placeholder {0}: stats.mediaCount
-#: packages/admin/src/components/Dashboard.tsx:1025
+#: packages/admin/src/components/Dashboard.tsx:1029
 msgid "{0, plural, one {Media file} other {Media files}}"
 msgstr "{0, plural, one {Medijska datoteka} few {Medijske datoteke} other {Medijskih datoteka}}"
 
@@ -632,7 +632,7 @@ msgid "{0, plural, one {new submission since your last visit} other {new submiss
 msgstr ""
 
 #. placeholder {0}: policyRejected - policyRejections.length
-#: packages/admin/src/components/Dashboard.tsx:762
+#: packages/admin/src/components/Dashboard.tsx:766
 msgid "{0, plural, one {One more entry is not shown.} other {# more entries are not shown.}}"
 msgstr ""
 
@@ -662,7 +662,7 @@ msgid "{0, plural, one {The draft changed after an approval, so that approval no
 msgstr ""
 
 #. placeholder {0}: stats.userCount
-#: packages/admin/src/components/Dashboard.tsx:1033
+#: packages/admin/src/components/Dashboard.tsx:1037
 msgid "{0, plural, one {User} other {Users}}"
 msgstr "{0, plural, one {Korisnik} few {Korisnika} other {Korisnika}}"
 
@@ -1095,7 +1095,7 @@ msgstr "{hidden, plural, one {+ još #} other {+ još #}}"
 msgid "{hidden, plural, one {and # more change} other {and # more changes}}"
 msgstr ""
 
-#: packages/admin/src/components/Dashboard.tsx:1184
+#: packages/admin/src/components/Dashboard.tsx:1188
 msgid "{hiddenCount, plural, one {Show # more collection} other {Show # more collections}}"
 msgstr ""
 
@@ -1107,7 +1107,7 @@ msgstr ""
 msgid "{hiddenCount, plural, one {Show # more} other {Show # more}}"
 msgstr ""
 
-#: packages/admin/src/components/Dashboard.tsx:749
+#: packages/admin/src/components/Dashboard.tsx:753
 msgid "{hiddenRejectionCount, plural, one {Show # more entry} other {Show # more entries}}"
 msgstr ""
 
@@ -1392,11 +1392,11 @@ msgstr ""
 msgid "{overdue} overdue"
 msgstr ""
 
-#: packages/admin/src/components/Dashboard.tsx:683
+#: packages/admin/src/components/Dashboard.tsx:687
 msgid "{overdueCount, plural, one {One scheduled item is overdue and the scheduler heartbeat is stale. Run `npx emdash doctor` and verify the deployed Cron Trigger.} other {# scheduled items are overdue and the scheduler heartbeat is stale. Run `npx emdash doctor` and verify the deployed Cron Trigger.}}"
 msgstr "{overdueCount, plural, =1 {Jedna zakazana stavka kasni, a signal rada planera je zastario. Pokrenite `npx emdash doctor` i provjerite postavljeni Cron Trigger.} one {# zakazana stavka kasni, a signal rada planera je zastario. Pokrenite `npx emdash doctor` i provjerite postavljeni Cron Trigger.} few {# zakazane stavke kasne, a signal rada planera je zastario. Pokrenite `npx emdash doctor` i provjerite postavljeni Cron Trigger.} other {# zakazanih stavki kasni, a signal rada planera je zastario. Pokrenite `npx emdash doctor` i provjerite postavljeni Cron Trigger.}}"
 
-#: packages/admin/src/components/Dashboard.tsx:678
+#: packages/admin/src/components/Dashboard.tsx:682
 msgid "{overdueCount, plural, one {One scheduled item is overdue, but no scheduler run has completed. Run `npx emdash doctor` and verify the deployed Cron Trigger.} other {# scheduled items are overdue, but no scheduler run has completed. Run `npx emdash doctor` and verify the deployed Cron Trigger.}}"
 msgstr "{overdueCount, plural, =1 {Jedna zakazana stavka kasni, a planer se još nijednom nije uspješno izvršio. Pokrenite `npx emdash doctor` i provjerite postavljeni Cron Trigger.} one {# zakazana stavka kasni, a planer se još nijednom nije uspješno izvršio. Pokrenite `npx emdash doctor` i provjerite postavljeni Cron Trigger.} few {# zakazane stavke kasne, a planer se još nijednom nije uspješno izvršio. Pokrenite `npx emdash doctor` i provjerite postavljeni Cron Trigger.} other {# zakazanih stavki kasni, a planer se još nijednom nije uspješno izvršio. Pokrenite `npx emdash doctor` i provjerite postavljeni Cron Trigger.}}"
 
@@ -1434,7 +1434,7 @@ msgstr "Postavke dodatka {pluginName}"
 msgid "{plural} go live now; draft edits stay unpublished."
 msgstr "{plural} odmah se objavljuju; izmjene u skicama ostaju neobjavljene."
 
-#: packages/admin/src/components/Dashboard.tsx:697
+#: packages/admin/src/components/Dashboard.tsx:701
 msgid "{policyRejected, plural, one {Open the affected entry, fix the reason shown, and schedule it again. A successful schedule or publish clears this notice.} other {Open the affected entries, fix the reasons shown, and schedule them again. A successful schedule or publish clears each notice.}}"
 msgstr ""
 
@@ -1604,11 +1604,11 @@ msgstr ""
 msgid "{total, plural, one {# item} other {# items}}"
 msgstr "{total, plural, one {# stavka} few {# stavke} other {# stavki}}"
 
-#: packages/admin/src/components/Dashboard.tsx:1009
+#: packages/admin/src/components/Dashboard.tsx:1013
 msgid "{totalDrafts, plural, one {Draft} other {Drafts}}"
 msgstr "{totalDrafts, plural, one {Skica} few {Skice} other {Skica}}"
 
-#: packages/admin/src/components/Dashboard.tsx:1015
+#: packages/admin/src/components/Dashboard.tsx:1019
 msgid "{totalScheduled, plural, one {Scheduled} other {Scheduled}}"
 msgstr "{totalScheduled, plural, one {Zakazano} other {Zakazano}}"
 
@@ -2577,7 +2577,7 @@ msgstr ""
 msgid "Add term"
 msgstr "Dodaj pojam"
 
-#: packages/admin/src/components/plugin-store/SitePluginStorePage.tsx:196
+#: packages/admin/src/components/plugin-store/SitePluginStorePage.tsx:197
 msgid "Add the plugin repositories and the GitHub token, then approve the plugins sites can install."
 msgstr ""
 
@@ -4331,7 +4331,7 @@ msgid "Check and switch"
 msgstr "Provjeri i prebaci"
 
 #: packages/admin/src/components/plugin-store/DeploymentPluginStorePage.tsx:357
-#: packages/admin/src/components/plugin-store/SitePluginStorePage.tsx:166
+#: packages/admin/src/components/plugin-store/SitePluginStorePage.tsx:167
 #: packages/admin/src/components/PluginManager.tsx:218
 msgid "Check for updates"
 msgstr "Provjeri ažuriranja"
@@ -4523,7 +4523,7 @@ msgstr ""
 msgid "Choose a site"
 msgstr ""
 
-#: packages/admin/src/components/plugin-store/SitePluginStorePage.tsx:136
+#: packages/admin/src/components/plugin-store/SitePluginStorePage.tsx:137
 msgid "Choose a site to see the plugins you can install on it."
 msgstr ""
 
@@ -4940,8 +4940,8 @@ msgstr "Stupci"
 msgid "Columns distributed evenly"
 msgstr "Stupci ravnomjerno raspoređeni"
 
-#: packages/admin/src/components/Dashboard.tsx:1240
-#: packages/admin/src/components/Dashboard.tsx:1243
+#: packages/admin/src/components/Dashboard.tsx:1244
+#: packages/admin/src/components/Dashboard.tsx:1247
 msgid "Coming up"
 msgstr ""
 
@@ -5211,8 +5211,8 @@ msgstr "sadržaj"
 #: packages/admin/src/components/AdminCommandPalette.tsx:411
 #: packages/admin/src/components/comments/CommentDetail.tsx:106
 #: packages/admin/src/components/comments/CommentInbox.tsx:359
-#: packages/admin/src/components/Dashboard.tsx:1138
-#: packages/admin/src/components/Dashboard.tsx:1141
+#: packages/admin/src/components/Dashboard.tsx:1142
+#: packages/admin/src/components/Dashboard.tsx:1145
 #: packages/admin/src/components/SectionEditor.tsx:197
 #: packages/admin/src/components/Sidebar.tsx:470
 #: packages/admin/src/components/Widgets.tsx:986
@@ -5497,7 +5497,7 @@ msgstr "Nije moguće umetnuti odjeljak"
 msgid "Could not load {pluralLower}."
 msgstr "Nije moguće učitati: {pluralLower}."
 
-#: packages/admin/src/components/Dashboard.tsx:858
+#: packages/admin/src/components/Dashboard.tsx:862
 msgid "Could not load dashboard data"
 msgstr "Nije moguće učitati podatke nadzorne ploče"
 
@@ -5525,7 +5525,7 @@ msgstr ""
 msgid "Could not load the calendar"
 msgstr "Nije moguće učitati kalendar"
 
-#: packages/admin/src/components/Dashboard.tsx:1249
+#: packages/admin/src/components/Dashboard.tsx:1253
 msgid "Could not load the publishing calendar"
 msgstr ""
 
@@ -6882,7 +6882,7 @@ msgid "Disconnecting..."
 msgstr ""
 
 #: packages/admin/src/components/CoreUpdateBanner.tsx:76
-#: packages/admin/src/components/Dashboard.tsx:741
+#: packages/admin/src/components/Dashboard.tsx:745
 #: packages/admin/src/components/editor/ImageUploadExtension.ts:117
 #: packages/admin/src/components/editorial/MarginComments.tsx:543
 #: packages/admin/src/components/EditorPreviewPane.tsx:495
@@ -6895,7 +6895,7 @@ msgstr "Zatvori"
 msgid "Dismiss completed {0}"
 msgstr "Ukloni dovršeno: {0}"
 
-#: packages/admin/src/components/Dashboard.tsx:842
+#: packages/admin/src/components/Dashboard.tsx:846
 msgid "Dismiss import suggestion"
 msgstr "Odbaci prijedlog uvoza"
 
@@ -7119,7 +7119,7 @@ msgid "draft, published, or archived"
 msgstr "skica, objavljeno ili arhivirano"
 
 #: packages/admin/src/components/ContentTypeEditor.tsx:93
-#: packages/admin/src/components/Dashboard.tsx:1173
+#: packages/admin/src/components/Dashboard.tsx:1177
 #: packages/admin/src/components/tasks/ForMePage.tsx:451
 msgid "Drafts"
 msgstr "Skice"
@@ -7446,7 +7446,7 @@ msgstr "Uredi sliku"
 msgid "Edit image {0}"
 msgstr "Uredi sliku {0}"
 
-#: packages/admin/src/components/Dashboard.tsx:900
+#: packages/admin/src/components/Dashboard.tsx:904
 msgid "Edit landing page"
 msgstr ""
 
@@ -7621,6 +7621,10 @@ msgstr ""
 "Urednik\n"
 "Novinar\n"
 "Fotograf"
+
+#: packages/admin/src/components/plugin-store/StorePlugin.tsx:134
+msgid "Editor blocks"
+msgstr ""
 
 #: packages/admin/src/components/settings/SidebarsSettings.tsx:110
 msgid "Editor sidebar"
@@ -8403,7 +8407,7 @@ msgstr ""
 msgid "Failed to add the file"
 msgstr ""
 
-#: packages/admin/src/lib/api/plugin-store.ts:124
+#: packages/admin/src/lib/api/plugin-store.ts:128
 msgid "Failed to add the repository"
 msgstr ""
 
@@ -8453,7 +8457,7 @@ msgstr ""
 msgid "Failed to change the domain"
 msgstr "Promjena domene nije uspjela"
 
-#: packages/admin/src/lib/api/plugin-store.ts:137
+#: packages/admin/src/lib/api/plugin-store.ts:141
 msgid "Failed to change the listing"
 msgstr ""
 
@@ -8462,7 +8466,7 @@ msgid "Failed to change the logo"
 msgstr ""
 
 #: packages/admin/src/lib/api/marketplace.ts:401
-#: packages/admin/src/lib/api/plugin-store.ts:104
+#: packages/admin/src/lib/api/plugin-store.ts:108
 msgid "Failed to check for updates"
 msgstr ""
 
@@ -8769,7 +8773,7 @@ msgstr ""
 msgid "Failed to disconnect the application"
 msgstr ""
 
-#: packages/admin/src/components/Dashboard.tsx:771
+#: packages/admin/src/components/Dashboard.tsx:775
 #: packages/admin/src/lib/api/dashboard.ts:76
 msgid "Failed to dismiss scheduled publication rejection"
 msgstr "Odbacivanje obavijesti o odbijenoj zakazanoj objavi nije uspjelo"
@@ -9131,7 +9135,7 @@ msgid "Failed to install plugin"
 msgstr "Instalacija dodatka nije uspjela"
 
 #: packages/admin/src/components/plugin-store/SitePluginStorePage.tsx:55
-#: packages/admin/src/lib/api/plugin-store.ts:94
+#: packages/admin/src/lib/api/plugin-store.ts:98
 msgid "Failed to install the plugin"
 msgstr ""
 
@@ -9353,8 +9357,8 @@ msgstr ""
 msgid "Failed to load the live site's answer"
 msgstr ""
 
-#: packages/admin/src/lib/api/plugin-store.ts:89
-#: packages/admin/src/lib/api/plugin-store.ts:109
+#: packages/admin/src/lib/api/plugin-store.ts:93
+#: packages/admin/src/lib/api/plugin-store.ts:113
 msgid "Failed to load the plugin store"
 msgstr ""
 
@@ -9495,11 +9499,11 @@ msgstr ""
 msgid "Failed to remove the entry from the release"
 msgstr ""
 
-#: packages/admin/src/lib/api/plugin-store.ts:99
+#: packages/admin/src/lib/api/plugin-store.ts:103
 msgid "Failed to remove the plugin"
 msgstr ""
 
-#: packages/admin/src/lib/api/plugin-store.ts:129
+#: packages/admin/src/lib/api/plugin-store.ts:133
 msgid "Failed to remove the repository"
 msgstr ""
 
@@ -9507,7 +9511,7 @@ msgstr ""
 msgid "Failed to remove the team member"
 msgstr ""
 
-#: packages/admin/src/lib/api/plugin-store.ts:119
+#: packages/admin/src/lib/api/plugin-store.ts:123
 msgid "Failed to remove the token"
 msgstr ""
 
@@ -9674,7 +9678,7 @@ msgstr ""
 msgid "Failed to save the team"
 msgstr ""
 
-#: packages/admin/src/lib/api/plugin-store.ts:114
+#: packages/admin/src/lib/api/plugin-store.ts:118
 msgid "Failed to save the token"
 msgstr ""
 
@@ -11060,7 +11064,7 @@ msgstr "Uvoz"
 msgid "Import {0}"
 msgstr "Uvezi {0}"
 
-#: packages/admin/src/components/Dashboard.tsx:834
+#: packages/admin/src/components/Dashboard.tsx:838
 msgid "Import a site package"
 msgstr "Uvezi paket web-stranice"
 
@@ -11389,7 +11393,7 @@ msgstr "Instagram"
 
 #: packages/admin/src/components/MarketplacePluginDetail.tsx:214
 #: packages/admin/src/components/plugin-store/DeploymentPluginStorePage.tsx:288
-#: packages/admin/src/components/plugin-store/SitePluginStorePage.tsx:92
+#: packages/admin/src/components/plugin-store/SitePluginStorePage.tsx:93
 #: packages/admin/src/components/RegistryPluginDetail.tsx:646
 msgid "Install"
 msgstr "Instaliraj"
@@ -11436,6 +11440,10 @@ msgstr "Instalirano:"
 #: packages/admin/src/components/CapabilityConsentDialog.tsx:348
 msgid "Installing..."
 msgstr "Instaliranje..."
+
+#: packages/admin/src/components/plugin-store/StorePlugin.tsx:157
+msgid "Installs from its release without a CMS release, and runs in the sandbox only on the sites that install it."
+msgstr ""
 
 #: packages/admin/src/components/FieldEditor.tsx:682
 #: packages/admin/src/components/FieldEditor.tsx:1716
@@ -11561,7 +11569,7 @@ msgstr "Pohranjuje ga autentifikator ili upravitelj vjerodajnica koji ste odabra
 msgid "It now expires {until}."
 msgstr ""
 
-#: packages/admin/src/components/plugin-store/SitePluginStorePage.tsx:105
+#: packages/admin/src/components/plugin-store/SitePluginStorePage.tsx:106
 msgid "It stops running on {siteName}. Its stored data stays, so installing it again picks up where it left off."
 msgstr ""
 
@@ -11786,7 +11794,7 @@ msgstr "Natpis (množina)"
 msgid "Label (Singular)"
 msgstr "Natpis (jednina)"
 
-#: packages/admin/src/components/Dashboard.tsx:885
+#: packages/admin/src/components/Dashboard.tsx:889
 #: packages/admin/src/components/settings/LandingPageSetting.tsx:51
 #: packages/admin/src/components/Sidebar.tsx:526
 msgid "Landing page"
@@ -12485,7 +12493,7 @@ msgstr ""
 msgid "Lua"
 msgstr "Lua"
 
-#: packages/admin/src/components/Dashboard.tsx:513
+#: packages/admin/src/components/Dashboard.tsx:517
 msgid "Main"
 msgstr ""
 
@@ -12541,8 +12549,8 @@ msgstr "Upravljajte navigacijskim izbornicima svoje web-stranice"
 msgid "Manage organizations"
 msgstr ""
 
-#: packages/admin/src/components/plugin-store/SitePluginStorePage.tsx:139
-#: packages/admin/src/components/plugin-store/SitePluginStorePage.tsx:174
+#: packages/admin/src/components/plugin-store/SitePluginStorePage.tsx:140
+#: packages/admin/src/components/plugin-store/SitePluginStorePage.tsx:175
 msgid "Manage store"
 msgstr ""
 
@@ -12990,17 +12998,17 @@ msgstr "Mjesečno"
 msgid "Monthly/yearly archives"
 msgstr "Mjesečne/godišnje arhive"
 
-#: packages/admin/src/components/Dashboard.tsx:943
+#: packages/admin/src/components/Dashboard.tsx:947
 msgid "More"
 msgstr ""
 
 #. placeholder {0}: cardCount(index)
-#: packages/admin/src/components/Dashboard.tsx:515
+#: packages/admin/src/components/Dashboard.tsx:519
 msgid "More ({0})"
 msgstr ""
 
 #. placeholder {0}: cardCount(index)
-#: packages/admin/src/components/Dashboard.tsx:516
+#: packages/admin/src/components/Dashboard.tsx:520
 msgid "More {index} ({0})"
 msgstr ""
 
@@ -13252,7 +13260,7 @@ msgstr "Premještanje stavke {label} na položaj {0} od {1}."
 msgid "Moving {label} was cancelled."
 msgstr "Premještanje stavke {label} je otkazano."
 
-#: packages/admin/src/components/Dashboard.tsx:824
+#: packages/admin/src/components/Dashboard.tsx:828
 msgid "Moving from another EmDash site?"
 msgstr "Prelazite s druge EmDash web-stranice?"
 
@@ -13347,10 +13355,6 @@ msgstr "Navigacija"
 msgid "Navigation reset"
 msgstr ""
 
-#: packages/admin/src/components/plugin-store/StorePlugin.tsx:89
-msgid "Needs a CMS release"
-msgstr ""
-
 #: packages/admin/src/components/dashboard/OpsWidgets.tsx:157
 #: packages/admin/src/components/settings/MediaUsageSettings.tsx:458
 #: packages/admin/src/components/settings/MediaUsageSettings.tsx:462
@@ -13433,7 +13437,7 @@ msgstr "Nova vrsta sadržaja"
 msgid "New domain"
 msgstr "Nova domena"
 
-#: packages/admin/src/components/Dashboard.tsx:951
+#: packages/admin/src/components/Dashboard.tsx:955
 msgid "New entry"
 msgstr ""
 
@@ -13476,6 +13480,10 @@ msgstr "Nova relacija"
 #: packages/admin/src/components/releases/ReleaseFormDialog.tsx:97
 #: packages/admin/src/components/releases/ReleasesPage.tsx:128
 msgid "New release"
+msgstr ""
+
+#: packages/admin/src/components/plugin-store/SitePluginStorePage.tsx:79
+msgid "New release awaiting approval"
 msgstr ""
 
 #: packages/admin/src/components/BylineCreditsEditor.tsx:415
@@ -13685,7 +13693,7 @@ msgstr ""
 msgid "No changes match these filters."
 msgstr ""
 
-#: packages/admin/src/components/Dashboard.tsx:1146
+#: packages/admin/src/components/Dashboard.tsx:1150
 msgid "No collections configured"
 msgstr "Nema konfiguriranih zbirki"
 
@@ -13790,7 +13798,7 @@ msgstr "Nije konfiguriran pružatelj e-pošte. Podijelite ovu poveznicu ručno."
 msgid "No EmDash users found"
 msgstr "Nije pronađen nijedan EmDash korisnik"
 
-#: packages/admin/src/components/Dashboard.tsx:1165
+#: packages/admin/src/components/Dashboard.tsx:1169
 msgid "No entries"
 msgstr ""
 
@@ -14078,7 +14086,7 @@ msgstr ""
 msgid "No plugins have been published to this registry yet."
 msgstr "U ovom registru još nisu objavljeni dodaci."
 
-#: packages/admin/src/components/plugin-store/SitePluginStorePage.tsx:193
+#: packages/admin/src/components/plugin-store/SitePluginStorePage.tsx:194
 msgid "No plugins listed yet"
 msgstr ""
 
@@ -14090,7 +14098,7 @@ msgstr "Nijedan dodatak ne odgovara upitu „{debouncedQuery}“."
 msgid "No public URL available"
 msgstr "Javni URL nije dostupan"
 
-#: packages/admin/src/components/Dashboard.tsx:1315
+#: packages/admin/src/components/Dashboard.tsx:1319
 msgid "No recent activity"
 msgstr "Nema nedavnih aktivnosti"
 
@@ -14396,7 +14404,7 @@ msgstr ""
 msgid "Nothing has come in since {since}."
 msgstr ""
 
-#: packages/admin/src/components/Dashboard.tsx:1253
+#: packages/admin/src/components/Dashboard.tsx:1257
 msgid "Nothing is due to publish in the next two months"
 msgstr ""
 
@@ -14919,8 +14927,8 @@ msgstr ""
 msgid "Overrides the page title in search engine results"
 msgstr "Zamjenjuje naslov stranice u rezultatima tražilica"
 
-#: packages/admin/src/components/Dashboard.tsx:1042
-#: packages/admin/src/components/Dashboard.tsx:1045
+#: packages/admin/src/components/Dashboard.tsx:1046
+#: packages/admin/src/components/Dashboard.tsx:1049
 msgid "Overview"
 msgstr ""
 
@@ -15220,7 +15228,7 @@ msgstr "Trajno izbrisati „{title}“? Ovo se ne može poništiti."
 
 #: packages/admin/src/components/MarketplacePluginDetail.tsx:295
 #: packages/admin/src/components/multisite/ConnectedApplications.tsx:74
-#: packages/admin/src/components/plugin-store/StorePlugin.tsx:108
+#: packages/admin/src/components/plugin-store/StorePlugin.tsx:105
 msgid "Permissions"
 msgstr "Dopuštenja"
 
@@ -15445,7 +15453,7 @@ msgid "Plugin Settings"
 msgstr ""
 
 #: packages/admin/src/components/plugin-store/DeploymentPluginStorePage.tsx:347
-#: packages/admin/src/components/plugin-store/SitePluginStorePage.tsx:131
+#: packages/admin/src/components/plugin-store/SitePluginStorePage.tsx:132
 #: packages/admin/src/components/Sidebar.tsx:668
 #: packages/admin/src/router.tsx:3847
 #: packages/admin/src/router.tsx:3858
@@ -15490,12 +15498,12 @@ msgstr "Dodaci"
 msgid "Plugins found in the repositories' releases. Listed plugins appear in every site's plugin store."
 msgstr ""
 
-#: packages/admin/src/components/plugin-store/SitePluginStorePage.tsx:155
+#: packages/admin/src/components/plugin-store/SitePluginStorePage.tsx:156
 msgid "Plugins the deployment admin approved from your plugin repositories."
 msgstr ""
 
 #. placeholder {0}: data.site.name
-#: packages/admin/src/components/plugin-store/SitePluginStorePage.tsx:154
+#: packages/admin/src/components/plugin-store/SitePluginStorePage.tsx:155
 msgid "Plugins the deployment admin approved from your plugin repositories. Install one on {0}, or remove it; removing keeps its data."
 msgstr ""
 
@@ -15712,6 +15720,10 @@ msgstr ""
 msgid "Provider:"
 msgstr "Pružatelj:"
 
+#: packages/admin/src/components/plugin-store/StorePlugin.tsx:125
+msgid "Public"
+msgstr ""
+
 #: packages/admin/src/components/CapabilityConsentDialog.tsx:274
 msgid "Public routes"
 msgstr "Javne rute"
@@ -15786,7 +15798,7 @@ msgstr "Objavljivanje, povlačenje objave, zakazivanje i uklanjanje rasporeda sa
 #: packages/admin/src/components/ContentList.tsx:1087
 #: packages/admin/src/components/ContentStatusBadge.tsx:59
 #: packages/admin/src/components/ContentTypeEditor.tsx:666
-#: packages/admin/src/components/Dashboard.tsx:1171
+#: packages/admin/src/components/Dashboard.tsx:1175
 #: packages/admin/src/components/dashboard/CompanyInsights.tsx:54
 #: packages/admin/src/components/dashboard/ContentInsights.tsx:168
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:36
@@ -16036,8 +16048,8 @@ msgstr "Ponovna izgradnja pretraživanja i predmemorije"
 msgid "Receipt digest"
 msgstr "Sažetak potvrde (digest)"
 
-#: packages/admin/src/components/Dashboard.tsx:1307
-#: packages/admin/src/components/Dashboard.tsx:1310
+#: packages/admin/src/components/Dashboard.tsx:1311
+#: packages/admin/src/components/Dashboard.tsx:1314
 msgid "Recent Activity"
 msgstr "Nedavne aktivnosti"
 
@@ -16144,7 +16156,7 @@ msgstr "Osvježite status prije nastavka."
 msgid "Refresh the page or open Site health."
 msgstr ""
 
-#: packages/admin/src/components/Dashboard.tsx:859
+#: packages/admin/src/components/Dashboard.tsx:863
 msgid "Refresh the page or try again."
 msgstr "Osvježite stranicu ili pokušajte ponovno."
 
@@ -16213,7 +16225,7 @@ msgid "Release is too new to install"
 msgstr "Izdanje je previše novo za instalaciju"
 
 #: packages/admin/src/components/CoreUpdateBanner.tsx:75
-#: packages/admin/src/components/plugin-store/StorePlugin.tsx:133
+#: packages/admin/src/components/plugin-store/StorePlugin.tsx:163
 msgid "Release notes"
 msgstr "Bilješke o izdanju"
 
@@ -16225,7 +16237,7 @@ msgstr ""
 msgid "Release reverted"
 msgstr ""
 
-#: packages/admin/src/components/plugin-store/StorePlugin.tsx:92
+#: packages/admin/src/components/plugin-store/StorePlugin.tsx:89
 msgid "Release unreadable"
 msgstr ""
 
@@ -16293,8 +16305,8 @@ msgstr ""
 #: packages/admin/src/components/plugin-store/DeploymentPluginStorePage.tsx:134
 #: packages/admin/src/components/plugin-store/DeploymentPluginStorePage.tsx:230
 #: packages/admin/src/components/plugin-store/DeploymentPluginStorePage.tsx:276
-#: packages/admin/src/components/plugin-store/SitePluginStorePage.tsx:83
-#: packages/admin/src/components/plugin-store/SitePluginStorePage.tsx:106
+#: packages/admin/src/components/plugin-store/SitePluginStorePage.tsx:84
+#: packages/admin/src/components/plugin-store/SitePluginStorePage.tsx:107
 #: packages/admin/src/components/PortableTextEditor.tsx:5543
 #: packages/admin/src/components/settings/GeneralSettings.tsx:482
 #: packages/admin/src/components/settings/GeneralSettings.tsx:542
@@ -16337,7 +16349,7 @@ msgstr ""
 #. placeholder {0}: item.name
 #. placeholder {0}: removing ?? ""
 #: packages/admin/src/components/plugin-store/DeploymentPluginStorePage.tsx:228
-#: packages/admin/src/components/plugin-store/SitePluginStorePage.tsx:104
+#: packages/admin/src/components/plugin-store/SitePluginStorePage.tsx:105
 msgid "Remove {0}?"
 msgstr ""
 
@@ -16560,7 +16572,7 @@ msgstr "Uklanjanje početnog sadržaja"
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:928
 #: packages/admin/src/components/plugin-store/DeploymentPluginStorePage.tsx:147
 #: packages/admin/src/components/plugin-store/DeploymentPluginStorePage.tsx:231
-#: packages/admin/src/components/plugin-store/SitePluginStorePage.tsx:107
+#: packages/admin/src/components/plugin-store/SitePluginStorePage.tsx:108
 #: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:441
 #: packages/admin/src/components/settings/PasskeyItem.tsx:183
 msgid "Removing..."
@@ -17337,6 +17349,10 @@ msgstr "Ima rute"
 msgid "Route: {0} · Permission: {1}"
 msgstr "Ruta: {0} · Dopuštenje: {1}"
 
+#: packages/admin/src/components/plugin-store/StorePlugin.tsx:119
+msgid "Routes"
+msgstr ""
+
 #: packages/admin/src/components/editor/TableControls.tsx:25
 msgid "Row added above"
 msgstr "Redak dodan iznad"
@@ -17653,7 +17669,7 @@ msgstr "Zakazano"
 msgid "Scheduled changes"
 msgstr "Zakazane promjene"
 
-#: packages/admin/src/components/Dashboard.tsx:696
+#: packages/admin/src/components/Dashboard.tsx:700
 msgid "Scheduled content was not published"
 msgstr ""
 
@@ -17675,7 +17691,7 @@ msgstr "Zakazana objava"
 msgid "Scheduled publishing"
 msgstr ""
 
-#: packages/admin/src/components/Dashboard.tsx:779
+#: packages/admin/src/components/Dashboard.tsx:783
 msgid "Scheduled publishing needs attention"
 msgstr "Zakazano objavljivanje zahtijeva pozornost"
 
@@ -19385,7 +19401,7 @@ msgstr "Status"
 msgid "Status code"
 msgstr "Statusni kod"
 
-#: packages/admin/src/components/Dashboard.tsx:1382
+#: packages/admin/src/components/Dashboard.tsx:1386
 msgid "Status: {status}"
 msgstr "Status: {status}"
 
@@ -19909,7 +19925,7 @@ msgstr "Sprema ga upravitelj vjerodajnica na telefonu ili tabletu koji odaberete
 msgid "The cropped image could not be created."
 msgstr "Obrezanu sliku nije bilo moguće stvoriti."
 
-#: packages/admin/src/components/plugin-store/SitePluginStorePage.tsx:197
+#: packages/admin/src/components/plugin-store/SitePluginStorePage.tsx:198
 msgid "The deployment admin hasn't approved any plugins for the store yet."
 msgstr ""
 
@@ -20833,10 +20849,6 @@ msgstr "Ovaj dodatak nema postavki koje se mogu konfigurirati."
 msgid "This plugin is not available yet"
 msgstr "Ovaj dodatak još nije dostupan"
 
-#: packages/admin/src/components/plugin-store/StorePlugin.tsx:127
-msgid "This plugin isn't built into the CMS yet. Ask the deployment admin to add it in a CMS release."
-msgstr ""
-
 #: packages/admin/src/components/MarketplacePluginDetail.tsx:298
 msgid "This plugin requires no special permissions."
 msgstr "Ovaj dodatak ne zahtijeva posebna dopuštenja."
@@ -20947,7 +20959,7 @@ msgstr "Ova web-stranica ne može primiti uvoz"
 msgid "This site has no content yet, so it can receive an import. Choose a .emdash package file. It is checked in your browser and uploaded in parts; nothing on this site changes until you review and confirm the import."
 msgstr "Ova web-stranica još nema sadržaja, pa može primiti uvoz. Odaberite datoteku paketa .emdash. Provjerava se u vašem pregledniku i prenosi u dijelovima; ništa se na ovoj web-stranici ne mijenja dok ne pregledate i potvrdite uvoz."
 
-#: packages/admin/src/components/Dashboard.tsx:825
+#: packages/admin/src/components/Dashboard.tsx:829
 msgid "This site has no content yet, so you can import a .emdash package exported from another EmDash site."
 msgstr "Ova web-stranica još nema sadržaja, pa možete uvesti paket .emdash izvezen s druge EmDash web-stranice."
 
@@ -21675,8 +21687,8 @@ msgid "Until {0}"
 msgstr "Do {0}"
 
 #: packages/admin/src/components/BlockListField.tsx:401
-#: packages/admin/src/components/Dashboard.tsx:1267
-#: packages/admin/src/components/Dashboard.tsx:1324
+#: packages/admin/src/components/Dashboard.tsx:1271
+#: packages/admin/src/components/Dashboard.tsx:1328
 #: packages/admin/src/components/dashboard/OpsWidgets.tsx:205
 #: packages/admin/src/components/MediaUsedIn.tsx:320
 msgid "Untitled"
@@ -21714,7 +21726,7 @@ msgctxt "A published entry's scheduled changes"
 msgid "Update"
 msgstr ""
 
-#: packages/admin/src/components/plugin-store/StorePlugin.tsx:91
+#: packages/admin/src/components/plugin-store/StorePlugin.tsx:88
 msgid "Update available"
 msgstr ""
 
@@ -21871,7 +21883,7 @@ msgstr ""
 msgid "Upload images, videos, and documents to keep reusable assets in one place."
 msgstr "Prenesite slike, videozapise i dokumente kako biste resurse za višekratnu upotrebu držali na jednom mjestu."
 
-#: packages/admin/src/components/Dashboard.tsx:980
+#: packages/admin/src/components/Dashboard.tsx:984
 msgid "Upload Media"
 msgstr "Prenesi medije"
 
@@ -22293,7 +22305,7 @@ msgid "Version {0} (active)"
 msgstr "Verzija {0} (aktivna)"
 
 #. placeholder {0}: item.latestVersion
-#: packages/admin/src/components/plugin-store/StorePlugin.tsx:122
+#: packages/admin/src/components/plugin-store/StorePlugin.tsx:152
 msgid "Version {0} is out. This plugin is built into the CMS, so the update arrives with the next CMS release."
 msgstr ""
 
@@ -22386,7 +22398,7 @@ msgstr "Prikaži izvorni kod"
 msgid "View the {license} license on spdx.org"
 msgstr "Prikaži licencu {license} na spdx.org"
 
-#: packages/admin/src/components/plugin-store/StorePlugin.tsx:151
+#: packages/admin/src/components/plugin-store/StorePlugin.tsx:181
 msgid "View the release on GitHub"
 msgstr ""
 

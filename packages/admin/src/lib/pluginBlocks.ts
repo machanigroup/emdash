@@ -5,6 +5,7 @@ import type { AdminManifest } from "./api";
 export function getPluginBlocks(manifest: AdminManifest): PluginBlockDef[] {
 	const blocks: PluginBlockDef[] = [];
 	for (const [pluginId, plugin] of Object.entries(manifest.plugins)) {
+		if (plugin.enabled === false) continue;
 		if (plugin.portableTextBlocks) {
 			for (const block of plugin.portableTextBlocks) {
 				blocks.push({ ...block, pluginId });

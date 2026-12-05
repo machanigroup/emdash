@@ -85,9 +85,6 @@ export function StoreAvailabilityBadges({ item }: { item: StoreItem }) {
 	const { t } = useLingui();
 	return (
 		<>
-			{item.availability === "not-in-build" && (
-				<Badge variant="warning">{t`Needs a CMS release`}</Badge>
-			)}
 			{item.updateNeedsCmsRelease && <Badge variant="info">{t`Update available`}</Badge>}
 			{item.error && <Badge variant="error">{t`Release unreadable`}</Badge>}
 		</>
@@ -117,6 +114,39 @@ export function StorePluginDetails({ item }: { item: StoreItem }) {
 					</ul>
 				</div>
 			)}
+			{item.routes.length > 0 && (
+				<div className="grid gap-1.5">
+					<p className="text-xs font-medium leading-4 text-kumo-subtle">{t`Routes`}</p>
+					<ul className="flex flex-wrap gap-1.5">
+						{item.routes.map((route) => (
+							<li key={route.name}>
+								<Badge variant={route.public ? "warning" : "neutral"}>
+									<bdi className="font-mono text-xs">{route.name}</bdi>
+									{route.public && <span className="ms-1">{t`Public`}</span>}
+								</Badge>
+							</li>
+						))}
+					</ul>
+				</div>
+			)}
+			{item.blocks.length > 0 && (
+				<div className="grid gap-1.5">
+					<p className="text-xs font-medium leading-4 text-kumo-subtle">{t`Editor blocks`}</p>
+					<ul className="grid gap-1">
+						{item.blocks.map((block) => (
+							<li
+								key={block.type}
+								className="flex min-w-0 flex-wrap items-baseline gap-x-2 text-sm leading-5"
+							>
+								<span className="text-kumo-default">{block.label}</span>
+								<bdi className="min-w-0 break-all font-mono text-xs text-kumo-subtle">
+									{block.type}
+								</bdi>
+							</li>
+						))}
+					</ul>
+				</div>
+			)}
 			{item.updateNeedsCmsRelease && (
 				<p className="text-sm leading-5 text-pretty text-kumo-subtle">
 					{t`Version ${item.latestVersion} is out. This plugin is built into the CMS, so the update arrives with the next CMS release.`}
@@ -124,7 +154,7 @@ export function StorePluginDetails({ item }: { item: StoreItem }) {
 			)}
 			{item.availability === "not-in-build" && (
 				<p className="text-sm leading-5 text-pretty text-kumo-subtle">
-					{t`This plugin isn't built into the CMS yet. Ask the deployment admin to add it in a CMS release.`}
+					{t`Installs from its release without a CMS release, and runs in the sandbox only on the sites that install it.`}
 				</p>
 			)}
 			{item.releaseNotes && (
