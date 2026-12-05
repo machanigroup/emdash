@@ -136,6 +136,11 @@ msgctxt "Read aloud between a version's author and status"
 msgid ", "
 msgstr ", "
 
+#. placeholder {0}: entry.title
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:166
+msgid "“{0}”"
+msgstr ""
+
 #. placeholder {0}: item.label
 #: packages/admin/src/components/MenuEditor.tsx:806
 msgid "\"{0}\" and its nested items will be removed from this menu. This action cannot be undone."
@@ -575,7 +580,7 @@ msgid "{0, plural, one {field} other {fields}}"
 msgstr "{0, plural, one {字段} other {字段}}"
 
 #. placeholder {0}: stats.mediaCount
-#: packages/admin/src/components/Dashboard.tsx:765
+#: packages/admin/src/components/Dashboard.tsx:866
 msgid "{0, plural, one {Media file} other {Media files}}"
 msgstr "{0, plural, one {媒体文件} other {媒体文件}}"
 
@@ -585,7 +590,7 @@ msgid "{0, plural, one {new submission since your last visit} other {new submiss
 msgstr ""
 
 #. placeholder {0}: policyRejected - policyRejections.length
-#: packages/admin/src/components/Dashboard.tsx:502
+#: packages/admin/src/components/Dashboard.tsx:603
 msgid "{0, plural, one {One more entry is not shown.} other {# more entries are not shown.}}"
 msgstr "{0, plural, one {还有 # 个条目未显示。} other {还有 # 个条目未显示。}}"
 
@@ -615,14 +620,15 @@ msgid "{0, plural, one {The draft changed after an approval, so that approval no
 msgstr ""
 
 #. placeholder {0}: stats.userCount
-#: packages/admin/src/components/Dashboard.tsx:773
+#: packages/admin/src/components/Dashboard.tsx:874
 msgid "{0, plural, one {User} other {Users}}"
 msgstr "{0, plural, one {用户} other {用户}}"
 
 #. placeholder {0}: entry.siteName
 #. placeholder {1}: entry.orgName
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:171
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:262
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:225
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:269
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:355
 msgid "{0} · {1}"
 msgstr ""
 
@@ -1005,7 +1011,7 @@ msgstr "{hidden, plural, one {还有 # 项} other {还有 # 项}}"
 msgid "{hidden, plural, one {and # more change} other {and # more changes}}"
 msgstr ""
 
-#: packages/admin/src/components/Dashboard.tsx:918
+#: packages/admin/src/components/Dashboard.tsx:1019
 msgid "{hiddenCount, plural, one {Show # more collection} other {Show # more collections}}"
 msgstr ""
 
@@ -1017,7 +1023,7 @@ msgstr ""
 msgid "{hiddenCount, plural, one {Show # more} other {Show # more}}"
 msgstr "{hiddenCount, plural, one {再显示 # 个} other {再显示 # 个}}"
 
-#: packages/admin/src/components/Dashboard.tsx:489
+#: packages/admin/src/components/Dashboard.tsx:590
 msgid "{hiddenRejectionCount, plural, one {Show # more entry} other {Show # more entries}}"
 msgstr ""
 
@@ -1241,9 +1247,21 @@ msgstr "{name} 必须至少为 {bound}。"
 msgid "{name} must be at most {bound}."
 msgstr "{name} 必须至多为 {bound}。"
 
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:177
+msgid "{name} restored the version of {subject} from {date}"
+msgstr ""
+
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:176
+msgid "{name} rolled {subject} back to the version from {date}"
+msgstr ""
+
 #: packages/admin/src/components/useDragAnnouncements.ts:40
 msgid "{name} was not moved"
 msgstr "{name} 未被移动"
+
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:182
+msgid "{name}: {action} {subject}"
+msgstr ""
 
 #: packages/admin/src/components/settings/transfer/labels.ts:101
 msgid "{name}: this site already has some"
@@ -1273,11 +1291,11 @@ msgstr "{origin} 重定向到 {target}。请改为输入该地址。"
 msgid "{others, plural, one {# other person} other {# other people}}"
 msgstr "{others, plural, one {另外 # 人} other {另外 # 人}}"
 
-#: packages/admin/src/components/Dashboard.tsx:423
+#: packages/admin/src/components/Dashboard.tsx:524
 msgid "{overdueCount, plural, one {One scheduled item is overdue and the scheduler heartbeat is stale. Run `npx emdash doctor` and verify the deployed Cron Trigger.} other {# scheduled items are overdue and the scheduler heartbeat is stale. Run `npx emdash doctor` and verify the deployed Cron Trigger.}}"
 msgstr "{overdueCount, plural, one {有 1 个定时项已过期，且调度器心跳已过期。请运行 `npx emdash doctor` 并验证已部署的 Cron 触发器。} other {有 # 个定时项已过期，且调度器心跳已过期。请运行 `npx emdash doctor` 并验证已部署的 Cron 触发器。}}"
 
-#: packages/admin/src/components/Dashboard.tsx:418
+#: packages/admin/src/components/Dashboard.tsx:519
 msgid "{overdueCount, plural, one {One scheduled item is overdue, but no scheduler run has completed. Run `npx emdash doctor` and verify the deployed Cron Trigger.} other {# scheduled items are overdue, but no scheduler run has completed. Run `npx emdash doctor` and verify the deployed Cron Trigger.}}"
 msgstr "{overdueCount, plural, one {有 1 个定时项已过期，但调度器尚未完成任何运行。请运行 `npx emdash doctor` 并验证已部署的 Cron 触发器。} other {有 # 个定时项已过期，但调度器尚未完成任何运行。请运行 `npx emdash doctor` 并验证已部署的 Cron 触发器。}}"
 
@@ -1303,7 +1321,7 @@ msgstr "{pluginName} 设置"
 msgid "{plural} go live now; draft edits stay unpublished."
 msgstr "{plural} 现在上线；草稿编辑内容保持未发布。"
 
-#: packages/admin/src/components/Dashboard.tsx:437
+#: packages/admin/src/components/Dashboard.tsx:538
 msgid "{policyRejected, plural, one {Open the affected entry, fix the reason shown, and schedule it again. A successful schedule or publish clears this notice.} other {Open the affected entries, fix the reasons shown, and schedule them again. A successful schedule or publish clears each notice.}}"
 msgstr "{policyRejected, plural, one {打开受影响的条目，修复所显示的原因，然后重新定时发布。定时发布或发布成功后，此提示会消失。} other {打开受影响的条目，修复所显示的原因，然后重新定时发布。定时发布或发布成功后，各条提示会消失。}}"
 
@@ -1425,7 +1443,7 @@ msgstr "{siteName} 现已位于 {siteHost}。请从今往后在那里登录。"
 msgid "{siteZone} · Your time: {viewerZone}"
 msgstr "{siteZone} · 您的时间：{viewerZone}"
 
-#: packages/admin/src/components/PagedDataTable.tsx:466
+#: packages/admin/src/components/PagedDataTable.tsx:479
 msgid "{size} rows"
 msgstr ""
 
@@ -1469,11 +1487,11 @@ msgstr "{toFix, plural, one {# 项待修复} other {# 项待修复}}"
 msgid "{total, plural, one {# item} other {# items}}"
 msgstr "{total, plural, one {# 个项目} other {# 个项目}}"
 
-#: packages/admin/src/components/Dashboard.tsx:749
+#: packages/admin/src/components/Dashboard.tsx:850
 msgid "{totalDrafts, plural, one {Draft} other {Drafts}}"
 msgstr "{totalDrafts, plural, one {草稿} other {草稿}}"
 
-#: packages/admin/src/components/Dashboard.tsx:755
+#: packages/admin/src/components/Dashboard.tsx:856
 msgid "{totalScheduled, plural, one {Scheduled} other {Scheduled}}"
 msgstr "{totalScheduled, plural, one {定时发布} other {定时发布}}"
 
@@ -1513,12 +1531,32 @@ msgstr ""
 msgid "{when}, Published, {author}"
 msgstr "{when}，已发布，{author}"
 
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:57
+msgid "{who} cancelled the scheduled publishing of {entry}"
+msgstr ""
+
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:51
+msgid "{who} created {entry}"
+msgstr ""
+
 #: packages/admin/src/components/dashboard/OpsWidgets.tsx:530
 msgid "{who} created {what}"
 msgstr ""
 
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:53
+msgid "{who} deleted {entry}"
+msgstr ""
+
 #: packages/admin/src/components/dashboard/OpsWidgets.tsx:539
 msgid "{who} deleted {what}"
+msgstr ""
+
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:62
+msgid "{who} deleted the file {entry}"
+msgstr ""
+
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:52
+msgid "{who} edited {entry}"
 msgstr ""
 
 #: packages/admin/src/components/dashboard/OpsWidgets.tsx:547
@@ -1533,6 +1571,10 @@ msgstr ""
 msgid "{who} on {what}"
 msgstr ""
 
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:54
+msgid "{who} published {entry}"
+msgstr ""
+
 #: packages/admin/src/components/dashboard/OpsWidgets.tsx:532
 msgid "{who} published {what}"
 msgstr ""
@@ -1541,16 +1583,40 @@ msgstr ""
 msgid "{who} replied on {what}"
 msgstr ""
 
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:58
+msgid "{who} restored {entry} from the trash"
+msgstr ""
+
 #: packages/admin/src/components/dashboard/OpsWidgets.tsx:543
 msgid "{who} restored {what}"
+msgstr ""
+
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:59
+msgid "{who} restored an earlier version of {entry}"
+msgstr ""
+
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:60
+msgid "{who} rolled {entry} back to an earlier version"
+msgstr ""
+
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:56
+msgid "{who} scheduled {entry} to publish later"
 msgstr ""
 
 #: packages/admin/src/components/dashboard/OpsWidgets.tsx:536
 msgid "{who} scheduled {what}"
 msgstr ""
 
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:55
+msgid "{who} unpublished {entry}"
+msgstr ""
+
 #: packages/admin/src/components/dashboard/OpsWidgets.tsx:534
 msgid "{who} unpublished {what}"
+msgstr ""
+
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:61
+msgid "{who} uploaded {entry}"
 msgstr ""
 
 #: packages/admin/src/components/dashboard/OpsWidgets.tsx:545
@@ -1745,6 +1811,7 @@ msgid "A field that lists its own file types can accept only the types that are 
 msgstr ""
 
 #: packages/admin/src/components/dashboard/OpsWidgets.tsx:527
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:168
 msgid "a file"
 msgstr ""
 
@@ -1957,9 +2024,9 @@ msgstr "账户信息"
 msgid "ACF Fields"
 msgstr "ACF 字段"
 
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:176
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:252
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:385
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:245
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:345
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:491
 msgid "Action"
 msgstr ""
 
@@ -1969,7 +2036,7 @@ msgstr ""
 #: packages/admin/src/components/ContentList.tsx:984
 #: packages/admin/src/components/ContentTypeList.tsx:227
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:393
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1568
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1570
 #: packages/admin/src/components/Redirects.tsx:362
 #: packages/admin/src/components/Redirects.tsx:843
 #: packages/admin/src/components/RelationList.tsx:99
@@ -2618,7 +2685,7 @@ msgstr "所有导入的内容将被取消分配。您可以稍后在内容编辑
 msgid "All locales"
 msgstr "所有语言"
 
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:347
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:440
 msgid "All organizations"
 msgstr ""
 
@@ -2627,7 +2694,7 @@ msgstr ""
 msgid "All roles"
 msgstr "所有角色"
 
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:351
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:444
 msgid "All sites"
 msgstr ""
 
@@ -2770,6 +2837,7 @@ msgid "An encrypted digital key you unlock using your fingerprint, face, PIN, or
 msgstr "一种加密数字密钥，可使用指纹、面部、PIN 码或设备密码解锁。"
 
 #: packages/admin/src/components/dashboard/OpsWidgets.tsx:527
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:169
 msgid "an entry"
 msgstr ""
 
@@ -2918,7 +2986,7 @@ msgstr "此邮箱地址已被其他用户使用，请换一个。"
 msgid "Another widget area already uses this name. Enter a different one."
 msgstr "此名称已被其他小部件区域使用，请换一个。"
 
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:356
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:449
 msgid "Any action"
 msgstr ""
 
@@ -2931,7 +2999,7 @@ msgstr "允许任何媒体类型（受全局限制）。"
 msgid "Any number"
 msgstr "任意数字"
 
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:354
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:447
 msgid "Anyone"
 msgstr ""
 
@@ -3133,8 +3201,8 @@ msgstr "署名"
 msgid "Audio"
 msgstr "音频"
 
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:212
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:428
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:276
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:536
 #: packages/admin/src/components/multisite/OrganizationsPage.tsx:154
 #: packages/admin/src/router.tsx:3755
 msgid "Audit history"
@@ -3702,7 +3770,7 @@ msgstr "取消导入"
 
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:1530
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:1531
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1648
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1650
 msgid "Cancel invitation"
 msgstr ""
 
@@ -4283,6 +4351,7 @@ msgstr "清除已完成"
 #: packages/admin/src/components/ContentList.tsx:1181
 #: packages/admin/src/components/MediaLibrary.tsx:1106
 #: packages/admin/src/components/Sections.tsx:369
+#: packages/admin/src/components/ToolbarFilters.tsx:60
 #: packages/admin/src/components/users/UserList.tsx:134
 #: packages/admin/src/routes/bylines.tsx:472
 msgid "Clear filters"
@@ -4349,7 +4418,7 @@ msgstr "关闭"
 #: packages/admin/src/components/ContentPickerModal.tsx:229
 #: packages/admin/src/components/ContentPickerModal.tsx:235
 #: packages/admin/src/components/ContentPickerModal.tsx:239
-#: packages/admin/src/components/DetailsPanel.tsx:51
+#: packages/admin/src/components/DetailsPanel.tsx:52
 #: packages/admin/src/components/editor/ImageDetailPanel.tsx:628
 #: packages/admin/src/components/editor/ImageDetailPanel.tsx:630
 #: packages/admin/src/components/MarketplacePluginDetail.tsx:466
@@ -4364,6 +4433,7 @@ msgstr "关闭"
 #: packages/admin/src/components/SectionPickerModal.tsx:71
 #: packages/admin/src/components/TaxonomySidebar.tsx:636
 #: packages/admin/src/components/ThemeMarketplaceDetail.tsx:298
+#: packages/admin/src/components/ToolbarFilters.tsx:50
 #: packages/admin/src/locales/KumoTranslationsProvider.tsx:13
 msgid "Close"
 msgstr "关闭"
@@ -4432,10 +4502,11 @@ msgstr "colleague@example.com"
 
 #: packages/admin/src/components/calendar/CalendarFilters.tsx:70
 #: packages/admin/src/components/ContentPickerModal.tsx:265
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:194
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:264
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:396
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:397
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:253
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:357
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:492
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:502
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:503
 msgid "Collection"
 msgstr "合集"
 
@@ -4504,7 +4575,7 @@ msgstr "列宽已重置"
 #: packages/admin/src/components/editor/GalleryDetailPanel.tsx:249
 #: packages/admin/src/components/editor/TableControls.tsx:26
 #: packages/admin/src/components/editor/TableControls.tsx:162
-#: packages/admin/src/components/PagedDataTable.tsx:252
+#: packages/admin/src/components/PagedDataTable.tsx:258
 msgid "Columns"
 msgstr "列"
 
@@ -4512,7 +4583,7 @@ msgstr "列"
 msgid "Columns distributed evenly"
 msgstr "列已均匀分布"
 
-#: packages/admin/src/components/Dashboard.tsx:974
+#: packages/admin/src/components/Dashboard.tsx:1075
 msgid "Coming up"
 msgstr ""
 
@@ -4764,7 +4835,7 @@ msgstr "内容"
 #: packages/admin/src/components/AdminCommandPalette.tsx:403
 #: packages/admin/src/components/comments/CommentDetail.tsx:106
 #: packages/admin/src/components/comments/CommentInbox.tsx:359
-#: packages/admin/src/components/Dashboard.tsx:875
+#: packages/admin/src/components/Dashboard.tsx:976
 #: packages/admin/src/components/SectionEditor.tsx:197
 #: packages/admin/src/components/Sidebar.tsx:470
 #: packages/admin/src/components/Widgets.tsx:986
@@ -4940,7 +5011,7 @@ msgstr "贡献者"
 #: packages/admin/src/components/editor/CodeBlockNode.tsx:278
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:1092
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:1279
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1627
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1629
 #: packages/admin/src/components/settings/transfer/CopyableDigest.tsx:43
 #: packages/admin/src/components/settings/transfer/ImportSection.tsx:576
 msgid "Copied"
@@ -4973,7 +5044,7 @@ msgid "Copy invite link"
 msgstr "复制邀请链接"
 
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:1279
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1627
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1629
 msgid "Copy link"
 msgstr ""
 
@@ -5048,7 +5119,7 @@ msgstr "无法插入片段"
 msgid "Could not load {pluralLower}."
 msgstr "无法加载{pluralLower}。"
 
-#: packages/admin/src/components/Dashboard.tsx:598
+#: packages/admin/src/components/Dashboard.tsx:699
 msgid "Could not load dashboard data"
 msgstr "无法加载仪表板数据"
 
@@ -5076,7 +5147,7 @@ msgstr ""
 msgid "Could not load the calendar"
 msgstr "无法加载日历"
 
-#: packages/admin/src/components/Dashboard.tsx:980
+#: packages/admin/src/components/Dashboard.tsx:1081
 msgid "Could not load the publishing calendar"
 msgstr ""
 
@@ -6322,7 +6393,7 @@ msgid "Disconnecting..."
 msgstr ""
 
 #: packages/admin/src/components/CoreUpdateBanner.tsx:76
-#: packages/admin/src/components/Dashboard.tsx:481
+#: packages/admin/src/components/Dashboard.tsx:582
 #: packages/admin/src/components/editor/ImageUploadExtension.ts:117
 #: packages/admin/src/components/editorial/MarginComments.tsx:543
 #: packages/admin/src/components/settings/ApiTokenSettings.tsx:282
@@ -6334,7 +6405,7 @@ msgstr "关闭"
 msgid "Dismiss completed {0}"
 msgstr "关闭已完成的 {0}"
 
-#: packages/admin/src/components/Dashboard.tsx:582
+#: packages/admin/src/components/Dashboard.tsx:683
 msgid "Dismiss import suggestion"
 msgstr "关闭导入建议"
 
@@ -6445,6 +6516,7 @@ msgstr "不映射"
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:1183
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:1429
 #: packages/admin/src/components/multisite/TeamsSection.tsx:358
+#: packages/admin/src/components/ToolbarFilters.tsx:64
 #: packages/admin/src/components/users/InviteUserModal.tsx:225
 #: packages/admin/src/components/WordPressImport.tsx:2195
 msgid "Done"
@@ -6488,7 +6560,7 @@ msgstr "下载备份"
 msgid "Download backups and schedule automatic backups to storage"
 msgstr "下载备份并将自动备份定时到存储"
 
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:434
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:548
 msgid "Download CSV"
 msgstr ""
 
@@ -6554,7 +6626,7 @@ msgid "draft, published, or archived"
 msgstr "草稿、已发布或已归档"
 
 #: packages/admin/src/components/ContentTypeEditor.tsx:93
-#: packages/admin/src/components/Dashboard.tsx:907
+#: packages/admin/src/components/Dashboard.tsx:1008
 msgid "Drafts"
 msgstr "草稿"
 
@@ -6846,7 +6918,7 @@ msgstr "编辑图片"
 msgid "Edit image {0}"
 msgstr "编辑图片 {0}"
 
-#: packages/admin/src/components/Dashboard.tsx:640
+#: packages/admin/src/components/Dashboard.tsx:741
 msgid "Edit landing page"
 msgstr ""
 
@@ -7122,6 +7194,8 @@ msgid "Embeds"
 msgstr "嵌入"
 
 #: packages/admin/src/components/dashboard/OpsWidgets.tsx:526
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:156
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:352
 msgid "EmDash"
 msgstr ""
 
@@ -7483,11 +7557,7 @@ msgstr ""
 msgid "Entries you publish show up here."
 msgstr ""
 
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:165
-msgid "Entry"
-msgstr ""
-
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:266
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:359
 msgid "Entry ID"
 msgstr ""
 
@@ -7530,6 +7600,10 @@ msgstr "esc"
 #: packages/admin/src/components/TaxonomySidebar.tsx:634
 msgid "Esc"
 msgstr "Esc"
+
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:539
+msgid "Every change on every site, newest first. Select a change to see its details. Sites without the Audit Log plugin have no entries."
+msgstr ""
 
 #: packages/admin/src/components/settings/transfer/ImportSection.tsx:566
 msgid "Every imported record and media file was read back and matched the package. Keep this receipt as a record of the transfer."
@@ -7612,8 +7686,8 @@ msgstr "展开详情"
 msgid "Expired"
 msgstr "已过期"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1565
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1608
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1567
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1610
 msgid "Expires"
 msgstr ""
 
@@ -8068,7 +8142,7 @@ msgstr "放弃草稿失败"
 msgid "Failed to disconnect the application"
 msgstr ""
 
-#: packages/admin/src/components/Dashboard.tsx:511
+#: packages/admin/src/components/Dashboard.tsx:612
 #: packages/admin/src/lib/api/dashboard.ts:76
 msgid "Failed to dismiss scheduled publication rejection"
 msgstr "取消定时发布拒绝失败"
@@ -8455,7 +8529,7 @@ msgstr "加载允许域名失败"
 msgid "Failed to load approval requests"
 msgstr "加载审批请求失败"
 
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:442
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:556
 #: packages/admin/src/lib/api/multisite-ops.ts:93
 msgid "Failed to load audit history"
 msgstr ""
@@ -9249,6 +9323,8 @@ msgid "Filled in from the display name. Use lowercase letters, numbers, and hyph
 msgstr "根据显示名称自动填入。请使用小写字母、数字和连字符。"
 
 #: packages/admin/src/components/calendar/CalendarFilters.tsx:131
+#: packages/admin/src/components/ToolbarFilters.tsx:38
+#: packages/admin/src/components/ToolbarFilters.tsx:45
 msgid "Filter"
 msgstr "筛选"
 
@@ -9303,10 +9379,6 @@ msgstr "按署名类型筛选"
 msgid "Filter: {activeCount} selected"
 msgstr "筛选：已选 {activeCount} 项"
 
-#: packages/admin/src/components/ToolbarFilters.tsx:35
-msgid "Filters"
-msgstr ""
-
 #: packages/admin/src/components/JsonShapeField.tsx:452
 #: packages/admin/src/components/JsonShapeField.tsx:453
 msgid "Find a field"
@@ -9326,7 +9398,7 @@ msgstr "完成当前所有编辑。"
 
 #: packages/admin/src/components/ListPaginationFooter.tsx:109
 #: packages/admin/src/components/MediaPickerModal.tsx:1667
-#: packages/admin/src/components/PagedDataTable.tsx:470
+#: packages/admin/src/components/PagedDataTable.tsx:483
 msgid "First page"
 msgstr "第一页"
 
@@ -9445,7 +9517,8 @@ msgstr "格式："
 msgid "Freeform"
 msgstr "自由格式"
 
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:407
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:510
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:514
 msgid "From"
 msgstr ""
 
@@ -10109,7 +10182,7 @@ msgstr "导入"
 msgid "Import {0}"
 msgstr "导入 {0}"
 
-#: packages/admin/src/components/Dashboard.tsx:574
+#: packages/admin/src/components/Dashboard.tsx:675
 msgid "Import a site package"
 msgstr "导入站点包"
 
@@ -10500,7 +10573,7 @@ msgstr "端口无效"
 msgid "Invitation email preview"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1613
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1615
 msgid "Invitation link"
 msgstr ""
 
@@ -10699,12 +10772,12 @@ msgstr "正在加入……"
 msgid "Joining…"
 msgstr "正在加入……"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1603
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1605
 msgid "Joins"
 msgstr ""
 
 #. placeholder {0}: teamNames(invite.teamIds)
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1560
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1561
 msgid "Joins {0}"
 msgstr ""
 
@@ -10811,7 +10884,7 @@ msgstr "标签（复数）"
 msgid "Label (Singular)"
 msgstr "标签（单数）"
 
-#: packages/admin/src/components/Dashboard.tsx:625
+#: packages/admin/src/components/Dashboard.tsx:726
 #: packages/admin/src/components/settings/LandingPageSetting.tsx:51
 #: packages/admin/src/components/Sidebar.tsx:512
 msgid "Landing page"
@@ -10869,7 +10942,7 @@ msgstr "上次登录"
 
 #: packages/admin/src/components/ListPaginationFooter.tsx:112
 #: packages/admin/src/components/MediaPickerModal.tsx:1670
-#: packages/admin/src/components/PagedDataTable.tsx:481
+#: packages/admin/src/components/PagedDataTable.tsx:495
 msgid "Last page"
 msgstr "最后一页"
 
@@ -11329,8 +11402,8 @@ msgstr "正在加载小部件……"
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:157
 #: packages/admin/src/components/multisite/SiteSettingsFields.tsx:173
 #: packages/admin/src/components/multisite/SiteSettingsFields.tsx:209
-#: packages/admin/src/components/PagedDataTable.tsx:216
-#: packages/admin/src/components/PagedDataTable.tsx:418
+#: packages/admin/src/components/PagedDataTable.tsx:222
+#: packages/admin/src/components/PagedDataTable.tsx:426
 #: packages/admin/src/components/PortableTextEditor.tsx:1971
 #: packages/admin/src/components/Redirects.tsx:867
 #: packages/admin/src/components/RegistryBrowse.tsx:179
@@ -11928,7 +12001,7 @@ msgstr "每月"
 msgid "Monthly/yearly archives"
 msgstr "月度/年度归档"
 
-#: packages/admin/src/components/Dashboard.tsx:683
+#: packages/admin/src/components/Dashboard.tsx:784
 msgid "More"
 msgstr ""
 
@@ -12172,7 +12245,7 @@ msgstr "正在将 {label} 移到位置 {0}/{1}。"
 msgid "Moving {label} was cancelled."
 msgstr "移动 {label} 已取消。"
 
-#: packages/admin/src/components/Dashboard.tsx:564
+#: packages/admin/src/components/Dashboard.tsx:665
 msgid "Moving from another EmDash site?"
 msgstr "从另一个 EmDash 站点迁移？"
 
@@ -12345,7 +12418,7 @@ msgstr "新内容类型"
 msgid "New domain"
 msgstr "新域名"
 
-#: packages/admin/src/components/Dashboard.tsx:691
+#: packages/admin/src/components/Dashboard.tsx:792
 msgid "New entry"
 msgstr ""
 
@@ -12438,7 +12511,7 @@ msgstr "下月"
 #: packages/admin/src/components/ContentList.tsx:942
 #: packages/admin/src/components/ListPaginationFooter.tsx:111
 #: packages/admin/src/components/MediaPickerModal.tsx:1669
-#: packages/admin/src/components/PagedDataTable.tsx:479
+#: packages/admin/src/components/PagedDataTable.tsx:493
 msgid "Next page"
 msgstr "下一页"
 
@@ -12560,11 +12633,11 @@ msgstr "暂无署名"
 msgid "No changes"
 msgstr "无更改"
 
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:223
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:288
 msgid "No changes match these filters."
 msgstr ""
 
-#: packages/admin/src/components/Dashboard.tsx:880
+#: packages/admin/src/components/Dashboard.tsx:981
 msgid "No collections configured"
 msgstr "未配置任何合集"
 
@@ -12649,7 +12722,7 @@ msgstr "未配置邮件提供商。请手动分享此链接。"
 msgid "No EmDash users found"
 msgstr "未找到 EmDash 用户"
 
-#: packages/admin/src/components/Dashboard.tsx:899
+#: packages/admin/src/components/Dashboard.tsx:1000
 msgid "No entries"
 msgstr ""
 
@@ -12726,7 +12799,7 @@ msgstr "此图库中暂无图片。"
 msgid "No installable releases"
 msgstr "无可安装的版本"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1591
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1593
 msgid "No invitations match."
 msgstr ""
 
@@ -12881,7 +12954,7 @@ msgstr "未注册通行密钥"
 msgid "No passkeys registered yet."
 msgstr "暂无已注册的通行密钥。"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1591
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1593
 msgid "No pending invitations."
 msgstr ""
 
@@ -12917,7 +12990,7 @@ msgstr "没有匹配“{debouncedQuery}”的插件。"
 msgid "No public URL available"
 msgstr "无可用的公开 URL"
 
-#: packages/admin/src/components/Dashboard.tsx:1043
+#: packages/admin/src/components/Dashboard.tsx:1144
 msgid "No recent activity"
 msgstr "暂无最近活动"
 
@@ -13172,7 +13245,7 @@ msgstr ""
 msgid "Nothing has come in since {since}."
 msgstr ""
 
-#: packages/admin/src/components/Dashboard.tsx:984
+#: packages/admin/src/components/Dashboard.tsx:1085
 msgid "Nothing is due to publish in the next two months"
 msgstr ""
 
@@ -13213,7 +13286,7 @@ msgstr ""
 msgid "Nothing to preview yet."
 msgstr "暂无可预览的内容。"
 
-#: packages/admin/src/components/PagedDataTable.tsx:220
+#: packages/admin/src/components/PagedDataTable.tsx:226
 msgid "Nothing to show"
 msgstr ""
 
@@ -13292,6 +13365,10 @@ msgstr "开"
 #: packages/admin/src/locales/server.ts:139
 msgid "visualEditing.onField"
 msgstr "针对 {field}"
+
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:342
+msgid "on {siteName}"
+msgstr ""
 
 #. js-lingui-explicit-id
 #: packages/admin/src/locales/server.ts:140
@@ -13550,7 +13627,7 @@ msgstr "顺序已保存"
 msgid "Ordered page-building blocks"
 msgstr "排序的页面构建区块"
 
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:382
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:488
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:151
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:175
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:240
@@ -13646,7 +13723,7 @@ msgstr "已逾期 · {lateness}"
 msgid "Overrides the page title in search engine results"
 msgstr "覆盖搜索引擎结果中的页面标题"
 
-#: packages/admin/src/components/Dashboard.tsx:782
+#: packages/admin/src/components/Dashboard.tsx:883
 msgid "Overview"
 msgstr ""
 
@@ -13687,7 +13764,7 @@ msgstr "页码"
 msgid "Page size"
 msgstr "每页大小"
 
-#: packages/admin/src/components/PagedDataTable.tsx:452
+#: packages/admin/src/components/PagedDataTable.tsx:465
 #: packages/admin/src/components/PluginManager.tsx:502
 #: packages/admin/src/components/WordPressImport.tsx:1401
 msgid "Pages"
@@ -13881,7 +13958,7 @@ msgstr "待处理"
 msgid "Pending changes"
 msgstr "待处理的更改"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1582
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1584
 msgid "Pending invitations"
 msgstr ""
 
@@ -14332,7 +14409,7 @@ msgstr "上月"
 #: packages/admin/src/components/ContentList.tsx:930
 #: packages/admin/src/components/ListPaginationFooter.tsx:110
 #: packages/admin/src/components/MediaPickerModal.tsx:1668
-#: packages/admin/src/components/PagedDataTable.tsx:475
+#: packages/admin/src/components/PagedDataTable.tsx:489
 msgid "Previous page"
 msgstr "上一页"
 
@@ -14459,7 +14536,7 @@ msgstr "发布、取消发布、定时发布和取消定时发布内容"
 #: packages/admin/src/components/ContentList.tsx:1087
 #: packages/admin/src/components/ContentStatusBadge.tsx:59
 #: packages/admin/src/components/ContentTypeEditor.tsx:666
-#: packages/admin/src/components/Dashboard.tsx:905
+#: packages/admin/src/components/Dashboard.tsx:1006
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:36
 #: packages/admin/src/components/review/EntryReviewBar.tsx:100
 #: packages/admin/src/components/revisions/RevisionList.tsx:271
@@ -14685,7 +14762,7 @@ msgstr "正在重建搜索和缓存"
 msgid "Receipt digest"
 msgstr "收据摘要"
 
-#: packages/admin/src/components/Dashboard.tsx:1038
+#: packages/admin/src/components/Dashboard.tsx:1139
 msgid "Recent Activity"
 msgstr "最近活动"
 
@@ -14792,7 +14869,7 @@ msgstr "继续前请先刷新状态。"
 msgid "Refresh the page or open Site health."
 msgstr ""
 
-#: packages/admin/src/components/Dashboard.tsx:599
+#: packages/admin/src/components/Dashboard.tsx:700
 msgid "Refresh the page or try again."
 msgstr "请刷新页面或重试。"
 
@@ -15566,7 +15643,7 @@ msgid "Restored the version from {date}"
 msgstr "已恢复 {date} 的版本"
 
 #. placeholder {0}: formatDate(entry.restoredFrom, i18n.locale, { dateStyle: "medium", timeStyle: "short", })
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:120
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:138
 msgid "Restored version from {0}"
 msgstr ""
 
@@ -15794,7 +15871,7 @@ msgstr "robots.txt"
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:1124
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:1125
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:1548
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1598
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1600
 #: packages/admin/src/components/users/InviteUserModal.tsx:200
 #: packages/admin/src/components/users/InviteUserModal.tsx:203
 #: packages/admin/src/components/users/UserDetail.tsx:173
@@ -15837,11 +15914,11 @@ msgstr ""
 msgid "Roll back and publish"
 msgstr ""
 
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:85
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:103
 msgid "Roll back to the replaced version"
 msgstr ""
 
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:86
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:104
 msgid "Roll back to this version"
 msgstr ""
 
@@ -15858,7 +15935,7 @@ msgid "Rolled back to an earlier version"
 msgstr ""
 
 #. placeholder {0}: formatDate(entry.restoredFrom, i18n.locale, { dateStyle: "medium", timeStyle: "short", })
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:126
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:144
 msgid "Rolled back to the version from {0}"
 msgstr ""
 
@@ -15887,7 +15964,7 @@ msgstr "已在下方添加行"
 msgid "Rows"
 msgstr "行"
 
-#: packages/admin/src/components/PagedDataTable.tsx:462
+#: packages/admin/src/components/PagedDataTable.tsx:475
 msgid "Rows per page"
 msgstr ""
 
@@ -16167,7 +16244,7 @@ msgstr "已定时"
 msgid "Scheduled changes"
 msgstr "已定时更改"
 
-#: packages/admin/src/components/Dashboard.tsx:436
+#: packages/admin/src/components/Dashboard.tsx:537
 msgid "Scheduled content was not published"
 msgstr "定时内容未发布"
 
@@ -16189,7 +16266,7 @@ msgstr "定时发布"
 msgid "Scheduled publishing"
 msgstr ""
 
-#: packages/admin/src/components/Dashboard.tsx:519
+#: packages/admin/src/components/Dashboard.tsx:620
 msgid "Scheduled publishing needs attention"
 msgstr "定时发布需要处理"
 
@@ -16376,7 +16453,7 @@ msgstr "搜索 IANA 时区（例如 Europe/London）"
 msgid "Search form"
 msgstr "搜索表单"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1592
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1594
 msgid "Search invitations"
 msgstr ""
 
@@ -17089,7 +17166,7 @@ msgstr ""
 msgid "Show comments"
 msgstr "显示批注"
 
-#: packages/admin/src/components/PagedDataTable.tsx:240
+#: packages/admin/src/components/PagedDataTable.tsx:246
 msgid "Show compact rows"
 msgstr ""
 
@@ -17113,7 +17190,7 @@ msgstr ""
 msgid "Show older versions"
 msgstr "显示较旧的版本"
 
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:271
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:364
 msgid "Show only this person's changes"
 msgstr ""
 
@@ -17125,7 +17202,7 @@ msgstr "显示文章数"
 msgid "Show resolved"
 msgstr "显示已解决"
 
-#: packages/admin/src/components/PagedDataTable.tsx:240
+#: packages/admin/src/components/PagedDataTable.tsx:246
 msgid "Show roomier rows"
 msgstr ""
 
@@ -17134,12 +17211,12 @@ msgid "Show settings"
 msgstr "显示设置"
 
 #. placeholder {0}: entry.title ?? entry.resourceId
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:219
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:284
 msgid "Show the change to {0}"
 msgstr ""
 
 #. placeholder {0}: invite.email
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1588
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1590
 msgid "Show the invitation for {0}"
 msgstr ""
 
@@ -17333,9 +17410,9 @@ msgstr "从选项中选择一个"
 msgid "Single line text input"
 msgstr "单行文本输入"
 
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:170
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:262
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:383
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:223
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:355
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:489
 #: packages/admin/src/components/multisite/ConnectedApplications.tsx:68
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:370
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:216
@@ -17838,7 +17915,7 @@ msgstr "状态"
 msgid "Status code"
 msgstr "状态码"
 
-#: packages/admin/src/components/Dashboard.tsx:1110
+#: packages/admin/src/components/Dashboard.tsx:1211
 msgid "Status: {status}"
 msgstr "状态：{status}"
 
@@ -17975,8 +18052,6 @@ msgid "Synced passkey"
 msgstr "已同步通行密钥"
 
 #: packages/admin/src/components/ContentTypeEditor.tsx:1032
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:187
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:259
 msgid "System"
 msgstr "系统"
 
@@ -17984,7 +18059,7 @@ msgstr "系统"
 msgid "System Fields"
 msgstr "系统字段"
 
-#: packages/admin/src/components/BlockKitTable.tsx:84
+#: packages/admin/src/components/BlockKitTable.tsx:85
 #: packages/admin/src/components/editor/BlockMenu.tsx:48
 #: packages/admin/src/components/editor/TableControls.tsx:31
 #: packages/admin/src/components/editor/TableControls.tsx:368
@@ -18828,7 +18903,7 @@ msgstr "这些条目在 WordPress 中受密码保护。EmDash 不支持逐条目
 msgid "These may not be the latest comments."
 msgstr "这些可能不是最新的批注。"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1578
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1580
 msgid "These people join when they first sign in with the invited email. Invitations expire after 7 days; resend one to renew it for 7 more days."
 msgstr ""
 
@@ -19005,7 +19080,7 @@ msgstr "此条目已被移至回收站或删除"
 msgid "This entry was moved to Trash or deleted. Your edits are still on this page."
 msgstr "此条目已被移至回收站或删除。您的修改仍保留在此页面上。"
 
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:89
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:107
 msgid "This entry was recorded without its version."
 msgstr ""
 
@@ -19315,7 +19390,7 @@ msgstr "此站点无法接收导入"
 msgid "This site has no content yet, so it can receive an import. Choose a .emdash package file. It is checked in your browser and uploaded in parts; nothing on this site changes until you review and confirm the import."
 msgstr "此站点尚无内容，因此可以接收导入。请选择 .emdash 包文件。它将在您的浏览器中进行检查并分块上传；在您检查并确认导入之前，此站点不会发生任何更改。"
 
-#: packages/admin/src/components/Dashboard.tsx:565
+#: packages/admin/src/components/Dashboard.tsx:666
 msgid "This site has no content yet, so you can import a .emdash package exported from another EmDash site."
 msgstr "此站点尚无内容，因此您可以导入从另一个 EmDash 站点导出的 .emdash 包。"
 
@@ -19376,7 +19451,7 @@ msgstr "此版本在站点上不可见"
 msgid "This version is what's live now."
 msgstr ""
 
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:90
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:108
 msgid "This version was removed before published versions were kept."
 msgstr ""
 
@@ -19456,7 +19531,8 @@ msgstr "标题（工具提示）"
 msgid "Title Separator"
 msgstr "标题分隔符"
 
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:416
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:519
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:523
 msgid "To"
 msgstr ""
 
@@ -19862,7 +19938,7 @@ msgid "Unique identifier (ULID)"
 msgstr "唯一标识符（ULID）"
 
 #: packages/admin/src/components/dashboard/OpsWidgets.tsx:497
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1609
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1611
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:77
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:94
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:127
@@ -20010,8 +20086,8 @@ msgid "Until {0}"
 msgstr "直到 {0}"
 
 #: packages/admin/src/components/BlockListField.tsx:401
-#: packages/admin/src/components/Dashboard.tsx:998
-#: packages/admin/src/components/Dashboard.tsx:1052
+#: packages/admin/src/components/Dashboard.tsx:1099
+#: packages/admin/src/components/Dashboard.tsx:1153
 #: packages/admin/src/components/dashboard/OpsWidgets.tsx:205
 #: packages/admin/src/components/MediaUsedIn.tsx:320
 msgid "Untitled"
@@ -20202,7 +20278,7 @@ msgstr "在此上传文件，或从“媒体详情”将媒体移到此处。"
 msgid "Upload images, videos, and documents to keep reusable assets in one place."
 msgstr "上传图片、视频和文档，将可复用的素材集中存放。"
 
-#: packages/admin/src/components/Dashboard.tsx:720
+#: packages/admin/src/components/Dashboard.tsx:821
 msgid "Upload Media"
 msgstr "上传媒体"
 
@@ -20483,7 +20559,7 @@ msgstr "用于标识此片段。仅限小写字母、数字和连字符。"
 #: packages/admin/src/components/DeviceAuthorizePage.tsx:331
 #: packages/admin/src/components/Header.tsx:90
 #: packages/admin/src/components/Header.tsx:157
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:384
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:490
 #: packages/admin/src/components/users/UserList.tsx:105
 msgid "User"
 msgstr "用户"
@@ -20851,6 +20927,10 @@ msgstr "欢迎使用 EmDash！"
 msgid "What each side is called. These name the fields bound to this relationship."
 msgstr "每一侧的名称。这些是绑定到此关联关系的字段的名称。"
 
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:218
+msgid "What happened"
+msgstr ""
+
 #: packages/admin/src/components/auth/PasskeyRegistration.tsx:642
 msgid "What happens next?"
 msgstr "接下来会发生什么？"
@@ -20895,8 +20975,8 @@ msgstr "您输入的内容仍在此处。保存将替换较新的版本。"
 msgid "What’s tracked"
 msgstr "跟踪的内容"
 
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:203
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:253
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:230
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:346
 msgid "When"
 msgstr ""
 
@@ -20941,17 +21021,13 @@ msgstr "哪些内容类型可以使用此分类"
 msgid "While you edit, Show the site beside the editor previews your draft on the website."
 msgstr ""
 
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:182
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:255
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:237
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:348
 msgid "Who"
 msgstr ""
 
 #: packages/admin/src/components/settings/ReviewSettings.tsx:177
 msgid "Who can approve"
-msgstr ""
-
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:430
-msgid "Who changed what on every site, from each site's audit log. Sites without the Audit Log plugin have no entries."
 msgstr ""
 
 #: packages/admin/src/components/editorial/MarginComments.tsx:106

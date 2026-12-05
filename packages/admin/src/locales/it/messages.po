@@ -136,6 +136,11 @@ msgctxt "Read aloud between a version's author and status"
 msgid ", "
 msgstr ", "
 
+#. placeholder {0}: entry.title
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:166
+msgid "“{0}”"
+msgstr ""
+
 #. placeholder {0}: item.label
 #: packages/admin/src/components/MenuEditor.tsx:806
 msgid "\"{0}\" and its nested items will be removed from this menu. This action cannot be undone."
@@ -575,7 +580,7 @@ msgid "{0, plural, one {field} other {fields}}"
 msgstr "{0, plural, one {campo} other {campi}}"
 
 #. placeholder {0}: stats.mediaCount
-#: packages/admin/src/components/Dashboard.tsx:765
+#: packages/admin/src/components/Dashboard.tsx:866
 msgid "{0, plural, one {Media file} other {Media files}}"
 msgstr "{0, plural, one {File multimediale} other {File multimediali}}"
 
@@ -585,7 +590,7 @@ msgid "{0, plural, one {new submission since your last visit} other {new submiss
 msgstr ""
 
 #. placeholder {0}: policyRejected - policyRejections.length
-#: packages/admin/src/components/Dashboard.tsx:502
+#: packages/admin/src/components/Dashboard.tsx:603
 msgid "{0, plural, one {One more entry is not shown.} other {# more entries are not shown.}}"
 msgstr "{0, plural, one {Un altro elemento non è mostrato.} other {Altri # elementi non sono mostrati.}}"
 
@@ -615,14 +620,15 @@ msgid "{0, plural, one {The draft changed after an approval, so that approval no
 msgstr ""
 
 #. placeholder {0}: stats.userCount
-#: packages/admin/src/components/Dashboard.tsx:773
+#: packages/admin/src/components/Dashboard.tsx:874
 msgid "{0, plural, one {User} other {Users}}"
 msgstr "{0, plural, one {Utente} other {Utenti}}"
 
 #. placeholder {0}: entry.siteName
 #. placeholder {1}: entry.orgName
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:171
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:262
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:225
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:269
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:355
 msgid "{0} · {1}"
 msgstr ""
 
@@ -1005,7 +1011,7 @@ msgstr "{hidden, plural, one {+# in più} other {+# in più}}"
 msgid "{hidden, plural, one {and # more change} other {and # more changes}}"
 msgstr ""
 
-#: packages/admin/src/components/Dashboard.tsx:918
+#: packages/admin/src/components/Dashboard.tsx:1019
 msgid "{hiddenCount, plural, one {Show # more collection} other {Show # more collections}}"
 msgstr ""
 
@@ -1017,7 +1023,7 @@ msgstr ""
 msgid "{hiddenCount, plural, one {Show # more} other {Show # more}}"
 msgstr "{hiddenCount, plural, one {Mostra # in più} other {Mostra # in più}}"
 
-#: packages/admin/src/components/Dashboard.tsx:489
+#: packages/admin/src/components/Dashboard.tsx:590
 msgid "{hiddenRejectionCount, plural, one {Show # more entry} other {Show # more entries}}"
 msgstr ""
 
@@ -1241,9 +1247,21 @@ msgstr "{name} deve essere almeno {bound}."
 msgid "{name} must be at most {bound}."
 msgstr "{name} deve essere al massimo {bound}."
 
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:177
+msgid "{name} restored the version of {subject} from {date}"
+msgstr ""
+
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:176
+msgid "{name} rolled {subject} back to the version from {date}"
+msgstr ""
+
 #: packages/admin/src/components/useDragAnnouncements.ts:40
 msgid "{name} was not moved"
 msgstr "{name}: posizione invariata"
+
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:182
+msgid "{name}: {action} {subject}"
+msgstr ""
 
 #: packages/admin/src/components/settings/transfer/labels.ts:101
 msgid "{name}: this site already has some"
@@ -1273,11 +1291,11 @@ msgstr "{origin} reindirizza a {target}. Inserisci quell'indirizzo."
 msgid "{others, plural, one {# other person} other {# other people}}"
 msgstr "{others, plural, one {# altra persona} other {# altre persone}}"
 
-#: packages/admin/src/components/Dashboard.tsx:423
+#: packages/admin/src/components/Dashboard.tsx:524
 msgid "{overdueCount, plural, one {One scheduled item is overdue and the scheduler heartbeat is stale. Run `npx emdash doctor` and verify the deployed Cron Trigger.} other {# scheduled items are overdue and the scheduler heartbeat is stale. Run `npx emdash doctor` and verify the deployed Cron Trigger.}}"
 msgstr "{overdueCount, plural, one {Un elemento programmato è in ritardo e il segnale di attività del pianificatore non è aggiornato. Esegui `npx emdash doctor` e verifica il Cron Trigger distribuito.} other {# elementi programmati sono in ritardo e il segnale di attività del pianificatore non è aggiornato. Esegui `npx emdash doctor` e verifica il Cron Trigger distribuito.}}"
 
-#: packages/admin/src/components/Dashboard.tsx:418
+#: packages/admin/src/components/Dashboard.tsx:519
 msgid "{overdueCount, plural, one {One scheduled item is overdue, but no scheduler run has completed. Run `npx emdash doctor` and verify the deployed Cron Trigger.} other {# scheduled items are overdue, but no scheduler run has completed. Run `npx emdash doctor` and verify the deployed Cron Trigger.}}"
 msgstr "{overdueCount, plural, one {Un elemento programmato è in ritardo, ma nessuna esecuzione del pianificatore è stata completata. Esegui `npx emdash doctor` e verifica il Cron Trigger distribuito.} other {# elementi programmati sono in ritardo, ma nessuna esecuzione del pianificatore è stata completata. Esegui `npx emdash doctor` e verifica il Cron Trigger distribuito.}}"
 
@@ -1303,7 +1321,7 @@ msgstr "Impostazioni di {pluginName}"
 msgid "{plural} go live now; draft edits stay unpublished."
 msgstr "Le assegnazioni di {plural} diventano subito visibili sul sito; le modifiche alle bozze restano non pubblicate."
 
-#: packages/admin/src/components/Dashboard.tsx:437
+#: packages/admin/src/components/Dashboard.tsx:538
 msgid "{policyRejected, plural, one {Open the affected entry, fix the reason shown, and schedule it again. A successful schedule or publish clears this notice.} other {Open the affected entries, fix the reasons shown, and schedule them again. A successful schedule or publish clears each notice.}}"
 msgstr "{policyRejected, plural, one {Apri l'elemento interessato, risolvi il problema indicato e programmalo di nuovo. Questo avviso scompare dopo aver programmato o pubblicato correttamente l'elemento.} other {Apri gli elementi interessati, risolvi i problemi indicati e programmali di nuovo. Ogni avviso scompare dopo aver programmato o pubblicato correttamente il relativo elemento.}}"
 
@@ -1425,7 +1443,7 @@ msgstr "Il sito {siteName} si trova su {siteHost}. D'ora in poi accedi da lì."
 msgid "{siteZone} · Your time: {viewerZone}"
 msgstr "{siteZone} · Il tuo fuso orario: {viewerZone}"
 
-#: packages/admin/src/components/PagedDataTable.tsx:466
+#: packages/admin/src/components/PagedDataTable.tsx:479
 msgid "{size} rows"
 msgstr ""
 
@@ -1469,11 +1487,11 @@ msgstr "{toFix, plural, one {# da correggere} other {# da correggere}}"
 msgid "{total, plural, one {# item} other {# items}}"
 msgstr "{total, plural, one {# elemento} other {# elementi}}"
 
-#: packages/admin/src/components/Dashboard.tsx:749
+#: packages/admin/src/components/Dashboard.tsx:850
 msgid "{totalDrafts, plural, one {Draft} other {Drafts}}"
 msgstr "{totalDrafts, plural, one {Bozza} other {Bozze}}"
 
-#: packages/admin/src/components/Dashboard.tsx:755
+#: packages/admin/src/components/Dashboard.tsx:856
 msgid "{totalScheduled, plural, one {Scheduled} other {Scheduled}}"
 msgstr "{totalScheduled, plural, one {Programmato} other {Programmati}}"
 
@@ -1513,12 +1531,32 @@ msgstr ""
 msgid "{when}, Published, {author}"
 msgstr "{when}, Pubblicato, {author}"
 
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:57
+msgid "{who} cancelled the scheduled publishing of {entry}"
+msgstr ""
+
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:51
+msgid "{who} created {entry}"
+msgstr ""
+
 #: packages/admin/src/components/dashboard/OpsWidgets.tsx:530
 msgid "{who} created {what}"
 msgstr ""
 
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:53
+msgid "{who} deleted {entry}"
+msgstr ""
+
 #: packages/admin/src/components/dashboard/OpsWidgets.tsx:539
 msgid "{who} deleted {what}"
+msgstr ""
+
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:62
+msgid "{who} deleted the file {entry}"
+msgstr ""
+
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:52
+msgid "{who} edited {entry}"
 msgstr ""
 
 #: packages/admin/src/components/dashboard/OpsWidgets.tsx:547
@@ -1533,6 +1571,10 @@ msgstr ""
 msgid "{who} on {what}"
 msgstr ""
 
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:54
+msgid "{who} published {entry}"
+msgstr ""
+
 #: packages/admin/src/components/dashboard/OpsWidgets.tsx:532
 msgid "{who} published {what}"
 msgstr ""
@@ -1541,16 +1583,40 @@ msgstr ""
 msgid "{who} replied on {what}"
 msgstr ""
 
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:58
+msgid "{who} restored {entry} from the trash"
+msgstr ""
+
 #: packages/admin/src/components/dashboard/OpsWidgets.tsx:543
 msgid "{who} restored {what}"
+msgstr ""
+
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:59
+msgid "{who} restored an earlier version of {entry}"
+msgstr ""
+
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:60
+msgid "{who} rolled {entry} back to an earlier version"
+msgstr ""
+
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:56
+msgid "{who} scheduled {entry} to publish later"
 msgstr ""
 
 #: packages/admin/src/components/dashboard/OpsWidgets.tsx:536
 msgid "{who} scheduled {what}"
 msgstr ""
 
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:55
+msgid "{who} unpublished {entry}"
+msgstr ""
+
 #: packages/admin/src/components/dashboard/OpsWidgets.tsx:534
 msgid "{who} unpublished {what}"
+msgstr ""
+
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:61
+msgid "{who} uploaded {entry}"
 msgstr ""
 
 #: packages/admin/src/components/dashboard/OpsWidgets.tsx:545
@@ -1745,6 +1811,7 @@ msgid "A field that lists its own file types can accept only the types that are 
 msgstr ""
 
 #: packages/admin/src/components/dashboard/OpsWidgets.tsx:527
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:168
 msgid "a file"
 msgstr ""
 
@@ -1957,9 +2024,9 @@ msgstr "Informazioni sull'account"
 msgid "ACF Fields"
 msgstr "Campi ACF"
 
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:176
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:252
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:385
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:245
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:345
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:491
 msgid "Action"
 msgstr ""
 
@@ -1969,7 +2036,7 @@ msgstr ""
 #: packages/admin/src/components/ContentList.tsx:984
 #: packages/admin/src/components/ContentTypeList.tsx:227
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:393
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1568
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1570
 #: packages/admin/src/components/Redirects.tsx:362
 #: packages/admin/src/components/Redirects.tsx:843
 #: packages/admin/src/components/RelationList.tsx:99
@@ -2618,7 +2685,7 @@ msgstr "Tutti i contenuti importati saranno senza assegnazione. Potrai riassegna
 msgid "All locales"
 msgstr "Tutte le lingue"
 
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:347
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:440
 msgid "All organizations"
 msgstr ""
 
@@ -2627,7 +2694,7 @@ msgstr ""
 msgid "All roles"
 msgstr "Tutti i ruoli"
 
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:351
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:444
 msgid "All sites"
 msgstr ""
 
@@ -2770,6 +2837,7 @@ msgid "An encrypted digital key you unlock using your fingerprint, face, PIN, or
 msgstr "Una chiave digitale che puoi sbloccare usando impronta, viso, PIN, o password del dispositivo."
 
 #: packages/admin/src/components/dashboard/OpsWidgets.tsx:527
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:169
 msgid "an entry"
 msgstr ""
 
@@ -2918,7 +2986,7 @@ msgstr "Un altro utente usa già questo indirizzo email. Inseriscine uno diverso
 msgid "Another widget area already uses this name. Enter a different one."
 msgstr "Un'altra area widget usa già questo nome. Inseriscine uno diverso."
 
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:356
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:449
 msgid "Any action"
 msgstr ""
 
@@ -2931,7 +2999,7 @@ msgstr "È consentito qualsiasi tipo di media (entro i limiti globali)."
 msgid "Any number"
 msgstr "Qualsiasi numero"
 
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:354
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:447
 msgid "Anyone"
 msgstr ""
 
@@ -3133,8 +3201,8 @@ msgstr "Attribuzione"
 msgid "Audio"
 msgstr "Audio"
 
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:212
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:428
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:276
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:536
 #: packages/admin/src/components/multisite/OrganizationsPage.tsx:154
 #: packages/admin/src/router.tsx:3755
 msgid "Audit history"
@@ -3702,7 +3770,7 @@ msgstr "Annulla importazione"
 
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:1530
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:1531
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1648
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1650
 msgid "Cancel invitation"
 msgstr ""
 
@@ -4283,6 +4351,7 @@ msgstr "Rimuovi completati"
 #: packages/admin/src/components/ContentList.tsx:1181
 #: packages/admin/src/components/MediaLibrary.tsx:1106
 #: packages/admin/src/components/Sections.tsx:369
+#: packages/admin/src/components/ToolbarFilters.tsx:60
 #: packages/admin/src/components/users/UserList.tsx:134
 #: packages/admin/src/routes/bylines.tsx:472
 msgid "Clear filters"
@@ -4349,7 +4418,7 @@ msgstr ""
 #: packages/admin/src/components/ContentPickerModal.tsx:229
 #: packages/admin/src/components/ContentPickerModal.tsx:235
 #: packages/admin/src/components/ContentPickerModal.tsx:239
-#: packages/admin/src/components/DetailsPanel.tsx:51
+#: packages/admin/src/components/DetailsPanel.tsx:52
 #: packages/admin/src/components/editor/ImageDetailPanel.tsx:628
 #: packages/admin/src/components/editor/ImageDetailPanel.tsx:630
 #: packages/admin/src/components/MarketplacePluginDetail.tsx:466
@@ -4364,6 +4433,7 @@ msgstr ""
 #: packages/admin/src/components/SectionPickerModal.tsx:71
 #: packages/admin/src/components/TaxonomySidebar.tsx:636
 #: packages/admin/src/components/ThemeMarketplaceDetail.tsx:298
+#: packages/admin/src/components/ToolbarFilters.tsx:50
 #: packages/admin/src/locales/KumoTranslationsProvider.tsx:13
 msgid "Close"
 msgstr "Chiudi"
@@ -4432,10 +4502,11 @@ msgstr "colleague@example.com"
 
 #: packages/admin/src/components/calendar/CalendarFilters.tsx:70
 #: packages/admin/src/components/ContentPickerModal.tsx:265
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:194
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:264
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:396
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:397
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:253
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:357
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:492
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:502
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:503
 msgid "Collection"
 msgstr "Collezione"
 
@@ -4504,7 +4575,7 @@ msgstr "Larghezze delle colonne reimpostate"
 #: packages/admin/src/components/editor/GalleryDetailPanel.tsx:249
 #: packages/admin/src/components/editor/TableControls.tsx:26
 #: packages/admin/src/components/editor/TableControls.tsx:162
-#: packages/admin/src/components/PagedDataTable.tsx:252
+#: packages/admin/src/components/PagedDataTable.tsx:258
 msgid "Columns"
 msgstr "Colonne"
 
@@ -4512,7 +4583,7 @@ msgstr "Colonne"
 msgid "Columns distributed evenly"
 msgstr "Colonne distribuite uniformemente"
 
-#: packages/admin/src/components/Dashboard.tsx:974
+#: packages/admin/src/components/Dashboard.tsx:1075
 msgid "Coming up"
 msgstr ""
 
@@ -4764,7 +4835,7 @@ msgstr "contenuti"
 #: packages/admin/src/components/AdminCommandPalette.tsx:403
 #: packages/admin/src/components/comments/CommentDetail.tsx:106
 #: packages/admin/src/components/comments/CommentInbox.tsx:359
-#: packages/admin/src/components/Dashboard.tsx:875
+#: packages/admin/src/components/Dashboard.tsx:976
 #: packages/admin/src/components/SectionEditor.tsx:197
 #: packages/admin/src/components/Sidebar.tsx:470
 #: packages/admin/src/components/Widgets.tsx:986
@@ -4940,7 +5011,7 @@ msgstr "Collaboratore"
 #: packages/admin/src/components/editor/CodeBlockNode.tsx:278
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:1092
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:1279
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1627
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1629
 #: packages/admin/src/components/settings/transfer/CopyableDigest.tsx:43
 #: packages/admin/src/components/settings/transfer/ImportSection.tsx:576
 msgid "Copied"
@@ -4973,7 +5044,7 @@ msgid "Copy invite link"
 msgstr "Copia link di invito"
 
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:1279
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1627
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1629
 msgid "Copy link"
 msgstr ""
 
@@ -5048,7 +5119,7 @@ msgstr "Impossibile inserire la sezione"
 msgid "Could not load {pluralLower}."
 msgstr "Impossibile caricare {pluralLower}."
 
-#: packages/admin/src/components/Dashboard.tsx:598
+#: packages/admin/src/components/Dashboard.tsx:699
 msgid "Could not load dashboard data"
 msgstr "Impossibile caricare i dati della bacheca"
 
@@ -5076,7 +5147,7 @@ msgstr ""
 msgid "Could not load the calendar"
 msgstr "Impossibile caricare il calendario"
 
-#: packages/admin/src/components/Dashboard.tsx:980
+#: packages/admin/src/components/Dashboard.tsx:1081
 msgid "Could not load the publishing calendar"
 msgstr ""
 
@@ -6322,7 +6393,7 @@ msgid "Disconnecting..."
 msgstr ""
 
 #: packages/admin/src/components/CoreUpdateBanner.tsx:76
-#: packages/admin/src/components/Dashboard.tsx:481
+#: packages/admin/src/components/Dashboard.tsx:582
 #: packages/admin/src/components/editor/ImageUploadExtension.ts:117
 #: packages/admin/src/components/editorial/MarginComments.tsx:543
 #: packages/admin/src/components/settings/ApiTokenSettings.tsx:282
@@ -6334,7 +6405,7 @@ msgstr "Chiudi"
 msgid "Dismiss completed {0}"
 msgstr "Nascondi il caricamento completato di {0}"
 
-#: packages/admin/src/components/Dashboard.tsx:582
+#: packages/admin/src/components/Dashboard.tsx:683
 msgid "Dismiss import suggestion"
 msgstr "Ignora il suggerimento di importazione"
 
@@ -6445,6 +6516,7 @@ msgstr "Non associare"
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:1183
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:1429
 #: packages/admin/src/components/multisite/TeamsSection.tsx:358
+#: packages/admin/src/components/ToolbarFilters.tsx:64
 #: packages/admin/src/components/users/InviteUserModal.tsx:225
 #: packages/admin/src/components/WordPressImport.tsx:2195
 msgid "Done"
@@ -6488,7 +6560,7 @@ msgstr "Scarica il backup"
 msgid "Download backups and schedule automatic backups to storage"
 msgstr "Scarica i backup e pianifica i backup automatici nello spazio di archiviazione"
 
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:434
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:548
 msgid "Download CSV"
 msgstr ""
 
@@ -6554,7 +6626,7 @@ msgid "draft, published, or archived"
 msgstr "draft, published o archived"
 
 #: packages/admin/src/components/ContentTypeEditor.tsx:93
-#: packages/admin/src/components/Dashboard.tsx:907
+#: packages/admin/src/components/Dashboard.tsx:1008
 msgid "Drafts"
 msgstr "Bozze"
 
@@ -6846,7 +6918,7 @@ msgstr "Modifica l'immagine"
 msgid "Edit image {0}"
 msgstr "Modifica l'immagine {0}"
 
-#: packages/admin/src/components/Dashboard.tsx:640
+#: packages/admin/src/components/Dashboard.tsx:741
 msgid "Edit landing page"
 msgstr ""
 
@@ -7122,6 +7194,8 @@ msgid "Embeds"
 msgstr "Contenuti incorporati"
 
 #: packages/admin/src/components/dashboard/OpsWidgets.tsx:526
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:156
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:352
 msgid "EmDash"
 msgstr ""
 
@@ -7483,11 +7557,7 @@ msgstr ""
 msgid "Entries you publish show up here."
 msgstr ""
 
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:165
-msgid "Entry"
-msgstr ""
-
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:266
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:359
 msgid "Entry ID"
 msgstr ""
 
@@ -7530,6 +7600,10 @@ msgstr "esc"
 #: packages/admin/src/components/TaxonomySidebar.tsx:634
 msgid "Esc"
 msgstr "Esc"
+
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:539
+msgid "Every change on every site, newest first. Select a change to see its details. Sites without the Audit Log plugin have no entries."
+msgstr ""
 
 #: packages/admin/src/components/settings/transfer/ImportSection.tsx:566
 msgid "Every imported record and media file was read back and matched the package. Keep this receipt as a record of the transfer."
@@ -7612,8 +7686,8 @@ msgstr "Espandi i dettagli"
 msgid "Expired"
 msgstr "Scaduto"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1565
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1608
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1567
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1610
 msgid "Expires"
 msgstr ""
 
@@ -8068,7 +8142,7 @@ msgstr "Impossibile scartare la bozza"
 msgid "Failed to disconnect the application"
 msgstr ""
 
-#: packages/admin/src/components/Dashboard.tsx:511
+#: packages/admin/src/components/Dashboard.tsx:612
 #: packages/admin/src/lib/api/dashboard.ts:76
 msgid "Failed to dismiss scheduled publication rejection"
 msgstr "Impossibile chiudere la notifica di rifiuto della pubblicazione programmata"
@@ -8455,7 +8529,7 @@ msgstr "Impossibile caricare i domini consentiti"
 msgid "Failed to load approval requests"
 msgstr "Impossibile caricare le richieste di approvazione"
 
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:442
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:556
 #: packages/admin/src/lib/api/multisite-ops.ts:93
 msgid "Failed to load audit history"
 msgstr ""
@@ -9249,6 +9323,8 @@ msgid "Filled in from the display name. Use lowercase letters, numbers, and hyph
 msgstr "Compilato a partire dal nome visualizzato. Usa lettere minuscole, numeri e trattini."
 
 #: packages/admin/src/components/calendar/CalendarFilters.tsx:131
+#: packages/admin/src/components/ToolbarFilters.tsx:38
+#: packages/admin/src/components/ToolbarFilters.tsx:45
 msgid "Filter"
 msgstr "Filtro"
 
@@ -9303,10 +9379,6 @@ msgstr "Filtra per tipo di profilo"
 msgid "Filter: {activeCount} selected"
 msgstr "Filtro: {activeCount} selezionati"
 
-#: packages/admin/src/components/ToolbarFilters.tsx:35
-msgid "Filters"
-msgstr ""
-
 #: packages/admin/src/components/JsonShapeField.tsx:452
 #: packages/admin/src/components/JsonShapeField.tsx:453
 msgid "Find a field"
@@ -9326,7 +9398,7 @@ msgstr "Termina le modifiche in corso."
 
 #: packages/admin/src/components/ListPaginationFooter.tsx:109
 #: packages/admin/src/components/MediaPickerModal.tsx:1667
-#: packages/admin/src/components/PagedDataTable.tsx:470
+#: packages/admin/src/components/PagedDataTable.tsx:483
 msgid "First page"
 msgstr "Prima pagina"
 
@@ -9445,7 +9517,8 @@ msgstr "Formato:"
 msgid "Freeform"
 msgstr "Libero"
 
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:407
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:510
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:514
 msgid "From"
 msgstr ""
 
@@ -10109,7 +10182,7 @@ msgstr "Importa"
 msgid "Import {0}"
 msgstr "Importa {0}"
 
-#: packages/admin/src/components/Dashboard.tsx:574
+#: packages/admin/src/components/Dashboard.tsx:675
 msgid "Import a site package"
 msgstr "Importa un pacchetto del sito"
 
@@ -10500,7 +10573,7 @@ msgstr "Porta non valida"
 msgid "Invitation email preview"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1613
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1615
 msgid "Invitation link"
 msgstr ""
 
@@ -10699,12 +10772,12 @@ msgstr "Accesso in corso..."
 msgid "Joining…"
 msgstr "Accesso in corso…"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1603
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1605
 msgid "Joins"
 msgstr ""
 
 #. placeholder {0}: teamNames(invite.teamIds)
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1560
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1561
 msgid "Joins {0}"
 msgstr ""
 
@@ -10811,7 +10884,7 @@ msgstr "Etichetta (plurale)"
 msgid "Label (Singular)"
 msgstr "Etichetta (singolare)"
 
-#: packages/admin/src/components/Dashboard.tsx:625
+#: packages/admin/src/components/Dashboard.tsx:726
 #: packages/admin/src/components/settings/LandingPageSetting.tsx:51
 #: packages/admin/src/components/Sidebar.tsx:512
 msgid "Landing page"
@@ -10869,7 +10942,7 @@ msgstr "Ultimo accesso"
 
 #: packages/admin/src/components/ListPaginationFooter.tsx:112
 #: packages/admin/src/components/MediaPickerModal.tsx:1670
-#: packages/admin/src/components/PagedDataTable.tsx:481
+#: packages/admin/src/components/PagedDataTable.tsx:495
 msgid "Last page"
 msgstr "Ultima pagina"
 
@@ -11329,8 +11402,8 @@ msgstr "Caricamento dei widget in corso..."
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:157
 #: packages/admin/src/components/multisite/SiteSettingsFields.tsx:173
 #: packages/admin/src/components/multisite/SiteSettingsFields.tsx:209
-#: packages/admin/src/components/PagedDataTable.tsx:216
-#: packages/admin/src/components/PagedDataTable.tsx:418
+#: packages/admin/src/components/PagedDataTable.tsx:222
+#: packages/admin/src/components/PagedDataTable.tsx:426
 #: packages/admin/src/components/PortableTextEditor.tsx:1971
 #: packages/admin/src/components/Redirects.tsx:867
 #: packages/admin/src/components/RegistryBrowse.tsx:179
@@ -11928,7 +12001,7 @@ msgstr "Mensile"
 msgid "Monthly/yearly archives"
 msgstr "Archivi mensili/annuali"
 
-#: packages/admin/src/components/Dashboard.tsx:683
+#: packages/admin/src/components/Dashboard.tsx:784
 msgid "More"
 msgstr ""
 
@@ -12172,7 +12245,7 @@ msgstr "Spostamento di {label} alla posizione {0} di {1}."
 msgid "Moving {label} was cancelled."
 msgstr "Spostamento di {label} annullato."
 
-#: packages/admin/src/components/Dashboard.tsx:564
+#: packages/admin/src/components/Dashboard.tsx:665
 msgid "Moving from another EmDash site?"
 msgstr "Stai trasferendo un altro sito EmDash?"
 
@@ -12345,7 +12418,7 @@ msgstr "Nuovo tipo di contenuto"
 msgid "New domain"
 msgstr "Nuovo dominio"
 
-#: packages/admin/src/components/Dashboard.tsx:691
+#: packages/admin/src/components/Dashboard.tsx:792
 msgid "New entry"
 msgstr ""
 
@@ -12438,7 +12511,7 @@ msgstr "Mese successivo"
 #: packages/admin/src/components/ContentList.tsx:942
 #: packages/admin/src/components/ListPaginationFooter.tsx:111
 #: packages/admin/src/components/MediaPickerModal.tsx:1669
-#: packages/admin/src/components/PagedDataTable.tsx:479
+#: packages/admin/src/components/PagedDataTable.tsx:493
 msgid "Next page"
 msgstr "Pagina successiva"
 
@@ -12560,11 +12633,11 @@ msgstr "Nessun profilo nei crediti"
 msgid "No changes"
 msgstr "Nessuna modifica"
 
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:223
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:288
 msgid "No changes match these filters."
 msgstr ""
 
-#: packages/admin/src/components/Dashboard.tsx:880
+#: packages/admin/src/components/Dashboard.tsx:981
 msgid "No collections configured"
 msgstr "Nessuna collezione configurata"
 
@@ -12649,7 +12722,7 @@ msgstr "Nessun provider email configurato. Condividi questo link manualmente."
 msgid "No EmDash users found"
 msgstr "Nessun utente EmDash trovato"
 
-#: packages/admin/src/components/Dashboard.tsx:899
+#: packages/admin/src/components/Dashboard.tsx:1000
 msgid "No entries"
 msgstr ""
 
@@ -12726,7 +12799,7 @@ msgstr "Nessuna immagine in questa galleria."
 msgid "No installable releases"
 msgstr "Nessuna versione installabile"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1591
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1593
 msgid "No invitations match."
 msgstr ""
 
@@ -12881,7 +12954,7 @@ msgstr "Nessuna passkey registrata"
 msgid "No passkeys registered yet."
 msgstr "Nessuna passkey registrata."
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1591
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1593
 msgid "No pending invitations."
 msgstr ""
 
@@ -12917,7 +12990,7 @@ msgstr "Nessun plugin corrisponde a «{debouncedQuery}»."
 msgid "No public URL available"
 msgstr "Nessun URL pubblico disponibile"
 
-#: packages/admin/src/components/Dashboard.tsx:1043
+#: packages/admin/src/components/Dashboard.tsx:1144
 msgid "No recent activity"
 msgstr "Nessuna attività recente"
 
@@ -13172,7 +13245,7 @@ msgstr ""
 msgid "Nothing has come in since {since}."
 msgstr ""
 
-#: packages/admin/src/components/Dashboard.tsx:984
+#: packages/admin/src/components/Dashboard.tsx:1085
 msgid "Nothing is due to publish in the next two months"
 msgstr ""
 
@@ -13213,7 +13286,7 @@ msgstr ""
 msgid "Nothing to preview yet."
 msgstr "Nessun contenuto da mostrare in anteprima."
 
-#: packages/admin/src/components/PagedDataTable.tsx:220
+#: packages/admin/src/components/PagedDataTable.tsx:226
 msgid "Nothing to show"
 msgstr ""
 
@@ -13291,6 +13364,10 @@ msgstr "Attivato"
 #. js-lingui-explicit-id
 #: packages/admin/src/locales/server.ts:139
 msgid "visualEditing.onField"
+msgstr ""
+
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:342
+msgid "on {siteName}"
 msgstr ""
 
 #. js-lingui-explicit-id
@@ -13550,7 +13627,7 @@ msgstr "Ordine salvato"
 msgid "Ordered page-building blocks"
 msgstr "Blocchi ordinati per la creazione di pagine"
 
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:382
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:488
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:151
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:175
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:240
@@ -13646,7 +13723,7 @@ msgstr "In ritardo · {lateness}"
 msgid "Overrides the page title in search engine results"
 msgstr "Sostituisce il titolo della pagina nei risultati dei motori di ricerca"
 
-#: packages/admin/src/components/Dashboard.tsx:782
+#: packages/admin/src/components/Dashboard.tsx:883
 msgid "Overview"
 msgstr ""
 
@@ -13687,7 +13764,7 @@ msgstr "Numero di pagina"
 msgid "Page size"
 msgstr "Elementi per pagina"
 
-#: packages/admin/src/components/PagedDataTable.tsx:452
+#: packages/admin/src/components/PagedDataTable.tsx:465
 #: packages/admin/src/components/PluginManager.tsx:502
 #: packages/admin/src/components/WordPressImport.tsx:1401
 msgid "Pages"
@@ -13881,7 +13958,7 @@ msgstr "In attesa"
 msgid "Pending changes"
 msgstr "Modifiche in attesa"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1582
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1584
 msgid "Pending invitations"
 msgstr ""
 
@@ -14332,7 +14409,7 @@ msgstr "Mese precedente"
 #: packages/admin/src/components/ContentList.tsx:930
 #: packages/admin/src/components/ListPaginationFooter.tsx:110
 #: packages/admin/src/components/MediaPickerModal.tsx:1668
-#: packages/admin/src/components/PagedDataTable.tsx:475
+#: packages/admin/src/components/PagedDataTable.tsx:489
 msgid "Previous page"
 msgstr "Pagina precedente"
 
@@ -14459,7 +14536,7 @@ msgstr "Pubblica, ritira dalla pubblicazione, programma e annulla la programmazi
 #: packages/admin/src/components/ContentList.tsx:1087
 #: packages/admin/src/components/ContentStatusBadge.tsx:59
 #: packages/admin/src/components/ContentTypeEditor.tsx:666
-#: packages/admin/src/components/Dashboard.tsx:905
+#: packages/admin/src/components/Dashboard.tsx:1006
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:36
 #: packages/admin/src/components/review/EntryReviewBar.tsx:100
 #: packages/admin/src/components/revisions/RevisionList.tsx:271
@@ -14685,7 +14762,7 @@ msgstr "Ricostruzione dell'indice di ricerca e delle cache in corso"
 msgid "Receipt digest"
 msgstr "Impronta della ricevuta"
 
-#: packages/admin/src/components/Dashboard.tsx:1038
+#: packages/admin/src/components/Dashboard.tsx:1139
 msgid "Recent Activity"
 msgstr "Attività recente"
 
@@ -14792,7 +14869,7 @@ msgstr "Aggiorna lo stato prima di continuare."
 msgid "Refresh the page or open Site health."
 msgstr ""
 
-#: packages/admin/src/components/Dashboard.tsx:599
+#: packages/admin/src/components/Dashboard.tsx:700
 msgid "Refresh the page or try again."
 msgstr "Aggiorna la pagina o riprova."
 
@@ -15566,7 +15643,7 @@ msgid "Restored the version from {date}"
 msgstr "Ripristinata la versione salvata ({date})"
 
 #. placeholder {0}: formatDate(entry.restoredFrom, i18n.locale, { dateStyle: "medium", timeStyle: "short", })
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:120
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:138
 msgid "Restored version from {0}"
 msgstr ""
 
@@ -15794,7 +15871,7 @@ msgstr "robots.txt"
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:1124
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:1125
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:1548
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1598
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1600
 #: packages/admin/src/components/users/InviteUserModal.tsx:200
 #: packages/admin/src/components/users/InviteUserModal.tsx:203
 #: packages/admin/src/components/users/UserDetail.tsx:173
@@ -15837,11 +15914,11 @@ msgstr ""
 msgid "Roll back and publish"
 msgstr ""
 
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:85
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:103
 msgid "Roll back to the replaced version"
 msgstr ""
 
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:86
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:104
 msgid "Roll back to this version"
 msgstr ""
 
@@ -15858,7 +15935,7 @@ msgid "Rolled back to an earlier version"
 msgstr ""
 
 #. placeholder {0}: formatDate(entry.restoredFrom, i18n.locale, { dateStyle: "medium", timeStyle: "short", })
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:126
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:144
 msgid "Rolled back to the version from {0}"
 msgstr ""
 
@@ -15887,7 +15964,7 @@ msgstr "Riga aggiunta sotto"
 msgid "Rows"
 msgstr "Righe"
 
-#: packages/admin/src/components/PagedDataTable.tsx:462
+#: packages/admin/src/components/PagedDataTable.tsx:475
 msgid "Rows per page"
 msgstr ""
 
@@ -16167,7 +16244,7 @@ msgstr "Programmato"
 msgid "Scheduled changes"
 msgstr "Modifiche programmate"
 
-#: packages/admin/src/components/Dashboard.tsx:436
+#: packages/admin/src/components/Dashboard.tsx:537
 msgid "Scheduled content was not published"
 msgstr "Contenuti programmati non pubblicati"
 
@@ -16189,7 +16266,7 @@ msgstr "Pubblicazione programmata"
 msgid "Scheduled publishing"
 msgstr ""
 
-#: packages/admin/src/components/Dashboard.tsx:519
+#: packages/admin/src/components/Dashboard.tsx:620
 msgid "Scheduled publishing needs attention"
 msgstr "La pubblicazione programmata richiede attenzione"
 
@@ -16376,7 +16453,7 @@ msgstr "Cerca un fuso orario IANA (ad es. Europe/London)"
 msgid "Search form"
 msgstr "Modulo di ricerca"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1592
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1594
 msgid "Search invitations"
 msgstr ""
 
@@ -17089,7 +17166,7 @@ msgstr ""
 msgid "Show comments"
 msgstr ""
 
-#: packages/admin/src/components/PagedDataTable.tsx:240
+#: packages/admin/src/components/PagedDataTable.tsx:246
 msgid "Show compact rows"
 msgstr ""
 
@@ -17113,7 +17190,7 @@ msgstr ""
 msgid "Show older versions"
 msgstr "Mostra versioni precedenti"
 
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:271
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:364
 msgid "Show only this person's changes"
 msgstr ""
 
@@ -17125,7 +17202,7 @@ msgstr "Mostra il numero di articoli"
 msgid "Show resolved"
 msgstr ""
 
-#: packages/admin/src/components/PagedDataTable.tsx:240
+#: packages/admin/src/components/PagedDataTable.tsx:246
 msgid "Show roomier rows"
 msgstr ""
 
@@ -17134,12 +17211,12 @@ msgid "Show settings"
 msgstr "Mostra le impostazioni"
 
 #. placeholder {0}: entry.title ?? entry.resourceId
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:219
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:284
 msgid "Show the change to {0}"
 msgstr ""
 
 #. placeholder {0}: invite.email
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1588
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1590
 msgid "Show the invitation for {0}"
 msgstr ""
 
@@ -17333,9 +17410,9 @@ msgstr "Scelta singola tra le opzioni"
 msgid "Single line text input"
 msgstr "Campo di testo a riga singola"
 
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:170
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:262
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:383
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:223
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:355
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:489
 #: packages/admin/src/components/multisite/ConnectedApplications.tsx:68
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:370
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:216
@@ -17838,7 +17915,7 @@ msgstr "Stato"
 msgid "Status code"
 msgstr "Codice di stato"
 
-#: packages/admin/src/components/Dashboard.tsx:1110
+#: packages/admin/src/components/Dashboard.tsx:1211
 msgid "Status: {status}"
 msgstr "Stato: {status}"
 
@@ -17975,8 +18052,6 @@ msgid "Synced passkey"
 msgstr "Passkey sincronizzata"
 
 #: packages/admin/src/components/ContentTypeEditor.tsx:1032
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:187
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:259
 msgid "System"
 msgstr "Sistema"
 
@@ -17984,7 +18059,7 @@ msgstr "Sistema"
 msgid "System Fields"
 msgstr "Campi di sistema"
 
-#: packages/admin/src/components/BlockKitTable.tsx:84
+#: packages/admin/src/components/BlockKitTable.tsx:85
 #: packages/admin/src/components/editor/BlockMenu.tsx:48
 #: packages/admin/src/components/editor/TableControls.tsx:31
 #: packages/admin/src/components/editor/TableControls.tsx:368
@@ -18828,7 +18903,7 @@ msgstr "Questi elementi sono protetti da password in WordPress. EmDash non suppo
 msgid "These may not be the latest comments."
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1578
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1580
 msgid "These people join when they first sign in with the invited email. Invitations expire after 7 days; resend one to renew it for 7 more days."
 msgstr ""
 
@@ -19005,7 +19080,7 @@ msgstr "Questo elemento è stato spostato nel cestino o eliminato"
 msgid "This entry was moved to Trash or deleted. Your edits are still on this page."
 msgstr "Questo elemento è stato spostato nel cestino o eliminato. Le tue modifiche sono ancora su questa pagina."
 
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:89
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:107
 msgid "This entry was recorded without its version."
 msgstr ""
 
@@ -19315,7 +19390,7 @@ msgstr "Questo sito non può ricevere un'importazione"
 msgid "This site has no content yet, so it can receive an import. Choose a .emdash package file. It is checked in your browser and uploaded in parts; nothing on this site changes until you review and confirm the import."
 msgstr "Questo sito non contiene ancora contenuti, quindi può ricevere un'importazione. Seleziona un file di pacchetto .emdash. Verrà controllato nel browser e caricato in più parti; nulla su questo sito cambierà finché non avrai esaminato e confermato l'importazione."
 
-#: packages/admin/src/components/Dashboard.tsx:565
+#: packages/admin/src/components/Dashboard.tsx:666
 msgid "This site has no content yet, so you can import a .emdash package exported from another EmDash site."
 msgstr "Questo sito non contiene ancora contenuti, quindi puoi importare un pacchetto .emdash esportato da un altro sito EmDash."
 
@@ -19376,7 +19451,7 @@ msgstr "Questa versione non è visibile sul sito"
 msgid "This version is what's live now."
 msgstr ""
 
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:90
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:108
 msgid "This version was removed before published versions were kept."
 msgstr ""
 
@@ -19456,7 +19531,8 @@ msgstr "Titolo (suggerimento)"
 msgid "Title Separator"
 msgstr "Separatore del titolo"
 
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:416
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:519
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:523
 msgid "To"
 msgstr ""
 
@@ -19862,7 +19938,7 @@ msgid "Unique identifier (ULID)"
 msgstr "Identificatore univoco (ULID)"
 
 #: packages/admin/src/components/dashboard/OpsWidgets.tsx:497
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1609
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1611
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:77
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:94
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:127
@@ -20010,8 +20086,8 @@ msgid "Until {0}"
 msgstr "Fino a {0}"
 
 #: packages/admin/src/components/BlockListField.tsx:401
-#: packages/admin/src/components/Dashboard.tsx:998
-#: packages/admin/src/components/Dashboard.tsx:1052
+#: packages/admin/src/components/Dashboard.tsx:1099
+#: packages/admin/src/components/Dashboard.tsx:1153
 #: packages/admin/src/components/dashboard/OpsWidgets.tsx:205
 #: packages/admin/src/components/MediaUsedIn.tsx:320
 msgid "Untitled"
@@ -20202,7 +20278,7 @@ msgstr "Carica qui i file oppure sposta qui i media dai dettagli del media."
 msgid "Upload images, videos, and documents to keep reusable assets in one place."
 msgstr "Carica immagini, video e documenti per conservare risorse riutilizzabili in un unico posto."
 
-#: packages/admin/src/components/Dashboard.tsx:720
+#: packages/admin/src/components/Dashboard.tsx:821
 msgid "Upload Media"
 msgstr "Carica media"
 
@@ -20483,7 +20559,7 @@ msgstr "Usato per identificare questa sezione. Solo lettere minuscole, numeri e 
 #: packages/admin/src/components/DeviceAuthorizePage.tsx:331
 #: packages/admin/src/components/Header.tsx:90
 #: packages/admin/src/components/Header.tsx:157
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:384
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:490
 #: packages/admin/src/components/users/UserList.tsx:105
 msgid "User"
 msgstr "Utente"
@@ -20851,6 +20927,10 @@ msgstr "Ti diamo il benvenuto su EmDash!"
 msgid "What each side is called. These name the fields bound to this relationship."
 msgstr "Il nome di ciascun lato. Questi nomi identificano i campi associati a questa relazione."
 
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:218
+msgid "What happened"
+msgstr ""
+
 #: packages/admin/src/components/auth/PasskeyRegistration.tsx:642
 msgid "What happens next?"
 msgstr "Cosa succede dopo?"
@@ -20895,8 +20975,8 @@ msgstr "Il testo che hai digitato è ancora qui. Il salvataggio sostituisce la v
 msgid "What’s tracked"
 msgstr "Cosa viene monitorato"
 
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:203
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:253
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:230
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:346
 msgid "When"
 msgstr ""
 
@@ -20941,17 +21021,13 @@ msgstr "Quali tipi di contenuto possono usare questa tassonomia"
 msgid "While you edit, Show the site beside the editor previews your draft on the website."
 msgstr ""
 
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:182
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:255
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:237
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:348
 msgid "Who"
 msgstr ""
 
 #: packages/admin/src/components/settings/ReviewSettings.tsx:177
 msgid "Who can approve"
-msgstr ""
-
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:430
-msgid "Who changed what on every site, from each site's audit log. Sites without the Audit Log plugin have no entries."
 msgstr ""
 
 #: packages/admin/src/components/editorial/MarginComments.tsx:106
