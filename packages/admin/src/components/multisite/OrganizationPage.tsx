@@ -173,7 +173,7 @@ export function OrganizationPage({ orgId }: { orgId: string }) {
 				) : undefined
 			}
 		>
-			<div className="grid gap-8">
+			<div className="grid grid-cols-1 gap-8">
 				<SitesSection org={org} />
 				<MembersSection org={org} />
 				{org.canManageMembers && org.invites.length > 0 && <InvitesSection org={org} />}
@@ -222,7 +222,7 @@ function RenameDialog({
 					<form
 						id={formId}
 						noValidate
-						className="grid gap-4"
+						className="grid grid-cols-1 gap-4"
 						onSubmit={(event) => {
 							event.preventDefault();
 							if (name.trim()) mutation.mutate(name.trim());
@@ -270,8 +270,8 @@ function SitesSection({ org }: { org: OrganizationDetail }) {
 		>
 			{org.sites.length > 0 ? (
 				org.sites.map((site) => (
-					<SettingRow key={site.id}>
-						<div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+					<SettingRow key={site.id} className="@container">
+						<div className="flex flex-col gap-3 @md:flex-row @md:items-center @md:justify-between">
 							<div className="min-w-0">
 								<div className="flex items-center gap-2 text-sm font-medium">
 									<span className="truncate">{site.name}</span>
@@ -285,7 +285,7 @@ function SitesSection({ org }: { org: OrganizationDetail }) {
 									)}
 								</div>
 							</div>
-							<div className="flex shrink-0 items-center gap-1 self-end sm:self-center">
+							<div className="flex shrink-0 items-center gap-1 self-end @md:self-center">
 								{site.status === "active" && (
 									<>
 										<Button variant="secondary" size="sm" onClick={() => switchToSite(site.id)}>
@@ -403,7 +403,7 @@ function AddSiteDialog({
 					<form
 						id={formId}
 						noValidate
-						className="grid gap-4"
+						className="grid grid-cols-1 gap-4"
 						onSubmit={(event) => {
 							event.preventDefault();
 							if (ready && !mutation.isPending) mutation.mutate();
@@ -544,7 +544,7 @@ function EditSiteDialog({
 					<form
 						id={formId}
 						noValidate
-						className="grid gap-4"
+						className="grid grid-cols-1 gap-4"
 						onSubmit={(event) => {
 							event.preventDefault();
 							if (name.trim()) mutation.mutate();
@@ -684,8 +684,8 @@ function MembersSection({ org }: { org: OrganizationDetail }) {
 			{org.members.map((member) => {
 				const label = member.name || member.email || member.userId;
 				return (
-					<SettingRow key={member.userId}>
-						<div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+					<SettingRow key={member.userId} className="@container">
+						<div className="flex flex-col gap-3 @md:flex-row @md:items-center @md:justify-between">
 							<div className="min-w-0">
 								<div className="truncate text-sm font-medium">{label}</div>
 								{member.email && (
@@ -702,7 +702,7 @@ function MembersSection({ org }: { org: OrganizationDetail }) {
 									</div>
 								)}
 							</div>
-							<div className="flex shrink-0 items-center gap-1 self-end sm:self-center">
+							<div className="flex shrink-0 items-center gap-1 self-end @md:self-center">
 								{org.canManageMembers ? (
 									<>
 										<RoleSelect
@@ -891,7 +891,7 @@ If you have any trouble, reply to this email.`,
 				</LayerDialog.Description>
 				<LayerDialog.Body>
 					{results ? (
-						<div className="grid gap-4">
+						<div className="grid grid-cols-1 gap-4">
 							<InviteResultList results={results} copied={copied} onCopy={copy} />
 							{recipients.length > 0 && (
 								<div className="grid gap-3">
@@ -932,7 +932,7 @@ If you have any trouble, reply to this email.`,
 						<form
 							id={formId}
 							noValidate
-							className="grid gap-4"
+							className="grid grid-cols-1 gap-4"
 							onSubmit={(event) => {
 								event.preventDefault();
 								if (parsed.valid.length && !parsed.invalid.length && !mutation.isPending)
@@ -1302,8 +1302,8 @@ function InvitesSection({ org }: { org: OrganizationDetail }) {
 			description={t`These people join when they first sign in with the invited email. Invitations expire after 7 days; resend one to renew it for 7 more days.`}
 		>
 			{org.invites.map((invite) => (
-				<SettingRow key={invite.email}>
-					<div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+				<SettingRow key={invite.email} className="@container">
+					<div className="flex flex-col gap-3 @md:flex-row @md:items-center @md:justify-between">
 						<div className="min-w-0">
 							<div className="truncate text-sm font-medium">
 								<bdi dir="ltr">{invite.email}</bdi>
@@ -1317,7 +1317,7 @@ function InvitesSection({ org }: { org: OrganizationDetail }) {
 								) : null}
 							</div>
 						</div>
-						<div className="flex shrink-0 items-center gap-1 self-end sm:self-center">
+						<div className="flex shrink-0 items-center gap-1 self-end @md:self-center">
 							<Button
 								variant="secondary"
 								size="sm"

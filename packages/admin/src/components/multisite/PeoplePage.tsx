@@ -55,13 +55,13 @@ export function PeoplePage() {
 		<SettingsFrame title={title} description={description}>
 			<form
 				role="search"
-				className="flex items-end gap-2"
+				className="mb-6 flex items-end gap-2"
 				onSubmit={(event) => {
 					event.preventDefault();
 					setSubmitted(search.trim());
 				}}
 			>
-				<div className="flex-1">
+				<div className="min-w-0 flex-1">
 					<Input
 						label={t`Search people`}
 						placeholder={t`Name or email`}
@@ -94,8 +94,8 @@ export function PeoplePage() {
 						</SettingRow>
 					) : (
 						people.map((person) => (
-							<SettingRow key={person.userId}>
-								<div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+							<SettingRow key={person.userId} className="@container">
+								<div className="flex flex-col gap-3 @md:flex-row @md:items-start @md:justify-between">
 									<div className="grid min-w-0 gap-1">
 										<div className="flex flex-wrap items-center gap-2">
 											<span className="truncate text-sm font-medium">
@@ -111,23 +111,25 @@ export function PeoplePage() {
 												<bdi dir="ltr">{person.email}</bdi>
 											</div>
 										)}
-										<ul className="flex flex-wrap gap-2" aria-label={t`Organizations`}>
+										<ul className="grid min-w-0 gap-1.5" aria-label={t`Organizations`}>
 											{person.organizations.length === 0 ? (
 												<li className="text-sm text-kumo-subtle">{t`No organization`}</li>
 											) : (
 												person.organizations.map((org) => (
-													<li key={org.orgId}>
-														<Badge variant="neutral">
-															<Link
-																to="/organizations/$orgId"
-																params={{ orgId: org.orgId }}
-																className="hover:underline"
-															>
-																{t`${org.orgName}: ${getRoleLabel(org.role)}`}
-															</Link>
-														</Badge>
+													<li key={org.orgId} className="min-w-0 text-sm wrap-anywhere">
+														<Link
+															to="/organizations/$orgId"
+															params={{ orgId: org.orgId }}
+															className="me-2 hover:underline"
+														>
+															{org.orgName}
+														</Link>
+														<Badge variant="neutral">{getRoleLabel(org.role)}</Badge>
 														{org.siteRoles.map((siteRole) => (
-															<span key={siteRole.siteId} className="ms-1 text-xs text-kumo-subtle">
+															<span
+																key={siteRole.siteId}
+																className="block text-xs text-kumo-subtle"
+															>
 																{t`${siteRole.siteName}: ${getRoleLabel(siteRole.role)}`}
 															</span>
 														))}

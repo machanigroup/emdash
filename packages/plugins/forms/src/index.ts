@@ -68,6 +68,8 @@ export function formsPlugin(
 ): PluginDescriptor<FormsPluginOptions> {
 	return {
 		id: "emdash-forms",
+		displayName: "Forms",
+		description: "Build forms, collect submissions, and email the people each form names.",
 		version,
 		entrypoint: "@emdash-cms/plugin-forms",
 		adminEntry: "@emdash-cms/plugin-forms/admin",
@@ -93,6 +95,8 @@ export function formsPlugin(
 export function createPlugin(_options: FormsPluginOptions = {}): ResolvedPlugin {
 	return definePlugin({
 		id: "emdash-forms",
+		displayName: "Forms",
+		description: "Build forms, collect submissions, and email the people each form names.",
 		version,
 		capabilities: ["email:send", "media:write", "network:request"],
 		allowedHosts: ["*"],

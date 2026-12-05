@@ -6,7 +6,7 @@
 import { Banner, Button, Input, LinkButton, Loader, Select } from "@cloudflare/kumo";
 import type { MessageDescriptor } from "@lingui/core";
 import { msg } from "@lingui/core/macro";
-import { useLingui } from "@lingui/react/macro";
+import { Trans, useLingui } from "@lingui/react/macro";
 import { DownloadSimple } from "@phosphor-icons/react";
 import { useInfiniteQuery, useQuery } from "@tanstack/react-query";
 import * as React from "react";
@@ -20,7 +20,7 @@ import {
 } from "../../lib/api/multisite-ops.js";
 import type { RollbackTarget } from "../../lib/api/rollback.js";
 import { formatDate } from "../../lib/utils.js";
-import { DataTable } from "../DataTable.js";
+import { DataTable, RowMeta, tertiaryColumn } from "../DataTable.js";
 import { getMutationError } from "../DialogError.js";
 import { RevisionRollbackDialog } from "../revisions/RevisionRollbackDialog.js";
 
@@ -67,9 +67,12 @@ function rollbackRevision(entry: AuditEntry): string | null {
 function RollbackCell({
 	entry,
 	onRollBack,
+	place,
 }: {
 	entry: AuditEntry;
 	onRollBack: (entry: AuditEntry, revisionId: string) => void;
+	/** Tells apart the copy in the row's column from the one under its entry, which share a row. */
+	place: "column" | "meta";
 }) {
 	const { t } = useLingui();
 	if (entry.resourceType !== "content" || !ROLLBACK_ACTIONS.has(entry.action)) return null;
@@ -85,10 +88,15 @@ function RollbackCell({
 	if (!available || !revisionId) {
 		return (
 			<span className="flex flex-col items-start gap-0.5">
-				<Button variant="secondary" size="sm" disabled aria-describedby={`${entry.key}-reason`}>
+				<Button
+					variant="secondary"
+					size="sm"
+					disabled
+					aria-describedby={`${entry.key}-${place}-reason`}
+				>
 					{label}
 				</Button>
-				<span id={`${entry.key}-reason`} className="text-xs text-kumo-subtle">
+				<span id={`${entry.key}-${place}-reason`} className="text-xs text-kumo-subtle">
 					{reason}
 				</span>
 			</span>
@@ -112,85 +120,108 @@ export function AuditHistoryTable({
 	onRollBack?: (entry: AuditEntry, revisionId: string) => void;
 }) {
 	const { t, i18n } = useLingui();
+	const actionLabel = (entry: AuditEntry) => {
+		const label = ACTION_LABELS[entry.action];
+		if (entry.action === "restore_version" && entry.restoredFrom) {
+			return t`Restored version from ${formatDate(entry.restoredFrom, i18n.locale, {
+				dateStyle: "medium",
+				timeStyle: "short",
+			})}`;
+		}
+		if (entry.action === "rollback" && entry.restoredFrom) {
+			return t`Rolled back to the version from ${formatDate(entry.restoredFrom, i18n.locale, {
+				dateStyle: "medium",
+				timeStyle: "short",
+			})}`;
+		}
+		return label ? t(label) : entry.action;
+	};
+	const who = (entry: AuditEntry) =>
+		entry.userId && onSelectUser ? (
+			<button
+				type="button"
+				className="text-start hover:text-kumo-link hover:underline"
+				onClick={() => onSelectUser(entry.userId!)}
+			>
+				{entry.userName ?? entry.userId}
+			</button>
+		) : entry.userId ? (
+			(entry.userName ?? entry.userId)
+		) : (
+			<span className="text-kumo-subtle">{t`System`}</span>
+		);
+	const when = (entry: AuditEntry) => (
+		<time dateTime={entry.timestamp}>
+			<bdi>
+				{formatDate(entry.timestamp, i18n.locale, {
+					dateStyle: "medium",
+					timeStyle: "short",
+				})}
+			</bdi>
+		</time>
+	);
 	return (
 		<DataTable>
 			<thead>
 				<tr>
-					<th scope="col">{t`When`}</th>
-					<th scope="col">{t`Site`}</th>
-					<th scope="col">{t`Who`}</th>
-					<th scope="col">{t`Action`}</th>
-					<th scope="col">{t`Collection`}</th>
+					<th scope="col" {...tertiaryColumn}>
+						{t`When`}
+					</th>
+					<th scope="col" {...tertiaryColumn}>
+						{t`Who`}
+					</th>
+					<th scope="col" {...tertiaryColumn}>
+						{t`Action`}
+					</th>
 					<th scope="col">{t`Entry`}</th>
 					{onRollBack ? (
-						<th scope="col">
+						<th scope="col" {...tertiaryColumn}>
 							<span className="sr-only">{t`Roll back`}</span>
 						</th>
 					) : null}
 				</tr>
 			</thead>
 			<tbody>
-				{items.map((entry) => {
-					const label = ACTION_LABELS[entry.action];
-					return (
-						<tr key={entry.key}>
-							<td className="text-sm whitespace-nowrap tabular-nums">
-								<time dateTime={entry.timestamp}>
-									<bdi>
-										{formatDate(entry.timestamp, i18n.locale, {
-											dateStyle: "medium",
-											timeStyle: "short",
-										})}
-									</bdi>
-								</time>
-							</td>
-							<td className="text-sm">
-								<span className="block leading-5">{entry.siteName}</span>
-								<span className="block text-xs leading-5 text-kumo-subtle">{entry.orgName}</span>
-							</td>
-							<td className="text-sm">
-								{entry.userId && onSelectUser ? (
-									<button
-										type="button"
-										className="text-start hover:text-kumo-link hover:underline"
-										onClick={() => onSelectUser(entry.userId!)}
-									>
-										{entry.userName ?? entry.userId}
-									</button>
-								) : entry.userId ? (
-									(entry.userName ?? entry.userId)
+				{items.map((entry) => (
+					<tr key={entry.key}>
+						<td className="text-sm whitespace-nowrap tabular-nums" {...tertiaryColumn}>
+							{when(entry)}
+						</td>
+						<td className="text-sm" {...tertiaryColumn}>
+							{who(entry)}
+						</td>
+						<td className="text-sm" {...tertiaryColumn}>
+							{actionLabel(entry)}
+						</td>
+						<td className="min-w-40 text-sm">
+							<span className="block leading-5 wrap-anywhere">
+								{entry.title ?? entry.resourceId}
+							</span>
+							<span className="block text-xs leading-5 text-kumo-subtle wrap-anywhere">
+								{entry.collection ? (
+									<Trans>
+										{entry.siteName} · {entry.orgName} · <bdi dir="ltr">{entry.collection}</bdi>
+									</Trans>
 								) : (
-									<span className="text-kumo-subtle">{t`System`}</span>
+									t`${entry.siteName} · ${entry.orgName}`
 								)}
+							</span>
+							<RowMeta priority="tertiary">
+								<span className="tabular-nums">{when(entry)}</span>
+								<span>{who(entry)}</span>
+								<span>{actionLabel(entry)}</span>
+								{onRollBack ? (
+									<RollbackCell entry={entry} onRollBack={onRollBack} place="meta" />
+								) : null}
+							</RowMeta>
+						</td>
+						{onRollBack ? (
+							<td className="text-sm" {...tertiaryColumn}>
+								<RollbackCell entry={entry} onRollBack={onRollBack} place="column" />
 							</td>
-							<td className="text-sm">
-								{entry.action === "restore_version" && entry.restoredFrom
-									? t`Restored version from ${formatDate(entry.restoredFrom, i18n.locale, {
-											dateStyle: "medium",
-											timeStyle: "short",
-										})}`
-									: entry.action === "rollback" && entry.restoredFrom
-										? t`Rolled back to the version from ${formatDate(
-												entry.restoredFrom,
-												i18n.locale,
-												{ dateStyle: "medium", timeStyle: "short" },
-											)}`
-										: label
-											? t(label)
-											: entry.action}
-							</td>
-							<td className="text-sm">
-								{entry.collection ? <bdi dir="ltr">{entry.collection}</bdi> : "—"}
-							</td>
-							<td className="text-sm wrap-anywhere">{entry.title ?? entry.resourceId}</td>
-							{onRollBack ? (
-								<td className="text-sm">
-									<RollbackCell entry={entry} onRollBack={onRollBack} />
-								</td>
-							) : null}
-						</tr>
-					);
-				})}
+						) : null}
+					</tr>
+				))}
 			</tbody>
 		</DataTable>
 	);
@@ -275,77 +306,83 @@ export function AuditHistoryPage() {
 				</LinkButton>
 			</div>
 
-			<div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-				<Select
-					label={t`Organization`}
-					value={orgId}
-					items={orgItems}
-					onValueChange={(value) => {
-						setOrgId(value === null ? ANY : String(value));
-						setSiteId(ANY);
-					}}
-				>
-					{Object.entries(orgItems).map(([value, label]) => (
-						<Select.Option key={value} value={value}>
-							{label}
-						</Select.Option>
-					))}
-				</Select>
-				<Select
-					label={t`Site`}
-					value={siteId}
-					items={siteItems}
-					onValueChange={(value) => setSiteId(value === null ? ANY : String(value))}
-				>
-					{Object.entries(siteItems).map(([value, label]) => (
-						<Select.Option key={value} value={value}>
-							{label}
-						</Select.Option>
-					))}
-				</Select>
-				<Select
-					label={t`User`}
-					value={userId}
-					items={userItems}
-					onValueChange={(value) => setUserId(value === null ? ANY : String(value))}
-				>
-					{Object.entries(userItems).map(([value, label]) => (
-						<Select.Option key={value} value={value}>
-							{label}
-						</Select.Option>
-					))}
-				</Select>
-				<Select
-					label={t`Action`}
-					value={action}
-					items={actionItems}
-					onValueChange={(value) => setAction(value === null ? ANY : String(value))}
-				>
-					{Object.entries(actionItems).map(([value, label]) => (
-						<Select.Option key={value} value={value}>
-							{label}
-						</Select.Option>
-					))}
-				</Select>
-				<Input
-					dir="ltr"
-					label={t`Collection`}
-					placeholder={t`For example, posts`}
-					value={collection}
-					onChange={(event) => setCollection(event.target.value)}
-				/>
-				<Input
-					type="date"
-					label={t`From`}
-					value={from}
-					onChange={(event) => setFrom(event.target.value)}
-				/>
-				<Input
-					type="date"
-					label={t`To`}
-					value={to}
-					onChange={(event) => setTo(event.target.value)}
-				/>
+			<div className="@container">
+				<div className="grid grid-cols-1 gap-3 @lg:grid-cols-2 @3xl:grid-cols-4">
+					<Select
+						className="w-full min-w-0"
+						label={t`Organization`}
+						value={orgId}
+						items={orgItems}
+						onValueChange={(value) => {
+							setOrgId(value === null ? ANY : String(value));
+							setSiteId(ANY);
+						}}
+					>
+						{Object.entries(orgItems).map(([value, label]) => (
+							<Select.Option key={value} value={value}>
+								{label}
+							</Select.Option>
+						))}
+					</Select>
+					<Select
+						className="w-full min-w-0"
+						label={t`Site`}
+						value={siteId}
+						items={siteItems}
+						onValueChange={(value) => setSiteId(value === null ? ANY : String(value))}
+					>
+						{Object.entries(siteItems).map(([value, label]) => (
+							<Select.Option key={value} value={value}>
+								{label}
+							</Select.Option>
+						))}
+					</Select>
+					<Select
+						className="w-full min-w-0"
+						label={t`User`}
+						value={userId}
+						items={userItems}
+						onValueChange={(value) => setUserId(value === null ? ANY : String(value))}
+					>
+						{Object.entries(userItems).map(([value, label]) => (
+							<Select.Option key={value} value={value}>
+								{label}
+							</Select.Option>
+						))}
+					</Select>
+					<Select
+						className="w-full min-w-0"
+						label={t`Action`}
+						value={action}
+						items={actionItems}
+						onValueChange={(value) => setAction(value === null ? ANY : String(value))}
+					>
+						{Object.entries(actionItems).map(([value, label]) => (
+							<Select.Option key={value} value={value}>
+								{label}
+							</Select.Option>
+						))}
+					</Select>
+					<Input
+						dir="ltr"
+						label={t`Collection`}
+						placeholder={t`For example, posts`}
+						value={collection}
+						onChange={(event) => setCollection(event.target.value)}
+					/>
+					<Input
+						type="date"
+						label={t`From`}
+						value={from}
+						onChange={(event) => setFrom(event.target.value)}
+					/>
+					<Input
+						type="date"
+						label={t`To`}
+						value={to}
+						onChange={(event) => setTo(event.target.value)}
+					/>
+				</div>
 			</div>
 
 			{historyQuery.isLoading ? (
