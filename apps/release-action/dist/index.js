@@ -10300,6 +10300,199 @@ function isJsonPostRouteContract(route) {
 	return route.response !== "raw" && (route.methods === void 0 || route.methods.includes("POST")) && (route.request === void 0 || route.request.body === "json");
 }
 /**
+* Validation for `admin.portableTextBlocks` in a plugin bundle's manifest.
+*
+* A bundle reaches a site without a CMS release, so its block declarations
+* are data only: a namespaced type, labels, and Block Kit form fields. Every
+* object is strict, so a declaration carrying anything else (a component, a
+* module specifier, an options route) is rejected rather than dropped.
+*/
+/** A company's slug, as a plugin declares it in `admin.company`, for example `tresa`. */
+const PLUGIN_COMPANY_PATTERN = /^[a-z][a-z0-9-]{0,31}$/;
+const pluginCompanySchema = string().regex(PLUGIN_COMPANY_PATTERN, "A company is a lowercase slug, for example \"tresa\"");
+/** `<company>.<block>`, for example `tresa.vehicle_spec`. */
+const PORTABLE_TEXT_BLOCK_TYPE_PATTERN = /^[a-z][a-z0-9-]{0,31}\.[a-z][a-z0-9_]{0,63}$/;
+const MAX_BLOCKS = 32;
+const MAX_FIELDS = 32;
+const MAX_OPTIONS = 100;
+const actionIdSchema = string().regex(/^[a-zA-Z][a-zA-Z0-9_]{0,63}$/, "Field ids must be letters, digits and underscores");
+const labelSchema = string().trim().min(1).max(120);
+const textSchema = string().max(500);
+const optionsSchema = array(object({
+	label: labelSchema,
+	value: string().max(200)
+}).strict()).min(1).max(MAX_OPTIONS);
+const textInput = object({
+	type: literal("text_input"),
+	action_id: actionIdSchema,
+	label: labelSchema,
+	placeholder: textSchema.optional(),
+	initial_value: string().max(1e4).optional(),
+	multiline: boolean().optional()
+}).strict();
+const numberInput = object({
+	type: literal("number_input"),
+	action_id: actionIdSchema,
+	label: labelSchema,
+	initial_value: number().optional(),
+	min: number().optional(),
+	max: number().optional()
+}).strict();
+const select = object({
+	type: literal("select"),
+	action_id: actionIdSchema,
+	label: labelSchema,
+	options: optionsSchema,
+	initial_value: string().optional()
+}).strict();
+const toggle = object({
+	type: literal("toggle"),
+	action_id: actionIdSchema,
+	label: labelSchema,
+	description: textSchema.optional(),
+	initial_value: boolean().optional()
+}).strict();
+const checkbox = object({
+	type: literal("checkbox"),
+	action_id: actionIdSchema,
+	label: labelSchema,
+	options: optionsSchema,
+	initial_value: array(string()).optional()
+}).strict();
+const dateInput = object({
+	type: literal("date_input"),
+	action_id: actionIdSchema,
+	label: labelSchema,
+	initial_value: string().optional(),
+	placeholder: textSchema.optional()
+}).strict();
+const combobox = object({
+	type: literal("combobox"),
+	action_id: actionIdSchema,
+	label: labelSchema,
+	options: optionsSchema,
+	initial_value: string().optional(),
+	placeholder: textSchema.optional()
+}).strict();
+const radio = object({
+	type: literal("radio"),
+	action_id: actionIdSchema,
+	label: labelSchema,
+	options: optionsSchema,
+	initial_value: string().optional()
+}).strict();
+const mediaPicker = object({
+	type: literal("media_picker"),
+	action_id: actionIdSchema,
+	label: labelSchema,
+	mime_type_filter: string().regex(/^[a-z]+\/[a-z0-9.+-]*$/).optional(),
+	initial_value: string().optional(),
+	placeholder: textSchema.optional()
+}).strict();
+const repeaterSubField = discriminatedUnion("type", [
+	textInput,
+	numberInput,
+	select,
+	toggle,
+	mediaPicker
+]);
+const repeater = object({
+	type: literal("repeater"),
+	action_id: actionIdSchema,
+	label: labelSchema,
+	item_label: labelSchema.optional(),
+	fields: array(repeaterSubField).min(1).max(MAX_FIELDS),
+	min_items: number().int().min(0).optional(),
+	max_items: number().int().min(1).optional(),
+	initial_value: array(record(string(), unknown())).optional()
+}).strict();
+/** The Block Kit form fields a block may declare. Buttons and secrets aren't block content. */
+const portableTextBlockFieldSchema = discriminatedUnion("type", [
+	textInput,
+	numberInput,
+	select,
+	toggle,
+	checkbox,
+	dateInput,
+	combobox,
+	radio,
+	mediaPicker,
+	repeater
+]);
+function uniqueIds(fields, ctx, path) {
+	const seen = /* @__PURE__ */ new Set();
+	for (const [index, field] of fields.entries()) {
+		if (seen.has(field.action_id)) ctx.addIssue({
+			code: "custom",
+			message: `Duplicate field id "${field.action_id}"`,
+			path: [
+				...path,
+				index,
+				"action_id"
+			]
+		});
+		seen.add(field.action_id);
+		if (field.fields) uniqueIds(field.fields, ctx, [
+			...path,
+			index,
+			"fields"
+		]);
+	}
+}
+const portableTextBlockSchema = object({
+	type: string().regex(PORTABLE_TEXT_BLOCK_TYPE_PATTERN, "Block types must be namespaced as \"<company>.<block>\", for example \"tresa.vehicle_spec\""),
+	label: labelSchema,
+	icon: string().regex(/^[a-z][a-z0-9-]{0,39}$/).optional(),
+	description: textSchema.optional(),
+	placeholder: textSchema.optional(),
+	category: string().trim().min(1).max(40).optional(),
+	fields: array(portableTextBlockFieldSchema).max(MAX_FIELDS).optional()
+}).strict().superRefine((block, ctx) => {
+	if (block.fields) uniqueIds(block.fields, ctx, ["fields"]);
+});
+const portableTextBlocksSchema = array(portableTextBlockSchema).max(MAX_BLOCKS).superRefine((blocks, ctx) => {
+	const seen = /* @__PURE__ */ new Set();
+	for (const [index, block] of blocks.entries()) {
+		if (seen.has(block.type)) ctx.addIssue({
+			code: "custom",
+			message: `Duplicate block type "${block.type}"`,
+			path: [index, "type"]
+		});
+		seen.add(block.type);
+	}
+});
+/** An admin config's blocks and company, checked together. */
+const portableTextBlocksAdminSchema = object({
+	company: pluginCompanySchema.optional(),
+	portableTextBlocks: portableTextBlocksSchema.optional()
+}).superRefine((admin, ctx) => checkPortableTextBlockCompany(admin, ctx));
+/**
+* Checks an admin config's blocks against the company it declares: a plugin
+* with blocks must name its company, and every block type must start with it.
+*/
+function checkPortableTextBlockCompany(admin, ctx, path = []) {
+	const blocks = admin.portableTextBlocks ?? [];
+	if (blocks.length === 0) return;
+	if (!admin.company) {
+		ctx.addIssue({
+			code: "custom",
+			message: "A plugin with portableTextBlocks must declare its company in \"company\"",
+			path: [...path, "company"]
+		});
+		return;
+	}
+	for (const [index, block] of blocks.entries()) if (!block.type.startsWith(`${admin.company}.`)) ctx.addIssue({
+		code: "custom",
+		message: `Block type "${block.type}" must start with the plugin's company, "${admin.company}."`,
+		path: [
+			...path,
+			"portableTextBlocks",
+			index,
+			"type"
+		]
+	});
+}
+/**
 * Zod schema for PluginManifest validation
 *
 * Used to validate manifest.json from plugin bundles at every parse site:
@@ -10581,6 +10774,8 @@ const pluginAdminConfigSchema = object({
 	widgets: array(dashboardWidgetSchema).optional(),
 	editorPanels: array(editorPanelSchema).max(32).optional(),
 	editorActions: array(editorActionSchema).max(32).optional(),
+	portableTextBlocks: portableTextBlocksSchema.optional(),
+	company: pluginCompanySchema.optional(),
 	fieldWidgets: array(object({
 		name: string().min(1),
 		label: string().min(1),
@@ -10594,6 +10789,7 @@ const pluginAdminConfigSchema = object({
 }).superRefine((admin, ctx) => {
 	uniqueExtensionIds(admin.editorPanels, ctx, "editorPanels");
 	uniqueExtensionIds(admin.editorActions, ctx, "editorActions");
+	checkPortableTextBlockCompany(admin, ctx);
 });
 /**
 * An operation's constraint object. Open vocabulary: keys the runtime
