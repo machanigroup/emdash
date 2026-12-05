@@ -129,7 +129,7 @@ test.describe("Authentication", () => {
 			await admin.waitForShell();
 
 			// Click the user menu trigger (shows "Dev Admin" text)
-			await admin.page.getByText("Dev Admin").click();
+			await admin.page.getByRole("button", { name: "Dev Admin" }).click();
 
 			// Should show menu options
 			await expect(admin.page.locator("text=Log out")).toBeVisible();
@@ -143,7 +143,7 @@ test.describe("Authentication", () => {
 			await admin.waitForShell();
 
 			// Open user menu
-			await admin.page.getByText("Dev Admin").click();
+			await admin.page.getByRole("button", { name: "Dev Admin" }).click();
 
 			// Click security settings (if present in menu)
 			const securityLink = admin.page.getByRole("menuitem", { name: SECURITY_MENUITEM_REGEX });

@@ -27,9 +27,9 @@ import type { ApiResult } from "../types.js";
 import { getBackupSettings, listBackupArchives } from "./backup.js";
 import type { MultiSiteActor, MultiSiteHandlerContext } from "./multisite.js";
 
-const AUDIT_PLUGIN_ID = "audit-log";
-const AUDIT_COLLECTION = "entries";
-const AUDIT_INDEXES = ["timestamp", "action", "resourceType", "collection"];
+export const AUDIT_PLUGIN_ID = "audit-log";
+export const AUDIT_COLLECTION = "entries";
+export const AUDIT_INDEXES = ["timestamp", "action", "resourceType", "collection"];
 const WEBHOOK_PLUGIN_ID = "webhook-notifier";
 const WEBHOOK_COLLECTION = "deliveries";
 const WEBHOOK_INDEXES = ["timestamp", "webhookUrl", "status"];
@@ -141,7 +141,7 @@ export interface SiteHealthDeps {
 	now?: Date;
 }
 
-async function lastPublish(db: Kysely<Database>): Promise<SiteHealth["lastPublish"]> {
+export async function lastPublish(db: Kysely<Database>): Promise<SiteHealth["lastPublish"]> {
 	const collections = await db.selectFrom("_emdash_collections").select("slug").execute();
 	const latest = await Promise.all(
 		collections.map(async ({ slug }) => {
@@ -163,7 +163,7 @@ async function lastPublish(db: Kysely<Database>): Promise<SiteHealth["lastPublis
 	return newest;
 }
 
-async function lastWebhook(db: Kysely<Database>): Promise<SiteHealth["lastWebhook"]> {
+export async function lastWebhook(db: Kysely<Database>): Promise<SiteHealth["lastWebhook"]> {
 	const deliveries = new PluginStorageRepository(
 		db,
 		WEBHOOK_PLUGIN_ID,
@@ -181,7 +181,7 @@ async function lastWebhook(db: Kysely<Database>): Promise<SiteHealth["lastWebhoo
 	};
 }
 
-async function scheduledHealth(
+export async function scheduledHealth(
 	db: Kysely<Database>,
 	now: Date,
 ): Promise<NonNullable<SiteHealth["scheduled"]>> {

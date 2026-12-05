@@ -133,6 +133,11 @@ export function injectCoreRoutes(
 	});
 
 	injectRoute({
+		pattern: "/_emdash/api/dashboard/overview",
+		entrypoint: resolveRoute("api/dashboard/overview.ts"),
+	});
+
+	injectRoute({
 		pattern: "/_emdash/api/calendar",
 		entrypoint: resolveRoute("api/calendar.ts"),
 	});

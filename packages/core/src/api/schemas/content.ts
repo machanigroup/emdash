@@ -222,6 +222,11 @@ export const calendarQuery = cursorPaginationQuery
 		path: ["to"],
 	});
 
+/** The dashboard overview: `since` is where new form submissions start counting. */
+export const dashboardOverviewQuery = z
+	.object({ since: calendarBound.optional() })
+	.meta({ id: "DashboardOverviewQuery" });
+
 /** ISO 8601 datetime for `publishedAt` / `createdAt`. Routes gate writes behind `content:publish_any`. */
 const contentDateOverride = contentDateTime.nullish();
 

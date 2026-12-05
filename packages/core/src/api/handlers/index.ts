@@ -39,6 +39,16 @@ export {
 	type DashboardStats,
 	type RecentItem,
 } from "./dashboard.js";
+export {
+	handleDashboardOverview,
+	type DashboardActivity,
+	type DashboardActivityItem,
+	type DashboardLeads,
+	type DashboardOverview,
+	type DashboardPublishing,
+	type DashboardSiteHealth,
+	type OverviewEntry,
+} from "./dashboard-overview.js";
 
 // Core update check
 export { handleCoreUpdateStatus, type CoreUpdateStatus } from "./update-check.js";

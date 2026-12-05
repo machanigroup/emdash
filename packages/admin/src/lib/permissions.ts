@@ -9,6 +9,7 @@
 export const PERMISSION_MIN_ROLE = {
 	"content:create": 20,
 	"content:read_drafts": 20,
+	"content:edit_any": 40,
 	"media:upload": 20,
 	"comments:moderate": 40,
 	"menus:manage": 40,
@@ -16,6 +17,7 @@ export const PERMISSION_MIN_ROLE = {
 	"sections:manage": 40,
 	"bylines:manage": 40,
 	"taxonomies:manage": 40,
+	"plugins:read": 40,
 	"redirects:manage": 50,
 	"users:manage": 50,
 	"settings:manage": 50,
