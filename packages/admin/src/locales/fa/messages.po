@@ -849,6 +849,10 @@ msgstr "{count, plural, one {# مورد} other {# مورد}}"
 msgid "{count, plural, one {Added # file to the library} other {Added # files to the library}}"
 msgstr ""
 
+#: packages/admin/src/components/notifications/NotificationsBell.tsx:172
+msgid "{count, plural, one {Notifications, # unread} other {Notifications, # unread}}"
+msgstr ""
+
 #. js-lingui-explicit-id
 #: packages/admin/src/locales/server.ts:149
 msgid "visualEditing.showMoreReplies"
@@ -1386,6 +1390,18 @@ msgstr ""
 
 #: packages/admin/src/components/revisions/RevisionList.tsx:238
 msgid "{when}, Published, {author}"
+msgstr ""
+
+#: packages/admin/src/components/notifications/NotificationsBell.tsx:39
+msgid "{who} mentioned you on {what}"
+msgstr ""
+
+#: packages/admin/src/components/notifications/NotificationsBell.tsx:52
+msgid "{who} on {what}"
+msgstr ""
+
+#: packages/admin/src/components/notifications/NotificationsBell.tsx:46
+msgid "{who} replied on {what}"
 msgstr ""
 
 #: packages/admin/src/components/settings/transfer/labels.ts:275
@@ -4296,13 +4312,13 @@ msgstr ""
 msgid "Comment Detail"
 msgstr "جزئیات دیدگاه"
 
-#: packages/admin/src/components/editorial/useEditorialComments.ts:294
+#: packages/admin/src/components/editorial/useEditorialComments.ts:309
 msgid "Comment not deleted"
 msgstr ""
 
-#: packages/admin/src/components/editorial/useEditorialComments.ts:247
-#: packages/admin/src/components/editorial/useEditorialComments.ts:255
-#: packages/admin/src/components/editorial/useEditorialComments.ts:283
+#: packages/admin/src/components/editorial/useEditorialComments.ts:262
+#: packages/admin/src/components/editorial/useEditorialComments.ts:270
+#: packages/admin/src/components/editorial/useEditorialComments.ts:298
 msgid "Comment not saved"
 msgstr ""
 
@@ -4321,7 +4337,7 @@ msgstr ""
 msgid "visualEditing.commentOnSelection"
 msgstr ""
 
-#: packages/admin/src/components/editorial/useEditorialComments.ts:570
+#: packages/admin/src/components/editorial/useEditorialComments.ts:585
 msgid "Comment on the whole field instead."
 msgstr ""
 
@@ -8119,6 +8135,11 @@ msgstr ""
 msgid "visualEditing.mediaLoadFailed"
 msgstr ""
 
+#: packages/admin/src/lib/api/notifications.ts:47
+#: packages/admin/src/lib/api/notifications.ts:54
+msgid "Failed to load notifications"
+msgstr ""
+
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:157
 #: packages/admin/src/lib/api/multisite.ts:171
 msgid "Failed to load organization"
@@ -8232,6 +8253,10 @@ msgstr ""
 
 #: packages/admin/src/lib/api/entry-lock.ts:53
 msgid "Failed to lock the entry"
+msgstr ""
+
+#: packages/admin/src/lib/api/notifications.ts:67
+msgid "Failed to mark notifications as read"
 msgstr ""
 
 #: packages/admin/src/lib/api/publish-webhook.ts:49
@@ -9272,8 +9297,8 @@ msgstr ""
 msgid "Hidden from search engines"
 msgstr ""
 
-#: packages/admin/src/components/Header.tsx:111
-#: packages/admin/src/components/Header.tsx:115
+#: packages/admin/src/components/Header.tsx:113
+#: packages/admin/src/components/Header.tsx:117
 msgid "Hidden from search engines until you go live"
 msgstr ""
 
@@ -10065,7 +10090,7 @@ msgstr ""
 msgid "Isolated frame"
 msgstr ""
 
-#: packages/admin/src/components/editorial/useEditorialComments.ts:564
+#: packages/admin/src/components/editorial/useEditorialComments.ts:579
 msgid "It can once someone who may edit the entry saves it."
 msgstr ""
 
@@ -10815,6 +10840,7 @@ msgid "visualEditing.loading"
 msgstr ""
 
 #: packages/admin/src/components/BylineFilter.tsx:147
+#: packages/admin/src/components/notifications/NotificationsBell.tsx:211
 #: packages/admin/src/components/settings/transfer/ApprovalsSection.tsx:134
 msgid "Loading…"
 msgstr ""
@@ -10862,7 +10888,7 @@ msgstr ""
 msgid "Log in"
 msgstr ""
 
-#: packages/admin/src/components/Header.tsx:181
+#: packages/admin/src/components/Header.tsx:185
 msgid "Log out"
 msgstr "خروج"
 
@@ -10992,6 +11018,10 @@ msgstr ""
 #. placeholder {0}: item.path
 #: packages/admin/src/components/Redirects.tsx:409
 msgid "Mark {0} as Gone (410)"
+msgstr ""
+
+#: packages/admin/src/components/notifications/NotificationsBell.tsx:206
+msgid "Mark all as read"
 msgstr ""
 
 #: packages/admin/src/components/Redirects.tsx:344
@@ -11186,6 +11216,10 @@ msgstr "سرتیتر متوسط بخش"
 
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:675
 msgid "Members"
+msgstr ""
+
+#: packages/admin/src/components/notifications/NotificationsBell.tsx:224
+msgid "Mentions and replies to your comment threads appear here."
 msgstr ""
 
 #: packages/admin/src/components/Widgets.tsx:119
@@ -12493,6 +12527,15 @@ msgstr ""
 
 #: packages/admin/src/components/EntryLockNotice.tsx:197
 msgid "Nothing you change here will be saved."
+msgstr ""
+
+#: packages/admin/src/components/notifications/NotificationsBell.tsx:173
+#: packages/admin/src/components/notifications/NotificationsBell.tsx:198
+msgid "Notifications"
+msgstr ""
+
+#: packages/admin/src/components/notifications/NotificationsBell.tsx:214
+msgid "Notifications couldn't be loaded."
 msgstr ""
 
 #: packages/admin/src/components/calendar/CalendarAgenda.tsx:104
@@ -15655,7 +15698,7 @@ msgid "Security error. Make sure you're on a secure connection."
 msgstr "خطای امنیتی. مطمئن شوید که روی یک اتصال امن هستید."
 
 #: packages/admin/src/components/AdminCommandPalette.tsx:264
-#: packages/admin/src/components/Header.tsx:165
+#: packages/admin/src/components/Header.tsx:169
 #: packages/admin/src/components/Settings.tsx:110
 #: packages/admin/src/components/settings/SecuritySettings.tsx:94
 #: packages/admin/src/components/settings/SecuritySettings.tsx:116
@@ -15823,8 +15866,8 @@ msgstr ""
 msgid "visualEditing.selectionOneParagraph"
 msgstr ""
 
-#: packages/admin/src/components/editorial/useEditorialComments.ts:566
-#: packages/admin/src/components/editorial/useEditorialComments.ts:567
+#: packages/admin/src/components/editorial/useEditorialComments.ts:581
+#: packages/admin/src/components/editorial/useEditorialComments.ts:582
 msgid "Select text within one paragraph to comment on it"
 msgstr ""
 
@@ -16081,7 +16124,7 @@ msgstr "در حال راه‌اندازی..."
 #: packages/admin/src/components/AdminCommandPalette.tsx:248
 #: packages/admin/src/components/ContentEditor.tsx:3492
 #: packages/admin/src/components/ContentTypeEditor.tsx:485
-#: packages/admin/src/components/Header.tsx:173
+#: packages/admin/src/components/Header.tsx:177
 #: packages/admin/src/components/PluginManager.tsx:560
 #: packages/admin/src/components/Settings.tsx:55
 #: packages/admin/src/components/Sidebar.tsx:671
@@ -16165,6 +16208,10 @@ msgstr ""
 
 #: packages/admin/src/components/Widgets.tsx:155
 msgid "Show hierarchy"
+msgstr ""
+
+#: packages/admin/src/components/notifications/NotificationsBell.tsx:244
+msgid "Show more"
 msgstr ""
 
 #: packages/admin/src/components/revisions/RevisionList.tsx:191
@@ -16674,6 +16721,7 @@ msgstr ""
 msgid "Some references point to content that is not in the package"
 msgstr ""
 
+#: packages/admin/src/components/notifications/NotificationsBell.tsx:26
 #: packages/admin/src/components/review/ReviewQueue.tsx:66
 #: packages/admin/src/router.tsx:1312
 msgid "Someone"
@@ -16765,7 +16813,7 @@ msgstr ""
 msgid "Stable identifier for your site, such as primary or footer."
 msgstr ""
 
-#: packages/admin/src/components/Header.tsx:93
+#: packages/admin/src/components/Header.tsx:95
 #: packages/admin/src/components/settings/GeneralSettings.tsx:117
 msgid "Staging"
 msgstr ""
@@ -17179,7 +17227,7 @@ msgstr ""
 msgid "Text formatting"
 msgstr ""
 
-#: packages/admin/src/components/editorial/useEditorialComments.ts:569
+#: packages/admin/src/components/editorial/useEditorialComments.ts:584
 msgid "Text here can’t take a comment"
 msgstr ""
 
@@ -17193,7 +17241,7 @@ msgstr ""
 msgid "visualEditing.selectionTooLong"
 msgstr ""
 
-#: packages/admin/src/components/editorial/useEditorialComments.ts:561
+#: packages/admin/src/components/editorial/useEditorialComments.ts:576
 msgid "That selection is too long to comment on"
 msgstr ""
 
@@ -17819,7 +17867,7 @@ msgstr ""
 msgid "This backup can't be restored into this site"
 msgstr ""
 
-#: packages/admin/src/components/editorial/useEditorialComments.ts:563
+#: packages/admin/src/components/editorial/useEditorialComments.ts:578
 msgid "This block can’t take a comment yet"
 msgstr ""
 
@@ -18373,7 +18421,7 @@ msgstr "این به نسخه منتشرشده بازمی‌گردد. تغییر�
 msgid "Thoughts, tutorials, and more"
 msgstr "اندیشه‌ها، آموزش‌ها و بیشتر"
 
-#: packages/admin/src/components/editorial/useEditorialComments.ts:266
+#: packages/admin/src/components/editorial/useEditorialComments.ts:281
 msgid "Thread not updated"
 msgstr ""
 
@@ -18606,6 +18654,7 @@ msgstr "جستجو یا فیلترهای خود را تنظیم کنید."
 #: packages/admin/src/components/editorial/MarginComments.tsx:529
 #: packages/admin/src/components/MediaUsedIn.tsx:247
 #: packages/admin/src/components/MediaUsedIn.tsx:277
+#: packages/admin/src/components/notifications/NotificationsBell.tsx:216
 #: packages/admin/src/components/RevisionHistory.tsx:86
 #: packages/admin/src/components/settings/MediaUsageSettings.tsx:352
 #: packages/admin/src/components/settings/MediaUsageSettings.tsx:386
@@ -18893,6 +18942,10 @@ msgstr ""
 
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:52
 msgid "Unreachable"
+msgstr ""
+
+#: packages/admin/src/components/notifications/NotificationsBell.tsx:90
+msgid "Unread"
 msgstr ""
 
 #: packages/admin/src/components/ContentTypeList.tsx:171
@@ -19404,8 +19457,8 @@ msgid "Used to identify this section. Lowercase letters, numbers, and hyphens on
 msgstr "برای شناسایی این بخش استفاده می‌شود. فقط حروف کوچک، اعداد و خط تیره."
 
 #: packages/admin/src/components/DeviceAuthorizePage.tsx:331
-#: packages/admin/src/components/Header.tsx:88
-#: packages/admin/src/components/Header.tsx:153
+#: packages/admin/src/components/Header.tsx:90
+#: packages/admin/src/components/Header.tsx:157
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:307
 #: packages/admin/src/components/users/UserList.tsx:105
 msgid "User"
@@ -19598,10 +19651,10 @@ msgstr ""
 msgid "View setup"
 msgstr ""
 
-#: packages/admin/src/components/Header.tsx:68
-#: packages/admin/src/components/Header.tsx:72
-#: packages/admin/src/components/Header.tsx:127
-#: packages/admin/src/components/Header.tsx:130
+#: packages/admin/src/components/Header.tsx:70
+#: packages/admin/src/components/Header.tsx:74
+#: packages/admin/src/components/Header.tsx:129
+#: packages/admin/src/components/Header.tsx:132
 msgid "View Site"
 msgstr "مشاهده وبسایت"
 
@@ -20202,6 +20255,10 @@ msgstr ""
 
 #: packages/admin/src/locales/emails.ts:151
 msgid "You'll work on"
+msgstr ""
+
+#: packages/admin/src/components/notifications/NotificationsBell.tsx:222
+msgid "You're all caught up"
 msgstr ""
 
 #. placeholder {0}: org.name
