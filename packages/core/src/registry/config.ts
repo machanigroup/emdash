@@ -168,7 +168,12 @@ export function releaseExemptFromMinimumAge(
 const DURATION_PATTERN = /^(\d+)(s|m|h|d|w)$/;
 
 /** Trailing slashes on the aggregator URL, stripped during normalization. */
-const TRAILING_SLASHES = /\/+$/;
+/** Drops trailing slashes without a regex, which would backtrack on long runs of slashes. */
+function stripTrailingSlashes(value: string): string {
+	let end = value.length;
+	while (end > 0 && value.charCodeAt(end - 1) === 47 /* "/" */) end--;
+	return value.slice(0, end);
+}
 
 /** Trailing dot on a hostname, stripped before URL host comparisons. */
 const TRAILING_DOT = /\.$/;
@@ -363,7 +368,7 @@ export function normalizeRegistryConfig(
 	const out: ManifestRegistryConfig = {
 		// Strip any trailing slash so `${aggregatorUrl}/xrpc/...` works
 		// regardless of how the user wrote it.
-		aggregatorUrl: aggregatorUrl.replace(TRAILING_SLASHES, ""),
+		aggregatorUrl: stripTrailingSlashes(aggregatorUrl),
 	};
 
 	if (config.acceptLabelers) {

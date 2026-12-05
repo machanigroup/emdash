@@ -118,7 +118,10 @@ test.describe("Custom roles", () => {
 
 		await admin.goto(`/organizations/${ORG_ID}`);
 		await admin.waitForShell();
-		await expect(page.getByRole("heading", { name: "Roles" })).toBeVisible({ timeout: 15000 });
+		const rolesTab = page.getByRole("tab", { name: /^Roles/ });
+		await expect(rolesTab).toBeVisible({ timeout: 15000 });
+		await rolesTab.click();
+		await expect(rolesTab).toHaveAttribute("aria-selected", "true");
 		await expect(page.getByText("No custom roles yet.", { exact: false })).toBeVisible();
 
 		await page.getByRole("button", { name: "Create role" }).click();

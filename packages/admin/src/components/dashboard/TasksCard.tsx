@@ -8,7 +8,11 @@ import { fetchTaskSummary, TASKS_QUERY_KEY } from "../../lib/api/tasks.js";
 import { cn } from "../../lib/utils.js";
 import { ArrowNext } from "../ArrowIcons";
 import { UserAvatar } from "../UserAvatar.js";
-import { DASHBOARD_CARD_BODY_CLASSES, DASHBOARD_CARD_CLASSES } from "./DashboardCard.js";
+import {
+	DASHBOARD_CARD_BODY_CLASSES,
+	DASHBOARD_CARD_CLASSES,
+	dashboardCardBodyProps,
+} from "./DashboardCard.js";
 
 const PEOPLE_SHOWN = 8;
 
@@ -34,7 +38,10 @@ export function TasksCard() {
 					<ArrowNext aria-hidden="true" className="size-3.5" />
 				</Link>
 			</LayerCard.Secondary>
-			<LayerCard.Primary className={cn("gap-0 p-0", DASHBOARD_CARD_BODY_CLASSES)}>
+			<LayerCard.Primary
+				className={cn("gap-0 p-0", DASHBOARD_CARD_BODY_CLASSES)}
+				{...dashboardCardBodyProps({ "aria-label": t`Open tasks` })}
+			>
 				{summary.isLoading ? (
 					<div className="space-y-3 p-4" aria-hidden="true">
 						<SkeletonLine blockHeight={20} minWidth={55} maxWidth={95} />
