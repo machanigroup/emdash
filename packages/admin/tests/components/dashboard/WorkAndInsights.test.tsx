@@ -154,7 +154,7 @@ describe("WorkAndInsights", () => {
 
 	it("compares companies on a multi-site deployment, saying which couldn't be read", async () => {
 		const screen = await render(<WorkAndInsights manifest={manifest(true)} role={40} />);
-		const table = screen.getByTestId("company-insights");
+		const table = screen.getByTestId("company-insights-table");
 		await expect.element(table.getByText("Tresa Motors")).toBeVisible();
 		await expect.element(table.getByText("Unavailable").first()).toBeVisible();
 	});

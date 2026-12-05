@@ -422,7 +422,7 @@ msgid "{0, plural, one {# not published} other {# not published}}"
 msgstr ""
 
 #. placeholder {0}: data.open
-#: packages/admin/src/components/dashboard/TasksCard.tsx:54
+#: packages/admin/src/components/dashboard/TasksCard.tsx:56
 msgid "{0, plural, one {# open task} other {# open tasks}}"
 msgstr ""
 
@@ -432,7 +432,7 @@ msgid "{0, plural, one {# other person here} other {# other people here}}"
 msgstr "{0, plural, one {另有 # 人在此} other {另有 # 人在此}}"
 
 #. placeholder {0}: data.overdue
-#: packages/admin/src/components/dashboard/TasksCard.tsx:58
+#: packages/admin/src/components/dashboard/TasksCard.tsx:60
 msgid "{0, plural, one {# overdue} other {# overdue}}"
 msgstr ""
 
@@ -622,7 +622,7 @@ msgid "{0, plural, one {field} other {fields}}"
 msgstr "{0, plural, one {欄位} other {欄位}}"
 
 #. placeholder {0}: stats.mediaCount
-#: packages/admin/src/components/Dashboard.tsx:890
+#: packages/admin/src/components/Dashboard.tsx:891
 msgid "{0, plural, one {Media file} other {Media files}}"
 msgstr "{0, plural, one {媒體檔案} other {媒體檔案}}"
 
@@ -632,7 +632,7 @@ msgid "{0, plural, one {new submission since your last visit} other {new submiss
 msgstr ""
 
 #. placeholder {0}: policyRejected - policyRejections.length
-#: packages/admin/src/components/Dashboard.tsx:627
+#: packages/admin/src/components/Dashboard.tsx:628
 msgid "{0, plural, one {One more entry is not shown.} other {# more entries are not shown.}}"
 msgstr "{0, plural, one {還有一筆內容未顯示。} other {還有 # 筆內容未顯示。}}"
 
@@ -662,7 +662,7 @@ msgid "{0, plural, one {The draft changed after an approval, so that approval no
 msgstr ""
 
 #. placeholder {0}: stats.userCount
-#: packages/admin/src/components/Dashboard.tsx:898
+#: packages/admin/src/components/Dashboard.tsx:899
 msgid "{0, plural, one {User} other {Users}}"
 msgstr "{0, plural, one {使用者} other {使用者}}"
 
@@ -855,7 +855,7 @@ msgid "{0} of media, {1} of records"
 msgstr "{0} 媒體、{1} 記錄"
 
 #. placeholder {0}: i18n.number(row.overdue)
-#: packages/admin/src/components/dashboard/TasksCard.tsx:76
+#: packages/admin/src/components/dashboard/TasksCard.tsx:78
 msgid "{0} overdue"
 msgstr ""
 
@@ -1095,7 +1095,7 @@ msgstr "{hidden, plural, one {還有 +# 筆} other {還有 +# 筆}}"
 msgid "{hidden, plural, one {and # more change} other {and # more changes}}"
 msgstr ""
 
-#: packages/admin/src/components/Dashboard.tsx:1043
+#: packages/admin/src/components/Dashboard.tsx:1044
 msgid "{hiddenCount, plural, one {Show # more collection} other {Show # more collections}}"
 msgstr ""
 
@@ -1107,7 +1107,7 @@ msgstr ""
 msgid "{hiddenCount, plural, one {Show # more} other {Show # more}}"
 msgstr "{hiddenCount, plural, one {再顯示 # 個} other {再顯示 # 個}}"
 
-#: packages/admin/src/components/Dashboard.tsx:614
+#: packages/admin/src/components/Dashboard.tsx:615
 msgid "{hiddenRejectionCount, plural, one {Show # more entry} other {Show # more entries}}"
 msgstr ""
 
@@ -1392,11 +1392,11 @@ msgstr "{others, plural, one {其他 # 人} other {其他 # 人}}"
 msgid "{overdue} overdue"
 msgstr ""
 
-#: packages/admin/src/components/Dashboard.tsx:548
+#: packages/admin/src/components/Dashboard.tsx:549
 msgid "{overdueCount, plural, one {One scheduled item is overdue and the scheduler heartbeat is stale. Run `npx emdash doctor` and verify the deployed Cron Trigger.} other {# scheduled items are overdue and the scheduler heartbeat is stale. Run `npx emdash doctor` and verify the deployed Cron Trigger.}}"
 msgstr "{overdueCount, plural, one {1 個排程項目已逾時，排程器的心跳訊號也已過期。請執行 `npx emdash doctor`，並確認已部署的 Cron Trigger。} other {# 個排程項目已逾時，排程器的心跳訊號也已過期。請執行 `npx emdash doctor`，並確認已部署的 Cron Trigger。}}"
 
-#: packages/admin/src/components/Dashboard.tsx:543
+#: packages/admin/src/components/Dashboard.tsx:544
 msgid "{overdueCount, plural, one {One scheduled item is overdue, but no scheduler run has completed. Run `npx emdash doctor` and verify the deployed Cron Trigger.} other {# scheduled items are overdue, but no scheduler run has completed. Run `npx emdash doctor` and verify the deployed Cron Trigger.}}"
 msgstr "{overdueCount, plural, one {1 個排程項目已逾時，但排程器尚未完成任何一次執行。請執行 `npx emdash doctor`，並確認已部署的 Cron Trigger。} other {# 個排程項目已逾時，但排程器尚未完成任何一次執行。請執行 `npx emdash doctor`，並確認已部署的 Cron Trigger。}}"
 
@@ -1434,7 +1434,7 @@ msgstr "{pluginName} 設定"
 msgid "{plural} go live now; draft edits stay unpublished."
 msgstr "{plural} 會立即公開；草稿中的編輯內容仍不會發佈。"
 
-#: packages/admin/src/components/Dashboard.tsx:562
+#: packages/admin/src/components/Dashboard.tsx:563
 msgid "{policyRejected, plural, one {Open the affected entry, fix the reason shown, and schedule it again. A successful schedule or publish clears this notice.} other {Open the affected entries, fix the reasons shown, and schedule them again. A successful schedule or publish clears each notice.}}"
 msgstr "{policyRejected, plural, one {請開啟受影響的內容，依顯示的原因修正後重新排程。成功排程或發佈後，這則通知就會清除。} other {請開啟受影響的內容，依顯示的原因修正後重新排程。每筆內容成功排程或發佈後，對應的通知就會清除。}}"
 
@@ -1596,7 +1596,7 @@ msgstr "{toFix, plural, one {還有 # 處待修正。前往問題位置} other {
 msgid "{toFix, plural, one {# to fix} other {# to fix}}"
 msgstr "{toFix, plural, one {還有 # 處待修正} other {還有 # 處待修正}}"
 
-#: packages/admin/src/components/dashboard/ContentInsights.tsx:142
+#: packages/admin/src/components/dashboard/ContentInsights.tsx:143
 msgid "{total, plural, one {# entry published in the last 12 weeks} other {# entries published in the last 12 weeks}}"
 msgstr ""
 
@@ -1604,11 +1604,11 @@ msgstr ""
 msgid "{total, plural, one {# item} other {# items}}"
 msgstr "{total, plural, one {# 個項目} other {# 個項目}}"
 
-#: packages/admin/src/components/Dashboard.tsx:874
+#: packages/admin/src/components/Dashboard.tsx:875
 msgid "{totalDrafts, plural, one {Draft} other {Drafts}}"
 msgstr "{totalDrafts, plural, one {草稿} other {草稿}}"
 
-#: packages/admin/src/components/Dashboard.tsx:880
+#: packages/admin/src/components/Dashboard.tsx:881
 msgid "{totalScheduled, plural, one {Scheduled} other {Scheduled}}"
 msgstr "{totalScheduled, plural, one {已排程} other {已排程}}"
 
@@ -3419,7 +3419,7 @@ msgstr ""
 msgid "Assign WordPress authors to EmDash users. Posts will be attributed to the selected user."
 msgstr "將 WordPress 作者指派給 EmDash 使用者。文章會歸屬於選取的使用者。"
 
-#: packages/admin/src/components/dashboard/TasksCard.tsx:47
+#: packages/admin/src/components/dashboard/TasksCard.tsx:49
 msgid "Assign work with New task in the header, or Add task on an entry."
 msgstr ""
 
@@ -3470,7 +3470,7 @@ msgstr "音訊"
 
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:276
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:536
-#: packages/admin/src/components/multisite/OrganizationsPage.tsx:166
+#: packages/admin/src/components/multisite/OrganizationsPage.tsx:172
 #: packages/admin/src/router.tsx:3829
 msgid "Audit history"
 msgstr ""
@@ -4014,7 +4014,7 @@ msgstr "無法連線至 EmDash"
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:608
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:737
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:1210
-#: packages/admin/src/components/multisite/OrganizationsPage.tsx:255
+#: packages/admin/src/components/multisite/OrganizationsPage.tsx:261
 #: packages/admin/src/components/multisite/RolesSection.tsx:504
 #: packages/admin/src/components/multisite/SiteSettingsFields.tsx:216
 #: packages/admin/src/components/multisite/TeamsSection.tsx:235
@@ -4744,12 +4744,18 @@ msgstr "請點擊這個連結以登入 {siteName}："
 msgid "Click to copy"
 msgstr ""
 
+#. js-lingui-explicit-id
+#: packages/admin/src/locales/server.ts:134
+msgid "visualEditing.close"
+msgstr ""
+
 #: packages/admin/src/components/BulkTagDialog.tsx:275
 #: packages/admin/src/components/calendar/CalendarEntryPanel.tsx:328
 #: packages/admin/src/components/comments/CommentDetail.tsx:60
 #: packages/admin/src/components/ContentPickerModal.tsx:229
 #: packages/admin/src/components/ContentPickerModal.tsx:235
 #: packages/admin/src/components/ContentPickerModal.tsx:239
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:190
 #: packages/admin/src/components/DetailsPanel.tsx:52
 #: packages/admin/src/components/editor/ImageDetailPanel.tsx:628
 #: packages/admin/src/components/editor/ImageDetailPanel.tsx:630
@@ -4770,11 +4776,6 @@ msgstr ""
 #: packages/admin/src/locales/KumoTranslationsProvider.tsx:13
 msgid "Close"
 msgstr "關閉"
-
-#. js-lingui-explicit-id
-#: packages/admin/src/locales/server.ts:134
-msgid "visualEditing.close"
-msgstr ""
 
 #: packages/admin/src/components/BylineCreditsEditor.tsx:326
 msgid "Close byline search"
@@ -4939,7 +4940,7 @@ msgstr "欄"
 msgid "Columns distributed evenly"
 msgstr "已平均分配欄寬"
 
-#: packages/admin/src/components/Dashboard.tsx:1099
+#: packages/admin/src/components/Dashboard.tsx:1100
 msgid "Coming up"
 msgstr ""
 
@@ -5083,11 +5084,12 @@ msgstr ""
 msgid "Companies that may use them"
 msgstr ""
 
-#: packages/admin/src/components/dashboard/CompanyInsights.tsx:50
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:66
 msgid "Company and site"
 msgstr ""
 
-#: packages/admin/src/components/dashboard/CompanyInsights.tsx:43
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:56
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:101
 msgid "Compare companies"
 msgstr ""
 
@@ -5207,7 +5209,7 @@ msgstr "內容"
 #: packages/admin/src/components/AdminCommandPalette.tsx:411
 #: packages/admin/src/components/comments/CommentDetail.tsx:106
 #: packages/admin/src/components/comments/CommentInbox.tsx:359
-#: packages/admin/src/components/Dashboard.tsx:1000
+#: packages/admin/src/components/Dashboard.tsx:1001
 #: packages/admin/src/components/SectionEditor.tsx:197
 #: packages/admin/src/components/Sidebar.tsx:470
 #: packages/admin/src/components/Widgets.tsx:986
@@ -5492,7 +5494,7 @@ msgstr "無法插入區段"
 msgid "Could not load {pluralLower}."
 msgstr "無法載入 {pluralLower}。"
 
-#: packages/admin/src/components/Dashboard.tsx:723
+#: packages/admin/src/components/Dashboard.tsx:724
 msgid "Could not load dashboard data"
 msgstr "無法載入控制台資料"
 
@@ -5520,7 +5522,7 @@ msgstr ""
 msgid "Could not load the calendar"
 msgstr "無法載入行事曆"
 
-#: packages/admin/src/components/Dashboard.tsx:1105
+#: packages/admin/src/components/Dashboard.tsx:1106
 msgid "Could not load the publishing calendar"
 msgstr ""
 
@@ -5831,7 +5833,7 @@ msgstr "在 WordPress 中建立: [使用者] → [個人資料] → [應用程�
 msgid "Create one to let entries here link to entries in another content type."
 msgstr "建立關聯，讓這裡的內容可以連結到另一種內容類型中的內容。"
 
-#: packages/admin/src/components/multisite/OrganizationsPage.tsx:261
+#: packages/admin/src/components/multisite/OrganizationsPage.tsx:267
 msgid "Create organization"
 msgstr ""
 
@@ -6001,7 +6003,7 @@ msgid "Creating cropped copy..."
 msgstr "正在建立裁切副本..."
 
 #: packages/admin/src/components/MenuList.tsx:244
-#: packages/admin/src/components/multisite/OrganizationsPage.tsx:261
+#: packages/admin/src/components/multisite/OrganizationsPage.tsx:267
 #: packages/admin/src/components/Redirects.tsx:311
 #: packages/admin/src/components/RelationFormPanel.tsx:148
 #: packages/admin/src/components/Sections.tsx:306
@@ -6877,7 +6879,7 @@ msgid "Disconnecting..."
 msgstr ""
 
 #: packages/admin/src/components/CoreUpdateBanner.tsx:76
-#: packages/admin/src/components/Dashboard.tsx:606
+#: packages/admin/src/components/Dashboard.tsx:607
 #: packages/admin/src/components/editor/ImageUploadExtension.ts:117
 #: packages/admin/src/components/editorial/MarginComments.tsx:543
 #: packages/admin/src/components/EditorPreviewPane.tsx:495
@@ -6890,7 +6892,7 @@ msgstr "關閉"
 msgid "Dismiss completed {0}"
 msgstr "清除已完成的 {0}"
 
-#: packages/admin/src/components/Dashboard.tsx:707
+#: packages/admin/src/components/Dashboard.tsx:708
 msgid "Dismiss import suggestion"
 msgstr "關閉匯入建議"
 
@@ -7114,7 +7116,7 @@ msgid "draft, published, or archived"
 msgstr "草稿、已發佈或已封存"
 
 #: packages/admin/src/components/ContentTypeEditor.tsx:93
-#: packages/admin/src/components/Dashboard.tsx:1032
+#: packages/admin/src/components/Dashboard.tsx:1033
 #: packages/admin/src/components/tasks/ForMePage.tsx:451
 msgid "Drafts"
 msgstr "草稿"
@@ -7123,8 +7125,8 @@ msgstr "草稿"
 msgid "Drafts & Private"
 msgstr "草稿與私密內容"
 
-#: packages/admin/src/components/dashboard/ContentInsights.tsx:218
-#: packages/admin/src/components/dashboard/ContentInsights.tsx:261
+#: packages/admin/src/components/dashboard/ContentInsights.tsx:217
+#: packages/admin/src/components/dashboard/ContentInsights.tsx:260
 msgid "Drafts idle for 14+ days"
 msgstr ""
 
@@ -7441,7 +7443,7 @@ msgstr "編輯圖片"
 msgid "Edit image {0}"
 msgstr "編輯圖片 {0}"
 
-#: packages/admin/src/components/Dashboard.tsx:765
+#: packages/admin/src/components/Dashboard.tsx:766
 msgid "Edit landing page"
 msgstr ""
 
@@ -8092,7 +8094,7 @@ msgstr "輸入您的 WordPress 網站網址"
 msgid "Entries"
 msgstr "內容"
 
-#: packages/admin/src/components/dashboard/ContentInsights.tsx:163
+#: packages/admin/src/components/dashboard/ContentInsights.tsx:164
 msgid "Entries published per week"
 msgstr ""
 
@@ -8215,7 +8217,7 @@ msgstr ""
 msgid "Everything is shown again, in the default order."
 msgstr "所有項目已重新顯示，並以預設順序排列。"
 
-#: packages/admin/src/components/dashboard/ContentInsights.tsx:271
+#: packages/admin/src/components/dashboard/ContentInsights.tsx:270
 msgid "Everything published was updated recently."
 msgstr ""
 
@@ -8764,7 +8766,7 @@ msgstr "無法捨棄草稿"
 msgid "Failed to disconnect the application"
 msgstr ""
 
-#: packages/admin/src/components/Dashboard.tsx:636
+#: packages/admin/src/components/Dashboard.tsx:637
 #: packages/admin/src/lib/api/dashboard.ts:76
 msgid "Failed to dismiss scheduled publication rejection"
 msgstr "無法關閉排程發佈遭拒的通知"
@@ -9243,7 +9245,7 @@ msgstr ""
 msgid "Failed to load organization"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationsPage.tsx:76
+#: packages/admin/src/components/multisite/OrganizationsPage.tsx:82
 #: packages/admin/src/lib/api/multisite.ts:223
 #: packages/admin/src/lib/api/multisite.ts:241
 msgid "Failed to load organizations"
@@ -10175,8 +10177,8 @@ msgstr "初始版本"
 msgid "First-time commenters only"
 msgstr "僅限首次留言者"
 
-#: packages/admin/src/components/dashboard/ContentInsights.tsx:246
-#: packages/admin/src/components/dashboard/ContentInsights.tsx:252
+#: packages/admin/src/components/dashboard/ContentInsights.tsx:245
+#: packages/admin/src/components/dashboard/ContentInsights.tsx:251
 msgid "Fix"
 msgstr ""
 
@@ -10288,7 +10290,7 @@ msgstr ""
 msgid "For example, Royalty-free, Getty Images"
 msgstr ""
 
-#: packages/admin/src/components/dashboard/TasksCard.tsx:31
+#: packages/admin/src/components/dashboard/TasksCard.tsx:33
 #: packages/admin/src/components/Sidebar.tsx:490
 #: packages/admin/src/components/tasks/ForMePage.tsx:398
 #: packages/admin/src/components/tasks/ForMePage.tsx:488
@@ -10530,7 +10532,7 @@ msgstr ""
 #: packages/admin/src/components/MediaPickerModal.tsx:405
 #: packages/admin/src/components/MediaPickerModal.tsx:434
 #: packages/admin/src/components/multisite/GroupLibraryPage.tsx:62
-#: packages/admin/src/components/multisite/OrganizationsPage.tsx:149
+#: packages/admin/src/components/multisite/OrganizationsPage.tsx:155
 #: packages/admin/src/router.tsx:3836
 msgid "Group library"
 msgstr ""
@@ -10897,7 +10899,11 @@ msgstr "由於圖片稽核，圖示已模糊處理"
 msgid "ID"
 msgstr "ID"
 
-#: packages/admin/src/components/dashboard/CompanyInsights.tsx:31
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:49
+msgid "Idle"
+msgstr ""
+
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:38
 msgid "Idle drafts"
 msgstr ""
 
@@ -11025,8 +11031,8 @@ msgstr "圖片"
 msgid "Images in the media library of {0}."
 msgstr ""
 
-#: packages/admin/src/components/dashboard/CompanyInsights.tsx:37
-#: packages/admin/src/components/dashboard/ContentInsights.tsx:250
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:44
+#: packages/admin/src/components/dashboard/ContentInsights.tsx:249
 msgid "Images without alt text"
 msgstr ""
 
@@ -11051,7 +11057,7 @@ msgstr "匯入"
 msgid "Import {0}"
 msgstr "匯入 {0}"
 
-#: packages/admin/src/components/Dashboard.tsx:699
+#: packages/admin/src/components/Dashboard.tsx:700
 msgid "Import a site package"
 msgstr "匯入網站套件"
 
@@ -11206,8 +11212,9 @@ msgstr ""
 msgid "In a brand kit"
 msgstr ""
 
-#: packages/admin/src/components/dashboard/CompanyInsights.tsx:32
-#: packages/admin/src/components/dashboard/ContentInsights.tsx:224
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:39
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:48
+#: packages/admin/src/components/dashboard/ContentInsights.tsx:223
 #: packages/admin/src/components/review/EntryReviewBar.tsx:94
 msgid "In review"
 msgstr ""
@@ -11364,11 +11371,12 @@ msgstr "插入表格"
 msgid "Insert video"
 msgstr "插入影片"
 
-#: packages/admin/src/components/dashboard/ContentInsights.tsx:205
+#: packages/admin/src/components/dashboard/ContentInsights.tsx:309
+#: packages/admin/src/components/dashboard/ContentInsights.tsx:325
 msgid "Insights"
 msgstr ""
 
-#: packages/admin/src/components/dashboard/ContentInsights.tsx:213
+#: packages/admin/src/components/dashboard/ContentInsights.tsx:212
 msgid "Insights couldn't be loaded."
 msgstr ""
 
@@ -11775,7 +11783,7 @@ msgstr "標籤 (複數)"
 msgid "Label (Singular)"
 msgstr "標籤 (單數)"
 
-#: packages/admin/src/components/Dashboard.tsx:750
+#: packages/admin/src/components/Dashboard.tsx:751
 #: packages/admin/src/components/settings/LandingPageSetting.tsx:51
 #: packages/admin/src/components/Sidebar.tsx:526
 msgid "Landing page"
@@ -12466,7 +12474,7 @@ msgstr ""
 msgid "Lowercase letters, numbers and underscores. Reference fields store this."
 msgstr "使用小寫字母、數字及底線。參照欄位會儲存這個值。"
 
-#: packages/admin/src/components/multisite/OrganizationsPage.tsx:244
+#: packages/admin/src/components/multisite/OrganizationsPage.tsx:250
 msgid "Lowercase letters, numbers, and hyphens."
 msgstr ""
 
@@ -12781,7 +12789,7 @@ msgstr "中型區段標題"
 
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:210
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:897
-#: packages/admin/src/components/multisite/OrganizationsPage.tsx:113
+#: packages/admin/src/components/multisite/OrganizationsPage.tsx:119
 #: packages/admin/src/components/multisite/TeamsSection.tsx:96
 #: packages/admin/src/components/multisite/TeamsSection.tsx:290
 msgid "Members"
@@ -12938,8 +12946,8 @@ msgstr ""
 msgid "Missing alt text"
 msgstr ""
 
-#: packages/admin/src/components/dashboard/ContentInsights.tsx:244
-#: packages/admin/src/components/dashboard/ContentInsights.tsx:285
+#: packages/admin/src/components/dashboard/ContentInsights.tsx:243
+#: packages/admin/src/components/dashboard/ContentInsights.tsx:284
 msgid "Missing SEO description"
 msgstr ""
 
@@ -12975,7 +12983,7 @@ msgstr "每月"
 msgid "Monthly/yearly archives"
 msgstr "每月/每年彙整"
 
-#: packages/admin/src/components/Dashboard.tsx:808
+#: packages/admin/src/components/Dashboard.tsx:809
 msgid "More"
 msgstr ""
 
@@ -13227,7 +13235,7 @@ msgstr "正在將 {label} 移到 {1} 個位置中的第 {0} 個。"
 msgid "Moving {label} was cancelled."
 msgstr "已取消移動 {label}。"
 
-#: packages/admin/src/components/Dashboard.tsx:689
+#: packages/admin/src/components/Dashboard.tsx:690
 msgid "Moving from another EmDash site?"
 msgstr "要從另一個 EmDash 網站移轉嗎？"
 
@@ -13263,8 +13271,8 @@ msgstr "我的精彩網誌"
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:554
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:695
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:822
-#: packages/admin/src/components/multisite/OrganizationsPage.tsx:96
-#: packages/admin/src/components/multisite/OrganizationsPage.tsx:233
+#: packages/admin/src/components/multisite/OrganizationsPage.tsx:102
+#: packages/admin/src/components/multisite/OrganizationsPage.tsx:239
 #: packages/admin/src/components/multisite/RolesSection.tsx:381
 #: packages/admin/src/components/multisite/TeamsSection.tsx:212
 #: packages/admin/src/components/releases/ReleaseFormDialog.tsx:104
@@ -13288,7 +13296,7 @@ msgstr ""
 msgid "Name or email"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationsPage.tsx:210
+#: packages/admin/src/components/multisite/OrganizationsPage.tsx:216
 msgid "Name or slug"
 msgstr ""
 
@@ -13408,7 +13416,7 @@ msgstr "新增內容類型"
 msgid "New domain"
 msgstr "新網域"
 
-#: packages/admin/src/components/Dashboard.tsx:816
+#: packages/admin/src/components/Dashboard.tsx:817
 msgid "New entry"
 msgstr ""
 
@@ -13424,8 +13432,8 @@ msgstr "新增資料夾"
 msgid "New leads"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationsPage.tsx:172
-#: packages/admin/src/components/multisite/OrganizationsPage.tsx:226
+#: packages/admin/src/components/multisite/OrganizationsPage.tsx:178
+#: packages/admin/src/components/multisite/OrganizationsPage.tsx:232
 msgid "New organization"
 msgstr ""
 
@@ -13505,7 +13513,7 @@ msgstr "最新項目"
 msgid "News"
 msgstr "新聞"
 
-#: packages/admin/src/components/dashboard/CompanyInsights.tsx:101
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:157
 #: packages/admin/src/components/FieldEditor.tsx:1848
 #: packages/admin/src/components/tasks/ForMePage.tsx:120
 #: packages/admin/src/components/ThemeMarketplaceDetail.tsx:315
@@ -13660,7 +13668,7 @@ msgstr "沒有變更"
 msgid "No changes match these filters."
 msgstr ""
 
-#: packages/admin/src/components/Dashboard.tsx:1005
+#: packages/admin/src/components/Dashboard.tsx:1006
 msgid "No collections configured"
 msgstr "尚未設定任何內容集合"
 
@@ -13737,7 +13745,7 @@ msgstr "尚未設定網域。必須個別邀請使用者。"
 msgid "No done tasks yet."
 msgstr ""
 
-#: packages/admin/src/components/dashboard/ContentInsights.tsx:264
+#: packages/admin/src/components/dashboard/ContentInsights.tsx:263
 msgid "No draft has been idle that long."
 msgstr ""
 
@@ -13765,7 +13773,7 @@ msgstr "尚未設定電子郵件服務提供者。請手動分享此連結。"
 msgid "No EmDash users found"
 msgstr "找不到 EmDash 使用者"
 
-#: packages/admin/src/components/Dashboard.tsx:1024
+#: packages/admin/src/components/Dashboard.tsx:1025
 msgid "No entries"
 msgstr ""
 
@@ -13992,7 +14000,7 @@ msgstr ""
 msgid "No open releases. Create one, then add entries from the release or from each entry's editor."
 msgstr ""
 
-#: packages/admin/src/components/dashboard/TasksCard.tsx:45
+#: packages/admin/src/components/dashboard/TasksCard.tsx:47
 msgid "No open tasks"
 msgstr ""
 
@@ -14009,11 +14017,11 @@ msgstr ""
 msgid "No organization"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationsPage.tsx:192
+#: packages/admin/src/components/multisite/OrganizationsPage.tsx:198
 msgid "No organizations match."
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationsPage.tsx:194
+#: packages/admin/src/components/multisite/OrganizationsPage.tsx:200
 msgid "No organizations yet. Create one to add sites and members."
 msgstr ""
 
@@ -14065,7 +14073,7 @@ msgstr "找不到符合「{debouncedQuery}」的外掛。"
 msgid "No public URL available"
 msgstr "沒有可用的公開網址"
 
-#: packages/admin/src/components/Dashboard.tsx:1168
+#: packages/admin/src/components/Dashboard.tsx:1169
 msgid "No recent activity"
 msgstr "沒有近期活動"
 
@@ -14126,7 +14134,7 @@ msgstr "找不到區段"
 msgid "No sections yet"
 msgstr "目前沒有區段"
 
-#: packages/admin/src/components/dashboard/CompanyInsights.tsx:36
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:43
 msgid "No SEO description"
 msgstr ""
 
@@ -14342,12 +14350,12 @@ msgstr "未設定"
 msgid "Not set. Crops keep the center in view."
 msgstr ""
 
-#: packages/admin/src/components/dashboard/CompanyInsights.tsx:34
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:41
 msgid "Not updated 6+ months"
 msgstr ""
 
-#: packages/admin/src/components/dashboard/ContentInsights.tsx:231
-#: packages/admin/src/components/dashboard/ContentInsights.tsx:268
+#: packages/admin/src/components/dashboard/ContentInsights.tsx:230
+#: packages/admin/src/components/dashboard/ContentInsights.tsx:267
 msgid "Not updated for 6+ months"
 msgstr ""
 
@@ -14371,11 +14379,11 @@ msgstr ""
 msgid "Nothing has come in since {since}."
 msgstr ""
 
-#: packages/admin/src/components/Dashboard.tsx:1109
+#: packages/admin/src/components/Dashboard.tsx:1110
 msgid "Nothing is due to publish in the next two months"
 msgstr ""
 
-#: packages/admin/src/components/dashboard/ContentInsights.tsx:278
+#: packages/admin/src/components/dashboard/ContentInsights.tsx:277
 msgid "Nothing is scheduled for the next 7 days."
 msgstr ""
 
@@ -14596,7 +14604,7 @@ msgid "Open"
 msgstr "開啟"
 
 #. placeholder {0}: org.name
-#: packages/admin/src/components/multisite/OrganizationsPage.tsx:188
+#: packages/admin/src/components/multisite/OrganizationsPage.tsx:194
 msgid "Open {0}"
 msgstr ""
 
@@ -14667,11 +14675,15 @@ msgstr ""
 msgid "Open setup"
 msgstr "開啟設定"
 
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:194
+msgid "Open site"
+msgstr ""
+
 #: packages/admin/src/components/dashboard/AllCompanies.tsx:214
 msgid "Open site health"
 msgstr ""
 
-#: packages/admin/src/components/dashboard/TasksCard.tsx:26
+#: packages/admin/src/components/dashboard/TasksCard.tsx:28
 msgid "Open tasks"
 msgstr ""
 
@@ -14797,7 +14809,7 @@ msgstr "依順序排列的頁面編排區塊"
 msgid "Organization"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationsPage.tsx:63
+#: packages/admin/src/components/multisite/OrganizationsPage.tsx:69
 msgid "Organization created"
 msgstr ""
 
@@ -14806,7 +14818,7 @@ msgstr ""
 msgid "Organization role"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationsPage.tsx:68
+#: packages/admin/src/components/multisite/OrganizationsPage.tsx:74
 #: packages/admin/src/components/multisite/PeoplePage.tsx:100
 #: packages/admin/src/components/multisite/PeoplePage.tsx:200
 #: packages/admin/src/components/multisite/PeoplePage.tsx:202
@@ -14816,7 +14828,7 @@ msgstr ""
 msgid "Organizations"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationsPage.tsx:69
+#: packages/admin/src/components/multisite/OrganizationsPage.tsx:75
 msgid "Organizations group sites and the people who work on them. A member's role in an organization applies to all of its sites."
 msgstr ""
 
@@ -14889,7 +14901,7 @@ msgstr ""
 msgid "Overrides the page title in search engine results"
 msgstr "取代搜尋引擎結果中的頁面標題"
 
-#: packages/admin/src/components/Dashboard.tsx:907
+#: packages/admin/src/components/Dashboard.tsx:908
 msgid "Overview"
 msgstr ""
 
@@ -14912,7 +14924,7 @@ msgstr "套件摘要值"
 msgid "Package downloaded"
 msgstr "已下載套件"
 
-#: packages/admin/src/components/dashboard/CompanyInsights.tsx:86
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:142
 msgid "Page {current} of {pageCount}"
 msgstr ""
 
@@ -14939,7 +14951,7 @@ msgstr "頁碼"
 msgid "Page size"
 msgstr "每頁項目數"
 
-#: packages/admin/src/components/dashboard/CompanyInsights.tsx:83
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:139
 #: packages/admin/src/components/PagedDataTable.tsx:465
 #: packages/admin/src/components/PluginManager.tsx:502
 #: packages/admin/src/components/tasks/ForMePage.tsx:107
@@ -15602,7 +15614,7 @@ msgstr ""
 msgid "Preview unavailable for this format"
 msgstr "這個格式無法預覽"
 
-#: packages/admin/src/components/dashboard/CompanyInsights.tsx:93
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:149
 #: packages/admin/src/components/tasks/ForMePage.tsx:112
 #: packages/admin/src/components/ThemeMarketplaceDetail.tsx:308
 msgid "Previous"
@@ -15755,8 +15767,9 @@ msgstr "發佈、取消發佈、排程及取消排程內容"
 #: packages/admin/src/components/ContentList.tsx:1087
 #: packages/admin/src/components/ContentStatusBadge.tsx:59
 #: packages/admin/src/components/ContentTypeEditor.tsx:666
-#: packages/admin/src/components/Dashboard.tsx:1030
-#: packages/admin/src/components/dashboard/ContentInsights.tsx:167
+#: packages/admin/src/components/Dashboard.tsx:1031
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:50
+#: packages/admin/src/components/dashboard/ContentInsights.tsx:168
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:36
 #: packages/admin/src/components/releases/release-display.tsx:13
 #: packages/admin/src/components/releases/ReleasesPage.tsx:88
@@ -15795,11 +15808,11 @@ msgstr "發佈時間"
 msgid "Published by <0/>"
 msgstr "由 <0/> 發佈"
 
-#: packages/admin/src/components/dashboard/ContentInsights.tsx:258
+#: packages/admin/src/components/dashboard/ContentInsights.tsx:257
 msgid "Published per week"
 msgstr ""
 
-#: packages/admin/src/components/dashboard/CompanyInsights.tsx:33
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:40
 msgid "Published, 12 weeks"
 msgstr ""
 
@@ -16004,7 +16017,7 @@ msgstr "正在重建搜尋及快取"
 msgid "Receipt digest"
 msgstr "移轉紀錄摘要值"
 
-#: packages/admin/src/components/Dashboard.tsx:1163
+#: packages/admin/src/components/Dashboard.tsx:1164
 msgid "Recent Activity"
 msgstr "近期活動"
 
@@ -16111,7 +16124,7 @@ msgstr "繼續前請先重新整理狀態。"
 msgid "Refresh the page or open Site health."
 msgstr ""
 
-#: packages/admin/src/components/Dashboard.tsx:724
+#: packages/admin/src/components/Dashboard.tsx:725
 msgid "Refresh the page or try again."
 msgstr "重新整理頁面或再試一次。"
 
@@ -17488,7 +17501,7 @@ msgid "Saved \"{0}\"."
 msgstr "已儲存「{0}」。"
 
 #. placeholder {0}: formatRelativeTime(entry.at, i18n.locale)
-#: packages/admin/src/components/dashboard/ContentInsights.tsx:196
+#: packages/admin/src/components/dashboard/ContentInsights.tsx:204
 msgid "saved {0}"
 msgstr ""
 
@@ -17620,7 +17633,7 @@ msgstr "已排程"
 msgid "Scheduled changes"
 msgstr "已排程的變更"
 
-#: packages/admin/src/components/Dashboard.tsx:561
+#: packages/admin/src/components/Dashboard.tsx:562
 msgid "Scheduled content was not published"
 msgstr "排程內容未能發佈"
 
@@ -17642,13 +17655,13 @@ msgstr "已排程發佈"
 msgid "Scheduled publishing"
 msgstr ""
 
-#: packages/admin/src/components/Dashboard.tsx:644
+#: packages/admin/src/components/Dashboard.tsx:645
 msgid "Scheduled publishing needs attention"
 msgstr "排程發佈需要處理"
 
-#: packages/admin/src/components/dashboard/CompanyInsights.tsx:35
-#: packages/admin/src/components/dashboard/ContentInsights.tsx:237
-#: packages/admin/src/components/dashboard/ContentInsights.tsx:275
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:42
+#: packages/admin/src/components/dashboard/ContentInsights.tsx:236
+#: packages/admin/src/components/dashboard/ContentInsights.tsx:274
 msgid "Scheduled this week"
 msgstr ""
 
@@ -17724,7 +17737,7 @@ msgstr "SCSS"
 
 #: packages/admin/src/components/ContentTypeEditor.tsx:108
 #: packages/admin/src/components/multisite/GroupLibraryPage.tsx:341
-#: packages/admin/src/components/multisite/OrganizationsPage.tsx:215
+#: packages/admin/src/components/multisite/OrganizationsPage.tsx:221
 #: packages/admin/src/components/multisite/PeoplePage.tsx:175
 #: packages/admin/src/components/Settings.tsx:228
 #: packages/admin/src/components/Settings.tsx:228
@@ -17862,7 +17875,7 @@ msgstr "搜尋或建立 {label}…"
 msgid "Search or type a URL"
 msgstr "搜尋或輸入網址"
 
-#: packages/admin/src/components/multisite/OrganizationsPage.tsx:209
+#: packages/admin/src/components/multisite/OrganizationsPage.tsx:215
 msgid "Search organizations"
 msgstr ""
 
@@ -18645,7 +18658,7 @@ msgstr "顯示權杖"
 
 #. placeholder {0}: list.items.length
 #. placeholder {1}: list.total
-#: packages/admin/src/components/dashboard/ContentInsights.tsx:125
+#: packages/admin/src/components/dashboard/ContentInsights.tsx:126
 msgid "Showing {0} of {1}"
 msgstr ""
 
@@ -18855,7 +18868,7 @@ msgid "Site Export"
 msgstr "網站匯出"
 
 #: packages/admin/src/components/dashboard/OpsWidgets.tsx:417
-#: packages/admin/src/components/multisite/OrganizationsPage.tsx:159
+#: packages/admin/src/components/multisite/OrganizationsPage.tsx:165
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:358
 #: packages/admin/src/router.tsx:3818
 msgid "Site health"
@@ -18957,7 +18970,7 @@ msgstr "網站地圖，以及搜尋和社群中繼資料中的絕對網址，將
 #: packages/admin/src/components/dashboard/AllCompanies.tsx:132
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:207
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:438
-#: packages/admin/src/components/multisite/OrganizationsPage.tsx:106
+#: packages/admin/src/components/multisite/OrganizationsPage.tsx:112
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:321
 msgid "Sites"
 msgstr ""
@@ -19020,8 +19033,8 @@ msgstr ""
 #: packages/admin/src/components/FieldEditor.tsx:1678
 #: packages/admin/src/components/FieldEditor.tsx:1681
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:564
-#: packages/admin/src/components/multisite/OrganizationsPage.tsx:99
-#: packages/admin/src/components/multisite/OrganizationsPage.tsx:243
+#: packages/admin/src/components/multisite/OrganizationsPage.tsx:105
+#: packages/admin/src/components/multisite/OrganizationsPage.tsx:249
 #: packages/admin/src/components/multisite/RolesSection.tsx:392
 #: packages/admin/src/components/multisite/TeamsSection.tsx:223
 #: packages/admin/src/components/RelationForm.tsx:435
@@ -19258,7 +19271,7 @@ msgstr "網站中的固定識別碼，例如 primary 或 footer。"
 msgid "Staging"
 msgstr "測試模式"
 
-#: packages/admin/src/components/dashboard/ContentInsights.tsx:233
+#: packages/admin/src/components/dashboard/ContentInsights.tsx:232
 msgid "Stale"
 msgstr ""
 
@@ -19352,7 +19365,7 @@ msgstr "狀態"
 msgid "Status code"
 msgstr "狀態碼"
 
-#: packages/admin/src/components/Dashboard.tsx:1235
+#: packages/admin/src/components/Dashboard.tsx:1236
 msgid "Status: {status}"
 msgstr "狀態: {status}"
 
@@ -19398,7 +19411,7 @@ msgstr "結構"
 msgid "Structured"
 msgstr "結構化"
 
-#: packages/admin/src/components/dashboard/ContentInsights.tsx:220
+#: packages/admin/src/components/dashboard/ContentInsights.tsx:219
 msgid "Stuck"
 msgstr ""
 
@@ -19595,7 +19608,7 @@ msgstr ""
 msgid "Tasks assigned to you, mentions, reviews waiting for you, and your drafts."
 msgstr ""
 
-#: packages/admin/src/components/dashboard/TasksCard.tsx:42
+#: packages/admin/src/components/dashboard/TasksCard.tsx:44
 msgid "Tasks couldn't be loaded."
 msgstr ""
 
@@ -20914,7 +20927,7 @@ msgstr "這個網站無法匯入"
 msgid "This site has no content yet, so it can receive an import. Choose a .emdash package file. It is checked in your browser and uploaded in parts; nothing on this site changes until you review and confirm the import."
 msgstr "這個網站尚無內容，因此可以匯入。請選取 .emdash 套件檔案。瀏覽器會先檢查檔案，再分批上傳；在你檢查並確認匯入前，這個網站不會有任何變更。"
 
-#: packages/admin/src/components/Dashboard.tsx:690
+#: packages/admin/src/components/Dashboard.tsx:691
 msgid "This site has no content yet, so you can import a .emdash package exported from another EmDash site."
 msgstr "這個網站尚無內容，因此你可以匯入從其他 EmDash 網站匯出的 .emdash 套件。"
 
@@ -20933,6 +20946,10 @@ msgstr "這個網站保留了先前匯入的部分資料"
 #: packages/admin/src/components/settings/transfer/ImportReview.tsx:388
 msgid "This site was set up with starter content. It has no entries of its own, and the import deletes it before adding the package’s content."
 msgstr "這個網站建置時加入了初始內容。它尚無自行建立的內容項目，匯入時會先刪除初始內容，再加入套件的內容。"
+
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:186
+msgid "This site's numbers couldn't be read."
+msgstr ""
 
 #: packages/admin/src/components/BylineFieldEditor.tsx:161
 #: packages/admin/src/components/FieldEditor.tsx:529
@@ -21425,12 +21442,13 @@ msgstr "無法連上市集"
 
 #: packages/admin/src/components/ContentSettingsPanel.tsx:1520
 #: packages/admin/src/components/ContentSettingsPanel.tsx:1537
-#: packages/admin/src/components/dashboard/TasksCard.tsx:71
+#: packages/admin/src/components/dashboard/TasksCard.tsx:73
 #: packages/admin/src/components/tasks/TaskRow.tsx:127
 msgid "Unassigned"
 msgstr "未指派"
 
-#: packages/admin/src/components/dashboard/CompanyInsights.tsx:73
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:92
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:131
 msgid "Unavailable"
 msgstr ""
 
@@ -21531,8 +21549,8 @@ msgstr ""
 msgid "Unnamed passkey"
 msgstr "未命名的通行密鑰"
 
-#: packages/admin/src/components/dashboard/ContentInsights.tsx:115
-#: packages/admin/src/components/dashboard/TasksCard.tsx:71
+#: packages/admin/src/components/dashboard/ContentInsights.tsx:116
+#: packages/admin/src/components/dashboard/TasksCard.tsx:73
 #: packages/admin/src/components/tasks/AssigneeField.tsx:45
 #: packages/admin/src/components/tasks/TaskRow.tsx:73
 msgid "Unnamed person"
@@ -21637,8 +21655,8 @@ msgid "Until {0}"
 msgstr "截至 {0}"
 
 #: packages/admin/src/components/BlockListField.tsx:401
-#: packages/admin/src/components/Dashboard.tsx:1123
-#: packages/admin/src/components/Dashboard.tsx:1177
+#: packages/admin/src/components/Dashboard.tsx:1124
+#: packages/admin/src/components/Dashboard.tsx:1178
 #: packages/admin/src/components/dashboard/OpsWidgets.tsx:205
 #: packages/admin/src/components/MediaUsedIn.tsx:320
 msgid "Untitled"
@@ -21833,7 +21851,7 @@ msgstr "在這裡上傳檔案，或從 [媒體詳細資料] 將媒體移至此�
 msgid "Upload images, videos, and documents to keep reusable assets in one place."
 msgstr "上傳圖片、影片及文件，將可重複使用的素材集中存放於一處。"
 
-#: packages/admin/src/components/Dashboard.tsx:845
+#: packages/admin/src/components/Dashboard.tsx:846
 msgid "Upload Media"
 msgstr "上傳媒體"
 
@@ -22405,7 +22423,7 @@ msgstr "Vue"
 msgid "Wait for updates already in progress to finish."
 msgstr "請等候已在進行中的更新完成。"
 
-#: packages/admin/src/components/dashboard/ContentInsights.tsx:226
+#: packages/admin/src/components/dashboard/ContentInsights.tsx:225
 msgid "Waiting"
 msgstr ""
 
@@ -22488,13 +22506,13 @@ msgstr "網站"
 msgid "Website URL"
 msgstr "網站網址"
 
-#: packages/admin/src/components/dashboard/ContentInsights.tsx:166
+#: packages/admin/src/components/dashboard/ContentInsights.tsx:167
 msgid "Week of"
 msgstr ""
 
 #. placeholder {0}: label(week.weekStart)
 #. placeholder {1}: i18n.number(week.count)
-#: packages/admin/src/components/dashboard/ContentInsights.tsx:153
+#: packages/admin/src/components/dashboard/ContentInsights.tsx:154
 msgid "Week of {0}: {1}"
 msgstr ""
 
@@ -22864,11 +22882,11 @@ msgstr ""
 msgid "You approved this draft."
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationsPage.tsx:195
+#: packages/admin/src/components/multisite/OrganizationsPage.tsx:201
 msgid "You aren't a member of any organization yet. Ask an organization Admin to add you."
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationsPage.tsx:228
+#: packages/admin/src/components/multisite/OrganizationsPage.tsx:234
 msgid "You become the organization's Admin. Deployment Admins can then add its sites."
 msgstr ""
 
@@ -23174,11 +23192,11 @@ msgstr "您的姓名"
 msgid "Your name (optional)"
 msgstr "您的姓名 (選填)"
 
-#: packages/admin/src/components/multisite/OrganizationsPage.tsx:181
+#: packages/admin/src/components/multisite/OrganizationsPage.tsx:187
 msgid "Your organizations"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationsPage.tsx:121
+#: packages/admin/src/components/multisite/OrganizationsPage.tsx:127
 #: packages/admin/src/locales/emails.ts:150
 msgid "Your role"
 msgstr ""

@@ -422,7 +422,7 @@ msgid "{0, plural, one {# not published} other {# not published}}"
 msgstr "{0, plural, one {# not published} other {# not published}}"
 
 #. placeholder {0}: data.open
-#: packages/admin/src/components/dashboard/TasksCard.tsx:54
+#: packages/admin/src/components/dashboard/TasksCard.tsx:56
 msgid "{0, plural, one {# open task} other {# open tasks}}"
 msgstr "{0, plural, one {# open task} other {# open tasks}}"
 
@@ -432,7 +432,7 @@ msgid "{0, plural, one {# other person here} other {# other people here}}"
 msgstr "{0, plural, one {# other person here} other {# other people here}}"
 
 #. placeholder {0}: data.overdue
-#: packages/admin/src/components/dashboard/TasksCard.tsx:58
+#: packages/admin/src/components/dashboard/TasksCard.tsx:60
 msgid "{0, plural, one {# overdue} other {# overdue}}"
 msgstr "{0, plural, one {# overdue} other {# overdue}}"
 
@@ -622,7 +622,7 @@ msgid "{0, plural, one {field} other {fields}}"
 msgstr "{0, plural, one {field} other {fields}}"
 
 #. placeholder {0}: stats.mediaCount
-#: packages/admin/src/components/Dashboard.tsx:890
+#: packages/admin/src/components/Dashboard.tsx:891
 msgid "{0, plural, one {Media file} other {Media files}}"
 msgstr "{0, plural, one {Media file} other {Media files}}"
 
@@ -632,7 +632,7 @@ msgid "{0, plural, one {new submission since your last visit} other {new submiss
 msgstr "{0, plural, one {new submission since your last visit} other {new submissions since your last visit}}"
 
 #. placeholder {0}: policyRejected - policyRejections.length
-#: packages/admin/src/components/Dashboard.tsx:627
+#: packages/admin/src/components/Dashboard.tsx:628
 msgid "{0, plural, one {One more entry is not shown.} other {# more entries are not shown.}}"
 msgstr "{0, plural, one {One more entry is not shown.} other {# more entries are not shown.}}"
 
@@ -662,7 +662,7 @@ msgid "{0, plural, one {The draft changed after an approval, so that approval no
 msgstr "{0, plural, one {The draft changed after an approval, so that approval no longer counts.} other {The draft changed after # approvals, so they no longer count.}}"
 
 #. placeholder {0}: stats.userCount
-#: packages/admin/src/components/Dashboard.tsx:898
+#: packages/admin/src/components/Dashboard.tsx:899
 msgid "{0, plural, one {User} other {Users}}"
 msgstr "{0, plural, one {User} other {Users}}"
 
@@ -855,7 +855,7 @@ msgid "{0} of media, {1} of records"
 msgstr "{0} of media, {1} of records"
 
 #. placeholder {0}: i18n.number(row.overdue)
-#: packages/admin/src/components/dashboard/TasksCard.tsx:76
+#: packages/admin/src/components/dashboard/TasksCard.tsx:78
 msgid "{0} overdue"
 msgstr "{0} overdue"
 
@@ -1095,7 +1095,7 @@ msgstr "{hidden, plural, one {+# more} other {+# more}}"
 msgid "{hidden, plural, one {and # more change} other {and # more changes}}"
 msgstr "{hidden, plural, one {and # more change} other {and # more changes}}"
 
-#: packages/admin/src/components/Dashboard.tsx:1043
+#: packages/admin/src/components/Dashboard.tsx:1044
 msgid "{hiddenCount, plural, one {Show # more collection} other {Show # more collections}}"
 msgstr "{hiddenCount, plural, one {Show # more collection} other {Show # more collections}}"
 
@@ -1107,7 +1107,7 @@ msgstr "{hiddenCount, plural, one {Show # more session} other {Show # more sessi
 msgid "{hiddenCount, plural, one {Show # more} other {Show # more}}"
 msgstr "{hiddenCount, plural, one {Show # more} other {Show # more}}"
 
-#: packages/admin/src/components/Dashboard.tsx:614
+#: packages/admin/src/components/Dashboard.tsx:615
 msgid "{hiddenRejectionCount, plural, one {Show # more entry} other {Show # more entries}}"
 msgstr "{hiddenRejectionCount, plural, one {Show # more entry} other {Show # more entries}}"
 
@@ -1392,11 +1392,11 @@ msgstr "{others, plural, one {# other person} other {# other people}}"
 msgid "{overdue} overdue"
 msgstr "{overdue} overdue"
 
-#: packages/admin/src/components/Dashboard.tsx:548
+#: packages/admin/src/components/Dashboard.tsx:549
 msgid "{overdueCount, plural, one {One scheduled item is overdue and the scheduler heartbeat is stale. Run `npx emdash doctor` and verify the deployed Cron Trigger.} other {# scheduled items are overdue and the scheduler heartbeat is stale. Run `npx emdash doctor` and verify the deployed Cron Trigger.}}"
 msgstr "{overdueCount, plural, one {One scheduled item is overdue and the scheduler heartbeat is stale. Run `npx emdash doctor` and verify the deployed Cron Trigger.} other {# scheduled items are overdue and the scheduler heartbeat is stale. Run `npx emdash doctor` and verify the deployed Cron Trigger.}}"
 
-#: packages/admin/src/components/Dashboard.tsx:543
+#: packages/admin/src/components/Dashboard.tsx:544
 msgid "{overdueCount, plural, one {One scheduled item is overdue, but no scheduler run has completed. Run `npx emdash doctor` and verify the deployed Cron Trigger.} other {# scheduled items are overdue, but no scheduler run has completed. Run `npx emdash doctor` and verify the deployed Cron Trigger.}}"
 msgstr "{overdueCount, plural, one {One scheduled item is overdue, but no scheduler run has completed. Run `npx emdash doctor` and verify the deployed Cron Trigger.} other {# scheduled items are overdue, but no scheduler run has completed. Run `npx emdash doctor` and verify the deployed Cron Trigger.}}"
 
@@ -1434,7 +1434,7 @@ msgstr "{pluginName} Settings"
 msgid "{plural} go live now; draft edits stay unpublished."
 msgstr "{plural} go live now; draft edits stay unpublished."
 
-#: packages/admin/src/components/Dashboard.tsx:562
+#: packages/admin/src/components/Dashboard.tsx:563
 msgid "{policyRejected, plural, one {Open the affected entry, fix the reason shown, and schedule it again. A successful schedule or publish clears this notice.} other {Open the affected entries, fix the reasons shown, and schedule them again. A successful schedule or publish clears each notice.}}"
 msgstr "{policyRejected, plural, one {Open the affected entry, fix the reason shown, and schedule it again. A successful schedule or publish clears this notice.} other {Open the affected entries, fix the reasons shown, and schedule them again. A successful schedule or publish clears each notice.}}"
 
@@ -1596,7 +1596,7 @@ msgstr "{toFix, plural, one {# to fix. Go to the problem} other {# to fix. Go to
 msgid "{toFix, plural, one {# to fix} other {# to fix}}"
 msgstr "{toFix, plural, one {# to fix} other {# to fix}}"
 
-#: packages/admin/src/components/dashboard/ContentInsights.tsx:142
+#: packages/admin/src/components/dashboard/ContentInsights.tsx:143
 msgid "{total, plural, one {# entry published in the last 12 weeks} other {# entries published in the last 12 weeks}}"
 msgstr "{total, plural, one {# entry published in the last 12 weeks} other {# entries published in the last 12 weeks}}"
 
@@ -1604,11 +1604,11 @@ msgstr "{total, plural, one {# entry published in the last 12 weeks} other {# en
 msgid "{total, plural, one {# item} other {# items}}"
 msgstr "{total, plural, one {# item} other {# items}}"
 
-#: packages/admin/src/components/Dashboard.tsx:874
+#: packages/admin/src/components/Dashboard.tsx:875
 msgid "{totalDrafts, plural, one {Draft} other {Drafts}}"
 msgstr "{totalDrafts, plural, one {Draft} other {Drafts}}"
 
-#: packages/admin/src/components/Dashboard.tsx:880
+#: packages/admin/src/components/Dashboard.tsx:881
 msgid "{totalScheduled, plural, one {Scheduled} other {Scheduled}}"
 msgstr "{totalScheduled, plural, one {Scheduled} other {Scheduled}}"
 
@@ -3419,7 +3419,7 @@ msgstr "Assets in {0}'s folder marked for the brand kit. Mark an asset from its 
 msgid "Assign WordPress authors to EmDash users. Posts will be attributed to the selected user."
 msgstr "Assign WordPress authors to EmDash users. Posts will be attributed to the selected user."
 
-#: packages/admin/src/components/dashboard/TasksCard.tsx:47
+#: packages/admin/src/components/dashboard/TasksCard.tsx:49
 msgid "Assign work with New task in the header, or Add task on an entry."
 msgstr "Assign work with New task in the header, or Add task on an entry."
 
@@ -3470,7 +3470,7 @@ msgstr "Audio"
 
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:276
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:536
-#: packages/admin/src/components/multisite/OrganizationsPage.tsx:166
+#: packages/admin/src/components/multisite/OrganizationsPage.tsx:172
 #: packages/admin/src/router.tsx:3829
 msgid "Audit history"
 msgstr "Audit history"
@@ -4014,7 +4014,7 @@ msgstr "Can’t reach EmDash"
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:608
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:737
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:1210
-#: packages/admin/src/components/multisite/OrganizationsPage.tsx:255
+#: packages/admin/src/components/multisite/OrganizationsPage.tsx:261
 #: packages/admin/src/components/multisite/RolesSection.tsx:504
 #: packages/admin/src/components/multisite/SiteSettingsFields.tsx:216
 #: packages/admin/src/components/multisite/TeamsSection.tsx:235
@@ -4744,12 +4744,18 @@ msgstr "Click this link to sign in to {siteName}:"
 msgid "Click to copy"
 msgstr "Click to copy"
 
+#. js-lingui-explicit-id
+#: packages/admin/src/locales/server.ts:134
+msgid "visualEditing.close"
+msgstr "Close"
+
 #: packages/admin/src/components/BulkTagDialog.tsx:275
 #: packages/admin/src/components/calendar/CalendarEntryPanel.tsx:328
 #: packages/admin/src/components/comments/CommentDetail.tsx:60
 #: packages/admin/src/components/ContentPickerModal.tsx:229
 #: packages/admin/src/components/ContentPickerModal.tsx:235
 #: packages/admin/src/components/ContentPickerModal.tsx:239
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:190
 #: packages/admin/src/components/DetailsPanel.tsx:52
 #: packages/admin/src/components/editor/ImageDetailPanel.tsx:628
 #: packages/admin/src/components/editor/ImageDetailPanel.tsx:630
@@ -4769,11 +4775,6 @@ msgstr "Click to copy"
 #: packages/admin/src/components/ToolbarFilters.tsx:50
 #: packages/admin/src/locales/KumoTranslationsProvider.tsx:13
 msgid "Close"
-msgstr "Close"
-
-#. js-lingui-explicit-id
-#: packages/admin/src/locales/server.ts:134
-msgid "visualEditing.close"
 msgstr "Close"
 
 #: packages/admin/src/components/BylineCreditsEditor.tsx:326
@@ -4939,7 +4940,7 @@ msgstr "Columns"
 msgid "Columns distributed evenly"
 msgstr "Columns distributed evenly"
 
-#: packages/admin/src/components/Dashboard.tsx:1099
+#: packages/admin/src/components/Dashboard.tsx:1100
 msgid "Coming up"
 msgstr "Coming up"
 
@@ -5083,11 +5084,12 @@ msgstr "Companies that may use it"
 msgid "Companies that may use them"
 msgstr "Companies that may use them"
 
-#: packages/admin/src/components/dashboard/CompanyInsights.tsx:50
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:66
 msgid "Company and site"
 msgstr "Company and site"
 
-#: packages/admin/src/components/dashboard/CompanyInsights.tsx:43
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:56
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:101
 msgid "Compare companies"
 msgstr "Compare companies"
 
@@ -5207,7 +5209,7 @@ msgstr "content"
 #: packages/admin/src/components/AdminCommandPalette.tsx:411
 #: packages/admin/src/components/comments/CommentDetail.tsx:106
 #: packages/admin/src/components/comments/CommentInbox.tsx:359
-#: packages/admin/src/components/Dashboard.tsx:1000
+#: packages/admin/src/components/Dashboard.tsx:1001
 #: packages/admin/src/components/SectionEditor.tsx:197
 #: packages/admin/src/components/Sidebar.tsx:470
 #: packages/admin/src/components/Widgets.tsx:986
@@ -5492,7 +5494,7 @@ msgstr "Could not insert section"
 msgid "Could not load {pluralLower}."
 msgstr "Could not load {pluralLower}."
 
-#: packages/admin/src/components/Dashboard.tsx:723
+#: packages/admin/src/components/Dashboard.tsx:724
 msgid "Could not load dashboard data"
 msgstr "Could not load dashboard data"
 
@@ -5520,7 +5522,7 @@ msgstr "Could not load team activity"
 msgid "Could not load the calendar"
 msgstr "Could not load the calendar"
 
-#: packages/admin/src/components/Dashboard.tsx:1105
+#: packages/admin/src/components/Dashboard.tsx:1106
 msgid "Could not load the publishing calendar"
 msgstr "Could not load the publishing calendar"
 
@@ -5831,7 +5833,7 @@ msgstr "Create one in WordPress: Users → Profile → Application Passwords"
 msgid "Create one to let entries here link to entries in another content type."
 msgstr "Create one to let entries here link to entries in another content type."
 
-#: packages/admin/src/components/multisite/OrganizationsPage.tsx:261
+#: packages/admin/src/components/multisite/OrganizationsPage.tsx:267
 msgid "Create organization"
 msgstr "Create organization"
 
@@ -6001,7 +6003,7 @@ msgid "Creating cropped copy..."
 msgstr "Creating cropped copy..."
 
 #: packages/admin/src/components/MenuList.tsx:244
-#: packages/admin/src/components/multisite/OrganizationsPage.tsx:261
+#: packages/admin/src/components/multisite/OrganizationsPage.tsx:267
 #: packages/admin/src/components/Redirects.tsx:311
 #: packages/admin/src/components/RelationFormPanel.tsx:148
 #: packages/admin/src/components/Sections.tsx:306
@@ -6877,7 +6879,7 @@ msgid "Disconnecting..."
 msgstr "Disconnecting..."
 
 #: packages/admin/src/components/CoreUpdateBanner.tsx:76
-#: packages/admin/src/components/Dashboard.tsx:606
+#: packages/admin/src/components/Dashboard.tsx:607
 #: packages/admin/src/components/editor/ImageUploadExtension.ts:117
 #: packages/admin/src/components/editorial/MarginComments.tsx:543
 #: packages/admin/src/components/EditorPreviewPane.tsx:495
@@ -6890,7 +6892,7 @@ msgstr "Dismiss"
 msgid "Dismiss completed {0}"
 msgstr "Dismiss completed {0}"
 
-#: packages/admin/src/components/Dashboard.tsx:707
+#: packages/admin/src/components/Dashboard.tsx:708
 msgid "Dismiss import suggestion"
 msgstr "Dismiss import suggestion"
 
@@ -7114,7 +7116,7 @@ msgid "draft, published, or archived"
 msgstr "draft, published, or archived"
 
 #: packages/admin/src/components/ContentTypeEditor.tsx:93
-#: packages/admin/src/components/Dashboard.tsx:1032
+#: packages/admin/src/components/Dashboard.tsx:1033
 #: packages/admin/src/components/tasks/ForMePage.tsx:451
 msgid "Drafts"
 msgstr "Drafts"
@@ -7123,8 +7125,8 @@ msgstr "Drafts"
 msgid "Drafts & Private"
 msgstr "Drafts & Private"
 
-#: packages/admin/src/components/dashboard/ContentInsights.tsx:218
-#: packages/admin/src/components/dashboard/ContentInsights.tsx:261
+#: packages/admin/src/components/dashboard/ContentInsights.tsx:217
+#: packages/admin/src/components/dashboard/ContentInsights.tsx:260
 msgid "Drafts idle for 14+ days"
 msgstr "Drafts idle for 14+ days"
 
@@ -7441,7 +7443,7 @@ msgstr "Edit image"
 msgid "Edit image {0}"
 msgstr "Edit image {0}"
 
-#: packages/admin/src/components/Dashboard.tsx:765
+#: packages/admin/src/components/Dashboard.tsx:766
 msgid "Edit landing page"
 msgstr "Edit landing page"
 
@@ -8092,7 +8094,7 @@ msgstr "Enter your WordPress site URL"
 msgid "Entries"
 msgstr "Entries"
 
-#: packages/admin/src/components/dashboard/ContentInsights.tsx:163
+#: packages/admin/src/components/dashboard/ContentInsights.tsx:164
 msgid "Entries published per week"
 msgstr "Entries published per week"
 
@@ -8215,7 +8217,7 @@ msgstr "Everyone who can sign in to this admin, the organizations they belong to
 msgid "Everything is shown again, in the default order."
 msgstr "Everything is shown again, in the default order."
 
-#: packages/admin/src/components/dashboard/ContentInsights.tsx:271
+#: packages/admin/src/components/dashboard/ContentInsights.tsx:270
 msgid "Everything published was updated recently."
 msgstr "Everything published was updated recently."
 
@@ -8764,7 +8766,7 @@ msgstr "Failed to discard draft"
 msgid "Failed to disconnect the application"
 msgstr "Failed to disconnect the application"
 
-#: packages/admin/src/components/Dashboard.tsx:636
+#: packages/admin/src/components/Dashboard.tsx:637
 #: packages/admin/src/lib/api/dashboard.ts:76
 msgid "Failed to dismiss scheduled publication rejection"
 msgstr "Failed to dismiss scheduled publication rejection"
@@ -9243,7 +9245,7 @@ msgstr "Failed to load notifications"
 msgid "Failed to load organization"
 msgstr "Failed to load organization"
 
-#: packages/admin/src/components/multisite/OrganizationsPage.tsx:76
+#: packages/admin/src/components/multisite/OrganizationsPage.tsx:82
 #: packages/admin/src/lib/api/multisite.ts:223
 #: packages/admin/src/lib/api/multisite.ts:241
 msgid "Failed to load organizations"
@@ -10175,8 +10177,8 @@ msgstr "First version"
 msgid "First-time commenters only"
 msgstr "First-time commenters only"
 
-#: packages/admin/src/components/dashboard/ContentInsights.tsx:246
-#: packages/admin/src/components/dashboard/ContentInsights.tsx:252
+#: packages/admin/src/components/dashboard/ContentInsights.tsx:245
+#: packages/admin/src/components/dashboard/ContentInsights.tsx:251
 msgid "Fix"
 msgstr "Fix"
 
@@ -10288,7 +10290,7 @@ msgstr "For example, Diwali offer"
 msgid "For example, Royalty-free, Getty Images"
 msgstr "For example, Royalty-free, Getty Images"
 
-#: packages/admin/src/components/dashboard/TasksCard.tsx:31
+#: packages/admin/src/components/dashboard/TasksCard.tsx:33
 #: packages/admin/src/components/Sidebar.tsx:490
 #: packages/admin/src/components/tasks/ForMePage.tsx:398
 #: packages/admin/src/components/tasks/ForMePage.tsx:488
@@ -10530,7 +10532,7 @@ msgstr "Group changes to several entries, preview the whole site with them, and 
 #: packages/admin/src/components/MediaPickerModal.tsx:405
 #: packages/admin/src/components/MediaPickerModal.tsx:434
 #: packages/admin/src/components/multisite/GroupLibraryPage.tsx:62
-#: packages/admin/src/components/multisite/OrganizationsPage.tsx:149
+#: packages/admin/src/components/multisite/OrganizationsPage.tsx:155
 #: packages/admin/src/router.tsx:3836
 msgid "Group library"
 msgstr "Group library"
@@ -10905,7 +10907,11 @@ msgstr "Icon blurred due to image audit"
 msgid "ID"
 msgstr "ID"
 
-#: packages/admin/src/components/dashboard/CompanyInsights.tsx:31
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:49
+msgid "Idle"
+msgstr "Idle"
+
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:38
 msgid "Idle drafts"
 msgstr "Idle drafts"
 
@@ -11033,8 +11039,8 @@ msgstr "Images"
 msgid "Images in the media library of {0}."
 msgstr "Images in the media library of {0}."
 
-#: packages/admin/src/components/dashboard/CompanyInsights.tsx:37
-#: packages/admin/src/components/dashboard/ContentInsights.tsx:250
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:44
+#: packages/admin/src/components/dashboard/ContentInsights.tsx:249
 msgid "Images without alt text"
 msgstr "Images without alt text"
 
@@ -11059,7 +11065,7 @@ msgstr "Import"
 msgid "Import {0}"
 msgstr "Import {0}"
 
-#: packages/admin/src/components/Dashboard.tsx:699
+#: packages/admin/src/components/Dashboard.tsx:700
 msgid "Import a site package"
 msgstr "Import a site package"
 
@@ -11214,8 +11220,9 @@ msgstr "In \"{collection}\", an entry on the site and one in the backup both use
 msgid "In a brand kit"
 msgstr "In a brand kit"
 
-#: packages/admin/src/components/dashboard/CompanyInsights.tsx:32
-#: packages/admin/src/components/dashboard/ContentInsights.tsx:224
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:39
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:48
+#: packages/admin/src/components/dashboard/ContentInsights.tsx:223
 #: packages/admin/src/components/review/EntryReviewBar.tsx:94
 msgid "In review"
 msgstr "In review"
@@ -11372,11 +11379,12 @@ msgstr "Insert table"
 msgid "Insert video"
 msgstr "Insert video"
 
-#: packages/admin/src/components/dashboard/ContentInsights.tsx:205
+#: packages/admin/src/components/dashboard/ContentInsights.tsx:309
+#: packages/admin/src/components/dashboard/ContentInsights.tsx:325
 msgid "Insights"
 msgstr "Insights"
 
-#: packages/admin/src/components/dashboard/ContentInsights.tsx:213
+#: packages/admin/src/components/dashboard/ContentInsights.tsx:212
 msgid "Insights couldn't be loaded."
 msgstr "Insights couldn't be loaded."
 
@@ -11783,7 +11791,7 @@ msgstr "Label (Plural)"
 msgid "Label (Singular)"
 msgstr "Label (Singular)"
 
-#: packages/admin/src/components/Dashboard.tsx:750
+#: packages/admin/src/components/Dashboard.tsx:751
 #: packages/admin/src/components/settings/LandingPageSetting.tsx:51
 #: packages/admin/src/components/Sidebar.tsx:526
 msgid "Landing page"
@@ -12474,7 +12482,7 @@ msgstr "Lowercase letters, numbers and hyphens, unique in {0}."
 msgid "Lowercase letters, numbers and underscores. Reference fields store this."
 msgstr "Lowercase letters, numbers and underscores. Reference fields store this."
 
-#: packages/admin/src/components/multisite/OrganizationsPage.tsx:244
+#: packages/admin/src/components/multisite/OrganizationsPage.tsx:250
 msgid "Lowercase letters, numbers, and hyphens."
 msgstr "Lowercase letters, numbers, and hyphens."
 
@@ -12789,7 +12797,7 @@ msgstr "Medium section heading"
 
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:210
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:897
-#: packages/admin/src/components/multisite/OrganizationsPage.tsx:113
+#: packages/admin/src/components/multisite/OrganizationsPage.tsx:119
 #: packages/admin/src/components/multisite/TeamsSection.tsx:96
 #: packages/admin/src/components/multisite/TeamsSection.tsx:290
 msgid "Members"
@@ -12946,8 +12954,8 @@ msgstr "Missing"
 msgid "Missing alt text"
 msgstr "Missing alt text"
 
-#: packages/admin/src/components/dashboard/ContentInsights.tsx:244
-#: packages/admin/src/components/dashboard/ContentInsights.tsx:285
+#: packages/admin/src/components/dashboard/ContentInsights.tsx:243
+#: packages/admin/src/components/dashboard/ContentInsights.tsx:284
 msgid "Missing SEO description"
 msgstr "Missing SEO description"
 
@@ -12983,7 +12991,7 @@ msgstr "Monthly"
 msgid "Monthly/yearly archives"
 msgstr "Monthly/yearly archives"
 
-#: packages/admin/src/components/Dashboard.tsx:808
+#: packages/admin/src/components/Dashboard.tsx:809
 msgid "More"
 msgstr "More"
 
@@ -13235,7 +13243,7 @@ msgstr "Moving {label} to position {0} of {1}."
 msgid "Moving {label} was cancelled."
 msgstr "Moving {label} was cancelled."
 
-#: packages/admin/src/components/Dashboard.tsx:689
+#: packages/admin/src/components/Dashboard.tsx:690
 msgid "Moving from another EmDash site?"
 msgstr "Moving from another EmDash site?"
 
@@ -13271,8 +13279,8 @@ msgstr "My Awesome Blog"
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:554
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:695
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:822
-#: packages/admin/src/components/multisite/OrganizationsPage.tsx:96
-#: packages/admin/src/components/multisite/OrganizationsPage.tsx:233
+#: packages/admin/src/components/multisite/OrganizationsPage.tsx:102
+#: packages/admin/src/components/multisite/OrganizationsPage.tsx:239
 #: packages/admin/src/components/multisite/RolesSection.tsx:381
 #: packages/admin/src/components/multisite/TeamsSection.tsx:212
 #: packages/admin/src/components/releases/ReleaseFormDialog.tsx:104
@@ -13296,7 +13304,7 @@ msgstr "Name a storage for the Group library in multiSite.groupLibrary in the Em
 msgid "Name or email"
 msgstr "Name or email"
 
-#: packages/admin/src/components/multisite/OrganizationsPage.tsx:210
+#: packages/admin/src/components/multisite/OrganizationsPage.tsx:216
 msgid "Name or slug"
 msgstr "Name or slug"
 
@@ -13416,7 +13424,7 @@ msgstr "New Content Type"
 msgid "New domain"
 msgstr "New domain"
 
-#: packages/admin/src/components/Dashboard.tsx:816
+#: packages/admin/src/components/Dashboard.tsx:817
 msgid "New entry"
 msgstr "New entry"
 
@@ -13432,8 +13440,8 @@ msgstr "New folder"
 msgid "New leads"
 msgstr "New leads"
 
-#: packages/admin/src/components/multisite/OrganizationsPage.tsx:172
-#: packages/admin/src/components/multisite/OrganizationsPage.tsx:226
+#: packages/admin/src/components/multisite/OrganizationsPage.tsx:178
+#: packages/admin/src/components/multisite/OrganizationsPage.tsx:232
 msgid "New organization"
 msgstr "New organization"
 
@@ -13513,7 +13521,7 @@ msgstr "Newest"
 msgid "News"
 msgstr "News"
 
-#: packages/admin/src/components/dashboard/CompanyInsights.tsx:101
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:157
 #: packages/admin/src/components/FieldEditor.tsx:1848
 #: packages/admin/src/components/tasks/ForMePage.tsx:120
 #: packages/admin/src/components/ThemeMarketplaceDetail.tsx:315
@@ -13668,7 +13676,7 @@ msgstr "No changes"
 msgid "No changes match these filters."
 msgstr "No changes match these filters."
 
-#: packages/admin/src/components/Dashboard.tsx:1005
+#: packages/admin/src/components/Dashboard.tsx:1006
 msgid "No collections configured"
 msgstr "No collections configured"
 
@@ -13745,7 +13753,7 @@ msgstr "No domains configured. Users must be invited individually."
 msgid "No done tasks yet."
 msgstr "No done tasks yet."
 
-#: packages/admin/src/components/dashboard/ContentInsights.tsx:264
+#: packages/admin/src/components/dashboard/ContentInsights.tsx:263
 msgid "No draft has been idle that long."
 msgstr "No draft has been idle that long."
 
@@ -13773,7 +13781,7 @@ msgstr "No email provider configured. Share this link manually."
 msgid "No EmDash users found"
 msgstr "No EmDash users found"
 
-#: packages/admin/src/components/Dashboard.tsx:1024
+#: packages/admin/src/components/Dashboard.tsx:1025
 msgid "No entries"
 msgstr "No entries"
 
@@ -14000,7 +14008,7 @@ msgstr "No open comments"
 msgid "No open releases. Create one, then add entries from the release or from each entry's editor."
 msgstr "No open releases. Create one, then add entries from the release or from each entry's editor."
 
-#: packages/admin/src/components/dashboard/TasksCard.tsx:45
+#: packages/admin/src/components/dashboard/TasksCard.tsx:47
 msgid "No open tasks"
 msgstr "No open tasks"
 
@@ -14017,11 +14025,11 @@ msgstr "No open tasks on this entry."
 msgid "No organization"
 msgstr "No organization"
 
-#: packages/admin/src/components/multisite/OrganizationsPage.tsx:192
+#: packages/admin/src/components/multisite/OrganizationsPage.tsx:198
 msgid "No organizations match."
 msgstr "No organizations match."
 
-#: packages/admin/src/components/multisite/OrganizationsPage.tsx:194
+#: packages/admin/src/components/multisite/OrganizationsPage.tsx:200
 msgid "No organizations yet. Create one to add sites and members."
 msgstr "No organizations yet. Create one to add sites and members."
 
@@ -14073,7 +14081,7 @@ msgstr "No plugins match \"{debouncedQuery}\"."
 msgid "No public URL available"
 msgstr "No public URL available"
 
-#: packages/admin/src/components/Dashboard.tsx:1168
+#: packages/admin/src/components/Dashboard.tsx:1169
 msgid "No recent activity"
 msgstr "No recent activity"
 
@@ -14134,7 +14142,7 @@ msgstr "No sections found"
 msgid "No sections yet"
 msgstr "No sections yet"
 
-#: packages/admin/src/components/dashboard/CompanyInsights.tsx:36
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:43
 msgid "No SEO description"
 msgstr "No SEO description"
 
@@ -14350,12 +14358,12 @@ msgstr "Not set"
 msgid "Not set. Crops keep the center in view."
 msgstr "Not set. Crops keep the center in view."
 
-#: packages/admin/src/components/dashboard/CompanyInsights.tsx:34
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:41
 msgid "Not updated 6+ months"
 msgstr "Not updated 6+ months"
 
-#: packages/admin/src/components/dashboard/ContentInsights.tsx:231
-#: packages/admin/src/components/dashboard/ContentInsights.tsx:268
+#: packages/admin/src/components/dashboard/ContentInsights.tsx:230
+#: packages/admin/src/components/dashboard/ContentInsights.tsx:267
 msgid "Not updated for 6+ months"
 msgstr "Not updated for 6+ months"
 
@@ -14379,11 +14387,11 @@ msgstr "Nothing from this entry is live now."
 msgid "Nothing has come in since {since}."
 msgstr "Nothing has come in since {since}."
 
-#: packages/admin/src/components/Dashboard.tsx:1109
+#: packages/admin/src/components/Dashboard.tsx:1110
 msgid "Nothing is due to publish in the next two months"
 msgstr "Nothing is due to publish in the next two months"
 
-#: packages/admin/src/components/dashboard/ContentInsights.tsx:278
+#: packages/admin/src/components/dashboard/ContentInsights.tsx:277
 msgid "Nothing is scheduled for the next 7 days."
 msgstr "Nothing is scheduled for the next 7 days."
 
@@ -14604,7 +14612,7 @@ msgid "Open"
 msgstr "Open"
 
 #. placeholder {0}: org.name
-#: packages/admin/src/components/multisite/OrganizationsPage.tsx:188
+#: packages/admin/src/components/multisite/OrganizationsPage.tsx:194
 msgid "Open {0}"
 msgstr "Open {0}"
 
@@ -14675,11 +14683,15 @@ msgstr "Open release"
 msgid "Open setup"
 msgstr "Open setup"
 
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:194
+msgid "Open site"
+msgstr "Open site"
+
 #: packages/admin/src/components/dashboard/AllCompanies.tsx:214
 msgid "Open site health"
 msgstr "Open site health"
 
-#: packages/admin/src/components/dashboard/TasksCard.tsx:26
+#: packages/admin/src/components/dashboard/TasksCard.tsx:28
 msgid "Open tasks"
 msgstr "Open tasks"
 
@@ -14805,7 +14817,7 @@ msgstr "Ordered page-building blocks"
 msgid "Organization"
 msgstr "Organization"
 
-#: packages/admin/src/components/multisite/OrganizationsPage.tsx:63
+#: packages/admin/src/components/multisite/OrganizationsPage.tsx:69
 msgid "Organization created"
 msgstr "Organization created"
 
@@ -14814,7 +14826,7 @@ msgstr "Organization created"
 msgid "Organization role"
 msgstr "Organization role"
 
-#: packages/admin/src/components/multisite/OrganizationsPage.tsx:68
+#: packages/admin/src/components/multisite/OrganizationsPage.tsx:74
 #: packages/admin/src/components/multisite/PeoplePage.tsx:100
 #: packages/admin/src/components/multisite/PeoplePage.tsx:200
 #: packages/admin/src/components/multisite/PeoplePage.tsx:202
@@ -14824,7 +14836,7 @@ msgstr "Organization role"
 msgid "Organizations"
 msgstr "Organizations"
 
-#: packages/admin/src/components/multisite/OrganizationsPage.tsx:69
+#: packages/admin/src/components/multisite/OrganizationsPage.tsx:75
 msgid "Organizations group sites and the people who work on them. A member's role in an organization applies to all of its sites."
 msgstr "Organizations group sites and the people who work on them. A member's role in an organization applies to all of its sites."
 
@@ -14897,7 +14909,7 @@ msgstr "Overdue, due {date}"
 msgid "Overrides the page title in search engine results"
 msgstr "Overrides the page title in search engine results"
 
-#: packages/admin/src/components/Dashboard.tsx:907
+#: packages/admin/src/components/Dashboard.tsx:908
 msgid "Overview"
 msgstr "Overview"
 
@@ -14920,7 +14932,7 @@ msgstr "Package digest"
 msgid "Package downloaded"
 msgstr "Package downloaded"
 
-#: packages/admin/src/components/dashboard/CompanyInsights.tsx:86
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:142
 msgid "Page {current} of {pageCount}"
 msgstr "Page {current} of {pageCount}"
 
@@ -14947,7 +14959,7 @@ msgstr "Page number"
 msgid "Page size"
 msgstr "Page size"
 
-#: packages/admin/src/components/dashboard/CompanyInsights.tsx:83
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:139
 #: packages/admin/src/components/PagedDataTable.tsx:465
 #: packages/admin/src/components/PluginManager.tsx:502
 #: packages/admin/src/components/tasks/ForMePage.tsx:107
@@ -15610,7 +15622,7 @@ msgstr "Preview site"
 msgid "Preview unavailable for this format"
 msgstr "Preview unavailable for this format"
 
-#: packages/admin/src/components/dashboard/CompanyInsights.tsx:93
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:149
 #: packages/admin/src/components/tasks/ForMePage.tsx:112
 #: packages/admin/src/components/ThemeMarketplaceDetail.tsx:308
 msgid "Previous"
@@ -15763,8 +15775,9 @@ msgstr "Publish, unpublish, schedule, and unschedule content"
 #: packages/admin/src/components/ContentList.tsx:1087
 #: packages/admin/src/components/ContentStatusBadge.tsx:59
 #: packages/admin/src/components/ContentTypeEditor.tsx:666
-#: packages/admin/src/components/Dashboard.tsx:1030
-#: packages/admin/src/components/dashboard/ContentInsights.tsx:167
+#: packages/admin/src/components/Dashboard.tsx:1031
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:50
+#: packages/admin/src/components/dashboard/ContentInsights.tsx:168
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:36
 #: packages/admin/src/components/releases/release-display.tsx:13
 #: packages/admin/src/components/releases/ReleasesPage.tsx:88
@@ -15803,11 +15816,11 @@ msgstr "Published At"
 msgid "Published by <0/>"
 msgstr "Published by <0/>"
 
-#: packages/admin/src/components/dashboard/ContentInsights.tsx:258
+#: packages/admin/src/components/dashboard/ContentInsights.tsx:257
 msgid "Published per week"
 msgstr "Published per week"
 
-#: packages/admin/src/components/dashboard/CompanyInsights.tsx:33
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:40
 msgid "Published, 12 weeks"
 msgstr "Published, 12 weeks"
 
@@ -16012,7 +16025,7 @@ msgstr "Rebuilding search and caches"
 msgid "Receipt digest"
 msgstr "Receipt digest"
 
-#: packages/admin/src/components/Dashboard.tsx:1163
+#: packages/admin/src/components/Dashboard.tsx:1164
 msgid "Recent Activity"
 msgstr "Recent Activity"
 
@@ -16119,7 +16132,7 @@ msgstr "Refresh status before continuing."
 msgid "Refresh the page or open Site health."
 msgstr "Refresh the page or open Site health."
 
-#: packages/admin/src/components/Dashboard.tsx:724
+#: packages/admin/src/components/Dashboard.tsx:725
 msgid "Refresh the page or try again."
 msgstr "Refresh the page or try again."
 
@@ -17496,7 +17509,7 @@ msgid "Saved \"{0}\"."
 msgstr "Saved \"{0}\"."
 
 #. placeholder {0}: formatRelativeTime(entry.at, i18n.locale)
-#: packages/admin/src/components/dashboard/ContentInsights.tsx:196
+#: packages/admin/src/components/dashboard/ContentInsights.tsx:204
 msgid "saved {0}"
 msgstr "saved {0}"
 
@@ -17628,7 +17641,7 @@ msgstr "Scheduled"
 msgid "Scheduled changes"
 msgstr "Scheduled changes"
 
-#: packages/admin/src/components/Dashboard.tsx:561
+#: packages/admin/src/components/Dashboard.tsx:562
 msgid "Scheduled content was not published"
 msgstr "Scheduled content was not published"
 
@@ -17650,13 +17663,13 @@ msgstr "Scheduled publication"
 msgid "Scheduled publishing"
 msgstr "Scheduled publishing"
 
-#: packages/admin/src/components/Dashboard.tsx:644
+#: packages/admin/src/components/Dashboard.tsx:645
 msgid "Scheduled publishing needs attention"
 msgstr "Scheduled publishing needs attention"
 
-#: packages/admin/src/components/dashboard/CompanyInsights.tsx:35
-#: packages/admin/src/components/dashboard/ContentInsights.tsx:237
-#: packages/admin/src/components/dashboard/ContentInsights.tsx:275
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:42
+#: packages/admin/src/components/dashboard/ContentInsights.tsx:236
+#: packages/admin/src/components/dashboard/ContentInsights.tsx:274
 msgid "Scheduled this week"
 msgstr "Scheduled this week"
 
@@ -17732,7 +17745,7 @@ msgstr "SCSS"
 
 #: packages/admin/src/components/ContentTypeEditor.tsx:108
 #: packages/admin/src/components/multisite/GroupLibraryPage.tsx:341
-#: packages/admin/src/components/multisite/OrganizationsPage.tsx:215
+#: packages/admin/src/components/multisite/OrganizationsPage.tsx:221
 #: packages/admin/src/components/multisite/PeoplePage.tsx:175
 #: packages/admin/src/components/Settings.tsx:228
 #: packages/admin/src/components/Settings.tsx:228
@@ -17870,7 +17883,7 @@ msgstr "Search or create {label}…"
 msgid "Search or type a URL"
 msgstr "Search or type a URL"
 
-#: packages/admin/src/components/multisite/OrganizationsPage.tsx:209
+#: packages/admin/src/components/multisite/OrganizationsPage.tsx:215
 msgid "Search organizations"
 msgstr "Search organizations"
 
@@ -18653,7 +18666,7 @@ msgstr "Show token"
 
 #. placeholder {0}: list.items.length
 #. placeholder {1}: list.total
-#: packages/admin/src/components/dashboard/ContentInsights.tsx:125
+#: packages/admin/src/components/dashboard/ContentInsights.tsx:126
 msgid "Showing {0} of {1}"
 msgstr "Showing {0} of {1}"
 
@@ -18863,7 +18876,7 @@ msgid "Site Export"
 msgstr "Site Export"
 
 #: packages/admin/src/components/dashboard/OpsWidgets.tsx:417
-#: packages/admin/src/components/multisite/OrganizationsPage.tsx:159
+#: packages/admin/src/components/multisite/OrganizationsPage.tsx:165
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:358
 #: packages/admin/src/router.tsx:3818
 msgid "Site health"
@@ -18965,7 +18978,7 @@ msgstr "Sitemaps and absolute URLs in search and social metadata will use the ne
 #: packages/admin/src/components/dashboard/AllCompanies.tsx:132
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:207
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:438
-#: packages/admin/src/components/multisite/OrganizationsPage.tsx:106
+#: packages/admin/src/components/multisite/OrganizationsPage.tsx:112
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:321
 msgid "Sites"
 msgstr "Sites"
@@ -19028,8 +19041,8 @@ msgstr "Skipped because another account uses the email: {0}"
 #: packages/admin/src/components/FieldEditor.tsx:1678
 #: packages/admin/src/components/FieldEditor.tsx:1681
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:564
-#: packages/admin/src/components/multisite/OrganizationsPage.tsx:99
-#: packages/admin/src/components/multisite/OrganizationsPage.tsx:243
+#: packages/admin/src/components/multisite/OrganizationsPage.tsx:105
+#: packages/admin/src/components/multisite/OrganizationsPage.tsx:249
 #: packages/admin/src/components/multisite/RolesSection.tsx:392
 #: packages/admin/src/components/multisite/TeamsSection.tsx:223
 #: packages/admin/src/components/RelationForm.tsx:435
@@ -19266,7 +19279,7 @@ msgstr "Stable identifier for your site, such as primary or footer."
 msgid "Staging"
 msgstr "Staging"
 
-#: packages/admin/src/components/dashboard/ContentInsights.tsx:233
+#: packages/admin/src/components/dashboard/ContentInsights.tsx:232
 msgid "Stale"
 msgstr "Stale"
 
@@ -19360,7 +19373,7 @@ msgstr "Status"
 msgid "Status code"
 msgstr "Status code"
 
-#: packages/admin/src/components/Dashboard.tsx:1235
+#: packages/admin/src/components/Dashboard.tsx:1236
 msgid "Status: {status}"
 msgstr "Status: {status}"
 
@@ -19406,7 +19419,7 @@ msgstr "Structure"
 msgid "Structured"
 msgstr "Structured"
 
-#: packages/admin/src/components/dashboard/ContentInsights.tsx:220
+#: packages/admin/src/components/dashboard/ContentInsights.tsx:219
 msgid "Stuck"
 msgstr "Stuck"
 
@@ -19603,7 +19616,7 @@ msgstr "Tasks assigned to you, mentions, reviews waiting for you, and your draft
 msgid "Tasks assigned to you, mentions, reviews waiting for you, and your drafts."
 msgstr "Tasks assigned to you, mentions, reviews waiting for you, and your drafts."
 
-#: packages/admin/src/components/dashboard/TasksCard.tsx:42
+#: packages/admin/src/components/dashboard/TasksCard.tsx:44
 msgid "Tasks couldn't be loaded."
 msgstr "Tasks couldn't be loaded."
 
@@ -20922,7 +20935,7 @@ msgstr "This site can’t receive an import"
 msgid "This site has no content yet, so it can receive an import. Choose a .emdash package file. It is checked in your browser and uploaded in parts; nothing on this site changes until you review and confirm the import."
 msgstr "This site has no content yet, so it can receive an import. Choose a .emdash package file. It is checked in your browser and uploaded in parts; nothing on this site changes until you review and confirm the import."
 
-#: packages/admin/src/components/Dashboard.tsx:690
+#: packages/admin/src/components/Dashboard.tsx:691
 msgid "This site has no content yet, so you can import a .emdash package exported from another EmDash site."
 msgstr "This site has no content yet, so you can import a .emdash package exported from another EmDash site."
 
@@ -20941,6 +20954,10 @@ msgstr "This site holds partial data from an earlier import"
 #: packages/admin/src/components/settings/transfer/ImportReview.tsx:388
 msgid "This site was set up with starter content. It has no entries of its own, and the import deletes it before adding the package’s content."
 msgstr "This site was set up with starter content. It has no entries of its own, and the import deletes it before adding the package’s content."
+
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:186
+msgid "This site's numbers couldn't be read."
+msgstr "This site's numbers couldn't be read."
 
 #: packages/admin/src/components/BylineFieldEditor.tsx:161
 #: packages/admin/src/components/FieldEditor.tsx:529
@@ -21433,12 +21450,13 @@ msgstr "Unable to reach marketplace"
 
 #: packages/admin/src/components/ContentSettingsPanel.tsx:1520
 #: packages/admin/src/components/ContentSettingsPanel.tsx:1537
-#: packages/admin/src/components/dashboard/TasksCard.tsx:71
+#: packages/admin/src/components/dashboard/TasksCard.tsx:73
 #: packages/admin/src/components/tasks/TaskRow.tsx:127
 msgid "Unassigned"
 msgstr "Unassigned"
 
-#: packages/admin/src/components/dashboard/CompanyInsights.tsx:73
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:92
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:131
 msgid "Unavailable"
 msgstr "Unavailable"
 
@@ -21539,8 +21557,8 @@ msgstr "Unnamed application"
 msgid "Unnamed passkey"
 msgstr "Unnamed passkey"
 
-#: packages/admin/src/components/dashboard/ContentInsights.tsx:115
-#: packages/admin/src/components/dashboard/TasksCard.tsx:71
+#: packages/admin/src/components/dashboard/ContentInsights.tsx:116
+#: packages/admin/src/components/dashboard/TasksCard.tsx:73
 #: packages/admin/src/components/tasks/AssigneeField.tsx:45
 #: packages/admin/src/components/tasks/TaskRow.tsx:73
 msgid "Unnamed person"
@@ -21645,8 +21663,8 @@ msgid "Until {0}"
 msgstr "Until {0}"
 
 #: packages/admin/src/components/BlockListField.tsx:401
-#: packages/admin/src/components/Dashboard.tsx:1123
-#: packages/admin/src/components/Dashboard.tsx:1177
+#: packages/admin/src/components/Dashboard.tsx:1124
+#: packages/admin/src/components/Dashboard.tsx:1178
 #: packages/admin/src/components/dashboard/OpsWidgets.tsx:205
 #: packages/admin/src/components/MediaUsedIn.tsx:320
 msgid "Untitled"
@@ -21841,7 +21859,7 @@ msgstr "Upload files here or move media here from Media Details."
 msgid "Upload images, videos, and documents to keep reusable assets in one place."
 msgstr "Upload images, videos, and documents to keep reusable assets in one place."
 
-#: packages/admin/src/components/Dashboard.tsx:845
+#: packages/admin/src/components/Dashboard.tsx:846
 msgid "Upload Media"
 msgstr "Upload Media"
 
@@ -22413,7 +22431,7 @@ msgstr "Vue"
 msgid "Wait for updates already in progress to finish."
 msgstr "Wait for updates already in progress to finish."
 
-#: packages/admin/src/components/dashboard/ContentInsights.tsx:226
+#: packages/admin/src/components/dashboard/ContentInsights.tsx:225
 msgid "Waiting"
 msgstr "Waiting"
 
@@ -22496,13 +22514,13 @@ msgstr "Website"
 msgid "Website URL"
 msgstr "Website URL"
 
-#: packages/admin/src/components/dashboard/ContentInsights.tsx:166
+#: packages/admin/src/components/dashboard/ContentInsights.tsx:167
 msgid "Week of"
 msgstr "Week of"
 
 #. placeholder {0}: label(week.weekStart)
 #. placeholder {1}: i18n.number(week.count)
-#: packages/admin/src/components/dashboard/ContentInsights.tsx:153
+#: packages/admin/src/components/dashboard/ContentInsights.tsx:154
 msgid "Week of {0}: {1}"
 msgstr "Week of {0}: {1}"
 
@@ -22872,11 +22890,11 @@ msgstr "You"
 msgid "You approved this draft."
 msgstr "You approved this draft."
 
-#: packages/admin/src/components/multisite/OrganizationsPage.tsx:195
+#: packages/admin/src/components/multisite/OrganizationsPage.tsx:201
 msgid "You aren't a member of any organization yet. Ask an organization Admin to add you."
 msgstr "You aren't a member of any organization yet. Ask an organization Admin to add you."
 
-#: packages/admin/src/components/multisite/OrganizationsPage.tsx:228
+#: packages/admin/src/components/multisite/OrganizationsPage.tsx:234
 msgid "You become the organization's Admin. Deployment Admins can then add its sites."
 msgstr "You become the organization's Admin. Deployment Admins can then add its sites."
 
@@ -23182,11 +23200,11 @@ msgstr "Your Name"
 msgid "Your name (optional)"
 msgstr "Your name (optional)"
 
-#: packages/admin/src/components/multisite/OrganizationsPage.tsx:181
+#: packages/admin/src/components/multisite/OrganizationsPage.tsx:187
 msgid "Your organizations"
 msgstr "Your organizations"
 
-#: packages/admin/src/components/multisite/OrganizationsPage.tsx:121
+#: packages/admin/src/components/multisite/OrganizationsPage.tsx:127
 #: packages/admin/src/locales/emails.ts:150
 msgid "Your role"
 msgstr "Your role"
