@@ -3,14 +3,13 @@ import { createKyselyAdapter } from "@emdash-cms/auth/adapters/kysely";
 
 import { after } from "../after.js";
 import type { EmDashConfig } from "../astro/integration/runtime.js";
-import { isMainDatabase, type RequestSite, type SiteRouter } from "../astro/middleware/site.js";
+import type { SiteRouter } from "../astro/middleware/site.js";
 import type { EmDashHandlers } from "../astro/types.js";
 import { getClientIp } from "../auth/rate-limit.js";
 import { getTrustedProxyHeaders } from "../auth/trusted-proxy.js";
 import { OptionsRepository } from "../database/repositories/options.js";
-import type { EmDashRuntime } from "../emdash-runtime.js";
 import { oauthSiteRole } from "../multisite/oauth.js";
-import { EmailNotConfiguredError } from "../plugins/email.js";
+import { mainSiteEmailSender, type SiteRunner } from "../multisite/site-services.js";
 import { resolveEmailLocale } from "./email-locale.js";
 import { apiError } from "./error.js";
 import type {
@@ -52,9 +51,6 @@ function accountInviter(
 	};
 }
 
-/** Runs `fn` with another site's runtime, as the admin host's middleware provides. */
-type SiteRunner = <T>(site: RequestSite, fn: (runtime: EmDashRuntime) => Promise<T>) => Promise<T>;
-
 /**
  * The email pipeline invitation emails go through: the admin host's own when
  * it has an active provider, otherwise that of the first site on the
@@ -70,22 +66,8 @@ async function inviteEmailSender(
 	const own = emdash.email;
 	if (own?.isAvailable()) return (message) => own.send(message, "system");
 	if (!runOnSite) return null;
-	const active = await router.controlPlane
-		.selectFrom("_emdash_sites")
-		.select(["id", "database_ref"])
-		.where("status", "=", "active")
-		.orderBy("created_at")
-		.execute();
-	const main = active.find((row) => isMainDatabase(router.deployment, row.database_ref));
-	const site = main ? await router.siteById(main.id) : null;
-	if (!site) return null;
-	const available = await runOnSite(site, async (runtime) => runtime.email?.isAvailable() ?? false);
-	if (!available) return null;
-	return (message) =>
-		runOnSite(site, async (runtime) => {
-			if (!runtime.email) throw new EmailNotConfiguredError();
-			await runtime.email.send(message, "system");
-		});
+	const main = await mainSiteEmailSender(router, runOnSite);
+	return main ? (message) => main(message, "system") : null;
 }
 
 /** Writes invitation emails in the admin's branding. */

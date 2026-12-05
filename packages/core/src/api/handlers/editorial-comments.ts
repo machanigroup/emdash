@@ -26,6 +26,8 @@ import {
 	type EditorialUser,
 } from "../../editorial/mentions.js";
 import type { EditorialCommentCreated } from "../../editorial/notifications.js";
+import { NotificationRepository } from "../../notifications/repository.js";
+import { getRequestContext } from "../../request-context.js";
 import { entryEditAccess } from "../authorize.js";
 import { ErrorCode } from "../errors.js";
 import { decodeRev, validateRev } from "../rev.js";
@@ -184,6 +186,8 @@ async function checkMentions(
 		);
 	}
 	if (ids.length === 0) return null;
+	// A member who hasn't opened this site yet has no copy of their account here.
+	await getRequestContext()?.siteServices?.refreshAccounts(db, ids);
 	const users = await findEditorialUsers(db, ids);
 	const invalid = ids.find((id) => !users.get(id)?.canComment);
 	if (invalid) {
@@ -387,6 +391,7 @@ export function handleEditorialThreadDelete(
 			} else if (!(await threads.deleteThreadIfOnlyAuthor(threadId, actor.id))) {
 				return fail(ErrorCode.FORBIDDEN, "You can't delete this thread");
 			}
+			await new NotificationRepository(trx).deleteForThread(threadId);
 			return { success: true, data: { deleted: true, threadId } };
 		}),
 	);
@@ -507,6 +512,10 @@ export function handleEditorialCommentDelete(
 					threadId,
 					now: now(),
 				});
+				await new NotificationRepository(trx).deleteForThread(
+					threadId,
+					threadDeleted ? undefined : commentId,
+				);
 				if (threadDeleted) return { success: true, data: { threadDeleted, thread: null } };
 				const view = await threadView(trx, actor, entry, threadId);
 				if (!view.success) return view;
@@ -609,6 +618,8 @@ export function handleEditorialMentionable(
 	return run("list mentionable users", async () => {
 		const entry = await loadEntry(db, ref);
 		if (isFailure(entry)) return entry;
-		return { success: true, data: { items: await searchMentionableUsers(db, query) } };
+		const site = getRequestContext()?.siteServices;
+		const items = site ? await site.searchMembers(query) : await searchMentionableUsers(db, query);
+		return { success: true, data: { items } };
 	});
 }

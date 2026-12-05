@@ -514,6 +514,16 @@ export {
 } from "./multisite.js";
 export { type UserSession, fetchSessions, revokeOtherSessions, revokeSession } from "./sessions.js";
 
+// In-app notifications
+export {
+	type NotificationItem,
+	type NotificationKind,
+	type NotificationPage,
+	fetchNotifications,
+	fetchUnreadNotificationCount,
+	markNotificationsRead,
+} from "./notifications.js";
+
 // Editorial comment threads
 export {
 	type EditorialAnchorUpdate,

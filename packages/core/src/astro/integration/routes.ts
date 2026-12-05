@@ -264,6 +264,21 @@ export function injectCoreRoutes(
 	});
 
 	injectRoute({
+		pattern: "/_emdash/api/notifications",
+		entrypoint: resolveRoute("api/notifications/index.ts"),
+	});
+
+	injectRoute({
+		pattern: "/_emdash/api/notifications/unread",
+		entrypoint: resolveRoute("api/notifications/unread.ts"),
+	});
+
+	injectRoute({
+		pattern: "/_emdash/api/notifications/read",
+		entrypoint: resolveRoute("api/notifications/read.ts"),
+	});
+
+	injectRoute({
 		pattern: "/_emdash/api/content/[collection]/[id]/threads/anchors",
 		entrypoint: resolveRoute("api/content/[collection]/[id]/threads/anchors.ts"),
 	});

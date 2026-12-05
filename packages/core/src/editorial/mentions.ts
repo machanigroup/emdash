@@ -1,4 +1,4 @@
-import { sql, type Kysely } from "kysely";
+import { sql, type Kysely, type SelectQueryBuilder } from "kysely";
 
 import { editorialMinRole } from "../api/authorize.js";
 import type { Database } from "../database/types.js";
@@ -60,40 +60,68 @@ export async function findEditorialUsers(
 	return users;
 }
 
-interface MentionablePerson {
+export interface MentionablePerson {
 	id: string;
 	name: string | null;
 	avatarUrl: string | null;
 }
 
-function toPerson(row: { id: string; name: string | null; avatar_url: string | null }) {
+interface PersonRow {
+	id: string;
+	name: string | null;
+	avatar_url: string | null;
+}
+
+function toPerson(row: PersonRow): MentionablePerson {
 	return { id: row.id, name: row.name, avatarUrl: row.avatar_url };
 }
 
-/** Users who may be mentioned, matched by display name. Never includes email addresses. */
-export async function searchMentionableUsers(
-	db: Kysely<Database>,
+/** One page of a people search: a name pattern, or only people with a name. */
+export interface NameSearch {
+	pattern?: string;
+	namedOnly?: boolean;
+	limit: number;
+	offset: number;
+}
+
+/**
+ * Orders a people query by display name, with unnamed people last on every
+ * dialect, and applies one page of a `NameSearch` to it. `nameColumn` and
+ * `idColumn` are column references such as `"name"` or `"u.name"`.
+ */
+export function applyNameSearch<DB, TB extends keyof DB, O>(
+	query: SelectQueryBuilder<DB, TB, O>,
+	nameColumn: string,
+	idColumn: string,
+	search: NameSearch,
+): SelectQueryBuilder<DB, TB, O> {
+	const name = sql.ref(nameColumn);
+	// Unnamed users, including blank names, can't match a typed name, and sort last on every dialect.
+	const displayName = sql`nullif(trim(${name}), '')`;
+	let select = query
+		.orderBy(sql`${displayName} IS NULL`)
+		.orderBy(displayName)
+		.orderBy(sql.ref(idColumn), "asc");
+	if (search.pattern !== undefined) {
+		select = select.where(sql<boolean>`lower(${name}) LIKE lower(${search.pattern}) ESCAPE '\\'`);
+	}
+	if (search.namedOnly) select = select.where(sql<boolean>`${displayName} IS NOT NULL`);
+	return select.limit(search.limit).offset(search.offset);
+}
+
+/**
+ * Up to `EDITORIAL_MENTIONABLE_LIMIT` people whose display name contains
+ * `query`, read through `page`, which runs one `NameSearch` page.
+ */
+export async function findPeopleByName(
+	page: (search: NameSearch) => Promise<PersonRow[]>,
 	query: string,
 ): Promise<MentionablePerson[]> {
-	// Unnamed users, including blank names, can't match a typed name, and sort last on every dialect.
-	const displayName = sql`nullif(trim(name), '')`;
-	const mentionable = () =>
-		db
-			.selectFrom("users")
-			.select(["id", "name", "avatar_url"])
-			.where("disabled", "=", 0)
-			.where("role", ">=", editorialMinRole())
-			.orderBy(sql`${displayName} IS NULL`)
-			.orderBy(displayName)
-			.orderBy("id", "asc");
 	const term = query.trim();
 	if (!NON_ASCII_RE.test(term)) {
-		let select = mentionable();
-		if (term) {
-			const pattern = `%${term.replace(LIKE_ESCAPE_RE, (ch) => `\\${ch}`)}%`;
-			select = select.where(sql<boolean>`lower(name) LIKE lower(${pattern}) ESCAPE '\\'`);
-		}
-		return (await select.limit(EDITORIAL_MENTIONABLE_LIMIT).execute()).map(toPerson);
+		const pattern = term ? `%${term.replace(LIKE_ESCAPE_RE, (ch) => `\\${ch}`)}%` : undefined;
+		const rows = await page({ pattern, limit: EDITORIAL_MENTIONABLE_LIMIT, offset: 0 });
+		return rows.map(toPerson);
 	}
 
 	// SQLite's lower() and LIKE fold only ASCII letters, so other names are matched here.
@@ -105,11 +133,7 @@ export async function searchMentionableUsers(
 		offset += MENTIONABLE_SCAN_BATCH
 	) {
 		// oxlint-disable-next-line no-await-in-loop -- each batch is read only if the earlier ones didn't fill the list
-		const rows = await mentionable()
-			.where(sql<boolean>`${displayName} IS NOT NULL`)
-			.limit(MENTIONABLE_SCAN_BATCH)
-			.offset(offset)
-			.execute();
+		const rows = await page({ namedOnly: true, limit: MENTIONABLE_SCAN_BATCH, offset });
 		for (const row of rows) {
 			if (found.length < EDITORIAL_MENTIONABLE_LIMIT && row.name?.toLowerCase().includes(needle)) {
 				found.push(toPerson(row));
@@ -118,4 +142,25 @@ export async function searchMentionableUsers(
 		if (rows.length < MENTIONABLE_SCAN_BATCH) break;
 	}
 	return found;
+}
+
+/** Users who may be mentioned, matched by display name. Never includes email addresses. */
+export function searchMentionableUsers(
+	db: Kysely<Database>,
+	query: string,
+): Promise<MentionablePerson[]> {
+	return findPeopleByName(
+		(search) =>
+			applyNameSearch(
+				db
+					.selectFrom("users")
+					.select(["id", "name", "avatar_url"])
+					.where("disabled", "=", 0)
+					.where("role", ">=", editorialMinRole()),
+				"name",
+				"id",
+				search,
+			).execute(),
+		query,
+	);
 }

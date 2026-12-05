@@ -124,6 +124,13 @@ import {
 	updateMenuItemBody,
 } from "../schemas/menus.js";
 import {
+	notificationListQuery,
+	notificationListResponseSchema,
+	notificationsReadBody,
+	notificationsReadResponseSchema,
+	notificationUnreadCountResponseSchema,
+} from "../schemas/notifications.js";
+import {
 	createRedirectBody,
 	notFoundListQuery,
 	notFoundPruneBody,
@@ -828,6 +835,66 @@ const contentPaths = {
 				...threadResponse("The new thread", "201"),
 				...authErrors,
 				...standardErrors(400, 404, 409, 500),
+			},
+		},
+	},
+
+	"/_emdash/api/notifications": {
+		get: {
+			operationId: "listNotifications",
+			summary: "List my notifications",
+			description:
+				"The caller's in-app notifications on this site, newest first, with how many are " +
+				"unread. Editorial comments write `mention` and `reply` notifications.",
+			tags: ["Notifications"],
+			requestParams: { query: notificationListQuery },
+			responses: {
+				"200": {
+					description: "A page of notifications",
+					content: {
+						[JSON_CONTENT]: { schema: successEnvelope(notificationListResponseSchema) },
+					},
+				},
+				...authErrors,
+				...standardErrors(400, 500),
+			},
+		},
+	},
+
+	"/_emdash/api/notifications/unread": {
+		get: {
+			operationId: "countUnreadNotifications",
+			summary: "Count my unread notifications",
+			tags: ["Notifications"],
+			responses: {
+				"200": {
+					description: "The unread count",
+					content: {
+						[JSON_CONTENT]: { schema: successEnvelope(notificationUnreadCountResponseSchema) },
+					},
+				},
+				...authErrors,
+				...standardErrors(500),
+			},
+		},
+	},
+
+	"/_emdash/api/notifications/read": {
+		post: {
+			operationId: "markNotificationsRead",
+			summary: "Mark my notifications read",
+			description: "Marks some notifications by ID, every one about a thread, or all of them.",
+			tags: ["Notifications"],
+			requestBody: { content: { [JSON_CONTENT]: { schema: notificationsReadBody } } },
+			responses: {
+				"200": {
+					description: "How many changed, and how many are still unread",
+					content: {
+						[JSON_CONTENT]: { schema: successEnvelope(notificationsReadResponseSchema) },
+					},
+				},
+				...authErrors,
+				...standardErrors(400, 500),
 			},
 		},
 	},
@@ -3940,6 +4007,10 @@ export function generateOpenApiDocument(
 			{
 				name: "Editorial comments",
 				description: "Threads staff leave on entries while reviewing them",
+			},
+			{
+				name: "Notifications",
+				description: "Each person's in-app inbox: mentions and replies in editorial threads",
 			},
 			{
 				name: "Taxonomies",

@@ -21,6 +21,11 @@ import {
 	type EditorialThread,
 	type EditorialThreadStatus,
 } from "../../lib/api/editorial-threads.js";
+import {
+	markNotificationsRead,
+	notificationsQueryKey,
+	unreadNotificationsQueryKey,
+} from "../../lib/api/notifications.js";
 import { generateKey } from "../../portable-text/keys.js";
 import {
 	anchorForRange,
@@ -159,6 +164,16 @@ export function useEditorialComments({
 	React.useLayoutEffect(() => {
 		entryKeyRef.current = entryKey;
 	}, [entryKey]);
+	// Opening a thread from a link, such as a notification email, reads its notifications.
+	React.useEffect(() => {
+		if (!entryKey || !initialThreadId) return;
+		markNotificationsRead({ threadId: initialThreadId })
+			.then((result) => {
+				queryClient.setQueryData(unreadNotificationsQueryKey, result.unreadCount);
+				return queryClient.invalidateQueries({ queryKey: notificationsQueryKey });
+			})
+			.catch(() => {});
+	}, [entryKey, initialThreadId, queryClient]);
 	/** Whether the entry a mutation started for is still the one shown. */
 	const isCurrent = (scope: MutationScope | undefined) =>
 		scope !== undefined && entryKeyOf(scope.target) === entryKeyRef.current;

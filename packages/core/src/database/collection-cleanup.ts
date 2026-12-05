@@ -31,4 +31,5 @@ export async function deleteSharedCollectionRecords(
 	await db.deleteFrom("_emdash_entry_locks").where("collection", "=", collectionSlug).execute();
 	await new EditorialThreadRepository(db).deleteForCollection(collectionSlug);
 	await new ReviewRepository(db).deleteForCollection(collectionSlug);
+	await db.deleteFrom("_emdash_notifications").where("collection", "=", collectionSlug).execute();
 }

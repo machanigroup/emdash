@@ -1,16 +1,24 @@
 import type { Kysely } from "kysely";
 
 import { after } from "../after.js";
+import { editorialMinRole } from "../api/authorize.js";
 import { overlayDraft } from "../api/content-save.js";
 import { escapeHtml } from "../api/escape.js";
 import type { SiteUrlConfig } from "../api/public-url.js";
 import { getSiteBaseUrl } from "../api/site-url.js";
 import { ContentRepository } from "../database/repositories/content.js";
-import { EditorialThreadRepository } from "../database/repositories/editorial-threads.js";
+import {
+	EditorialThreadRepository,
+	type EditorialComment,
+	type EditorialThread,
+} from "../database/repositories/editorial-threads.js";
 import { RevisionRepository } from "../database/repositories/revision.js";
 import type { Database } from "../database/types.js";
+import type { EmailSender, SiteServices } from "../multisite/site-services.js";
+import { NotificationRepository } from "../notifications/repository.js";
 import type { EmailPipeline } from "../plugins/email.js";
 import type { EmailMessage } from "../plugins/types.js";
+import { getRequestContext } from "../request-context.js";
 import {
 	extractMentions,
 	findEditorialUsers,
@@ -20,6 +28,7 @@ import {
 
 const NOTIFICATION_SOURCE = "emdash-editorial";
 const MAX_EXCERPT_LENGTH = 500;
+const MAX_SUBJECT_LENGTH = 200;
 const CRLF_RE = /[\r\n]+/g;
 
 export interface EditorialCommentCreated {
@@ -94,21 +103,30 @@ export async function entryTitle(db: Kysely<Database>, collection: string, entry
 	return slug || `${collectionRow?.label_singular ?? collection} entry`;
 }
 
+interface EditorialRecipients {
+	thread: EditorialThread;
+	comment: EditorialComment;
+	authorId: string;
+	mentioned: Set<string>;
+	/** People to notify, each allowed to take part in editorial threads. */
+	recipients: EditorialUser[];
+	names: Map<string, string>;
+}
+
 /**
- * Emails the people a new comment concerns: users it mentions and earlier
+ * The people a new comment concerns: users it mentions and earlier
  * participants in its thread, except its author and anyone who can no longer
- * comment. For an edit, only the users it newly mentions. Returns the number
- * of emails sent.
+ * comment. For an edit, only the users it newly mentions. On a multi-site
+ * site, each person's access is rechecked with the control plane first.
  */
-export async function sendEditorialCommentNotifications(
+async function editorialRecipients(
 	db: Kysely<Database>,
-	email: EmailPipeline,
-	input: EditorialCommentCreated & { adminBaseUrl: string },
-): Promise<number> {
-	if (!email.isAvailable()) return 0;
+	input: EditorialCommentCreated,
+	site?: SiteServices,
+): Promise<EditorialRecipients | null> {
 	const thread = await new EditorialThreadRepository(db).getThread(input.threadId);
 	const comment = thread?.comments.find((candidate) => candidate.id === input.commentId);
-	if (!thread || !comment?.author || comment.deletedAt !== null) return 0;
+	if (!thread || !comment?.author || comment.deletedAt !== null) return null;
 	const authorId = comment.author.id;
 
 	const mentioned = new Set(extractMentions(comment.body));
@@ -124,31 +142,92 @@ export async function sendEditorialCommentNotifications(
 		}
 	}
 	recipientIds.delete(authorId);
-	if (recipientIds.size === 0) return 0;
+	if (recipientIds.size === 0) return null;
+
+	if (site) {
+		const access = await site.refreshAccounts(db, recipientIds);
+		for (const id of recipientIds) {
+			if ((access.get(id) ?? 0) < editorialMinRole()) recipientIds.delete(id);
+		}
+		if (recipientIds.size === 0) return null;
+	}
 
 	const users = await findEditorialUsers(db, [...recipientIds, ...mentioned, authorId]);
 	const recipients: EditorialUser[] = [];
 	for (const id of recipientIds) {
 		const user = users.get(id);
-		if (user?.canComment && user.emailVerified && user.email) recipients.push(user);
+		if (user?.canComment) recipients.push(user);
 	}
-	if (recipients.length === 0) return 0;
+	if (recipients.length === 0) return null;
 
 	const names = new Map<string, string>();
 	for (const user of users.values()) names.set(user.id, user.name?.trim() || "a teammate");
-	const authorName = names.get(authorId) ?? "Someone";
-	const title = await entryTitle(db, thread.collection, thread.entryId);
-	const link = `${input.adminBaseUrl}/admin/content/${encodeURIComponent(thread.collection)}/${encodeURIComponent(thread.entryId)}?thread=${encodeURIComponent(thread.id)}`;
-	const excerpt = renderMentions(comment.body, names);
+	return { thread, comment, authorId, mentioned, recipients, names };
+}
 
+/** Where a thread's notifications link: the admin host with the site named, or the site's own admin. */
+export type EditorialLinkBase = { adminBaseUrl: string } | { adminUrl: string; siteId: string };
+
+export function editorialThreadLink(
+	base: EditorialLinkBase,
+	thread: { collection: string; entryId: string; id: string },
+): string {
+	const path = `/admin/content/${encodeURIComponent(thread.collection)}/${encodeURIComponent(thread.entryId)}`;
+	if ("adminBaseUrl" in base) {
+		return `${base.adminBaseUrl}${path}?thread=${encodeURIComponent(thread.id)}`;
+	}
+	const url = new URL(`/_emdash${path}`, base.adminUrl);
+	url.searchParams.set("site", base.siteId);
+	url.searchParams.set("thread", thread.id);
+	return url.href;
+}
+
+/**
+ * Writes an in-app notification for each person a new comment concerns:
+ * `mention` when it mentions them, otherwise `reply`. Returns how many were
+ * written.
+ */
+async function recordNotifications(
+	db: Kysely<Database>,
+	found: EditorialRecipients,
+	title: string,
+	excerpt: string,
+): Promise<number> {
+	const { thread, comment, authorId, mentioned, recipients } = found;
+	await new NotificationRepository(db).create(
+		recipients.map((user) => ({
+			userId: user.id,
+			kind: mentioned.has(user.id) ? "mention" : "reply",
+			actorId: authorId,
+			collection: thread.collection,
+			entryId: thread.entryId,
+			threadId: thread.id,
+			commentId: comment.id,
+			subject: shorten(title, MAX_SUBJECT_LENGTH),
+			excerpt: shorten(excerpt, MAX_EXCERPT_LENGTH),
+		})),
+	);
+	return recipients.length;
+}
+
+async function sendEmails(
+	found: EditorialRecipients,
+	send: EmailSender,
+	title: string,
+	excerpt: string,
+	link: string,
+): Promise<number> {
+	const authorName = found.names.get(found.authorId) ?? "Someone";
 	let sent = 0;
-	for (const user of recipients) {
+	for (const user of found.recipients) {
+		if (!user.emailVerified || !user.email) continue;
 		try {
-			await email.send(
+			// oxlint-disable-next-line no-await-in-loop -- one message at a time, so one failure doesn't stop the rest
+			await send(
 				buildEditorialNotificationEmail({
 					to: user.email,
 					authorName,
-					mentioned: mentioned.has(user.id),
+					mentioned: found.mentioned.has(user.id),
 					entryTitle: title,
 					excerpt,
 					link,
@@ -163,7 +242,64 @@ export async function sendEditorialCommentNotifications(
 	return sent;
 }
 
-/** Sends a new comment's notifications after the response, when the site can send email. */
+/**
+ * Emails the people a new comment concerns (see `editorialRecipients`) who
+ * have a verified address. Returns the number of emails sent.
+ */
+export async function sendEditorialCommentNotifications(
+	db: Kysely<Database>,
+	email: EmailPipeline,
+	input: EditorialCommentCreated & { adminBaseUrl: string },
+): Promise<number> {
+	if (!email.isAvailable()) return 0;
+	const found = await editorialRecipients(db, input);
+	if (!found) return 0;
+	const title = await entryTitle(db, found.thread.collection, found.thread.entryId);
+	const excerpt = renderMentions(found.comment.body, found.names);
+	return sendEmails(
+		found,
+		(message, source) => email.send(message, source),
+		title,
+		excerpt,
+		editorialThreadLink({ adminBaseUrl: input.adminBaseUrl }, found.thread),
+	);
+}
+
+/**
+ * Notifies the people a new comment concerns: an in-app notification for
+ * each, and an email for each with a verified address when the site, or on
+ * a multi-site deployment the main site, can send email.
+ */
+export async function deliverEditorialCommentNotifications(
+	db: Kysely<Database>,
+	deps: {
+		/** Sends through the site's own pipeline, or null when it has no provider. */
+		email: EmailSender | null;
+		/** Resolves the site's admin URL, for links when there's no shared admin host. */
+		adminBaseUrl: () => Promise<string>;
+		site?: SiteServices;
+	},
+	input: EditorialCommentCreated,
+): Promise<{ notified: number; emailed: number }> {
+	const found = await editorialRecipients(db, input, deps.site);
+	if (!found) return { notified: 0, emailed: 0 };
+	const title = await entryTitle(db, found.thread.collection, found.thread.entryId);
+	const excerpt = renderMentions(found.comment.body, found.names);
+	const notified = await recordNotifications(db, found, title, excerpt);
+
+	const send = deps.email ?? (await deps.site?.fallbackEmail()) ?? null;
+	if (!send) return { notified, emailed: 0 };
+	const adminUrl = deps.site?.adminUrl;
+	const link = editorialThreadLink(
+		adminUrl && deps.site
+			? { adminUrl, siteId: deps.site.siteId }
+			: { adminBaseUrl: await deps.adminBaseUrl() },
+		found.thread,
+	);
+	return { notified, emailed: await sendEmails(found, send, title, excerpt, link) };
+}
+
+/** Notifies the people a new comment concerns after the response. */
 export function queueEditorialCommentNotifications(
 	context: {
 		db: Kysely<Database>;
@@ -174,11 +310,17 @@ export function queueEditorialCommentNotifications(
 	created: EditorialCommentCreated,
 ): void {
 	const { db, email, request, config } = context;
-	if (!email?.isAvailable()) return;
+	const site = getRequestContext()?.siteServices;
+	const own: EmailSender | null = email?.isAvailable()
+		? (message, source) => email.send(message, source)
+		: null;
 	after(async () => {
 		try {
-			const adminBaseUrl = await getSiteBaseUrl(db, request, config);
-			await sendEditorialCommentNotifications(db, email, { ...created, adminBaseUrl });
+			await deliverEditorialCommentNotifications(
+				db,
+				{ email: own, adminBaseUrl: () => getSiteBaseUrl(db, request, config), site },
+				created,
+			);
 		} catch (error) {
 			console.error("[editorial] notifications failed:", error);
 		}
