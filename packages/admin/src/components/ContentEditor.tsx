@@ -45,6 +45,7 @@ import type {
 	TranslationSummary,
 } from "../lib/api";
 import {
+	fetchContent,
 	fetchReferenceChildren,
 	fetchReferenceParents,
 	getPreviewUrl,
@@ -127,6 +128,8 @@ import { EditorDraftPatchPreview } from "./EditorDraftPatchPreview.js";
 import {
 	EditorPreviewPane,
 	type PreviewMessage,
+	type PreviewBridgeProps,
+	type PreviewEntryTarget,
 	PreviewPaneToggle,
 	usePreviewPane,
 } from "./EditorPreviewPane.js";
@@ -474,6 +477,12 @@ function resolveEditorBylines(item?: ContentItem | null): {
 
 import type { ContentSeoInput } from "../lib/api";
 import { findUnsupportedPortableTextMarks } from "../lib/portable-text-marks.js";
+import {
+	fieldPathOf,
+	matchUrlPattern,
+	previewTextValues,
+	reorderBlocks,
+} from "../lib/preview-bridge.js";
 import { openBlankPreviewWindow, openPreviewWindow } from "../lib/preview-window.js";
 import { FieldCommentsButton, fieldThreadsByName } from "./editorial/FieldCommentsButton.js";
 import { MarginComments } from "./editorial/MarginComments.js";
@@ -689,6 +698,10 @@ export interface CurrentUserInfo {
 export interface ContentEditorProps {
 	focusField?: string;
 	onFieldFocused?: () => void;
+	/** Focuses a field by its `?field=` link path, as a click in the preview asks. */
+	onRequestFieldFocus?: (field: string) => void;
+	/** Opens another entry's editor, as the preview offers for a link or another entry's part. */
+	onOpenEntry?: (target: PreviewEntryTarget) => void;
 	/** A saved version to open read-only, compared with the current version, once the entry loads. */
 	openRevisionId?: string;
 	onRevisionOpened?: () => void;
@@ -980,6 +993,8 @@ export function ContentEditor({
 	sendReferencesRef,
 	focusField,
 	onFieldFocused,
+	onRequestFieldFocus,
+	onOpenEntry,
 	openRevisionId,
 	onRevisionOpened,
 }: ContentEditorProps) {
@@ -2974,6 +2989,53 @@ export function ContentEditor({
 		return onSiteOrigin(result.url, siteOrigin);
 	}, [collection, previewEntryId, siteOrigin]);
 
+	const [previewHighlight, setPreviewHighlight] = React.useState<string | null>(null);
+	const previewPaneShown = canShowPreviewPane && previewPane.open;
+	const previewTexts = usePreviewTextValues(fields, room, formData, previewPaneShown);
+	const handlePreviewReorder = useStableCallback((field: string, keys: string[]) => {
+		if (readOnly || isViewing || fields[field]?.kind !== "blocks") return;
+		const current = room ? room.fields.get(field) : formDataRef.current[field];
+		const next = reorderBlocks(current, keys);
+		if (next) handleFieldChange(field, next);
+	});
+	const resolvePreviewPath = useStableCallback(
+		async (path: string): Promise<PreviewEntryTarget | null> => {
+			for (const [name, config] of Object.entries(manifest?.collections ?? {})) {
+				const entrySlug = config.urlPattern ? matchUrlPattern(config.urlPattern, path) : null;
+				if (!entrySlug) continue;
+				// oxlint-disable-next-line no-await-in-loop -- the first collection that has the entry wins
+				const found = await fetchContent(name, entrySlug, {
+					locale: item?.locale ?? entryLocale ?? undefined,
+				}).catch(() => null);
+				if (!found) continue;
+				const titleKey = config.titleField ?? "title";
+				const title = found.data?.[titleKey];
+				return {
+					collection: name,
+					id: found.id,
+					label: typeof title === "string" && title ? title : undefined,
+				};
+			}
+			return null;
+		},
+	);
+	const handlePreviewSelect = useStableCallback((field: string) => onRequestFieldFocus?.(field));
+	const handlePreviewOpenEntry = useStableCallback((target: PreviewEntryTarget) =>
+		onOpenEntry?.(target),
+	);
+	const previewBridge: PreviewBridgeProps | undefined =
+		previewEntryId && onRequestFieldFocus
+			? {
+					entry: { collection, id: previewEntryId },
+					textValues: previewTexts,
+					highlightField: previewHighlight,
+					onSelectField: handlePreviewSelect,
+					onReorder: handlePreviewReorder,
+					resolvePath: resolvePreviewPath,
+					onOpenEntry: handlePreviewOpenEntry,
+				}
+			: undefined;
+
 	// Scheduling — keyed off scheduledAt rather than status, since published
 	// posts can now have a pending schedule without changing status.
 	const hasSchedule = Boolean(item?.scheduledAt);
@@ -3333,6 +3395,11 @@ export function ContentEditor({
 											)}
 											<div
 												ref={fieldsRef}
+												onFocus={
+													previewPaneShown
+														? (event) => setPreviewHighlight(fieldPathOf(event.target))
+														: undefined
+												}
 												className="space-y-6 [&_input]:text-base [&_input]:font-normal [&_textarea]:text-base [&_textarea]:font-normal [&_[role=combobox]]:text-base"
 												style={
 													fieldsLoading && roomFieldsHeightRef.current !== null
@@ -3520,6 +3587,7 @@ export function ContentEditor({
 							version={roomSaveState?.rev ?? lastSavedData}
 							onClose={previewPane.close}
 							onMessage={handlePreviewMessage}
+							bridge={previewBridge}
 							className="w-[45%] max-w-[56rem] min-w-72 shrink"
 						/>
 					)}
@@ -5820,4 +5888,40 @@ function FileFieldRenderer({
 			)}
 		</div>
 	);
+}
+
+/**
+ * The form's text values by field path, for live text in the preview. In a room they follow
+ * every client's edits.
+ */
+function usePreviewTextValues(
+	fields: Record<string, FieldDescriptor>,
+	room:
+		| {
+				fields: {
+					subscribe(field: string, listener: () => void): () => void;
+					read(fields: readonly string[]): Record<string, unknown>;
+				};
+		  }
+		| null
+		| undefined,
+	formData: Record<string, unknown>,
+	enabled: boolean,
+): Record<string, string> {
+	const [roomChanges, setRoomChanges] = React.useState(0);
+	React.useEffect(() => {
+		if (!enabled || !room) return;
+		const bump = () => setRoomChanges((count) => count + 1);
+		const unsubscribes = Object.keys(fields).map((name) => room.fields.subscribe(name, bump));
+		return () => {
+			for (const unsubscribe of unsubscribes) unsubscribe();
+		};
+	}, [enabled, room, fields]);
+	return React.useMemo(() => {
+		if (!enabled) return {};
+		const values = room ? room.fields.read(Object.keys(fields)) : formData;
+		return previewTextValues(fields, values);
+		// roomChanges re-reads the room after each change.
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [enabled, room, fields, formData, roomChanges]);
 }

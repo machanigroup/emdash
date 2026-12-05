@@ -997,6 +997,7 @@ async function getEmDashCollectionUncached<T extends string, D = InferCollection
 	const hasMoreResult = requestedLimit != null && requestedLimit > 0 ? hasMore : undefined;
 
 	const isEditMode = ctx?.editMode ?? false;
+	const annotate = isEditMode || ctx?.previewAnnotations === true;
 	const portableTextFields =
 		isEditMode && pageEntries.length > 0 ? await getPortableTextFieldSlugs(type) : undefined;
 	const entriesWithEdit = pageEntries.map((entry: ContentEntry<D>) => {
@@ -1009,7 +1010,7 @@ async function getEmDashCollectionUncached<T extends string, D = InferCollection
 		}
 		return {
 			...entry,
-			edit: isEditMode ? createEditable(type, dbId, entryEditOptions(entry)) : createNoop(),
+			edit: annotate ? createEditable(type, dbId, entryEditOptions(entry)) : createNoop(),
 		};
 	});
 
@@ -1197,7 +1198,9 @@ function wrapReferencedEntry<D = Record<string, unknown>>(
 	collection: string,
 	child: { id: string; data: Record<string, unknown> },
 ): ContentEntry<D> {
-	const isEditMode = getRequestContext()?.editMode ?? false;
+	const ctx = getRequestContext();
+	const isEditMode = ctx?.editMode ?? false;
+	const annotate = isEditMode || ctx?.previewAnnotations === true;
 	const dbId = entryDatabaseId(child);
 	if (isEditMode) tagEditableFields(child.data, collection, dbId);
 	if (!canExposeRevisionMetadata(child, collection)) stripRevisionMetadata(child);
@@ -1205,7 +1208,7 @@ function wrapReferencedEntry<D = Record<string, unknown>>(
 		id: child.id,
 		// eslint-disable-next-line typescript/no-unsafe-type-assertion -- row data is shaped by the target collection, which only generated types know
 		data: child.data as D,
-		edit: isEditMode ? createEditable(collection, dbId, entryEditOptions(child)) : createNoop(),
+		edit: annotate ? createEditable(collection, dbId, entryEditOptions(child)) : createNoop(),
 	};
 }
 
@@ -1221,6 +1224,7 @@ async function resolveEmDashEntry<T extends string, D = InferCollectionData<T>>(
 	const ctx = getRequestContext();
 	const preview = ctx?.preview;
 	const isEditMode = ctx?.editMode ?? false;
+	const annotate = isEditMode || ctx?.previewAnnotations === true;
 	const isPreviewMode = !!preview && preview.collection === type;
 	// Edit mode implies preview — editors should see draft content
 	const serveDrafts = isPreviewMode || isEditMode;
@@ -1239,7 +1243,7 @@ async function resolveEmDashEntry<T extends string, D = InferCollectionData<T>>(
 		}
 		return {
 			...raw,
-			edit: isEditMode ? createEditable(type, dbId, entryEditOptions(raw)) : createNoop(),
+			edit: annotate ? createEditable(type, dbId, entryEditOptions(raw)) : createNoop(),
 		};
 	}
 

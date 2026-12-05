@@ -122,6 +122,8 @@ export default defineConfig({
 		"src/client/cf-access.ts",
 		// SEO helpers
 		"src/seo/index.ts",
+		// Click-to-edit preview bridge, for sites with or without the EmDash runtime
+		"src/visual-editing/preview-bridge.ts",
 		// Public page contributions
 		"src/page/index.ts",
 		// Plugin admin utilities (shared helpers for plugin admin.tsx files)

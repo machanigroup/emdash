@@ -101,6 +101,7 @@ const configShape = {
 	toolbar: z.union([z.enum(["server", "client"]), z.literal(false)], {
 		error: 'Expected "server", "client" or `false`',
 	}),
+	clickToEdit: z.boolean(),
 	astroVersion: z.string(),
 	robotsTxtOverridden: z.boolean(),
 	multiSite: z.object({

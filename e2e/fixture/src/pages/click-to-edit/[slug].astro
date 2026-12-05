@@ -1,0 +1,41 @@
+---
+import { editSection, getEmDashEntry } from "emdash";
+
+interface Section {
+	_key: string;
+	heading?: string;
+}
+
+const { slug } = Astro.params;
+if (!slug) return Astro.rewrite("/404");
+const { entry, error } = await getEmDashEntry("click_to_edit_pages", slug);
+if (error) throw error;
+if (!entry) return new Response("Not found", { status: 404 });
+const sections = (Array.isArray(entry.data.layout) ? entry.data.layout : []) as Section[];
+---
+
+<html>
+	<head>
+		<meta charset="utf-8" />
+		<title>{String(entry.data.title)}</title>
+	</head>
+	<body>
+		<h1 id="title" {...entry.edit.title}>{String(entry.data.title)}</h1>
+		<main>
+			{
+				sections.map((section) => (
+					<section
+						id={`section-${section._key}`}
+						style="padding: 24px 48px 24px 24px; margin: 12px 0; border: 1px solid #ddd"
+						{...editSection(entry.edit, "layout", section._key)}
+					>
+						<h2 id={`heading-${section._key}`} {...entry.edit[`layout.${section._key}.heading`]}>
+							{section.heading}
+						</h2>
+					</section>
+				))
+			}
+		</main>
+		<a id="home" href="/">Home</a>
+	</body>
+</html>

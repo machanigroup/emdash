@@ -89,6 +89,11 @@ export interface EmDashRequestContext {
 		collection: string;
 		id: string;
 	};
+	/**
+	 * Entries carry `data-emdash-ref` annotations for the admin's click-to-edit preview. Set only
+	 * on renders with a valid preview token when the site turns on `clickToEdit`.
+	 */
+	previewAnnotations?: boolean;
 	/** Current locale from Astro's i18n routing (when configured) */
 	locale?: string;
 	/**

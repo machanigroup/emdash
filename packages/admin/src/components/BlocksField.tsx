@@ -625,10 +625,19 @@ export function BlocksField({
 			return;
 		}
 		if (linkedFieldRef.current === focusField) return;
-		const block = blocks.find((candidate) =>
-			focusField.startsWith(`${fieldPath}.${candidate._key}.`),
+		const block = blocks.find(
+			(candidate) =>
+				focusField === `${fieldPath}.${candidate._key}` ||
+				focusField.startsWith(`${fieldPath}.${candidate._key}.`),
 		);
 		if (!block) return;
+		if (focusField === `${fieldPath}.${block._key}`) {
+			linkedFieldRef.current = focusField;
+			setOpenKeys((current) => withKey(current, block._key));
+			setRevealFocus({ key: block._key, target: "toggle" });
+			onFieldFocused?.();
+			return;
+		}
 		const [field, index, subfield, ...rest] = focusField
 			.slice(`${fieldPath}.${block._key}.`.length)
 			.split(".");
