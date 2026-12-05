@@ -1,0 +1,52 @@
+model
+  schema 1.1
+
+type user
+
+type team
+  relations
+    define member: [user]
+
+type organization
+  relations
+    define admin: [user, team#member]
+    define member: [user, team#member] or admin
+
+type site
+  relations
+    define organization: [organization]
+    define admin: [user, team#member] or admin from organization
+    define editor: [user, team#member] or admin
+    define approver: [user, team#member] or admin
+    define viewer: [user, team#member] or editor or member from organization
+
+type collection
+  relations
+    define site: [site]
+    define editor: [user, team#member] or editor from site
+    define publisher: [user, team#member] or admin from site
+    define approver: [user, team#member] or approver from site
+    define viewer: [user, team#member] or editor or viewer from site
+
+type folder
+  relations
+    define parent: [collection, folder]
+    define editor: [user, team#member] or editor from parent
+    define publisher: [user, team#member] or publisher from parent
+    define approver: [user, team#member] or approver from parent
+    define viewer: [user, team#member] or editor or viewer from parent
+
+type entry
+  relations
+    define parent: [collection, folder]
+    define owner: [user]
+    define editor: [user, team#member] or owner or editor from parent
+    define publisher: [user, team#member] or publisher from parent
+    define approver: [user, team#member] or approver from parent
+    define viewer: [user, team#member] or editor or viewer from parent
+
+type media_folder
+  relations
+    define site: [site]
+    define uploader: [user, team#member] or editor from site
+    define viewer: [user, team#member] or uploader or viewer from site

@@ -1,0 +1,84 @@
+# Resource-based access (OpenFGA-style relationships)
+
+Tracks machanigroup/cms#148. Builds on custom roles (control-plane migration `008_custom_roles`) and doesn't replace them.
+
+## Goal
+
+Grant access to a resource rather than to a role: this person edits these entries, this team approves one company's News, an agency sees one campaign's entries. Access is inherited from organization to site to collection to folder to entry.
+
+## Model
+
+`packages/core/src/multisite/fga/model.fga` is the source of truth, in OpenFGA DSL (schema 1.1). `model.ts` holds the same model as data for the evaluator, and a unit test keeps the two in step.
+
+One change from the draft in the issue: folders also define `publisher` and `approver` (direct, or from their parent). Without them, an entry inside a folder would lose the publishers and approvers of its collection, since `publisher from parent` would find nothing on a folder.
+
+```mermaid
+flowchart LR
+  organization --> site --> collection --> entry
+  collection --> folder --> entry
+  site --> media_folder
+  team -. "team#member" .-> organization & site & collection & folder & entry & media_folder
+```
+
+> [!NOTE]
+> The OpenFGA server is a Go service and can't run on Workers without a paid container. The CMS keeps OpenFGA's model and API shape (Check, ListObjects, write and delete tuples, read) and evaluates the model itself. Moving to an OpenFGA server later needs no change to the model or the stored tuples.
+
+## Storage
+
+Control-plane migration `010_fga_tuples` adds `_emdash_fga_tuples`:
+
+| Column                                           | Meaning                                                                                                    |
+| ------------------------------------------------ | ---------------------------------------------------------------------------------------------------------- |
+| `object_type`, `object_id`                       | The resource, such as `collection` and `{siteId}/posts`                                                    |
+| `relation`                                       | `editor`, `viewer`, `publisher`, ...                                                                       |
+| `subject_type`, `subject_id`, `subject_relation` | A person (`user:{id}`) or a userset (`team:{id}#member`); `subject_relation` is empty for a single subject |
+| `org_id`, `site_id`                              | Where the object belongs; tuples go when the organization or site is deleted                               |
+| `created_by`, `created_at`                       | Who wrote it and when                                                                                      |
+
+The primary key covers the six tuple columns, which is the index Check reads. `idx_fga_tuples_subject` serves ListObjects and "what can this person reach", and the `org_id` and `site_id` indexes serve the admin lists and cleanup.
+
+> [!IMPORTANT]
+> Migration numbers: `009_plugin_store_listing_details` is in fork #77 (release-2-batch). `010_fga_tuples` must not ship without 009, so this stack merges after #77.
+
+### Object ids
+
+Ids inside a site start with the site id, so the site an object belongs to never needs a lookup:
+
+| Type                                   | Id                                    |
+| -------------------------------------- | ------------------------------------- |
+| `organization`, `site`, `team`, `user` | the row's id                          |
+| `collection`                           | `{siteId}/{collectionSlug}`           |
+| `folder`, `media_folder`               | `{siteId}/{folderId}`                 |
+| `entry`                                | `{siteId}/{collectionSlug}/{entryId}` |
+
+### Derived relations
+
+Some relations follow from where an object is and are never stored, so they can't be forged: a site's `organization` (from `_emdash_sites.org_id`), a collection's and media folder's `site`, an entry's collection, and a team's `member` (from `_emdash_team_members`). Writing one is refused. A folder or entry `parent` is stored, and must be in the same site.
+
+## Evaluation
+
+`Check(user, relation, object)` follows the three OpenFGA rewrites: direct (stored tuples, including usersets such as `team:{id}#member`), computed usersets (`or editor`) and tuple-to-userset (`editor from parent`). It stops at depth 24 and on cycles, and either case answers no. Results and tuple reads are cached for the request. `ListObjects(user, relation, type)` checks the candidates: objects of that type named in the organization's tuples, plus any the caller passes, such as the collections a site has.
+
+## Enforcement
+
+Behind `multiSite.resourceAccess`, off by default.
+
+- Tuples only ever add access, and only for people who already reach the site through their organization. With no tuples, every request behaves as before.
+- A content request is matched to a relation (view to `viewer`, save to `editor`, publish to `publisher`, approve to `approver`, delete to `editor` on the entry) and checked on the entry when the request names one, otherwise on the collection. When Check allows it, the request runs at the built-in level the route needs (Contributor to view, Editor otherwise), as custom roles do. Nothing else is raised.
+- The default is deny: no tuple, no extra access.
+
+## Admin and API
+
+- `/_emdash/api/multisite/orgs/{orgId}/access`: read, grant and revoke tuples for an organization's resources, and `check` with the path that explains the answer. Organization Admins and deployment Admins only. OAuth tokens are refused, as for every multi-site management route. Every grant and revoke is written to the audit log (`fga_tuple_write`, `fga_tuple_delete`).
+- An **Access** section on the organization's page lists grants in a paged table and adds or removes people and teams on a site or collection.
+
+## Custom roles
+
+`migrateCustomRolesToTuples` writes the tuples equal to each custom-role assignment: a collection grant of edit gives `editor`, publish gives `publisher`, approve gives `approver`, view gives `viewer`; `*` becomes the same relation on the site. It is idempotent: running it again writes nothing new. Custom roles stay in force; the tuples let the Access screen show and explain them.
+
+## Not yet done
+
+- List filtering with ListObjects on the REST content lists (the known leak of draft titles in #63).
+- Folders and media folders in the admin (the model and evaluator support them).
+- Running the `.fga.yaml` tests with the OpenFGA CLI in CI.
+- Measuring Check p95 with 100k tuples on Postgres.

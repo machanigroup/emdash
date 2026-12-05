@@ -8,7 +8,8 @@ export type MultiSiteErrorCode =
 	| "ACCOUNT_CONFLICT"
 	| "INVALID_DATABASE"
 	| "SLUG_TAKEN"
-	| "UNKNOWN_TEAM";
+	| "UNKNOWN_TEAM"
+	| "INVALID_TUPLE";
 
 export class MultiSiteError extends Error {
 	constructor(
