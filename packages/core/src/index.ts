@@ -52,6 +52,15 @@ export type { CompoundSelectLimitedAdapter } from "./database/dialect-helpers.js
 export { portableText, image, file, reference } from "./fields/index.js";
 export { normalizeMediaValue } from "./media/normalize.js";
 export { focalPointToObjectPosition } from "./media/focal-point.js";
+export {
+	cloudflareImageUrl,
+	cropFrameStyles,
+	croppedSize,
+	cropToPixelRect,
+	focalPointInCrop,
+	normalizeImageCrop,
+} from "./media/crop.js";
+export type { CloudflareImageOptions, ImageCrop, PixelRect } from "./media/crop.js";
 export { generatePlaceholder } from "./media/placeholder.js";
 export type { PlaceholderData } from "./media/placeholder.js";
 export type {

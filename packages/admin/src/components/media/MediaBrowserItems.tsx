@@ -47,6 +47,8 @@ interface MediaBrowserItemProps {
 	onDimensionsLoaded?: (width: number, height: number) => void;
 	className?: string;
 	mediaDraggable?: boolean;
+	/** A warning shown on the item, such as an expired licence. */
+	notice?: string;
 }
 
 export function MediaBrowserItem({
@@ -58,18 +60,20 @@ export function MediaBrowserItem({
 	onDimensionsLoaded,
 	className,
 	mediaDraggable,
+	notice,
 }: MediaBrowserItemProps) {
 	const { t } = useLingui();
 	const isImage = item.mimeType.startsWith("image/");
-	const missingAlt = isMissingAltText(item);
+	const missingAlt = !notice && isMissingAltText(item);
 	const missingAltId = React.useId();
-	const missingAltBadge = missingAlt ? (
-		<Badge variant="warning" className="h-5 shrink-0 rounded-md px-2 py-0">
-			<span id={missingAltId} className="text-[11px] leading-none">
-				{t`No alt text`}
-			</span>
-		</Badge>
-	) : null;
+	const missingAltBadge =
+		notice || missingAlt ? (
+			<Badge variant="warning" className="h-5 shrink-0 rounded-md px-2 py-0">
+				<span id={missingAltId} className="text-[11px] leading-none">
+					{notice ?? t`No alt text`}
+				</span>
+			</Badge>
+		) : null;
 	const hasVisualPreview = Boolean(item.url) && (isImage || Boolean(item.provider));
 	const needsDimensions = hasVisualPreview && (!item.width || !item.height);
 	const previewUrl = item.url ? getMediaPreviewUrl(item.url, item.contentHash) : "";
@@ -108,7 +112,7 @@ export function MediaBrowserItem({
 				render={<button type="button" />}
 				onClick={onClick}
 				aria-label={item.filename}
-				aria-describedby={missingAlt ? missingAltId : undefined}
+				aria-describedby={missingAltBadge ? missingAltId : undefined}
 				aria-pressed={selectable ? selected : undefined}
 				data-media-layout="list"
 				data-media-draggable={mediaDraggable || undefined}
@@ -148,7 +152,7 @@ export function MediaBrowserItem({
 			render={<button type="button" />}
 			onClick={onClick}
 			aria-label={item.filename}
-			aria-describedby={missingAlt ? missingAltId : undefined}
+			aria-describedby={missingAltBadge ? missingAltId : undefined}
 			aria-pressed={selectable ? selected : undefined}
 			data-media-layout="grid"
 			data-media-draggable={mediaDraggable || undefined}

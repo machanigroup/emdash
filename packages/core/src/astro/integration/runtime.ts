@@ -848,6 +848,21 @@ export interface MultiSiteConfig {
 	/** Site media storage by name: options merged over `storage`'s adapter options. */
 	storages?: Record<string, Record<string, unknown>>;
 	/**
+	 * The Group library: media every site can pick from, kept in its own
+	 * storage. `storage` names an entry in `storages`, usually a bucket with a
+	 * public URL such as `https://media.example.com`, so sites link to the files
+	 * directly.
+	 *
+	 * @example
+	 * ```ts
+	 * multiSite: {
+	 *   storages: { group: { binding: "MEDIA_GROUP", publicUrl: "https://media.example.com" } },
+	 *   groupLibrary: { storage: "group" },
+	 * }
+	 * ```
+	 */
+	groupLibrary?: { storage: string };
+	/**
 	 * The origin of the shared admin, such as `https://admin.example.com`.
 	 *
 	 * When set, people sign in once on this host, and its admin manages every

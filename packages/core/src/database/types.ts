@@ -100,6 +100,16 @@ export interface MediaTable {
 	folder_id: Generated<string | null>;
 }
 
+/** A named shape editors can crop an image to for one use, such as 16:9. */
+export interface ImageCropPresetTable {
+	id: string;
+	label: string;
+	ratio_width: number;
+	ratio_height: number;
+	sort_order: Generated<number>;
+	created_at: Generated<string>;
+}
+
 export interface MediaFolderTable {
 	id: string;
 	name: string;
@@ -789,6 +799,7 @@ export interface Database {
 	_emdash_taxonomy_def_groups: TaxonomyDefGroupTable;
 	media: MediaTable;
 	media_folders: MediaFolderTable;
+	_emdash_image_crop_presets: ImageCropPresetTable;
 	_emdash_media_upload_attempts: MediaUploadAttemptTable;
 	_emdash_media_usage_sources: MediaUsageSourceTable;
 	_emdash_media_usage: MediaUsageTable;

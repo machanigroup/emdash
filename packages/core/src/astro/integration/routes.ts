@@ -376,6 +376,11 @@ export function injectCoreRoutes(
 	});
 
 	injectRoute({
+		pattern: "/_emdash/api/media/crop-presets",
+		entrypoint: resolveRoute("api/media/crop-presets.ts"),
+	});
+
+	injectRoute({
 		pattern: "/_emdash/api/media/folders",
 		entrypoint: resolveRoute("api/media/folders/index.ts"),
 	});
@@ -1322,6 +1327,21 @@ export function injectMultiSiteRoutes(injectRoute: InjectRoute): void {
 			"api/multisite/sites/[siteId]/revisions/[revisionId]/rollback.ts",
 		],
 		["/_emdash/api/multisite/media-sources", "api/multisite/media-sources.ts"],
+		["/_emdash/api/multisite/group-media", "api/multisite/group-media/index.ts"],
+		["/_emdash/api/multisite/group-media/overview", "api/multisite/group-media/overview.ts"],
+		["/_emdash/api/multisite/group-media/bulk", "api/multisite/group-media/bulk.ts"],
+		["/_emdash/api/multisite/group-media/admins", "api/multisite/group-media/admins.ts"],
+		[
+			"/_emdash/api/multisite/group-media/brand-kit/[orgId]",
+			"api/multisite/group-media/brand-kit/[orgId].ts",
+		],
+		[
+			"/_emdash/api/multisite/group-media/file/[...key]",
+			"api/multisite/group-media/file/[...key].ts",
+		],
+		["/_emdash/api/multisite/group-media/[id]", "api/multisite/group-media/[id]/index.ts"],
+		["/_emdash/api/multisite/group-media/[id]/usage", "api/multisite/group-media/[id]/usage.ts"],
+		["/_emdash/api/multisite/group-media/[id]/file", "api/multisite/group-media/[id]/file.ts"],
 		["/_emdash/api/multisite/health", "api/multisite/health.ts"],
 		["/_emdash/api/multisite/audit", "api/multisite/audit.ts"],
 		["/_emdash/api/multisite/plugin-store", "api/multisite/plugin-store/index.ts"],

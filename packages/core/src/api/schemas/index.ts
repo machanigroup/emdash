@@ -25,3 +25,4 @@ export * from "./rooms.js";
 export * from "./multisite.js";
 export * from "./review.js";
 export * from "./plugin-store.js";
+export * from "./group-media.js";

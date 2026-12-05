@@ -7,6 +7,7 @@
  */
 
 import { syncMediaCaption } from "./caption.js";
+import type { ImageCrop } from "./crop.js";
 import { normalizeFocalPoint } from "./focal-point.js";
 
 /**
@@ -284,6 +285,11 @@ export interface MediaValue {
 	/** Default focal point copied when the media item is selected */
 	focalX?: number;
 	focalY?: number;
+	/**
+	 * This use's crop: the fraction of the original image trimmed from each
+	 * edge. The media item itself is never changed.
+	 */
+	crop?: ImageCrop;
 	/** Cached LQIP blurhash placeholder (images only) */
 	blurhash?: string;
 	/** Cached LQIP dominant-color placeholder, as a CSS color (images only) */

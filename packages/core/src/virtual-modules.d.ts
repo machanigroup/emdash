@@ -39,6 +39,7 @@ declare module "virtual:emdash/config" {
 			controlPlane: Record<string, unknown>;
 			databases: Record<string, Record<string, unknown>>;
 			storages?: Record<string, Record<string, unknown>>;
+			groupLibrary?: { storage: string };
 			hostRefreshMs?: number;
 			adminUrl?: string;
 			signInDomains?: string[];

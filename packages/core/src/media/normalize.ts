@@ -10,6 +10,7 @@
  */
 
 import { syncMediaCaption } from "./caption.js";
+import { normalizeImageCrop } from "./crop.js";
 import { normalizeFocalPoint } from "./focal-point.js";
 import type { MediaProvider, MediaProviderItem, MediaValue } from "./types.js";
 
@@ -268,6 +269,8 @@ function recordToMediaValue(obj: Record<string, unknown>): MediaValue {
 		result.focalX = focalPoint.focalX;
 		result.focalY = focalPoint.focalY;
 	}
+	const crop = normalizeImageCrop(obj.crop);
+	if (crop) result.crop = crop;
 	if (typeof obj.blurhash === "string") result.blurhash = obj.blurhash;
 	if (typeof obj.dominantColor === "string") result.dominantColor = obj.dominantColor;
 	if (typeof obj.alt === "string") result.alt = obj.alt;

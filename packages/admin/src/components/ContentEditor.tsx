@@ -4623,6 +4623,13 @@ function FieldRenderer({
 					blockVersion={field.blockVersion}
 					variant={name === "featured_image" ? "featured" : "default"}
 					darkVariant={!Array.isArray(field.options) && field.options?.darkVariant === true}
+					cropPresetIds={
+						!Array.isArray(field.options) && Array.isArray(field.options?.cropPresets)
+							? field.options.cropPresets.filter(
+									(presetId): presetId is string => typeof presetId === "string",
+								)
+							: undefined
+					}
 					labelledBy={chrome?.labelledBy}
 					describedBy={chrome?.describedBy}
 					invalid={chrome?.emptyIssue}

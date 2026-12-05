@@ -17,12 +17,15 @@ import {
 	DotsThree,
 	Moon,
 	PencilSimple,
+	Crop,
 	X,
 } from "@phosphor-icons/react";
 import { useQuery } from "@tanstack/react-query";
 import * as React from "react";
 
 import { fetchMediaItem, type MediaItem, type MediaUpdateInput } from "../lib/api";
+import { useCropPresets } from "../lib/api/crop-presets.js";
+import { readImageCrop, type ImageCrop } from "../lib/image-crop.js";
 import {
 	canonicalMediaProviderId,
 	getMediaObjectPosition,
@@ -34,6 +37,7 @@ import {
 import { cn } from "../lib/utils.js";
 import { DISCLOSURE_EASE, DISCLOSURE_MS, IMAGE_EDGE, ROW_BUTTON } from "./block-field-styles.js";
 import { FieldHelpLabel } from "./FieldHelpLabel.js";
+import { ImageCropDialog, type ImageCropResult } from "./ImageCropDialog.js";
 import { ImageDropTarget } from "./media/ImageDropTarget.js";
 import { useMediaAssetEditor } from "./media/useMediaAssetEditor.js";
 import { MediaPickerModal } from "./MediaPickerModal";
@@ -60,6 +64,8 @@ export interface ImageFieldValue {
 	height?: number;
 	focalX?: number;
 	focalY?: number;
+	/** This use's crop: the fraction of the original trimmed from each edge */
+	crop?: ImageCrop;
 	/** LQIP blurhash placeholder (images only) */
 	blurhash?: string;
 	/** LQIP dominant-color placeholder, as a CSS color (images only) */
@@ -89,7 +95,7 @@ export function mediaDisplayUrl(value: ImageFieldValue | string | undefined): st
 function mediaItemToImageFieldValue(item: MediaItem): ImageFieldValue {
 	const provider = canonicalMediaProviderId(item.provider);
 	const isLocalProvider = provider === "local";
-	const isDirectUrl = provider === "external";
+	const isDirectUrl = provider === "external" || provider === "group";
 	return syncMediaCaption({
 		id: item.id,
 		provider,
@@ -132,6 +138,8 @@ export interface ImageFieldRendererProps {
 	variant?: "default" | "featured" | "avatar";
 	/** Offer a second slot for the image shown in a dark color scheme */
 	darkVariant?: boolean;
+	/** Crop shapes (preset ids) the crop dialog offers. Every shape when unset or empty. */
+	cropPresetIds?: string[];
 	/**
 	 * Leaves the label to the caller, which names the field with this element id.
 	 * The photo then spans the field, with its actions over it.
@@ -173,6 +181,7 @@ export function ImageFieldRenderer({
 	blockVersion,
 	variant = "default",
 	darkVariant = false,
+	cropPresetIds,
 	labelledBy,
 	describedBy,
 	invalid = false,
@@ -181,6 +190,7 @@ export function ImageFieldRenderer({
 	const { t } = useLingui();
 	const labelled = labelledBy !== undefined;
 	const [pickerOpen, setPickerOpen] = React.useState(false);
+	const [cropOpen, setCropOpen] = React.useState(false);
 	const errorId = React.useId();
 	const [pickerTarget, setPickerTarget] = React.useState<"image" | "darkVariant">("image");
 	const [mobileActionsOpen, setMobileActionsOpen] = React.useState(false);
@@ -220,6 +230,7 @@ export function ImageFieldRenderer({
 			if (currentUsage?.meta && Object.hasOwn(currentUsage.meta, "caption")) {
 				selected.meta = { ...selected.meta, caption: selected.caption };
 			}
+			if (currentUsage?.crop && currentUsage.id === item.id) selected.crop = currentUsage.crop;
 			const updated = syncMediaCaption(selected);
 			setEditedContentHashes((current) => ({ ...current, [item.id]: item.contentHash }));
 			if (pickerTarget === "darkVariant") {
@@ -378,6 +389,59 @@ export function ImageFieldRenderer({
 	const metadata = [dimensions, mimeType].filter(Boolean).join(" · ");
 	const objectPosition =
 		typeof value === "object" && value ? getMediaObjectPosition(value) : undefined;
+	const storedCrop = readImageCrop(objectValue?.crop);
+	const canCrop = Boolean(
+		objectValue &&
+		displayUrl &&
+		(!mimeType || (mimeType.startsWith("image/") && mimeType !== "image/svg+xml")),
+	);
+	const { presets: cropPresets } = useCropPresets(cropPresetIds, canCrop && cropOpen);
+	const handleCropSave = ({ crop, focalPoint }: ImageCropResult) => {
+		setCropOpen(false);
+		if (!objectValue) return;
+		const next: ImageFieldValue = { ...objectValue };
+		if (crop) next.crop = crop;
+		else delete next.crop;
+		if (focalPoint) {
+			next.focalX = focalPoint.focalX;
+			next.focalY = focalPoint.focalY;
+		} else {
+			delete next.focalX;
+			delete next.focalY;
+		}
+		onChange(next);
+	};
+	const cropButton = (className?: string, iconOnly = false) =>
+		!canCrop ? null : iconOnly ? (
+			<Button
+				type="button"
+				size="sm"
+				variant="secondary"
+				shape="square"
+				className={className}
+				icon={<Crop aria-hidden="true" />}
+				title={t`Crop for this use`}
+				aria-label={t`Crop for this use`}
+				onClick={(event) => {
+					quietFocus.markOpener(event);
+					setCropOpen(true);
+				}}
+				disabled={assetEditor.isActive}
+			/>
+		) : (
+			<Button
+				type="button"
+				size="sm"
+				variant="secondary"
+				className={className}
+				icon={<Crop aria-hidden="true" />}
+				aria-label={t`Crop for this use`}
+				onClick={() => setCropOpen(true)}
+				disabled={assetEditor.isActive}
+			>
+				{t`Crop`}
+			</Button>
+		);
 	const darkObjectPosition = darkValue ? getMediaObjectPosition(darkValue) : undefined;
 	const darkFilename = darkValue?.filename || t`Selected image`;
 	const canEditPrimaryAsset = Boolean(
@@ -419,6 +483,7 @@ export function ImageFieldRenderer({
 					{t`Edit asset`}
 				</Button>
 			)}
+			{cropButton()}
 			<Button
 				type="button"
 				size="sm"
@@ -430,6 +495,11 @@ export function ImageFieldRenderer({
 			>
 				{t`Remove`}
 			</Button>
+			{storedCrop && (
+				<span className="text-sm text-kumo-subtle" data-testid="image-cropped-note">
+					{t`Cropped for this use`}
+				</span>
+			)}
 		</div>
 	);
 	const photoActions = (
@@ -467,6 +537,7 @@ export function ImageFieldRenderer({
 					}}
 				/>
 			)}
+			{cropButton(PHOTO_ACTION, true)}
 			<Button
 				type="button"
 				size="sm"
@@ -523,6 +594,14 @@ export function ImageFieldRenderer({
 						}}
 					>
 						{t`Edit asset`}
+					</DropdownMenu.Item>
+				)}
+				{canCrop && (
+					<DropdownMenu.Item
+						icon={<Crop className="size-4" aria-hidden="true" />}
+						onClick={() => setCropOpen(true)}
+					>
+						{t`Crop`}
 					</DropdownMenu.Item>
 				)}
 				<DropdownMenu.Separator />
@@ -967,6 +1046,24 @@ export function ImageFieldRenderer({
 			)}
 			{darkVariantSlot}
 			{picker}
+			{canCrop && objectValue && displayUrl && (
+				<ImageCropDialog
+					open={cropOpen}
+					src={displayUrl}
+					alt={objectValue.alt ?? ""}
+					sourceSize={
+						currentWidth && currentHeight
+							? { width: currentWidth, height: currentHeight }
+							: undefined
+					}
+					crop={objectValue.crop}
+					focalX={objectValue.focalX}
+					focalY={objectValue.focalY}
+					presets={cropPresets}
+					onClose={() => setCropOpen(false)}
+					onSave={handleCropSave}
+				/>
+			)}
 			{assetEditor.dialog}
 			{assetEditor.error && (
 				<p role="alert" className="text-xs leading-4 text-kumo-danger">

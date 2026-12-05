@@ -15,6 +15,7 @@ import {
 	Images,
 	SidebarSimple,
 	UploadSimple,
+	Crop,
 	Plugs,
 	SealCheck,
 } from "@phosphor-icons/react";
@@ -101,6 +102,14 @@ export function Settings() {
 								icon={<UploadSimple className="h-5 w-5" />}
 								title={t`Upload rules`}
 								description={t`Allowed file types and size limits per type`}
+							/>
+						) : null}
+						{canManageSettings ? (
+							<SettingsNavRow
+								to="/settings/crop-shapes"
+								icon={<Crop className="h-5 w-5" />}
+								title={t`Crop shapes`}
+								description={t`Aspect ratios editors crop images to for each use`}
 							/>
 						) : null}
 					</SettingsSection>

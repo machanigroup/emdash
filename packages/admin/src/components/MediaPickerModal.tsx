@@ -15,6 +15,7 @@ import { useLingui } from "@lingui/react/macro";
 import {
 	ArrowLeft,
 	Buildings,
+	UsersThree,
 	Globe,
 	Image,
 	ImagesSquare,
@@ -53,6 +54,13 @@ import {
 	type MediaProviderItem,
 } from "../lib/api.js";
 import { useCurrentUser } from "../lib/api/current-user.js";
+import {
+	fetchGroupMedia,
+	GROUP_SOURCE_ID,
+	groupItemToMediaItem,
+	groupItemToProviderItem,
+	useGroupLibrarySource,
+} from "../lib/api/group-media.js";
 import {
 	fetchSharedMedia,
 	isSharedMediaSourceId,
@@ -381,14 +389,20 @@ export function MediaPickerModal({
 	});
 	const providers = providersQuery.data ?? [];
 	const sharedSources = useSharedMediaSources(open && !localOnly);
+	const groupSource = useGroupLibrarySource(open && !localOnly);
 	const urlSourceAvailable =
 		!hideUrlInput &&
 		!localOnly &&
 		(!filters || filters.some((mime) => filtersOverlap(mime, "image/")));
 	const sourceTabs = React.useMemo(() => {
-		const tabs: Array<{ id: string; name: string; icon?: string; site?: boolean }> = [
-			{ id: "local", name: t`Library` },
-		];
+		const tabs: Array<{
+			id: string;
+			name: string;
+			icon?: string;
+			site?: boolean;
+			group?: boolean;
+		}> = [{ id: "local", name: t`Library` }];
+		if (groupSource) tabs.push({ id: GROUP_SOURCE_ID, name: t`Group library`, group: true });
 		for (const site of sharedSources) {
 			tabs.push({ id: sharedMediaSourceId(site.id), name: site.name, site: true });
 		}
@@ -397,7 +411,7 @@ export function MediaPickerModal({
 		}
 		if (urlSourceAvailable) tabs.push({ id: URL_SOURCE, name: t`From URL` });
 		return tabs;
-	}, [providers, sharedSources, t, urlSourceAvailable]);
+	}, [groupSource, providers, sharedSources, t, urlSourceAvailable]);
 	React.useEffect(() => {
 		if (sourceTabs.some((source) => source.id === activeSource)) return;
 		if (activeSource === URL_SOURCE) invalidateUrlProbe();
@@ -406,6 +420,7 @@ export function MediaPickerModal({
 	const activeSharedSite = sharedSources.find(
 		(site) => sharedMediaSourceId(site.id) === activeSource,
 	);
+	const activeGroup = activeSource === GROUP_SOURCE_ID && groupSource !== null;
 	const activeProviderInfo =
 		activeSource === "local"
 			? {
@@ -413,10 +428,10 @@ export function MediaPickerModal({
 					name: t`Library`,
 					capabilities: { browse: true, search: true, upload: true, delete: false },
 				}
-			: activeSharedSite
+			: activeSharedSite || activeGroup
 				? {
 						id: activeSource,
-						name: activeSharedSite.name,
+						name: activeSharedSite ? activeSharedSite.name : t`Group library`,
 						capabilities: { browse: true, search: true, upload: false, delete: false },
 					}
 				: providers.find((provider) => provider.id === activeSource);
@@ -538,7 +553,30 @@ export function MediaPickerModal({
 			!localOnly &&
 			activeSource !== "local" &&
 			activeSource !== URL_SOURCE &&
+			activeSource !== GROUP_SOURCE_ID &&
 			!isSharedMediaSourceId(activeSource),
+	});
+	const groupQuery = useInfiniteQuery({
+		queryKey: [
+			"group-media",
+			"picker",
+			groupSource?.siteId,
+			filters?.join(",") ?? "",
+			activeSearch,
+		],
+		queryFn: async ({ pageParam }) => {
+			const result = await fetchGroupMedia({
+				siteId: groupSource!.siteId,
+				cursor: pageParam,
+				limit: PICKER_PAGE_SIZE,
+				q: activeSearch || undefined,
+				mimeType: filters,
+			});
+			return { items: result.items.map(groupItemToProviderItem), nextCursor: result.nextCursor };
+		},
+		initialPageParam: undefined as string | undefined,
+		getNextPageParam: (lastGroupPage) => lastGroupPage.nextCursor,
+		enabled: open && activeGroup,
 	});
 	const sharedQuery = useInfiniteQuery({
 		queryKey: ["shared-media", activeSharedSite?.id, filters?.join(",") ?? "", activeSearch],
@@ -553,7 +591,8 @@ export function MediaPickerModal({
 		getNextPageParam: (lastSharedPage) => lastSharedPage.nextCursor,
 		enabled: open && Boolean(activeSharedSite),
 	});
-	const remoteQuery = activeSharedSite ? sharedQuery : providerQuery;
+	const remoteQuery = activeSharedSite ? sharedQuery : activeGroup ? groupQuery : providerQuery;
+	const pagedRemoteQuery = activeSharedSite ? sharedQuery : activeGroup ? groupQuery : null;
 	const sharedSiteName = activeSharedSite?.name;
 
 	const updateSelection = React.useCallback(
@@ -594,6 +633,7 @@ export function MediaPickerModal({
 					}
 				: providerItem;
 			if (isSharedMediaSourceId(selected.providerId)) return sharedItemToMediaItem(measured);
+			if (selected.providerId === GROUP_SOURCE_ID) return groupItemToMediaItem(measured);
 			return providerItemToMediaItem(selected.providerId, measured);
 		},
 		[providerDimensions],
@@ -930,13 +970,16 @@ export function MediaPickerModal({
 					: plural(selectedItems.length, { one: "Add # image", other: "Add # images" })
 			: t`Select`);
 	const sharedPages = sharedQuery.data?.pages;
+	const groupPages = groupQuery.data?.pages;
 	const providerItems = React.useMemo(
 		() =>
 			(activeSharedSite
 				? (sharedPages?.flatMap((sharedPage) => sharedPage.items) ?? [])
-				: (providerQuery.data?.items ?? [])
+				: activeGroup
+					? (groupPages?.flatMap((groupPage) => groupPage.items) ?? [])
+					: (providerQuery.data?.items ?? [])
 			).filter((item) => matchesAnyFilter(item.mimeType, filters)),
-		[activeSharedSite, filters, providerQuery.data?.items, sharedPages],
+		[activeGroup, activeSharedSite, filters, groupPages, providerQuery.data?.items, sharedPages],
 	);
 	const localItems = isRecoveringPage
 		? []
@@ -1139,7 +1182,7 @@ export function MediaPickerModal({
 										onValueChange={changeSource}
 										tabs={sourceTabs.map((source) => ({
 											value: source.id,
-											className: `my-px h-[34px] flex-1 rounded-[7px] sm:flex-none ${source.id === "local" || source.id === URL_SOURCE || source.icon || source.site ? "ps-2.5 pe-3" : "px-3"}`,
+											className: `my-px h-[34px] flex-1 rounded-[7px] sm:flex-none ${source.id === "local" || source.id === URL_SOURCE || source.icon || source.site || source.group ? "ps-2.5 pe-3" : "px-3"}`,
 											render: (props) => <button {...props} disabled={uploadQueue.hasUnfinished} />,
 											label: (
 												<span className="flex items-center gap-2">
@@ -1147,6 +1190,8 @@ export function MediaPickerModal({
 														<ImagesSquare className="size-4" aria-hidden="true" />
 													) : source.id === URL_SOURCE ? (
 														<LinkSimple className="size-4" aria-hidden="true" />
+													) : source.group ? (
+														<UsersThree className="size-4" aria-hidden="true" />
 													) : source.site ? (
 														<Buildings className="size-4" aria-hidden="true" />
 													) : source.icon ? (
@@ -1313,6 +1358,11 @@ export function MediaPickerModal({
 								{sharedSiteName && (
 									<p className="text-sm text-kumo-subtle">
 										{t`Media from ${sharedSiteName} stays in its library. This site links to the file.`}
+									</p>
+								)}
+								{activeGroup && (
+									<p className="text-sm text-kumo-subtle">
+										{t`Group library media is shared by every company. This site links to the file, and changes to it show everywhere it's used.`}
 									</p>
 								)}
 								<TableToolbar
@@ -1566,6 +1616,11 @@ export function MediaPickerModal({
 																	if (event.detail > 1) return;
 																	updateSelection(activeSource, rawItem);
 																}}
+																notice={
+																	activeGroup && rawItem.meta?.expired === true
+																		? t`Licence expired`
+																		: undefined
+																}
 																onDimensionsLoaded={(width, height) =>
 																	handleBrowserDimensions(activeSource, rawItem, key, width, height)
 																}
@@ -1612,6 +1667,11 @@ export function MediaPickerModal({
 																	if (event.detail > 1) return;
 																	updateSelection(activeSource, rawItem);
 																}}
+																notice={
+																	activeGroup && rawItem.meta?.expired === true
+																		? t`Licence expired`
+																		: undefined
+																}
 																onDimensionsLoaded={(width, height) =>
 																	handleBrowserDimensions(activeSource, rawItem, key, width, height)
 																}
@@ -1621,13 +1681,13 @@ export function MediaPickerModal({
 												</div>
 											)}
 										</div>
-										{activeSharedSite && sharedQuery.hasNextPage && (
+										{pagedRemoteQuery?.hasNextPage && (
 											<div className="flex justify-center">
 												<Button
 													variant="outline"
-													onClick={() => void sharedQuery.fetchNextPage()}
-													disabled={sharedQuery.isFetchingNextPage}
-													loading={sharedQuery.isFetchingNextPage}
+													onClick={() => void pagedRemoteQuery.fetchNextPage()}
+													disabled={pagedRemoteQuery.isFetchingNextPage}
+													loading={pagedRemoteQuery.isFetchingNextPage}
 												>
 													{t`Load more`}
 												</Button>
