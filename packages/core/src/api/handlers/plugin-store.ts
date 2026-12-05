@@ -198,7 +198,9 @@ async function refreshIfStale(deps: PluginStoreDeps): Promise<CatalogCheck | nul
 	try {
 		const github = await client(deps);
 		if (!github) return last;
-		return await checkCatalog(deps.ctx.controlPlane, github, now(deps));
+		return await checkCatalog(deps.ctx.controlPlane, github, now(deps), {
+			keepsApproval: (slug) => deps.builtIn.some((plugin) => plugin.id === slug),
+		});
 	} catch (error) {
 		console.error("[emdash:plugin-store] checking for releases failed:", error);
 		return last;
@@ -241,13 +243,20 @@ export async function handleSiteStore(
 	if ("denied" in access) return access.denied;
 	try {
 		const lastCheck = await refreshIfStale(deps);
-		const listings = await listListings(deps.ctx.controlPlane, { approvedOnly: true });
+		const all = await listListings(deps.ctx.controlPlane);
 		const statuses =
 			(await siteStatuses(
 				deps,
 				siteId,
-				listings.map((l) => l.slug),
+				all.map((l) => l.slug),
 			)) ?? {};
+		// A store-installed plugin whose new release awaits approval stays listed, so it can be removed.
+		const listings = all.filter(
+			(listing) =>
+				listing.approved ||
+				(statuses[listing.slug]?.installed &&
+					!deps.builtIn.some((plugin) => plugin.id === listing.slug)),
+		);
 		return {
 			success: true,
 			data: {
@@ -446,7 +455,12 @@ export async function handleStoreCheck(
 	try {
 		const github = await client(deps);
 		if (!github) return fail("TOKEN_NOT_SET", "The plugin store has no GitHub token yet", 409);
-		return { success: true, data: await checkCatalog(deps.ctx.controlPlane, github, now(deps)) };
+		return {
+			success: true,
+			data: await checkCatalog(deps.ctx.controlPlane, github, now(deps), {
+				keepsApproval: (slug) => deps.builtIn.some((plugin) => plugin.id === slug),
+			}),
+		};
 	} catch (error) {
 		if (error instanceof PluginSettingEncryptionError) {
 			return fail(

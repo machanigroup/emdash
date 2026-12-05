@@ -46,10 +46,30 @@ export interface StoreListing {
 	releaseNotes: string | null;
 	publishedAt: string | null;
 	capabilities: string[];
+	/** The routes the release's manifest declares; `public` ones answer without signing in. */
+	routes: StoreRoute[];
+	/** The Portable Text blocks the release's manifest declares. */
+	blocks: StoreBlock[];
 	error: string | null;
 	approved: boolean;
 	approvedAt: string | null;
 	checkedAt: string | null;
+}
+
+export interface StoreRoute {
+	name: string;
+	public: boolean;
+}
+
+export interface StoreBlock {
+	type: string;
+	label: string;
+}
+
+interface ManifestSummary {
+	capabilities: string[];
+	routes: StoreRoute[];
+	blocks: StoreBlock[];
 }
 
 export interface CatalogCheck {
@@ -61,13 +81,34 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 	return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
-function parseCapabilities(value: string | null): string[] {
-	if (!value) return [];
+const strings = (value: unknown): string[] =>
+	Array.isArray(value) ? value.filter((item) => typeof item === "string") : [];
+
+/**
+ * The `capabilities` column holds the release's manifest summary as
+ * `{ capabilities, routes, blocks }`. Listings read before routes and blocks
+ * were recorded hold a plain capability array.
+ */
+function parseSummary(value: string | null): ManifestSummary {
+	const empty: ManifestSummary = { capabilities: [], routes: [], blocks: [] };
+	if (!value) return empty;
 	try {
 		const parsed: unknown = JSON.parse(value);
-		return Array.isArray(parsed) ? parsed.filter((item) => typeof item === "string") : [];
+		if (Array.isArray(parsed)) return { ...empty, capabilities: strings(parsed) };
+		if (!isRecord(parsed)) return empty;
+		return {
+			capabilities: strings(parsed.capabilities),
+			routes: (Array.isArray(parsed.routes) ? parsed.routes : []).filter(
+				(route): route is StoreRoute =>
+					isRecord(route) && typeof route.name === "string" && typeof route.public === "boolean",
+			),
+			blocks: (Array.isArray(parsed.blocks) ? parsed.blocks : []).filter(
+				(block): block is StoreBlock =>
+					isRecord(block) && typeof block.type === "string" && typeof block.label === "string",
+			),
+		};
 	} catch {
-		return [];
+		return empty;
 	}
 }
 
@@ -82,7 +123,7 @@ function toListing(row: PluginStoreListingTable): StoreListing {
 		releaseUrl: row.release_url,
 		releaseNotes: row.release_notes,
 		publishedAt: row.published_at,
-		capabilities: parseCapabilities(row.capabilities),
+		...parseSummary(row.capabilities),
 		error: row.error,
 		approved: row.approved === 1,
 		approvedAt: row.approved_at,
@@ -420,7 +461,18 @@ async function readRelease(
 	return {
 		...base,
 		...config,
-		capabilities: JSON.stringify(manifest.data.capabilities ?? []),
+		capabilities: JSON.stringify({
+			capabilities: manifest.data.capabilities ?? [],
+			routes: manifest.data.routes.map((route) =>
+				typeof route === "string"
+					? { name: route, public: false }
+					: { name: route.name, public: route.public === true },
+			),
+			blocks: (manifest.data.admin.portableTextBlocks ?? []).map((block) => ({
+				type: block.type,
+				label: block.label,
+			})),
+		} satisfies ManifestSummary),
 		bundle_sha256: sha256,
 	};
 }
@@ -429,12 +481,21 @@ async function readRelease(
  * Reads every allowed repository's releases and records the newest release of
  * each plugin. A release already read is not downloaded again. A plugin ID
  * already listed from another repository is skipped, so one repository can't
- * replace another's plugin.
+ * replace another's plugin. A new release of a plugin that isn't built in
+ * needs approving again; sites that installed it keep the bundle they have.
  */
 export async function checkCatalog(
 	db: Kysely<ControlPlaneDatabase>,
 	client: GitHubReleasesClient,
 	now: Date,
+	options: {
+		/**
+		 * Plugins whose approval carries over to a new release. Sites run a
+		 * built-in plugin's build version, so only its listing is approved;
+		 * any other plugin's new release needs approving again.
+		 */
+		keepsApproval?: (slug: string) => boolean;
+	} = {},
 ): Promise<CatalogCheck> {
 	const checkedAt = now.toISOString();
 	const errors: CatalogCheck["errors"] = [];
@@ -478,7 +539,17 @@ export async function checkCatalog(
 			await db
 				.insertInto("_emdash_plugin_store_listings")
 				.values({ slug: latest.slug, repo, ...fields, approved: 0, checked_at: checkedAt })
-				.onConflict((oc) => oc.column("slug").doUpdateSet({ ...fields, checked_at: checkedAt }))
+				.onConflict((oc) =>
+					oc.column("slug").doUpdateSet({
+						...fields,
+						checked_at: checkedAt,
+						...(existing &&
+						existing.tag !== latest.release.tagName &&
+						!options.keepsApproval?.(latest.slug)
+							? { approved: 0, approved_by: null, approved_at: null }
+							: {}),
+					}),
+				)
 				.execute();
 		}
 	}

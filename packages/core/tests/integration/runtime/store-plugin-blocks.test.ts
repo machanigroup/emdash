@@ -90,7 +90,7 @@ function putStoreBundle(storage: MemoryStorage) {
 			storage: {},
 			hooks: [],
 			routes: [],
-			admin: { portableTextBlocks: [vehicleSpec] },
+			admin: { company: "tresa", portableTextBlocks: [vehicleSpec] },
 		}),
 	);
 	storage.putText(`store/${pluginId}/1.0.0/backend.js`, "export default {};");

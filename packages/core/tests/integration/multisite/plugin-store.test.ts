@@ -516,6 +516,7 @@ describeEachDialect("plugin store", (dialect) => {
 			await github.publish(REPO, "tresa-blocks", "1.0.0", {
 				capabilities: [],
 				admin: {
+					company: "tresa",
 					portableTextBlocks: [vehicleSpec],
 					...(options.entry ? { entry: options.entry } : {}),
 				},
@@ -604,7 +605,7 @@ describeEachDialect("plugin store", (dialect) => {
 			await setUpStore();
 			await github.publish(REPO, "tresa-blocks", "1.0.0", {
 				capabilities: [],
-				admin: { portableTextBlocks: [{ ...vehicleSpec, type: "vehicle_spec" }] },
+				admin: { company: "tresa", portableTextBlocks: [{ ...vehicleSpec, type: "vehicle_spec" }] },
 			});
 			ok(await handleStoreCheck(deps, deploymentAdmin, null));
 			const item = ok(await handleStoreOverview(deps, deploymentAdmin)).items.find(
@@ -614,6 +615,88 @@ describeEachDialect("plugin store", (dialect) => {
 			expect(
 				await handleStoreSetApproval(deps, deploymentAdmin, "tresa-blocks", true),
 			).toMatchObject({ success: false });
+		});
+
+		it("shows the release's permissions, routes and blocks for approval", async () => {
+			await setUpStore();
+			await github.publish(REPO, "tresa-blocks", "1.0.0", {
+				capabilities: [],
+				admin: { company: "tresa", portableTextBlocks: [vehicleSpec] },
+			});
+			ok(await handleStoreCheck(deps, deploymentAdmin, null));
+			const item = ok(await handleStoreOverview(deps, deploymentAdmin)).items.find(
+				(candidate) => candidate.slug === "tresa-blocks",
+			);
+			expect(item).toMatchObject({
+				approved: false,
+				capabilities: [],
+				routes: [],
+				blocks: [{ type: "tresa.vehicle_spec", label: "Vehicle spec" }],
+			});
+		});
+
+		it("needs approval again for a new release, and keeps sites on the bundle they installed", async () => {
+			await publishBlocks();
+			ok(await handleStoreInstall(deps, companyAdmin, machaniSite, "tresa-blocks"));
+
+			await github.publish(REPO, "tresa-blocks", "1.1.0", {
+				capabilities: ["content:write"],
+				admin: { company: "tresa", portableTextBlocks: [vehicleSpec] },
+			});
+			ok(await handleStoreCheck(deps, deploymentAdmin, null));
+
+			const overview = ok(await handleStoreOverview(deps, deploymentAdmin));
+			expect(overview.items.find((item) => item.slug === "tresa-blocks")).toMatchObject({
+				latestVersion: "1.1.0",
+				approved: false,
+				approvedAt: null,
+				capabilities: ["content:write"],
+			});
+			expect(await siteState(machaniSite, "tresa-blocks")).toMatchObject({
+				status: "active",
+				version: "1.0.0",
+			});
+			expect(siteStorage.get(machaniSite)!.keys()).toEqual([
+				"store/tresa-blocks/1.0.0/backend.js",
+				"store/tresa-blocks/1.0.0/manifest.json",
+			]);
+
+			// The installing site still sees it, so it can be removed; other sites don't.
+			expect(
+				ok(await handleSiteStore(deps, companyAdmin, machaniSite)).items.find(
+					(item) => item.slug === "tresa-blocks",
+				),
+			).toMatchObject({ approved: false, installed: true, installedVersion: "1.0.0" });
+			expect(
+				ok(await handleSiteStore(deps, deploymentAdmin, svasaSite)).items.some(
+					(item) => item.slug === "tresa-blocks",
+				),
+			).toBe(false);
+			expect(
+				await handleStoreInstall(deps, deploymentAdmin, svasaSite, "tresa-blocks"),
+			).toMatchObject({ success: false, error: { code: "NOT_FOUND" } });
+
+			ok(await handleStoreSetApproval(deps, deploymentAdmin, "tresa-blocks", true));
+			ok(await handleStoreRemove(deps, companyAdmin, machaniSite, "tresa-blocks"));
+			expect(ok(await handleStoreInstall(deps, companyAdmin, machaniSite, "tresa-blocks"))).toEqual(
+				{ installed: true, installedVersion: "1.1.0" },
+			);
+			expect(siteStorage.get(machaniSite)!.keys()).toEqual([
+				"store/tresa-blocks/1.1.0/backend.js",
+				"store/tresa-blocks/1.1.0/manifest.json",
+			]);
+		});
+
+		it("keeps a built-in plugin's approval across releases", async () => {
+			await setUpStore();
+			ok(await handleStoreSetApproval(deps, deploymentAdmin, "audit-log", true));
+			await github.publish(REPO, "audit-log", "0.4.0");
+			ok(await handleStoreCheck(deps, deploymentAdmin, null));
+			expect(
+				ok(await handleStoreOverview(deps, deploymentAdmin)).items.find(
+					(item) => item.slug === "audit-log",
+				),
+			).toMatchObject({ latestVersion: "0.4.0", approved: true });
 		});
 
 		it("won't take over a plugin ID the site already has from another source", async () => {

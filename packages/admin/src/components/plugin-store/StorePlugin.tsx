@@ -114,6 +114,39 @@ export function StorePluginDetails({ item }: { item: StoreItem }) {
 					</ul>
 				</div>
 			)}
+			{item.routes.length > 0 && (
+				<div className="grid gap-1.5">
+					<p className="text-xs font-medium leading-4 text-kumo-subtle">{t`Routes`}</p>
+					<ul className="flex flex-wrap gap-1.5">
+						{item.routes.map((route) => (
+							<li key={route.name}>
+								<Badge variant={route.public ? "warning" : "neutral"}>
+									<bdi className="font-mono text-xs">{route.name}</bdi>
+									{route.public && <span className="ms-1">{t`Public`}</span>}
+								</Badge>
+							</li>
+						))}
+					</ul>
+				</div>
+			)}
+			{item.blocks.length > 0 && (
+				<div className="grid gap-1.5">
+					<p className="text-xs font-medium leading-4 text-kumo-subtle">{t`Editor blocks`}</p>
+					<ul className="grid gap-1">
+						{item.blocks.map((block) => (
+							<li
+								key={block.type}
+								className="flex min-w-0 flex-wrap items-baseline gap-x-2 text-sm leading-5"
+							>
+								<span className="text-kumo-default">{block.label}</span>
+								<bdi className="min-w-0 break-all font-mono text-xs text-kumo-subtle">
+									{block.type}
+								</bdi>
+							</li>
+						))}
+					</ul>
+				</div>
+			)}
 			{item.updateNeedsCmsRelease && (
 				<p className="text-sm leading-5 text-pretty text-kumo-subtle">
 					{t`Version ${item.latestVersion} is out. This plugin is built into the CMS, so the update arrives with the next CMS release.`}

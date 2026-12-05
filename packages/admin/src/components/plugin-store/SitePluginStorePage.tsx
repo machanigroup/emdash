@@ -3,7 +3,7 @@
  * with Install and Remove for the site's admins.
  */
 
-import { Banner, Button, Loader, useKumoToastManager } from "@cloudflare/kumo";
+import { Badge, Banner, Button, Loader, useKumoToastManager } from "@cloudflare/kumo";
 import { useLingui } from "@lingui/react/macro";
 import { ArrowClockwise, GearSix } from "@phosphor-icons/react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -76,6 +76,7 @@ function StoreItemCard({
 			<div className="flex min-w-0 flex-col gap-3 @lg:flex-row @lg:items-start @lg:justify-between">
 				<StorePluginHeading item={item} installedVersion={item.installedVersion}>
 					<StoreAvailabilityBadges item={item} />
+					{!item.approved && <Badge variant="warning">{t`New release awaiting approval`}</Badge>}
 				</StorePluginHeading>
 				<div className="flex shrink-0 flex-wrap items-center gap-2">
 					{item.installed ? (
