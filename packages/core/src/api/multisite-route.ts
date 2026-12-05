@@ -5,7 +5,9 @@ import { after } from "../after.js";
 import type { EmDashConfig } from "../astro/integration/runtime.js";
 import type { SiteRouter } from "../astro/middleware/site.js";
 import type { EmDashHandlers } from "../astro/types.js";
+import { OAUTH_TOKEN_ID_PREFIX, type DeploymentScope } from "../auth/api-tokens.js";
 import { getClientIp } from "../auth/rate-limit.js";
+import { requireScope } from "../auth/scopes.js";
 import { getTrustedProxyHeaders } from "../auth/trusted-proxy.js";
 import { OptionsRepository } from "../database/repositories/options.js";
 import { oauthSiteRole } from "../multisite/oauth.js";
@@ -104,17 +106,39 @@ function inviteMail(
 export type SiteStorageFactory = Parameters<typeof siteMediaUrlResolver>[1];
 
 /**
+ * The token scope a multi-site route method requires: a deployment scope for
+ * the IT dashboard's areas, or `admin` for everything else. Sessions are not
+ * limited by scopes.
+ */
+export type MultiSiteRouteScope = DeploymentScope | "admin";
+
+/** Whether the request authenticated with an OAuth access token (`ec_oat_`). */
+export function isOAuthTokenRequest(locals: { tokenScopes?: string[]; tokenId?: string }): boolean {
+	return !!locals.tokenScopes && !!locals.tokenId?.startsWith(OAUTH_TOKEN_ID_PREFIX);
+}
+
+/**
  * The handler context and signed-in user for a multi-site management route,
  * or the error response to return. These routes only exist on the shared
  * admin host, where the middleware provides the control plane.
+ *
+ * Only a session or a personal access token reaches them. An OAuth token never
+ * does, whatever its scopes: it was approved for one site, and has neither the
+ * expiry limit nor the role-loss check of an IT dashboard token.
+ *
+ * `request` is required so every audit entry the route writes records the
+ * client's IP.
  */
 export function multiSiteRequest(
 	locals: {
 		emdashMultiSite?: { router: SiteRouter; config: EmDashConfig; runOnSite?: SiteRunner };
 		emdash?: Pick<EmDashHandlers, "db" | "email" | "config">;
 		user?: { id: string; role: RoleLevel };
+		tokenScopes?: string[];
+		tokenId?: string;
 	},
-	request?: Request,
+	scope: MultiSiteRouteScope,
+	request: Request,
 	options: { createStorage?: SiteStorageFactory } = {},
 ): { ctx: MultiSiteHandlerContext; actor: MultiSiteActor } | Response {
 	const multiSite = locals.emdashMultiSite;
@@ -123,6 +147,15 @@ export function multiSiteRequest(
 	}
 	const { user, emdash } = locals;
 	if (!user) return apiError("NOT_AUTHENTICATED", "Not authenticated", 401);
+	if (isOAuthTokenRequest(locals)) {
+		return apiError(
+			"OAUTH_TOKEN_NOT_ALLOWED",
+			"OAuth tokens can't manage the deployment. Use an IT dashboard token.",
+			403,
+		);
+	}
+	const denied = requireScope(locals, scope);
+	if (denied) return denied;
 	const { router } = multiSite;
 	return {
 		ctx: {
@@ -136,8 +169,8 @@ export function multiSiteRequest(
 				return db;
 			},
 			invalidateHosts: () => router.invalidate(),
-			actorIp: request ? getClientIp(request, getTrustedProxyHeaders(multiSite.config)) : null,
-			...(emdash && request ? { inviteAccount: accountInviter(emdash, request) } : {}),
+			actorIp: getClientIp(request, getTrustedProxyHeaders(multiSite.config)),
+			...(emdash ? { inviteAccount: accountInviter(emdash, request) } : {}),
 			...(emdash
 				? {
 						mail: inviteMail(

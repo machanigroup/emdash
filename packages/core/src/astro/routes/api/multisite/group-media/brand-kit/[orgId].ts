@@ -16,14 +16,14 @@ import { isParseError, parseBody } from "#api/parse.js";
 import { brandKitBody } from "#api/schemas.js";
 
 export const GET: APIRoute = async ({ locals, request, params }) => {
-	const group = groupLibraryRequest(locals, request, createStorage);
+	const group = groupLibraryRequest(locals, "admin", request, createStorage);
 	if (group instanceof Response) return group;
 	if (!params.orgId) return apiError("MISSING_PARAM", "Missing company id", 400);
 	return unwrapResult(await handleGetBrandKit(group.deps, group.actor, params.orgId));
 };
 
 export const PUT: APIRoute = async ({ locals, request, params }) => {
-	const group = groupLibraryRequest(locals, request, createStorage);
+	const group = groupLibraryRequest(locals, "admin", request, createStorage);
 	if (group instanceof Response) return group;
 	if (!params.orgId) return apiError("MISSING_PARAM", "Missing company id", 400);
 	const body = await parseBody(request, brandKitBody);

@@ -1628,6 +1628,10 @@ msgstr ""
 msgid "{unregisteredFiles, plural, one {At least # unregistered file} other {At least # unregistered files}}"
 msgstr ""
 
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:82
+msgid "{value} days"
+msgstr ""
+
 #: packages/admin/src/components/revisions/RevisionList.tsx:241
 msgid "{when}, {author}"
 msgstr ""
@@ -1824,7 +1828,7 @@ msgstr ""
 msgid "1 post updated"
 msgstr "게시물 1개 업데이트됨"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:37
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:44
 msgid "1 year"
 msgstr "1년"
 
@@ -1860,7 +1864,7 @@ msgstr "3. \"애플리케이션 비밀번호\"로 스크롤하세요."
 msgid "3. Select \"All content\""
 msgstr "3. \"모든 콘텐츠\"를 선택하세요."
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:35
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:42
 msgid "30 days"
 msgstr "30일"
 
@@ -1912,11 +1916,11 @@ msgstr "5. 생성된 비밀번호를 복사하세요."
 msgid "5. Upload the file here"
 msgstr "5. 여기에 파일을 업로드하세요."
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:34
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:41
 msgid "7 days"
 msgstr "7일"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:36
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:43
 msgid "90 days"
 msgstr "90일"
 
@@ -2557,6 +2561,10 @@ msgstr "SEO 메타데이터 필드(제목, 설명, 이미지)를 추가하고 �
 msgid "Add site"
 msgstr ""
 
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:135
+msgid "Add sites and organizations, and change a site's name, hostnames, logo and status."
+msgstr ""
+
 #: packages/admin/src/components/FieldEditor.tsx:1623
 msgid "Add Sub-Field"
 msgstr "하위 필드 추가"
@@ -2721,7 +2729,7 @@ msgstr ""
 msgid "admin"
 msgstr "admin"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:117
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:169
 #: packages/admin/src/components/users/roleDefinitions.ts:42
 msgid "Admin"
 msgstr "관리자"
@@ -3052,9 +3060,9 @@ msgstr ""
 #: packages/admin/src/components/review/ReviewQueue.tsx:47
 #: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:161
 #: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:191
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:232
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:233
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:497
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:304
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:305
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:611
 #: packages/admin/src/components/settings/BackupSettings.tsx:105
 #: packages/admin/src/components/settings/BackupSettings.tsx:125
 #: packages/admin/src/components/settings/BackupSettings.tsx:168
@@ -3068,6 +3076,7 @@ msgstr ""
 #: packages/admin/src/components/settings/GeneralSettings.tsx:227
 #: packages/admin/src/components/settings/GeneralSettings.tsx:333
 #: packages/admin/src/components/settings/GeneralSettings.tsx:334
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:194
 #: packages/admin/src/components/settings/RestoreBackupSection.tsx:193
 #: packages/admin/src/components/settings/ReviewSettings.tsx:77
 #: packages/admin/src/components/settings/ReviewSettings.tsx:106
@@ -3225,8 +3234,8 @@ msgstr ""
 
 #: packages/admin/src/components/Settings.tsx:149
 #: packages/admin/src/components/Settings.tsx:153
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:210
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:351
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:282
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:428
 #: packages/admin/src/router.tsx:3495
 msgid "API Tokens"
 msgstr "API 토큰"
@@ -3471,6 +3480,7 @@ msgstr "오디오"
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:276
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:536
 #: packages/admin/src/components/multisite/OrganizationsPage.tsx:172
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:164
 #: packages/admin/src/router.tsx:3829
 msgid "Audit history"
 msgstr ""
@@ -4030,8 +4040,9 @@ msgstr ""
 #: packages/admin/src/components/Sections.tsx:300
 #: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:277
 #: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:420
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:249
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:321
 #: packages/admin/src/components/settings/ChangeDomainDialog.tsx:216
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:102
 #: packages/admin/src/components/settings/SecuritySettings.tsx:178
 #: packages/admin/src/components/tasks/TaskDialog.tsx:135
 #: packages/admin/src/components/TaxonomyManager.tsx:524
@@ -4163,6 +4174,10 @@ msgstr "변경"
 msgid "Change <0>{0}</0> from <1>{1}</1> to <2>{2}</2>? They will lose access to higher-level features."
 msgstr "<0>{0}</0>의 역할을 <1>{1}</1>에서 <2>{2}</2>(으)로 변경하시겠습니까? 상위 역할의 기능에 접근할 수 없게 됩니다."
 
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:155
+msgid "Change deployment settings such as the invitation email."
+msgstr ""
+
 #: packages/admin/src/components/settings/ChangeDomainDialog.tsx:145
 #: packages/admin/src/components/settings/GeneralSettings.tsx:397
 msgid "Change domain"
@@ -4191,6 +4206,10 @@ msgstr "이미지 변경"
 #: packages/admin/src/components/settings/GeneralSettings.tsx:473
 msgid "Change Logo"
 msgstr "로고 변경"
+
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:140
+msgid "Change members and their roles, invitations and custom roles, and sign people out."
+msgstr ""
 
 #: packages/admin/src/components/PublishingDateTimeEditor.tsx:685
 msgid "Change publication date"
@@ -4744,6 +4763,11 @@ msgstr "{siteName}에 로그인하려면 이 링크를 클릭하세요:"
 msgid "Click to copy"
 msgstr ""
 
+#. js-lingui-explicit-id
+#: packages/admin/src/locales/server.ts:134
+msgid "visualEditing.close"
+msgstr ""
+
 #: packages/admin/src/components/BulkTagDialog.tsx:275
 #: packages/admin/src/components/calendar/CalendarEntryPanel.tsx:328
 #: packages/admin/src/components/comments/CommentDetail.tsx:60
@@ -4771,11 +4795,6 @@ msgstr ""
 #: packages/admin/src/locales/KumoTranslationsProvider.tsx:13
 msgid "Close"
 msgstr "닫기"
-
-#. js-lingui-explicit-id
-#: packages/admin/src/locales/server.ts:134
-msgid "visualEditing.close"
-msgstr ""
 
 #: packages/admin/src/components/BylineCreditsEditor.tsx:326
 msgid "Close byline search"
@@ -5123,11 +5142,13 @@ msgstr "필드 설정"
 msgid "Configure the email provider, view pipeline status, and send test emails"
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:437
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:528
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:297
 msgid "Confirm"
 msgstr "확인"
 
 #: packages/admin/src/components/auth/SecondFactorGate.tsx:38
+#: packages/admin/src/components/settings/ReauthenticateDialog.tsx:43
 msgid "Confirm it's you"
 msgstr ""
 
@@ -5257,7 +5278,7 @@ msgstr "콘텐츠 언어"
 msgid "Content languages"
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:47
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:59
 msgid "Content Read"
 msgstr "콘텐츠 읽기"
 
@@ -5321,7 +5342,7 @@ msgstr "이 미디어를 사용하는 콘텐츠에서 참조가 깨질 수 있�
 msgid "Content was skipped because it already exists"
 msgstr "콘텐츠가 이미 존재하므로 건너뛰었습니다."
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:52
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:64
 msgid "Content Write"
 msgstr "콘텐츠 쓰기"
 
@@ -5363,6 +5384,7 @@ msgid "Continue with {0}."
 msgstr ""
 
 #: packages/admin/src/components/multisite/ProviderSignIn.tsx:31
+#: packages/admin/src/components/settings/ReauthenticateDialog.tsx:69
 msgid "Continue with {name}"
 msgstr ""
 
@@ -5371,6 +5393,7 @@ msgid "Continue with another device"
 msgstr "다른 기기로 계속"
 
 #: packages/admin/src/components/auth/SecondFactorGate.tsx:68
+#: packages/admin/src/components/settings/ReauthenticateDialog.tsx:61
 msgid "Continue with passkey"
 msgstr ""
 
@@ -5395,7 +5418,8 @@ msgstr "기여자"
 msgid "Copied"
 msgstr "복사됨"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:323
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:395
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:172
 #: packages/admin/src/components/users/InviteUserModal.tsx:169
 msgid "Copied to clipboard"
 msgstr "클립보드에 복사됨"
@@ -5442,12 +5466,18 @@ msgstr "완료 기록 복사"
 msgid "Copy slug"
 msgstr "슬러그 복사"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:273
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:345
 msgid "Copy this token now — it won't be shown again."
 msgstr "지금 이 토큰을 복사하세요. 다시 표시되지 않습니다."
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:307
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:314
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:129
+msgid "Copy this token now. It won't be shown again. Paste it into mgneb desktop. It is stored in your Keychain, never on disk."
+msgstr ""
+
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:379
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:386
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:157
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:164
 msgid "Copy token"
 msgstr "토큰 복사"
 
@@ -5824,7 +5854,7 @@ msgstr "메뉴 만들기"
 msgid "Create new {singularLower}"
 msgstr "새 {singularLower} 생성"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:244
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:316
 msgid "Create New Token"
 msgstr "새 토큰 만들기"
 
@@ -5845,9 +5875,9 @@ msgid "Create passkey"
 msgstr "패스키 만들기"
 
 #: packages/admin/src/components/Settings.tsx:154
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:211
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:245
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:344
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:283
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:317
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:421
 msgid "Create personal access tokens for programmatic API access"
 msgstr "프로그래밍 방식의 API 액세스를 위한 개인 액세스 토큰 만들기"
 
@@ -5915,8 +5945,9 @@ msgstr "분류 항목을 만들고 콘텐츠 분류 변경"
 msgid "Create team"
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:253
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:561
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:325
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:686
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:225
 msgid "Create Token"
 msgstr "토큰 만들기"
 
@@ -5944,20 +5975,24 @@ msgstr "처음 만들어 보세요"
 msgid "Create your first reusable content section to get started."
 msgstr "시작하려면 첫 번째 재사용 가능한 콘텐츠 섹션을 만드세요."
 
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:145
+msgid "Create, change and delete teams and their members."
+msgstr ""
+
 #: packages/admin/src/lib/api/marketplace.ts:423
 #: packages/admin/src/lib/api/marketplace.ts:450
 msgid "Create, update, and delete content"
 msgstr "콘텐츠 생성, 업데이트 및 삭제"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:83
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:95
 msgid "Create, update, and delete navigation menus"
 msgstr "탐색 메뉴 생성, 업데이트, 삭제"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:78
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:90
 msgid "Create, update, and delete taxonomy terms"
 msgstr "분류 항목 생성, 업데이트, 삭제"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:53
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:65
 msgid "Create, update, delete content"
 msgstr "콘텐츠 생성, 업데이트, 삭제"
 
@@ -5965,7 +6000,8 @@ msgstr "콘텐츠 생성, 업데이트, 삭제"
 #: packages/admin/src/components/ContentSettingsPanel.tsx:1135
 #: packages/admin/src/components/ContentTypeEditor.tsx:667
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:33
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:379
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:456
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:244
 #: packages/admin/src/components/users/UserDetail.tsx:223
 msgid "Created"
 msgstr "생성됨"
@@ -5993,6 +6029,10 @@ msgstr "생성 및 수정 일시"
 msgid "Created At"
 msgstr "생성 날짜"
 
+#: packages/admin/src/components/settings/ReauthenticateDialog.tsx:46
+msgid "Creating an IT dashboard token needs a sign-in from the last 5 minutes."
+msgstr ""
+
 #: packages/admin/src/components/settings/transfer/labels.ts:58
 msgid "Creating collections and fields"
 msgstr "컬렉션 및 필드 생성 중"
@@ -6010,7 +6050,8 @@ msgstr "잘린 복사본 생성 중..."
 #: packages/admin/src/components/Redirects.tsx:311
 #: packages/admin/src/components/RelationFormPanel.tsx:148
 #: packages/admin/src/components/Sections.tsx:306
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:561
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:686
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:225
 #: packages/admin/src/components/TaxonomyManager.tsx:1023
 #: packages/admin/src/components/Widgets.tsx:530
 msgid "Creating..."
@@ -6660,6 +6701,10 @@ msgstr "거부"
 msgid "Deployment Admin"
 msgstr ""
 
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:154
+msgid "Deployment settings"
+msgstr ""
+
 #: packages/admin/src/components/ContentList.tsx:1421
 msgid "Descending"
 msgstr ""
@@ -6886,7 +6931,8 @@ msgstr ""
 #: packages/admin/src/components/editor/ImageUploadExtension.ts:117
 #: packages/admin/src/components/editorial/MarginComments.tsx:543
 #: packages/admin/src/components/EditorPreviewPane.tsx:495
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:282
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:354
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:133
 msgid "Dismiss"
 msgstr "닫기"
 
@@ -7028,7 +7074,7 @@ msgstr "{0} 다운로드"
 msgid "Download a complete backup of your site: all content (including drafts and trash), collections, taxonomies, menus, widgets, media metadata, and site settings. User accounts and secrets are never included."
 msgstr "사이트의 전체 백업을 다운로드합니다. 모든 콘텐츠(초안과 휴지통 포함), 컬렉션, 분류, 메뉴, 위젯, 미디어 메타데이터, 사이트 설정이 포함됩니다. 사용자 계정과 비밀 정보는 절대 포함되지 않습니다."
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:103
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:115
 msgid "Download a copy of the entire site, including drafts, media, settings, and author emails. Admin includes this; choose it instead of Admin to give an agent narrower access."
 msgstr "초안, 미디어, 설정, 작성자 이메일 주소를 포함한 사이트 전체 사본을 다운로드합니다. 관리자 권한 범위에도 이 권한이 포함됩니다. 에이전트에 더 제한된 접근 권한을 부여하려면 관리자 대신 이 권한 범위를 선택하세요."
 
@@ -7260,7 +7306,7 @@ msgstr "예: application/zip 또는 .pdf"
 msgid "e.g. import, blog"
 msgstr "예: import, blog"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:505
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:619
 msgid "e.g., CI/CD Pipeline"
 msgstr "예: CI/CD 파이프라인"
 
@@ -8281,8 +8327,10 @@ msgstr ""
 msgid "Expires {expires}"
 msgstr "{expires}에 만료"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:386
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:547
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:463
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:672
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:212
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:249
 msgid "Expiry"
 msgstr "만료"
 
@@ -8513,7 +8561,8 @@ msgstr "관리자를 생성하지 못했습니다"
 msgid "Failed to create allowed domain"
 msgstr ""
 
-#: packages/admin/src/lib/api/api-tokens.ts:91
+#: packages/admin/src/lib/api/api-tokens.ts:135
+#: packages/admin/src/lib/api/api-tokens.ts:162
 msgid "Failed to create API token"
 msgstr ""
 
@@ -8828,7 +8877,8 @@ msgstr ""
 msgid "Failed to fetch allowed domains"
 msgstr ""
 
-#: packages/admin/src/lib/api/api-tokens.ts:76
+#: packages/admin/src/lib/api/api-tokens.ts:120
+#: packages/admin/src/lib/api/api-tokens.ts:148
 msgid "Failed to fetch API tokens"
 msgstr ""
 
@@ -9595,7 +9645,8 @@ msgstr ""
 msgid "Failed to revert the release"
 msgstr ""
 
-#: packages/admin/src/lib/api/api-tokens.ts:102
+#: packages/admin/src/lib/api/api-tokens.ts:167
+#: packages/admin/src/lib/api/api-tokens.ts:178
 msgid "Failed to revoke API token"
 msgstr "API 토큰을 폐기하지 못했습니다."
 
@@ -10362,7 +10413,7 @@ msgstr "전체"
 msgid "Full access"
 msgstr "전체 권한"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:118
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:170
 msgid "Full admin access"
 msgstr "관리자 전체 권한"
 
@@ -10731,8 +10782,10 @@ msgstr ""
 msgid "Hide the site beside the editor"
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:294
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:301
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:366
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:373
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:144
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:151
 msgid "Hide token"
 msgstr "토큰 숨기기"
 
@@ -11068,7 +11121,7 @@ msgstr "{0} 가져오기"
 msgid "Import a site package"
 msgstr "사이트 패키지 가져오기"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:113
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:125
 msgid "Import a site package into this site while it is empty, overwriting its initial setup. Admin includes this; choose it instead of Admin to give an agent narrower access."
 msgstr "이 사이트가 비어 있을 때 사이트 패키지를 가져와 초기 설정을 덮어씁니다. 관리자 권한 범위에도 이 권한이 포함됩니다. 에이전트에 더 제한된 접근 권한을 부여하려면 관리자 대신 이 권한 범위를 선택하세요."
 
@@ -11404,6 +11457,14 @@ msgstr "설치"
 msgid "Install {0} on {1}"
 msgstr ""
 
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:149
+msgid "Install and remove plugins"
+msgstr ""
+
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:150
+msgid "Install and remove plugins from the plugin store on a site."
+msgstr ""
+
 #: packages/admin/src/components/MarketplacePluginDetail.tsx:208
 msgid "Install blocked"
 msgstr "설치가 차단됨"
@@ -11533,7 +11594,7 @@ msgstr "첫 팀원 초대"
 msgid "Invited"
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:98
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:110
 msgid "Invoke MCP tools from all enabled plugins"
 msgstr "활성화된 모든 플러그인의 MCP 도구 호출"
 
@@ -11541,7 +11602,7 @@ msgstr "활성화된 모든 플러그인의 MCP 도구 호출"
 msgid "Invoke MCP tools from the {pluginId} plugin"
 msgstr "{pluginId} 플러그인의 MCP 도구 호출"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:538
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:663
 msgid "Invoke only this plugin's enabled MCP tools"
 msgstr "이 플러그인의 활성화된 MCP 도구만 호출"
 
@@ -11555,6 +11616,15 @@ msgstr ""
 
 #: packages/admin/src/components/multisite/GroupAssetPanel.tsx:333
 msgid "It can't be deleted while a site uses it."
+msgstr ""
+
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:627
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:114
+msgid "IT dashboard (mgneb desktop)"
+msgstr ""
+
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:97
+msgid "IT dashboard tokens"
 msgstr ""
 
 #: packages/admin/src/components/ContentEditor.tsx:3381
@@ -11885,7 +11955,8 @@ msgstr "최근 수정"
 msgid "Last updated (default)"
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:394
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:471
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:254
 #: packages/admin/src/components/settings/PasskeyItem.tsx:134
 msgid "Last used"
 msgstr "마지막 사용"
@@ -12363,7 +12434,7 @@ msgstr "위젯 로드 중..."
 #: packages/admin/src/components/revisions/RevisionRollbackDialog.tsx:138
 #: packages/admin/src/components/SandboxedPluginPage.tsx:184
 #: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:230
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:221
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:293
 #: packages/admin/src/components/settings/BackupSettings.tsx:156
 #: packages/admin/src/components/settings/EmailSettings.tsx:192
 #: packages/admin/src/components/settings/LandingPageSetting.tsx:72
@@ -12549,9 +12620,21 @@ msgstr "사이트의 탐색 메뉴를 관리합니다"
 msgid "Manage organizations"
 msgstr ""
 
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:139
+msgid "Manage people and roles"
+msgstr ""
+
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:134
+msgid "Manage sites"
+msgstr ""
+
 #: packages/admin/src/components/plugin-store/SitePluginStorePage.tsx:140
 #: packages/admin/src/components/plugin-store/SitePluginStorePage.tsx:175
 msgid "Manage store"
+msgstr ""
+
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:144
+msgid "Manage teams"
 msgstr ""
 
 #: packages/admin/src/routes/bylines.tsx:304
@@ -12752,7 +12835,7 @@ msgstr ""
 msgid "Media pagination"
 msgstr "미디어 페이지 탐색"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:57
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:69
 msgid "Media Read"
 msgstr "미디어 읽기"
 
@@ -12794,7 +12877,7 @@ msgstr "미디어 사용 현황 추적 설정 중입니다"
 msgid "Media usage tracking needs attention"
 msgstr "미디어 사용 현황 추적 상태를 확인하세요"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:62
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:74
 msgid "Media Write"
 msgstr "미디어 쓰기"
 
@@ -12891,7 +12974,7 @@ msgstr "메뉴"
 msgid "Menus ({0})"
 msgstr "메뉴({0})"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:82
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:94
 msgid "Menus Manage"
 msgstr "메뉴 관리"
 
@@ -12920,6 +13003,11 @@ msgstr "Google Search Console 소유권 확인용 메타 태그의 content 값"
 #: packages/admin/src/components/WordPressImport.tsx:1912
 msgid "Meta titles, descriptions, and social images"
 msgstr "메타 제목, 설명, 소셜 이미지"
+
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:582
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:109
+msgid "mgneb desktop"
+msgstr ""
 
 #: packages/admin/src/components/MarketplaceMigrationBanner.tsx:18
 msgid "Migration guide"
@@ -12982,7 +13070,7 @@ msgstr "검토"
 msgid "Moderation Signals"
 msgstr "검토 신호"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:73
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:85
 msgid "Modify collection schemas"
 msgstr "컬렉션 스키마 수정"
 
@@ -13610,7 +13698,7 @@ msgstr ""
 msgid "No alt text"
 msgstr "대체 텍스트 없음"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:423
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:500
 msgid "No API tokens yet. Create one to get started."
 msgstr "아직 API 토큰이 없습니다. 하나를 생성하여 시작하세요."
 
@@ -13819,7 +13907,7 @@ msgstr ""
 msgid "No exact match on this site"
 msgstr "이 사이트에 정확히 일치하는 게시물이 없습니다."
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:33
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:40
 msgid "No expiry"
 msgstr "만료 없음"
 
@@ -13890,6 +13978,10 @@ msgstr ""
 #: packages/admin/src/components/InviteAcceptPage.tsx:224
 msgid "No invite token provided"
 msgstr "초대 토큰이 제공되지 않았습니다"
+
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:232
+msgid "No IT dashboard tokens yet."
+msgstr ""
 
 #: packages/admin/src/components/BlockListField.tsx:885
 #: packages/admin/src/components/JsonShapeField.tsx:644
@@ -15397,7 +15489,7 @@ msgid "Plugin MCP access updated"
 msgstr "플러그인 MCP 접근 설정이 업데이트되었습니다"
 
 #: packages/admin/src/components/DeviceAuthorizePage.tsx:497
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:97
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:109
 msgid "Plugin MCP Tools"
 msgstr "플러그인 MCP 도구"
 
@@ -15461,8 +15553,8 @@ msgid "Plugin store"
 msgstr ""
 
 #. placeholder {0}: plugin.name
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:533
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:536
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:658
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:661
 msgid "Plugin tools: {0}"
 msgstr "플러그인 도구: {0}"
 
@@ -15937,15 +16029,23 @@ msgstr ""
 msgid "Read and change email your site sends"
 msgstr ""
 
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:165
+msgid "Read and export the audit history of every site."
+msgstr ""
+
 #: packages/admin/src/lib/api/marketplace.ts:425
 msgid "Read and restore trashed content"
 msgstr "휴지통의 콘텐츠 읽기 및 복원"
+
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:160
+msgid "Read and retry webhook deliveries and change endpoints."
+msgstr ""
 
 #: packages/admin/src/lib/api/marketplace.ts:428
 msgid "Read collection and field definitions"
 msgstr "컬렉션 및 필드 정의 읽기"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:68
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:80
 msgid "Read collection schemas"
 msgstr "컬렉션 스키마 읽기"
 
@@ -15953,7 +16053,7 @@ msgstr "컬렉션 스키마 읽기"
 msgid "Read comment bodies, author email addresses, pseudonymous IP hashes, user agents, and moderation metadata"
 msgstr "댓글 본문, 작성자 이메일 주소, 가명 처리된 IP 해시, 사용자 에이전트 및 댓글 관리 메타데이터 읽기"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:48
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:60
 msgid "Read content entries"
 msgstr "콘텐츠 항목 읽기"
 
@@ -15961,7 +16061,7 @@ msgstr "콘텐츠 항목 읽기"
 msgid "Read media file contents"
 msgstr "미디어 파일 내용 읽기"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:58
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:70
 msgid "Read media files"
 msgstr "미디어 파일 읽기"
 
@@ -15981,9 +16081,17 @@ msgstr "보관된 콘텐츠 버전 기록 읽기"
 msgid "Read selected unsaved editor content after you explicitly invoke the plugin"
 msgstr "플러그인을 직접 호출한 후 저장하지 않은 편집기 콘텐츠 중 선택된 내용 읽기"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:88
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:100
 msgid "Read site settings"
 msgstr "사이트 설정 읽기"
+
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:130
+msgid "Read sites, organizations, people, teams, roles, plugins and health. Deployment Admins only."
+msgstr ""
+
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:129
+msgid "Read sites, people and teams"
+msgstr ""
 
 #: packages/admin/src/lib/api/marketplace.ts:441
 #: packages/admin/src/lib/api/marketplace.ts:453
@@ -17206,22 +17314,32 @@ msgstr ""
 msgid "Revisions"
 msgstr "버전 기록"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:205
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:208
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:415
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:277
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:280
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:492
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:271
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:296
 msgid "Revoke token"
 msgstr "토큰 폐기"
 
 #. placeholder {0}: token.name
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:413
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:490
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:269
 msgid "Revoke token {0}"
 msgstr "{0} 토큰 폐기"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:435
+#. placeholder {0}: toRevoke.name
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:296
+msgid "Revoke token: {0}"
+msgstr ""
+
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:526
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:295
 msgid "Revoke?"
 msgstr "토큰을 폐기하시겠습니까?"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:438
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:529
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:298
 msgid "Revoking..."
 msgstr "폐기 중..."
 
@@ -17721,16 +17839,17 @@ msgstr "스키마 변경 사항"
 msgid "Schema preparation failed"
 msgstr "스키마 준비 실패"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:67
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:79
 msgid "Schema Read"
 msgstr "스키마 읽기"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:72
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:84
 msgid "Schema Write"
 msgstr "스키마 쓰기"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:372
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:511
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:449
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:636
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:206
 msgid "Scopes"
 msgstr "권한 범위"
 
@@ -18322,6 +18441,10 @@ msgstr "선택"
 msgid "Selection actions"
 msgstr ""
 
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:630
+msgid "Selects the multi-site and audit scopes, for 30 days."
+msgstr ""
+
 #: packages/admin/src/components/Settings.tsx:130
 #: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:219
 #: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:241
@@ -18545,11 +18668,11 @@ msgstr "설정 중..."
 msgid "Settings"
 msgstr "설정"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:92
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:104
 msgid "Settings Manage"
 msgstr "설정 관리"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:87
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:99
 msgid "Settings Read"
 msgstr "설정 읽기"
 
@@ -18687,8 +18810,10 @@ msgstr ""
 msgid "Show thumbnails"
 msgstr "썸네일 표시"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:294
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:301
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:366
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:373
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:144
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:151
 msgid "Show token"
 msgstr "토큰 표시"
 
@@ -18805,6 +18930,10 @@ msgstr ""
 msgid "Sign out all other sessions"
 msgstr ""
 
+#: packages/admin/src/components/settings/ReauthenticateDialog.tsx:78
+msgid "Sign out and sign in again, then create the token within 5 minutes."
+msgstr ""
+
 #: packages/admin/src/components/multisite/PeoplePage.tsx:248
 #: packages/admin/src/components/multisite/PeoplePage.tsx:262
 msgid "Sign out everywhere"
@@ -18856,6 +18985,10 @@ msgstr ""
 msgid "Signing in failed. Please try again."
 msgstr "로그인에 실패했습니다. 다시 시도하세요."
 
+#: packages/admin/src/components/settings/ReauthenticateDialog.tsx:72
+msgid "Signing in with a provider takes you back to the dashboard. Return to Settings, API tokens and create the token within 5 minutes."
+msgstr ""
+
 #: packages/admin/src/components/multisite/PeoplePage.tsx:263
 msgid "Signing out..."
 msgstr ""
@@ -18899,7 +19032,7 @@ msgstr ""
 msgid "Site didn't answer ({status})"
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:102
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:114
 msgid "Site Export"
 msgstr "사이트 내보내기"
 
@@ -18927,11 +19060,11 @@ msgstr "사이트 기본 정보 적용됨(제목, 사이트 설명, 로고)"
 msgid "Site identity, logo, favicon, and reading preferences"
 msgstr "사이트 기본 정보, 로고, 파비콘, 읽기 설정"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:112
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:124
 msgid "Site Import"
 msgstr "사이트 가져오기"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:107
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:119
 msgid "Site Import Analysis"
 msgstr "사이트 가져오기 분석"
 
@@ -19655,7 +19788,7 @@ msgstr ""
 msgid "Taxonomies"
 msgstr "분류"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:77
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:89
 msgid "Taxonomies Manage"
 msgstr "분류 관리"
 
@@ -21162,12 +21295,15 @@ msgstr ""
 msgid "Token {0} · expires {expires}"
 msgstr "토큰 {0} · {expires}에 만료"
 
+#. placeholder {0}: created.info.name
 #. placeholder {0}: newToken.info.name
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:270
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:342
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:126
 msgid "Token created: {0}"
 msgstr "생성된 토큰: {0}"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:502
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:616
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:200
 msgid "Token Name"
 msgstr "토큰 이름"
 
@@ -21181,6 +21317,10 @@ msgstr ""
 
 #: packages/admin/src/lib/api/users.ts:393
 msgid "Token verification failed"
+msgstr ""
+
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:98
+msgid "Tokens for mgneb desktop to manage sites, people, teams, plugins and settings, and read the audit history. Only Deployment Admins can create them, and they expire within 90 days."
 msgstr ""
 
 #: packages/admin/src/components/editor/codeBlockLanguages.ts:55
@@ -21743,7 +21883,7 @@ msgstr ""
 msgid "Update settings for {0}"
 msgstr "{0}에 대한 설정 업데이트"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:93
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:105
 msgid "Update site settings"
 msgstr "사이트 설정 업데이트"
 
@@ -21845,7 +21985,7 @@ msgstr "내보내기 파일 업로드"
 msgid "Upload an image to get started"
 msgstr "시작하려면 이미지를 업로드하세요."
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:63
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:75
 msgid "Upload and delete media"
 msgstr "미디어 업로드 및 삭제"
 
@@ -21910,7 +22050,7 @@ msgstr ""
 msgid "Upload rules saved"
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:108
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:120
 msgid "Upload site packages and check whether they can be imported. Admin includes this; choose it instead of Admin to give an agent narrower access."
 msgstr "사이트 패키지를 업로드하고 가져올 수 있는지 확인합니다. 관리자 권한 범위에도 이 권한이 포함됩니다. 에이전트에 더 제한된 접근 권한을 부여하려면 관리자 대신 이 권한 범위를 선택하세요."
 
@@ -22526,6 +22666,10 @@ msgstr ""
 
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:65
 msgid "Webhook failed (HTTP {httpStatus})"
+msgstr ""
+
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:159
+msgid "Webhooks"
 msgstr ""
 
 #: packages/admin/src/components/MarketplacePluginDetail.tsx:247

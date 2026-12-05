@@ -11,7 +11,7 @@ import { handleSiteStore } from "#api/handlers/plugin-store.js";
 import { pluginStoreRequest } from "#api/plugin-store-route.js";
 
 export const GET: APIRoute = async ({ params, locals, request }) => {
-	const store = pluginStoreRequest(locals, request);
+	const store = pluginStoreRequest(locals, "multisite:read", request);
 	if (store instanceof Response) return store;
 	if (!params.siteId) return apiError("MISSING_PARAM", "Missing site", 400);
 	const response = unwrapResult(await handleSiteStore(store.deps, store.actor, params.siteId));

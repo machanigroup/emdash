@@ -2,7 +2,7 @@
  * Role-Based Access Control
  */
 
-import type { ApiTokenScope } from "./tokens.js";
+import { isDeploymentScope, type ApiTokenScope } from "./tokens.js";
 import { Role, type RoleLevel } from "./types.js";
 
 /**
@@ -244,6 +244,14 @@ const SCOPE_MIN_ROLE: Record<Exclude<ApiTokenScope, `mcp:tools:${string}`>, Role
 	"transfer:export": Role.ADMIN,
 	"transfer:analyze": Role.ADMIN,
 	"transfer:execute": Role.ADMIN,
+	"multisite:read": Role.ADMIN,
+	"multisite:sites": Role.ADMIN,
+	"multisite:people": Role.ADMIN,
+	"multisite:teams": Role.ADMIN,
+	"multisite:plugins": Role.ADMIN,
+	"multisite:settings": Role.ADMIN,
+	"multisite:webhooks": Role.ADMIN,
+	"audit:read": Role.ADMIN,
 	admin: Role.ADMIN,
 };
 
@@ -267,11 +275,14 @@ export function scopesForRole(role: RoleLevel): ApiTokenScope[] {
  *
  * Returns the intersection of `requested` and the scopes the role allows.
  * This is the central policy enforcement point: effective permissions =
- * role permissions ∩ token scopes.
+ * role permissions ∩ token scopes. Deployment scopes are never granted here:
+ * only a Deployment Admin issues them, as a personal access token.
  */
 export function clampScopes(requested: string[], role: RoleLevel): string[] {
 	const allowed = new Set<string>(scopesForRole(role));
 	return requested.filter(
-		(scope) => allowed.has(scope) || (scope.startsWith("mcp:tools:") && role >= Role.SUBSCRIBER),
+		(scope) =>
+			!isDeploymentScope(scope) &&
+			(allowed.has(scope) || (scope.startsWith("mcp:tools:") && role >= Role.SUBSCRIBER)),
 	);
 }

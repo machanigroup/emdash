@@ -14,7 +14,7 @@ import { peopleListQuery } from "#api/schemas.js";
 import { sessionPolicy } from "#auth/user-sessions.js";
 
 export const GET: APIRoute = async ({ url, locals, request }) => {
-	const multiSite = multiSiteRequest(locals, request);
+	const multiSite = multiSiteRequest(locals, "multisite:read", request);
 	if (multiSite instanceof Response) return multiSite;
 	const query = parseQuery(url, peopleListQuery);
 	if (isParseError(query)) return query;

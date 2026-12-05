@@ -13,7 +13,7 @@ import { pluginStoreRequest } from "#api/plugin-store-route.js";
 import { pluginStoreCheckBody } from "#api/schemas.js";
 
 export const POST: APIRoute = async ({ locals, request }) => {
-	const store = pluginStoreRequest(locals, request);
+	const store = pluginStoreRequest(locals, "multisite:plugins", request);
 	if (store instanceof Response) return store;
 	const body = await parseBody(request, pluginStoreCheckBody);
 	if (isParseError(body)) return body;

@@ -13,7 +13,7 @@ import { pluginStoreRequest } from "#api/plugin-store-route.js";
 import { pluginStoreApprovalBody } from "#api/schemas.js";
 
 export const PATCH: APIRoute = async ({ params, locals, request }) => {
-	const store = pluginStoreRequest(locals, request);
+	const store = pluginStoreRequest(locals, "admin", request);
 	if (store instanceof Response) return store;
 	if (!params.slug) return apiError("MISSING_PARAM", "Missing plugin", 400);
 	const body = await parseBody(request, pluginStoreApprovalBody);

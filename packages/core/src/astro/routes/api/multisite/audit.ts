@@ -24,15 +24,15 @@ import { crossSiteAuditQuery } from "#api/schemas.js";
 /** Rows in one CSV download. Narrow the dates to export more. */
 const CSV_MAX_ROWS = 10_000;
 
-export const GET: APIRoute = async ({ url, locals }) => {
-	const request = multiSiteRequest(locals);
-	if (request instanceof Response) return request;
+export const GET: APIRoute = async ({ url, locals, request }) => {
+	const scoped = multiSiteRequest(locals, "audit:read", request);
+	if (scoped instanceof Response) return scoped;
 	const query = parseQuery(url, crossSiteAuditQuery);
 	if (isParseError(query)) return query;
 	const { format, ...filters } = query;
 
 	if (format === "json") {
-		const response = unwrapResult(await handleCrossSiteAudit(request.ctx, request.actor, filters));
+		const response = unwrapResult(await handleCrossSiteAudit(scoped.ctx, scoped.actor, filters));
 		response.headers.set("Cache-Control", "private, no-store");
 		return response;
 	}
@@ -42,7 +42,7 @@ export const GET: APIRoute = async ({ url, locals }) => {
 	let truncated = false;
 	for (;;) {
 		// oxlint-disable-next-line no-await-in-loop -- each page needs the previous cursor
-		const page = await handleCrossSiteAudit(request.ctx, request.actor, {
+		const page = await handleCrossSiteAudit(scoped.ctx, scoped.actor, {
 			...filters,
 			cursor,
 			limit: AUDIT_PAGE_MAX,

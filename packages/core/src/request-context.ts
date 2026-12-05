@@ -175,6 +175,11 @@ export interface EmDashRequestContext {
 	 */
 	controlPlaneGrant?: { userId: string; scopes: string[]; tokenId: string };
 	/**
+	 * The API or OAuth token this request authenticated with. Audit entries
+	 * written during the request record it.
+	 */
+	actorToken?: { id: string; name: string | null };
+	/**
 	 * Query recorder attached by middleware when EMDASH_QUERY_LOG=1 is set.
 	 * The Kysely `log` hook appends an event per query; middleware flushes
 	 * to NDJSON after the response.

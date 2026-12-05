@@ -12,7 +12,7 @@ import { handleStoreInstall, handleStoreRemove } from "#api/handlers/plugin-stor
 import { pluginStoreRequest } from "#api/plugin-store-route.js";
 
 export const POST: APIRoute = async ({ params, locals, request }) => {
-	const store = pluginStoreRequest(locals, request);
+	const store = pluginStoreRequest(locals, "multisite:plugins", request);
 	if (store instanceof Response) return store;
 	if (!params.siteId || !params.slug)
 		return apiError("MISSING_PARAM", "Missing site or plugin", 400);
@@ -22,7 +22,7 @@ export const POST: APIRoute = async ({ params, locals, request }) => {
 };
 
 export const DELETE: APIRoute = async ({ params, locals, request }) => {
-	const store = pluginStoreRequest(locals, request);
+	const store = pluginStoreRequest(locals, "multisite:plugins", request);
 	if (store instanceof Response) return store;
 	if (!params.siteId || !params.slug)
 		return apiError("MISSING_PARAM", "Missing site or plugin", 400);
