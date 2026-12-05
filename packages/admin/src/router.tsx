@@ -101,6 +101,7 @@ import { UploadSettings } from "./components/settings/UploadSettings";
 import { SetupWizard } from "./components/SetupWizard";
 import { Shell } from "./components/Shell";
 import { SignupPage } from "./components/SignupPage";
+import { ForMePage, parseForMeSearch } from "./components/tasks/ForMePage.js";
 import { TaxonomyManager } from "./components/TaxonomyManager";
 import { Widgets } from "./components/Widgets";
 import { WordPressImport } from "./components/WordPressImport";
@@ -649,6 +650,14 @@ const releasesRoute = createRoute({
 	component: ReleasesPage,
 	staticData: { fullBleed: true, pageTitle: msg`Releases` },
 	validateSearch: parseReleasesSearch,
+});
+
+const forMeRoute = createRoute({
+	getParentRoute: () => adminLayoutRoute,
+	path: "/for-me",
+	component: ForMePage,
+	staticData: { pageTitle: msg`For me` },
+	validateSearch: parseForMeSearch,
 });
 
 const reviewQueueRoute = createRoute({
@@ -4403,6 +4412,7 @@ const adminRoutes = adminLayoutRoute.addChildren([
 	calendarRoute,
 	releasesRoute,
 	reviewQueueRoute,
+	forMeRoute,
 	contentListRoute,
 	contentNewRoute,
 	contentEditRoute,

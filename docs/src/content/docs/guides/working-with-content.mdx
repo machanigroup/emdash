@@ -417,6 +417,52 @@ entry for good.
 
 Notifications belong to a site: each site's bell lists only that site's notifications.
 
+## Tasks
+
+A task is work you assign to someone on the site: a title, an optional note, an assignee and a due
+date, and optionally the entry it is about. Anyone who can edit content can create one:
+
+- **New task** in the admin header, from any screen.
+- The tasks button beside **Publish** in the entry editor, which also shows how many open tasks the
+  entry has. **Add task** there links the new task to the entry.
+
+The assignee can be anyone who can edit the site's content. They get a notification in the bell and,
+when the site can send email, an email with a link to the task. The day before a task is due, and
+once it is overdue, the assignee gets a reminder, each once. Marking a task done tells its creator.
+
+The task's creator, its assignee, and Editors can change or close a task. Its creator and Editors can
+delete it. Deleting an entry for good keeps its tasks without the link to it.
+
+### For me
+
+**For me** in the sidebar lists what needs your attention:
+
+- **Tasks** assigned to you, overdue first. **Open** and **Done** switch between open tasks and the
+  ones you've closed.
+- **Mentions** in editorial comments you haven't read.
+- **Reviews** waiting for your approval, when the site reviews entries before publishing.
+- **Drafts** you wrote that aren't published yet.
+
+The dashboard's **Open tasks** card shows everyone's open tasks on the site by person, with how many
+are overdue.
+
+## Insights
+
+The dashboard's **Insights** section shows what's stuck and what's stale on the site:
+
+| Insight | Counts |
+| --- | --- |
+| Drafts idle for 14+ days | Drafts nobody saved in the last 14 days, with their author |
+| In review | Entries waiting for review |
+| Published per week | Entries published in each of the last 12 weeks, Monday to Sunday (UTC) |
+| Not updated for 6+ months | Published entries nobody saved in the last 182 days |
+| Scheduled this week | Entries scheduled to publish in the next 7 days |
+| Missing SEO description | Published entries without an SEO description, in collections with SEO fields |
+| Images without alt text | Images in the media library with no alt text that aren't marked decorative |
+
+Each list opens the entry. **In review** opens the review queue, **Scheduled this week** the
+calendar, and **Images without alt text** the media library.
+
 ### Comment from the site
 
 When **Edit mode** is on in the toolbar on your site, each part of the page that the site binds to an

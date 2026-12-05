@@ -20,6 +20,7 @@ export * from "./byline-fields.js";
 export * from "./relations.js";
 export * from "./editorial-comments.js";
 export * from "./notifications.js";
+export * from "./tasks.js";
 export * from "./entry-lock.js";
 export * from "./rooms.js";
 export * from "./multisite.js";

@@ -18,7 +18,7 @@ export interface NotificationView extends Omit<Notification, "actorId"> {
 	actor: NotificationActor | null;
 }
 
-async function actorsById(
+export async function actorsById(
 	db: Kysely<Database>,
 	ids: Iterable<string>,
 ): Promise<Map<string, NotificationActor>> {

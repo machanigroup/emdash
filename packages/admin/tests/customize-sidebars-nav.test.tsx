@@ -167,6 +167,7 @@ describe("navigation with a personal sidebar layout", () => {
 		await renderAdmin();
 		expect(navLinks().slice(0, 7)).toEqual([
 			"Dashboard",
+			"For me",
 			"Calendar",
 			"Releases",
 			"Choose a landing page",

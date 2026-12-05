@@ -178,6 +178,14 @@ import {
 } from "../schemas/sections.js";
 import { settingsUpdateBody, siteSettingsSchema } from "../schemas/settings.js";
 import {
+	taskCreateBody,
+	taskListQuery,
+	taskListResponseSchema,
+	taskResponseSchema,
+	taskSummaryResponseSchema,
+	taskUpdateBody,
+} from "../schemas/tasks.js";
+import {
 	createTermBody,
 	reorderTermsBody,
 	taxonomyDefTranslationsSchema,
@@ -895,6 +903,111 @@ const contentPaths = {
 				},
 				...authErrors,
 				...standardErrors(400, 500),
+			},
+		},
+	},
+
+	"/_emdash/api/tasks": {
+		get: {
+			operationId: "listTasks",
+			summary: "List tasks",
+			description:
+				"Tasks on this site, filtered by status, assignee (`me`, `unassigned` or a user ID), " +
+				"entry, or overdue. By default open tasks, the earliest due date first.",
+			tags: ["Tasks"],
+			requestParams: { query: taskListQuery },
+			responses: {
+				"200": {
+					description: "A page of tasks, with how many match",
+					content: { [JSON_CONTENT]: { schema: successEnvelope(taskListResponseSchema) } },
+				},
+				...authErrors,
+				...standardErrors(400, 500),
+			},
+		},
+		post: {
+			operationId: "createTask",
+			summary: "Create a task",
+			description:
+				"Assigns work to someone who can edit this site's content, optionally about one " +
+				"entry. The assignee gets an in-app notification and an email.",
+			tags: ["Tasks"],
+			requestBody: { content: { [JSON_CONTENT]: { schema: taskCreateBody } } },
+			responses: {
+				"201": {
+					description: "The new task",
+					content: { [JSON_CONTENT]: { schema: successEnvelope(taskResponseSchema) } },
+				},
+				...authErrors,
+				...standardErrors(400, 404, 500),
+			},
+		},
+	},
+
+	"/_emdash/api/tasks/summary": {
+		get: {
+			operationId: "summarizeTasks",
+			summary: "Open tasks by person",
+			tags: ["Tasks"],
+			responses: {
+				"200": {
+					description: "Open and overdue tasks, in total and per person",
+					content: { [JSON_CONTENT]: { schema: successEnvelope(taskSummaryResponseSchema) } },
+				},
+				...authErrors,
+				...standardErrors(500),
+			},
+		},
+	},
+
+	"/_emdash/api/tasks/{id}": {
+		get: {
+			operationId: "getTask",
+			summary: "Get a task",
+			tags: ["Tasks"],
+			requestParams: { path: z.object({ id: z.string() }) },
+			responses: {
+				"200": {
+					description: "The task",
+					content: { [JSON_CONTENT]: { schema: successEnvelope(taskResponseSchema) } },
+				},
+				...authErrors,
+				...standardErrors(404, 500),
+			},
+		},
+		patch: {
+			operationId: "updateTask",
+			summary: "Update a task",
+			description:
+				"Its creator, its assignee, or anyone with `tasks:manage` (Editor) can change it. " +
+				"`status: done` closes it and tells its creator.",
+			tags: ["Tasks"],
+			requestParams: { path: z.object({ id: z.string() }) },
+			requestBody: { content: { [JSON_CONTENT]: { schema: taskUpdateBody } } },
+			responses: {
+				"200": {
+					description: "The updated task",
+					content: { [JSON_CONTENT]: { schema: successEnvelope(taskResponseSchema) } },
+				},
+				...authErrors,
+				...standardErrors(400, 404, 500),
+			},
+		},
+		delete: {
+			operationId: "deleteTask",
+			summary: "Delete a task",
+			description: "Its creator, or anyone with `tasks:manage` (Editor).",
+			tags: ["Tasks"],
+			requestParams: { path: z.object({ id: z.string() }) },
+			responses: {
+				"200": {
+					description: "Deleted",
+					content: {
+						[JSON_CONTENT]: { schema: successEnvelope(z.object({ deleted: z.literal(true) })) },
+					},
+				},
+				...authErrors,
+				...standardErrors(404, 500),
 			},
 		},
 	},
@@ -4011,6 +4124,10 @@ export function generateOpenApiDocument(
 			{
 				name: "Notifications",
 				description: "Each person's in-app inbox: mentions and replies in editorial threads",
+			},
+			{
+				name: "Tasks",
+				description: "Work people assign each other, optionally about an entry",
 			},
 			{
 				name: "Taxonomies",

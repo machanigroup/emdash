@@ -11,6 +11,7 @@ import { createSiteSignInLink } from "../lib/api/multisite";
 import { AdminBreadcrumbs } from "./AdminBreadcrumbs.js";
 import { NotificationsBell } from "./notifications/NotificationsBell.js";
 import { Sidebar } from "./Sidebar";
+import { NewTaskButton } from "./tasks/NewTaskButton.js";
 import { ThemeToggle } from "./ThemeToggle";
 import { UserAvatar } from "./UserAvatar.js";
 
@@ -132,6 +133,9 @@ export function Header({ staging = false, basePath }: { staging?: boolean; baseP
 						<span className="hidden sm:inline">{t`View Site`}</span>
 					</LinkButton>
 				)}
+
+				{(user?.role ?? 0) >= ROLE_CONTRIBUTOR &&
+					(!manifest?.multiSite || manifest.multiSite.siteId) && <NewTaskButton />}
 
 				{(user?.role ?? 0) >= ROLE_CONTRIBUTOR && <NotificationsBell />}
 

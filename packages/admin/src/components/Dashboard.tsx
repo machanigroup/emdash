@@ -59,6 +59,9 @@ import {
 	TeamActivity,
 	type AttentionCounts,
 } from "./dashboard/OpsWidgets.js";
+import { CompanyInsights } from "./dashboard/CompanyInsights.js";
+import { ContentInsights } from "./dashboard/ContentInsights.js";
+import { TasksCard } from "./dashboard/TasksCard.js";
 import { getMutationError } from "./DialogError.js";
 import { MarketplaceMigrationBanner } from "./MarketplaceMigrationBanner.js";
 import { useCurrentSite } from "./multisite/SiteContext.js";
@@ -290,6 +293,27 @@ export function Dashboard({ manifest }: DashboardProps) {
 									stats.collections.some((collection) => collection.scheduled > 0) && {
 										key: "upcoming",
 										node: <UpcomingScheduled manifest={manifest} />,
+									},
+								role >= ROLE_CONTRIBUTOR && {
+									key: "insights",
+									testId: "dashboard-work-insights",
+									weight: 2,
+									node: (
+										<ContentInsights
+											showCalendar={!manifest.admin?.hiddenNavItems?.includes("calendar")}
+										/>
+									),
+								},
+								role >= ROLE_CONTRIBUTOR && {
+									key: "tasks",
+									weight: 2,
+									node: <TasksCard />,
+								},
+								role >= ROLE_CONTRIBUTOR &&
+									!!manifest.multiSite && {
+										key: "company-insights",
+										weight: 2,
+										node: <CompanyInsights />,
 									},
 								...pluginCells(mainWidgets),
 							]}

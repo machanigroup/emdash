@@ -64,6 +64,12 @@ export const Permissions = {
 	"editorial:comment": Role.CONTRIBUTOR,
 	"editorial:manage": Role.EDITOR,
 
+	// Tasks people assign each other. Reading them needs content:read_drafts,
+	// since a task can be about an unpublished entry. The assignee and the
+	// creator update their own task; tasks:manage edits or deletes anyone's.
+	"tasks:create": Role.CONTRIBUTOR,
+	"tasks:manage": Role.EDITOR,
+
 	// Menus
 	"menus:read": Role.SUBSCRIBER,
 	"menus:manage": Role.EDITOR,

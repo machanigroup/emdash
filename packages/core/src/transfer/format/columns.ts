@@ -557,6 +557,7 @@ export const NON_PORTABLE_TABLES: Readonly<Record<string, string>> = Object.free
 	_emdash_notifications: "editorial",
 	_emdash_releases: "editorial",
 	_emdash_release_items: "editorial",
+	_emdash_tasks: "editorial",
 	_emdash_cron_tasks: "runtime",
 	_emdash_redirect_write_lock: "runtime",
 	_emdash_redirect_state: "derived",

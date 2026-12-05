@@ -43,6 +43,7 @@ import {
 	handleEditorialThreadUpdate,
 } from "../api/handlers/editorial-comments.js";
 import { claimEntryLockForWrite } from "../api/handlers/entry-lock.js";
+import { handleTaskCreate, handleTaskList, handleTaskUpdate } from "../api/handlers/tasks.js";
 import {
 	EDITORIAL_COMMENT_MAX_LENGTH,
 	EDITORIAL_CONTEXT_MAX_LENGTH,
@@ -67,6 +68,7 @@ import { isRouteCachedMedia, mediaCacheTag } from "../media/image-endpoint.js";
 import { levelForMcpTool } from "../multisite/custom-access.js";
 import type { RouteCallerInput } from "../plugins/routes.js";
 import { getRequestContext } from "../request-context.js";
+import { queueTaskNotifications } from "../tasks/notifications.js";
 import {
 	TRANSFER_SCOPES,
 	type TransferApprovalAction,
@@ -144,6 +146,8 @@ const transferApprovalIdSchema = z
  * the site write fence, so an import started over MCP can be driven to
  * completion over MCP.
  */
+const TASK_DUE_DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+
 const TRANSFER_TOOL_NAMES: ReadonlySet<string> = new Set([
 	"site_transfer_capabilities",
 	"site_export_start",
@@ -4501,6 +4505,151 @@ export function createMcpServer(
 			requireRole(extra, Role.ADMIN);
 			await requireTransferAccess(extra, "transfer:*", "import", args.operationId);
 			return unwrap(await importReceipt(transferContext(extra), args.operationId));
+		},
+	);
+
+	server.registerTool(
+		"task_list",
+		{
+			title: "List Tasks",
+			description:
+				"List tasks on this site. By default, open tasks with the earliest due date first " +
+				"(overdue first, tasks without a due date last). Filter by assignee ('me', " +
+				"'unassigned', or a user ID), status ('open', 'done', 'all'), an entry, or overdue " +
+				"tasks only. Requires the content:read scope and at least Contributor.",
+			inputSchema: z.object({
+				status: z.enum(["open", "done", "all"]).optional().describe("Default 'open'"),
+				assignee: z.string().min(1).max(64).optional().describe("'me', 'unassigned', or a user ID"),
+				collection: z.string().min(1).max(63).optional(),
+				entryId: z.string().min(1).max(64).optional().describe("Only tasks about this entry"),
+				overdue: z.boolean().optional().describe("Only open tasks past their due date"),
+				order: z.enum(["due", "recent"]).optional().describe("Default 'due'"),
+				limit: z.number().int().min(1).max(100).optional().describe("Default 50"),
+				cursor: z.string().max(2048).optional(),
+			}),
+			annotations: { readOnlyHint: true },
+		},
+		async (args, extra) => {
+			requireScope(extra, "content:read");
+			requireDraftAccess(extra);
+			const { emdash, userId, userRole } = getExtra(extra);
+			return unwrap(
+				await handleTaskList(
+					emdash.db,
+					{ id: userId, role: userRole },
+					{
+						status: args.status ?? "open",
+						assignee: args.assignee,
+						collection: args.collection,
+						entryId: args.entryId,
+						overdue: args.overdue,
+						order: args.order ?? "due",
+						limit: args.limit ?? 50,
+						cursor: args.cursor,
+					},
+				),
+			);
+		},
+	);
+
+	server.registerTool(
+		"task_create",
+		{
+			title: "Create Task",
+			description:
+				"Assign work to someone on this site: a title, an optional note, an assignee " +
+				"(a user ID; see the mentionable people of an entry's threads), a due date " +
+				"(YYYY-MM-DD), and optionally the entry it is about. The assignee is notified. " +
+				"Requires the content:write scope and at least Contributor.",
+			inputSchema: z.object({
+				title: z.string().trim().min(1).max(200),
+				description: z.string().trim().max(5000).optional(),
+				assigneeId: z.string().min(1).max(64).optional(),
+				dueDate: z.string().regex(TASK_DUE_DATE_RE, "Expected YYYY-MM-DD").optional(),
+				collection: z
+					.string()
+					.min(1)
+					.max(63)
+					.optional()
+					.describe("With entryId: the entry's collection"),
+				entryId: z.string().min(1).max(200).optional().describe("The entry's ID or slug"),
+				locale: z.string().max(35).optional(),
+			}),
+		},
+		async (args, extra) => {
+			requireScope(extra, "content:write");
+			requireDraftAccess(extra);
+			const { emdash, userId, userRole } = getExtra(extra);
+			if (!hasPermission({ role: userRole }, "tasks:create")) {
+				throw new EmDashAuthError(
+					"Insufficient permissions for this operation",
+					"INSUFFICIENT_PERMISSIONS",
+				);
+			}
+			if (Boolean(args.collection) !== Boolean(args.entryId)) {
+				return respondError("VALIDATION_ERROR", "Pass collection and entryId together");
+			}
+			const { result, events } = await handleTaskCreate(
+				emdash.db,
+				{ id: userId, role: userRole },
+				{
+					title: args.title,
+					description: args.description ?? null,
+					assigneeId: args.assigneeId ?? null,
+					dueDate: args.dueDate ?? null,
+					entry:
+						args.collection && args.entryId
+							? { collection: args.collection, id: args.entryId, locale: args.locale ?? null }
+							: null,
+				},
+				{ site: getRequestContext()?.siteServices },
+			);
+			if (request) {
+				queueTaskNotifications(
+					{ db: emdash.db, email: emdash.email, request, config: emdash.config },
+					events,
+				);
+			}
+			return unwrap(result);
+		},
+	);
+
+	server.registerTool(
+		"task_update",
+		{
+			title: "Update Task",
+			description:
+				"Change a task's title, note, assignee, due date, or status ('done' closes it, " +
+				"'open' reopens it). Its creator, its assignee, or an Editor can change it. Pass " +
+				"null to clear the assignee, due date or note. Requires the content:write scope.",
+			inputSchema: z.object({
+				id: z.string().min(1).max(64),
+				title: z.string().trim().min(1).max(200).optional(),
+				description: z.string().trim().max(5000).nullable().optional(),
+				assigneeId: z.string().min(1).max(64).nullable().optional(),
+				dueDate: z.string().regex(TASK_DUE_DATE_RE, "Expected YYYY-MM-DD").nullable().optional(),
+				status: z.enum(["open", "done"]).optional(),
+			}),
+		},
+		async (args, extra) => {
+			requireScope(extra, "content:write");
+			requireDraftAccess(extra);
+			const { emdash, userId, userRole } = getExtra(extra);
+			const { id, ...changes } = args;
+			const { result, events } = await handleTaskUpdate(
+				emdash.db,
+				{ id: userId, role: userRole },
+				id,
+				changes,
+				{ site: getRequestContext()?.siteServices },
+			);
+			if (request) {
+				queueTaskNotifications(
+					{ db: emdash.db, email: emdash.email, request, config: emdash.config },
+					events,
+				);
+			}
+			return unwrap(result);
 		},
 	);
 

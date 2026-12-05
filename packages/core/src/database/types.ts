@@ -866,6 +866,7 @@ export interface Database {
 	_emdash_releases: ReleaseTable;
 	_emdash_release_items: ReleaseItemTable;
 	_emdash_notifications: NotificationTable;
+	_emdash_tasks: TaskTable;
 	_emdash_transfer_operations: TransferOperationTable;
 	_emdash_transfer_identity_map: TransferIdentityMapTable;
 	_emdash_transfer_staged_files: TransferStagedFileTable;
@@ -1175,6 +1176,25 @@ export interface NotificationTable {
 	data: string | null; // JSON, for kinds that need more than the columns above
 	created_at: string; // ISO 8601
 	read_at: string | null;
+}
+
+export interface TaskTable {
+	id: string;
+	title: string;
+	description: string | null;
+	status: string; // 'open' | 'done'
+	assignee_id: string | null;
+	created_by: string | null;
+	due_date: string | null; // YYYY-MM-DD
+	collection: string | null;
+	entry_id: string | null; // per-locale row ID in the ec_* table
+	locale: string | null;
+	created_at: string; // ISO 8601
+	updated_at: string;
+	completed_at: string | null;
+	completed_by: string | null;
+	due_reminded_at: string | null;
+	overdue_reminded_at: string | null;
 }
 
 export interface EntryLockTable {
