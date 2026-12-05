@@ -160,3 +160,52 @@ describe("plugin settings encryption", () => {
 		expect(redactor.redact(value)).toBe("[NonPlainObject]");
 	});
 });
+
+describe("secret setting families", () => {
+	let db: Kysely<Database>;
+	let repo: OptionsRepository;
+
+	beforeEach(async () => {
+		db = await setupTestDatabase();
+		repo = new OptionsRepository(db);
+	});
+
+	afterEach(async () => {
+		await teardownTestDatabase(db);
+	});
+
+	it("encrypts every key a family covers, and only those", async () => {
+		const keys = await parseEncryptionKeys(generateEncryptionKey());
+		const settings = createSettingsAccess(
+			repo,
+			PLUGIN_ID,
+			{ "endpointSecret:*": { type: "secret", label: "Endpoint secret" } },
+			keys,
+		);
+
+		await settings.set("endpointSecret:01K5A", "first-endpoint-secret");
+		await settings.set("endpointSecretsCount", 1);
+		await settings.set("endpointSecret:", "not-in-the-family");
+
+		const raw = await repo.get(`plugin:${PLUGIN_ID}:settings:endpointSecret:01K5A`);
+		expect(isEncryptedPluginSetting(raw)).toBe(true);
+		expect(JSON.stringify(raw)).not.toContain("first-endpoint-secret");
+		await expect(settings.get("endpointSecret:01K5A")).resolves.toBe("first-endpoint-secret");
+		await expect(repo.get(`plugin:${PLUGIN_ID}:settings:endpointSecretsCount`)).resolves.toBe(1);
+		await expect(repo.get(`plugin:${PLUGIN_ID}:settings:endpointSecret:`)).resolves.toBe(
+			"not-in-the-family",
+		);
+	});
+
+	it("keeps an earlier plaintext value in the family readable", async () => {
+		const keys = await parseEncryptionKeys(generateEncryptionKey());
+		await repo.set(`plugin:${PLUGIN_ID}:settings:endpointSecret:legacy`, "legacy-token");
+		const settings = createSettingsAccess(
+			repo,
+			PLUGIN_ID,
+			{ "endpointSecret:*": { type: "secret", label: "Endpoint secret" } },
+			keys,
+		);
+		await expect(settings.get("endpointSecret:legacy")).resolves.toBe("legacy-token");
+	});
+});

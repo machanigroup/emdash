@@ -170,8 +170,30 @@ export async function decryptPluginSetting(
 	}
 }
 
+/**
+ * Whether a settings schema key names a family of settings: `"endpointSecret:*"` covers every
+ * key that starts with `endpointSecret:`, such as one secret per item the plugin stores.
+ */
+export function isSettingFamilyKey(schemaKey: string): boolean {
+	return schemaKey.length > 1 && schemaKey.endsWith("*") && !schemaKey.slice(0, -1).includes("*");
+}
+
+/** The schema field that applies to `key`: its own entry, or the family it belongs to. */
+export function settingFieldFor(
+	schema: Record<string, SettingField>,
+	key: string,
+): SettingField | undefined {
+	if (Object.hasOwn(schema, key) && !isSettingFamilyKey(key)) return schema[key];
+	for (const [schemaKey, field] of Object.entries(schema)) {
+		if (!isSettingFamilyKey(schemaKey)) continue;
+		const prefix = schemaKey.slice(0, -1);
+		if (key.length > prefix.length && key.startsWith(prefix)) return field;
+	}
+	return undefined;
+}
+
 function isSecretField(schema: Record<string, SettingField>, key: string): boolean {
-	return schema[key]?.type === "secret";
+	return settingFieldFor(schema, key)?.type === "secret";
 }
 
 export async function encodePluginSettingValue(

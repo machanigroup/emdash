@@ -77,6 +77,7 @@ routes: {
 | `banner`    | Info, warning, or error inline messages             |
 | `empty`     | Empty state with optional command and actions       |
 | `accordion` | Collapsible section containing nested blocks        |
+| `timeline`  | Events by day with avatars, changes and actions     |
 
 ## Element Types
 
@@ -404,6 +405,28 @@ Use `tab` to group related blocks into labelled panels:
 }
 ```
 
+### Timeline
+
+```json
+{
+	"type": "timeline",
+	"items": [
+		{
+			"id": "01K5ENTRY",
+			"timestamp": "2026-12-04T09:30:00.000Z",
+			"actor": { "name": "Priya Raman" },
+			"text": "Priya Raman updated Annual report in Stories",
+			"badge": { "label": "Updated" },
+			"changes": [{ "label": "Title", "before": "Draft report", "after": "Annual report" }]
+		}
+	],
+	"page_action_id": "older",
+	"next_cursor": "c2"
+}
+```
+
+Items are grouped by day in the viewer's timezone. **Show older** sends `block_action` with `{ cursor }`.
+
 ## Repeater and media picker elements
 
 `repeater` is an authoring element for native plugin Portable Text block forms. `media_picker` works there and in [declarative field widgets](#declarative-field-widgets). Neither is an ordinary field in a sandboxed admin-page `form`.
@@ -630,6 +653,16 @@ const { locale, direction, surface } = routeCtx.ui ?? {
 ```
 
 The UI locale is the administrator's active locale. It is separate from the site's default content locale in `ctx.site.locale`. Runtime page labels can use it to select localized Block Kit text; manifest navigation labels remain static.
+
+## URL query and downloads
+
+Return `query` to keep a page's state (filters, a selected item) in the URL without reloading; the admin sends it back as `query` on every `page_load`, `block_action` and `form_submit`. A `plugin-page` link target can carry a `query`, and an `admin` target links to one of EmDash's own screens, hidden from users who can't open it.
+
+Return `download: { route, query }` to save a file: the admin requests that route of the plugin with `GET` and saves the answer. Use a private route with `response: "raw"` and a `Content-Disposition` header.
+
+## Paged tables and panels
+
+Add `pagination: { page_size, first?, previous?, next?, last?, summary? }` to a table for server-side pages (each cursor turns on its control, `""` is the first page; controls send `page_action_id` with `{ cursor, page_size }`). Put filters in `filters` (a `form`, drawn inline in the toolbar) and toolbar buttons in `actions`. Add `row_action_id` to open rows (`{ id }` from the `row_key` cell) and answer with `panel: { title, blocks, close_action_id }` for a side panel.
 
 ## Toast Responses
 

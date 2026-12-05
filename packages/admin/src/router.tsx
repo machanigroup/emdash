@@ -25,6 +25,8 @@ import {
 	useNavigate,
 	useSearch,
 	useMatches,
+	useLocation,
+	useRouter,
 	Navigate,
 } from "@tanstack/react-router";
 import * as React from "react";
@@ -67,6 +69,7 @@ import { SiteHealthPage } from "./components/multisite/SiteHealthPage";
 import { DeploymentPluginStorePage } from "./components/plugin-store/DeploymentPluginStorePage";
 import { SitePluginStorePage } from "./components/plugin-store/SitePluginStorePage";
 import { PluginManager } from "./components/PluginManager";
+import { PluginSectionNav } from "./components/PluginSectionNav";
 import { PluginSettings } from "./components/PluginSettings";
 import { Redirects } from "./components/Redirects";
 import { RegistryBrowse } from "./components/RegistryBrowse";
@@ -196,7 +199,7 @@ import {
 import { canDuplicateEntry, canPublishEntry, entryEditAccess } from "./lib/content-permissions";
 import { describeContentValidationError } from "./lib/content-validation-errors";
 import { invalidateContentViews } from "./lib/invalidate-content-views.js";
-import { usePluginPage } from "./lib/plugin-context";
+import { usePluginAdmins, usePluginPage } from "./lib/plugin-context";
 import { getPluginBlocks } from "./lib/pluginBlocks";
 import {
 	autosavedDraftKey,
@@ -4258,6 +4261,8 @@ function PluginSettingsPage() {
 	return <PluginSettings pluginId={pluginId} />;
 }
 
+const LEADING_QUESTION_MARK = /^\?/;
+
 // Plugin page route
 const pluginRoute = createRoute({
 	getParentRoute: () => adminLayoutRoute,
@@ -4270,6 +4275,19 @@ function PluginPage() {
 	const { pluginId } = useParams({ from: "/_admin/plugins/$pluginId/$" });
 	const { _splat } = useParams({ from: "/_admin/plugins/$pluginId/$" });
 	const pagePath = "/" + (_splat || "");
+	const search = useLocation({
+		select: (location) => location.searchStr.replace(LEADING_QUESTION_MARK, ""),
+	});
+	const router = useRouter();
+	const replaceSearch = React.useCallback(
+		(next: string) => {
+			const { pathname, hash } = router.history.location;
+			router.history.replace(`${pathname}${next ? `?${next}` : ""}${hash}`);
+		},
+		[router],
+	);
+	const { data: manifest } = useQuery({ queryKey: ["manifest"], queryFn: fetchManifest });
+	const pluginAdmins = usePluginAdmins();
 
 	// Get plugin page component from context (trusted plugins with React)
 	const PluginComponent = usePluginPage(pluginId, pagePath);
@@ -4277,10 +4295,23 @@ function PluginPage() {
 	return (
 		<>
 			<SiteContext className="mb-4" />
+			{manifest && (
+				<PluginSectionNav
+					pluginId={pluginId}
+					page={pagePath}
+					plugin={manifest.plugins[pluginId]}
+					pluginPages={pluginAdmins[pluginId]?.pages}
+				/>
+			)}
 			{PluginComponent ? (
 				<PluginComponent />
 			) : (
-				<SandboxedPluginPage pluginId={pluginId} page={pagePath} />
+				<SandboxedPluginPage
+					pluginId={pluginId}
+					page={pagePath}
+					search={search}
+					onSearchChange={replaceSearch}
+				/>
 			)}
 		</>
 	);

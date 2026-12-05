@@ -6,9 +6,15 @@ import type { Kysely } from "kysely";
 
 import type { Database } from "../../database/types.js";
 import type { SandboxedPluginEntry } from "../../emdash-runtime.js";
+import { isSettingFamilyKey } from "../../plugins/settings.js";
 import { PluginStateRepository, type PluginState, type PluginStatus } from "../../plugins/state.js";
 import type { ResolvedPlugin } from "../../plugins/types.js";
 import type { ApiResult } from "../types.js";
+
+/** Whether the generated settings form has fields; setting families belong to the plugin's own screens. */
+function hasFormSettings(schema: Record<string, unknown> | null | undefined): boolean {
+	return Object.keys(schema ?? {}).some((key) => !isSettingFamilyKey(key));
+}
 
 export interface PluginInfo {
 	id: string;
@@ -89,7 +95,7 @@ function buildPluginInfo(
 		hasAdminPages: (plugin.admin.pages?.length ?? 0) > 0,
 		hasDashboardWidgets: (plugin.admin.widgets?.length ?? 0) > 0,
 		hasHooks: Object.keys(plugin.hooks ?? {}).length > 0,
-		hasSettings: Object.keys(plugin.admin.settingsSchema ?? {}).length > 0,
+		hasSettings: hasFormSettings(plugin.admin.settingsSchema),
 		installedAt: state?.installedAt?.toISOString(),
 		activatedAt: state?.activatedAt?.toISOString() ?? undefined,
 		deactivatedAt: state?.deactivatedAt?.toISOString() ?? undefined,
@@ -137,7 +143,7 @@ function buildSandboxedPluginInfo(
 		hasAdminPages: (entry.adminPages?.length ?? 0) > 0,
 		hasDashboardWidgets: (entry.adminWidgets?.length ?? 0) > 0,
 		hasHooks: false,
-		hasSettings: Object.keys(entry.settingsSchema ?? {}).length > 0,
+		hasSettings: hasFormSettings(entry.settingsSchema),
 		installedAt: state?.installedAt?.toISOString(),
 		activatedAt: state?.activatedAt?.toISOString() ?? undefined,
 		deactivatedAt: state?.deactivatedAt?.toISOString() ?? undefined,
@@ -293,7 +299,7 @@ function buildStateOnlyPluginInfo(
 		hasAdminPages: false,
 		hasDashboardWidgets: false,
 		hasHooks: false,
-		hasSettings: Object.keys(runtimeSettingsSchemaLookup?.(state.pluginId) ?? {}).length > 0,
+		hasSettings: hasFormSettings(runtimeSettingsSchemaLookup?.(state.pluginId)),
 		installedAt: state.installedAt?.toISOString(),
 		activatedAt: state.activatedAt?.toISOString() ?? undefined,
 		deactivatedAt: state.deactivatedAt?.toISOString() ?? undefined,

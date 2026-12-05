@@ -564,6 +564,17 @@ const plugin: SandboxedPlugin = {
 								type: "tab",
 								panels: [{ label: "Context", blocks: [{ type: "context", text: "Tab panel" }] }],
 							},
+							{
+								type: "timeline",
+								items: [
+									{
+										id: "event-1",
+										timestamp: "2026-12-04T09:30:00.000Z",
+										actor: { name: "Runtime" },
+										text: route.ui?.locale ?? "missing",
+									},
+								],
+							},
 						],
 						...(submittedValues && {
 							toast: { type: "success" as const, message: "Components submitted" },

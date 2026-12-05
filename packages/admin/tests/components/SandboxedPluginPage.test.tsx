@@ -2,6 +2,7 @@ import * as React from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { userEvent } from "vitest/browser";
 
+import "../../dist/styles.css";
 import { SandboxedPluginPage } from "../../src/components/SandboxedPluginPage.js";
 import { resolvePluginLinkTarget } from "../../src/lib/plugin-links.js";
 import { render } from "../utils/render.js";
@@ -227,6 +228,155 @@ describe("SandboxedPluginPage while an action is answered", () => {
 });
 
 describe("resolvePluginLinkTarget", () => {
+	it("sends the URL query with each interaction and sets the one the plugin returns", async () => {
+		const fetchMock = vi.fn(async (_input: RequestInfo | URL, init?: RequestInit) => {
+			const interaction = JSON.parse(init?.body as string) as { type: string };
+			return Response.json({
+				data: {
+					blocks: [
+						{
+							type: "actions",
+							elements: [{ type: "button", action_id: "filter", label: "Filter" }],
+						},
+					],
+					...(interaction.type === "block_action" ? { query: { action: "publish" } } : {}),
+				},
+			});
+		});
+		vi.stubGlobal("fetch", fetchMock);
+		const onSearchChange = vi.fn();
+		const screen = await render(
+			<SandboxedPluginPage
+				pluginId="audit-log"
+				page="/history"
+				search="from=2026-12-01"
+				onSearchChange={onSearchChange}
+			/>,
+		);
+
+		await userEvent.click(screen.getByRole("button", { name: "Filter" }));
+		await vi.waitFor(() => expect(onSearchChange).toHaveBeenCalledWith("action=publish"));
+		const bodies = fetchMock.mock.calls.map(([, init]) => JSON.parse(init?.body as string));
+		expect(bodies).toEqual([
+			{ type: "page_load", page: "/history", query: { from: "2026-12-01" } },
+			{
+				type: "block_action",
+				action_id: "filter",
+				page: "/history",
+				query: { from: "2026-12-01" },
+			},
+		]);
+
+		await screen.rerender(
+			<SandboxedPluginPage
+				pluginId="audit-log"
+				page="/history"
+				search="action=publish"
+				onSearchChange={onSearchChange}
+			/>,
+		);
+		await screen.rerender(
+			<SandboxedPluginPage
+				pluginId="audit-log"
+				page="/history"
+				search="action=delete"
+				onSearchChange={onSearchChange}
+			/>,
+		);
+		await vi.waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(3));
+		expect(JSON.parse(fetchMock.mock.calls[2]?.[1]?.body as string)).toEqual({
+			type: "page_load",
+			page: "/history",
+			query: { action: "delete" },
+		});
+	});
+
+	it("saves the file a download response names", async () => {
+		const fetchMock = vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
+			if (init?.method === "POST") {
+				const interaction = JSON.parse(init.body as string) as { type: string };
+				return Response.json({
+					data: {
+						blocks: [
+							{
+								type: "actions",
+								elements: [{ type: "button", action_id: "export", label: "Export CSV" }],
+							},
+						],
+						...(interaction.type === "block_action"
+							? { download: { route: "export.csv", query: { from: "2026-12-01" } } }
+							: {}),
+					},
+				});
+			}
+			expect(input).toBe("/_emdash/api/plugins/audit-log/export.csv?from=2026-12-01");
+			expect(new Headers(init?.headers).get("X-EmDash-Request")).toBe("1");
+			return new Response("when,who\n", {
+				headers: {
+					"Content-Type": "text/csv",
+					"Content-Disposition": 'attachment; filename="audit-history-2026-12-01.csv"',
+				},
+			});
+		});
+		vi.stubGlobal("fetch", fetchMock);
+		const saved: string[] = [];
+		const click = vi
+			.spyOn(HTMLAnchorElement.prototype, "click")
+			.mockImplementation(function (this: HTMLAnchorElement) {
+				saved.push(this.download);
+			});
+		try {
+			const screen = await render(<SandboxedPluginPage pluginId="audit-log" page="/history" />);
+			await userEvent.click(screen.getByRole("button", { name: "Export CSV" }));
+			await vi.waitFor(() => expect(saved).toEqual(["audit-history-2026-12-01.csv"]));
+		} finally {
+			click.mockRestore();
+		}
+	});
+
+	it("opens a row's details in a side panel and tells the plugin when it closes", async () => {
+		const fetchMock = vi.fn(async (_input: RequestInfo | URL, init?: RequestInit) => {
+			const interaction = JSON.parse(init?.body as string) as { type: string; action_id?: string };
+			const table = {
+				type: "table",
+				page_action_id: "page",
+				row_action_id: "open",
+				label: "Deliveries",
+				columns: [{ key: "event", label: "Event" }],
+				rows: [{ id: "d1", event: "content:publish" }],
+			};
+			return Response.json({
+				data: {
+					blocks: [table],
+					...(interaction.action_id === "open"
+						? {
+								panel: {
+									title: "Delivery details",
+									close_action_id: "close",
+									blocks: [{ type: "code", language: "jsonc", code: "{}" }],
+								},
+							}
+						: {}),
+				},
+			});
+		});
+		vi.stubGlobal("fetch", fetchMock);
+		const screen = await render(
+			<SandboxedPluginPage pluginId="webhook-notifier" page="/deliveries" />,
+		);
+		await userEvent.click(screen.getByRole("button", { name: "content:publish" }));
+		const panel = screen.getByRole("dialog", { name: "Delivery details" });
+		await expect.element(panel).toBeVisible();
+		await userEvent.keyboard("{Escape}");
+		await expect.element(panel).not.toBeInTheDocument();
+		await vi.waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(3));
+		expect(JSON.parse(fetchMock.mock.calls[2]?.[1]?.body as string)).toEqual({
+			type: "block_action",
+			action_id: "close",
+			page: "/deliveries",
+		});
+	});
+
 	it("constructs internal URLs and rejects traversal or active protocols", () => {
 		expect(
 			resolvePluginLinkTarget("content-guard", {
