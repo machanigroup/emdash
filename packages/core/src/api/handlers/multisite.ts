@@ -48,6 +48,10 @@ import {
 import { MultiSiteError } from "../../multisite/errors.js";
 import { type CheckResult, createFgaEvaluator } from "../../multisite/fga/evaluator.js";
 import {
+	migrateCustomRolesToTuples,
+	type RoleImportSkip,
+} from "../../multisite/fga/from-custom-roles.js";
+import {
 	type FgaObject,
 	type FgaTuple,
 	formatObject,
@@ -2412,5 +2416,54 @@ export async function handleCheckAccess(
 		return { success: true, data: result };
 	} catch (error) {
 		return fromError(error, "Failed to check access");
+	}
+}
+
+/** What copying an organization's custom roles into grants did. */
+export interface RoleImportResult {
+	written: number;
+	existing: number;
+	skipped: RoleImportSkip[];
+}
+
+/**
+ * Copies the organization's custom-role assignments into grants, so the
+ * Access tab shows and explains them. Running it again writes only what is
+ * new. Custom roles stay in force. Each grant written is audited.
+ */
+export async function handleImportCustomRoles(
+	ctx: MultiSiteHandlerContext,
+	actor: MultiSiteActor,
+	orgId: string,
+): Promise<ApiResult<RoleImportResult>> {
+	try {
+		const denied = await checkOrgPermission(ctx, actor, orgId, "orgs:members");
+		if (denied) return denied;
+		const report = await migrateCustomRolesToTuples(ctx.controlPlane, orgId, {
+			createdBy: actor.id,
+			collectionsOf: async (siteId) => {
+				const siteDb = await ctx.siteDatabase(siteId);
+				if (!siteDb) return [];
+				const rows = await siteDb.selectFrom("_emdash_collections").select("slug").execute();
+				return rows.map((row) => row.slug);
+			},
+		});
+		for (const tuple of report.written) {
+			const object = formatObject(tuple.object);
+			const subject = formatSubject(tuple.subject);
+			// oxlint-disable-next-line no-await-in-loop -- one audit entry per grant, in order
+			await audit(ctx, actor, {
+				action: "fga_tuple_write",
+				resourceType: "fga_tuple",
+				resourceId: `${object}#${tuple.relation}@${subject}`,
+				details: { orgId, object, relation: tuple.relation, subject, source: "custom_roles" },
+			});
+		}
+		return {
+			success: true,
+			data: { written: report.written.length, existing: report.existing, skipped: report.skipped },
+		};
+	} catch (error) {
+		return fromError(error, "Failed to copy custom roles into access");
 	}
 }

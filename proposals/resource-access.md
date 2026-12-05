@@ -83,7 +83,7 @@ Behind `multiSite.resourceAccess`, off by default.
 
 ## Custom roles
 
-`migrateCustomRolesToTuples` writes the tuples equal to each custom-role assignment: a collection grant of edit gives `editor`, publish gives `publisher`, approve gives `approver`, view gives `viewer`; `*` becomes the same relation on the site. It is idempotent: running it again writes nothing new. Custom roles stay in force; the tuples let the Access screen show and explain them.
+`migrateCustomRolesToTuples` (and `POST /_emdash/api/multisite/orgs/{orgId}/access/import-roles`) writes the tuples equal to each custom-role assignment, on collections: `viewer` for any grant, `editor` when the grant has create and edit, `publisher` when it has publish and delete, `approver` for approve. A relation is written only when the role has every action enforcement gives it, so tuples never allow more than the role. All collections (`*`) becomes the site's current collections. An organization-wide assignment carries over on each active site where it applies today. Everything else (media and settings access, create without edit, edit without create, publish without delete, sites where the person has their own site role) stays with the custom role and is reported. It is idempotent: running it again writes nothing new. Custom roles stay in force.
 
 ## Not yet done
 
