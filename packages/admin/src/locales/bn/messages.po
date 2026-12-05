@@ -422,7 +422,7 @@ msgid "{0, plural, one {# not published} other {# not published}}"
 msgstr ""
 
 #. placeholder {0}: data.open
-#: packages/admin/src/components/dashboard/TasksCard.tsx:56
+#: packages/admin/src/components/dashboard/TasksCard.tsx:63
 msgid "{0, plural, one {# open task} other {# open tasks}}"
 msgstr ""
 
@@ -432,7 +432,7 @@ msgid "{0, plural, one {# other person here} other {# other people here}}"
 msgstr ""
 
 #. placeholder {0}: data.overdue
-#: packages/admin/src/components/dashboard/TasksCard.tsx:60
+#: packages/admin/src/components/dashboard/TasksCard.tsx:67
 msgid "{0, plural, one {# overdue} other {# overdue}}"
 msgstr ""
 
@@ -622,7 +622,7 @@ msgid "{0, plural, one {field} other {fields}}"
 msgstr "{0, plural, one {ফিল্ড} other {ফিল্ড}}"
 
 #. placeholder {0}: stats.mediaCount
-#: packages/admin/src/components/Dashboard.tsx:891
+#: packages/admin/src/components/Dashboard.tsx:1026
 msgid "{0, plural, one {Media file} other {Media files}}"
 msgstr "{0, plural, one {মিডিয়া ফাইল} other {মিডিয়া ফাইল}}"
 
@@ -632,7 +632,7 @@ msgid "{0, plural, one {new submission since your last visit} other {new submiss
 msgstr ""
 
 #. placeholder {0}: policyRejected - policyRejections.length
-#: packages/admin/src/components/Dashboard.tsx:628
+#: packages/admin/src/components/Dashboard.tsx:763
 msgid "{0, plural, one {One more entry is not shown.} other {# more entries are not shown.}}"
 msgstr ""
 
@@ -662,7 +662,7 @@ msgid "{0, plural, one {The draft changed after an approval, so that approval no
 msgstr ""
 
 #. placeholder {0}: stats.userCount
-#: packages/admin/src/components/Dashboard.tsx:899
+#: packages/admin/src/components/Dashboard.tsx:1034
 msgid "{0, plural, one {User} other {Users}}"
 msgstr "{0, plural, one {ব্যবহারকারী} other {ব্যবহারকারী}}"
 
@@ -855,7 +855,7 @@ msgid "{0} of media, {1} of records"
 msgstr "মিডিয়া {0}, রেকর্ড {1}"
 
 #. placeholder {0}: i18n.number(row.overdue)
-#: packages/admin/src/components/dashboard/TasksCard.tsx:78
+#: packages/admin/src/components/dashboard/TasksCard.tsx:85
 msgid "{0} overdue"
 msgstr ""
 
@@ -1095,7 +1095,7 @@ msgstr ""
 msgid "{hidden, plural, one {and # more change} other {and # more changes}}"
 msgstr ""
 
-#: packages/admin/src/components/Dashboard.tsx:1044
+#: packages/admin/src/components/Dashboard.tsx:1185
 msgid "{hiddenCount, plural, one {Show # more collection} other {Show # more collections}}"
 msgstr ""
 
@@ -1107,7 +1107,7 @@ msgstr ""
 msgid "{hiddenCount, plural, one {Show # more} other {Show # more}}"
 msgstr ""
 
-#: packages/admin/src/components/Dashboard.tsx:615
+#: packages/admin/src/components/Dashboard.tsx:750
 msgid "{hiddenRejectionCount, plural, one {Show # more entry} other {Show # more entries}}"
 msgstr ""
 
@@ -1392,11 +1392,11 @@ msgstr ""
 msgid "{overdue} overdue"
 msgstr ""
 
-#: packages/admin/src/components/Dashboard.tsx:549
+#: packages/admin/src/components/Dashboard.tsx:684
 msgid "{overdueCount, plural, one {One scheduled item is overdue and the scheduler heartbeat is stale. Run `npx emdash doctor` and verify the deployed Cron Trigger.} other {# scheduled items are overdue and the scheduler heartbeat is stale. Run `npx emdash doctor` and verify the deployed Cron Trigger.}}"
 msgstr "{overdueCount, plural, one {একটি নির্ধারিত আইটেমের সময় পেরিয়ে গেছে এবং শিডিউলারের হার্টবিট পুরোনো হয়ে গেছে। `npx emdash doctor` চালান এবং ডিপ্লয় করা Cron Trigger যাচাই করুন।} other {#টি নির্ধারিত আইটেমের সময় পেরিয়ে গেছে এবং শিডিউলারের হার্টবিট পুরোনো হয়ে গেছে। `npx emdash doctor` চালান এবং ডিপ্লয় করা Cron Trigger যাচাই করুন।}}"
 
-#: packages/admin/src/components/Dashboard.tsx:544
+#: packages/admin/src/components/Dashboard.tsx:679
 msgid "{overdueCount, plural, one {One scheduled item is overdue, but no scheduler run has completed. Run `npx emdash doctor` and verify the deployed Cron Trigger.} other {# scheduled items are overdue, but no scheduler run has completed. Run `npx emdash doctor` and verify the deployed Cron Trigger.}}"
 msgstr "{overdueCount, plural, one {একটি নির্ধারিত আইটেমের সময় পেরিয়ে গেছে, কিন্তু শিডিউলার এখনও একবারও সম্পূর্ণ চলেনি। `npx emdash doctor` চালান এবং ডিপ্লয় করা Cron Trigger যাচাই করুন।} other {#টি নির্ধারিত আইটেমের সময় পেরিয়ে গেছে, কিন্তু শিডিউলার এখনও একবারও সম্পূর্ণ চলেনি। `npx emdash doctor` চালান এবং ডিপ্লয় করা Cron Trigger যাচাই করুন।}}"
 
@@ -1434,7 +1434,7 @@ msgstr "{pluginName} সেটিংস"
 msgid "{plural} go live now; draft edits stay unpublished."
 msgstr ""
 
-#: packages/admin/src/components/Dashboard.tsx:563
+#: packages/admin/src/components/Dashboard.tsx:698
 msgid "{policyRejected, plural, one {Open the affected entry, fix the reason shown, and schedule it again. A successful schedule or publish clears this notice.} other {Open the affected entries, fix the reasons shown, and schedule them again. A successful schedule or publish clears each notice.}}"
 msgstr ""
 
@@ -1604,11 +1604,11 @@ msgstr ""
 msgid "{total, plural, one {# item} other {# items}}"
 msgstr "{total, plural, one {# আইটেম} other {# আইটেম}}"
 
-#: packages/admin/src/components/Dashboard.tsx:875
+#: packages/admin/src/components/Dashboard.tsx:1010
 msgid "{totalDrafts, plural, one {Draft} other {Drafts}}"
 msgstr "{totalDrafts, plural, one {খসড়া} other {খসড়া}}"
 
-#: packages/admin/src/components/Dashboard.tsx:881
+#: packages/admin/src/components/Dashboard.tsx:1016
 msgid "{totalScheduled, plural, one {Scheduled} other {Scheduled}}"
 msgstr "{totalScheduled, plural, one {নির্ধারিত} other {নির্ধারিত}}"
 
@@ -1628,7 +1628,7 @@ msgstr ""
 msgid "{unregisteredFiles, plural, one {At least # unregistered file} other {At least # unregistered files}}"
 msgstr ""
 
-#: packages/admin/src/components/settings/ItDashboardTokens.tsx:81
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:82
 msgid "{value} days"
 msgstr ""
 
@@ -2865,7 +2865,7 @@ msgstr ""
 msgid "All comments require approval"
 msgstr "সব মন্তব্যের জন্য অনুমোদন প্রয়োজন"
 
-#: packages/admin/src/components/Dashboard.tsx:174
+#: packages/admin/src/components/Dashboard.tsx:188
 #: packages/admin/src/components/dashboard/AllCompanies.tsx:234
 msgid "All companies"
 msgstr ""
@@ -3076,7 +3076,7 @@ msgstr ""
 #: packages/admin/src/components/settings/GeneralSettings.tsx:227
 #: packages/admin/src/components/settings/GeneralSettings.tsx:333
 #: packages/admin/src/components/settings/GeneralSettings.tsx:334
-#: packages/admin/src/components/settings/ItDashboardTokens.tsx:193
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:194
 #: packages/admin/src/components/settings/RestoreBackupSection.tsx:193
 #: packages/admin/src/components/settings/ReviewSettings.tsx:77
 #: packages/admin/src/components/settings/ReviewSettings.tsx:106
@@ -3428,7 +3428,7 @@ msgstr ""
 msgid "Assign WordPress authors to EmDash users. Posts will be attributed to the selected user."
 msgstr "WordPress লেখকদের EmDash ব্যবহারকারীদের সাথে যুক্ত করুন। পোস্টগুলো নির্বাচিত ব্যবহারকারীর নামে দেখানো হবে।"
 
-#: packages/admin/src/components/dashboard/TasksCard.tsx:49
+#: packages/admin/src/components/dashboard/TasksCard.tsx:56
 msgid "Assign work with New task in the header, or Add task on an entry."
 msgstr ""
 
@@ -4042,7 +4042,7 @@ msgstr ""
 #: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:420
 #: packages/admin/src/components/settings/ApiTokenSettings.tsx:321
 #: packages/admin/src/components/settings/ChangeDomainDialog.tsx:216
-#: packages/admin/src/components/settings/ItDashboardTokens.tsx:101
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:102
 #: packages/admin/src/components/settings/SecuritySettings.tsx:178
 #: packages/admin/src/components/tasks/TaskDialog.tsx:135
 #: packages/admin/src/components/TaxonomyManager.tsx:524
@@ -4769,7 +4769,7 @@ msgstr ""
 #: packages/admin/src/components/ContentPickerModal.tsx:229
 #: packages/admin/src/components/ContentPickerModal.tsx:235
 #: packages/admin/src/components/ContentPickerModal.tsx:239
-#: packages/admin/src/components/dashboard/CompanyInsights.tsx:190
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:192
 #: packages/admin/src/components/DetailsPanel.tsx:52
 #: packages/admin/src/components/editor/ImageDetailPanel.tsx:628
 #: packages/admin/src/components/editor/ImageDetailPanel.tsx:630
@@ -4959,7 +4959,8 @@ msgstr "কলাম"
 msgid "Columns distributed evenly"
 msgstr "কলামগুলো সমানভাবে বণ্টন করা হয়েছে"
 
-#: packages/admin/src/components/Dashboard.tsx:1100
+#: packages/admin/src/components/Dashboard.tsx:1241
+#: packages/admin/src/components/Dashboard.tsx:1244
 msgid "Coming up"
 msgstr ""
 
@@ -5103,12 +5104,13 @@ msgstr ""
 msgid "Companies that may use them"
 msgstr ""
 
-#: packages/admin/src/components/dashboard/CompanyInsights.tsx:69
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:71
 msgid "Company and site"
 msgstr ""
 
-#: packages/admin/src/components/dashboard/CompanyInsights.tsx:59
-#: packages/admin/src/components/dashboard/CompanyInsights.tsx:101
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:60
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:64
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:103
 msgid "Compare companies"
 msgstr ""
 
@@ -5141,7 +5143,7 @@ msgid "Configure the email provider, view pipeline status, and send test emails"
 msgstr ""
 
 #: packages/admin/src/components/settings/ApiTokenSettings.tsx:528
-#: packages/admin/src/components/settings/ItDashboardTokens.tsx:296
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:297
 msgid "Confirm"
 msgstr "নিশ্চিত করুন"
 
@@ -5230,7 +5232,8 @@ msgstr "কনটেন্ট"
 #: packages/admin/src/components/AdminCommandPalette.tsx:411
 #: packages/admin/src/components/comments/CommentDetail.tsx:106
 #: packages/admin/src/components/comments/CommentInbox.tsx:359
-#: packages/admin/src/components/Dashboard.tsx:1001
+#: packages/admin/src/components/Dashboard.tsx:1139
+#: packages/admin/src/components/Dashboard.tsx:1142
 #: packages/admin/src/components/SectionEditor.tsx:197
 #: packages/admin/src/components/Sidebar.tsx:470
 #: packages/admin/src/components/Widgets.tsx:986
@@ -5416,7 +5419,7 @@ msgid "Copied"
 msgstr "কপি করা হয়েছে"
 
 #: packages/admin/src/components/settings/ApiTokenSettings.tsx:395
-#: packages/admin/src/components/settings/ItDashboardTokens.tsx:171
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:172
 #: packages/admin/src/components/users/InviteUserModal.tsx:169
 msgid "Copied to clipboard"
 msgstr "ক্লিপবোর্ডে কপি করা হয়েছে"
@@ -5467,14 +5470,14 @@ msgstr "স্লাগ কপি করুন"
 msgid "Copy this token now — it won't be shown again."
 msgstr "এই টোকেনটি এখনই কপি করুন — এটি আর দেখানো হবে না।"
 
-#: packages/admin/src/components/settings/ItDashboardTokens.tsx:128
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:129
 msgid "Copy this token now. It won't be shown again. Paste it into mgneb desktop. It is stored in your Keychain, never on disk."
 msgstr ""
 
 #: packages/admin/src/components/settings/ApiTokenSettings.tsx:379
 #: packages/admin/src/components/settings/ApiTokenSettings.tsx:386
-#: packages/admin/src/components/settings/ItDashboardTokens.tsx:156
-#: packages/admin/src/components/settings/ItDashboardTokens.tsx:163
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:157
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:164
 msgid "Copy token"
 msgstr "টোকেন কপি করুন"
 
@@ -5524,7 +5527,7 @@ msgstr "সেকশন যোগ করা যায়নি"
 msgid "Could not load {pluralLower}."
 msgstr ""
 
-#: packages/admin/src/components/Dashboard.tsx:724
+#: packages/admin/src/components/Dashboard.tsx:859
 msgid "Could not load dashboard data"
 msgstr "ড্যাশবোর্ডের ডেটা লোড করা যায়নি"
 
@@ -5552,7 +5555,7 @@ msgstr ""
 msgid "Could not load the calendar"
 msgstr ""
 
-#: packages/admin/src/components/Dashboard.tsx:1106
+#: packages/admin/src/components/Dashboard.tsx:1250
 msgid "Could not load the publishing calendar"
 msgstr ""
 
@@ -5944,7 +5947,7 @@ msgstr ""
 
 #: packages/admin/src/components/settings/ApiTokenSettings.tsx:325
 #: packages/admin/src/components/settings/ApiTokenSettings.tsx:686
-#: packages/admin/src/components/settings/ItDashboardTokens.tsx:224
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:225
 msgid "Create Token"
 msgstr "টোকেন তৈরি করুন"
 
@@ -5998,7 +6001,7 @@ msgstr "কনটেন্ট তৈরি, আপডেট ও মুছে ফ
 #: packages/admin/src/components/ContentTypeEditor.tsx:667
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:33
 #: packages/admin/src/components/settings/ApiTokenSettings.tsx:456
-#: packages/admin/src/components/settings/ItDashboardTokens.tsx:243
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:244
 #: packages/admin/src/components/users/UserDetail.tsx:223
 msgid "Created"
 msgstr "তৈরি হয়েছে"
@@ -6048,7 +6051,7 @@ msgstr "ক্রপ করা কপি তৈরি করা হচ্ছে.
 #: packages/admin/src/components/RelationFormPanel.tsx:148
 #: packages/admin/src/components/Sections.tsx:306
 #: packages/admin/src/components/settings/ApiTokenSettings.tsx:686
-#: packages/admin/src/components/settings/ItDashboardTokens.tsx:224
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:225
 #: packages/admin/src/components/TaxonomyManager.tsx:1023
 #: packages/admin/src/components/Widgets.tsx:530
 msgid "Creating..."
@@ -6924,12 +6927,12 @@ msgid "Disconnecting..."
 msgstr ""
 
 #: packages/admin/src/components/CoreUpdateBanner.tsx:76
-#: packages/admin/src/components/Dashboard.tsx:607
+#: packages/admin/src/components/Dashboard.tsx:742
 #: packages/admin/src/components/editor/ImageUploadExtension.ts:117
 #: packages/admin/src/components/editorial/MarginComments.tsx:543
 #: packages/admin/src/components/EditorPreviewPane.tsx:495
 #: packages/admin/src/components/settings/ApiTokenSettings.tsx:354
-#: packages/admin/src/components/settings/ItDashboardTokens.tsx:132
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:133
 msgid "Dismiss"
 msgstr "সরিয়ে দিন"
 
@@ -6938,7 +6941,7 @@ msgstr "সরিয়ে দিন"
 msgid "Dismiss completed {0}"
 msgstr "সম্পন্ন {0} সরিয়ে দিন"
 
-#: packages/admin/src/components/Dashboard.tsx:708
+#: packages/admin/src/components/Dashboard.tsx:843
 msgid "Dismiss import suggestion"
 msgstr "ইমপোর্টের পরামর্শ সরিয়ে দিন"
 
@@ -7162,7 +7165,7 @@ msgid "draft, published, or archived"
 msgstr "খসড়া, প্রকাশিত বা আর্কাইভ করা"
 
 #: packages/admin/src/components/ContentTypeEditor.tsx:93
-#: packages/admin/src/components/Dashboard.tsx:1033
+#: packages/admin/src/components/Dashboard.tsx:1174
 #: packages/admin/src/components/tasks/ForMePage.tsx:451
 msgid "Drafts"
 msgstr "খসড়া"
@@ -7489,7 +7492,7 @@ msgstr "ছবি সম্পাদনা করুন"
 msgid "Edit image {0}"
 msgstr "ছবি {0} সম্পাদনা করুন"
 
-#: packages/admin/src/components/Dashboard.tsx:766
+#: packages/admin/src/components/Dashboard.tsx:901
 msgid "Edit landing page"
 msgstr ""
 
@@ -8322,8 +8325,8 @@ msgstr "মেয়াদ শেষ হবে {expires}"
 
 #: packages/admin/src/components/settings/ApiTokenSettings.tsx:463
 #: packages/admin/src/components/settings/ApiTokenSettings.tsx:672
-#: packages/admin/src/components/settings/ItDashboardTokens.tsx:211
-#: packages/admin/src/components/settings/ItDashboardTokens.tsx:248
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:212
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:249
 msgid "Expiry"
 msgstr "মেয়াদ"
 
@@ -8815,7 +8818,7 @@ msgstr ""
 msgid "Failed to disconnect the application"
 msgstr ""
 
-#: packages/admin/src/components/Dashboard.tsx:637
+#: packages/admin/src/components/Dashboard.tsx:772
 #: packages/admin/src/lib/api/dashboard.ts:76
 msgid "Failed to dismiss scheduled publication rejection"
 msgstr "নির্ধারিত প্রকাশনার প্রত্যাখ্যান বার্তা সরাতে ব্যর্থ হয়েছে"
@@ -10341,7 +10344,7 @@ msgstr ""
 msgid "For example, Royalty-free, Getty Images"
 msgstr ""
 
-#: packages/admin/src/components/dashboard/TasksCard.tsx:33
+#: packages/admin/src/components/dashboard/TasksCard.tsx:37
 #: packages/admin/src/components/Sidebar.tsx:490
 #: packages/admin/src/components/tasks/ForMePage.tsx:398
 #: packages/admin/src/components/tasks/ForMePage.tsx:488
@@ -10777,8 +10780,8 @@ msgstr ""
 
 #: packages/admin/src/components/settings/ApiTokenSettings.tsx:366
 #: packages/admin/src/components/settings/ApiTokenSettings.tsx:373
-#: packages/admin/src/components/settings/ItDashboardTokens.tsx:143
-#: packages/admin/src/components/settings/ItDashboardTokens.tsx:150
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:144
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:151
 msgid "Hide token"
 msgstr "টোকেন লুকান"
 
@@ -10952,11 +10955,11 @@ msgstr "ছবি যাচাইয়ের কারণে আইকনটি
 msgid "ID"
 msgstr "ID"
 
-#: packages/admin/src/components/dashboard/CompanyInsights.tsx:52
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:53
 msgid "Idle"
 msgstr ""
 
-#: packages/admin/src/components/dashboard/CompanyInsights.tsx:41
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:42
 msgid "Idle drafts"
 msgstr ""
 
@@ -11084,7 +11087,7 @@ msgstr "ছবি"
 msgid "Images in the media library of {0}."
 msgstr ""
 
-#: packages/admin/src/components/dashboard/CompanyInsights.tsx:47
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:48
 #: packages/admin/src/components/dashboard/ContentInsights.tsx:249
 msgid "Images without alt text"
 msgstr ""
@@ -11110,7 +11113,7 @@ msgstr "ইমপোর্ট"
 msgid "Import {0}"
 msgstr "{0} ইমপোর্ট করুন"
 
-#: packages/admin/src/components/Dashboard.tsx:700
+#: packages/admin/src/components/Dashboard.tsx:835
 msgid "Import a site package"
 msgstr "একটি সাইট প্যাকেজ ইমপোর্ট করুন"
 
@@ -11265,8 +11268,8 @@ msgstr ""
 msgid "In a brand kit"
 msgstr ""
 
-#: packages/admin/src/components/dashboard/CompanyInsights.tsx:42
-#: packages/admin/src/components/dashboard/CompanyInsights.tsx:51
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:43
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:52
 #: packages/admin/src/components/dashboard/ContentInsights.tsx:223
 #: packages/admin/src/components/review/EntryReviewBar.tsx:94
 msgid "In review"
@@ -11608,11 +11611,11 @@ msgid "It can't be deleted while a site uses it."
 msgstr ""
 
 #: packages/admin/src/components/settings/ApiTokenSettings.tsx:627
-#: packages/admin/src/components/settings/ItDashboardTokens.tsx:113
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:114
 msgid "IT dashboard (mgneb desktop)"
 msgstr ""
 
-#: packages/admin/src/components/settings/ItDashboardTokens.tsx:96
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:97
 msgid "IT dashboard tokens"
 msgstr ""
 
@@ -11853,7 +11856,7 @@ msgstr "লেবেল (বহুবচন)"
 msgid "Label (Singular)"
 msgstr "লেবেল (একবচন)"
 
-#: packages/admin/src/components/Dashboard.tsx:751
+#: packages/admin/src/components/Dashboard.tsx:886
 #: packages/admin/src/components/settings/LandingPageSetting.tsx:51
 #: packages/admin/src/components/Sidebar.tsx:526
 msgid "Landing page"
@@ -11945,7 +11948,7 @@ msgid "Last updated (default)"
 msgstr ""
 
 #: packages/admin/src/components/settings/ApiTokenSettings.tsx:471
-#: packages/admin/src/components/settings/ItDashboardTokens.tsx:253
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:254
 #: packages/admin/src/components/settings/PasskeyItem.tsx:134
 msgid "Last used"
 msgstr "সর্বশেষ ব্যবহৃত"
@@ -12553,6 +12556,10 @@ msgstr ""
 msgid "Lua"
 msgstr "Lua"
 
+#: packages/admin/src/components/Dashboard.tsx:514
+msgid "Main"
+msgstr ""
+
 #: packages/admin/src/components/MediaDetailPanel.tsx:587
 #: packages/admin/src/components/MediaPickerModal.tsx:1335
 msgid "Main library"
@@ -12990,7 +12997,7 @@ msgid "Meta titles, descriptions, and social images"
 msgstr "মেটা শিরোনাম, বিবরণ এবং সোশ্যাল ছবি"
 
 #: packages/admin/src/components/settings/ApiTokenSettings.tsx:582
-#: packages/admin/src/components/settings/ItDashboardTokens.tsx:108
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:109
 msgid "mgneb desktop"
 msgstr ""
 
@@ -13071,8 +13078,18 @@ msgstr "মাসিক"
 msgid "Monthly/yearly archives"
 msgstr "মাসিক/বার্ষিক আর্কাইভ"
 
-#: packages/admin/src/components/Dashboard.tsx:809
+#: packages/admin/src/components/Dashboard.tsx:944
 msgid "More"
+msgstr ""
+
+#. placeholder {0}: cardCount(index)
+#: packages/admin/src/components/Dashboard.tsx:516
+msgid "More ({0})"
+msgstr ""
+
+#. placeholder {0}: cardCount(index)
+#: packages/admin/src/components/Dashboard.tsx:517
+msgid "More {index} ({0})"
 msgstr ""
 
 #. placeholder {0}: byline.displayName
@@ -13323,7 +13340,7 @@ msgstr "{label} অবস্থান {0}/{1}-এ সরানো হচ্ছ�
 msgid "Moving {label} was cancelled."
 msgstr "{label} সরানো বাতিল করা হয়েছে।"
 
-#: packages/admin/src/components/Dashboard.tsx:690
+#: packages/admin/src/components/Dashboard.tsx:825
 msgid "Moving from another EmDash site?"
 msgstr "অন্য কোনো EmDash সাইট থেকে আসছেন?"
 
@@ -13504,7 +13521,7 @@ msgstr "নতুন কনটেন্ট টাইপ"
 msgid "New domain"
 msgstr ""
 
-#: packages/admin/src/components/Dashboard.tsx:817
+#: packages/admin/src/components/Dashboard.tsx:952
 msgid "New entry"
 msgstr ""
 
@@ -13601,7 +13618,7 @@ msgstr "সবচেয়ে নতুন"
 msgid "News"
 msgstr "সংবাদ"
 
-#: packages/admin/src/components/dashboard/CompanyInsights.tsx:157
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:159
 #: packages/admin/src/components/FieldEditor.tsx:1848
 #: packages/admin/src/components/tasks/ForMePage.tsx:120
 #: packages/admin/src/components/ThemeMarketplaceDetail.tsx:315
@@ -13756,7 +13773,7 @@ msgstr ""
 msgid "No changes match these filters."
 msgstr ""
 
-#: packages/admin/src/components/Dashboard.tsx:1006
+#: packages/admin/src/components/Dashboard.tsx:1147
 msgid "No collections configured"
 msgstr "কোনো কালেকশন কনফিগার করা হয়নি"
 
@@ -13861,7 +13878,7 @@ msgstr "কোনো ইমেইল প্রোভাইডার কনফি
 msgid "No EmDash users found"
 msgstr "কোনো EmDash ব্যবহারকারী পাওয়া যায়নি"
 
-#: packages/admin/src/components/Dashboard.tsx:1025
+#: packages/admin/src/components/Dashboard.tsx:1166
 msgid "No entries"
 msgstr ""
 
@@ -13954,7 +13971,7 @@ msgstr ""
 msgid "No invite token provided"
 msgstr "কোনো আমন্ত্রণ টোকেন দেওয়া হয়নি"
 
-#: packages/admin/src/components/settings/ItDashboardTokens.tsx:231
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:232
 msgid "No IT dashboard tokens yet."
 msgstr ""
 
@@ -14092,7 +14109,7 @@ msgstr ""
 msgid "No open releases. Create one, then add entries from the release or from each entry's editor."
 msgstr ""
 
-#: packages/admin/src/components/dashboard/TasksCard.tsx:47
+#: packages/admin/src/components/dashboard/TasksCard.tsx:54
 msgid "No open tasks"
 msgstr ""
 
@@ -14165,7 +14182,7 @@ msgstr "\"{debouncedQuery}\"-এর সাথে কোনো প্লাগই
 msgid "No public URL available"
 msgstr "কোনো পাবলিক URL উপলব্ধ নেই"
 
-#: packages/admin/src/components/Dashboard.tsx:1169
+#: packages/admin/src/components/Dashboard.tsx:1316
 msgid "No recent activity"
 msgstr "সাম্প্রতিক কোনো কার্যকলাপ নেই"
 
@@ -14226,7 +14243,7 @@ msgstr "কোনো সেকশন পাওয়া যায়নি"
 msgid "No sections yet"
 msgstr "এখনও কোনো সেকশন নেই"
 
-#: packages/admin/src/components/dashboard/CompanyInsights.tsx:46
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:47
 msgid "No SEO description"
 msgstr ""
 
@@ -14442,7 +14459,7 @@ msgstr "নির্ধারিত নয়"
 msgid "Not set. Crops keep the center in view."
 msgstr ""
 
-#: packages/admin/src/components/dashboard/CompanyInsights.tsx:44
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:45
 msgid "Not updated 6+ months"
 msgstr ""
 
@@ -14471,7 +14488,7 @@ msgstr ""
 msgid "Nothing has come in since {since}."
 msgstr ""
 
-#: packages/admin/src/components/Dashboard.tsx:1110
+#: packages/admin/src/components/Dashboard.tsx:1254
 msgid "Nothing is due to publish in the next two months"
 msgstr ""
 
@@ -14767,7 +14784,7 @@ msgstr ""
 msgid "Open setup"
 msgstr "সেটআপ খুলুন"
 
-#: packages/admin/src/components/dashboard/CompanyInsights.tsx:194
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:196
 msgid "Open site"
 msgstr ""
 
@@ -14775,7 +14792,8 @@ msgstr ""
 msgid "Open site health"
 msgstr ""
 
-#: packages/admin/src/components/dashboard/TasksCard.tsx:28
+#: packages/admin/src/components/dashboard/TasksCard.tsx:32
+#: packages/admin/src/components/dashboard/TasksCard.tsx:43
 msgid "Open tasks"
 msgstr ""
 
@@ -14993,7 +15011,8 @@ msgstr ""
 msgid "Overrides the page title in search engine results"
 msgstr "সার্চ ইঞ্জিনের ফলাফলে পেজের শিরোনামের পরিবর্তে এটি দেখানো হয়"
 
-#: packages/admin/src/components/Dashboard.tsx:908
+#: packages/admin/src/components/Dashboard.tsx:1043
+#: packages/admin/src/components/Dashboard.tsx:1046
 msgid "Overview"
 msgstr ""
 
@@ -15016,7 +15035,7 @@ msgstr "প্যাকেজ ডাইজেস্ট"
 msgid "Package downloaded"
 msgstr "প্যাকেজ ডাউনলোড হয়েছে"
 
-#: packages/admin/src/components/dashboard/CompanyInsights.tsx:142
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:144
 msgid "Page {current} of {pageCount}"
 msgstr ""
 
@@ -15043,7 +15062,7 @@ msgstr "পেজ নম্বর"
 msgid "Page size"
 msgstr "পেজের আকার"
 
-#: packages/admin/src/components/dashboard/CompanyInsights.tsx:139
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:141
 #: packages/admin/src/components/PagedDataTable.tsx:465
 #: packages/admin/src/components/PluginManager.tsx:502
 #: packages/admin/src/components/tasks/ForMePage.tsx:107
@@ -15706,7 +15725,7 @@ msgstr ""
 msgid "Preview unavailable for this format"
 msgstr ""
 
-#: packages/admin/src/components/dashboard/CompanyInsights.tsx:149
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:151
 #: packages/admin/src/components/tasks/ForMePage.tsx:112
 #: packages/admin/src/components/ThemeMarketplaceDetail.tsx:308
 msgid "Previous"
@@ -15859,8 +15878,8 @@ msgstr "কনটেন্ট প্রকাশ, অপ্রকাশিত, �
 #: packages/admin/src/components/ContentList.tsx:1087
 #: packages/admin/src/components/ContentStatusBadge.tsx:59
 #: packages/admin/src/components/ContentTypeEditor.tsx:666
-#: packages/admin/src/components/Dashboard.tsx:1031
-#: packages/admin/src/components/dashboard/CompanyInsights.tsx:53
+#: packages/admin/src/components/Dashboard.tsx:1172
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:54
 #: packages/admin/src/components/dashboard/ContentInsights.tsx:168
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:36
 #: packages/admin/src/components/releases/release-display.tsx:13
@@ -15904,7 +15923,7 @@ msgstr "প্রকাশক: <0/>"
 msgid "Published per week"
 msgstr ""
 
-#: packages/admin/src/components/dashboard/CompanyInsights.tsx:43
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:44
 msgid "Published, 12 weeks"
 msgstr ""
 
@@ -16125,7 +16144,8 @@ msgstr "অনুসন্ধান ও ক্যাশ পুনর্গঠন
 msgid "Receipt digest"
 msgstr "রসিদ ডাইজেস্ট"
 
-#: packages/admin/src/components/Dashboard.tsx:1164
+#: packages/admin/src/components/Dashboard.tsx:1308
+#: packages/admin/src/components/Dashboard.tsx:1311
 msgid "Recent Activity"
 msgstr "সাম্প্রতিক কার্যকলাপ"
 
@@ -16232,7 +16252,7 @@ msgstr "চালিয়ে যাওয়ার আগে স্ট্যা
 msgid "Refresh the page or open Site health."
 msgstr ""
 
-#: packages/admin/src/components/Dashboard.tsx:725
+#: packages/admin/src/components/Dashboard.tsx:860
 msgid "Refresh the page or try again."
 msgstr "পেজ রিফ্রেশ করুন বা আবার চেষ্টা করুন।"
 
@@ -17285,29 +17305,29 @@ msgstr "রিভিশন"
 #: packages/admin/src/components/settings/ApiTokenSettings.tsx:277
 #: packages/admin/src/components/settings/ApiTokenSettings.tsx:280
 #: packages/admin/src/components/settings/ApiTokenSettings.tsx:492
-#: packages/admin/src/components/settings/ItDashboardTokens.tsx:270
-#: packages/admin/src/components/settings/ItDashboardTokens.tsx:295
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:271
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:296
 msgid "Revoke token"
 msgstr "টোকেন প্রত্যাহার করুন"
 
 #. placeholder {0}: token.name
 #: packages/admin/src/components/settings/ApiTokenSettings.tsx:490
-#: packages/admin/src/components/settings/ItDashboardTokens.tsx:268
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:269
 msgid "Revoke token {0}"
 msgstr "টোকেন {0} প্রত্যাহার করুন"
 
 #. placeholder {0}: toRevoke.name
-#: packages/admin/src/components/settings/ItDashboardTokens.tsx:295
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:296
 msgid "Revoke token: {0}"
 msgstr ""
 
 #: packages/admin/src/components/settings/ApiTokenSettings.tsx:526
-#: packages/admin/src/components/settings/ItDashboardTokens.tsx:294
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:295
 msgid "Revoke?"
 msgstr "প্রত্যাহার করবেন?"
 
 #: packages/admin/src/components/settings/ApiTokenSettings.tsx:529
-#: packages/admin/src/components/settings/ItDashboardTokens.tsx:297
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:298
 msgid "Revoking..."
 msgstr "বাতিল করা হচ্ছে..."
 
@@ -17751,7 +17771,7 @@ msgstr "নির্ধারিত"
 msgid "Scheduled changes"
 msgstr ""
 
-#: packages/admin/src/components/Dashboard.tsx:562
+#: packages/admin/src/components/Dashboard.tsx:697
 msgid "Scheduled content was not published"
 msgstr ""
 
@@ -17773,11 +17793,11 @@ msgstr "নির্ধারিত প্রকাশনা"
 msgid "Scheduled publishing"
 msgstr ""
 
-#: packages/admin/src/components/Dashboard.tsx:645
+#: packages/admin/src/components/Dashboard.tsx:780
 msgid "Scheduled publishing needs attention"
 msgstr "নির্ধারিত প্রকাশনায় মনোযোগ প্রয়োজন"
 
-#: packages/admin/src/components/dashboard/CompanyInsights.tsx:45
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:46
 #: packages/admin/src/components/dashboard/ContentInsights.tsx:236
 #: packages/admin/src/components/dashboard/ContentInsights.tsx:274
 msgid "Scheduled this week"
@@ -17813,7 +17833,7 @@ msgstr "স্কিমা লেখা"
 
 #: packages/admin/src/components/settings/ApiTokenSettings.tsx:449
 #: packages/admin/src/components/settings/ApiTokenSettings.tsx:636
-#: packages/admin/src/components/settings/ItDashboardTokens.tsx:205
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:206
 msgid "Scopes"
 msgstr "স্কোপ"
 
@@ -18776,8 +18796,8 @@ msgstr "থাম্বনেইল দেখান"
 
 #: packages/admin/src/components/settings/ApiTokenSettings.tsx:366
 #: packages/admin/src/components/settings/ApiTokenSettings.tsx:373
-#: packages/admin/src/components/settings/ItDashboardTokens.tsx:143
-#: packages/admin/src/components/settings/ItDashboardTokens.tsx:150
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:144
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:151
 msgid "Show token"
 msgstr "টোকেন দেখান"
 
@@ -19498,7 +19518,7 @@ msgstr "স্ট্যাটাস"
 msgid "Status code"
 msgstr "স্ট্যাটাস কোড"
 
-#: packages/admin/src/components/Dashboard.tsx:1236
+#: packages/admin/src/components/Dashboard.tsx:1383
 msgid "Status: {status}"
 msgstr "স্ট্যাটাস: {status}"
 
@@ -19741,7 +19761,7 @@ msgstr ""
 msgid "Tasks assigned to you, mentions, reviews waiting for you, and your drafts."
 msgstr ""
 
-#: packages/admin/src/components/dashboard/TasksCard.tsx:44
+#: packages/admin/src/components/dashboard/TasksCard.tsx:51
 msgid "Tasks couldn't be loaded."
 msgstr ""
 
@@ -21027,7 +21047,7 @@ msgstr "এই সাইন-ইন লিঙ্কের মেয়াদ শ�
 msgid "This sign-in link is invalid or has already been used. Request a new one from the login page."
 msgstr "এই সাইন-ইন লিঙ্কটি অবৈধ অথবা ইতিমধ্যে ব্যবহার করা হয়েছে। লগইন পেজ থেকে নতুন একটি লিঙ্কের অনুরোধ করুন।"
 
-#: packages/admin/src/components/Dashboard.tsx:173
+#: packages/admin/src/components/Dashboard.tsx:187
 msgid "This site"
 msgstr ""
 
@@ -21060,7 +21080,7 @@ msgstr "এই সাইট কোনো ইমপোর্ট গ্রহণ �
 msgid "This site has no content yet, so it can receive an import. Choose a .emdash package file. It is checked in your browser and uploaded in parts; nothing on this site changes until you review and confirm the import."
 msgstr "এই সাইটে এখনো কোনো কনটেন্ট নেই, তাই এটি ইমপোর্ট গ্রহণ করতে পারবে। একটি .emdash প্যাকেজ ফাইল বেছে নিন। এটি আপনার ব্রাউজারে যাচাই করা হয় এবং কয়েকটি অংশে আপলোড করা হয়; আপনি ইমপোর্ট পর্যালোচনা করে নিশ্চিত না করা পর্যন্ত এই সাইটে কিছুই পরিবর্তন হবে না।"
 
-#: packages/admin/src/components/Dashboard.tsx:691
+#: packages/admin/src/components/Dashboard.tsx:826
 msgid "This site has no content yet, so you can import a .emdash package exported from another EmDash site."
 msgstr "এই সাইটে এখনো কোনো কনটেন্ট নেই, তাই আপনি অন্য একটি EmDash সাইট থেকে এক্সপোর্ট করা .emdash প্যাকেজ ইমপোর্ট করতে পারেন।"
 
@@ -21080,7 +21100,7 @@ msgstr "এই সাইটে আগের একটি ইমপোর্ট�
 msgid "This site was set up with starter content. It has no entries of its own, and the import deletes it before adding the package’s content."
 msgstr "এই সাইটটি স্টার্টার কনটেন্ট দিয়ে সেট আপ করা হয়েছিল। এর নিজস্ব কোনো এন্ট্রি নেই, এবং ইমপোর্ট প্যাকেজের কনটেন্ট যোগ করার আগে সেগুলো মুছে ফেলবে।"
 
-#: packages/admin/src/components/dashboard/CompanyInsights.tsx:186
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:188
 msgid "This site's numbers couldn't be read."
 msgstr ""
 
@@ -21266,12 +21286,12 @@ msgstr "টোকেন {0} · মেয়াদ শেষ {expires}"
 #. placeholder {0}: created.info.name
 #. placeholder {0}: newToken.info.name
 #: packages/admin/src/components/settings/ApiTokenSettings.tsx:342
-#: packages/admin/src/components/settings/ItDashboardTokens.tsx:125
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:126
 msgid "Token created: {0}"
 msgstr "টোকেন তৈরি হয়েছে: {0}"
 
 #: packages/admin/src/components/settings/ApiTokenSettings.tsx:616
-#: packages/admin/src/components/settings/ItDashboardTokens.tsx:199
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:200
 msgid "Token Name"
 msgstr "টোকেনের নাম"
 
@@ -21287,7 +21307,7 @@ msgstr ""
 msgid "Token verification failed"
 msgstr ""
 
-#: packages/admin/src/components/settings/ItDashboardTokens.tsx:97
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:98
 msgid "Tokens for mgneb desktop to manage sites, people, teams, plugins and settings, and read the audit history. Only Deployment Admins can create them, and they expire within 90 days."
 msgstr ""
 
@@ -21582,13 +21602,13 @@ msgstr "মার্কেটপ্লেসে সংযোগ করা যা
 
 #: packages/admin/src/components/ContentSettingsPanel.tsx:1520
 #: packages/admin/src/components/ContentSettingsPanel.tsx:1537
-#: packages/admin/src/components/dashboard/TasksCard.tsx:73
+#: packages/admin/src/components/dashboard/TasksCard.tsx:80
 #: packages/admin/src/components/tasks/TaskRow.tsx:127
 msgid "Unassigned"
 msgstr "নির্ধারিত নয়"
 
-#: packages/admin/src/components/dashboard/CompanyInsights.tsx:92
-#: packages/admin/src/components/dashboard/CompanyInsights.tsx:131
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:94
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:133
 msgid "Unavailable"
 msgstr ""
 
@@ -21690,7 +21710,7 @@ msgid "Unnamed passkey"
 msgstr "নামহীন পাসকি"
 
 #: packages/admin/src/components/dashboard/ContentInsights.tsx:116
-#: packages/admin/src/components/dashboard/TasksCard.tsx:73
+#: packages/admin/src/components/dashboard/TasksCard.tsx:80
 #: packages/admin/src/components/tasks/AssigneeField.tsx:45
 #: packages/admin/src/components/tasks/TaskRow.tsx:73
 msgid "Unnamed person"
@@ -21795,8 +21815,8 @@ msgid "Until {0}"
 msgstr "{0} পর্যন্ত"
 
 #: packages/admin/src/components/BlockListField.tsx:401
-#: packages/admin/src/components/Dashboard.tsx:1124
-#: packages/admin/src/components/Dashboard.tsx:1178
+#: packages/admin/src/components/Dashboard.tsx:1268
+#: packages/admin/src/components/Dashboard.tsx:1325
 #: packages/admin/src/components/dashboard/OpsWidgets.tsx:205
 #: packages/admin/src/components/MediaUsedIn.tsx:320
 msgid "Untitled"
@@ -21991,7 +22011,7 @@ msgstr ""
 msgid "Upload images, videos, and documents to keep reusable assets in one place."
 msgstr "পুনরায় ব্যবহারযোগ্য অ্যাসেটগুলো এক জায়গায় রাখতে ছবি, ভিডিও এবং ডকুমেন্ট আপলোড করুন।"
 
-#: packages/admin/src/components/Dashboard.tsx:846
+#: packages/admin/src/components/Dashboard.tsx:981
 msgid "Upload Media"
 msgstr "মিডিয়া আপলোড করুন"
 

@@ -422,7 +422,7 @@ msgid "{0, plural, one {# not published} other {# not published}}"
 msgstr ""
 
 #. placeholder {0}: data.open
-#: packages/admin/src/components/dashboard/TasksCard.tsx:56
+#: packages/admin/src/components/dashboard/TasksCard.tsx:63
 msgid "{0, plural, one {# open task} other {# open tasks}}"
 msgstr ""
 
@@ -432,7 +432,7 @@ msgid "{0, plural, one {# other person here} other {# other people here}}"
 msgstr "{0, plural, one {ほかに#人が参加しています} other {ほかに#人が参加しています}}"
 
 #. placeholder {0}: data.overdue
-#: packages/admin/src/components/dashboard/TasksCard.tsx:60
+#: packages/admin/src/components/dashboard/TasksCard.tsx:67
 msgid "{0, plural, one {# overdue} other {# overdue}}"
 msgstr ""
 
@@ -622,7 +622,7 @@ msgid "{0, plural, one {field} other {fields}}"
 msgstr "{0, plural, one {フィールド} other {フィールド}}"
 
 #. placeholder {0}: stats.mediaCount
-#: packages/admin/src/components/Dashboard.tsx:891
+#: packages/admin/src/components/Dashboard.tsx:1026
 msgid "{0, plural, one {Media file} other {Media files}}"
 msgstr "{0, plural, one {メディアファイル} other {メディアファイル}}"
 
@@ -632,7 +632,7 @@ msgid "{0, plural, one {new submission since your last visit} other {new submiss
 msgstr ""
 
 #. placeholder {0}: policyRejected - policyRejections.length
-#: packages/admin/src/components/Dashboard.tsx:628
+#: packages/admin/src/components/Dashboard.tsx:763
 msgid "{0, plural, one {One more entry is not shown.} other {# more entries are not shown.}}"
 msgstr "{0, plural, one {ほかに1件のコンテンツが表示されていません。} other {ほかに#件のコンテンツが表示されていません。}}"
 
@@ -662,7 +662,7 @@ msgid "{0, plural, one {The draft changed after an approval, so that approval no
 msgstr ""
 
 #. placeholder {0}: stats.userCount
-#: packages/admin/src/components/Dashboard.tsx:899
+#: packages/admin/src/components/Dashboard.tsx:1034
 msgid "{0, plural, one {User} other {Users}}"
 msgstr "{0, plural, one {ユーザー} other {ユーザー}}"
 
@@ -855,7 +855,7 @@ msgid "{0} of media, {1} of records"
 msgstr "メディア：{0}、レコード：{1}"
 
 #. placeholder {0}: i18n.number(row.overdue)
-#: packages/admin/src/components/dashboard/TasksCard.tsx:78
+#: packages/admin/src/components/dashboard/TasksCard.tsx:85
 msgid "{0} overdue"
 msgstr ""
 
@@ -1095,7 +1095,7 @@ msgstr "{hidden, plural, one {ほか#件} other {ほか#件}}"
 msgid "{hidden, plural, one {and # more change} other {and # more changes}}"
 msgstr ""
 
-#: packages/admin/src/components/Dashboard.tsx:1044
+#: packages/admin/src/components/Dashboard.tsx:1185
 msgid "{hiddenCount, plural, one {Show # more collection} other {Show # more collections}}"
 msgstr ""
 
@@ -1107,7 +1107,7 @@ msgstr ""
 msgid "{hiddenCount, plural, one {Show # more} other {Show # more}}"
 msgstr "{hiddenCount, plural, one {さらに#件を表示} other {さらに#件を表示}}"
 
-#: packages/admin/src/components/Dashboard.tsx:615
+#: packages/admin/src/components/Dashboard.tsx:750
 msgid "{hiddenRejectionCount, plural, one {Show # more entry} other {Show # more entries}}"
 msgstr ""
 
@@ -1392,11 +1392,11 @@ msgstr "{others, plural, one {ほか#人} other {ほか#人}}"
 msgid "{overdue} overdue"
 msgstr ""
 
-#: packages/admin/src/components/Dashboard.tsx:549
+#: packages/admin/src/components/Dashboard.tsx:684
 msgid "{overdueCount, plural, one {One scheduled item is overdue and the scheduler heartbeat is stale. Run `npx emdash doctor` and verify the deployed Cron Trigger.} other {# scheduled items are overdue and the scheduler heartbeat is stale. Run `npx emdash doctor` and verify the deployed Cron Trigger.}}"
 msgstr "{overdueCount, plural, one {1件のコンテンツが公開予定時刻を過ぎており、公開スケジュール処理の最終実行から時間がたっています。`npx emdash doctor`を実行し、デプロイ済みのCron Triggerを確認してください。} other {#件のコンテンツが公開予定時刻を過ぎており、公開スケジュール処理の最終実行から時間がたっています。`npx emdash doctor`を実行し、デプロイ済みのCron Triggerを確認してください。}}"
 
-#: packages/admin/src/components/Dashboard.tsx:544
+#: packages/admin/src/components/Dashboard.tsx:679
 msgid "{overdueCount, plural, one {One scheduled item is overdue, but no scheduler run has completed. Run `npx emdash doctor` and verify the deployed Cron Trigger.} other {# scheduled items are overdue, but no scheduler run has completed. Run `npx emdash doctor` and verify the deployed Cron Trigger.}}"
 msgstr "{overdueCount, plural, one {1件のコンテンツが公開予定時刻を過ぎていますが、公開スケジュール処理はまだ一度も完了していません。`npx emdash doctor`を実行し、デプロイ済みのCron Triggerを確認してください。} other {#件のコンテンツが公開予定時刻を過ぎていますが、公開スケジュール処理はまだ一度も完了していません。`npx emdash doctor`を実行し、デプロイ済みのCron Triggerを確認してください。}}"
 
@@ -1434,7 +1434,7 @@ msgstr "{pluginName}の設定"
 msgid "{plural} go live now; draft edits stay unpublished."
 msgstr "{plural}はすぐに公開版へ反映されます。下書きの変更は公開されません。"
 
-#: packages/admin/src/components/Dashboard.tsx:563
+#: packages/admin/src/components/Dashboard.tsx:698
 msgid "{policyRejected, plural, one {Open the affected entry, fix the reason shown, and schedule it again. A successful schedule or publish clears this notice.} other {Open the affected entries, fix the reasons shown, and schedule them again. A successful schedule or publish clears each notice.}}"
 msgstr "{policyRejected, plural, one {対象のコンテンツを開き、表示された原因を解消してから、もう一度公開を予約してください。予約または公開に成功すると、この通知は消えます。} other {対象のコンテンツをそれぞれ開き、表示された原因を解消してから、もう一度公開を予約してください。予約または公開に成功すると、それぞれの通知が消えます。}}"
 
@@ -1604,11 +1604,11 @@ msgstr ""
 msgid "{total, plural, one {# item} other {# items}}"
 msgstr "{total, plural, one {#件} other {#件}}"
 
-#: packages/admin/src/components/Dashboard.tsx:875
+#: packages/admin/src/components/Dashboard.tsx:1010
 msgid "{totalDrafts, plural, one {Draft} other {Drafts}}"
 msgstr "{totalDrafts, plural, one {下書き} other {下書き}}"
 
-#: packages/admin/src/components/Dashboard.tsx:881
+#: packages/admin/src/components/Dashboard.tsx:1016
 msgid "{totalScheduled, plural, one {Scheduled} other {Scheduled}}"
 msgstr "{totalScheduled, plural, one {公開予定} other {公開予定}}"
 
@@ -1628,7 +1628,7 @@ msgstr ""
 msgid "{unregisteredFiles, plural, one {At least # unregistered file} other {At least # unregistered files}}"
 msgstr ""
 
-#: packages/admin/src/components/settings/ItDashboardTokens.tsx:81
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:82
 msgid "{value} days"
 msgstr ""
 
@@ -2865,7 +2865,7 @@ msgstr ""
 msgid "All comments require approval"
 msgstr "すべてのコメントを承認待ちにする"
 
-#: packages/admin/src/components/Dashboard.tsx:174
+#: packages/admin/src/components/Dashboard.tsx:188
 #: packages/admin/src/components/dashboard/AllCompanies.tsx:234
 msgid "All companies"
 msgstr ""
@@ -3076,7 +3076,7 @@ msgstr ""
 #: packages/admin/src/components/settings/GeneralSettings.tsx:227
 #: packages/admin/src/components/settings/GeneralSettings.tsx:333
 #: packages/admin/src/components/settings/GeneralSettings.tsx:334
-#: packages/admin/src/components/settings/ItDashboardTokens.tsx:193
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:194
 #: packages/admin/src/components/settings/RestoreBackupSection.tsx:193
 #: packages/admin/src/components/settings/ReviewSettings.tsx:77
 #: packages/admin/src/components/settings/ReviewSettings.tsx:106
@@ -3428,7 +3428,7 @@ msgstr ""
 msgid "Assign WordPress authors to EmDash users. Posts will be attributed to the selected user."
 msgstr "WordPressの投稿者をEmDashユーザーに割り当てます。選択したユーザーが投稿者として設定されます。"
 
-#: packages/admin/src/components/dashboard/TasksCard.tsx:49
+#: packages/admin/src/components/dashboard/TasksCard.tsx:56
 msgid "Assign work with New task in the header, or Add task on an entry."
 msgstr ""
 
@@ -4042,7 +4042,7 @@ msgstr "EmDashに接続できません"
 #: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:420
 #: packages/admin/src/components/settings/ApiTokenSettings.tsx:321
 #: packages/admin/src/components/settings/ChangeDomainDialog.tsx:216
-#: packages/admin/src/components/settings/ItDashboardTokens.tsx:101
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:102
 #: packages/admin/src/components/settings/SecuritySettings.tsx:178
 #: packages/admin/src/components/tasks/TaskDialog.tsx:135
 #: packages/admin/src/components/TaxonomyManager.tsx:524
@@ -4769,7 +4769,7 @@ msgstr "クリックしてコピー"
 #: packages/admin/src/components/ContentPickerModal.tsx:229
 #: packages/admin/src/components/ContentPickerModal.tsx:235
 #: packages/admin/src/components/ContentPickerModal.tsx:239
-#: packages/admin/src/components/dashboard/CompanyInsights.tsx:190
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:192
 #: packages/admin/src/components/DetailsPanel.tsx:52
 #: packages/admin/src/components/editor/ImageDetailPanel.tsx:628
 #: packages/admin/src/components/editor/ImageDetailPanel.tsx:630
@@ -4959,7 +4959,8 @@ msgstr "列"
 msgid "Columns distributed evenly"
 msgstr "列幅を均等にしました"
 
-#: packages/admin/src/components/Dashboard.tsx:1100
+#: packages/admin/src/components/Dashboard.tsx:1241
+#: packages/admin/src/components/Dashboard.tsx:1244
 msgid "Coming up"
 msgstr ""
 
@@ -5103,12 +5104,13 @@ msgstr ""
 msgid "Companies that may use them"
 msgstr ""
 
-#: packages/admin/src/components/dashboard/CompanyInsights.tsx:69
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:71
 msgid "Company and site"
 msgstr ""
 
-#: packages/admin/src/components/dashboard/CompanyInsights.tsx:59
-#: packages/admin/src/components/dashboard/CompanyInsights.tsx:101
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:60
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:64
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:103
 msgid "Compare companies"
 msgstr ""
 
@@ -5141,7 +5143,7 @@ msgid "Configure the email provider, view pipeline status, and send test emails"
 msgstr "メール送信サービスの設定、送信処理の状態確認、テストメールの送信"
 
 #: packages/admin/src/components/settings/ApiTokenSettings.tsx:528
-#: packages/admin/src/components/settings/ItDashboardTokens.tsx:296
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:297
 msgid "Confirm"
 msgstr "確認"
 
@@ -5230,7 +5232,8 @@ msgstr "コンテンツ"
 #: packages/admin/src/components/AdminCommandPalette.tsx:411
 #: packages/admin/src/components/comments/CommentDetail.tsx:106
 #: packages/admin/src/components/comments/CommentInbox.tsx:359
-#: packages/admin/src/components/Dashboard.tsx:1001
+#: packages/admin/src/components/Dashboard.tsx:1139
+#: packages/admin/src/components/Dashboard.tsx:1142
 #: packages/admin/src/components/SectionEditor.tsx:197
 #: packages/admin/src/components/Sidebar.tsx:470
 #: packages/admin/src/components/Widgets.tsx:986
@@ -5416,7 +5419,7 @@ msgid "Copied"
 msgstr "コピーしました"
 
 #: packages/admin/src/components/settings/ApiTokenSettings.tsx:395
-#: packages/admin/src/components/settings/ItDashboardTokens.tsx:171
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:172
 #: packages/admin/src/components/users/InviteUserModal.tsx:169
 msgid "Copied to clipboard"
 msgstr "クリップボードにコピーしました"
@@ -5467,14 +5470,14 @@ msgstr "識別名をコピー"
 msgid "Copy this token now — it won't be shown again."
 msgstr "このトークンは再表示できません。今すぐコピーしてください。"
 
-#: packages/admin/src/components/settings/ItDashboardTokens.tsx:128
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:129
 msgid "Copy this token now. It won't be shown again. Paste it into mgneb desktop. It is stored in your Keychain, never on disk."
 msgstr ""
 
 #: packages/admin/src/components/settings/ApiTokenSettings.tsx:379
 #: packages/admin/src/components/settings/ApiTokenSettings.tsx:386
-#: packages/admin/src/components/settings/ItDashboardTokens.tsx:156
-#: packages/admin/src/components/settings/ItDashboardTokens.tsx:163
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:157
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:164
 msgid "Copy token"
 msgstr "トークンをコピー"
 
@@ -5524,7 +5527,7 @@ msgstr "セクションを挿入できませんでした"
 msgid "Could not load {pluralLower}."
 msgstr "{pluralLower}を読み込めませんでした。"
 
-#: packages/admin/src/components/Dashboard.tsx:724
+#: packages/admin/src/components/Dashboard.tsx:859
 msgid "Could not load dashboard data"
 msgstr "ダッシュボードデータを読み込めませんでした"
 
@@ -5552,7 +5555,7 @@ msgstr ""
 msgid "Could not load the calendar"
 msgstr "カレンダーを読み込めませんでした"
 
-#: packages/admin/src/components/Dashboard.tsx:1106
+#: packages/admin/src/components/Dashboard.tsx:1250
 msgid "Could not load the publishing calendar"
 msgstr ""
 
@@ -5944,7 +5947,7 @@ msgstr ""
 
 #: packages/admin/src/components/settings/ApiTokenSettings.tsx:325
 #: packages/admin/src/components/settings/ApiTokenSettings.tsx:686
-#: packages/admin/src/components/settings/ItDashboardTokens.tsx:224
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:225
 msgid "Create Token"
 msgstr "トークンを作成"
 
@@ -5998,7 +6001,7 @@ msgstr "コンテンツを作成・更新・削除する"
 #: packages/admin/src/components/ContentTypeEditor.tsx:667
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:33
 #: packages/admin/src/components/settings/ApiTokenSettings.tsx:456
-#: packages/admin/src/components/settings/ItDashboardTokens.tsx:243
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:244
 #: packages/admin/src/components/users/UserDetail.tsx:223
 msgid "Created"
 msgstr "作成日時"
@@ -6048,7 +6051,7 @@ msgstr "切り抜いたコピーを作成中…"
 #: packages/admin/src/components/RelationFormPanel.tsx:148
 #: packages/admin/src/components/Sections.tsx:306
 #: packages/admin/src/components/settings/ApiTokenSettings.tsx:686
-#: packages/admin/src/components/settings/ItDashboardTokens.tsx:224
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:225
 #: packages/admin/src/components/TaxonomyManager.tsx:1023
 #: packages/admin/src/components/Widgets.tsx:530
 msgid "Creating..."
@@ -6924,12 +6927,12 @@ msgid "Disconnecting..."
 msgstr ""
 
 #: packages/admin/src/components/CoreUpdateBanner.tsx:76
-#: packages/admin/src/components/Dashboard.tsx:607
+#: packages/admin/src/components/Dashboard.tsx:742
 #: packages/admin/src/components/editor/ImageUploadExtension.ts:117
 #: packages/admin/src/components/editorial/MarginComments.tsx:543
 #: packages/admin/src/components/EditorPreviewPane.tsx:495
 #: packages/admin/src/components/settings/ApiTokenSettings.tsx:354
-#: packages/admin/src/components/settings/ItDashboardTokens.tsx:132
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:133
 msgid "Dismiss"
 msgstr "閉じる"
 
@@ -6938,7 +6941,7 @@ msgstr "閉じる"
 msgid "Dismiss completed {0}"
 msgstr "完了した{0}を閉じる"
 
-#: packages/admin/src/components/Dashboard.tsx:708
+#: packages/admin/src/components/Dashboard.tsx:843
 msgid "Dismiss import suggestion"
 msgstr "インポートの案内を閉じる"
 
@@ -7162,7 +7165,7 @@ msgid "draft, published, or archived"
 msgstr "下書き、公開済み、またはアーカイブ済み"
 
 #: packages/admin/src/components/ContentTypeEditor.tsx:93
-#: packages/admin/src/components/Dashboard.tsx:1033
+#: packages/admin/src/components/Dashboard.tsx:1174
 #: packages/admin/src/components/tasks/ForMePage.tsx:451
 msgid "Drafts"
 msgstr "下書き"
@@ -7489,7 +7492,7 @@ msgstr "画像を編集"
 msgid "Edit image {0}"
 msgstr "画像{0}を編集"
 
-#: packages/admin/src/components/Dashboard.tsx:766
+#: packages/admin/src/components/Dashboard.tsx:901
 msgid "Edit landing page"
 msgstr ""
 
@@ -8322,8 +8325,8 @@ msgstr "有効期限：{expires}"
 
 #: packages/admin/src/components/settings/ApiTokenSettings.tsx:463
 #: packages/admin/src/components/settings/ApiTokenSettings.tsx:672
-#: packages/admin/src/components/settings/ItDashboardTokens.tsx:211
-#: packages/admin/src/components/settings/ItDashboardTokens.tsx:248
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:212
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:249
 msgid "Expiry"
 msgstr "有効期限"
 
@@ -8815,7 +8818,7 @@ msgstr "下書きの破棄に失敗しました"
 msgid "Failed to disconnect the application"
 msgstr ""
 
-#: packages/admin/src/components/Dashboard.tsx:637
+#: packages/admin/src/components/Dashboard.tsx:772
 #: packages/admin/src/lib/api/dashboard.ts:76
 msgid "Failed to dismiss scheduled publication rejection"
 msgstr "予約公開のブロック通知を閉じられませんでした"
@@ -10341,7 +10344,7 @@ msgstr ""
 msgid "For example, Royalty-free, Getty Images"
 msgstr ""
 
-#: packages/admin/src/components/dashboard/TasksCard.tsx:33
+#: packages/admin/src/components/dashboard/TasksCard.tsx:37
 #: packages/admin/src/components/Sidebar.tsx:490
 #: packages/admin/src/components/tasks/ForMePage.tsx:398
 #: packages/admin/src/components/tasks/ForMePage.tsx:488
@@ -10777,8 +10780,8 @@ msgstr ""
 
 #: packages/admin/src/components/settings/ApiTokenSettings.tsx:366
 #: packages/admin/src/components/settings/ApiTokenSettings.tsx:373
-#: packages/admin/src/components/settings/ItDashboardTokens.tsx:143
-#: packages/admin/src/components/settings/ItDashboardTokens.tsx:150
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:144
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:151
 msgid "Hide token"
 msgstr "トークンを非表示"
 
@@ -10952,11 +10955,11 @@ msgstr "画像監査によりアイコンがぼかされています"
 msgid "ID"
 msgstr "ID"
 
-#: packages/admin/src/components/dashboard/CompanyInsights.tsx:52
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:53
 msgid "Idle"
 msgstr ""
 
-#: packages/admin/src/components/dashboard/CompanyInsights.tsx:41
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:42
 msgid "Idle drafts"
 msgstr ""
 
@@ -11084,7 +11087,7 @@ msgstr "画像"
 msgid "Images in the media library of {0}."
 msgstr ""
 
-#: packages/admin/src/components/dashboard/CompanyInsights.tsx:47
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:48
 #: packages/admin/src/components/dashboard/ContentInsights.tsx:249
 msgid "Images without alt text"
 msgstr ""
@@ -11110,7 +11113,7 @@ msgstr "インポート"
 msgid "Import {0}"
 msgstr "{0}をインポート"
 
-#: packages/admin/src/components/Dashboard.tsx:700
+#: packages/admin/src/components/Dashboard.tsx:835
 msgid "Import a site package"
 msgstr "サイトパッケージをインポート"
 
@@ -11265,8 +11268,8 @@ msgstr ""
 msgid "In a brand kit"
 msgstr ""
 
-#: packages/admin/src/components/dashboard/CompanyInsights.tsx:42
-#: packages/admin/src/components/dashboard/CompanyInsights.tsx:51
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:43
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:52
 #: packages/admin/src/components/dashboard/ContentInsights.tsx:223
 #: packages/admin/src/components/review/EntryReviewBar.tsx:94
 msgid "In review"
@@ -11608,11 +11611,11 @@ msgid "It can't be deleted while a site uses it."
 msgstr ""
 
 #: packages/admin/src/components/settings/ApiTokenSettings.tsx:627
-#: packages/admin/src/components/settings/ItDashboardTokens.tsx:113
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:114
 msgid "IT dashboard (mgneb desktop)"
 msgstr ""
 
-#: packages/admin/src/components/settings/ItDashboardTokens.tsx:96
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:97
 msgid "IT dashboard tokens"
 msgstr ""
 
@@ -11853,7 +11856,7 @@ msgstr "ラベル（複数形）"
 msgid "Label (Singular)"
 msgstr "ラベル（単数形）"
 
-#: packages/admin/src/components/Dashboard.tsx:751
+#: packages/admin/src/components/Dashboard.tsx:886
 #: packages/admin/src/components/settings/LandingPageSetting.tsx:51
 #: packages/admin/src/components/Sidebar.tsx:526
 msgid "Landing page"
@@ -11945,7 +11948,7 @@ msgid "Last updated (default)"
 msgstr "最終更新日（標準）"
 
 #: packages/admin/src/components/settings/ApiTokenSettings.tsx:471
-#: packages/admin/src/components/settings/ItDashboardTokens.tsx:253
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:254
 #: packages/admin/src/components/settings/PasskeyItem.tsx:134
 msgid "Last used"
 msgstr "最終使用日時"
@@ -12553,6 +12556,10 @@ msgstr ""
 msgid "Lua"
 msgstr "Lua"
 
+#: packages/admin/src/components/Dashboard.tsx:514
+msgid "Main"
+msgstr ""
+
 #: packages/admin/src/components/MediaDetailPanel.tsx:587
 #: packages/admin/src/components/MediaPickerModal.tsx:1335
 msgid "Main library"
@@ -12990,7 +12997,7 @@ msgid "Meta titles, descriptions, and social images"
 msgstr "メタタイトル、ディスクリプション、ソーシャル画像"
 
 #: packages/admin/src/components/settings/ApiTokenSettings.tsx:582
-#: packages/admin/src/components/settings/ItDashboardTokens.tsx:108
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:109
 msgid "mgneb desktop"
 msgstr ""
 
@@ -13071,8 +13078,18 @@ msgstr "月別"
 msgid "Monthly/yearly archives"
 msgstr "月別・年別のアーカイブを表示"
 
-#: packages/admin/src/components/Dashboard.tsx:809
+#: packages/admin/src/components/Dashboard.tsx:944
 msgid "More"
+msgstr ""
+
+#. placeholder {0}: cardCount(index)
+#: packages/admin/src/components/Dashboard.tsx:516
+msgid "More ({0})"
+msgstr ""
+
+#. placeholder {0}: cardCount(index)
+#: packages/admin/src/components/Dashboard.tsx:517
+msgid "More {index} ({0})"
 msgstr ""
 
 #. placeholder {0}: byline.displayName
@@ -13323,7 +13340,7 @@ msgstr "{label}を{1}件中{0}番目に移動しています。"
 msgid "Moving {label} was cancelled."
 msgstr "{label}の移動をキャンセルしました。"
 
-#: packages/admin/src/components/Dashboard.tsx:690
+#: packages/admin/src/components/Dashboard.tsx:825
 msgid "Moving from another EmDash site?"
 msgstr "ほかのEmDashサイトから移行しますか？"
 
@@ -13504,7 +13521,7 @@ msgstr "コンテンツタイプを作成"
 msgid "New domain"
 msgstr "新しいドメイン"
 
-#: packages/admin/src/components/Dashboard.tsx:817
+#: packages/admin/src/components/Dashboard.tsx:952
 msgid "New entry"
 msgstr ""
 
@@ -13601,7 +13618,7 @@ msgstr "新しい順"
 msgid "News"
 msgstr "ニュース"
 
-#: packages/admin/src/components/dashboard/CompanyInsights.tsx:157
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:159
 #: packages/admin/src/components/FieldEditor.tsx:1848
 #: packages/admin/src/components/tasks/ForMePage.tsx:120
 #: packages/admin/src/components/ThemeMarketplaceDetail.tsx:315
@@ -13756,7 +13773,7 @@ msgstr "変更なし"
 msgid "No changes match these filters."
 msgstr ""
 
-#: packages/admin/src/components/Dashboard.tsx:1006
+#: packages/admin/src/components/Dashboard.tsx:1147
 msgid "No collections configured"
 msgstr "コンテンツタイプが設定されていません"
 
@@ -13861,7 +13878,7 @@ msgstr "メール送信サービスが設定されていません。このリン
 msgid "No EmDash users found"
 msgstr "EmDashユーザーが見つかりません"
 
-#: packages/admin/src/components/Dashboard.tsx:1025
+#: packages/admin/src/components/Dashboard.tsx:1166
 msgid "No entries"
 msgstr ""
 
@@ -13954,7 +13971,7 @@ msgstr ""
 msgid "No invite token provided"
 msgstr "招待トークンが指定されていません"
 
-#: packages/admin/src/components/settings/ItDashboardTokens.tsx:231
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:232
 msgid "No IT dashboard tokens yet."
 msgstr ""
 
@@ -14092,7 +14109,7 @@ msgstr "未解決のコメントはありません"
 msgid "No open releases. Create one, then add entries from the release or from each entry's editor."
 msgstr ""
 
-#: packages/admin/src/components/dashboard/TasksCard.tsx:47
+#: packages/admin/src/components/dashboard/TasksCard.tsx:54
 msgid "No open tasks"
 msgstr ""
 
@@ -14165,7 +14182,7 @@ msgstr "「{debouncedQuery}」に一致するプラグインはありません�
 msgid "No public URL available"
 msgstr "利用可能な公開URLがありません"
 
-#: packages/admin/src/components/Dashboard.tsx:1169
+#: packages/admin/src/components/Dashboard.tsx:1316
 msgid "No recent activity"
 msgstr "最近の更新はありません"
 
@@ -14226,7 +14243,7 @@ msgstr "一致するセクションはありません"
 msgid "No sections yet"
 msgstr "セクションはまだありません"
 
-#: packages/admin/src/components/dashboard/CompanyInsights.tsx:46
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:47
 msgid "No SEO description"
 msgstr ""
 
@@ -14442,7 +14459,7 @@ msgstr "未設定"
 msgid "Not set. Crops keep the center in view."
 msgstr ""
 
-#: packages/admin/src/components/dashboard/CompanyInsights.tsx:44
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:45
 msgid "Not updated 6+ months"
 msgstr ""
 
@@ -14471,7 +14488,7 @@ msgstr ""
 msgid "Nothing has come in since {since}."
 msgstr ""
 
-#: packages/admin/src/components/Dashboard.tsx:1110
+#: packages/admin/src/components/Dashboard.tsx:1254
 msgid "Nothing is due to publish in the next two months"
 msgstr ""
 
@@ -14767,7 +14784,7 @@ msgstr ""
 msgid "Open setup"
 msgstr "設定を開始"
 
-#: packages/admin/src/components/dashboard/CompanyInsights.tsx:194
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:196
 msgid "Open site"
 msgstr ""
 
@@ -14775,7 +14792,8 @@ msgstr ""
 msgid "Open site health"
 msgstr ""
 
-#: packages/admin/src/components/dashboard/TasksCard.tsx:28
+#: packages/admin/src/components/dashboard/TasksCard.tsx:32
+#: packages/admin/src/components/dashboard/TasksCard.tsx:43
 msgid "Open tasks"
 msgstr ""
 
@@ -14993,7 +15011,8 @@ msgstr ""
 msgid "Overrides the page title in search engine results"
 msgstr "検索エンジンの結果でページタイトルを上書き"
 
-#: packages/admin/src/components/Dashboard.tsx:908
+#: packages/admin/src/components/Dashboard.tsx:1043
+#: packages/admin/src/components/Dashboard.tsx:1046
 msgid "Overview"
 msgstr ""
 
@@ -15016,7 +15035,7 @@ msgstr "パッケージのダイジェスト"
 msgid "Package downloaded"
 msgstr "パッケージをダウンロードしました"
 
-#: packages/admin/src/components/dashboard/CompanyInsights.tsx:142
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:144
 msgid "Page {current} of {pageCount}"
 msgstr ""
 
@@ -15043,7 +15062,7 @@ msgstr "ページ番号"
 msgid "Page size"
 msgstr "1ページあたりの表示件数"
 
-#: packages/admin/src/components/dashboard/CompanyInsights.tsx:139
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:141
 #: packages/admin/src/components/PagedDataTable.tsx:465
 #: packages/admin/src/components/PluginManager.tsx:502
 #: packages/admin/src/components/tasks/ForMePage.tsx:107
@@ -15706,7 +15725,7 @@ msgstr ""
 msgid "Preview unavailable for this format"
 msgstr "この形式ではプレビューを表示できません"
 
-#: packages/admin/src/components/dashboard/CompanyInsights.tsx:149
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:151
 #: packages/admin/src/components/tasks/ForMePage.tsx:112
 #: packages/admin/src/components/ThemeMarketplaceDetail.tsx:308
 msgid "Previous"
@@ -15859,8 +15878,8 @@ msgstr "コンテンツの公開、非公開化、公開予約、予約取り消
 #: packages/admin/src/components/ContentList.tsx:1087
 #: packages/admin/src/components/ContentStatusBadge.tsx:59
 #: packages/admin/src/components/ContentTypeEditor.tsx:666
-#: packages/admin/src/components/Dashboard.tsx:1031
-#: packages/admin/src/components/dashboard/CompanyInsights.tsx:53
+#: packages/admin/src/components/Dashboard.tsx:1172
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:54
 #: packages/admin/src/components/dashboard/ContentInsights.tsx:168
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:36
 #: packages/admin/src/components/releases/release-display.tsx:13
@@ -15904,7 +15923,7 @@ msgstr "公開者：<0/>"
 msgid "Published per week"
 msgstr ""
 
-#: packages/admin/src/components/dashboard/CompanyInsights.tsx:43
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:44
 msgid "Published, 12 weeks"
 msgstr ""
 
@@ -16125,7 +16144,8 @@ msgstr "検索とキャッシュを再構築中"
 msgid "Receipt digest"
 msgstr "移行結果のダイジェスト"
 
-#: packages/admin/src/components/Dashboard.tsx:1164
+#: packages/admin/src/components/Dashboard.tsx:1308
+#: packages/admin/src/components/Dashboard.tsx:1311
 msgid "Recent Activity"
 msgstr "最近の更新"
 
@@ -16232,7 +16252,7 @@ msgstr "続行する前にステータスを更新してください。"
 msgid "Refresh the page or open Site health."
 msgstr ""
 
-#: packages/admin/src/components/Dashboard.tsx:725
+#: packages/admin/src/components/Dashboard.tsx:860
 msgid "Refresh the page or try again."
 msgstr "ページを再読み込みするか、もう一度お試しください。"
 
@@ -17285,29 +17305,29 @@ msgstr "変更履歴"
 #: packages/admin/src/components/settings/ApiTokenSettings.tsx:277
 #: packages/admin/src/components/settings/ApiTokenSettings.tsx:280
 #: packages/admin/src/components/settings/ApiTokenSettings.tsx:492
-#: packages/admin/src/components/settings/ItDashboardTokens.tsx:270
-#: packages/admin/src/components/settings/ItDashboardTokens.tsx:295
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:271
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:296
 msgid "Revoke token"
 msgstr "トークンを取り消す"
 
 #. placeholder {0}: token.name
 #: packages/admin/src/components/settings/ApiTokenSettings.tsx:490
-#: packages/admin/src/components/settings/ItDashboardTokens.tsx:268
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:269
 msgid "Revoke token {0}"
 msgstr "トークン「{0}」を取り消す"
 
 #. placeholder {0}: toRevoke.name
-#: packages/admin/src/components/settings/ItDashboardTokens.tsx:295
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:296
 msgid "Revoke token: {0}"
 msgstr ""
 
 #: packages/admin/src/components/settings/ApiTokenSettings.tsx:526
-#: packages/admin/src/components/settings/ItDashboardTokens.tsx:294
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:295
 msgid "Revoke?"
 msgstr "トークンを取り消しますか？"
 
 #: packages/admin/src/components/settings/ApiTokenSettings.tsx:529
-#: packages/admin/src/components/settings/ItDashboardTokens.tsx:297
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:298
 msgid "Revoking..."
 msgstr "取り消し中…"
 
@@ -17751,7 +17771,7 @@ msgstr "予約済み"
 msgid "Scheduled changes"
 msgstr "公開予約済みの変更"
 
-#: packages/admin/src/components/Dashboard.tsx:562
+#: packages/admin/src/components/Dashboard.tsx:697
 msgid "Scheduled content was not published"
 msgstr "予約したコンテンツが公開されませんでした"
 
@@ -17773,11 +17793,11 @@ msgstr "予約公開"
 msgid "Scheduled publishing"
 msgstr ""
 
-#: packages/admin/src/components/Dashboard.tsx:645
+#: packages/admin/src/components/Dashboard.tsx:780
 msgid "Scheduled publishing needs attention"
 msgstr "公開予約を確認してください"
 
-#: packages/admin/src/components/dashboard/CompanyInsights.tsx:45
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:46
 #: packages/admin/src/components/dashboard/ContentInsights.tsx:236
 #: packages/admin/src/components/dashboard/ContentInsights.tsx:274
 msgid "Scheduled this week"
@@ -17813,7 +17833,7 @@ msgstr "スキーマ書き込み"
 
 #: packages/admin/src/components/settings/ApiTokenSettings.tsx:449
 #: packages/admin/src/components/settings/ApiTokenSettings.tsx:636
-#: packages/admin/src/components/settings/ItDashboardTokens.tsx:205
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:206
 msgid "Scopes"
 msgstr "スコープ"
 
@@ -18776,8 +18796,8 @@ msgstr "サムネイルを表示"
 
 #: packages/admin/src/components/settings/ApiTokenSettings.tsx:366
 #: packages/admin/src/components/settings/ApiTokenSettings.tsx:373
-#: packages/admin/src/components/settings/ItDashboardTokens.tsx:143
-#: packages/admin/src/components/settings/ItDashboardTokens.tsx:150
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:144
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:151
 msgid "Show token"
 msgstr "トークンを表示"
 
@@ -19498,7 +19518,7 @@ msgstr "ステータス"
 msgid "Status code"
 msgstr "ステータスコード"
 
-#: packages/admin/src/components/Dashboard.tsx:1236
+#: packages/admin/src/components/Dashboard.tsx:1383
 msgid "Status: {status}"
 msgstr "ステータス：{status}"
 
@@ -19741,7 +19761,7 @@ msgstr ""
 msgid "Tasks assigned to you, mentions, reviews waiting for you, and your drafts."
 msgstr ""
 
-#: packages/admin/src/components/dashboard/TasksCard.tsx:44
+#: packages/admin/src/components/dashboard/TasksCard.tsx:51
 msgid "Tasks couldn't be loaded."
 msgstr ""
 
@@ -21027,7 +21047,7 @@ msgstr "このログインリンクは有効期限が切れています。ログ
 msgid "This sign-in link is invalid or has already been used. Request a new one from the login page."
 msgstr "このログインリンクは無効か、すでに使われています。ログイン画面から新しいリンクをリクエストしてください。"
 
-#: packages/admin/src/components/Dashboard.tsx:173
+#: packages/admin/src/components/Dashboard.tsx:187
 msgid "This site"
 msgstr ""
 
@@ -21060,7 +21080,7 @@ msgstr "このサイトにはインポートできません"
 msgid "This site has no content yet, so it can receive an import. Choose a .emdash package file. It is checked in your browser and uploaded in parts; nothing on this site changes until you review and confirm the import."
 msgstr "このサイトにはまだコンテンツがないため、インポートできます。インポートする.emdashパッケージファイルを選択してください。ブラウザーで検証した後、分割してアップロードします。インポート内容を確認して実行するまで、サイトへの変更はありません。"
 
-#: packages/admin/src/components/Dashboard.tsx:691
+#: packages/admin/src/components/Dashboard.tsx:826
 msgid "This site has no content yet, so you can import a .emdash package exported from another EmDash site."
 msgstr "このサイトにはまだコンテンツがないため、ほかのEmDashサイトから書き出した .emdash パッケージをインポートできます。"
 
@@ -21080,7 +21100,7 @@ msgstr "このサイトには以前のインポートで書き込まれた一部
 msgid "This site was set up with starter content. It has no entries of its own, and the import deletes it before adding the package’s content."
 msgstr "このサイトは初期コンテンツ付きでセットアップされており、独自のコンテンツはありません。インポートでは、初期コンテンツを削除してからパッケージのコンテンツを追加します。"
 
-#: packages/admin/src/components/dashboard/CompanyInsights.tsx:186
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:188
 msgid "This site's numbers couldn't be read."
 msgstr ""
 
@@ -21266,12 +21286,12 @@ msgstr "トークン{0} · 有効期限：{expires}"
 #. placeholder {0}: created.info.name
 #. placeholder {0}: newToken.info.name
 #: packages/admin/src/components/settings/ApiTokenSettings.tsx:342
-#: packages/admin/src/components/settings/ItDashboardTokens.tsx:125
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:126
 msgid "Token created: {0}"
 msgstr "トークン「{0}」を作成しました"
 
 #: packages/admin/src/components/settings/ApiTokenSettings.tsx:616
-#: packages/admin/src/components/settings/ItDashboardTokens.tsx:199
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:200
 msgid "Token Name"
 msgstr "トークン名"
 
@@ -21287,7 +21307,7 @@ msgstr ""
 msgid "Token verification failed"
 msgstr "トークンの検証に失敗しました"
 
-#: packages/admin/src/components/settings/ItDashboardTokens.tsx:97
+#: packages/admin/src/components/settings/ItDashboardTokens.tsx:98
 msgid "Tokens for mgneb desktop to manage sites, people, teams, plugins and settings, and read the audit history. Only Deployment Admins can create them, and they expire within 90 days."
 msgstr ""
 
@@ -21582,13 +21602,13 @@ msgstr "マーケットプレイスに接続できません"
 
 #: packages/admin/src/components/ContentSettingsPanel.tsx:1520
 #: packages/admin/src/components/ContentSettingsPanel.tsx:1537
-#: packages/admin/src/components/dashboard/TasksCard.tsx:73
+#: packages/admin/src/components/dashboard/TasksCard.tsx:80
 #: packages/admin/src/components/tasks/TaskRow.tsx:127
 msgid "Unassigned"
 msgstr "未割り当て"
 
-#: packages/admin/src/components/dashboard/CompanyInsights.tsx:92
-#: packages/admin/src/components/dashboard/CompanyInsights.tsx:131
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:94
+#: packages/admin/src/components/dashboard/CompanyInsights.tsx:133
 msgid "Unavailable"
 msgstr ""
 
@@ -21690,7 +21710,7 @@ msgid "Unnamed passkey"
 msgstr "名前のないパスキー"
 
 #: packages/admin/src/components/dashboard/ContentInsights.tsx:116
-#: packages/admin/src/components/dashboard/TasksCard.tsx:73
+#: packages/admin/src/components/dashboard/TasksCard.tsx:80
 #: packages/admin/src/components/tasks/AssigneeField.tsx:45
 #: packages/admin/src/components/tasks/TaskRow.tsx:73
 msgid "Unnamed person"
@@ -21795,8 +21815,8 @@ msgid "Until {0}"
 msgstr "{0}以前"
 
 #: packages/admin/src/components/BlockListField.tsx:401
-#: packages/admin/src/components/Dashboard.tsx:1124
-#: packages/admin/src/components/Dashboard.tsx:1178
+#: packages/admin/src/components/Dashboard.tsx:1268
+#: packages/admin/src/components/Dashboard.tsx:1325
 #: packages/admin/src/components/dashboard/OpsWidgets.tsx:205
 #: packages/admin/src/components/MediaUsedIn.tsx:320
 msgid "Untitled"
@@ -21991,7 +22011,7 @@ msgstr "ここにファイルをアップロードするか、メディアの詳
 msgid "Upload images, videos, and documents to keep reusable assets in one place."
 msgstr "画像、動画、ドキュメントをアップロードし、再利用できる素材を1か所で管理します。"
 
-#: packages/admin/src/components/Dashboard.tsx:846
+#: packages/admin/src/components/Dashboard.tsx:981
 msgid "Upload Media"
 msgstr "メディアをアップロード"
 

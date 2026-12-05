@@ -3,8 +3,14 @@ import * as React from "react";
 
 import { cn } from "../../lib/utils.js";
 
-/** A dashboard card fills its grid cell. */
-export const DASHBOARD_CARD_CLASSES = "min-h-0 flex-1";
+/**
+ * The least height a dashboard card keeps: its header and about three rows of its body. The grid
+ * never gives a card less; cards that don't fit move to the dashboard's next page instead.
+ */
+export const DASHBOARD_CARD_MIN_HEIGHT_REM = 11;
+
+/** A dashboard card fills its grid cell and never shrinks below its minimum height. */
+export const DASHBOARD_CARD_CLASSES = "min-h-44 flex-1";
 
 /**
  * A dashboard card's body takes the card's height under its title and scrolls when its content is
