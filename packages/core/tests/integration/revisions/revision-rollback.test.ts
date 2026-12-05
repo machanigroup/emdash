@@ -403,30 +403,55 @@ describeEachDialect("rolling back from the audit log", (dialect) => {
 		const { first, second } = await publishedTwice(runtime);
 		await machaniDb.db.deleteFrom("revisions").where("id", "=", first).execute();
 		const context = new PluginContextFactory({ db: machaniDb.db }).createContext(plugin);
-		const page = async (role: number) => {
-			const result: unknown = await auditLog.routes.admin.handler(
+		const call = async (role: number, input: Record<string, unknown>) =>
+			(await auditLog.routes.admin.handler(
 				{
-					input: { type: "page_load", page: "/history" },
+					input,
 					request: { url: "https://machani.example/", method: "POST", headers: {} },
 					requestMeta: { ip: null, userAgent: null, referer: null, geo: null },
 					user: { id: "user-x", email: "x@example.com", name: null, role, createdAt: "" },
 				} as never,
 				context as never,
-			);
-			const table = (result as { blocks: Array<Record<string, unknown>> }).blocks.find(
-				(block) => block.type === "table",
-			) as { columns: Array<{ key: string }>; rows: Array<Record<string, unknown>> };
-			return table;
+			)) as {
+				blocks: Array<Record<string, unknown>>;
+				panel?: { blocks: Array<{ type: string; elements?: unknown[] }> };
+			};
+		// Roll back lives in each change's details panel: open every change and collect its links.
+		const rollbackLinks = async (role: number) => {
+			const history = await call(role, { type: "page_load", page: "/history" });
+			const table = history.blocks.find((block) => block.type === "table") as {
+				columns: Array<{ key: string }>;
+				rows: Array<{ id: string }>;
+			};
+			expect(table.columns.map((column) => column.key)).not.toContain("rollback");
+			expect(table.rows.length).toBeGreaterThan(0);
+			const links: Array<{
+				label: string;
+				target: { revision?: string; rollback?: boolean };
+				disabledReason?: string;
+			}> = [];
+			for (const row of table.rows) {
+				const opened = await call(role, {
+					type: "block_action",
+					action_id: "open-entry",
+					value: { id: row.id },
+				});
+				expect(opened.panel).toBeDefined();
+				for (const block of opened.panel!.blocks) {
+					if (block.type !== "actions") continue;
+					for (const element of block.elements as typeof links) {
+						if (element.target?.rollback || element.label.startsWith("Roll back")) {
+							links.push(element);
+						}
+					}
+				}
+			}
+			return links;
 		};
 
-		const forEditor = await page(Role.EDITOR);
-		expect(forEditor.columns.map((column) => column.key)).not.toContain("rollback");
+		expect(await rollbackLinks(Role.EDITOR)).toEqual([]);
 
-		const forAdmin = await page(Role.ADMIN);
-		const links = forAdmin.rows.map((row) => row.rollback).filter(Boolean) as Array<{
-			target: { revision?: string; rollback?: boolean };
-			disabledReason?: string;
-		}>;
+		const links = await rollbackLinks(Role.ADMIN);
 		expect(links).toContainEqual(
 			expect.objectContaining({
 				target: expect.objectContaining({ revision: second, rollback: true }),
