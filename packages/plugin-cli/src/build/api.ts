@@ -292,6 +292,9 @@ async function writeDescriptor(ctx: WriteDescriptorContext): Promise<DescriptorF
 			? { settingsSchema: wireManifest.admin.settingsSchema }
 			: {}),
 		...(wireManifest.admin.fieldWidgets ? { fieldWidgets: wireManifest.admin.fieldWidgets } : {}),
+		...(wireManifest.admin.portableTextBlocks
+			? { portableTextBlocks: wireManifest.admin.portableTextBlocks }
+			: {}),
 		...(wireManifest.admin.editorPanels ? { editorPanels: wireManifest.admin.editorPanels } : {}),
 		...(wireManifest.admin.editorActions
 			? { editorActions: wireManifest.admin.editorActions }

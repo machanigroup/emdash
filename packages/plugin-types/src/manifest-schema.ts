@@ -12,6 +12,11 @@ import { z } from "zod";
 import { capabilitiesToDeclaredAccess, declaredAccessToCapabilities } from "./index.js";
 import type { PluginManifest } from "./index.js";
 import {
+	checkPortableTextBlockCompany,
+	pluginCompanySchema,
+	portableTextBlocksSchema,
+} from "./portable-text-blocks.js";
+import {
 	isJsonPostRouteContract,
 	manifestRouteEntrySchema,
 	normalizeManifestRoute,
@@ -334,6 +339,8 @@ const pluginAdminConfigSchema = z
 		widgets: z.array(dashboardWidgetSchema).optional(),
 		editorPanels: z.array(editorPanelSchema).max(32).optional(),
 		editorActions: z.array(editorActionSchema).max(32).optional(),
+		portableTextBlocks: portableTextBlocksSchema.optional(),
+		company: pluginCompanySchema.optional(),
 		fieldWidgets: z
 			.array(
 				z.object({
@@ -358,6 +365,7 @@ const pluginAdminConfigSchema = z
 	.superRefine((admin, ctx) => {
 		uniqueExtensionIds(admin.editorPanels, ctx, "editorPanels");
 		uniqueExtensionIds(admin.editorActions, ctx, "editorActions");
+		checkPortableTextBlockCompany(admin, ctx);
 	});
 
 // ── declaredAccess ──────────────────────────────────────────────

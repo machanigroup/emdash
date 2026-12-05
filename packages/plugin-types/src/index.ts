@@ -544,10 +544,12 @@ export interface PluginAdminConfig {
 	 */
 	entry?: string;
 	/**
-	 * Native-only: trusted-mode portable text blocks. Bundler errors if a
-	 * sandboxed plugin declares any.
+	 * Portable Text block types, declared as data: a namespaced `<company>.<block>`
+	 * type and Block Kit form fields. Validated by `portableTextBlocksSchema`.
 	 */
 	portableTextBlocks?: Array<unknown>;
+	/** The company slug that owns the plugin's blocks. Every block type starts with `<company>.`. */
+	company?: string;
 	/** Sandboxed field widgets rendered from declarative Block Kit elements. */
 	fieldWidgets?: Array<unknown>;
 }
@@ -660,6 +662,17 @@ export {
 	reconcileManifestAccess,
 } from "./manifest-schema.js";
 export type { ValidatedPluginManifest } from "./manifest-schema.js";
+export {
+	checkPortableTextBlockCompany,
+	PLUGIN_COMPANY_PATTERN,
+	pluginCompanySchema,
+	PORTABLE_TEXT_BLOCK_TYPE_PATTERN,
+	portableTextBlocksAdminSchema,
+	portableTextBlockFieldSchema,
+	portableTextBlockSchema,
+	portableTextBlocksSchema,
+} from "./portable-text-blocks.js";
+export type { PortableTextBlockDeclaration } from "./portable-text-blocks.js";
 export { CAPABILITY_DESCRIPTIONS, describeCapability } from "./capability-descriptions.js";
 export type { CapabilityDescription } from "./capability-descriptions.js";
 export {
