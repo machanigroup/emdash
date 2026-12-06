@@ -442,7 +442,16 @@ export function ContentTypeEditor({
 		<div className="space-y-6">
 			<EditorHeader
 				actions={
-					!isFromCode && !isNew ? (
+					isFromCode ? null : isNew ? (
+						<Button
+							type="submit"
+							form="content-type-editor-form"
+							disabled={!hasChanges || !urlPatternValid}
+							loading={isSaving}
+						>
+							{t`Create Content Type`}
+						</Button>
+					) : (
 						<SaveButton
 							type="submit"
 							form="content-type-editor-form"
@@ -450,7 +459,7 @@ export function ContentTypeEditor({
 							isSaving={!!isSaving}
 							disabled={!urlPatternValid}
 						/>
-					) : null
+					)
 				}
 			>
 				<h1 className="truncate text-2xl font-semibold">
@@ -477,9 +486,9 @@ export function ContentTypeEditor({
 				</div>
 			)}
 
-			<div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+			<div className={cn("grid grid-cols-1 gap-6", !isNew && "lg:grid-cols-3")}>
 				{/* Settings form */}
-				<div className="lg:col-span-1">
+				<div className={isNew ? "max-w-3xl" : "lg:col-span-1"}>
 					<form id="content-type-editor-form" onSubmit={handleSubmit} className="space-y-4">
 						<div className="rounded-lg border bg-kumo-base p-4 space-y-4">
 							<h2 className="font-semibold">{t`Settings`}</h2>
@@ -766,26 +775,17 @@ export function ContentTypeEditor({
 							</div>
 						)}
 
-						{!isFromCode &&
-							(isNew ? (
-								<Button
-									type="submit"
-									disabled={!hasChanges || !urlPatternValid}
-									loading={isSaving}
-									className="w-full justify-center"
-								>
-									{t`Create Content Type`}
-								</Button>
-							) : (
-								<SaveButton
-									type="submit"
-									isDirty={!!hasChanges}
-									isSaving={!!isSaving}
-									announce={false}
-									disabled={!urlPatternValid}
-									className="w-full justify-center"
-								/>
-							))}
+						{/* A new type is created from the header, which stays in view. */}
+						{!isFromCode && !isNew && (
+							<SaveButton
+								type="submit"
+								isDirty={!!hasChanges}
+								isSaving={!!isSaving}
+								announce={false}
+								disabled={!urlPatternValid}
+								className="w-full justify-center"
+							/>
+						)}
 					</form>
 				</div>
 

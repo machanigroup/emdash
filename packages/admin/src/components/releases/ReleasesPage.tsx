@@ -27,6 +27,7 @@ import { DataTable, RowMeta, RowTitleButton, tertiaryColumn } from "../DataTable
 import { getMutationError } from "../DialogError.js";
 import { ListPaginationFooter } from "../ListPaginationFooter.js";
 import { SiteContext } from "../multisite/SiteContext.js";
+import { FILTER_CONTROL_CLASS } from "../TableToolbar.js";
 import { ReleaseStatusBadge, useReleaseTiming } from "./release-display.js";
 import { ReleaseFormDialog } from "./ReleaseFormDialog.js";
 import { ReleasePanel } from "./ReleasePanel.js";
@@ -94,7 +95,7 @@ export function ReleasesPage() {
 
 	return (
 		<div className="flex h-full min-h-0 flex-col">
-			<header className="flex shrink-0 flex-col gap-3 border-b border-kumo-line px-6 py-4 sm:flex-row sm:items-end sm:justify-between">
+			<header className="flex shrink-0 flex-col gap-3 border-b border-kumo-line px-6 py-4 sm:flex-row sm:items-start sm:justify-between">
 				<div className="min-w-0">
 					<SiteContext className="mb-2" />
 					<h1 className="text-2xl font-semibold leading-tight text-balance">{t`Releases`}</h1>
@@ -102,39 +103,41 @@ export function ReleasesPage() {
 						{t`Group changes to several entries, preview the whole site with them, and publish them together now or at a set time.`}
 					</p>
 				</div>
-				<div className="flex flex-wrap items-end gap-3">
-					<Select
-						className="min-w-48"
-						label={t`Show`}
-						value={status}
-						items={statusItems}
-						onValueChange={(value) => {
-							const next = LIST_STATUSES.find((option) => option === value);
-							if (next) setSearch({ status: next, page: undefined });
-						}}
+				{canManage ? (
+					<Button
+						variant="primary"
+						className="shrink-0"
+						icon={<Plus aria-hidden="true" />}
+						onClick={() => setFormOpen(true)}
 					>
-						{LIST_STATUSES.map((value) => (
-							<Select.Option key={value} value={value}>
-								{statusItems[value]}
-							</Select.Option>
-						))}
-					</Select>
-					{canManage ? (
-						<Button
-							variant="primary"
-							icon={<Plus aria-hidden="true" />}
-							onClick={() => setFormOpen(true)}
-						>
-							{t`New release`}
-						</Button>
-					) : null}
-				</div>
+						{t`New release`}
+					</Button>
+				) : null}
 			</header>
+			{/* The filter sits above the list it filters, apart from the page's action. */}
+			<div className="shrink-0 px-6 pt-4">
+				<Select
+					className={`${FILTER_CONTROL_CLASS} min-w-48`}
+					aria-label={t`Show`}
+					value={status}
+					items={statusItems}
+					onValueChange={(value) => {
+						const next = LIST_STATUSES.find((option) => option === value);
+						if (next) setSearch({ status: next, page: undefined });
+					}}
+				>
+					{LIST_STATUSES.map((value) => (
+						<Select.Option key={value} value={value}>
+							{statusItems[value]}
+						</Select.Option>
+					))}
+				</Select>
+			</div>
 
 			<div className="relative flex min-h-0 flex-1">
 				<section
 					aria-label={t`Releases`}
-					className="flex min-h-0 min-w-0 flex-1 flex-col overflow-y-auto p-6"
+					className="flex min-h-0 min-w-0 flex-1 flex-col overflow-y-auto px-6 pt-4 pb-6"
 				>
 					<div className="flex min-h-full flex-col">
 						{list.isLoading ? (

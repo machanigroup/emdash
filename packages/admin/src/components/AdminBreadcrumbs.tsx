@@ -80,7 +80,11 @@ export function AdminBreadcrumbs() {
 	if (trail.length === 0) return null;
 
 	return (
-		<Breadcrumbs size="sm" className="me-0">
+		// On phones only the current page shows, so its name isn't cut to a letter or two.
+		<Breadcrumbs
+			size="sm"
+			className="me-0 max-sm:[&_a]:hidden max-sm:[&_span[aria-hidden=true]]:hidden"
+		>
 			{trail.map((crumb) =>
 				crumb.href === undefined ? (
 					<Breadcrumbs.Current key="current" loading={crumb.label === undefined}>

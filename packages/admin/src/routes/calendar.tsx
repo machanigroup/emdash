@@ -47,6 +47,8 @@ import { useDateLocale } from "../locales/date-locale.js";
 const REFRESH_MS = 60_000;
 /** Below this width the month grid's cells get too narrow, so the calendar uses its compact layout. */
 const COMPACT_WIDTH = 640;
+/** Below this width a month cell cuts its entries to a few letters, so the agenda is the default view. */
+const AGENDA_WIDTH = 900;
 /**
  * Extra room needed to leave the compact layout. A scrollbar that appears
  * with the taller grid narrows the page, which would otherwise flip it back.
@@ -116,6 +118,7 @@ function Calendar({ manifest }: { manifest: AdminManifest }) {
 	const now = useNow();
 	const containerRef = React.useRef<HTMLDivElement>(null);
 	const compact = useNarrow(containerRef, COMPACT_WIDTH + PAGE_PADDING);
+	const agendaFirst = useNarrow(containerRef, AGENDA_WIDTH + PAGE_PADDING);
 	const docked = !useNarrow(containerRef, DOCK_WIDTH);
 	const [dock, setDock] = React.useState<HTMLDivElement | null>(null);
 
@@ -157,7 +160,7 @@ function Calendar({ manifest }: { manifest: AdminManifest }) {
 
 	const today = dayKeyInZone(now, display.timeZone);
 	const month = search.month ?? today.slice(0, 7);
-	const view: CalendarView = search.view ?? (compact ? "agenda" : "month");
+	const view: CalendarView = search.view ?? (agendaFirst ? "agenda" : "month");
 	const dateLocale = useDateLocale();
 	const weekStartsOn = dateLocale.options?.weekStartsOn ?? 0;
 	const gridDays = React.useMemo(() => monthGridDays(month, weekStartsOn), [month, weekStartsOn]);
