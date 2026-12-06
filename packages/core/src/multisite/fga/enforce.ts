@@ -95,8 +95,8 @@ const ULID = /^[0-9A-Z]{26}$/;
  * entry instead. Grants name entries by ID, so they only apply when the
  * identifier can't mean any other entry.
  */
-export async function opensEntryById(
-	db: Kysely<unknown>,
+export async function opensEntryById<DB>(
+	db: Kysely<DB>,
 	collection: string,
 	identifier: string,
 ): Promise<boolean> {
