@@ -12,11 +12,11 @@ import { type FgaObject, isObjectId } from "./model.js";
 /** The relation each kind of content request needs on its entry or collection. */
 export const REQUEST_RELATIONS: Readonly<Record<CollectionRequest, string>> = {
 	view: "viewer",
-	create: "editor",
+	create: "creator",
 	write: "editor",
 	edit: "editor",
 	publish: "publisher",
-	delete: "publisher",
+	delete: "deleter",
 	approve: "approver",
 };
 
@@ -31,6 +31,33 @@ const API_PREFIX = "/_emdash/api/";
 const COLLECTION_SLUG = /^[a-z][a-z0-9_]{0,62}$/;
 /** Segments after the collection that aren't entry ids. */
 const COLLECTION_ROUTES = new Set(["trash", "authors"]);
+/**
+ * The routes below `/content/{collection}/{id}/` that act on that entry
+ * only, and that a grant may therefore open. Anything else below an entry,
+ * such as a plugin's editor extension routes (`plugin-extensions`), which can
+ * reach beyond the entry, keeps the person's role check only: unknown means
+ * no grant-based access.
+ */
+export const ENTRY_ROUTES: ReadonlySet<string> = new Set([
+	"compare",
+	"discard-draft",
+	"duplicate",
+	"lock",
+	"permanent",
+	"preview-url",
+	"publish",
+	"references",
+	"release",
+	"restore",
+	"review",
+	"revisions",
+	"room",
+	"schedule",
+	"terms",
+	"threads",
+	"translations",
+	"unpublish",
+]);
 
 /** The resource for a content request on one collection, and one entry when `entryId` is set. */
 export function resourceFor(
@@ -64,8 +91,10 @@ export function resourceForRequest(
 		.filter(Boolean)
 		.map(safeDecode);
 	if (area !== "content" || !collection) return null;
-	const [first] = rest;
+	const [first, sub] = rest;
 	const entryId = first && !COLLECTION_ROUTES.has(first) ? first : null;
+	if (entryId && sub !== undefined && !ENTRY_ROUTES.has(sub)) return null;
+	if (!entryId && first && rest.length > 1) return null;
 	return resourceFor(siteId, collection, entryId, collectionRequest(rest, method.toUpperCase()));
 }
 

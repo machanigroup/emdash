@@ -29,6 +29,7 @@ function evaluatorFor(tuples: FgaTuple[]): FgaEvaluator {
 			tuples.filter((t) => formatObject(t.object) === formatObject(object)),
 		siteOrganization: async () => "org1",
 		teamMembers: async () => [],
+		teamOrganization: async () => "org1",
 		objectsOfType: async () => [],
 	});
 }
@@ -77,6 +78,25 @@ describe("resourceForRequest", () => {
 		expect(resourceForRequest("s1", api("content/Posts"), "GET")).toBeNull();
 		expect(resourceForRequest("s1", api("content/posts/..%2F01E"), "PUT")).toBeNull();
 		expect(resourceForRequest("s1", api("content/posts/%2e%2e"), "PUT")).toBeNull();
+	});
+});
+
+describe("routes a grant never opens", () => {
+	it("leaves plugin editor extension routes to the role check", () => {
+		for (const method of ["GET", "POST", "PUT", "DELETE"]) {
+			expect(
+				resourceForRequest("s1", api("content/posts/01E/plugin-extensions/seo/action/run"), method),
+				method,
+			).toBeNull();
+		}
+	});
+
+	it("treats any sub-route it doesn't know as no grant-based access", () => {
+		expect(resourceForRequest("s1", api("content/posts/01E/something-new"), "POST")).toBeNull();
+		expect(resourceForRequest("s1", api("content/posts/trash/extra"), "GET")).toBeNull();
+		for (const sub of ["publish", "threads", "revisions", "review/submit", "terms/tags"]) {
+			expect(resourceForRequest("s1", api(`content/posts/01E/${sub}`), "POST"), sub).not.toBeNull();
+		}
 	});
 });
 
@@ -181,5 +201,31 @@ describe("widenLevel and tupleLevelFor", () => {
 		} finally {
 			console.error = error;
 		}
+	});
+});
+
+describe("creator and deleter", () => {
+	async function level(tuples: FgaTuple[], path: string, method: string) {
+		const target = resourceForRequest("s1", api(path), method);
+		if (!target) throw new Error("no target");
+		return resourceLevel(evaluatorFor(tuples), "u1", target);
+	}
+
+	it("lets a creator create but not edit, and an editor create", async () => {
+		const creator = [makeTuple("collection:s1/posts", "creator", "user:u1")];
+		expect(await level(creator, "content/posts", "POST")).toBe(Role.CONTRIBUTOR);
+		expect(await level(creator, "content/posts/01E", "PUT")).toBeNull();
+		const editor = [makeTuple("collection:s1/posts", "editor", "user:u1")];
+		expect(await level(editor, "content/posts", "POST")).toBe(Role.CONTRIBUTOR);
+	});
+
+	it("needs publisher or deleter to delete; editor alone can't", async () => {
+		const editor = [makeTuple("collection:s1/posts", "editor", "user:u1")];
+		expect(await level(editor, "content/posts/01E", "DELETE")).toBeNull();
+		const deleter = [makeTuple("entry:s1/posts/01E", "deleter", "user:u1")];
+		expect(await level(deleter, "content/posts/01E", "DELETE")).toBe(Role.EDITOR);
+		expect(await level(deleter, "content/posts/01E/publish", "POST")).toBeNull();
+		const publisher = [makeTuple("collection:s1/posts", "publisher", "user:u1")];
+		expect(await level(publisher, "content/posts/01E", "DELETE")).toBe(Role.EDITOR);
 	});
 });

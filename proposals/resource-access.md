@@ -73,6 +73,9 @@ Behind `multiSite.resourceAccess`, off by default.
 - A grant on an entry applies only when the request names the entry by its exact ID. Routes look an entry up by ID or slug, slug first for an ID that isn't ULID-shaped, so an identifier that is also another entry's slug gets no grant-based access. When Check allows it, the request runs at the built-in level the route needs (Contributor to view, Editor otherwise), as custom roles do. Nothing else is raised.
 - The default is deny: no tuple, no extra access.
 
+> [!NOTE]
+> `viewer` can also post. Comment threads, revisions, preview links and the co-editing room take POSTs that map to view, and view runs as Contributor, so a viewer can start a comment thread on an entry they can see. Custom roles behave the same way. This is kept on purpose: commenting is part of reviewing. Granting a relation narrower than viewer for comments would need its own relation.
+
 ## Admin and API
 
 - `/_emdash/api/multisite/orgs/{orgId}/access`: read, grant and revoke tuples for an organization's resources, and `check` with the path that explains the answer. Organization Admins and deployment Admins only. OAuth tokens are refused, as for every multi-site management route. Every grant and revoke is written to the audit log (`fga_tuple_write`, `fga_tuple_delete`).
