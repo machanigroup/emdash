@@ -592,6 +592,9 @@ describeEachDialect("site transfer MCP tools", (dialect) => {
 		expect(result.operation.state).not.toBe("failed");
 	});
 
+	// This test builds its own origin database and site, then runs a whole
+	// export one status call at a time, so it needs more than the default 5 s
+	// on a loaded CI runner with Postgres.
 	it("drives an export to completion through repeated status calls", async () => {
 		originCtx = await setupForDialect(dialect);
 		const originStorage = createMemoryStorage();
@@ -640,7 +643,7 @@ describeEachDialect("site transfer MCP tools", (dialect) => {
 			...site.media.map((item) => item.storageKey),
 			stored.stagingSecret,
 		]);
-	});
+	}, 30_000);
 
 	async function operationInState(kind: "import" | "export", state: string): Promise<string> {
 		const { operation } = await new TransferOperationRepository(ctx.db).create({
