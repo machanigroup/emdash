@@ -9,17 +9,20 @@ import { render } from "../utils/render.js";
 /**
  * The filter toolbar of a paged Block Kit table, as the Audit History page sends it: search
  * first, three selects, one date range, Clear filters and Export at the end. It is drawn at the
- * width the admin gives a page's content at each screen size (the screen, less the 16.25rem
- * sidebar from 768px up, less the page's 1.5rem padding on each side), light and dark.
+ * width the admin gives a page's content at each screen size (the screen, less the sidebar, a
+ * 57px icon rail on tablets and 16.25rem from 1024px, less the page's 1.5rem padding on each
+ * side), light and dark.
  */
 
 const SIDEBAR = 260;
+const SIDEBAR_RAIL = 57;
 const PAGE_PADDING = 48;
 const SCREENS = [375, 768, 1280, 1440] as const;
 const THEMES = ["light", "dark"] as const;
 
 function contentWidth(screen: number): number {
-	return screen - PAGE_PADDING - (screen >= 768 ? SIDEBAR : 0);
+	const sidebar = screen >= 1024 ? SIDEBAR : screen >= 768 ? SIDEBAR_RAIL : 0;
+	return screen - PAGE_PADDING - sidebar;
 }
 
 function historyTable(filters: { who?: string } = {}): TableBlock {
@@ -194,12 +197,20 @@ describe.each(THEMES)("Block Kit filter toolbar, %s", (theme) => {
 			expect(rows).toHaveLength(fields.length);
 			for (const field of fields) expect(field.box.width).toBeCloseTo(formBox.width, 0);
 		} else {
-			// An even grid: every row is filled edge to edge, no control left alone on a row.
+			// An even grid, two rows on a tablet: every row is filled edge to edge, no control left
+			// alone on a row, and Export ends the second row.
+			if (screen === 768) {
+				expect(rows).toHaveLength(2);
+				expect(Math.abs(box(exportButton).bottom - rows[1]![0]!.box.bottom)).toBeLessThanOrEqual(1);
+			}
+			const end = box(exportButton);
 			for (const row of rows) {
 				const left = Math.min(...row.map((f) => f.box.left));
-				const right = Math.max(...row.map((f) => f.box.right));
+				// Export, at the end of the last row, fills that row's end.
+				const shared = Math.abs(end.bottom - row[0]!.box.bottom) <= 1;
+				const right = Math.max(...row.map((f) => f.box.right), shared ? end.right : 0);
 				expect(left).toBeCloseTo(formBox.left, 0);
-				if (row.length > 1 || row[0]!.id === "q") expect(right).toBeCloseTo(formBox.right, 0);
+				expect(right).toBeCloseTo(formBox.right, 0);
 			}
 		}
 
