@@ -59,6 +59,12 @@ describeEachDialect("FGA evaluator on the control plane", (dialect) => {
 			.insertInto("_emdash_org_members")
 			.values({ org_id: orgId, user_id: "nina", role: 10 })
 			.execute();
+		for (const userId of ["olga", "carl"]) {
+			await db
+				.insertInto("_emdash_org_members")
+				.values({ org_id: orgId, user_id: userId, role: 10 })
+				.execute();
+		}
 		await addTeamMember(db, teamId, "nina");
 	});
 

@@ -3,7 +3,6 @@ import type { Kysely } from "kysely";
 import type { ControlPlaneDatabase } from "../types.js";
 import {
 	collectionOfEntry,
-	FGA_MODEL,
 	type FgaObject,
 	type FgaSubject,
 	type FgaTuple,
@@ -12,6 +11,7 @@ import {
 	isObjectId,
 	isObjectType,
 	type ObjectType,
+	rewritesOf,
 	siteOf,
 } from "./model.js";
 import { objectTuples } from "./tuples.js";
@@ -24,6 +24,8 @@ export interface FgaTupleReader {
 	siteOrganization(siteId: string): Promise<string | null>;
 	/** The people in a team. */
 	teamMembers(teamId: string): Promise<string[]>;
+	/** The organization a team belongs to, or null when it doesn't exist. */
+	teamOrganization(teamId: string): Promise<string | null>;
 	/** Ids of objects of a type named in an organization's tuples, as object or as subject. */
 	objectsOfType(orgId: string, type: ObjectType): Promise<string[]>;
 }
@@ -47,6 +49,14 @@ export function controlPlaneTupleReader(db: Kysely<ControlPlaneDatabase>): FgaTu
 				.where("team_id", "=", teamId)
 				.execute();
 			return rows.map((row) => row.user_id);
+		},
+		teamOrganization: async (teamId) => {
+			const row = await db
+				.selectFrom("_emdash_teams")
+				.select("org_id")
+				.where("id", "=", teamId)
+				.executeTakeFirst();
+			return row?.org_id ?? null;
 		},
 		objectsOfType: async (orgId, type) => {
 			const [objects, subjects] = await Promise.all([
@@ -87,6 +97,13 @@ const CUT: Outcome = { path: null, cut: true };
 
 export const MAX_CHECK_DEPTH = 24;
 
+/**
+ * The most relation lookups one evaluator makes. Past it every answer is no,
+ * so tuples that slipped past the write checks (a dense web of parents, say)
+ * can't use up a request's CPU.
+ */
+export const MAX_RESOLVE_CALLS = 5000;
+
 function subjectKey(subject: FgaSubject): string {
 	return subject.relation ? `${subject.type}#${subject.relation}` : subject.type;
 }
@@ -96,18 +113,23 @@ function subjectKey(subject: FgaSubject): string {
  * ListObjects. Tuple reads and answers are cached for the evaluator's
  * lifetime, so create one per request; a grant or revoke is seen by the next
  * request. Anything the model or the tuples don't allow is denied, including
- * malformed objects, unknown relations, cycles and chains deeper than
- * MAX_CHECK_DEPTH.
+ * malformed objects, unknown relations, cycles, chains deeper than
+ * MAX_CHECK_DEPTH, and anything asked after MAX_RESOLVE_CALLS lookups. A "no"
+ * cut short by a cycle or the depth limit is cached like any other, so a
+ * cycle is walked once per evaluator, not once per path into it.
  */
 export class FgaEvaluator {
 	private readonly tupleCache = new Map<string, Promise<FgaTuple[]>>();
 	private readonly answers = new Map<string, string[] | null>();
 	private readonly teams = new Map<string, Promise<string[]>>();
 	private readonly sites = new Map<string, Promise<string | null>>();
+	private readonly teamOrgs = new Map<string, Promise<string | null>>();
+	private calls = 0;
 
 	constructor(
 		private readonly reader: FgaTupleReader,
 		private readonly maxDepth = MAX_CHECK_DEPTH,
+		private readonly maxCalls = MAX_RESOLVE_CALLS,
 	) {}
 
 	/** Whether `userId` has `relation` on `object`. */
@@ -186,16 +208,33 @@ export class FgaEvaluator {
 			default:
 				break;
 		}
-		return [...this.trusted(object, stored), ...derived];
+		return [...(await this.trusted(object, stored)), ...derived];
+	}
+
+	/** The organization an object belongs to, or null when it can't be found. */
+	private async organizationOf(object: FgaObject): Promise<string | null> {
+		if (object.type === "organization") return object.id;
+		const site = siteOf(object);
+		return site ? this.siteOrganization(site) : null;
 	}
 
 	/**
 	 * Drops stored tuples that would be refused on write, in case one reached
 	 * the table another way: derived relations, which come only from the
-	 * control plane, and parents in another site.
+	 * control plane, parents in another site, and teams of another
+	 * organization.
 	 */
-	private trusted(object: FgaObject, stored: FgaTuple[]): FgaTuple[] {
+	private async trusted(object: FgaObject, stored: FgaTuple[]): Promise<FgaTuple[]> {
+		const teams = stored.filter((tuple) => tuple.subject.type === "team");
+		const objectOrg = teams.length > 0 ? await this.organizationOf(object) : null;
+		const foreignTeams = new Set<string>();
+		for (const tuple of teams) {
+			// oxlint-disable-next-line no-await-in-loop -- cached per team; few teams per object
+			const teamOrg = await this.teamOrganization(tuple.subject.id);
+			if (!objectOrg || teamOrg !== objectOrg) foreignTeams.add(tuple.subject.id);
+		}
 		return stored.filter((tuple) => {
+			if (tuple.subject.type === "team" && foreignTeams.has(tuple.subject.id)) return false;
 			if (object.type === "team") return false;
 			if (object.type === "site" && tuple.relation === "organization") return false;
 			if (
@@ -216,6 +255,15 @@ export class FgaEvaluator {
 		if (!cached) {
 			cached = this.reader.siteOrganization(siteId);
 			this.sites.set(siteId, cached);
+		}
+		return cached;
+	}
+
+	private teamOrganization(teamId: string): Promise<string | null> {
+		let cached = this.teamOrgs.get(teamId);
+		if (!cached) {
+			cached = this.reader.teamOrganization(teamId);
+			this.teamOrgs.set(teamId, cached);
 		}
 		return cached;
 	}
@@ -241,7 +289,13 @@ export class FgaEvaluator {
 		const known = this.answers.get(key);
 		if (known !== undefined) return { path: known, cut: false };
 		if (visiting.has(node) || depth > this.maxDepth) return CUT;
-		const rewrites = FGA_MODEL[object.type][relation];
+		if (++this.calls > this.maxCalls) {
+			if (this.calls === this.maxCalls + 1) {
+				console.warn("[emdash:multisite] resource access check budget spent; denying the rest");
+			}
+			return DENIED;
+		}
+		const rewrites = rewritesOf(object.type, relation);
 		if (!rewrites) return DENIED;
 
 		const next = new Set(visiting).add(node);
@@ -263,7 +317,9 @@ export class FgaEvaluator {
 			}
 			cut ||= found.cut;
 		}
-		if (!cut) this.answers.set(key, null);
+		// A "no" cut short by a cycle is cached too: denying is the safe answer,
+		// and walking the cycle again from every path into it is what costs.
+		this.answers.set(key, null);
 		return { path: null, cut };
 	}
 
@@ -309,7 +365,7 @@ export class FgaEvaluator {
 		for (const tuple of tuples) {
 			if (tuple.relation !== rewrite.tupleset || tuple.subject.relation) continue;
 			const parent: FgaObject = { type: tuple.subject.type, id: tuple.subject.id };
-			if (!FGA_MODEL[parent.type][rewrite.relation]) continue;
+			if (!rewritesOf(parent.type, rewrite.relation)) continue;
 			const found = await this.resolve(userId, rewrite.relation, parent, depth + 1, visiting);
 			if (found.path) return found;
 			cut ||= found.cut;

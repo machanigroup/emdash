@@ -3,7 +3,11 @@ import { fileURLToPath } from "node:url";
 
 import { describe, expect, it } from "vitest";
 
-import { FgaEvaluator, type FgaTupleReader } from "../../../src/multisite/fga/evaluator.js";
+import {
+	FgaEvaluator,
+	type FgaTupleReader,
+	MAX_CHECK_DEPTH,
+} from "../../../src/multisite/fga/evaluator.js";
 import {
 	type FgaObject,
 	type FgaTuple,
@@ -59,7 +63,7 @@ function userId(user: string): string {
  * tuples.
  */
 function memoryReader(tuples: FgaTuple[], orgId = "org1") {
-	const reads = { objectTuples: 0, siteOrganization: 0, teamMembers: 0 };
+	const reads = { objectTuples: 0, siteOrganization: 0, teamMembers: 0, teamOrganization: 0 };
 	const reader: FgaTupleReader = {
 		objectTuples: async (object) => {
 			reads.objectTuples++;
@@ -86,6 +90,10 @@ function memoryReader(tuples: FgaTuple[], orgId = "org1") {
 						tuple.relation === "member",
 				)
 				.map((tuple) => tuple.subject.id);
+		},
+		teamOrganization: async () => {
+			reads.teamOrganization++;
+			return orgId;
 		},
 		objectsOfType: async (org, type: ObjectType) => {
 			if (org !== orgId) return [];
@@ -249,6 +257,7 @@ describe("FgaEvaluator", () => {
 		const tuples = [makeTuple("collection:site1/posts", "editor", "team:news#member")];
 		const reader = memoryReader(tuples).reader;
 		reader.teamMembers = async (teamId) => (teamId === "news" ? ["nina"] : []);
+		reader.siteOrganization = async () => "org1";
 		const evaluator = new FgaEvaluator(reader);
 		expect(await evaluator.check("nina", "editor", posts)).toBe(true);
 		expect(await evaluator.check("mallory", "editor", posts)).toBe(false);
@@ -290,5 +299,58 @@ describe("FgaEvaluator", () => {
 			"entry:site1/posts/e7",
 		]);
 		expect(await evaluator.listObjects("carl", "editor", "entry", { orgId: "other" })).toEqual([]);
+	});
+
+	it("ignores team usersets of another organization", async () => {
+		const tuples = [
+			makeTuple("site:site1", "organization", "organization:org1"),
+			makeTuple("collection:site1/posts", "editor", "team:foreign#member"),
+			makeTuple("organization:org1", "admin", "team:foreign#member"),
+			makeTuple("collection:site1/posts", "viewer", "team:news#member"),
+		];
+		const reader = memoryReader(tuples).reader;
+		reader.teamMembers = async (teamId) => (teamId === "foreign" ? ["mallory"] : ["nina"]);
+		reader.teamOrganization = async (teamId) => (teamId === "foreign" ? "org2" : "org1");
+		const evaluator = new FgaEvaluator(reader);
+		expect(await evaluator.check("mallory", "editor", posts)).toBe(false);
+		expect(await evaluator.check("mallory", "viewer", posts)).toBe(false);
+		expect(await evaluator.check("mallory", "admin", { type: "organization", id: "org1" })).toBe(
+			false,
+		);
+		expect(await evaluator.check("nina", "viewer", posts)).toBe(true);
+	});
+
+	it("never reads relations off the prototype", async () => {
+		const evaluator = new FgaEvaluator(memoryReader(baseTuples).reader);
+		for (const relation of ["constructor", "__proto__", "toString", "hasOwnProperty"]) {
+			await expect(evaluator.check("carl", relation, posts), relation).resolves.toBe(false);
+		}
+	});
+
+	it("walks a dense web of parent cycles once and denies", async () => {
+		const tuples: FgaTuple[] = [];
+		const size = 10;
+		for (let i = 0; i < size; i++) {
+			for (let j = 0; j < size; j++) {
+				if (i !== j) tuples.push(makeTuple(`folder:site1/f${i}`, "parent", `folder:site1/f${j}`));
+			}
+		}
+		tuples.push(makeTuple("entry:site1/posts/e1", "parent", "folder:site1/f0"));
+		const { reader, reads } = memoryReader(tuples);
+		const evaluator = new FgaEvaluator(reader);
+		const started = Date.now();
+		for (const relation of ["viewer", "editor", "publisher", "approver", "deleter"]) {
+			expect(
+				await evaluator.check("u1", relation, { type: "entry", id: "site1/posts/e1" }),
+				relation,
+			).toBe(false);
+		}
+		expect(Date.now() - started).toBeLessThan(2000);
+		expect(reads.objectTuples).toBeLessThanOrEqual(size + 3);
+	});
+
+	it("denies once its lookup budget is spent", async () => {
+		const evaluator = new FgaEvaluator(memoryReader(baseTuples).reader, MAX_CHECK_DEPTH, 2);
+		expect(await evaluator.check("carl", "editor", entry)).toBe(false);
 	});
 });
