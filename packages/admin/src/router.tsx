@@ -3869,9 +3869,23 @@ const peopleRoute = createRoute({
 	staticData: { pageTitle: msg`People` },
 });
 
+/** The organization page's tab, search and page live in the URL; links can open a tab. */
+function searchText(value: unknown): string | undefined {
+	return typeof value === "string" || typeof value === "number" ? String(value) : undefined;
+}
+
+export function parseOrganizationSearch(search: Record<string, unknown>): {
+	tab?: string;
+	q?: string;
+	page?: string;
+} {
+	return { tab: searchText(search.tab), q: searchText(search.q), page: searchText(search.page) };
+}
+
 const organizationRoute = createRoute({
 	getParentRoute: () => adminLayoutRoute,
 	path: "/organizations/$orgId",
+	validateSearch: parseOrganizationSearch,
 	component: function OrganizationRouteComponent() {
 		const { orgId } = organizationRoute.useParams();
 		return <OrganizationPage orgId={orgId} />;
