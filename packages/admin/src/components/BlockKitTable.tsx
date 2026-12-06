@@ -1,5 +1,6 @@
 import {
 	FormBlockComponent,
+	type FilterSheetProps,
 	formatTableCell,
 	renderElement,
 	type ActionElement,
@@ -8,6 +9,26 @@ import {
 import { useLingui } from "@lingui/react/macro";
 
 import { DEFAULT_PAGE_SIZES, PagedDataTable, type PagedColumn } from "./PagedDataTable.js";
+import { ToolbarFilters } from "./ToolbarFilters.js";
+
+/**
+ * Block Kit filters in the admin's Filter sheet: below 36rem of table the search stays in the
+ * toolbar and a Filter button, with the number of filters set, opens the rest, with Export in
+ * the sheet's footer, so a phone shows the table on its first screen.
+ */
+function BlockKitFilterSheet({ active, onClear, footer, sheet, children }: FilterSheetProps) {
+	return (
+		<ToolbarFilters
+			active={active}
+			onClear={onClear}
+			footer={footer}
+			sheetContent={sheet}
+			breakpoint="xl"
+		>
+			{children}
+		</ToolbarFilters>
+	);
+}
 
 type Row = Record<string, unknown>;
 
@@ -78,6 +99,13 @@ export function BlockKitTable({ block, onAction, resolveLinkTarget }: TableOverr
 						value: { cursor, page_size: pageSize },
 					});
 	const rowActionId = block.row_action_id;
+	const actions = block.actions?.length
+		? block.actions.map((action, index) => (
+				<span key={index} className="shrink-0">
+					{renderElement(action, onAction, undefined, resolveLinkTarget)}
+				</span>
+			))
+		: null;
 
 	return (
 		<PagedDataTable
@@ -90,22 +118,17 @@ export function BlockKitTable({ block, onAction, resolveLinkTarget }: TableOverr
 			preferencesKey={block.block_id ? `block:${block.block_id}` : undefined}
 			empty={block.empty_text}
 			toolbar={
-				block.filters || block.actions?.length ? (
-					<>
-						{block.filters && (
-							<div className="min-w-0 flex-1">
-								<FormBlockComponent
-									block={{ ...block.filters, layout: "inline" }}
-									onAction={onAction}
-								/>
-							</div>
-						)}
-						{block.actions?.map((action, index) => (
-							<span key={index} className="shrink-0">
-								{renderElement(action, onAction, undefined, resolveLinkTarget)}
-							</span>
-						))}
-					</>
+				block.filters ? (
+					<div className="w-full min-w-0">
+						<FormBlockComponent
+							block={{ ...block.filters, layout: "inline" }}
+							onAction={onAction}
+							trailing={actions}
+							filterSheet={BlockKitFilterSheet}
+						/>
+					</div>
+				) : actions ? (
+					<div className="flex w-full flex-wrap items-center justify-end gap-2">{actions}</div>
 				) : undefined
 			}
 			onRowOpen={

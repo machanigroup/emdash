@@ -35,6 +35,7 @@ const ELEMENT_TYPES = new Set([
 	"checkbox",
 	"radio",
 	"date_input",
+	"date_range",
 	"combobox",
 	"repeater",
 	"media_picker",
@@ -49,6 +50,7 @@ const REPEATER_SUB_FIELD_TYPES = new Set([
 	"media_picker",
 ]);
 
+const DAY_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
 const COLUMN_FORMATS = new Set(["text", "badge", "relative_time", "number", "code", "element"]);
 const TABLE_CELL_ELEMENT_TYPES = new Set(["button", "link", "menu"]);
 
@@ -880,6 +882,37 @@ function validateElement(
 			}
 			break;
 		}
+		case "date_range": {
+			const initial = value.initial_value;
+			if (initial !== undefined) {
+				if (!isRecord(initial)) {
+					errors.push({
+						path: `${path}.initial_value`,
+						message: "Field 'initial_value' must be an object with 'from' and 'to'",
+					});
+				} else {
+					for (const end of ["from", "to"]) {
+						const day = initial[end];
+						if (
+							day !== undefined &&
+							(typeof day !== "string" || (day !== "" && !DAY_PATTERN.test(day)))
+						) {
+							errors.push({
+								path: `${path}.initial_value.${end}`,
+								message: `Field '${end}' must be a YYYY-MM-DD day or ""`,
+							});
+						}
+					}
+				}
+			}
+			if (value.placeholder !== undefined && typeof value.placeholder !== "string") {
+				errors.push({
+					path: `${path}.placeholder`,
+					message: "Field 'placeholder' must be a string",
+				});
+			}
+			break;
+		}
 		case "date_input": {
 			if (value.initial_value !== undefined && typeof value.initial_value !== "string") {
 				errors.push({
@@ -1283,6 +1316,9 @@ function validateBlock(
 					message: "Required field 'text' must be a string",
 				});
 			}
+			if (value.accessory !== undefined) {
+				validateElement(value.accessory, `${path}.accessory`, errors, policy);
+			}
 			break;
 		}
 		case "section": {
@@ -1589,6 +1625,11 @@ function validateBlock(
 					path: `${path}.layout`,
 					message: 'Field \'layout\' must be "stack" or "inline"',
 				});
+			}
+			for (const key of ["auto_submit", "clearable"]) {
+				if (value[key] !== undefined && typeof value[key] !== "boolean") {
+					errors.push({ path: `${path}.${key}`, message: `Field '${key}' must be a boolean` });
+				}
 			}
 			break;
 		}

@@ -107,7 +107,8 @@ describe("PagedDataTable", () => {
 		expect(getComputedStyle(cell).whiteSpace).toBe("nowrap");
 		expect(cell.getBoundingClientRect().height).toBeLessThan(40);
 
-		await userEvent.click(screen.getByRole("button", { name: "Columns" }));
+		// One labelled View menu holds the columns and the density.
+		await userEvent.click(screen.getByRole("button", { name: "Table view" }));
 		await userEvent.click(page.getByRole("menuitemcheckbox", { name: "Collection" }));
 		await userEvent.keyboard("{Escape}");
 		await expect
@@ -117,8 +118,13 @@ describe("PagedDataTable", () => {
 			hidden: ["collection"],
 		});
 
-		await userEvent.click(screen.getByRole("button", { name: "Show roomier rows" }));
+		await userEvent.click(screen.getByRole("button", { name: "Table view" }));
+		await userEvent.click(page.getByRole("menuitemradio", { name: "Roomy" }));
+		await userEvent.keyboard("{Escape}");
 		expect(cell.getBoundingClientRect().height).toBeGreaterThanOrEqual(40);
+		expect(JSON.parse(localStorage.getItem("emdash:table:test")!)).toMatchObject({
+			density: "comfortable",
+		});
 	});
 });
 
@@ -199,7 +205,18 @@ describe("Block Kit tables with pages", () => {
 				/>
 			</div>,
 		);
-		await expect.element(screen.getByRole("button", { name: "Export CSV" })).toBeVisible();
-		expect(layoutOverflow(screen.getByTestId("column").element())).toEqual(FITS);
+		const column = screen.getByTestId("column").element();
+		if (width < 36 * 16) {
+			// A narrow table keeps the search in the toolbar and moves the other filters and Export
+			// into the Filter sheet.
+			await expect.element(screen.getByRole("button", { name: "Filter" })).toBeVisible();
+			expect(layoutOverflow(column)).toEqual(FITS);
+			await userEvent.click(screen.getByRole("button", { name: "Filter" }));
+			await expect.element(page.getByRole("button", { name: "Export CSV" })).toBeVisible();
+			await userEvent.click(page.getByRole("button", { name: "Done" }));
+		} else {
+			await expect.element(screen.getByRole("button", { name: "Export CSV" })).toBeVisible();
+			expect(layoutOverflow(column)).toEqual(FITS);
+		}
 	});
 });

@@ -13,6 +13,7 @@ import { WarningCircle } from "@phosphor-icons/react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { apiFetch, API_BASE } from "../lib/api/client.js";
+import { BlockKitStrings } from "../lib/block-strings.js";
 import { downloadPluginFile, PluginDownloadError } from "../lib/plugin-download.js";
 import { usePluginLinkResolver } from "../lib/plugin-link-resolver.js";
 import { BlockKitTable } from "./BlockKitTable.js";
@@ -201,60 +202,62 @@ export function SandboxedPluginPage({
 	}
 
 	return (
-		<div className="relative">
-			{/* Toast notification */}
-			{toast && (
-				<div
-					className={`fixed end-4 top-4 z-50 rounded-lg border px-4 py-3 text-sm shadow-lg ${
-						toast.type === "success"
-							? "border-kumo-success/50 bg-kumo-success-tint text-kumo-success"
-							: toast.type === "error"
-								? "border-kumo-danger/50 bg-kumo-danger/10 text-kumo-danger"
-								: "border-kumo-info/50 bg-kumo-info-tint text-kumo-info"
-					}`}
-				>
-					{toast.message}
-				</div>
-			)}
+		<BlockKitStrings>
+			<div className="relative">
+				{/* Toast notification */}
+				{toast && (
+					<div
+						className={`fixed end-4 top-4 z-50 rounded-lg border px-4 py-3 text-sm shadow-lg ${
+							toast.type === "success"
+								? "border-kumo-success/50 bg-kumo-success-tint text-kumo-success"
+								: toast.type === "error"
+									? "border-kumo-danger/50 bg-kumo-danger/10 text-kumo-danger"
+									: "border-kumo-info/50 bg-kumo-info-tint text-kumo-info"
+						}`}
+					>
+						{toast.message}
+					</div>
+				)}
 
-			<div
-				aria-busy={pending || undefined}
-				className={pending ? "opacity-60 transition-opacity" : "transition-opacity"}
-			>
-				<BlockRenderer
-					blocks={blocks}
-					onAction={handleAction}
-					resolveLinkTarget={resolveLinkTarget}
-					overrides={BLOCK_OVERRIDES}
-				/>
-			</div>
-			{pending && (
 				<div
-					aria-hidden="true"
-					className="pointer-events-none absolute inset-0 flex items-center justify-center"
-				>
-					<Loader aria-label={t`Updating...`} className="text-kumo-subtle" />
-				</div>
-			)}
-			<span role="status" className="sr-only">
-				{pending ? t`Updating...` : ""}
-			</span>
-			{panel && (
-				<DetailsPanel
-					title={panel.title}
-					onClose={() => {
-						setPanel(null);
-						void sendInteraction({ type: "block_action", action_id: panel.close_action_id });
-					}}
+					aria-busy={pending || undefined}
+					className={pending ? "opacity-60 transition-opacity" : "transition-opacity"}
 				>
 					<BlockRenderer
-						blocks={panel.blocks}
+						blocks={blocks}
 						onAction={handleAction}
 						resolveLinkTarget={resolveLinkTarget}
 						overrides={BLOCK_OVERRIDES}
 					/>
-				</DetailsPanel>
-			)}
-		</div>
+				</div>
+				{pending && (
+					<div
+						aria-hidden="true"
+						className="pointer-events-none absolute inset-0 flex items-center justify-center"
+					>
+						<Loader aria-label={t`Updating...`} className="text-kumo-subtle" />
+					</div>
+				)}
+				<span role="status" className="sr-only">
+					{pending ? t`Updating...` : ""}
+				</span>
+				{panel && (
+					<DetailsPanel
+						title={panel.title}
+						onClose={() => {
+							setPanel(null);
+							void sendInteraction({ type: "block_action", action_id: panel.close_action_id });
+						}}
+					>
+						<BlockRenderer
+							blocks={panel.blocks}
+							onAction={handleAction}
+							resolveLinkTarget={resolveLinkTarget}
+							overrides={BLOCK_OVERRIDES}
+						/>
+					</DetailsPanel>
+				)}
+			</div>
+		</BlockKitStrings>
 	);
 }

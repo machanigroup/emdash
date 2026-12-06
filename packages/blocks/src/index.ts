@@ -4,7 +4,10 @@ export { renderElement } from "./render-element.js";
 export { cn, formatRelativeTime } from "./utils.js";
 export { formatTableCell } from "./blocks/table.js";
 export { FormBlockComponent } from "./blocks/form.js";
+export type { FilterSheetProps } from "./blocks/form.js";
 export { BlockOverridesContext } from "./overrides.js";
+export { BlockStringsContext, DEFAULT_BLOCK_STRINGS } from "./strings.js";
+export type { BlockStrings } from "./strings.js";
 export type { BlockOverrides, TableOverrideProps } from "./overrides.js";
 
 // Builders and validation
@@ -41,6 +44,7 @@ export type {
 	CheckboxElement,
 	ComboboxElement,
 	DateInputElement,
+	DateRangeElement,
 	RadioElement,
 	RepeaterElement,
 	RepeaterSubField,

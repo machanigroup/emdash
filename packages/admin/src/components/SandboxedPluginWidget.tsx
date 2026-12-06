@@ -12,6 +12,7 @@ import { useLingui } from "@lingui/react/macro";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import { apiFetch, API_BASE } from "../lib/api/client.js";
+import { BlockKitStrings } from "../lib/block-strings.js";
 import { usePluginLinkResolver } from "../lib/plugin-link-resolver.js";
 import { BlockKitTable } from "./BlockKitTable.js";
 
@@ -107,29 +108,31 @@ export function SandboxedPluginWidget({ pluginId, widgetId }: SandboxedPluginWid
 	}
 
 	return (
-		<div className="relative">
-			<div
-				aria-busy={pending || undefined}
-				className={pending ? "opacity-60 transition-opacity" : "transition-opacity"}
-			>
-				<BlockRenderer
-					blocks={blocks}
-					onAction={handleAction}
-					resolveLinkTarget={resolveLinkTarget}
-					overrides={BLOCK_OVERRIDES}
-				/>
-			</div>
-			{pending && (
+		<BlockKitStrings>
+			<div className="relative">
 				<div
-					aria-hidden="true"
-					className="pointer-events-none absolute inset-0 flex items-center justify-center"
+					aria-busy={pending || undefined}
+					className={pending ? "opacity-60 transition-opacity" : "transition-opacity"}
 				>
-					<Loader aria-label={t`Updating...`} className="text-kumo-subtle" />
+					<BlockRenderer
+						blocks={blocks}
+						onAction={handleAction}
+						resolveLinkTarget={resolveLinkTarget}
+						overrides={BLOCK_OVERRIDES}
+					/>
 				</div>
-			)}
-			<span role="status" className="sr-only">
-				{pending ? t`Updating...` : ""}
-			</span>
-		</div>
+				{pending && (
+					<div
+						aria-hidden="true"
+						className="pointer-events-none absolute inset-0 flex items-center justify-center"
+					>
+						<Loader aria-label={t`Updating...`} className="text-kumo-subtle" />
+					</div>
+				)}
+				<span role="status" className="sr-only">
+					{pending ? t`Updating...` : ""}
+				</span>
+			</div>
+		</BlockKitStrings>
 	);
 }

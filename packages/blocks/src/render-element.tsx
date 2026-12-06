@@ -2,6 +2,7 @@ import { ButtonElementComponent } from "./elements/button.js";
 import { CheckboxElementComponent } from "./elements/checkbox.js";
 import { ComboboxElementComponent } from "./elements/combobox.js";
 import { DateInputElementComponent } from "./elements/date-input.js";
+import { DateRangeElementComponent } from "./elements/date-range.js";
 import { LinkElementComponent } from "./elements/link.js";
 import { MenuElementComponent } from "./elements/menu.js";
 import { NumberInputElementComponent } from "./elements/number-input.js";
@@ -48,6 +49,10 @@ export function renderElement(
 		case "date_input":
 			return (
 				<DateInputElementComponent element={element} onAction={onAction} onChange={onChange} />
+			);
+		case "date_range":
+			return (
+				<DateRangeElementComponent element={element} onAction={onAction} onChange={onChange} />
 			);
 		case "combobox":
 			return <ComboboxElementComponent element={element} onAction={onAction} onChange={onChange} />;
