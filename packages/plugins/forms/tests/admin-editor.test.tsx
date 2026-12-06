@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { setupI18n } from "@lingui/core";
 import { I18nProvider } from "@lingui/react";
-import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import * as React from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -56,6 +56,16 @@ vi.mock("@cloudflare/kumo", () => ({
 			<textarea aria-label={label ?? "input"} value={value ?? ""} onChange={onChange} {...props} />
 		</label>
 	),
+	DropdownMenu: Object.assign(({ children }: Pick<ButtonProps, "children">) => <>{children}</>, {
+		Trigger: ({ render: trigger }: { render: React.ReactNode }) => <>{trigger}</>,
+		Content: ({ children }: Pick<ButtonProps, "children">) => <div role="menu">{children}</div>,
+		Item: ({ children, onClick }: Pick<ButtonProps, "children" | "onClick">) => (
+			<button type="button" role="menuitem" onClick={onClick}>
+				{children}
+			</button>
+		),
+		Separator: () => <hr />,
+	}),
 	Loader: () => <span role="status" />,
 	Select: ({ label, value, onValueChange, items }: SelectProps) => (
 		<label>
@@ -125,8 +135,8 @@ async function openEditor(forms: unknown[] = [], withProvider = true) {
 		await waitFor(() => expect(screen.getByRole("button", { name: "New Form" })).toBeTruthy());
 		fireEvent.click(screen.getByRole("button", { name: "New Form" }));
 	} else {
-		await waitFor(() => expect(screen.getByRole("button", { name: "Edit" })).toBeTruthy());
-		fireEvent.click(screen.getByRole("button", { name: "Edit" }));
+		await waitFor(() => expect(screen.getByRole("menuitem", { name: "Edit" })).toBeTruthy());
+		fireEvent.click(screen.getByRole("menuitem", { name: "Edit" }));
 	}
 }
 function change(label: string, value: string) {
@@ -507,5 +517,26 @@ describe("forms editor", () => {
 			expect(screen.getByText("Autoresponder subject and body are required")).toBeTruthy(),
 		);
 		expect(requests).toHaveLength(1);
+	});
+});
+
+describe("forms list", () => {
+	it("puts each form's actions in one menu and opens the editor from its name", async () => {
+		renderPage();
+		await waitFor(() => expect(requests[0]?.route).toBe("forms/list"));
+		await respond(0, { items: [existing] });
+
+		await waitFor(() =>
+			expect(screen.getByRole("button", { name: "Actions for Existing" })).toBeTruthy(),
+		);
+		const items = within(screen.getByRole("menu")).getAllByRole("menuitem");
+		expect(items.map((item) => item.textContent)).toEqual(["Edit", "Pause", "Duplicate", "Delete"]);
+		expect(screen.queryByRole("button", { name: "Delete" })).toBeNull();
+		for (const slug of screen.getAllByTitle("existing")) {
+			expect(slug.className).toContain("whitespace-nowrap");
+		}
+
+		fireEvent.click(screen.getByRole("button", { name: "Existing" }));
+		await waitFor(() => expect(screen.getByRole("button", { name: "Back" })).toBeTruthy());
 	});
 });
