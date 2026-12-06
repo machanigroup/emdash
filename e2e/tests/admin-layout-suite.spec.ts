@@ -358,6 +358,13 @@ async function open(page: Page, url: string, variant: Variant, serverInfo: Serve
 	);
 	// A screen that redirects once it has loaded (a registry without a source, say) settles first.
 	await page.waitForLoadState("load");
+	// Web fonts settle before anything is measured: the admin's fonts load by unicode-range (the
+	// Arabic subset only once RTL text renders), and text measured in the fallback font has other
+	// widths and line heights, so a screen would pass or fail depending on when its font arrived.
+	// (Returns nothing: Playwright can't serialize the FontFaceSet document.fonts.ready gives.)
+	await page.evaluate(async () => {
+		await document.fonts.ready;
+	});
 }
 
 /** Every layout problem on the screen, by check. */
