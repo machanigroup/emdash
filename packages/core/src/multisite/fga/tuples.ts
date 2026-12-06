@@ -1,5 +1,6 @@
 import { type Kysely, sql, type Transaction } from "kysely";
 
+import { isPostgres } from "../../database/dialect-helpers.js";
 import { MultiSiteError } from "../errors.js";
 import type { ControlPlaneDatabase } from "../types.js";
 import {
@@ -210,13 +211,31 @@ async function parentProblem(db: Db, tuple: FgaTuple): Promise<string | null> {
 }
 
 /**
+ * Holds the organization's row until the transaction ends, so parent writes
+ * in one organization run one after another and the cycle walk sees every
+ * parent committed before it. SQLite runs one write transaction at a time
+ * already.
+ */
+async function lockOrganization(db: Db, orgId: string): Promise<void> {
+	if (!isPostgres(db)) return;
+	await sql`SELECT id FROM _emdash_orgs WHERE id = ${orgId} FOR UPDATE`.execute(db);
+}
+
+function isUniqueViolation(error: unknown): boolean {
+	if (!error || typeof error !== "object") return false;
+	if ("code" in error && error.code === "23505") return true;
+	return error instanceof Error && /UNIQUE constraint failed/i.test(error.message);
+}
+
+/**
  * Stores a tuple the model allows. Returns the stored tuple and whether it
  * was new; writing one that exists changes nothing and reports
  * `created: false`, also when another request stored it at the same time.
  * Throws INVALID_TUPLE for a tuple the model doesn't allow (including a
  * second parent or a parent cycle), NOT_FOUND for an object that doesn't
  * exist, and NOT_A_MEMBER or INVALID_TUPLE for a subject outside the
- * object's organization.
+ * object's organization. Call it in a transaction for `parent` tuples: the
+ * cycle check then holds the organization's row lock until the write commits.
  */
 export async function writeTuple(
 	db: Db,
@@ -229,6 +248,7 @@ export async function writeTuple(
 	if (!scope) throw new MultiSiteError("NOT_FOUND", "Object not found");
 	const outside = await subjectProblem(db, scope.orgId, tuple.subject);
 	if (outside) throw outside;
+	if (tuple.relation === "parent") await lockOrganization(db, scope.orgId);
 	const existing = await findTuple(db, tuple);
 	if (existing) return { tuple: toTuple(existing) ?? storedFrom(existing, tuple), created: false };
 	if (tuple.relation === "parent") {
@@ -236,28 +256,36 @@ export async function writeTuple(
 		if (parent) throw new MultiSiteError("INVALID_TUPLE", parent);
 	}
 	const createdAt = new Date().toISOString();
-	const result = await db
-		.insertInto("_emdash_fga_tuples")
-		.values({
-			...keyFilter(tuple),
-			org_id: scope.orgId,
-			site_id: scope.siteId,
-			created_by: createdBy,
-			created_at: createdAt,
-		})
-		.onConflict((oc) =>
-			oc
-				.columns([
-					"object_type",
-					"object_id",
-					"relation",
-					"subject_type",
-					"subject_id",
-					"subject_relation",
-				])
-				.doNothing(),
-		)
-		.executeTakeFirst();
+	let result;
+	try {
+		result = await db
+			.insertInto("_emdash_fga_tuples")
+			.values({
+				...keyFilter(tuple),
+				org_id: scope.orgId,
+				site_id: scope.siteId,
+				created_by: createdBy,
+				created_at: createdAt,
+			})
+			.onConflict((oc) =>
+				oc
+					.columns([
+						"object_type",
+						"object_id",
+						"relation",
+						"subject_type",
+						"subject_id",
+						"subject_relation",
+					])
+					.doNothing(),
+			)
+			.executeTakeFirst();
+	} catch (error) {
+		if (tuple.relation === "parent" && isUniqueViolation(error)) {
+			throw new MultiSiteError("INVALID_TUPLE", "This already has a parent. Remove it first");
+		}
+		throw error;
+	}
 	if (!result || Number(result.numInsertedOrUpdatedRows ?? 0n) === 0) {
 		// Another request stored it between the read and the insert.
 		const stored = await findTuple(db, tuple);

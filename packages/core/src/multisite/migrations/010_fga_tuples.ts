@@ -71,6 +71,16 @@ export async function up(db: Kysely<unknown>): Promise<void> {
 		.on("_emdash_fga_tuples")
 		.column("site_id")
 		.execute();
+	// A folder or entry has one parent. The database enforces it, so two
+	// concurrent writes can't both give an object a parent.
+	await db.schema
+		.createIndex("idx_fga_tuples_one_parent")
+		.ifNotExists()
+		.unique()
+		.on("_emdash_fga_tuples")
+		.columns(["object_type", "object_id"])
+		.where(sql.ref("relation"), "=", "parent")
+		.execute();
 }
 
 export async function down(db: Kysely<unknown>): Promise<void> {

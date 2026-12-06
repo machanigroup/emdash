@@ -205,6 +205,77 @@ describeEachDialect("control-plane FGA tuples", (dialect) => {
 		});
 	});
 
+	it("keeps one parent when two writes give one folder different parents at once", async () => {
+		const child = `folder:${siteId}/child`;
+		const results = await Promise.allSettled([
+			writeTuple(db, tuple(child, "parent", `folder:${siteId}/p1`), null),
+			writeTuple(db, tuple(child, "parent", `folder:${siteId}/p2`), null),
+		]);
+		expect(results.filter((result) => result.status === "fulfilled")).toHaveLength(1);
+		const refused = results.find((result) => result.status === "rejected");
+		expect(refused?.status === "rejected" ? refused.reason : null).toMatchObject({
+			code: "INVALID_TUPLE",
+		});
+		const stored = await objectTuples(db, tuple(child, "parent", `folder:${siteId}/p1`).object);
+		expect(stored.filter((row) => row.relation === "parent")).toHaveLength(1);
+	});
+
+	it("refuses the second of two concurrent transactions that would make a parent cycle", async () => {
+		const a = `folder:${siteId}/ra`;
+		const b = `folder:${siteId}/rb`;
+		let wrote = (): void => {};
+		let commit = (): void => {};
+		const firstWrote = new Promise<void>((resolve) => {
+			wrote = resolve;
+		});
+		const mayCommit = new Promise<void>((resolve) => {
+			commit = resolve;
+		});
+		// The first transaction stays open after its write while the second starts.
+		const first = db.transaction().execute(async (trx) => {
+			await writeTuple(trx, tuple(a, "parent", b), null);
+			wrote();
+			await mayCommit;
+		});
+		await firstWrote;
+		const second = db.transaction().execute((trx) => writeTuple(trx, tuple(b, "parent", a), null));
+		await new Promise((resolve) => setTimeout(resolve, 100));
+		commit();
+		await expect(first).resolves.toBeUndefined();
+		await expect(second).rejects.toMatchObject({
+			code: "INVALID_TUPLE",
+			message: expect.stringMatching(/inside the object/),
+		});
+	});
+
+	it("refuses a second parent in the database, whoever writes it", async () => {
+		const row = {
+			object_type: "folder",
+			object_id: `${siteId}/d`,
+			relation: "parent",
+			subject_relation: "",
+			org_id: orgId,
+			site_id: siteId,
+			created_by: null,
+			created_at: new Date().toISOString(),
+		};
+		await db
+			.insertInto("_emdash_fga_tuples")
+			.values({ ...row, subject_type: "folder", subject_id: `${siteId}/a` })
+			.execute();
+		await expect(
+			db
+				.insertInto("_emdash_fga_tuples")
+				.values({ ...row, subject_type: "folder", subject_id: `${siteId}/b` })
+				.execute(),
+		).rejects.toThrow();
+		// Other relations on the same object are unaffected.
+		await db
+			.insertInto("_emdash_fga_tuples")
+			.values({ ...row, relation: "viewer", subject_type: "user", subject_id: "u1" })
+			.execute();
+	});
+
 	it("reports a grant stored by a concurrent write as existing, once", async () => {
 		const editor = tuple(`collection:${siteId}/posts`, "editor", "user:u1");
 		const results = await Promise.all([
