@@ -3705,8 +3705,8 @@ function RegistryBrowsePage() {
 const marketplaceBrowseRoute = createRoute({
 	getParentRoute: () => adminLayoutRoute,
 	path: "/plugins/marketplace",
-	component: MarketplaceUnavailablePage,
-	staticData: { pageTitle: msg`Plugin Marketplace` },
+	component: () => <Navigate to="/plugins-manager" search={{ tab: "store" }} replace />,
+	staticData: { pageTitle: msg`Plugins` },
 });
 
 // Marketplace plugin detail route
@@ -3754,8 +3754,8 @@ function MarketplaceDetailPage() {
 const themeMarketplaceBrowseRoute = createRoute({
 	getParentRoute: () => adminLayoutRoute,
 	path: "/themes/marketplace",
-	component: MarketplaceUnavailablePage,
-	staticData: { pageTitle: msg`Theme Marketplace` },
+	component: () => <Navigate to="/plugins-manager" search={{ tab: "store" }} replace />,
+	staticData: { pageTitle: msg`Plugins` },
 });
 
 // Theme marketplace detail route

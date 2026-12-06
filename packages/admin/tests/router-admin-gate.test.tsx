@@ -136,8 +136,10 @@ const UNWRAPPED_ROUTES: Array<[string, string]> = [
 	["/settings", "Settings content"],
 	["/content-types", "Content types content"],
 	["/plugins-manager", "Plugin manager content"],
-	["/plugins/marketplace", "Marketplace browsing is no longer available."],
-	["/themes/marketplace", "Marketplace browsing is no longer available."],
+	// The old store and marketplace addresses open the Plugins page's Store tab.
+	["/plugins/store", "Plugin manager content"],
+	["/plugins/marketplace", "Plugin manager content"],
+	["/themes/marketplace", "Plugin manager content"],
 ];
 
 describe("admin-only routes show Access denied to non-admins", () => {
@@ -203,6 +205,25 @@ describe("routes that stay reachable for non-admins", () => {
 		await expect.element(screen.getByText(marker)).toBeInTheDocument();
 		await expect.element(screen.getByText("Access denied")).not.toBeInTheDocument();
 	});
+
+	it.each(["/plugins/store", "/plugins/marketplace", "/themes/marketplace"])(
+		"sends %s to the Plugins page's Store tab",
+		async (to) => {
+			mockFetch = createMockFetch();
+			mockFetch
+				.on("GET", "/_emdash/api/manifest", { data: MANIFEST })
+				.on("GET", "/_emdash/api/auth/me", { data: { id: "user_01", role: 50 } });
+
+			const { router, TestApp } = buildRouter();
+			await router.navigate({ to });
+			await render(<TestApp />);
+
+			await vi.waitFor(() => {
+				expect(router.state.location.pathname).toBe("/plugins-manager");
+				expect(router.state.location.search).toEqual({ tab: "store" });
+			});
+		},
+	);
 });
 
 describe("deployment pages show Access denied to everyone but Deployment Admins", () => {
