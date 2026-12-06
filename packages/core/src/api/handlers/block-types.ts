@@ -5,6 +5,7 @@ import { invalidateCollectionCache } from "../../object-cache/index.js";
 import {
 	BlockTypeRegistry,
 	SchemaError,
+	currentPluginBlockTypes,
 	invalidateSchemaCache,
 	type BlockType,
 	type CreateBlockTypeInput,
@@ -39,7 +40,10 @@ export async function handleBlockTypeList(
 	db: Kysely<Database>,
 ): Promise<ApiResult<BlockTypeListResponse>> {
 	try {
-		return { success: true, data: { items: await new BlockTypeRegistry(db).listBlockTypes() } };
+		const stored = await new BlockTypeRegistry(db).listBlockTypes();
+		const storedSlugs = new Set(stored.map((type) => type.slug));
+		const fromPlugins = currentPluginBlockTypes().filter((type) => !storedSlugs.has(type.slug));
+		return { success: true, data: { items: [...stored, ...fromPlugins] } };
 	} catch {
 		return {
 			success: false,

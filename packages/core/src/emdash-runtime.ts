@@ -348,7 +348,14 @@ import {
 	type PublishedRef,
 	type ScheduledSweepResult,
 } from "./scheduled-publish.js";
+import type { BlockType } from "./schema/block-types.js";
 import { normalizeBlocksData, resolveBlockTypes } from "./schema/block-values.js";
+import {
+	pluginBlockTypes,
+	registerPluginBlockTypesProvider,
+	unregisterPluginBlockTypesProvider,
+	type PluginBlockDeclarations,
+} from "./schema/plugin-block-types.js";
 import { SchemaError, SchemaRegistry } from "./schema/registry.js";
 import { FTSManager } from "./search/fts-manager.js";
 import { invalidateSiteSettingsCache } from "./settings/index.js";
@@ -1151,6 +1158,33 @@ export class EmDashRuntime {
 		this.runtimeDeps = parts.runtimeDeps;
 		this.pluginCaches = pluginCachesFor(parts.runtimeDeps.siteId);
 		this.pipelineRef = parts.pipelineRef;
+		registerPluginBlockTypesProvider(parts.runtimeDeps.siteId, () => this.getPluginBlockTypes());
+	}
+
+	/**
+	 * The block types this site's enabled plugins declare, which its blocks
+	 * fields can use as well as the database's.
+	 */
+	getPluginBlockTypes(): BlockType[] {
+		const plugins: PluginBlockDeclarations[] = [];
+		const seen = new Set<string>();
+		for (const plugin of this.configuredPlugins) {
+			seen.add(plugin.id);
+			const status = this.pluginStates.get(plugin.id);
+			if (status !== undefined && status !== "active") continue;
+			plugins.push({ pluginId: plugin.id, blocks: plugin.admin?.portableTextBlocks });
+		}
+		for (const entry of this.sandboxedPluginEntries) {
+			seen.add(entry.id);
+			const status = this.pluginStates.get(entry.id);
+			if (status !== undefined && status !== "active") continue;
+			plugins.push({ pluginId: entry.id, blocks: entry.portableTextBlocks });
+		}
+		for (const [pluginId, meta] of this.pluginCaches.marketplaceManifestCache) {
+			if (seen.has(pluginId) || this.pluginStates.get(pluginId) !== "active") continue;
+			plugins.push({ pluginId, blocks: meta.admin?.portableTextBlocks });
+		}
+		return pluginBlockTypes(plugins);
 	}
 
 	/**
@@ -3704,6 +3738,7 @@ export class EmDashRuntime {
 			if (key.endsWith(suffix)) seedHolder.done.delete(key);
 		}
 		sitePluginCaches.delete(siteId);
+		unregisterPluginBlockTypesProvider(siteId);
 	}
 
 	/**

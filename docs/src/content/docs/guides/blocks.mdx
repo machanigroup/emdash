@@ -212,6 +212,29 @@ Old versions remain available for revisions, drafts, media tracking, and stored 
   Sites upgrading from an EmDash release older than 0.39 must first deploy a release that treats unknown field types as read-only and rejects writes. Create blocks fields only after every runtime has that protection. This prevents an older runtime in a rolling deployment or rollback from rewriting block JSON as a string.
 </Aside>
 
+## Use block types from a plugin
+
+A plugin's Portable Text blocks can also be sections. When a plugin enabled on the site declares namespaced blocks in `admin.portableTextBlocks` (`<company>.<block>`, for example `tresa.vehicle_spec`), a blocks field can allow those types next to the database's. They appear in the field settings and on the content types page with a **Plugin** badge.
+
+A plugin block type always has version 1, and the plugin's release defines its fields. Its Block Kit fields become block fields that store the same values as in rich text:
+
+| Block Kit field | Block field |
+| --- | --- |
+| `text_input` | `string`, or `text` when `multiline` |
+| `number_input` | `number`, with its `min` and `max` |
+| `select`, `radio`, `combobox` | `select` with the option values |
+| `checkbox` | `multiSelect` with the option values |
+| `toggle` | `boolean` |
+| `date_input` | `string` |
+| `media_picker` | `url` |
+| `repeater` | `repeater` |
+
+Writes are checked against these fields. Values of fields that a later release removes are kept rather than rejected.
+
+A field can only gain a plugin type while a plugin on the site declares it. If the plugin is disabled or removed, the field still loads without that type. Stored blocks of that type are kept unchanged when the entry is saved, and new blocks of that type are refused until the plugin is back.
+
+Render plugin block types like any other section type, with a component keyed by the namespaced type.
+
 ## Supported nested fields
 
 Block definitions support `string`, `text`, `url`, `number`, `integer`, `boolean`, `datetime`, `select`, `multiSelect`, `portableText`, `image`, `file`, and `repeater`.

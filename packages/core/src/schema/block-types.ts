@@ -53,7 +53,10 @@ export interface BlockType {
 	icon?: string;
 	category?: string;
 	currentVersion: number;
-	source: BlockTypeSource;
+	/** `plugin` types are declared by a plugin on the site and never stored. */
+	source: BlockTypeSource | "plugin";
+	/** The plugin that declares a `plugin` type. */
+	pluginId?: string;
 	versions: BlockTypeVersion[];
 	createdAt: string;
 	updatedAt: string;
