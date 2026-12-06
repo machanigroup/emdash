@@ -8,6 +8,15 @@ export {
 } from "./block-type-contract.js";
 export { BLOCK_FIELD_TYPES } from "./block-types.js";
 export {
+	blockKitFieldToBlockField,
+	currentPluginBlockTypes,
+	isPluginBlockTypeSlug,
+	pluginBlockTypes,
+	registerPluginBlockTypesProvider,
+	unregisterPluginBlockTypesProvider,
+} from "./plugin-block-types.js";
+export type { PluginBlockDeclarations } from "./plugin-block-types.js";
+export {
 	expandCollectionBlockFields,
 	normalizeBlocksData,
 	resolveBlockTypes,

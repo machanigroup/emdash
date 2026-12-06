@@ -53,6 +53,7 @@ import type {
 import { chunks, SQL_BATCH_SIZE } from "../utils/chunks.js";
 import { resetRegisteredCollectionsCache } from "./collection-slugs-cache.js";
 import { formatJsonShapeErrors, parseJsonShape } from "./json-shape.js";
+import { currentPluginBlockTypes, isPluginBlockTypeSlug } from "./plugin-block-types.js";
 import { MAX_SCHEMA_SLUG_LENGTH, SCHEMA_SLUG_PATTERN } from "./slug.js";
 import {
 	type Collection,
@@ -2317,7 +2318,17 @@ export class SchemaRegistry {
 			);
 		}
 
-		const referenced = [...new Set([...allowedTypes, ...retiredTypes])];
+		const pluginTypes = new Set(currentPluginBlockTypes().map((type) => type.slug));
+		const previouslyReferenced = new Set([...previousAllowed, ...previousRetired]);
+		const referenced = [...new Set([...allowedTypes, ...retiredTypes])].filter((slug) => {
+			if (!isPluginBlockTypeSlug(slug)) return true;
+			if (pluginTypes.has(slug) || previouslyReferenced.has(slug)) return false;
+			throw new SchemaError(
+				`Block type "${slug}" is not declared by a plugin on this site`,
+				"BLOCK_TYPE_NOT_FOUND",
+				{ slug },
+			);
+		});
 		if (referenced.length > 0) {
 			const types = await db
 				.selectFrom("_emdash_block_types")
@@ -2332,7 +2343,10 @@ export class SchemaRegistry {
 					});
 				}
 			}
-			const allowedRows = allowedTypes.map((slug) => bySlug.get(slug)!);
+			const allowedRows = allowedTypes.flatMap((slug) => {
+				const row = bySlug.get(slug);
+				return row ? [row] : [];
+			});
 			if (allowedRows.length > 0) {
 				const activeVersions = await db
 					.selectFrom("_emdash_block_type_versions")

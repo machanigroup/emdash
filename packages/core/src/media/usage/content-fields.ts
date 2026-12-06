@@ -2,8 +2,9 @@ import type { Kysely } from "kysely";
 
 import type { Database } from "../../database/types.js";
 import { validateIdentifier } from "../../database/validate.js";
-import { BlockTypeRegistry } from "../../schema/block-type-registry.js";
 import type { BlockType } from "../../schema/block-types.js";
+import { resolveBlockTypes } from "../../schema/block-values.js";
+import { isPluginBlockTypeSlug } from "../../schema/plugin-block-types.js";
 import { isStoragelessFieldRow } from "../../schema/types.js";
 import { buildCanonicalSha256Fingerprint } from "./projection-fingerprint.js";
 import type { MediaUsageExtractionField, MediaUsageExtractionSubField } from "./types.js";
@@ -95,7 +96,7 @@ export async function loadContentMediaUsageFields(
 	const extractionFields: ContentMediaUsageField[] = [];
 	const rowBySlug = new Map<string, FieldDiscoveryRow>();
 	const allBlockTypes = rows.some((row) => row.type === "blocks")
-		? await new BlockTypeRegistry(db).listBlockTypes()
+		? [...(await resolveBlockTypes(db)).values()]
 		: [];
 
 	for (const row of rows) {
@@ -163,15 +164,16 @@ function resolveMediaBlockTypes(
 	slugs: readonly string[],
 ): BlockType[] {
 	const bySlug = new Map(types.map((type) => [type.slug, type]));
-	return slugs.map((slug) => {
+	return slugs.flatMap((slug) => {
 		const type = bySlug.get(slug);
+		if (!type && isPluginBlockTypeSlug(slug)) return [];
 		if (!type || type.versions.some((version) => version.unsupportedTypes?.length)) {
 			throw new MediaUsageFieldDiscoveryError(
 				`Block type "${slug}" cannot be resolved for media usage`,
 				"UNSUPPORTED_BLOCK_DEFINITION",
 			);
 		}
-		return type;
+		return [type];
 	});
 }
 
