@@ -35,7 +35,9 @@ Control-plane migration `010_fga_tuples` adds `_emdash_fga_tuples`:
 | `org_id`, `site_id`                              | Where the object belongs; tuples go when the organization or site is deleted                               |
 | `created_by`, `created_at`                       | Who wrote it and when                                                                                      |
 
-The primary key covers the six tuple columns, which is the index Check reads. `idx_fga_tuples_subject` serves ListObjects and "what can this person reach", and the `org_id` and `site_id` indexes serve the admin lists and cleanup.
+The primary key covers the six tuple columns, which is the index Check reads. `idx_fga_tuples_subject` serves "what can this person reach", `(org_id, object_type)` and `(org_id, subject_type)` serve ListObjects, and the `org_id` and `site_id` indexes serve the admin lists and cleanup. `created_at` is an ISO 8601 string in UTC; the code always sets it, and the column default uses the same format.
+
+Organization and site deletes cascade to their tuples through foreign keys (D1 and Postgres enforce them, and the Node SQLite driver turns `PRAGMA foreign_keys` on). Team ids aren't foreign keys, so deleting a team deletes its `team:{id}#member` tuples in the same transaction.
 
 > [!IMPORTANT]
 > Migration numbers: `010_fga_tuples` follows `009_plugin_store_listing_details` (fork #77, now on main). A release must contain 009 before 010.
@@ -53,7 +55,9 @@ Ids inside a site start with the site id, so the site an object belongs to never
 
 ### Derived relations
 
-Some relations follow from where an object is and are never stored, so they can't be forged: a site's `organization` (from `_emdash_sites.org_id`), a collection's and media folder's `site`, an entry's collection, and a team's `member` (from `_emdash_team_members`). Writing one is refused. A folder or entry `parent` is stored, and must be in the same site.
+Some relations follow from where an object is and are never stored, so they can't be forged: a site's `organization` (from `_emdash_sites.org_id`), a collection's and media folder's `site`, an entry's collection, and a team's `member` (from `_emdash_team_members`). Writing one is refused. A folder or entry `parent` is stored, must be in the same site, and is the only one the object has; a parent that sits below the object (a cycle) is refused.
+
+`writeTuple` itself checks that the subject belongs to the object's organization (a member, one of its teams, or another of its resources), so no writer depends on its caller for the organization boundary.
 
 ## Evaluation
 
@@ -64,7 +68,8 @@ Some relations follow from where an object is and are never stored, so they can'
 Behind `multiSite.resourceAccess`, off by default.
 
 - Tuples only ever add access, and only for people who already reach the site through their organization. With no tuples, every request behaves as before.
-- A content request is matched to a relation (view to `viewer`, save to `editor`, publish to `publisher`, approve to `approver`, delete to `editor` on the entry) and checked on the entry when the request names one, otherwise on the collection. When Check allows it, the request runs at the built-in level the route needs (Contributor to view, Editor otherwise), as custom roles do. Nothing else is raised.
+- A content request is matched to a relation (view to `viewer`, save to `editor`, create to `creator`, publish to `publisher`, approve to `approver`, delete to `deleter`) and checked on the entry when the request names one, otherwise on the collection. `creator` includes `editor`, and `deleter` includes `publisher`, so deleting needs `publisher` or `deleter`; `editor` alone can't delete.
+- Only the entry sub-routes the CMS defines (publish, review, revisions, threads and so on) are opened by a grant. Anything else below an entry, including plugin editor extension routes, keeps the role check only. When Check allows it, the request runs at the built-in level the route needs (Contributor to view, Editor otherwise), as custom roles do. Nothing else is raised.
 - The default is deny: no tuple, no extra access.
 
 ## Admin and API

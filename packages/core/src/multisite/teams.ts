@@ -2,6 +2,7 @@ import type { Kysely, Transaction } from "kysely";
 import { ulid } from "ulidx";
 
 import { MultiSiteError } from "./errors.js";
+import { removeTeamTuples, type StoredTuple } from "./fga/tuples.js";
 import type { ControlPlaneDatabase } from "./types.js";
 
 const SLUG_PATTERN = /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/;
@@ -163,12 +164,20 @@ export async function updateTeam(
 		.execute();
 }
 
-/** Deletes a team, its memberships, and the invitations' places in it. */
-export async function deleteTeam(db: Kysely<ControlPlaneDatabase>, teamId: string): Promise<void> {
-	await db.transaction().execute(async (trx) => {
+/**
+ * Deletes a team, its memberships, the invitations' places in it, and the
+ * resource grants given to it. Returns the grants removed.
+ */
+export async function deleteTeam(
+	db: Kysely<ControlPlaneDatabase>,
+	teamId: string,
+): Promise<StoredTuple[]> {
+	return db.transaction().execute(async (trx) => {
 		await trx.deleteFrom("_emdash_org_invite_teams").where("team_id", "=", teamId).execute();
 		await trx.deleteFrom("_emdash_team_members").where("team_id", "=", teamId).execute();
+		const grants = await removeTeamTuples(trx, teamId);
 		await trx.deleteFrom("_emdash_teams").where("id", "=", teamId).execute();
+		return grants;
 	});
 }
 

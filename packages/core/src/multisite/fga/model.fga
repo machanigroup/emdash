@@ -24,7 +24,9 @@ type collection
   relations
     define site: [site]
     define editor: [user, team#member] or editor from site
+    define creator: [user, team#member] or editor
     define publisher: [user, team#member] or admin from site
+    define deleter: [user, team#member] or publisher
     define approver: [user, team#member] or approver from site
     define viewer: [user, team#member] or editor or viewer from site
 
@@ -33,6 +35,7 @@ type folder
     define parent: [collection, folder]
     define editor: [user, team#member] or editor from parent
     define publisher: [user, team#member] or publisher from parent
+    define deleter: [user, team#member] or publisher or deleter from parent
     define approver: [user, team#member] or approver from parent
     define viewer: [user, team#member] or editor or viewer from parent
 
@@ -42,6 +45,7 @@ type entry
     define owner: [user]
     define editor: [user, team#member] or owner or editor from parent
     define publisher: [user, team#member] or publisher from parent
+    define deleter: [user, team#member] or publisher or deleter from parent
     define approver: [user, team#member] or approver from parent
     define viewer: [user, team#member] or editor or viewer from parent
 

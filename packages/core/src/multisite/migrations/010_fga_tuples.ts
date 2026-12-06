@@ -1,6 +1,18 @@
-import type { Kysely } from "kysely";
+import { type Kysely, type RawBuilder, sql } from "kysely";
 
-import { currentTimestamp } from "../../database/dialect-helpers.js";
+import { isPostgres } from "../../database/dialect-helpers.js";
+
+/**
+ * Now as an ISO 8601 string in UTC with milliseconds, the format `writeTuple`
+ * writes (`Date.prototype.toISOString`), so rows sort the same whichever wrote
+ * them. The code always sets the column; this only covers other writers.
+ */
+function isoTimestamp(db: Kysely<unknown>): RawBuilder<string> {
+	if (isPostgres(db)) {
+		return sql`(to_char(now() AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.MS"Z"'))`;
+	}
+	return sql`(strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))`;
+}
 
 export async function up(db: Kysely<unknown>): Promise<void> {
 	await db.schema
@@ -17,7 +29,7 @@ export async function up(db: Kysely<unknown>): Promise<void> {
 		)
 		.addColumn("site_id", "text", (col) => col.references("_emdash_sites.id").onDelete("cascade"))
 		.addColumn("created_by", "text")
-		.addColumn("created_at", "text", (col) => col.notNull().defaultTo(currentTimestamp(db)))
+		.addColumn("created_at", "text", (col) => col.notNull().defaultTo(isoTimestamp(db)))
 		.addPrimaryKeyConstraint("pk_emdash_fga_tuples", [
 			"object_type",
 			"object_id",
@@ -38,6 +50,20 @@ export async function up(db: Kysely<unknown>): Promise<void> {
 		.ifNotExists()
 		.on("_emdash_fga_tuples")
 		.column("org_id")
+		.execute();
+	// ListObjects reads the ids of one type named in an organization's tuples,
+	// as object and as subject.
+	await db.schema
+		.createIndex("idx_fga_tuples_org_object_type")
+		.ifNotExists()
+		.on("_emdash_fga_tuples")
+		.columns(["org_id", "object_type"])
+		.execute();
+	await db.schema
+		.createIndex("idx_fga_tuples_org_subject_type")
+		.ifNotExists()
+		.on("_emdash_fga_tuples")
+		.columns(["org_id", "subject_type"])
 		.execute();
 	await db.schema
 		.createIndex("idx_fga_tuples_site_id")

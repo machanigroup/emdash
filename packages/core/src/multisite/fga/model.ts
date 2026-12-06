@@ -53,7 +53,9 @@ export const FGA_MODEL: FgaModel = {
 	collection: {
 		site: [direct("site")],
 		editor: [direct(...PRINCIPALS), from("editor", "site")],
+		creator: [direct(...PRINCIPALS), computed("editor")],
 		publisher: [direct(...PRINCIPALS), from("admin", "site")],
+		deleter: [direct(...PRINCIPALS), computed("publisher")],
 		approver: [direct(...PRINCIPALS), from("approver", "site")],
 		viewer: [direct(...PRINCIPALS), computed("editor"), from("viewer", "site")],
 	},
@@ -61,6 +63,7 @@ export const FGA_MODEL: FgaModel = {
 		parent: [direct("collection", "folder")],
 		editor: [direct(...PRINCIPALS), from("editor", "parent")],
 		publisher: [direct(...PRINCIPALS), from("publisher", "parent")],
+		deleter: [direct(...PRINCIPALS), computed("publisher"), from("deleter", "parent")],
 		approver: [direct(...PRINCIPALS), from("approver", "parent")],
 		viewer: [direct(...PRINCIPALS), computed("editor"), from("viewer", "parent")],
 	},
@@ -69,6 +72,7 @@ export const FGA_MODEL: FgaModel = {
 		owner: [direct("user")],
 		editor: [direct(...PRINCIPALS), computed("owner"), from("editor", "parent")],
 		publisher: [direct(...PRINCIPALS), from("publisher", "parent")],
+		deleter: [direct(...PRINCIPALS), computed("publisher"), from("deleter", "parent")],
 		approver: [direct(...PRINCIPALS), from("approver", "parent")],
 		viewer: [direct(...PRINCIPALS), computed("editor"), from("viewer", "parent")],
 	},
@@ -178,6 +182,30 @@ export function relationsOf(type: ObjectType): string[] {
 }
 
 /**
+ * How a relation on objects of `type` is granted, or undefined when the model
+ * doesn't define it. Only the model's own keys count, so names such as
+ * `constructor` or `__proto__` are never read off the prototype.
+ */
+export function rewritesOf(
+	type: ObjectType,
+	relation: string,
+): readonly RelationRewrite[] | undefined {
+	const relations = FGA_MODEL[type];
+	if (!relations || !Object.hasOwn(relations, relation)) return undefined;
+	return relations[relation];
+}
+
+/** Whether the model defines `relation` on objects of `type`. */
+export function hasRelation(type: ObjectType, relation: string): boolean {
+	return rewritesOf(type, relation) !== undefined;
+}
+
+/** Every relation name the model defines on any type. */
+export const RELATION_NAMES: ReadonlySet<string> = new Set(
+	OBJECT_TYPES.flatMap((type) => relationsOf(type)),
+);
+
+/**
  * Relations that follow from where an object is, and are never stored: a
  * site's organization, a collection's or media folder's site, and an entry's
  * collection. The evaluator derives them.
@@ -202,7 +230,7 @@ function subjectTypeKey(subject: FgaSubject): string {
 
 /** Whether the model lets `relation` on objects of `type` be stored for this kind of subject. */
 export function allowsDirect(type: ObjectType, relation: string, subject: FgaSubject): boolean {
-	const rewrites = FGA_MODEL[type][relation];
+	const rewrites = rewritesOf(type, relation);
 	if (!rewrites) return false;
 	const key = subjectTypeKey(subject);
 	return rewrites.some((rewrite) => rewrite.kind === "direct" && rewrite.types.includes(key));
@@ -214,8 +242,8 @@ export function tupleProblem(tuple: FgaTuple): string | null {
 	if (!isObjectType(object.type) || !isObjectId(object.type, object.id)) return "Unknown object";
 	if (!isObjectType(subject.type) || !isObjectId(subject.type, subject.id))
 		return "Unknown subject";
-	if (!FGA_MODEL[object.type][relation]) return `${object.type} has no relation ${relation}`;
-	if (subject.relation !== undefined && !FGA_MODEL[subject.type][subject.relation]) {
+	if (!hasRelation(object.type, relation)) return `${object.type} has no relation ${relation}`;
+	if (subject.relation !== undefined && !hasRelation(subject.type, subject.relation)) {
 		return `${subject.type} has no relation ${subject.relation}`;
 	}
 	if (object.type === "team") return "Team members are managed on the team";

@@ -6,6 +6,7 @@ import {
 	type FgaObject,
 	type FgaSubject,
 	type FgaTuple,
+	formatObject,
 	isObjectId,
 	isObjectType,
 	siteOf,
@@ -128,11 +129,94 @@ async function findTuple(db: Db, tuple: FgaTuple): Promise<TupleRow | undefined>
 		.executeTakeFirst();
 }
 
+/** The most parents a walk up from one folder or entry follows before giving up. */
+export const MAX_PARENT_CHAIN = 64;
+
+/**
+ * Null when the subject may hold a tuple in the organization: a member, one of
+ * the organization's teams, or (for a parent) another of its resources.
+ * Otherwise why not. Callers check this too; checking it here as well means
+ * no writer can cross organizations by forgetting to.
+ */
+async function subjectProblem(
+	db: Db,
+	orgId: string,
+	subject: FgaSubject,
+): Promise<MultiSiteError | null> {
+	if (subject.type === "user") {
+		const member = await db
+			.selectFrom("_emdash_org_members")
+			.select("user_id")
+			.where("org_id", "=", orgId)
+			.where("user_id", "=", subject.id)
+			.executeTakeFirst();
+		return member
+			? null
+			: new MultiSiteError("NOT_A_MEMBER", "Only members of the organization can be given access");
+	}
+	const scope = await objectScope(db, { type: subject.type, id: subject.id });
+	if (!scope || scope.orgId !== orgId) {
+		return new MultiSiteError("INVALID_TUPLE", "The organization has no such team or resource");
+	}
+	return null;
+}
+
+/** The stored parents of a folder or entry. */
+async function parentsOf(db: Db, object: FgaObject): Promise<FgaObject[]> {
+	const rows = await db
+		.selectFrom("_emdash_fga_tuples")
+		.select(["subject_type", "subject_id"])
+		.where("object_type", "=", object.type)
+		.where("object_id", "=", object.id)
+		.where("relation", "=", "parent")
+		.where("subject_relation", "=", "")
+		.execute();
+	return rows.flatMap((row) =>
+		isObjectType(row.subject_type) && isObjectId(row.subject_type, row.subject_id)
+			? [{ type: row.subject_type, id: row.subject_id }]
+			: [],
+	);
+}
+
+/**
+ * Why a `parent` tuple can't be stored, or null: a folder or entry has one
+ * parent, and a parent can't sit below the object it would contain, which
+ * would make a cycle.
+ */
+async function parentProblem(db: Db, tuple: FgaTuple): Promise<string | null> {
+	const { object, subject } = tuple;
+	const current = await parentsOf(db, object);
+	if (current.some((parent) => parent.type !== subject.type || parent.id !== subject.id)) {
+		return "This already has a parent. Remove it first";
+	}
+	const target = formatObject(object);
+	const seen = new Set<string>();
+	let frontier: FgaObject[] = [{ type: subject.type, id: subject.id }];
+	while (frontier.length > 0) {
+		const next: FgaObject[] = [];
+		for (const node of frontier) {
+			const key = formatObject(node);
+			if (key === target) return "A parent can't be inside the object it contains";
+			if (seen.has(key)) continue;
+			seen.add(key);
+			if (seen.size > MAX_PARENT_CHAIN) return "The folder chain is too deep";
+			if (node.type !== "folder" && node.type !== "entry") continue;
+			// oxlint-disable-next-line no-await-in-loop -- walks up one level at a time
+			next.push(...(await parentsOf(db, node)));
+		}
+		frontier = next;
+	}
+	return null;
+}
+
 /**
  * Stores a tuple the model allows. Returns the stored tuple and whether it
- * was new; writing one that exists changes nothing. Throws INVALID_TUPLE for
- * a tuple the model doesn't allow and NOT_FOUND for an object that doesn't
- * exist.
+ * was new; writing one that exists changes nothing and reports
+ * `created: false`, also when another request stored it at the same time.
+ * Throws INVALID_TUPLE for a tuple the model doesn't allow (including a
+ * second parent or a parent cycle), NOT_FOUND for an object that doesn't
+ * exist, and NOT_A_MEMBER or INVALID_TUPLE for a subject outside the
+ * object's organization.
  */
 export async function writeTuple(
 	db: Db,
@@ -143,13 +227,16 @@ export async function writeTuple(
 	if (problem) throw new MultiSiteError("INVALID_TUPLE", problem);
 	const scope = await objectScope(db, tuple.object);
 	if (!scope) throw new MultiSiteError("NOT_FOUND", "Object not found");
+	const outside = await subjectProblem(db, scope.orgId, tuple.subject);
+	if (outside) throw outside;
 	const existing = await findTuple(db, tuple);
-	if (existing) {
-		const stored = toTuple(existing);
-		if (stored) return { tuple: stored, created: false };
+	if (existing) return { tuple: toTuple(existing) ?? storedFrom(existing, tuple), created: false };
+	if (tuple.relation === "parent") {
+		const parent = await parentProblem(db, tuple);
+		if (parent) throw new MultiSiteError("INVALID_TUPLE", parent);
 	}
 	const createdAt = new Date().toISOString();
-	await db
+	const result = await db
 		.insertInto("_emdash_fga_tuples")
 		.values({
 			...keyFilter(tuple),
@@ -170,10 +257,26 @@ export async function writeTuple(
 				])
 				.doNothing(),
 		)
-		.execute();
+		.executeTakeFirst();
+	if (!result || Number(result.numInsertedOrUpdatedRows ?? 0n) === 0) {
+		// Another request stored it between the read and the insert.
+		const stored = await findTuple(db, tuple);
+		if (stored) return { tuple: toTuple(stored) ?? storedFrom(stored, tuple), created: false };
+		throw new MultiSiteError("INVALID_TUPLE", "The grant could not be stored");
+	}
 	return {
 		tuple: { ...tuple, orgId: scope.orgId, siteId: scope.siteId, createdBy, createdAt },
 		created: true,
+	};
+}
+
+function storedFrom(row: TupleRow, tuple: FgaTuple): StoredTuple {
+	return {
+		...tuple,
+		orgId: row.org_id,
+		siteId: row.site_id,
+		createdBy: row.created_by,
+		createdAt: row.created_at,
 	};
 }
 
@@ -284,12 +387,55 @@ export async function readTuples(
 	};
 }
 
-/** Deletes every tuple naming a person in an organization, when they leave it. */
-export async function removeOrgTuplesForUser(db: Db, orgId: string, userId: string): Promise<void> {
+/**
+ * Deletes every tuple naming a person in an organization, when they leave it.
+ * Returns what was deleted, so the caller can audit each grant.
+ */
+export async function removeOrgTuplesForUser(
+	db: Db,
+	orgId: string,
+	userId: string,
+): Promise<StoredTuple[]> {
+	const rows = await db
+		.selectFrom("_emdash_fga_tuples")
+		.select(COLUMNS)
+		.where("org_id", "=", orgId)
+		.where("subject_type", "=", "user")
+		.where("subject_id", "=", userId)
+		.execute();
 	await db
 		.deleteFrom("_emdash_fga_tuples")
 		.where("org_id", "=", orgId)
 		.where("subject_type", "=", "user")
 		.where("subject_id", "=", userId)
 		.execute();
+	return rows.map(toTuple).filter((tuple): tuple is StoredTuple => tuple !== null);
+}
+
+/**
+ * Deletes every tuple that names a team (`team:{id}#member`), when the team
+ * is deleted. Its id is not a foreign key, so nothing else removes them.
+ * Returns what was deleted.
+ */
+export async function removeTeamTuples(db: Db, teamId: string): Promise<StoredTuple[]> {
+	const rows = await db
+		.selectFrom("_emdash_fga_tuples")
+		.select(COLUMNS)
+		.where((eb) =>
+			eb.or([
+				eb.and([eb("subject_type", "=", "team"), eb("subject_id", "=", teamId)]),
+				eb.and([eb("object_type", "=", "team"), eb("object_id", "=", teamId)]),
+			]),
+		)
+		.execute();
+	await db
+		.deleteFrom("_emdash_fga_tuples")
+		.where((eb) =>
+			eb.or([
+				eb.and([eb("subject_type", "=", "team"), eb("subject_id", "=", teamId)]),
+				eb.and([eb("object_type", "=", "team"), eb("object_id", "=", teamId)]),
+			]),
+		)
+		.execute();
+	return rows.map(toTuple).filter((tuple): tuple is StoredTuple => tuple !== null);
 }

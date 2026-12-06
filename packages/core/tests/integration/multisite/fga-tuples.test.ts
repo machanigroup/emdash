@@ -1,6 +1,8 @@
-import type { Kysely } from "kysely";
+import { Role } from "@emdash-cms/auth";
+import { Kysely, SqliteDialect } from "kysely";
 import { afterEach, beforeEach, expect, it } from "vitest";
 
+import { openNodeSqliteDatabase } from "../../../src/db/node-sqlite-compat.js";
 import { type FgaTuple, parseObject, parseSubject } from "../../../src/multisite/fga/model.js";
 import {
 	deleteTuple,
@@ -10,8 +12,8 @@ import {
 	writeTuple,
 } from "../../../src/multisite/fga/tuples.js";
 import { runControlPlaneMigrations } from "../../../src/multisite/migrations.js";
-import { createOrganization, createSite } from "../../../src/multisite/repository.js";
-import { createTeam } from "../../../src/multisite/teams.js";
+import { createOrganization, createSite, setOrgMember } from "../../../src/multisite/repository.js";
+import { createTeam, deleteTeam } from "../../../src/multisite/teams.js";
 import type { ControlPlaneDatabase } from "../../../src/multisite/types.js";
 import {
 	type DialectTestContext,
@@ -51,6 +53,7 @@ describeEachDialect("control-plane FGA tuples", (dialect) => {
 			})
 		).id;
 		teamId = (await createTeam(db, { orgId, slug: "news", name: "News" })).id;
+		for (const userId of ["u1", "u2", "u3"]) await setOrgMember(db, orgId, userId, Role.AUTHOR);
 	});
 
 	afterEach(async () => {
@@ -158,4 +161,121 @@ describeEachDialect("control-plane FGA tuples", (dialect) => {
 		await db.deleteFrom("_emdash_orgs").where("id", "=", orgId).execute();
 		expect((await readTuples(db, { orgId })).items).toEqual([]);
 	});
+
+	it("refuses subjects outside the object's organization, whoever the caller is", async () => {
+		const otherTeam = (await createTeam(db, { orgId: otherOrgId, slug: "ops", name: "Ops" })).id;
+		await expect(
+			writeTuple(db, tuple(`collection:${siteId}/posts`, "editor", "user:stranger"), null),
+		).rejects.toMatchObject({ code: "NOT_A_MEMBER" });
+		await expect(
+			writeTuple(
+				db,
+				tuple(`collection:${siteId}/posts`, "editor", `team:${otherTeam}#member`),
+				null,
+			),
+		).rejects.toMatchObject({ code: "INVALID_TUPLE" });
+		expect((await readTuples(db, { orgId })).items).toEqual([]);
+	});
+
+	it("gives a folder or entry one parent and refuses parent cycles", async () => {
+		const a = `folder:${siteId}/a`;
+		const b = `folder:${siteId}/b`;
+		const c = `folder:${siteId}/c`;
+		await writeTuple(db, tuple(b, "parent", a), null);
+		await writeTuple(db, tuple(c, "parent", b), null);
+		// c is below b, which is below a: a can't move under c, nor b under c.
+		await expect(writeTuple(db, tuple(a, "parent", c), null)).rejects.toMatchObject({
+			code: "INVALID_TUPLE",
+			message: expect.stringMatching(/inside the object/),
+		});
+		await expect(
+			writeTuple(db, tuple(b, "parent", `folder:${siteId}/x`), null),
+		).rejects.toMatchObject({
+			code: "INVALID_TUPLE",
+			message: expect.stringMatching(/already has a parent/),
+		});
+		const entry = `entry:${siteId}/posts/E1`;
+		await writeTuple(db, tuple(entry, "parent", c), null);
+		await expect(writeTuple(db, tuple(entry, "parent", a), null)).rejects.toMatchObject({
+			code: "INVALID_TUPLE",
+		});
+		// Writing the same parent again is not a second parent.
+		await expect(writeTuple(db, tuple(entry, "parent", c), null)).resolves.toMatchObject({
+			created: false,
+		});
+	});
+
+	it("reports a grant stored by a concurrent write as existing, once", async () => {
+		const editor = tuple(`collection:${siteId}/posts`, "editor", "user:u1");
+		const results = await Promise.all([
+			writeTuple(db, editor, "a"),
+			writeTuple(db, editor, "b"),
+			writeTuple(db, editor, "c"),
+		]);
+		expect(results.filter((result) => result.created)).toHaveLength(1);
+		expect(await objectTuples(db, editor.object)).toHaveLength(1);
+	});
+
+	it("defaults created_at to the same ISO format the code writes", async () => {
+		await db
+			.insertInto("_emdash_fga_tuples")
+			.values({
+				object_type: "collection",
+				object_id: `${siteId}/posts`,
+				relation: "viewer",
+				subject_type: "user",
+				subject_id: "u2",
+				subject_relation: "",
+				org_id: orgId,
+				site_id: siteId,
+				created_by: null,
+			})
+			.execute();
+		const [row] = (await readTuples(db, { orgId })).items;
+		expect(row?.createdAt).toMatch(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/);
+	});
+
+	it("deletes a team's grants with the team", async () => {
+		await writeTuple(
+			db,
+			tuple(`collection:${siteId}/posts`, "editor", `team:${teamId}#member`),
+			null,
+		);
+		await writeTuple(db, tuple(`organization:${orgId}`, "admin", `team:${teamId}#member`), null);
+		await writeTuple(db, tuple(`collection:${siteId}/posts`, "editor", "user:u1"), null);
+		const removed = await deleteTeam(db, teamId);
+		expect(removed).toHaveLength(2);
+		expect((await readTuples(db, { orgId })).items.map((item) => item.subject.id)).toEqual(["u1"]);
+	});
+
+	it("returns the grants it removes when a person leaves", async () => {
+		await writeTuple(db, tuple(`collection:${siteId}/posts`, "editor", "user:u1"), null);
+		const removed = await removeOrgTuplesForUser(db, orgId, "u1");
+		expect(removed.map((item) => item.relation)).toEqual(["editor"]);
+	});
+});
+
+it("cascades site and organization deletes on Node SQLite, which turns foreign keys on", async () => {
+	const database = openNodeSqliteDatabase(":memory:");
+	const db = new Kysely<ControlPlaneDatabase>({ dialect: new SqliteDialect({ database }) });
+	try {
+		await runControlPlaneMigrations(db);
+		const orgId = (await createOrganization(db, { slug: "svasa", name: "Svasa" })).id;
+		const siteId = (
+			await createSite(db, {
+				orgId,
+				slug: "life",
+				name: "Svasa Life",
+				databaseRef: "default",
+				hostnames: ["life.example.com"],
+			})
+		).id;
+		await setOrgMember(db, orgId, "u1", Role.AUTHOR);
+		await writeTuple(db, tuple(`collection:${siteId}/posts`, "editor", "user:u1"), null);
+		await db.deleteFrom("_emdash_site_hosts").where("site_id", "=", siteId).execute();
+		await db.deleteFrom("_emdash_sites").where("id", "=", siteId).execute();
+		expect((await readTuples(db, { orgId })).items).toEqual([]);
+	} finally {
+		await db.destroy();
+	}
 });

@@ -10,7 +10,10 @@ import {
 	formatObject,
 	formatSubject,
 	parseObject,
+	hasRelation,
 	parseSubject,
+	RELATION_NAMES,
+	rewritesOf,
 	siteOf,
 	tupleProblem,
 } from "../../../src/multisite/fga/model.js";
@@ -205,5 +208,35 @@ describe("tupleProblem", () => {
 		expect(tupleProblem(tuple(`folder:${SITE}/a`, "parent", `folder:${SITE}/a`))).toMatch(
 			/own parent/,
 		);
+	});
+});
+
+describe("relation names", () => {
+	it("never reads relations off the prototype", () => {
+		for (const name of ["constructor", "__proto__", "toString", "hasOwnProperty", "valueOf"]) {
+			expect(hasRelation("collection", name), name).toBe(false);
+			expect(rewritesOf("entry", name), name).toBeUndefined();
+			expect(RELATION_NAMES.has(name), name).toBe(false);
+			expect(() => tupleProblem(tuple(`collection:${SITE}/posts`, name, "user:u1"))).not.toThrow();
+			expect(tupleProblem(tuple(`collection:${SITE}/posts`, name, "user:u1"))).toMatch(
+				/no relation/,
+			);
+		}
+		expect(() =>
+			tupleProblem({
+				object: { type: "collection", id: `${SITE}/posts` },
+				relation: "editor",
+				subject: { type: "team", id: "t1", relation: "constructor" },
+			}),
+		).not.toThrow();
+	});
+
+	it("defines creator and deleter, so create-only and delete-only access can be granted exactly", () => {
+		expect(tupleProblem(tuple(`collection:${SITE}/posts`, "creator", "user:u1"))).toBeNull();
+		expect(tupleProblem(tuple(`collection:${SITE}/posts`, "deleter", "team:t1#member"))).toBeNull();
+		expect(tupleProblem(tuple(`folder:${SITE}/campaign`, "deleter", "user:u1"))).toBeNull();
+		expect(tupleProblem(tuple(`entry:${SITE}/posts/01E`, "deleter", "user:u1"))).toBeNull();
+		expect(RELATION_NAMES.has("creator")).toBe(true);
+		expect(RELATION_NAMES.has("deleter")).toBe(true);
 	});
 });
