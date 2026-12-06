@@ -1172,7 +1172,8 @@ test.describe("Media Library", () => {
 		}
 		await editDialog.getByLabel("Name").fill(renamedFolder);
 		await editDialog.getByRole("button", { name: "Save" }).click();
-		await expect(page.getByText(renamedFolder).first()).toBeVisible();
+		// At the default width the breadcrumb also holds a hidden copy of the folder name, so match a shown one.
+		await expect(page.getByText(renamedFolder).filter({ visible: true }).first()).toBeVisible();
 
 		await page
 			.context()
