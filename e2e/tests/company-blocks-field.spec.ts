@@ -1,5 +1,9 @@
 import { test, expect } from "../fixtures";
 
+// The Cloudflare fixture declares the block on its own plugin, since editor-extensions-test is Node only.
+const blocksPluginId =
+	process.env.EMDASH_E2E_TARGET === "cloudflare" ? "company-blocks-test" : "editor-extensions-test";
+
 const csrfHeaders = (token: string) => ({
 	Authorization: `Bearer ${token}`,
 	"X-EmDash-Request": "1",
@@ -28,7 +32,7 @@ test.describe("company blocks in a blocks field", () => {
 		};
 		expect(data.items.find((type) => type.slug === "e2e.feature_card")).toMatchObject({
 			source: "plugin",
-			pluginId: "editor-extensions-test",
+			pluginId: blocksPluginId,
 		});
 
 		try {
