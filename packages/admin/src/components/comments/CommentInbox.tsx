@@ -42,6 +42,9 @@ import { PageHeader } from "../PageHeader.js";
 import { TableToolbarSearch } from "../TableToolbar.js";
 import { CommentDetail } from "./CommentDetail.js";
 
+/** The collection filter's "All collections" value: an empty value would show as a placeholder. */
+const ALL_COLLECTIONS = "__all__";
+
 // ---------------------------------------------------------------------------
 // Props
 // ---------------------------------------------------------------------------
@@ -181,7 +184,9 @@ export function CommentInbox({
 	};
 
 	// Collection filter items
-	const collectionItems: Record<string, string> = { "": t`All collections` };
+	// "All collections" is a value of its own, so it shows in the normal text colour rather than
+	// as a placeholder.
+	const collectionItems: Record<string, string> = { [ALL_COLLECTIONS]: t`All collections` };
 	for (const [slug, config] of Object.entries(collections)) {
 		collectionItems[slug] = config.label;
 	}
@@ -211,8 +216,10 @@ export function CommentInbox({
 						{Object.keys(collections).length > 1 && (
 							<Select
 								className="w-full sm:w-auto"
-								value={collectionFilter}
-								onValueChange={(v) => onCollectionFilterChange(v ?? "")}
+								value={collectionFilter || ALL_COLLECTIONS}
+								onValueChange={(v) =>
+									onCollectionFilterChange(!v || v === ALL_COLLECTIONS ? "" : v)
+								}
 								items={collectionItems}
 								aria-label={t`Filter by collection`}
 							/>

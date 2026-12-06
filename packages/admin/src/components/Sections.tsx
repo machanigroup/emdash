@@ -320,12 +320,13 @@ export function Sections() {
 					/>
 					<Select
 						className="w-full sm:w-auto"
-						value={selectedSource ?? ""}
+						// "All sources" is a value of its own, so it shows in the normal text colour.
+						value={selectedSource ?? "all"}
 						onValueChange={(v) => {
 							setSelectedSource(v === "theme" || v === "user" || v === "import" ? v : null);
 						}}
 						items={{
-							"": t`All sources`,
+							all: t`All sources`,
 							...Object.fromEntries(
 								Object.entries(sourceLabels).map(([key, label]) => [key, t(label)]),
 							),

@@ -22,6 +22,8 @@ import { AdminPage, expect, test, type ServerInfo } from "../fixtures";
  *   it, or sideways by a region that scrolls sideways,
  * - a row of actions has at most one solid (primary or danger) button, and every icon-only
  *   control has a label (aria-label, aria-labelledby or title),
+ * - no select, date, time or file input is the browser's own control, and no select shows its
+ *   chosen value in the placeholder colour,
  * - the items of a grid row share their row's top edge, each column keeps one start edge, and
  *   the gaps between items are equal,
  * - on phones, tap targets are at least 40x40 px.
@@ -166,6 +168,8 @@ type Check =
 	| "partly hidden"
 	| "one primary"
 	| "icon labels"
+	| "native controls"
+	| "grey values"
 	| "alignment"
 	| "tap targets";
 
@@ -381,6 +385,8 @@ function measure(page: Page, phone: boolean) {
 			"partly hidden": [],
 			"one primary": [],
 			"icon labels": [],
+			"native controls": [],
+			"grey values": [],
 			alignment: [],
 			"tap targets": [],
 		};
@@ -683,6 +689,34 @@ function measure(page: Page, phone: boolean) {
 			problems["icon labels"]!.push(describe(element) + " has no label");
 		}
 
+		// Browser-default controls: a visible select or date, time or file input the browser draws
+		// itself, on pages whose other controls are Kumo's.
+		for (const element of document.querySelectorAll<HTMLElement>(
+			'select, input[type="date"], input[type="time"], input[type="datetime-local"], input[type="month"], input[type="week"], input[type="file"]',
+		)) {
+			if (!visible(element)) continue;
+			if (getComputedStyle(element).appearance === "none") continue;
+			problems["native controls"]!.push(describe(element) + " is the browser's own control");
+		}
+
+		// Grey values: a select that shows its chosen value ("All authors") in the placeholder
+		// colour, so a usable filter looks disabled. A real placeholder (Kumo's placeholder prop)
+		// sits in its own span and is left alone.
+		for (const value of document.querySelectorAll<HTMLElement>(
+			'[role="combobox"] [data-placeholder]',
+		)) {
+			if (!visible(value)) continue;
+			const ownText = [...value.childNodes]
+				.filter((node) => node.nodeType === Node.TEXT_NODE)
+				.map((node) => node.textContent ?? "")
+				.join("")
+				.trim();
+			if (!ownText) continue;
+			problems["grey values"]!.push(
+				describe(value.closest('[role="combobox"]')!) + ' shows "' + ownText + '" as a placeholder',
+			);
+		}
+
 		// Alignment: in every visible grid, each row's items share a top, each column one start
 		// edge, and the gaps between neighbours are equal.
 		for (const grid of document.querySelectorAll<HTMLElement>("body *")) {
@@ -891,6 +925,8 @@ async function check(
 		"partly hidden": [],
 		"one primary": [],
 		"icon labels": [],
+		"native controls": [],
+		"grey values": [],
 		alignment: [],
 		"tap targets": [],
 	});

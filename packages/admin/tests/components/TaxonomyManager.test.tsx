@@ -716,7 +716,7 @@ describe("TaxonomyManager", () => {
 		const screen = await render(<TaxonomyManager taxonomyName="tag" />, { wrapper: Wrapper });
 		const search = screen.getByRole("searchbox", { name: "Search tags" });
 		const status = screen.getByRole("status");
-		await expect.element(screen.getByRole("combobox", { name: "Locale" })).toHaveValue("tr");
+		await expect.element(screen.getByRole("combobox", { name: "Locale" })).toHaveTextContent("TR");
 		await expect.element(screen.getByText("İzin", { exact: true })).toBeInTheDocument();
 		await search.fill("izin");
 		await expect.element(screen.getByText("İzin", { exact: true })).toBeInTheDocument();

@@ -83,6 +83,9 @@ import { RouterLinkButton } from "./RouterLinkButton.js";
 import { declaredLabelTranslator } from "./Sidebar.js";
 import { TableToolbar, TableToolbarSearch } from "./TableToolbar.js";
 
+/** The author filter's "All authors" value: an empty value would show as a placeholder. */
+const ALL_AUTHORS = "__all__";
+
 /**
  * Sortable content list columns. The named values map to the server's system
  * order fields; a collection's configured titleField/dateField slug is also
@@ -1130,14 +1133,16 @@ function FilterBar({
 				<Select
 					size="sm"
 					aria-label={t`Filter by author`}
-					value={authorFilter}
-					onValueChange={(v) => onAuthorFilterChange?.(v ?? "")}
+					// "All authors" is a value of its own, so it shows in the normal text colour
+					// rather than as a placeholder.
+					value={authorFilter || ALL_AUTHORS}
+					onValueChange={(v) => onAuthorFilterChange?.(!v || v === ALL_AUTHORS ? "" : v)}
 					items={{
-						"": t`All authors`,
+						[ALL_AUTHORS]: t`All authors`,
 						...Object.fromEntries(authors.map((a) => [a.id, a.name || a.email || t`Unnamed user`])),
 					}}
 				>
-					<Select.Option value="">{t`All authors`}</Select.Option>
+					<Select.Option value={ALL_AUTHORS}>{t`All authors`}</Select.Option>
 					{authors.map((a) => (
 						<Select.Option key={a.id} value={a.id}>
 							{a.name || a.email || t`Unnamed user`}
