@@ -265,6 +265,20 @@ describe("r2() and createStorage keyPrefix", () => {
 		});
 	});
 
+	it("trims long runs of slashes around a prefix in linear time", () => {
+		const slashes = "/".repeat(100_000);
+		expect(r2({ binding: "MEDIA", keyPrefix: `${slashes}xarpie${slashes}` }).config).toEqual({
+			binding: "MEDIA",
+			publicUrl: undefined,
+			keyPrefix: "xarpie/",
+		});
+		expect(r2({ binding: "MEDIA", keyPrefix: slashes }).config).toEqual({
+			binding: "MEDIA",
+			publicUrl: undefined,
+			keyPrefix: "",
+		});
+	});
+
 	it("rejects an invalid prefix when the config is written", () => {
 		expect(() => r2({ binding: "MEDIA", keyPrefix: "a/../b" })).toThrow(/Invalid R2 keyPrefix/);
 	});
