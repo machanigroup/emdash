@@ -38,7 +38,7 @@ Control-plane migration `010_fga_tuples` adds `_emdash_fga_tuples`:
 The primary key covers the six tuple columns, which is the index Check reads. `idx_fga_tuples_subject` serves ListObjects and "what can this person reach", and the `org_id` and `site_id` indexes serve the admin lists and cleanup.
 
 > [!IMPORTANT]
-> Migration numbers: `009_plugin_store_listing_details` is in fork #77 (release-2-batch). `010_fga_tuples` must not ship without 009, so this stack merges after #77.
+> Migration numbers: `010_fga_tuples` follows `009_plugin_store_listing_details` (fork #77, now on main). A release must contain 009 before 010.
 
 ### Object ids
 
