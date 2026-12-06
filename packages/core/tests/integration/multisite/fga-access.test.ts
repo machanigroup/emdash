@@ -1,5 +1,5 @@
 import { Role } from "@emdash-cms/auth";
-import type { Kysely } from "kysely";
+import { type Kysely, sql } from "kysely";
 import { afterEach, beforeEach, expect, it } from "vitest";
 
 import {
@@ -8,8 +8,10 @@ import {
 	handleCheckAccess,
 	handleCreateOrg,
 	handleCreateTeam,
+	handleDeleteTeam,
 	handleGrantAccess,
 	handleListAccess,
+	handleRemoveMember,
 	handleRevokeAccess,
 	type MultiSiteActor,
 	type MultiSiteHandlerContext,
@@ -67,6 +69,7 @@ describeEachDialect("multi-site resource access API", (dialect) => {
 			controlPlane: { url: "control" },
 			databases: {},
 			adminUrl: "https://admin.example.com",
+			resourceAccess: true,
 		};
 		ctx = {
 			controlPlane,
@@ -76,7 +79,7 @@ describeEachDialect("multi-site resource access API", (dialect) => {
 				database: { entrypoint: "test", type: "sqlite", config: { url: "default" } },
 				multiSite,
 			},
-			siteDatabase: async () => null,
+			siteDatabase: async () => db.db,
 			invalidateHosts: () => {},
 			actorIp: "203.0.113.9",
 		};
@@ -108,14 +111,25 @@ describeEachDialect("multi-site resource access API", (dialect) => {
 		await teardownForDialect(db);
 	});
 
-	async function auditActions(): Promise<string[]> {
+	async function auditActions(status = "success"): Promise<string[]> {
 		const rows = await db.db
 			.selectFrom("audit_logs")
 			.select("action")
 			.where("action", "like", "fga_%")
+			.where("status", "=", status)
 			.orderBy("timestamp")
 			.execute();
 		return rows.map((row) => row.action);
+	}
+
+	async function auditSources(): Promise<unknown[]> {
+		const rows = await db.db
+			.selectFrom("audit_logs")
+			.select("details")
+			.where("action", "=", "fga_tuple_delete")
+			.orderBy("timestamp")
+			.execute();
+		return rows.map((row) => (JSON.parse(String(row.details)) as { source?: string }).source);
 	}
 
 	const grant = (object: string, relation: string, subject: string) => ({
@@ -269,6 +283,150 @@ describeEachDialect("multi-site resource access API", (dialect) => {
 			),
 		);
 		await removeOrgMember(controlPlane, orgId, ravi.id);
+		expect(ok(await handleListAccess(ctx, admin, orgId, {})).items).toEqual([]);
+	});
+
+	it("refuses every write while resource access is off, and still lists", async () => {
+		const editor = grant(`collection:${life}/news`, "editor", `user:${ravi.id}`);
+		ok(await handleGrantAccess(ctx, priya, orgId, editor));
+		const off: MultiSiteHandlerContext = {
+			...ctx,
+			deployment: { ...ctx.deployment, multiSite: { ...ctx.config, resourceAccess: false } },
+		};
+		for (const result of [
+			await handleGrantAccess(off, priya, orgId, grant(`site:${life}`, "viewer", `user:${sam.id}`)),
+			await handleRevokeAccess(off, priya, orgId, editor),
+		]) {
+			expect(result).toMatchObject({ success: false, error: { code: "RESOURCE_ACCESS_OFF" } });
+		}
+		expect(ok(await handleListAccess(off, priya, orgId, {})).items).toHaveLength(1);
+	});
+
+	it("stores no grant it can't audit", async () => {
+		await db.db.schema.dropTable("audit_logs").execute();
+		const result = await handleGrantAccess(
+			ctx,
+			priya,
+			orgId,
+			grant(`collection:${life}/news`, "editor", `user:${ravi.id}`),
+		);
+		expect(result.success).toBe(false);
+		expect(await controlPlane.selectFrom("_emdash_fga_tuples").selectAll().execute()).toEqual([]);
+	});
+
+	it("audits refused attempts as failures", async () => {
+		await handleGrantAccess(
+			ctx,
+			priya,
+			orgId,
+			grant(`collection:${life}/news`, "editor", "user:user-nobody"),
+		);
+		await handleGrantAccess(
+			ctx,
+			priya,
+			orgId,
+			grant(`collection:${life}/news`, "constructor", `user:${ravi.id}`),
+		);
+		expect(await auditActions("failure")).toEqual(["fga_tuple_write", "fga_tuple_write"]);
+		expect(await auditActions()).toEqual([]);
+	});
+
+	it("answers prototype names as unknown relations, not errors", async () => {
+		for (const relation of ["constructor", "__proto__", "toString"]) {
+			const granted = await handleGrantAccess(
+				ctx,
+				priya,
+				orgId,
+				grant(`collection:${life}/news`, relation, `user:${ravi.id}`),
+			);
+			expect(granted, relation).toMatchObject({
+				success: false,
+				error: { code: "VALIDATION_ERROR" },
+			});
+			const checked = await handleCheckAccess(ctx, priya, orgId, {
+				userId: ravi.id,
+				relation,
+				object: `collection:${life}/news`,
+			});
+			expect(checked, relation).toMatchObject({
+				success: false,
+				error: { code: "VALIDATION_ERROR" },
+			});
+		}
+	});
+
+	it("grants an entry by its id only, never by slug or a missing id", async () => {
+		// The site's content table, with the two columns the check reads.
+		await db.db.schema
+			.createTable("ec_post")
+			.addColumn("id", "text", (col) => col.primaryKey())
+			.addColumn("slug", "text")
+			.execute();
+		await sql`INSERT INTO ec_post (id, slug) VALUES ('01ENTRYREAL', 'hello-world')`.execute(db.db);
+		const byId = await handleGrantAccess(
+			ctx,
+			priya,
+			orgId,
+			grant(`entry:${life}/post/01ENTRYREAL`, "editor", `user:${sam.id}`),
+		);
+		expect(byId).toMatchObject({ success: true, data: { created: true } });
+		const bySlug = await handleGrantAccess(
+			ctx,
+			priya,
+			orgId,
+			grant(`entry:${life}/post/hello-world`, "editor", `user:${sam.id}`),
+		);
+		expect(bySlug).toMatchObject({
+			success: false,
+			error: { code: "VALIDATION_ERROR", message: expect.stringMatching(/not its slug/) },
+		});
+		const missing = await handleGrantAccess(
+			ctx,
+			priya,
+			orgId,
+			grant(`entry:${life}/post/01NOPE`, "editor", `user:${sam.id}`),
+		);
+		expect(missing).toMatchObject({ success: false, error: { code: "NOT_FOUND" } });
+		const noCollection = await handleGrantAccess(
+			ctx,
+			priya,
+			orgId,
+			grant(`entry:${life}/nothing/01ENTRYREAL`, "editor", `user:${sam.id}`),
+		);
+		expect(noCollection).toMatchObject({ success: false, error: { code: "NOT_FOUND" } });
+	});
+
+	it("audits an existing grant once, however often it's granted", async () => {
+		const editor = grant(`collection:${life}/news`, "editor", `user:${ravi.id}`);
+		const results = await Promise.all([
+			handleGrantAccess(ctx, priya, orgId, editor),
+			handleGrantAccess(ctx, priya, orgId, editor),
+		]);
+		expect(results.filter((result) => ok(result).created)).toHaveLength(1);
+		expect(await auditActions()).toEqual(["fga_tuple_write"]);
+	});
+
+	it("audits the grants removed with a member or a team", async () => {
+		const team = ok(await handleCreateTeam(ctx, priya, orgId, { name: "News", slug: "news" }));
+		ok(
+			await handleGrantAccess(
+				ctx,
+				priya,
+				orgId,
+				grant(`collection:${life}/news`, "editor", `user:${ravi.id}`),
+			),
+		);
+		ok(
+			await handleGrantAccess(
+				ctx,
+				priya,
+				orgId,
+				grant(`site:${homes}`, "viewer", `team:${team.id}#member`),
+			),
+		);
+		ok(await handleRemoveMember(ctx, priya, orgId, ravi.id));
+		ok(await handleDeleteTeam(ctx, priya, orgId, team.id));
+		expect(await auditSources()).toEqual(["member_removed", "team_deleted"]);
 		expect(ok(await handleListAccess(ctx, admin, orgId, {})).items).toEqual([]);
 	});
 });

@@ -66,6 +66,7 @@ export const API_TOKEN_SCOPES = {
 	MultisiteRead: "multisite:read",
 	MultisiteSites: "multisite:sites",
 	MultisitePeople: "multisite:people",
+	MultisiteAccess: "multisite:access",
 	MultisiteTeams: "multisite:teams",
 	MultisitePlugins: "multisite:plugins",
 	MultisiteSettings: "multisite:settings",
@@ -84,6 +85,7 @@ export const DEPLOYMENT_TOKEN_SCOPES: readonly ApiTokenScopeValue[] = [
 	API_TOKEN_SCOPES.MultisiteRead,
 	API_TOKEN_SCOPES.MultisiteSites,
 	API_TOKEN_SCOPES.MultisitePeople,
+	API_TOKEN_SCOPES.MultisiteAccess,
 	API_TOKEN_SCOPES.MultisiteTeams,
 	API_TOKEN_SCOPES.MultisitePlugins,
 	API_TOKEN_SCOPES.MultisiteSettings,
@@ -91,9 +93,13 @@ export const DEPLOYMENT_TOKEN_SCOPES: readonly ApiTokenScopeValue[] = [
 	API_TOKEN_SCOPES.AuditRead,
 ];
 
-/** What the "IT dashboard (mgneb desktop)" preset selects: every deployment scope, for 30 days. */
+/**
+ * What the "IT dashboard (mgneb desktop)" preset selects, for 30 days: every
+ * deployment scope except granting resource access, which is chosen on its
+ * own.
+ */
 export const IT_DASHBOARD_PRESET = {
-	scopes: DEPLOYMENT_TOKEN_SCOPES,
+	scopes: DEPLOYMENT_TOKEN_SCOPES.filter((scope) => scope !== API_TOKEN_SCOPES.MultisiteAccess),
 	expiryDays: 30,
 } as const;
 

@@ -12,6 +12,10 @@ import { handleApiTokenCreate } from "../../../src/api/handlers/api-tokens.js";
 import { onRequest as authMiddleware } from "../../../src/astro/middleware/auth.js";
 import { DELETE as revokeSiteToken } from "../../../src/astro/routes/api/admin/api-tokens/[id].js";
 import { POST as createSiteToken } from "../../../src/astro/routes/api/admin/api-tokens/index.js";
+import {
+	DELETE as revokeAccess,
+	POST as grantAccess,
+} from "../../../src/astro/routes/api/multisite/orgs/[orgId]/access/index.js";
 import { DELETE as revokeDeploymentToken } from "../../../src/astro/routes/api/multisite/tokens/[id].js";
 import { POST as createDeploymentToken } from "../../../src/astro/routes/api/multisite/tokens/index.js";
 import { FRESH_SIGN_IN_MAX_AGE_MS } from "../../../src/auth/deployment-token-guard.js";
@@ -33,6 +37,7 @@ const IT_SCOPES = [
 	"multisite:read",
 	"multisite:sites",
 	"multisite:people",
+	"multisite:access",
 	"multisite:teams",
 	"multisite:plugins",
 	"multisite:settings",
@@ -386,6 +391,48 @@ describe("issuing IT dashboard tokens", () => {
 		session.get.mockResolvedValue({ id: "admin-1", sid: (await editorSession.get())!.sid });
 		await refused();
 		expect(await auditEntries()).toEqual([]);
+	});
+
+	it("needs a fresh sign-in, or a multisite:access token, to grant or revoke resource access", async () => {
+		const access = (method: "POST" | "DELETE", locals: Record<string, unknown>) => {
+			const request = new Request("http://localhost/_emdash/api/multisite/orgs/org-1/access", {
+				method,
+				headers: { "Content-Type": "application/json", "X-Real-IP": CLIENT_IP },
+				body: JSON.stringify({ object: "site:site-1", relation: "admin", subject: "user:u2" }),
+			});
+			return {
+				request,
+				url: new URL(request.url),
+				params: { orgId: "org-1" },
+				locals,
+				session,
+			} as never;
+		};
+		const outcomeOf = async (response: Response) =>
+			response.status < 400 ? String(response.status) : await code(response);
+		for (const route of [grantAccess, revokeAccess]) {
+			const method = route === grantAccess ? "POST" : "DELETE";
+			session = await signedIn("admin-1", "passkey", FRESH_SIGN_IN_MAX_AGE_MS + 60_000);
+			expect(await outcomeOf(await route(access(method, adminHost("admin-1", Role.ADMIN))))).toBe(
+				"REAUTHENTICATION_REQUIRED",
+			);
+			session = await signedIn("admin-1", "passkey", 60_000);
+			expect(
+				await outcomeOf(await route(access(method, adminHost("admin-1", Role.ADMIN)))),
+			).not.toBe("REAUTHENTICATION_REQUIRED");
+			const peopleToken = adminHost("admin-1", Role.ADMIN, {
+				tokenScopes: ["multisite:people"],
+				tokenId: "token-1",
+			});
+			expect((await route(access(method, peopleToken))).status).toBe(403);
+			const accessToken = adminHost("admin-1", Role.ADMIN, {
+				tokenScopes: ["multisite:access"],
+				tokenId: "token-1",
+			});
+			expect(await outcomeOf(await route(access(method, accessToken)))).not.toMatch(
+				/REAUTHENTICATION_REQUIRED|INSUFFICIENT_SCOPE|FORBIDDEN/,
+			);
+		}
 	});
 
 	it.each(["passkey", "oauth", "magic_link"])("accepts a fresh sign-in with %s", async (method) => {

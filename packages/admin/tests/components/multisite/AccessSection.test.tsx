@@ -7,10 +7,12 @@ import { page, userEvent } from "vitest/browser";
 import "../../../dist/styles.css";
 import { AccessSection } from "../../../src/components/multisite/AccessSection";
 import type { AccessGrant, OrganizationDetail } from "../../../src/lib/api";
+import { ApiResponseError } from "../../../src/lib/api/client";
 import { layoutOverflow } from "../../utils/layout";
 import { render } from "../../utils/render";
 
 const api = vi.hoisted(() => ({
+	fetchAuthMode: vi.fn(),
 	fetchAccessGrants: vi.fn(),
 	fetchOrganizationCollections: vi.fn(),
 	grantAccess: vi.fn(),
@@ -85,7 +87,15 @@ beforeEach(() => {
 	]);
 	api.grantAccess.mockResolvedValue({ grant: grant(0), created: true });
 	api.revokeAccess.mockResolvedValue(undefined);
+	api.fetchAuthMode.mockResolvedValue({ authMode: "passkey", providersOnly: false });
 });
+
+const signInAgain = () =>
+	new ApiResponseError(
+		403,
+		"REAUTHENTICATION_REQUIRED",
+		"Sign in again, with your passkey or your sign-in provider, to change resource access",
+	);
 
 async function renderInShell(width: number, height: number) {
 	await page.viewport(width, height);
@@ -174,6 +184,32 @@ describe("AccessSection", () => {
 				subject: "team:team-news#member",
 			}),
 		);
+	});
+
+	it("asks for a fresh sign-in when granting needs one", async () => {
+		api.grantAccess.mockRejectedValue(signInAgain());
+		const { screen } = await renderInShell(1280, 800);
+		await userEvent.click(screen.getByRole("button", { name: "Grant access" }));
+		const dialog = screen.getByRole("dialog", { name: "Grant access" });
+		await userEvent.click(dialog.getByRole("combobox", { name: "Who" }));
+		await userEvent.click(screen.getByRole("option", { name: "Ravi" }));
+		await userEvent.click(dialog.getByRole("button", { name: "Grant access" }));
+		await expect.element(screen.getByRole("dialog", { name: "Confirm it's you" })).toBeVisible();
+		await expect
+			.element(
+				screen.getByText("Changing resource access needs a sign-in from the last 5 minutes."),
+			)
+			.toBeVisible();
+	});
+
+	it("asks for a fresh sign-in when removing needs one", async () => {
+		api.revokeAccess.mockRejectedValue(signInAgain());
+		const { screen } = await renderInShell(1280, 800);
+		await userEvent.click(
+			screen.getByRole("button", { name: "Remove access for Team News" }).first(),
+		);
+		await userEvent.click(screen.getByRole("button", { name: "Remove", exact: true }));
+		await expect.element(screen.getByRole("dialog", { name: "Confirm it's you" })).toBeVisible();
 	});
 
 	it.each(SCREENS)("at %ix%i the window never scrolls", async (width, height) => {

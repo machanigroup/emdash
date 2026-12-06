@@ -1,5 +1,7 @@
 import { z } from "zod";
 
+import { RELATION_NAMES } from "../../multisite/fga/model.js";
+
 const slug = z
 	.string()
 	.trim()
@@ -82,11 +84,16 @@ export const customRoleAssignBody = z
 	);
 
 const fgaRef = z.string().min(3).max(400);
+/** A relation the access model defines on some type; the handler checks it against the object's type. */
+const fgaRelation = z
+	.string()
+	.regex(/^[a-z][a-z_]{0,31}$/, "Unknown relation")
+	.refine((relation) => RELATION_NAMES.has(relation), "Unknown relation");
 
 /** A grant on a resource: `subject` gets `relation` on `object`, such as `user:{id}` editor on `collection:{siteId}/posts`. */
 export const accessTupleBody = z.object({
 	object: fgaRef,
-	relation: z.string().min(1).max(32),
+	relation: fgaRelation,
 	subject: fgaRef,
 });
 
@@ -99,7 +106,7 @@ export const accessListQuery = z.object({
 
 export const accessCheckQuery = z.object({
 	userId: z.string().min(1).max(200),
-	relation: z.string().min(1).max(32),
+	relation: fgaRelation,
 	object: fgaRef,
 });
 

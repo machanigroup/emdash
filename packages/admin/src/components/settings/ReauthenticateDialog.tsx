@@ -20,9 +20,22 @@ export interface ReauthenticateDialogProps {
 	onClose: () => void;
 	/** Called once a passkey confirmed the sign-in; retry the action here. */
 	onConfirmed: () => void;
+	/** Why a fresh sign-in is needed. Defaults to creating an IT dashboard token. */
+	reason?: string;
+	/** What to do after signing in with a provider, which leaves the page. */
+	providerHint?: string;
+	/** What to do when neither a passkey nor a provider is available. */
+	fallbackHint?: string;
 }
 
-export function ReauthenticateDialog({ open, onClose, onConfirmed }: ReauthenticateDialogProps) {
+export function ReauthenticateDialog({
+	open,
+	onClose,
+	onConfirmed,
+	reason,
+	providerHint,
+	fallbackHint,
+}: ReauthenticateDialogProps) {
 	const { t } = useLingui();
 	const [error, setError] = React.useState<string | null>(null);
 	const { data: authInfo } = useQuery({ queryKey: ["authMode"], queryFn: fetchAuthMode });
@@ -43,7 +56,7 @@ export function ReauthenticateDialog({ open, onClose, onConfirmed }: Reauthentic
 				<LayerDialog.Title>{t`Confirm it's you`}</LayerDialog.Title>
 				<LayerDialog.Description>
 					<span className="block pt-1">
-						{t`Creating an IT dashboard token needs a sign-in from the last 5 minutes.`}
+						{reason ?? t`Creating an IT dashboard token needs a sign-in from the last 5 minutes.`}
 					</span>
 				</LayerDialog.Description>
 				<LayerDialog.Body>
@@ -69,13 +82,15 @@ export function ReauthenticateDialog({ open, onClose, onConfirmed }: Reauthentic
 									return <LoginButton key={provider.id} label={t`Continue with ${name}`} />;
 								})}
 								<p className="text-sm text-kumo-subtle">
-									{t`Signing in with a provider takes you back to the dashboard. Return to Settings, API tokens and create the token within 5 minutes.`}
+									{providerHint ??
+										t`Signing in with a provider takes you back to the dashboard. Return to Settings, API tokens and create the token within 5 minutes.`}
 								</p>
 							</div>
 						)}
 						{!passkeys && providers.length === 0 && (
 							<p className="text-sm text-kumo-subtle">
-								{t`Sign out and sign in again, then create the token within 5 minutes.`}
+								{fallbackHint ??
+									t`Sign out and sign in again, then create the token within 5 minutes.`}
 							</p>
 						)}
 					</div>

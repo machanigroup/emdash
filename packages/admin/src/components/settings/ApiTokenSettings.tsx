@@ -140,6 +140,11 @@ export const API_TOKEN_SCOPE_VALUES: {
 		description: msg`Change members and their roles, invitations and custom roles, and sign people out.`,
 	},
 	{
+		scope: API_TOKEN_SCOPES.MultisiteAccess,
+		label: msg`Grant resource access`,
+		description: msg`Give and take back access to sites, collections and entries. Not part of the IT dashboard preset.`,
+	},
+	{
 		scope: API_TOKEN_SCOPES.MultisiteTeams,
 		label: msg`Manage teams`,
 		description: msg`Create, change and delete teams and their members.`,

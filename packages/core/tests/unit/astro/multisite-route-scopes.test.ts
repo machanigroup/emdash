@@ -43,8 +43,8 @@ const ROUTE_SCOPES: Record<string, Record<string, string>> = {
 	"orgs/[orgId]/access/check.ts": { GET: "multisite:read" },
 	"orgs/[orgId]/access/index.ts": {
 		GET: "multisite:read",
-		POST: "multisite:people",
-		DELETE: "multisite:people",
+		POST: "multisite:access",
+		DELETE: "multisite:access",
 	},
 	"orgs/[orgId]/collections.ts": { GET: "multisite:read" },
 	"orgs/[orgId]/index.ts": { GET: "multisite:read", PATCH: "multisite:sites" },

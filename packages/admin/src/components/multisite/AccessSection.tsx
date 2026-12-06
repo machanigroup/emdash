@@ -17,9 +17,11 @@ import {
 	type AccessGrant,
 	type OrganizationDetail,
 } from "../../lib/api";
+import { needsReauthentication } from "../../lib/api/api-tokens.js";
 import { ConfirmDialog } from "../ConfirmDialog.js";
 import { DialogError, getMutationError } from "../DialogError.js";
 import { DEFAULT_PAGE_SIZES, PagedDataTable, type PagedColumn } from "../PagedDataTable.js";
+import { ReauthenticateDialog } from "../settings/ReauthenticateDialog.js";
 
 const ALL_SITES = "";
 const WHOLE_SITE = "";
@@ -30,15 +32,34 @@ type ResourceKind = "site" | "collection" | "entry";
 
 const RELATIONS: Record<ResourceKind, string[]> = {
 	site: ["viewer", "editor", "approver", "admin"],
-	collection: ["viewer", "editor", "publisher", "approver"],
-	entry: ["viewer", "editor", "publisher", "approver"],
+	collection: ["viewer", "creator", "editor", "publisher", "deleter", "approver"],
+	entry: ["viewer", "editor", "publisher", "deleter", "approver"],
 };
+
+/** The sign-in-again dialog, worded for changing access. */
+function AccessReauthenticateDialog(props: {
+	open: boolean;
+	onClose: () => void;
+	onConfirmed: () => void;
+}) {
+	const { t } = useLingui();
+	return (
+		<ReauthenticateDialog
+			{...props}
+			reason={t`Changing resource access needs a sign-in from the last 5 minutes.`}
+			providerHint={t`Signing in with a provider takes you back to the dashboard. Return to the organization's Access tab and make the change within 5 minutes.`}
+			fallbackHint={t`Sign out and sign in again, then make the change within 5 minutes.`}
+		/>
+	);
+}
 
 function useRelationLabels(): Record<string, string> {
 	const { t } = useLingui();
 	return {
 		viewer: t`Can view`,
+		creator: t`Can create`,
 		editor: t`Can edit`,
+		deleter: t`Can delete`,
 		publisher: t`Can publish`,
 		approver: t`Can approve`,
 		admin: t`Admin`,
@@ -67,6 +88,7 @@ export function AccessSection({ org }: { org: OrganizationDetail }) {
 	const [cursors, setCursors] = React.useState<Array<string | undefined>>([undefined]);
 	const [granting, setGranting] = React.useState(false);
 	const [revoking, setRevoking] = React.useState<AccessGrant | null>(null);
+	const [revokeSignIn, setRevokeSignIn] = React.useState<AccessGrant | null>(null);
 	const cursor = cursors.at(-1);
 
 	const grants = useQuery({
@@ -88,6 +110,9 @@ export function AccessSection({ org }: { org: OrganizationDetail }) {
 		onSuccess: () => {
 			void queryClient.invalidateQueries({ queryKey: ["multisite", "access", org.id] });
 			setRevoking(null);
+		},
+		onError: (error, grant) => {
+			if (needsReauthentication(error)) setRevokeSignIn(grant);
 		},
 	});
 
@@ -252,8 +277,20 @@ export function AccessSection({ org }: { org: OrganizationDetail }) {
 				confirmLabel={t`Remove`}
 				pendingLabel={t`Removing...`}
 				isPending={revoke.isPending}
-				error={revoke.error}
+				error={needsReauthentication(revoke.error) ? null : revoke.error}
 				onConfirm={() => revoking && revoke.mutate(revoking)}
+			/>
+			<AccessReauthenticateDialog
+				open={revokeSignIn !== null}
+				onClose={() => {
+					setRevokeSignIn(null);
+					revoke.reset();
+				}}
+				onConfirmed={() => {
+					const grant = revokeSignIn;
+					setRevokeSignIn(null);
+					if (grant) revoke.mutate(grant);
+				}}
 			/>
 		</>
 	);
@@ -282,11 +319,15 @@ function GrantDialog({
 	const [entryId, setEntryId] = React.useState("");
 	const [relation, setRelation] = React.useState("editor");
 	const [subject, setSubject] = React.useState(NO_ONE);
+	const [awaitingSignIn, setAwaitingSignIn] = React.useState(false);
 	const mutation = useMutation({
 		mutationFn: () => grantAccess(org.id, { object: objectRef(), relation, subject }),
 		onSuccess: () => {
 			void queryClient.invalidateQueries({ queryKey: ["multisite", "access", org.id] });
 			onClose();
+		},
+		onError: (error) => {
+			if (needsReauthentication(error)) setAwaitingSignIn(true);
 		},
 	});
 	React.useEffect(() => {
@@ -418,7 +459,11 @@ function GrantDialog({
 								</Select.Option>
 							))}
 						</Select>
-						<DialogError message={getMutationError(mutation.error)} />
+						<DialogError
+							message={
+								needsReauthentication(mutation.error) ? null : getMutationError(mutation.error)
+							}
+						/>
 					</form>
 				</LayerDialog.Body>
 				<LayerDialog.Actions dismissLabel={t`Cancel`}>
@@ -427,6 +472,17 @@ function GrantDialog({
 					</LayerDialog.Action>
 				</LayerDialog.Actions>
 			</LayerDialog.Content>
+			<AccessReauthenticateDialog
+				open={awaitingSignIn}
+				onClose={() => {
+					setAwaitingSignIn(false);
+					mutation.reset();
+				}}
+				onConfirmed={() => {
+					setAwaitingSignIn(false);
+					mutation.mutate();
+				}}
+			/>
 		</LayerDialog.Root>
 	);
 }

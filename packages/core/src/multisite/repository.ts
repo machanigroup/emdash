@@ -4,7 +4,7 @@ import { ulid } from "ulidx";
 
 import { removeOrgRoleAssignments } from "./custom-roles.js";
 import { MultiSiteError } from "./errors.js";
-import { removeOrgTuplesForUser } from "./fga/tuples.js";
+import { removeOrgTuplesForUser, type StoredTuple } from "./fga/tuples.js";
 import { requireHostname } from "./hosts.js";
 import { parseSiteLocales } from "./locales.js";
 import { removeFromOrgTeams } from "./teams.js";
@@ -111,8 +111,8 @@ export async function removeOrgMember(
 	db: Kysely<ControlPlaneDatabase>,
 	orgId: string,
 	userId: string,
-): Promise<void> {
-	await db.transaction().execute(async (trx) => {
+): Promise<StoredTuple[]> {
+	return db.transaction().execute(async (trx) => {
 		await trx
 			.deleteFrom("_emdash_site_role_overrides")
 			.where("user_id", "=", userId)
@@ -124,12 +124,13 @@ export async function removeOrgMember(
 			.execute();
 		await removeFromOrgTeams(trx, orgId, userId);
 		await removeOrgRoleAssignments(trx, orgId, userId);
-		await removeOrgTuplesForUser(trx, orgId, userId);
+		const grants = await removeOrgTuplesForUser(trx, orgId, userId);
 		await trx
 			.deleteFrom("_emdash_org_members")
 			.where("org_id", "=", orgId)
 			.where("user_id", "=", userId)
 			.execute();
+		return grants;
 	});
 }
 
