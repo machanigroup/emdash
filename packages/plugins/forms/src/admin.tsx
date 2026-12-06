@@ -26,7 +26,7 @@ import {
 	DotsThree,
 	Star as StarIcon,
 	Eye,
-	Export,
+	DownloadSimple,
 	Envelope,
 	ListBullets,
 	ArrowLeft,
@@ -1416,7 +1416,7 @@ function SubmissionsPage() {
 	const selectedForm = forms.find((f) => f.id === selectedFormId);
 	const formItems = forms.map((f) => ({ label: f.name, value: f.id }));
 	const statusItems = [
-		{ label: "All Status", value: "" },
+		{ label: "All statuses", value: "all" },
 		{ label: "New", value: "new" },
 		{ label: "Read", value: "read" },
 		{ label: "Archived", value: "archived" },
@@ -1428,24 +1428,25 @@ function SubmissionsPage() {
 				title="Submissions"
 				actions={
 					canManage && (
-						<>
-							<Button
-								variant="outline"
-								icon={<Export />}
-								onClick={() => void handleExport("csv")}
-								disabled={submissions.length === 0}
-							>
-								CSV
-							</Button>
-							<Button
-								variant="outline"
-								icon={<Export />}
-								onClick={() => void handleExport("json")}
-								disabled={submissions.length === 0}
-							>
-								JSON
-							</Button>
-						</>
+						<DropdownMenu>
+							<DropdownMenu.Trigger
+								render={
+									<Button
+										variant="outline"
+										icon={<DownloadSimple aria-hidden="true" />}
+										disabled={submissions.length === 0}
+									>
+										Export
+									</Button>
+								}
+							/>
+							<DropdownMenu.Content align="end">
+								<DropdownMenu.Item onClick={() => void handleExport("csv")}>CSV</DropdownMenu.Item>
+								<DropdownMenu.Item onClick={() => void handleExport("json")}>
+									JSON
+								</DropdownMenu.Item>
+							</DropdownMenu.Content>
+						</DropdownMenu>
 					)
 				}
 			/>
@@ -1461,7 +1462,7 @@ function SubmissionsPage() {
 
 			{/* Filters */}
 			<div className="flex flex-wrap items-center gap-3">
-				<div className="w-full min-w-0 @xl:w-80">
+				<div className="w-full min-w-0 @xl:w-auto @xl:max-w-2xl @xl:flex-1">
 					<Select
 						className="w-full min-w-0"
 						value={selectedFormId}
@@ -1473,8 +1474,8 @@ function SubmissionsPage() {
 				<div className="w-40">
 					<Select
 						className="w-full min-w-0"
-						value={statusFilter}
-						onValueChange={(v) => setStatusFilter(v ?? "")}
+						value={statusFilter || "all"}
+						onValueChange={(v) => setStatusFilter(!v || v === "all" ? "" : v)}
 						items={statusItems}
 						aria-label="Filter by status"
 					/>

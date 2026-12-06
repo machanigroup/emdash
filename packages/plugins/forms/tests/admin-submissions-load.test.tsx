@@ -23,6 +23,15 @@ vi.mock("@cloudflare/kumo", () => ({
 		</button>
 	),
 	Checkbox: () => null,
+	DropdownMenu: Object.assign(({ children }: { children?: React.ReactNode }) => <>{children}</>, {
+		Trigger: ({ render: trigger }: { render: React.ReactNode }) => <>{trigger}</>,
+		Content: ({ children }: { children?: React.ReactNode }) => <div role="menu">{children}</div>,
+		Item: ({ children, onClick }: { children?: React.ReactNode; onClick?: () => void }) => (
+			<button type="button" role="menuitem" onClick={onClick}>
+				{children}
+			</button>
+		),
+	}),
 	Input: () => null,
 	Loader: () => <div role="status" aria-label="Loading" />,
 	Select: ({
@@ -285,6 +294,16 @@ describe("Submissions permissions", () => {
 		await settle(request, ok(data));
 		return screen.getByText("Alice");
 	}
+
+	it("offers one Export menu and shows All statuses as a value", async () => {
+		await loadSubmissions({ items: [submission("s1", "Alice")], canManage: true });
+
+		expect(screen.getByRole("button", { name: "Export" })).toBeTruthy();
+		const formats = within(screen.getByRole("menu")).getAllByRole("menuitem");
+		expect(formats.map((item) => item.textContent)).toEqual(["CSV", "JSON"]);
+		const status = screen.getByRole("combobox", { name: "Filter by status" }) as HTMLSelectElement;
+		expect(status.value).toBe("all");
+	});
 
 	it("hides all write and export controls for an Editor while keeping the row openable", async () => {
 		const alice = await loadSubmissions({
