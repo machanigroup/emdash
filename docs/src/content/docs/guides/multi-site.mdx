@@ -113,8 +113,10 @@ On an organization's page, **Access** lists every grant in a paged table. **Gran
 | Access | On a site | On a collection | On an entry |
 | --- | --- | --- | --- |
 | Can view | Every collection | The collection and its entries | The entry |
+| Can create | | Create drafts | |
 | Can edit | Every collection | Create drafts, and save any entry | Save the entry |
 | Can publish | | Publish, unpublish, schedule and delete | The same, on the entry |
+| Can delete | | Delete any entry | Delete the entry |
 | Can approve | Every collection | Approve reviews | Approve the entry's review |
 | Admin | Edit and approve everywhere, publish in every collection | | |
 
@@ -123,13 +125,18 @@ Access is inherited downwards: from the organization to its sites, from a site t
 > [!IMPORTANT]
 > Grants only add access, and only for members of the site's organization. A grant never lowers a role, and with no grants nothing changes. Taking a grant back, or the person leaving the organization, applies on their next request.
 
-The server applies grants to REST content routes, MCP content tools and co-editing saves: when the person's role or custom role doesn't allow a request, it runs at the level the request needs (Contributor to view, Editor otherwise) if a grant allows it on that entry or collection. Content lists aren't filtered by grants yet, so give **Can view** on the collection to someone who needs to browse it.
+The server applies grants to REST content routes, MCP content tools and co-editing saves: when the person's role or custom role doesn't allow a request, it runs at the level the request needs (Contributor to view, Editor otherwise) if a grant allows it on that entry or collection. Plugin editor extension routes, and any other route below an entry that isn't one of the CMS's own, are never opened by a grant; they keep the role check. Content lists aren't filtered by grants yet, so give **Can view** on the collection to someone who needs to browse it.
 
-Every grant and revoke is written to the audit log (`fga_tuple_write`, `fga_tuple_delete`) with who did it and their IP address.
+> [!NOTE]
+> **Can view** also lets the person start comment threads on what they can see, as custom roles do.
 
-### Copy custom roles into grants
+Granting and revoking need a sign-in from the last 5 minutes, with a passkey or the sign-in provider, or an IT dashboard token with the `multisite:access` scope. While `resourceAccess` is off, granting and revoking answer `409 RESOURCE_ACCESS_OFF`, so no grant waits unreviewed for the switch. An entry is named by its ID, not its slug.
 
-`POST /_emdash/api/multisite/orgs/:orgId/access/import-roles` writes the grants equal to the organization's custom-role assignments, so **Access** shows them. Running it again writes only what is new. A grant is written only when the custom role has every action it allows (**Can edit** needs create and edit, **Can publish** needs publish and delete), so grants never allow more than the role did. Media and settings access, other actions, and organization-wide roles on sites where the person has a site role of their own stay with the custom role, and the response lists them under `skipped`. Custom roles stay in force.
+Every grant and revoke is written to the audit log (`fga_tuple_write`, `fga_tuple_delete`) with who did it and their IP address, in the same transaction as the change. Refused attempts are recorded as failures, and the grants removed when a member leaves or a team is deleted are recorded one by one.
+
+### How custom roles would map to grants
+
+`GET /_emdash/api/multisite/orgs/:orgId/access/import-roles` lists what each custom-role assignment would map to as grants (`mappings`) and what no grant covers exactly (`gaps`). It writes nothing: custom roles stay in force and stay the only source of that access, so taking back or changing a role still applies on the person's next request. A relation is listed only when the role has every action it allows (**Can edit** needs create and edit, **Can publish** needs publish and delete), so the mapping never allows more than the role. Media and settings access, editing without creating, publishing without deleting, and organization-wide roles on sites where the person has a site role of their own are listed as gaps.
 
 ### Check and explain
 
@@ -217,9 +224,10 @@ The IT team's desktop app manages the deployment through the `/_emdash/api/multi
 
 | Scope | Allows | Routes |
 | --- | --- | --- |
-| `multisite:read` | Read sites, organizations, people, teams, custom roles, resource access, the plugin store and health. | `GET /multisite/health`<br/>`GET /multisite/orgs/:orgId/access`<br/>`GET /multisite/orgs/:orgId/access/check`<br/>`GET /multisite/orgs/:orgId/collections`<br/>`GET /multisite/orgs/:orgId`<br/>`GET /multisite/orgs/:orgId/invite-email`<br/>`GET /multisite/orgs/:orgId/roles`<br/>`GET /multisite/orgs/:orgId/teams`<br/>`GET /multisite/orgs`<br/>`GET /multisite/people`<br/>`GET /multisite/plugin-store`<br/>`GET /multisite/plugin-store/sites/:siteId`<br/>`GET /multisite/refs`<br/>`GET /multisite/sites` |
+| `multisite:read` | Read sites, organizations, people, teams, custom roles, resource access, the plugin store and health. | `GET /multisite/health`<br/>`GET /multisite/orgs/:orgId/access`<br/>`GET /multisite/orgs/:orgId/access/check`<br/>`GET /multisite/orgs/:orgId/access/import-roles`<br/>`GET /multisite/orgs/:orgId/collections`<br/>`GET /multisite/orgs/:orgId`<br/>`GET /multisite/orgs/:orgId/invite-email`<br/>`GET /multisite/orgs/:orgId/roles`<br/>`GET /multisite/orgs/:orgId/teams`<br/>`GET /multisite/orgs`<br/>`GET /multisite/people`<br/>`GET /multisite/plugin-store`<br/>`GET /multisite/plugin-store/sites/:siteId`<br/>`GET /multisite/refs`<br/>`GET /multisite/sites` |
 | `multisite:sites` | Add organizations and sites, and change a site's name, hostnames, logo and status. | `PATCH /multisite/orgs/:orgId`<br/>`POST /multisite/orgs/:orgId/sites`<br/>`POST /multisite/orgs`<br/>`PATCH /multisite/sites/:siteId`<br/>`PUT /multisite/sites/:siteId/logo`<br/>`POST /multisite/sites/:siteId/logo` |
-| `multisite:people` | Add and remove members, change their roles, custom roles and resource access, cancel or resend invitations, bring in a site's accounts, and sign a person out everywhere. | `POST /multisite/orgs/:orgId/access`<br/>`DELETE /multisite/orgs/:orgId/access`<br/>`POST /multisite/orgs/:orgId/access/import-roles`<br/>`DELETE /multisite/orgs/:orgId/invites/:email`<br/>`POST /multisite/orgs/:orgId/invites/:email/resend`<br/>`PATCH /multisite/orgs/:orgId/members/:userId`<br/>`DELETE /multisite/orgs/:orgId/members/:userId`<br/>`POST /multisite/orgs/:orgId/members`<br/>`DELETE /multisite/orgs/:orgId/roles/:roleId/assignments/:assignmentId`<br/>`POST /multisite/orgs/:orgId/roles/:roleId/assignments`<br/>`PUT /multisite/orgs/:orgId/roles/:roleId`<br/>`DELETE /multisite/orgs/:orgId/roles/:roleId`<br/>`POST /multisite/orgs/:orgId/roles`<br/>`DELETE /multisite/people/:userId/sessions`<br/>`POST /multisite/sites/:siteId/import-accounts`<br/>`PUT /multisite/sites/:siteId/roles/:userId`<br/>`DELETE /multisite/sites/:siteId/roles/:userId` |
+| `multisite:people` | Add and remove members, change their roles and custom roles, cancel or resend invitations, bring in a site's accounts, and sign a person out everywhere. | `DELETE /multisite/orgs/:orgId/invites/:email`<br/>`POST /multisite/orgs/:orgId/invites/:email/resend`<br/>`PATCH /multisite/orgs/:orgId/members/:userId`<br/>`DELETE /multisite/orgs/:orgId/members/:userId`<br/>`POST /multisite/orgs/:orgId/members`<br/>`DELETE /multisite/orgs/:orgId/roles/:roleId/assignments/:assignmentId`<br/>`POST /multisite/orgs/:orgId/roles/:roleId/assignments`<br/>`PUT /multisite/orgs/:orgId/roles/:roleId`<br/>`DELETE /multisite/orgs/:orgId/roles/:roleId`<br/>`POST /multisite/orgs/:orgId/roles`<br/>`DELETE /multisite/people/:userId/sessions`<br/>`POST /multisite/sites/:siteId/import-accounts`<br/>`PUT /multisite/sites/:siteId/roles/:userId`<br/>`DELETE /multisite/sites/:siteId/roles/:userId` |
+| `multisite:access` | Grant and revoke resource access. Not part of the IT dashboard preset. | `POST /multisite/orgs/:orgId/access`<br/>`DELETE /multisite/orgs/:orgId/access` |
 | `multisite:teams` | Create, change and delete teams and their members. | `PATCH /multisite/orgs/:orgId/teams/:teamId`<br/>`DELETE /multisite/orgs/:orgId/teams/:teamId`<br/>`PUT /multisite/orgs/:orgId/teams/:teamId/members/:userId`<br/>`DELETE /multisite/orgs/:orgId/teams/:teamId/members/:userId`<br/>`POST /multisite/orgs/:orgId/teams` |
 | `multisite:plugins` | Install and remove plugins from the plugin store on a site, and check for new releases. | `POST /multisite/plugin-store/check`<br/>`POST /multisite/plugin-store/sites/:siteId/:slug`<br/>`DELETE /multisite/plugin-store/sites/:siteId/:slug` |
 | `multisite:settings` | Deployment settings, such as sending a test of the invitation email. | `POST /multisite/orgs/:orgId/invite-email` |

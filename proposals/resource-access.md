@@ -83,7 +83,11 @@ Behind `multiSite.resourceAccess`, off by default.
 
 ## Custom roles
 
-`migrateCustomRolesToTuples` (and `POST /_emdash/api/multisite/orgs/{orgId}/access/import-roles`) writes the tuples equal to each custom-role assignment, on collections: `viewer` for any grant, `editor` when the grant has create and edit, `publisher` when it has publish and delete, `approver` for approve. A relation is written only when the role has every action enforcement gives it, so tuples never allow more than the role. All collections (`*`) becomes the site's current collections. An organization-wide assignment carries over on each active site where it applies today. Everything else (media and settings access, create without edit, edit without create, publish without delete, sites where the person has their own site role) stays with the custom role and is reported. It is idempotent: running it again writes nothing new. Custom roles stay in force.
+Custom-role assignments are never copied into tuples. A copy would outlive the role: unassigning or deleting it, removing an action, or giving the person a narrower site role wouldn't take the copied tuples back, and a team tuple would also reach people added to the team later. Custom roles stay in force and stay the only source of that access.
+
+`mapCustomRolesToAccess` (and `GET /_emdash/api/multisite/orgs/{orgId}/access/import-roles`) reports what each assignment would map to, on collections: `viewer` for any grant, `creator` for create, `editor` for create and edit, `publisher` for publish and delete, `deleter` for delete, `approver` for approve. A relation is listed only when the role has every action enforcement gives it, so the mapping never allows more than the role. All collections (`*`) becomes the site's current collections. An organization-wide assignment maps on each active site where it applies today. Everything else (media and settings access, edit without create, publish without delete, sites where the person has their own site role) is reported as a gap. It writes nothing.
+
+If an exact mapping is wanted later, it should be derived from the assignments at check time (as contextual tuples), not stored.
 
 ## Not yet done
 

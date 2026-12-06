@@ -41,7 +41,7 @@ const ROUTE_SCOPES: Record<string, Record<string, string>> = {
 	"insights.ts": { GET: "admin" },
 	"media-sources.ts": { GET: "admin" },
 	"orgs/[orgId]/access/check.ts": { GET: "multisite:read" },
-	"orgs/[orgId]/access/import-roles.ts": { POST: "multisite:people" },
+	"orgs/[orgId]/access/import-roles.ts": { GET: "multisite:read" },
 	"orgs/[orgId]/access/index.ts": {
 		GET: "multisite:read",
 		POST: "multisite:access",

@@ -48,8 +48,8 @@ import {
 import { MultiSiteError } from "../../multisite/errors.js";
 import { type CheckResult, createFgaEvaluator } from "../../multisite/fga/evaluator.js";
 import {
-	migrateCustomRolesToTuples,
-	type RoleImportSkip,
+	mapCustomRolesToAccess,
+	type RoleMappingReport,
 } from "../../multisite/fga/from-custom-roles.js";
 import {
 	type FgaObject,
@@ -2419,28 +2419,21 @@ export async function handleCheckAccess(
 	}
 }
 
-/** What copying an organization's custom roles into grants did. */
-export interface RoleImportResult {
-	written: number;
-	existing: number;
-	skipped: RoleImportSkip[];
-}
-
 /**
- * Copies the organization's custom-role assignments into grants, so the
- * Access tab shows and explains them. Running it again writes only what is
- * new. Custom roles stay in force. Each grant written is audited.
+ * What the organization's custom-role assignments would map to as resource
+ * access relations, and the gaps. Report only: it writes nothing, and custom
+ * roles stay in force. Grants copied from a role would outlive changes to the
+ * role, so they are never stored.
  */
 export async function handleImportCustomRoles(
 	ctx: MultiSiteHandlerContext,
 	actor: MultiSiteActor,
 	orgId: string,
-): Promise<ApiResult<RoleImportResult>> {
+): Promise<ApiResult<RoleMappingReport>> {
 	try {
 		const denied = await checkOrgPermission(ctx, actor, orgId, "orgs:members");
 		if (denied) return denied;
-		const report = await migrateCustomRolesToTuples(ctx.controlPlane, orgId, {
-			createdBy: actor.id,
+		const report = await mapCustomRolesToAccess(ctx.controlPlane, orgId, {
 			collectionsOf: async (siteId) => {
 				const siteDb = await ctx.siteDatabase(siteId);
 				if (!siteDb) return [];
@@ -2448,22 +2441,8 @@ export async function handleImportCustomRoles(
 				return rows.map((row) => row.slug);
 			},
 		});
-		for (const tuple of report.written) {
-			const object = formatObject(tuple.object);
-			const subject = formatSubject(tuple.subject);
-			// oxlint-disable-next-line no-await-in-loop -- one audit entry per grant, in order
-			await audit(ctx, actor, {
-				action: "fga_tuple_write",
-				resourceType: "fga_tuple",
-				resourceId: `${object}#${tuple.relation}@${subject}`,
-				details: { orgId, object, relation: tuple.relation, subject, source: "custom_roles" },
-			});
-		}
-		return {
-			success: true,
-			data: { written: report.written.length, existing: report.existing, skipped: report.skipped },
-		};
+		return { success: true, data: report };
 	} catch (error) {
-		return fromError(error, "Failed to copy custom roles into access");
+		return fromError(error, "Failed to map custom roles to access");
 	}
 }

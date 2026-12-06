@@ -3,43 +3,46 @@ import type { Kysely } from "kysely";
 import type { CollectionAction } from "../custom-access.js";
 import { ALL_COLLECTIONS } from "../custom-access.js";
 import { type CustomRole, type CustomRoleAssignment, listOrgRoles } from "../custom-roles.js";
-import { MultiSiteError } from "../errors.js";
 import type { ControlPlaneDatabase } from "../types.js";
-import {
-	type FgaSubject,
-	type FgaTuple,
-	formatObject,
-	formatSubject,
-	isObjectId,
-} from "./model.js";
-import { writeTuple } from "./tuples.js";
+import { type FgaSubject, formatSubject, isObjectId } from "./model.js";
 
 /**
- * The relations a collection grant carries over as, and the actions each
- * needs. A relation is written only when the grant has every action it
- * needs, because enforcement gives a relation all of them: editor saves and
- * creates, publisher publishes and deletes. Tuples therefore never allow more
- * than the custom role did.
+ * The relations a collection grant maps to, and the actions each gives.
+ * Enforcement gives a relation all of its actions (`creator` creates,
+ * `editor` saves and creates, `publisher` publishes and deletes, `deleter`
+ * deletes), so a relation is listed only when the role has every one of them:
+ * the mapping never allows more than the role does.
  */
 const RELATION_ACTIONS: ReadonlyArray<[relation: string, actions: CollectionAction[]]> = [
 	["viewer", ["view"]],
+	["creator", ["create"]],
 	["editor", ["create", "edit"]],
 	["publisher", ["publish", "delete"]],
+	["deleter", ["delete"]],
 	["approver", ["approve"]],
 ];
 
-/** The relations a grant's actions carry over as, and the actions none of them covers. */
+/** Relations another listed relation already includes. */
+const INCLUDED_IN: ReadonlyArray<[relation: string, includedIn: string]> = [
+	["creator", "editor"],
+	["deleter", "publisher"],
+];
+
+/** The relations a grant's actions map to exactly, and the actions none of them covers. */
 export function relationsForActions(actions: readonly CollectionAction[]): {
 	relations: string[];
 	left: CollectionAction[];
 } {
 	const held = new Set(actions);
-	const relations: string[] = [];
+	let relations: string[] = [];
 	const covered = new Set<CollectionAction>();
 	for (const [relation, needs] of RELATION_ACTIONS) {
 		if (!needs.every((action) => held.has(action))) continue;
 		relations.push(relation);
 		for (const action of needs) covered.add(action);
+	}
+	for (const [relation, includedIn] of INCLUDED_IN) {
+		if (relations.includes(includedIn)) relations = relations.filter((name) => name !== relation);
 	}
 	// Every action lets the person open the collection, as the custom role does.
 	if (held.size > 0 && !relations.includes("viewer")) relations.unshift("viewer");
@@ -60,13 +63,24 @@ export interface RoleImportSkip {
 	detail?: string;
 }
 
-export interface RoleImportReport {
-	/** Tuples written now. */
-	written: FgaTuple[];
-	/** Tuples that were already stored. */
-	existing: number;
-	/** What stays enforced only by the custom role. */
-	skipped: RoleImportSkip[];
+/** What one custom-role assignment would map to on one collection of one site. */
+export interface RoleMapping {
+	roleId: string;
+	roleName: string;
+	assignmentId: string;
+	/** `user:{id}` or `team:{id}#member`. */
+	subject: string;
+	siteId: string;
+	/** `collection:{siteId}/{slug}`. */
+	object: string;
+	relations: string[];
+}
+
+export interface RoleMappingReport {
+	/** What each assignment would map to. Nothing is written. */
+	mappings: RoleMapping[];
+	/** What no relation maps to exactly, and stays enforced only by the custom role. */
+	gaps: RoleImportSkip[];
 }
 
 interface SiteContext {
@@ -139,27 +153,25 @@ function subjectOf(assignment: CustomRoleAssignment): FgaSubject | null {
 }
 
 /**
- * Writes the tuples equal to an organization's custom-role assignments, so
- * the Access screen shows and explains them. Idempotent: tuples already
- * stored are counted, not written again.
+ * Lists what an organization's custom-role assignments would map to as
+ * resource access relations, and the gaps no relation covers exactly.
+ * Writes nothing: grants copied from a role would outlive changes to the role
+ * or its assignments, so custom roles stay the only source of that access.
+ * The report is for planning an exact mapping later.
  *
- * A role given on one site carries over on that site. A role given on the
- * whole organization carries over on each active site where it applies
- * today: not where the person has a site role or a custom role of their own
- * on the site, which take precedence over it. "All collections" carries over
- * as each collection the site has now (`collectionsOf`). Media and settings
- * access, and actions no relation covers on its own (creating without
- * editing, deleting without publishing), stay with the custom role and are
- * reported in `skipped`. Custom roles stay in force either way.
+ * A role given on one site maps on that site. A role given on the whole
+ * organization maps on each active site where it applies today: not where
+ * the person has a site role or a custom role of their own on the site,
+ * which take precedence over it. "All collections" maps to each collection
+ * the site has now (`collectionsOf`). Media and settings access, and actions
+ * no relation covers exactly (editing without creating, publishing without
+ * deleting), are reported as gaps.
  */
-export async function migrateCustomRolesToTuples(
+export async function mapCustomRolesToAccess(
 	db: Kysely<ControlPlaneDatabase>,
 	orgId: string,
-	options: {
-		collectionsOf: (siteId: string) => Promise<string[]>;
-		createdBy: string | null;
-	},
-): Promise<RoleImportReport> {
+	options: { collectionsOf: (siteId: string) => Promise<string[]> },
+): Promise<RoleMappingReport> {
 	const roles = await listOrgRoles(db, orgId);
 	const contexts = await siteContexts(db, orgId, roles);
 	const members = await teamMembersOf(db, orgId);
@@ -172,14 +184,14 @@ export async function migrateCustomRolesToTuples(
 		}
 		return cached;
 	};
-	const report: RoleImportReport = { written: [], existing: 0, skipped: [] };
+	const report: RoleMappingReport = { mappings: [], gaps: [] };
 
 	for (const role of roles) {
 		for (const assignment of role.assignments) {
 			const subject = subjectOf(assignment);
 			if (!subject) continue;
-			const skip = (reason: RoleImportSkip["reason"], siteId: string | null, detail?: string) =>
-				report.skipped.push({
+			const gap = (reason: RoleImportSkip["reason"], siteId: string | null, detail?: string) =>
+				report.gaps.push({
 					roleId: role.id,
 					roleName: role.name,
 					assignmentId: assignment.id,
@@ -188,7 +200,7 @@ export async function migrateCustomRolesToTuples(
 					...(detail ? { detail } : {}),
 				});
 			if (role.media !== "none" || role.settings !== "none") {
-				skip("media_or_settings", assignment.siteId);
+				gap("media_or_settings", assignment.siteId);
 			}
 			const people = assignment.userId
 				? [assignment.userId]
@@ -199,7 +211,7 @@ export async function migrateCustomRolesToTuples(
 			} else {
 				for (const [siteId, context] of contexts) {
 					if (people.some((userId) => context.narrowed.has(userId))) {
-						skip("narrower_on_site", siteId);
+						gap("narrower_on_site", siteId);
 					} else {
 						sites.push(siteId);
 					}
@@ -209,7 +221,7 @@ export async function migrateCustomRolesToTuples(
 				for (const grant of role.grants) {
 					const { relations, left } = relationsForActions(grant.actions);
 					if (left.length > 0) {
-						skip("actions_not_carried_over", siteId, `${grant.collection}: ${left.join(", ")}`);
+						gap("actions_not_carried_over", siteId, `${grant.collection}: ${left.join(", ")}`);
 					}
 					// oxlint-disable-next-line no-await-in-loop -- one site's collections, read once and cached
 					const collections =
@@ -217,25 +229,19 @@ export async function migrateCustomRolesToTuples(
 					for (const collection of collections) {
 						const id = `${siteId}/${collection}`;
 						if (!isObjectId("collection", id)) {
-							skip("unknown_collection", siteId, collection);
+							gap("unknown_collection", siteId, collection);
 							continue;
 						}
-						for (const relation of relations) {
-							const tuple: FgaTuple = { object: { type: "collection", id }, relation, subject };
-							try {
-								// oxlint-disable-next-line no-await-in-loop -- each write is checked against the model on its own
-								const result = await writeTuple(db, tuple, options.createdBy);
-								if (result.created) report.written.push(tuple);
-								else report.existing++;
-							} catch (error) {
-								if (!(error instanceof MultiSiteError)) throw error;
-								skip(
-									"unknown_collection",
-									siteId,
-									`${formatObject(tuple.object)} ${relation} ${formatSubject(subject)}`,
-								);
-							}
-						}
+						if (relations.length === 0) continue;
+						report.mappings.push({
+							roleId: role.id,
+							roleName: role.name,
+							assignmentId: assignment.id,
+							subject: formatSubject(subject),
+							siteId,
+							object: `collection:${id}`,
+							relations,
+						});
 					}
 				}
 			}

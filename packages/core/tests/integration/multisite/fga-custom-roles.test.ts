@@ -131,35 +131,41 @@ describeEachDialect("custom roles copied into resource access", (dialect) => {
 		return page.items.map((item) => `${item.object}#${item.relation}@${item.subject}`).toSorted();
 	}
 
-	it("copies a site role into collection grants, and running it again writes nothing", async () => {
+	async function fgaAudits(): Promise<number> {
+		const rows = await db.db
+			.selectFrom("audit_logs")
+			.select("action")
+			.where("action", "like", "fga_%")
+			.execute();
+		return rows.length;
+	}
+
+	it("reports what a site role maps to and the gaps, and writes nothing", async () => {
 		const role = ok(await handleCreateRole(ctx, admin, orgId, roleInput(careersEditor)));
 		ok(await handleAssignRole(ctx, admin, orgId, role.id, { siteId: homes, userId: sam.id }));
 
-		const first = ok(await handleImportCustomRoles(ctx, admin, orgId));
-		expect(first.written).toBe(2);
-		expect(await grants()).toEqual([
-			`collection:${homes}/careers#editor@user:${sam.id}`,
-			`collection:${homes}/careers#viewer@user:${sam.id}`,
+		const report = ok(await handleImportCustomRoles(ctx, admin, orgId));
+		expect(report.mappings).toEqual([
+			expect.objectContaining({
+				roleId: role.id,
+				subject: `user:${sam.id}`,
+				siteId: homes,
+				object: `collection:${homes}/careers`,
+				relations: ["viewer", "editor"],
+			}),
 		]);
-		expect(first.skipped).toEqual(
+		expect(report.gaps).toEqual(
 			expect.arrayContaining([
 				expect.objectContaining({ reason: "actions_not_carried_over", detail: "careers: publish" }),
 				expect.objectContaining({ reason: "media_or_settings" }),
 			]),
 		);
-
-		const again = ok(await handleImportCustomRoles(ctx, admin, orgId));
-		expect(again).toMatchObject({ written: 0, existing: 2 });
-		expect(await grants()).toHaveLength(2);
-		const audited = await db.db
-			.selectFrom("audit_logs")
-			.select("action")
-			.where("action", "=", "fga_tuple_write")
-			.execute();
-		expect(audited).toHaveLength(2);
+		expect(await grants()).toEqual([]);
+		expect(await fgaAudits()).toBe(0);
+		expect(await controlPlane.selectFrom("_emdash_fga_tuples").selectAll().execute()).toEqual([]);
 	});
 
-	it("carries a team's organization role over to each site where it applies", async () => {
+	it("maps a team's organization role on each site where it applies", async () => {
 		const team = ok(await handleCreateTeam(ctx, admin, orgId, { name: "Legal", slug: "legal" }));
 		ok(await handleAddTeamMember(ctx, admin, orgId, team.id, ravi.id));
 		const reviewer = ok(
@@ -184,18 +190,20 @@ describeEachDialect("custom roles copied into resource access", (dialect) => {
 		ok(await handleAssignRole(ctx, admin, orgId, narrow.id, { siteId: life, userId: ravi.id }));
 
 		const report = ok(await handleImportCustomRoles(ctx, admin, orgId));
-		expect(report.skipped).toEqual(
+		expect(report.gaps).toEqual(
 			expect.arrayContaining([
 				expect.objectContaining({ reason: "narrower_on_site", siteId: life }),
 			]),
 		);
-		expect(await grants()).toEqual(
+		expect(
+			report.mappings.map((m) => `${m.object}#${m.relations.join(",")}@${m.subject}`).toSorted(),
+		).toEqual(
 			[
-				`collection:${homes}/pages#approver@team:${team.id}#member`,
-				`collection:${homes}/pages#viewer@team:${team.id}#member`,
+				`collection:${homes}/pages#viewer,approver@team:${team.id}#member`,
 				`collection:${life}/posts#viewer@user:${ravi.id}`,
 			].toSorted(),
 		);
+		// Nothing was stored, so the role, not a grant, is what allows it.
 		const check = ok(
 			await handleCheckAccess(ctx, admin, orgId, {
 				userId: ravi.id,
@@ -203,10 +211,10 @@ describeEachDialect("custom roles copied into resource access", (dialect) => {
 				object: `entry:${homes}/pages/01E`,
 			}),
 		);
-		expect(check.allowed).toBe(true);
+		expect(check.allowed).toBe(false);
 	});
 
-	it("expands All collections to the site's collections", async () => {
+	it("maps All collections to the site's collections", async () => {
 		const all = ok(
 			await handleCreateRole(ctx, admin, orgId, {
 				name: "Everything editor",
@@ -219,8 +227,12 @@ describeEachDialect("custom roles copied into resource access", (dialect) => {
 		ok(await handleAssignRole(ctx, admin, orgId, all.id, { siteId: homes, userId: sam.id }));
 		const collections = await db.db.selectFrom("_emdash_collections").select("slug").execute();
 		const report = ok(await handleImportCustomRoles(ctx, admin, orgId));
-		expect(report.written).toBe(collections.length * 3);
-		expect(report.skipped).toEqual([]);
+		expect(report.mappings).toHaveLength(collections.length);
+		for (const mapping of report.mappings) {
+			expect(mapping.relations).toEqual(["viewer", "editor", "publisher"]);
+		}
+		expect(report.gaps).toEqual([]);
+		expect(await grants()).toEqual([]);
 	});
 
 	it("refuses people who can't manage the organization's members", async () => {
@@ -230,11 +242,11 @@ describeEachDialect("custom roles copied into resource access", (dialect) => {
 });
 
 describe("relationsForActions", () => {
-	it("writes a relation only when the role has every action it allows", () => {
+	it("maps to a relation only when the role has every action it allows", () => {
 		expect(relationsForActions(["view"])).toEqual({ relations: ["viewer"], left: [] });
 		expect(relationsForActions(["view", "create"])).toEqual({
-			relations: ["viewer"],
-			left: ["create"],
+			relations: ["viewer", "creator"],
+			left: [],
 		});
 		expect(relationsForActions(["edit"])).toEqual({ relations: ["viewer"], left: ["edit"] });
 		expect(relationsForActions(["view", "create", "edit"])).toEqual({
@@ -244,6 +256,10 @@ describe("relationsForActions", () => {
 		expect(relationsForActions(["view", "publish"])).toEqual({
 			relations: ["viewer"],
 			left: ["publish"],
+		});
+		expect(relationsForActions(["view", "delete"])).toEqual({
+			relations: ["viewer", "deleter"],
+			left: [],
 		});
 		expect(relationsForActions(["view", "create", "edit", "publish", "delete", "approve"])).toEqual(
 			{
