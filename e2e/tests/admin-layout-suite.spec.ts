@@ -95,7 +95,7 @@ const MULTISITE_SCREENS: Array<{
 	name: string;
 	route: string;
 	url: string;
-	then?: (page: Page) => Promise<void>;
+	interact?: (page: Page) => Promise<void>;
 }> = [
 	{
 		name: "/organizations/$orgId?tab=members",
@@ -106,7 +106,7 @@ const MULTISITE_SCREENS: Array<{
 		name: "/users with a person's permissions open",
 		route: "/users",
 		url: "/users",
-		then: async (page) => {
+		interact: async (page) => {
 			await page.locator("main").getByRole("button", { name: "Dev Admin" }).first().click();
 			await page.getByRole("dialog").getByRole("combobox").first().waitFor();
 		},
@@ -887,7 +887,7 @@ test.describe("admin layout suite", () => {
 					await check(
 						page,
 						screen.route,
-						{ url: screen.url, asSite: true, then: screen.then },
+						{ url: screen.url, asSite: true, interact: screen.interact },
 						variant,
 						phone,
 						serverInfo,
@@ -905,7 +905,7 @@ test.describe("admin layout suite", () => {
 async function check(
 	page: Page,
 	path: string,
-	target: { url: string; asSite?: boolean; then?: (page: Page) => Promise<void> },
+	target: { url: string; asSite?: boolean; interact?: (page: Page) => Promise<void> },
 	variant: Variant,
 	phone: boolean,
 	serverInfo: ServerInfo,
@@ -913,8 +913,8 @@ async function check(
 	name: string,
 ) {
 	await open(page, target.url, variant, serverInfo, target.asSite);
-	if (target.then) {
-		await target.then(page);
+	if (target.interact) {
+		await target.interact(page);
 		await page.evaluate(() =>
 			Promise.all(document.getAnimations().map((animation) => animation.finished.catch(() => {}))),
 		);
