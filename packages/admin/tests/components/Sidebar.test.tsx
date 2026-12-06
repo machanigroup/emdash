@@ -642,7 +642,7 @@ describe("navigation by role on a multi-site site", () => {
 
 	const content = ["/content/posts", "/media"];
 
-	it("shows an Admin every area, including users, plugins, the plugin store, import and organizations", () => {
+	it("shows an Admin every area, including users, plugins, import and organizations", () => {
 		expect(visibleIds(ROLE_ADMIN)).toEqual({
 			top: ["/", "/for-me", "/calendar", "/releases"],
 			content,
@@ -662,7 +662,6 @@ describe("navigation by role on a multi-site site", () => {
 				"/organizations",
 				"/people",
 				"/plugins-manager",
-				"/plugins/store",
 				"/import/wordpress",
 				"/settings",
 			],

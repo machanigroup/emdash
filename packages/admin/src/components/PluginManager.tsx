@@ -103,9 +103,13 @@ export function PluginInstallDocsMessage() {
 export interface PluginManagerProps {
 	/** Admin manifest — used to check if registry discovery is available */
 	manifest?: AdminManifest;
+	/** The page's tabs, such as Installed and Store, shown under the heading. */
+	tabs?: React.ReactNode;
+	/** Extra actions for a plugin's details, such as removing a plugin the site installed from the store. */
+	pluginActions?: (pluginId: string) => React.ReactNode;
 }
 
-export function PluginManager({ manifest }: PluginManagerProps) {
+export function PluginManager({ manifest, tabs, pluginActions }: PluginManagerProps) {
 	const { t } = useLingui();
 	const queryClient = useQueryClient();
 	const toastManager = useKumoToastManager();
@@ -184,6 +188,7 @@ export function PluginManager({ manifest }: PluginManagerProps) {
 		return (
 			<div className="space-y-6">
 				<h1 className="text-2xl font-semibold leading-tight">{t`Plugins`}</h1>
+				{tabs}
 				<div className="text-kumo-subtle">{t`Loading plugins...`}</div>
 			</div>
 		);
@@ -193,6 +198,7 @@ export function PluginManager({ manifest }: PluginManagerProps) {
 		return (
 			<div className="space-y-6">
 				<h1 className="text-2xl font-semibold leading-tight">{t`Plugins`}</h1>
+				{tabs}
 				<div className="text-kumo-danger">{t`Failed to load plugins: ${error.message}`}</div>
 			</div>
 		);
@@ -229,6 +235,8 @@ export function PluginManager({ manifest }: PluginManagerProps) {
 				</div>
 			</div>
 
+			{tabs}
+
 			<div className="grid grid-cols-1 gap-4">
 				{plugins?.map((plugin) => (
 					<PluginCard
@@ -239,6 +247,7 @@ export function PluginManager({ manifest }: PluginManagerProps) {
 						onEnable={() => enableMutation.mutate(plugin.id)}
 						onDisable={() => disableMutation.mutate(plugin.id)}
 						isToggling={enableMutation.isPending || disableMutation.isPending}
+						actions={canManage ? pluginActions?.(plugin.id) : undefined}
 					/>
 				))}
 			</div>
@@ -263,6 +272,7 @@ interface PluginCardProps {
 	onEnable: () => void;
 	onDisable: () => void;
 	isToggling: boolean;
+	actions?: React.ReactNode;
 }
 
 function PluginCard({
@@ -272,6 +282,7 @@ function PluginCard({
 	onEnable,
 	onDisable,
 	isToggling,
+	actions,
 }: PluginCardProps) {
 	const { t, i18n } = useLingui();
 	const [expanded, setExpanded] = React.useState(false);
@@ -711,6 +722,8 @@ function PluginCard({
 								</div>
 							)}
 						</div>
+
+						{actions && <div className="border-t pt-2">{actions}</div>}
 
 						{/* Uninstall button for any sandboxed source (marketplace + registry). */}
 						{canManage && (isMarketplace || isRegistry) && (

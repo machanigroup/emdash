@@ -661,16 +661,6 @@ export function buildNavGroups(input: NavBuildInput): NavGroup[] {
 			icon: ADMIN_NAV_ICONS.plugins,
 			minRole: PERMISSION_MIN_ROLE["plugins:manage"],
 		},
-		...(manifest.multiSite
-			? [
-					{
-						to: "/plugins/store",
-						label: translate(msg`Plugin store`),
-						icon: Storefront,
-						minRole: PERMISSION_MIN_ROLE["plugins:manage"],
-					},
-				]
-			: []),
 	];
 
 	if (manifest.registry) {

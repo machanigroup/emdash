@@ -44,7 +44,7 @@ vi.mock("../../../src/lib/api/client", async () => ({
 	...client,
 }));
 
-const { SitePluginStorePage } =
+const { SitePluginStorePage, StoreRemoveButton } =
 	await import("../../../src/components/plugin-store/SitePluginStorePage");
 const { DeploymentPluginStorePage } =
 	await import("../../../src/components/plugin-store/DeploymentPluginStorePage");
@@ -196,6 +196,14 @@ describe("SitePluginStorePage", () => {
 			.toBeEnabled();
 	});
 
+	it("is titled Plugins and shows the page's tabs when it is the Store tab", async () => {
+		const screen = await render(<SitePluginStorePage tabs={<nav aria-label="Plugin tabs" />} />);
+		await expect.element(screen.getByRole("heading", { name: "Plugins", level: 1 })).toBeVisible();
+		await expect
+			.element(screen.getByRole("navigation", { name: "Plugin tabs" }))
+			.toBeInTheDocument();
+	});
+
 	it("keeps an installed plugin listed while its new release awaits approval", async () => {
 		api.fetchSiteStore.mockResolvedValue({
 			...siteStore,
@@ -203,17 +211,28 @@ describe("SitePluginStorePage", () => {
 		});
 		const screen = await render(<SitePluginStorePage />);
 		await expect.element(screen.getByText("New release awaiting approval")).toBeVisible();
-		await expect.element(screen.getByRole("button", { name: "Remove" })).toBeVisible();
+		await expect.element(screen.getByText("Installed", { exact: true })).toBeVisible();
 	});
 
-	it("installs on this site, and asks before removing", async () => {
+	it("installs on this site, and points an installed plugin to the Installed tab", async () => {
 		const screen = await render(<SitePluginStorePage />);
 		const webhookRow = screen.getByRole("listitem").filter({ hasText: "Webhook Notifier" });
 		await webhookRow.getByRole("button", { name: "Install" }).click();
 		expect(api.installStorePlugin).toHaveBeenCalledWith("site-1", "webhook-notifier");
 
 		const auditRow = screen.getByRole("listitem").filter({ hasText: "Audit Log" });
-		await auditRow.getByRole("button", { name: "Remove" }).click();
+		await expect.element(auditRow.getByText("Installed", { exact: true })).toBeVisible();
+		await expect
+			.element(auditRow.getByRole("link", { name: "View in Installed" }))
+			.toHaveAttribute("href", "/plugins-manager");
+		expect(auditRow.getByRole("button", { name: "Remove" }).query()).toBeNull();
+	});
+
+	it("removes a store plugin from the site after asking", async () => {
+		const screen = await render(
+			<StoreRemoveButton siteId="site-1" siteName="Acme" slug="audit-log" name="Audit Log" />,
+		);
+		await screen.getByRole("button", { name: "Remove from this site" }).click();
 		const dialog = screen.getByRole("dialog");
 		await expect.element(dialog.getByText(/Its stored data stays/)).toBeVisible();
 		expect(api.removeStorePlugin).not.toHaveBeenCalled();
