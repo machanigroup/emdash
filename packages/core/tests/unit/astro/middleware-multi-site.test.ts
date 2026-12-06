@@ -30,6 +30,7 @@ const {
 	router: {
 		controlPlane: { name: "control-plane" },
 		controlAccounts: { name: "control-accounts" },
+		deployment: { multiSite: {} },
 		adminConfig: null as Record<string, unknown> | null,
 		adminHostname: null as string | null,
 		resolve: vi.fn(),
