@@ -56,7 +56,9 @@ export interface BlockType {
 	icon?: string;
 	category?: string;
 	currentVersion: number;
-	source: "user" | "seed";
+	/** `plugin`: declared by a plugin on this site; it can't be edited here. */
+	source: "user" | "seed" | "plugin";
+	pluginId?: string;
 	versions: BlockTypeVersion[];
 	createdAt: string;
 	updatedAt: string;

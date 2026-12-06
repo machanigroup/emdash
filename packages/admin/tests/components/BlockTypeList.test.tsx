@@ -46,3 +46,33 @@ it("shows active and retained versions with exact fingerprints", async () => {
 	await expect.element(screen.getByText("sha256:first")).toBeInTheDocument();
 	await expect.element(screen.getByText("sha256:second")).toBeInTheDocument();
 });
+
+it("marks block types that come from a plugin", async () => {
+	const pluginType: BlockType = {
+		id: "plugin:tresa-blocks:tresa.vehicle_spec",
+		slug: "tresa.vehicle_spec",
+		label: "Vehicle spec",
+		currentVersion: 1,
+		source: "plugin",
+		pluginId: "tresa-blocks",
+		createdAt: "",
+		updatedAt: "",
+		versions: [
+			{
+				id: "plugin:tresa-blocks:tresa.vehicle_spec:1",
+				blockTypeId: "plugin:tresa-blocks:tresa.vehicle_spec",
+				version: 1,
+				fields: [],
+				fingerprint: "plugin:v1:fnv1a:0badf00d",
+				active: true,
+				createdAt: "",
+				updatedAt: "",
+			},
+		],
+	};
+	const screen = await render(<BlockTypeList blockTypes={[pluginType]} />);
+
+	const row = screen.getByRole("row", { name: /Vehicle spec/ });
+	await expect.element(row.getByText("Plugin", { exact: true })).toBeInTheDocument();
+	await expect.element(row.getByText("Active v1")).toBeInTheDocument();
+});
