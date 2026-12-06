@@ -28,7 +28,7 @@ export function BlockTypeList({ blockTypes, isLoading = false }: BlockTypeListPr
 					{t`Block types`}
 				</h2>
 				<p className="text-sm text-kumo-subtle">
-					{t`Database-owned definitions available to blocks fields.`}
+					{t`Definitions available to blocks fields. Types marked Plugin come from a plugin on this site and change only with its releases.`}
 				</p>
 			</div>
 			<DataTable aria-labelledby={headingId}>
@@ -61,7 +61,12 @@ export function BlockTypeList({ blockTypes, isLoading = false }: BlockTypeListPr
 							return (
 								<tr key={blockType.slug}>
 									<td>
-										<div className="font-medium @max-2xl:wrap-anywhere">{blockType.label}</div>
+										<div className="flex flex-wrap items-center gap-2">
+											<span className="font-medium @max-2xl:wrap-anywhere">{blockType.label}</span>
+											{blockType.source === "plugin" && (
+												<Badge variant="outline">{t`Plugin`}</Badge>
+											)}
+										</div>
 										{blockType.description && (
 											<p className="text-sm text-kumo-subtle">{blockType.description}</p>
 										)}

@@ -1501,6 +1501,9 @@ export function FieldEditor({
 																<code dir="ltr" className="text-xs text-kumo-subtle">
 																	{blockType.slug}
 																</code>
+																{blockType.source === "plugin" && (
+																	<Badge variant="outline">{t`Plugin`}</Badge>
+																)}
 																{retired && <Badge variant="secondary">{t`Retired`}</Badge>}
 															</div>
 															{/* Kept on unticked cards too, so ticking one doesn't make it taller. */}
