@@ -774,7 +774,7 @@ export function EditorActions({
 						showSaveControl === "desktop-only" && "max-sm:hidden",
 					)}
 				>
-					<p aria-hidden="true" className="text-sm text-kumo-subtle sm:hidden">
+					<p aria-hidden="true" className="text-sm leading-5 text-kumo-subtle sm:hidden">
 						{saveStatus}
 					</p>
 					{sync !== undefined ? (
