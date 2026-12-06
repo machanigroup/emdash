@@ -166,17 +166,23 @@ export async function updateTeam(
 
 /**
  * Deletes a team, its memberships, the invitations' places in it, and the
- * resource grants given to it. Returns the grants removed.
+ * resource grants given to it. Returns the grants removed. `onGrantsRemoved`
+ * runs in the same transaction, so a failure there keeps the team.
  */
 export async function deleteTeam(
 	db: Kysely<ControlPlaneDatabase>,
 	teamId: string,
+	onGrantsRemoved?: (
+		trx: Transaction<ControlPlaneDatabase>,
+		grants: StoredTuple[],
+	) => Promise<void>,
 ): Promise<StoredTuple[]> {
 	return db.transaction().execute(async (trx) => {
 		await trx.deleteFrom("_emdash_org_invite_teams").where("team_id", "=", teamId).execute();
 		await trx.deleteFrom("_emdash_team_members").where("team_id", "=", teamId).execute();
 		const grants = await removeTeamTuples(trx, teamId);
 		await trx.deleteFrom("_emdash_teams").where("id", "=", teamId).execute();
+		await onGrantsRemoved?.(trx, grants);
 		return grants;
 	});
 }

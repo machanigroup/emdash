@@ -1225,8 +1225,9 @@ export async function handleRemoveMember(
 		if (denied) return denied;
 		const blocked = await keepsAnAdmin(ctx, orgId, userId, null);
 		if (blocked) return blocked;
-		const grants = await removeOrgMember(ctx.controlPlane, orgId, userId);
-		await auditRemovedGrants(ctx, actor, orgId, grants, "member_removed");
+		await removeOrgMember(ctx.controlPlane, orgId, userId, (trx, grants) =>
+			auditRemovedGrants(trx, ctx, actor, orgId, grants, "member_removed"),
+		);
 		const endedSessions = await endSiteSessions(
 			ctx,
 			await listOrgSites(ctx.controlPlane, orgId),
@@ -1665,8 +1666,9 @@ export async function handleDeleteTeam(
 	try {
 		const team = await managedTeam(ctx, actor, orgId, teamId);
 		if (isFailure(team)) return team;
-		const grants = await deleteTeam(ctx.controlPlane, teamId);
-		await auditRemovedGrants(ctx, actor, orgId, grants, "team_deleted");
+		await deleteTeam(ctx.controlPlane, teamId, (trx, grants) =>
+			auditRemovedGrants(trx, ctx, actor, orgId, grants, "team_deleted"),
+		);
 		await audit(ctx, actor, {
 			action: "team_delete",
 			resourceType: "team",
@@ -2057,15 +2059,15 @@ function isGrantFailure(value: FgaTuple | Failure): value is Failure {
 }
 
 /**
- * The failure to return when `multiSite.resourceAccess` is off. Grants
- * written then would take effect, unreviewed, the moment it's turned on, so
- * nothing changes access while it's off.
+ * The failure to return for a grant when `multiSite.resourceAccess` is off.
+ * Grants written then would take effect, unreviewed, the moment it's turned
+ * on. Revoking only narrows access, so it works while it's off.
  */
 function resourceAccessOff(ctx: MultiSiteHandlerContext): Failure | null {
 	if (ctx.deployment.multiSite?.resourceAccess === true) return null;
 	return fail(
 		"RESOURCE_ACCESS_OFF",
-		"Resource access is turned off for this deployment (multiSite.resourceAccess). Turn it on before granting or revoking access.",
+		"Resource access is turned off for this deployment (multiSite.resourceAccess). Turn it on before granting access.",
 		409,
 	);
 }
@@ -2139,6 +2141,25 @@ function grantKey(grant: { object: string; relation: string; subject: string }):
 	return `${grant.object}#${grant.relation}@${grant.subject}`;
 }
 
+/**
+ * Records a refused grant or revoke, so attempts show in the audit log. The
+ * access route also calls it for a stale session or a token without the
+ * `multisite:access` scope.
+ */
+export async function auditAccessRefused(
+	ctx: MultiSiteHandlerContext,
+	actor: MultiSiteActor,
+	orgId: string,
+	action: "fga_tuple_write" | "fga_tuple_delete",
+	input: { object: string; relation: string; subject: string },
+	reason: string,
+): Promise<void> {
+	await auditRefused(ctx, actor, orgId, action, input, {
+		success: false,
+		error: { code: reason, message: reason },
+	});
+}
+
 /** Records a refused grant or revoke, so attempts show in the audit log. */
 async function auditRefused(
 	ctx: MultiSiteHandlerContext,
@@ -2167,8 +2188,12 @@ async function auditRefused(
 	);
 }
 
-/** Writes one audit entry for each grant removed with a member or a team. */
+/**
+ * Writes one audit entry for each grant removed with a member or a team, in
+ * the transaction that removes them.
+ */
 async function auditRemovedGrants(
+	trx: Transaction<ControlPlaneDatabase>,
 	ctx: MultiSiteHandlerContext,
 	actor: MultiSiteActor,
 	orgId: string,
@@ -2178,7 +2203,7 @@ async function auditRemovedGrants(
 	for (const removed of grants) {
 		const grant = toGrant(removed);
 		// oxlint-disable-next-line no-await-in-loop -- one audit entry per grant, in order
-		await audit(ctx, actor, {
+		await auditIn(trx, ctx, actor, {
 			action: "fga_tuple_delete",
 			resourceType: "fga_tuple",
 			resourceId: grantKey(grant),
@@ -2255,10 +2280,12 @@ export async function handleGrantAccess(
 	input: { object: string; relation: string; subject: string },
 ): Promise<ApiResult<{ grant: AccessGrant; created: boolean }>> {
 	try {
-		const denied = await checkOrgPermission(ctx, actor, orgId, "orgs:members");
-		if (denied) return denied;
-		const off = resourceAccessOff(ctx);
-		if (off) return off;
+		const refusedEarly =
+			(await checkOrgPermission(ctx, actor, orgId, "orgs:members")) ?? resourceAccessOff(ctx);
+		if (refusedEarly) {
+			await auditRefused(ctx, actor, orgId, "fga_tuple_write", input, refusedEarly);
+			return refusedEarly;
+		}
 		const tuple = parseGrant(input);
 		if (isGrantFailure(tuple)) {
 			await auditRefused(ctx, actor, orgId, "fga_tuple_write", input, tuple);
@@ -2307,7 +2334,9 @@ export async function handleGrantAccess(
 
 /**
  * Takes a grant back. It applies on the person's next request. The removal
- * and its audit entry are written in one transaction.
+ * and its audit entry are written in one transaction. It works while
+ * `multiSite.resourceAccess` is off, so a bad grant can be removed before
+ * access is turned back on. Refused attempts are audited as failures.
  */
 export async function handleRevokeAccess(
 	ctx: MultiSiteHandlerContext,
@@ -2317,11 +2346,15 @@ export async function handleRevokeAccess(
 ): Promise<ApiResult<{ removed: boolean }>> {
 	try {
 		const denied = await checkOrgPermission(ctx, actor, orgId, "orgs:members");
-		if (denied) return denied;
-		const off = resourceAccessOff(ctx);
-		if (off) return off;
+		if (denied) {
+			await auditRefused(ctx, actor, orgId, "fga_tuple_delete", input, denied);
+			return denied;
+		}
 		const tuple = parseGrant(input);
-		if (isGrantFailure(tuple)) return tuple;
+		if (isGrantFailure(tuple)) {
+			await auditRefused(ctx, actor, orgId, "fga_tuple_delete", input, tuple);
+			return tuple;
+		}
 		const scope = await objectScope(ctx.controlPlane, tuple.object);
 		if (!scope || scope.orgId !== orgId) {
 			const failure = fail("NOT_FOUND", "Resource not found");

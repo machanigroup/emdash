@@ -286,20 +286,22 @@ describeEachDialect("multi-site resource access API", (dialect) => {
 		expect(ok(await handleListAccess(ctx, admin, orgId, {})).items).toEqual([]);
 	});
 
-	it("refuses every write while resource access is off, and still lists", async () => {
+	it("refuses grants while resource access is off, but still lists and revokes", async () => {
 		const editor = grant(`collection:${life}/news`, "editor", `user:${ravi.id}`);
 		ok(await handleGrantAccess(ctx, priya, orgId, editor));
 		const off: MultiSiteHandlerContext = {
 			...ctx,
 			deployment: { ...ctx.deployment, multiSite: { ...ctx.config, resourceAccess: false } },
 		};
-		for (const result of [
+		expect(
 			await handleGrantAccess(off, priya, orgId, grant(`site:${life}`, "viewer", `user:${sam.id}`)),
-			await handleRevokeAccess(off, priya, orgId, editor),
-		]) {
-			expect(result).toMatchObject({ success: false, error: { code: "RESOURCE_ACCESS_OFF" } });
-		}
+		).toMatchObject({ success: false, error: { code: "RESOURCE_ACCESS_OFF" } });
 		expect(ok(await handleListAccess(off, priya, orgId, {})).items).toHaveLength(1);
+		// Revoking only narrows access, so a bad grant can go before access is back on.
+		expect(ok(await handleRevokeAccess(off, priya, orgId, editor))).toEqual({ removed: true });
+		expect(ok(await handleListAccess(off, priya, orgId, {})).items).toEqual([]);
+		expect(await auditActions()).toEqual(["fga_tuple_write", "fga_tuple_delete"]);
+		expect(await auditActions("failure")).toEqual(["fga_tuple_write"]);
 	});
 
 	it("stores no grant it can't audit", async () => {
@@ -328,6 +330,22 @@ describeEachDialect("multi-site resource access API", (dialect) => {
 			grant(`collection:${life}/news`, "constructor", `user:${ravi.id}`),
 		);
 		expect(await auditActions("failure")).toEqual(["fga_tuple_write", "fga_tuple_write"]);
+		expect(await auditActions()).toEqual([]);
+	});
+
+	it("audits permission refusals and malformed revokes as failures", async () => {
+		const editor = grant(`collection:${life}/news`, "editor", `user:${ravi.id}`);
+		// Sam is an Author: he can't manage the organization's members.
+		expect(await handleGrantAccess(ctx, sam, orgId, editor)).toMatchObject({ success: false });
+		expect(await handleRevokeAccess(ctx, sam, orgId, editor)).toMatchObject({ success: false });
+		expect(
+			await handleRevokeAccess(ctx, priya, orgId, grant("nonsense", "editor", `user:${ravi.id}`)),
+		).toMatchObject({ success: false });
+		expect(await auditActions("failure")).toEqual([
+			"fga_tuple_write",
+			"fga_tuple_delete",
+			"fga_tuple_delete",
+		]);
 		expect(await auditActions()).toEqual([]);
 	});
 
@@ -428,5 +446,45 @@ describeEachDialect("multi-site resource access API", (dialect) => {
 		ok(await handleDeleteTeam(ctx, priya, orgId, team.id));
 		expect(await auditSources()).toEqual(["member_removed", "team_deleted"]);
 		expect(ok(await handleListAccess(ctx, admin, orgId, {})).items).toEqual([]);
+	});
+
+	it("keeps a member or a team, and their grants, when their removal can't be audited", async () => {
+		const team = ok(await handleCreateTeam(ctx, priya, orgId, { name: "News", slug: "news" }));
+		ok(
+			await handleGrantAccess(
+				ctx,
+				priya,
+				orgId,
+				grant(`collection:${life}/news`, "editor", `user:${ravi.id}`),
+			),
+		);
+		ok(
+			await handleGrantAccess(
+				ctx,
+				priya,
+				orgId,
+				grant(`site:${homes}`, "viewer", `team:${team.id}#member`),
+			),
+		);
+		await db.db.schema.dropTable("audit_logs").execute();
+		expect((await handleRemoveMember(ctx, priya, orgId, ravi.id)).success).toBe(false);
+		expect((await handleDeleteTeam(ctx, priya, orgId, team.id)).success).toBe(false);
+		expect(await controlPlane.selectFrom("_emdash_fga_tuples").selectAll().execute()).toHaveLength(
+			2,
+		);
+		expect(
+			await controlPlane
+				.selectFrom("_emdash_org_members")
+				.select("user_id")
+				.where("user_id", "=", ravi.id)
+				.execute(),
+		).toHaveLength(1);
+		expect(
+			await controlPlane
+				.selectFrom("_emdash_teams")
+				.select("id")
+				.where("id", "=", team.id)
+				.execute(),
+		).toHaveLength(1);
 	});
 });
