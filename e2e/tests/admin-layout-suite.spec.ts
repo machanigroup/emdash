@@ -1009,6 +1009,16 @@ function measure(page: Page, phone: boolean) {
 			}
 		}
 
+		// Code reads left to right in every direction: a right-to-left code block reorders its
+		// punctuation, so the example is wrong.
+		for (const code of document.querySelectorAll("pre")) {
+			if (!visible(code)) continue;
+			const style = getComputedStyle(code);
+			if (style.direction !== "ltr" || style.textAlign === "right") {
+				problems.bidi!.push(describe(code).slice(0, 60) + " is code set right to left");
+			}
+		}
+
 		for (const key of Object.keys(problems))
 			problems[key] = [...new Set(problems[key])].slice(0, 25);
 		return problems;
