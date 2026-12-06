@@ -71,7 +71,7 @@ import type { Database, Storage } from "../index.js";
 import { createPublicMediaUrlResolver } from "../media/url.js";
 import type { CustomAccess } from "../multisite/custom-access.js";
 import { MultiSiteError } from "../multisite/errors.js";
-import type { ResourceAccess } from "../multisite/fga/enforce.js";
+import { opensEntryById, type ResourceAccess } from "../multisite/fga/enforce.js";
 import { createFgaEvaluator, type FgaEvaluator } from "../multisite/fga/evaluator.js";
 import { consumeHandoff, createHandoff, safeReturnPath } from "../multisite/handoff.js";
 import { normalizeHostname } from "../multisite/hosts.js";
@@ -1820,7 +1820,11 @@ function siteAccountChecks(
 	const custom = new Map<string, CustomAccess | null>();
 	let evaluator: FgaEvaluator | undefined;
 	const resourceAccess: ResourceAccess | undefined = router.deployment.multiSite.resourceAccess
-		? { siteId, evaluator: () => (evaluator ??= createFgaEvaluator(router.controlPlane)) }
+		? {
+				siteId,
+				evaluator: () => (evaluator ??= createFgaEvaluator(router.controlPlane)),
+				opensEntry: (collection, identifier) => opensEntryById(siteDb, collection, identifier),
+			}
 		: undefined;
 	return {
 		...(resourceAccess ? { resourceAccess } : {}),

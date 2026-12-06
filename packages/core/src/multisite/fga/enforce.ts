@@ -1,4 +1,5 @@
 import { Role, type RoleLevel } from "@emdash-cms/auth";
+import { type Kysely, sql } from "kysely";
 
 import {
 	type CollectionRequest,
@@ -25,6 +26,8 @@ export interface ResourceRequest {
 	object: FgaObject;
 	collection: FgaObject;
 	request: CollectionRequest;
+	/** The collection and the identifier the request names, when it acts on one entry. */
+	entry?: { collection: string; identifier: string };
 }
 
 const API_PREFIX = "/_emdash/api/";
@@ -36,7 +39,8 @@ const COLLECTION_ROUTES = new Set(["trash", "authors"]);
  * only, and that a grant may therefore open. Anything else below an entry,
  * such as a plugin's editor extension routes (`plugin-extensions`), which can
  * reach beyond the entry, keeps the person's role check only: unknown means
- * no grant-based access.
+ * no grant-based access. `terms` is left out because it assigns terms across
+ * the entry's whole translation group, which a grant on one entry doesn't name.
  */
 export const ENTRY_ROUTES: ReadonlySet<string> = new Set([
 	"compare",
@@ -53,7 +57,6 @@ export const ENTRY_ROUTES: ReadonlySet<string> = new Set([
 	"revisions",
 	"room",
 	"schedule",
-	"terms",
 	"threads",
 	"translations",
 	"unpublish",
@@ -75,7 +78,39 @@ export function resourceFor(
 	}
 	const entry: FgaObject = { type: "entry", id: `${siteId}/${collection}/${entryId}` };
 	if (!isObjectId("entry", entry.id)) return null;
-	return { object: entry, collection: collectionObject, request };
+	return {
+		object: entry,
+		collection: collectionObject,
+		request,
+		entry: { collection, identifier: entryId },
+	};
+}
+
+const ULID = /^[0-9A-Z]{26}$/;
+
+/**
+ * Whether content routes open the entry whose ID is exactly `identifier`.
+ * Routes look an entry up by ID or slug, slug first for anything that isn't
+ * ULID-shaped, so an identifier that is also another entry's slug opens that
+ * entry instead. Grants name entries by ID, so they only apply when the
+ * identifier can't mean any other entry.
+ */
+export async function opensEntryById(
+	db: Kysely<unknown>,
+	collection: string,
+	identifier: string,
+): Promise<boolean> {
+	if (!COLLECTION_SLUG.test(collection)) return false;
+	try {
+		const { rows } = await sql<{ id: string }>`
+			SELECT id FROM ${sql.table(`ec_${collection}`)} WHERE id = ${identifier} OR slug = ${identifier}
+		`.execute(db);
+		if (!rows.some((row) => row.id === identifier)) return false;
+		return ULID.test(identifier) || rows.every((row) => row.id === identifier);
+	} catch {
+		// No such collection table.
+		return false;
+	}
 }
 
 /** The resource a REST request on a site acts on, or null when it isn't a content request. */
@@ -155,13 +190,15 @@ export function widenLevel(
 export interface ResourceAccess {
 	siteId: string;
 	evaluator: () => FgaEvaluator;
+	/** Whether the identifier opens the entry with exactly that ID (see `opensEntryById`). */
+	opensEntry: (collection: string, identifier: string) => Promise<boolean>;
 }
 
 /**
  * The level a person's tuples add for a request, or null when they add
  * nothing: resource access is off, the request isn't on content, the role
- * already runs as Editor or above, the tuples don't allow it, or reading the
- * tuples failed.
+ * already runs as Editor or above, the tuples don't allow it, the request
+ * names an entry by anything but its exact ID, or reading the tuples failed.
  */
 export async function tupleLevelFor(
 	access: ResourceAccess | undefined,
@@ -174,7 +211,10 @@ export async function tupleLevelFor(
 	const resource = target(access.siteId);
 	if (!resource) return null;
 	try {
-		return await resourceLevel(access.evaluator(), userId, resource);
+		const level = await resourceLevel(access.evaluator(), userId, resource);
+		if (level === null || !resource.entry) return level;
+		const { collection, identifier } = resource.entry;
+		return (await access.opensEntry(collection, identifier)) ? level : null;
 	} catch (error) {
 		console.error("[emdash:multisite] checking resource access failed:", error);
 		return null;

@@ -1,7 +1,10 @@
 import { Role } from "@emdash-cms/auth";
+import { Kysely, SqliteDialect, sql } from "kysely";
 import { describe, expect, it } from "vitest";
 
+import { openNodeSqliteDatabase } from "../../../src/db/node-sqlite-compat.js";
 import {
+	opensEntryById,
 	resourceForMcpTool,
 	resourceForRequest,
 	resourceLevel,
@@ -94,8 +97,19 @@ describe("routes a grant never opens", () => {
 	it("treats any sub-route it doesn't know as no grant-based access", () => {
 		expect(resourceForRequest("s1", api("content/posts/01E/something-new"), "POST")).toBeNull();
 		expect(resourceForRequest("s1", api("content/posts/trash/extra"), "GET")).toBeNull();
-		for (const sub of ["publish", "threads", "revisions", "review/submit", "terms/tags"]) {
+		for (const sub of ["publish", "threads", "revisions", "review/submit"]) {
 			expect(resourceForRequest("s1", api(`content/posts/01E/${sub}`), "POST"), sub).not.toBeNull();
+		}
+	});
+});
+
+describe("terms", () => {
+	it("is never opened by a grant, since it changes the whole translation group", () => {
+		for (const method of ["GET", "PUT", "POST"]) {
+			expect(
+				resourceForRequest("s1", api("content/posts/01E/terms/tags"), method),
+				method,
+			).toBeNull();
 		}
 	});
 });
@@ -169,12 +183,13 @@ describe("widenLevel and tupleLevelFor", () => {
 		const access = {
 			siteId: "s1",
 			evaluator: () => evaluatorFor([makeTuple("collection:s1/news", "editor", "user:carl")]),
+			opensEntry: async () => true,
 		};
 		expect(await tupleLevelFor(undefined, "carl", Role.SUBSCRIBER, target)).toBeNull();
 		expect(await tupleLevelFor(access, "carl", Role.SUBSCRIBER, target)).toBe(Role.EDITOR);
 		let evaluated = false;
 		const counting = {
-			siteId: "s1",
+			...access,
 			evaluator: () => {
 				evaluated = true;
 				return access.evaluator();
@@ -183,7 +198,7 @@ describe("widenLevel and tupleLevelFor", () => {
 		expect(await tupleLevelFor(counting, "carl", Role.EDITOR, target)).toBeNull();
 		expect(evaluated).toBe(false);
 		const failing = {
-			siteId: "s1",
+			...access,
 			evaluator: () =>
 				new FgaEvaluator({
 					objectTuples: async () => {
@@ -200,6 +215,64 @@ describe("widenLevel and tupleLevelFor", () => {
 			expect(await tupleLevelFor(failing, "carl", Role.SUBSCRIBER, target)).toBeNull();
 		} finally {
 			console.error = error;
+		}
+	});
+});
+
+describe("grants match entries by their exact ID", () => {
+	const ULID_ID = "01JABCDEFGHJKMNPQRSTVWXYZ0";
+
+	it("adds nothing when the identifier doesn't open the entry with that ID", async () => {
+		const tuples = [makeTuple("entry:s1/news/about", "editor", "user:carl")];
+		const asked: string[] = [];
+		const access = (opens: boolean) => ({
+			siteId: "s1",
+			evaluator: () => evaluatorFor(tuples),
+			opensEntry: async (collection: string, identifier: string) => {
+				asked.push(`${collection}/${identifier}`);
+				return opens;
+			},
+		});
+		const target = () => resourceForRequest("s1", api("content/news/about"), "PUT");
+		expect(await tupleLevelFor(access(false), "carl", Role.SUBSCRIBER, target)).toBeNull();
+		expect(await tupleLevelFor(access(true), "carl", Role.SUBSCRIBER, target)).toBe(Role.EDITOR);
+		expect(asked).toEqual(["news/about", "news/about"]);
+		// A collection request names no entry, so there is nothing to look up.
+		const collection = [makeTuple("collection:s1/news", "editor", "user:carl")];
+		asked.length = 0;
+		const onCollection = { ...access(false), evaluator: () => evaluatorFor(collection) };
+		expect(
+			await tupleLevelFor(onCollection, "carl", Role.SUBSCRIBER, () =>
+				resourceForRequest("s1", api("content/news"), "POST"),
+			),
+		).toBe(Role.CONTRIBUTOR);
+		expect(asked).toEqual([]);
+	});
+
+	it("opens an entry only by an ID no other entry has as its slug", async () => {
+		const db = new Kysely<unknown>({
+			dialect: new SqliteDialect({ database: openNodeSqliteDatabase(":memory:") }),
+		});
+		try {
+			await sql`CREATE TABLE ec_news (id TEXT PRIMARY KEY, slug TEXT)`.execute(db);
+			await sql`INSERT INTO ec_news (id, slug) VALUES
+				(${ULID_ID}, 'launch'),
+				('legacy-1', 'legacy-post'),
+				('about', 'about-us'),
+				('team', 'about'),
+				('ulid-slug', ${"01JZZZZZZZZZZZZZZZZZZZZZZZ"})`.execute(db);
+			expect(await opensEntryById(db, "news", ULID_ID)).toBe(true);
+			expect(await opensEntryById(db, "news", "legacy-1")).toBe(true);
+			// "about" is an ID, but routes look slugs up first: it opens "team".
+			expect(await opensEntryById(db, "news", "about")).toBe(false);
+			// A slug alone never matches a grant.
+			expect(await opensEntryById(db, "news", "launch")).toBe(false);
+			expect(await opensEntryById(db, "news", "01JZZZZZZZZZZZZZZZZZZZZZZZ")).toBe(false);
+			expect(await opensEntryById(db, "news", "missing")).toBe(false);
+			expect(await opensEntryById(db, "nothing_here", ULID_ID)).toBe(false);
+			expect(await opensEntryById(db, "Bad-Name", ULID_ID)).toBe(false);
+		} finally {
+			await db.destroy();
 		}
 	});
 });

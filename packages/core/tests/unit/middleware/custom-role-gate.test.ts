@@ -63,7 +63,13 @@ async function request(
 			refreshSiteAccount: async () => role,
 			customAccessFor: () => custom,
 			...(tuples
-				? { resourceAccess: { siteId: "site-homes", evaluator: () => evaluatorFor(tuples) } }
+				? {
+						resourceAccess: {
+							siteId: "site-homes",
+							evaluator: () => evaluatorFor(tuples),
+							opensEntry: async () => true,
+						},
+					}
 				: {}),
 		},
 		() =>
