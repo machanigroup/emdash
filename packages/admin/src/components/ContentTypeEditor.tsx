@@ -1,4 +1,14 @@
-import { Badge, Button, Checkbox, Input, InputArea, Label, Select, Switch } from "@cloudflare/kumo";
+import {
+	Badge,
+	Button,
+	Checkbox,
+	DropdownMenu,
+	Input,
+	InputArea,
+	Label,
+	Select,
+	Switch,
+} from "@cloudflare/kumo";
 import {
 	DndContext,
 	closestCenter,
@@ -19,7 +29,15 @@ import { CSS } from "@dnd-kit/utilities";
 import type { MessageDescriptor } from "@lingui/core";
 import { msg, plural } from "@lingui/core/macro";
 import { Trans, useLingui } from "@lingui/react/macro";
-import { Plus, DotsSixVertical, Pencil, Trash, Database, FileText } from "@phosphor-icons/react";
+import {
+	Plus,
+	DotsSixVertical,
+	DotsThree,
+	Pencil,
+	Trash,
+	Database,
+	FileText,
+} from "@phosphor-icons/react";
 import { useQuery } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
 import * as React from "react";
@@ -987,25 +1005,39 @@ function FieldRow({ field, isFromCode, onEdit, onDelete }: FieldRowProps) {
 				</div>
 			</div>
 			{!isFromCode && (
-				<div className="flex items-center space-x-1">
-					<Button
-						variant="ghost"
-						shape="square"
-						onClick={onEdit}
-						disabled={Boolean(field.unsupportedType)}
-						aria-label={t`Edit ${field.label} field`}
-					>
-						<Pencil className="h-4 w-4" />
-					</Button>
-					<Button
-						variant="ghost"
-						shape="square"
-						onClick={onDelete}
-						aria-label={t`Delete ${field.label} field`}
-					>
-						<Trash className="h-4 w-4 text-kumo-danger" />
-					</Button>
-				</div>
+				<DropdownMenu>
+					<DropdownMenu.Trigger
+						render={
+							<Button
+								type="button"
+								variant="ghost"
+								shape="square"
+								className="shrink-0"
+								icon={<DotsThree className="size-4" aria-hidden="true" />}
+								aria-label={t`Actions for ${field.label} field`}
+							/>
+						}
+					/>
+					<DropdownMenu.Content align="end">
+						<DropdownMenu.Item
+							icon={<Pencil className="size-4" aria-hidden="true" />}
+							onClick={onEdit}
+							disabled={Boolean(field.unsupportedType)}
+							aria-label={t`Edit ${field.label} field`}
+						>
+							{t`Edit`}
+						</DropdownMenu.Item>
+						<DropdownMenu.Separator />
+						<DropdownMenu.Item
+							variant="danger"
+							icon={<Trash className="size-4" aria-hidden="true" />}
+							onClick={onDelete}
+							aria-label={t`Delete ${field.label} field`}
+						>
+							{t`Delete`}
+						</DropdownMenu.Item>
+					</DropdownMenu.Content>
+				</DropdownMenu>
 			)}
 		</div>
 	);

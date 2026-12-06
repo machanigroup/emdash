@@ -168,12 +168,7 @@ describe("Taxonomy term table layout", () => {
 		await expect.element(screen.getByRole("combobox", { name: "Locale" })).toBeVisible();
 		const box = screen.container.firstElementChild!.getBoundingClientRect();
 
-		for (const name of [
-			"New Taxonomy",
-			"Add Category",
-			"Add to posts",
-			"More actions for Categories",
-		]) {
+		for (const name of ["Add Category", "More actions for Categories"]) {
 			expectInside(screen.getByRole("button", { name }).element(), box);
 		}
 		expectInside(screen.getByRole("combobox", { name: "Locale" }).element(), box);

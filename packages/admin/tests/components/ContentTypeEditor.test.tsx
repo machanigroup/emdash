@@ -10,6 +10,14 @@ import type { SchemaCollection, SchemaCollectionWithFields, SchemaField } from "
 import type { RelationWithUsage } from "../../src/lib/api/relations.js";
 import { render } from "../utils/render";
 
+type Screen = Awaited<ReturnType<typeof render>>;
+
+/** Opens a field row's actions menu and chooses Edit or Delete in it. */
+async function chooseFieldAction(screen: Screen, field: string, action: "Edit" | "Delete") {
+	await screen.getByRole("button", { name: `Actions for ${field} field`, exact: true }).click();
+	await screen.getByRole("menuitem", { name: `${action} ${field} field`, exact: true }).click();
+}
+
 vi.mock("../../src/lib/api", async () => {
 	const actual = await vi.importActual<typeof import("../../src/lib/api")>("../../src/lib/api");
 	return {
@@ -20,8 +28,6 @@ vi.mock("../../src/lib/api", async () => {
 });
 
 // Regexes hoisted to module scope to avoid recompilation per call
-const EDIT_TITLE_RE = /Edit Title field/i;
-const EDIT_BODY_RE = /Edit Body field/i;
 const URL_PATTERN_SLUG_RE = /must include.*\{slug\}/i;
 
 // Mock tanstack router — Link renders as <a>, useNavigate is a no-op
@@ -58,8 +64,6 @@ vi.mock("../../src/components/FieldEditor", () => ({
 			</div>
 		) : null,
 }));
-
-const DELETE_FIELD_BUTTON_PATTERN = /Delete Title field/i;
 
 function makeField(overrides: Partial<SchemaField> = {}): SchemaField {
 	return {
@@ -119,8 +123,7 @@ function defaultProps(overrides: Partial<ContentTypeEditorProps> = {}): ContentT
 const DRAFTS_CHECKBOX_REGEX = /Drafts/i;
 const REVISIONS_CHECKBOX_REGEX = /Revisions/i;
 const CREATE_CONTENT_TYPE_BUTTON_REGEX = /Create Content Type/i;
-const EDIT_FIELD_BUTTON_REGEX = /Edit .* field/i;
-const DELETE_FIELD_BUTTON_REGEX = /Delete .* field/i;
+const FIELD_ACTIONS_BUTTON_REGEX = /Actions for .* field/i;
 const ADD_FIELD_BUTTON_REGEX = /Add Field/i;
 const CODE_DEFINED_MSG_REGEX = /This collection is defined in code/i;
 const SYSTEM_FIELDS_REGEX = /6 system \+ 2 custom fields/;
@@ -309,9 +312,13 @@ describe("ContentTypeEditor", () => {
 
 		const screen = await render(<ContentTypeEditor {...defaultProps()} collection={collection} />);
 
-		// Verify fields render by checking their edit buttons (unique aria-labels)
-		await expect.element(screen.getByRole("button", { name: EDIT_TITLE_RE })).toBeInTheDocument();
-		await expect.element(screen.getByRole("button", { name: EDIT_BODY_RE })).toBeInTheDocument();
+		// Verify fields render by checking their row menus (unique aria-labels)
+		await expect
+			.element(screen.getByRole("button", { name: "Actions for Title field" }))
+			.toBeInTheDocument();
+		await expect
+			.element(screen.getByRole("button", { name: "Actions for Body field" }))
+			.toBeInTheDocument();
 
 		// Badges — use exact: true to avoid matching system field descriptions like "Unique identifier"
 		await expect.element(screen.getByText("Required", { exact: true })).toBeInTheDocument();
@@ -346,8 +353,13 @@ describe("ContentTypeEditor", () => {
 
 		await expect.element(screen.getByText("future_blocks")).toBeInTheDocument();
 		await expect.element(screen.getByText("Unsupported", { exact: true })).toBeInTheDocument();
-		await expect.element(screen.getByRole("button", { name: "Edit Layout field" })).toBeDisabled();
-		await expect.element(screen.getByRole("button", { name: "Delete Layout field" })).toBeEnabled();
+		await screen.getByRole("button", { name: "Actions for Layout field" }).click();
+		await expect
+			.element(screen.getByRole("menuitem", { name: "Edit Layout field" }))
+			.toHaveAttribute("aria-disabled", "true");
+		await expect
+			.element(screen.getByRole("menuitem", { name: "Delete Layout field" }))
+			.not.toHaveAttribute("aria-disabled", "true");
 	});
 
 	// ---- Add field button opens FieldEditor dialog ----
@@ -381,7 +393,7 @@ describe("ContentTypeEditor", () => {
 			<ContentTypeEditor {...defaultProps({ onUpdateField })} collection={collection} />,
 		);
 
-		await screen.getByRole("button", { name: EDIT_TITLE_RE }).click();
+		await chooseFieldAction(screen, "Title", "Edit");
 		await screen.getByRole("button", { name: "Save field" }).click();
 
 		expect(onUpdateField).toHaveBeenCalled();
@@ -400,7 +412,7 @@ describe("ContentTypeEditor", () => {
 			<ContentTypeEditor {...defaultProps({ onUpdateField })} collection={collection} />,
 		);
 
-		await screen.getByRole("button", { name: EDIT_TITLE_RE }).click();
+		await chooseFieldAction(screen, "Title", "Edit");
 		await screen.getByRole("button", { name: "Save field" }).click();
 
 		expect(onUpdateField).toHaveBeenCalled();
@@ -419,8 +431,7 @@ describe("ContentTypeEditor", () => {
 			<ContentTypeEditor {...defaultProps({ onDeleteField })} collection={collection} />,
 		);
 
-		const deleteButton = screen.getByRole("button", { name: DELETE_FIELD_BUTTON_PATTERN });
-		await deleteButton.click();
+		await chooseFieldAction(screen, "Title", "Delete");
 
 		// ConfirmDialog should appear
 		await expect.element(screen.getByText("Delete Field?")).toBeInTheDocument();
@@ -441,8 +452,7 @@ describe("ContentTypeEditor", () => {
 			<ContentTypeEditor {...defaultProps({ onDeleteField })} collection={collection} />,
 		);
 
-		const deleteButton = screen.getByRole("button", { name: DELETE_FIELD_BUTTON_REGEX });
-		await deleteButton.click();
+		await chooseFieldAction(screen, "Title", "Delete");
 
 		// ConfirmDialog should appear
 		await expect.element(screen.getByText("Delete Field?")).toBeInTheDocument();
@@ -466,7 +476,7 @@ describe("ContentTypeEditor", () => {
 			<ContentTypeEditor {...defaultProps({ onDeleteField })} collection={collection} />,
 		);
 
-		await screen.getByRole("button", { name: DELETE_FIELD_BUTTON_PATTERN }).click();
+		await chooseFieldAction(screen, "Title", "Delete");
 		const dialog = screen.getByRole("dialog", { name: "Delete Field?" });
 		const confirm = dialog.getByRole("button", { name: "Delete" }).element();
 		confirm.click();
@@ -485,7 +495,7 @@ describe("ContentTypeEditor", () => {
 			<ContentTypeEditor {...defaultProps({ onDeleteField })} collection={collection} />,
 		);
 
-		await screen.getByRole("button", { name: DELETE_FIELD_BUTTON_PATTERN }).click();
+		await chooseFieldAction(screen, "Title", "Delete");
 		const dialog = screen.getByRole("dialog", { name: "Delete Field?" });
 		dialog.getByRole("button", { name: "Delete" }).element().click();
 
@@ -528,7 +538,7 @@ describe("ContentTypeEditor", () => {
 			const screen = await render(
 				<ContentTypeEditor {...defaultProps({ onDeleteField })} collection={collection} />,
 			);
-			await screen.getByRole("button", { name: /Delete Author field/i }).click();
+			await chooseFieldAction(screen, "Author", "Delete");
 			await expect.element(screen.getByText("Delete Field?")).toBeInTheDocument();
 			return { screen, onDeleteField };
 		}
@@ -600,7 +610,7 @@ describe("ContentTypeEditor", () => {
 				<ContentTypeEditor {...defaultProps()} collection={collection} />,
 			);
 
-			await screen.getByRole("button", { name: DELETE_FIELD_BUTTON_PATTERN }).click();
+			await chooseFieldAction(screen, "Title", "Delete");
 			await expect.element(screen.getByText("Delete Field?")).toBeInTheDocument();
 
 			expect(
@@ -645,11 +655,9 @@ describe("ContentTypeEditor", () => {
 		const collection = makeCollection({ source: "code", fields });
 		const screen = await render(<ContentTypeEditor {...defaultProps()} collection={collection} />);
 
-		const editButton = screen.getByRole("button", { name: EDIT_FIELD_BUTTON_REGEX });
-		await expect.element(editButton).not.toBeInTheDocument();
-
-		const deleteButton = screen.getByRole("button", { name: DELETE_FIELD_BUTTON_REGEX });
-		await expect.element(deleteButton).not.toBeInTheDocument();
+		await expect.element(screen.getByText("Title", { exact: true }).first()).toBeInTheDocument();
+		const rowMenu = screen.getByRole("button", { name: FIELD_ACTIONS_BUTTON_REGEX });
+		await expect.element(rowMenu).not.toBeInTheDocument();
 	});
 
 	// ---- Empty field list shows "No custom fields yet" ----
@@ -830,7 +838,7 @@ describe("ContentTypeEditor", () => {
 			);
 		}
 		const screen = await render(<EditorWithRefetch />);
-		await screen.getByRole("button", { name: "Delete Published on field", exact: true }).click();
+		await chooseFieldAction(screen, "Published on", "Delete");
 		screen.getByRole("button", { name: "Delete", exact: true }).element().click();
 		await expect
 			.element(screen.getByRole("combobox", { name: "Date column source", exact: true }))
@@ -882,7 +890,7 @@ describe("ContentTypeEditor", () => {
 			const screen = await render(<EditorWithRefetch />);
 			await screen.getByRole("combobox", { name: "Date column source", exact: true }).click();
 			await screen.getByRole("option", { name: label, exact: true }).click();
-			await screen.getByRole("button", { name: "Delete Title field", exact: true }).click();
+			await chooseFieldAction(screen, "Title", "Delete");
 			screen.getByRole("button", { name: "Delete", exact: true }).element().click();
 			await expect
 				.element(screen.getByRole("combobox", { name: "Date column source", exact: true }))

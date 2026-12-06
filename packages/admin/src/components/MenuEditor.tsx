@@ -511,7 +511,11 @@ export function MenuEditor() {
 				<div className="flex flex-wrap items-center justify-between gap-4">
 					<div className="min-w-0">
 						<div className="flex min-w-0 items-start gap-1.5">
-							<h1 className="min-w-0 break-words text-2xl font-semibold leading-tight">
+							<h1
+								dir="auto"
+								title={menu.label}
+								className="line-clamp-2 min-w-0 break-words text-xl font-semibold leading-tight sm:text-2xl"
+							>
 								{menu.label}
 							</h1>
 							<LayerDialog.Root

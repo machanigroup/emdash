@@ -267,7 +267,7 @@ export function MenuList() {
 					</Button>
 				</LayerCard>
 			) : (
-				<ul className="grid gap-4 lg:grid-cols-2">
+				<ul className="grid gap-3">
 					{menus.map((menu) => (
 						<li key={menu.id}>
 							<MenuCard

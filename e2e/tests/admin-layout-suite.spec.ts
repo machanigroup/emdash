@@ -798,9 +798,15 @@ function measure(page: Page, phone: boolean) {
 			}
 
 			// No orphans: a wrapping row of controls doesn't leave one alone on its last line
-			// while the line above holds two or more.
-			if (style.flexWrap === "wrap" && items.length >= 3 && controls.every(Boolean)) {
-				const lines = linesOf(controls as Element[]);
+			// while the line above holds two or more. A single control drawn with something beside
+			// it, such as a locale switch with its icon, counts as a control.
+			const groups = items.map(
+				(item, i) =>
+					controls[i] ??
+					([...item.querySelectorAll(CONTROL)].filter(visible).length === 1 ? item : undefined),
+			);
+			if (style.flexWrap === "wrap" && items.length >= 3 && groups.every(Boolean)) {
+				const lines = linesOf(groups as Element[]);
 				const last = lines.at(-1)!;
 				if (lines.length > 1 && last.length === 1 && lines.at(-2)!.length > 1) {
 					problems.orphans!.push(describe(last[0]!) + " is alone on the last line of its row");
