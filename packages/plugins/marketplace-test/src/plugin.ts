@@ -503,6 +503,7 @@ const plugin: SandboxedPlugin = {
 										options: [{ label: "One", value: "one" }],
 									},
 									{ type: "date_input", action_id: "date", label: "Date" },
+									{ type: "date_range", action_id: "date_range", label: "Date range" },
 									{
 										type: "combobox",
 										action_id: "combobox",

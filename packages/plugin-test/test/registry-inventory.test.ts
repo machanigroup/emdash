@@ -169,6 +169,7 @@ const ELEMENT_DECISIONS = {
 	checkbox: "components",
 	radio: "components",
 	date_input: "components",
+	date_range: "components",
 	combobox: "components",
 	repeater: "authoring-only",
 	media_picker: "field-widget",
