@@ -188,6 +188,38 @@ describe("multi-site screens fit the admin's main column", () => {
 		expect(layoutOverflow(column)).toEqual(FITS);
 	});
 
+	it("Organization page uses the whole column on wide screens", async () => {
+		window.history.replaceState(null, "", "/?tab=members");
+		const width = MAIN_COLUMN_WIDTHS[3];
+		const { screen, column } = await renderInColumn(
+			width,
+			"ltr",
+			<OrganizationPage orgId="org-1" />,
+		);
+		await expectVisibleText(screen, longEmail);
+		const table = column.querySelector("table")!;
+		expect(table.getBoundingClientRect().width).toBeGreaterThan(width - 4);
+	});
+
+	it("Members are cards with 40px targets on phones", async () => {
+		window.history.replaceState(null, "", "/?tab=members");
+		const { screen, column } = await renderInColumn(
+			MAIN_COLUMN_WIDTHS[0],
+			"ltr",
+			<OrganizationPage orgId="org-1" />,
+		);
+		await expectVisibleText(screen, longEmail);
+		expect(column.querySelector("table")!.checkVisibility()).toBe(false);
+		const remove = screen
+			.getByRole("button", { name: "Remove Priya Venkataramana Subramanian" })
+			.elements()
+			.find((element) => element.checkVisibility())!;
+		const box = remove.getBoundingClientRect();
+		expect(box.height).toBeGreaterThanOrEqual(40);
+		expect(box.width).toBeGreaterThanOrEqual(40);
+		expect(layoutOverflow(column)).toEqual(FITS);
+	});
+
 	it.each(cases)("Edit site dialog at %ipx (%s)", async (width, dir) => {
 		window.history.replaceState(null, "", "/");
 		const { screen } = await renderInColumn(width, dir, <OrganizationPage orgId="org-1" />);

@@ -10,12 +10,20 @@ interface SettingsFrameProps {
 	title: React.ReactNode;
 	description: React.ReactNode;
 	actions?: React.ReactNode;
+	/** "full" uses the whole content width, as list pages do; "readable" keeps a narrower column. */
+	width?: "readable" | "full";
 	children: React.ReactNode;
 }
 
-export function SettingsFrame({ title, description, actions, children }: SettingsFrameProps) {
+export function SettingsFrame({
+	title,
+	description,
+	actions,
+	width = "readable",
+	children,
+}: SettingsFrameProps) {
 	return (
-		<div className="max-w-4xl pb-6">
+		<div className={cn("min-w-0 pb-6", width === "readable" && "max-w-4xl")}>
 			<SiteContext className="mb-4" />
 			<EditorHeader actions={actions}>
 				<div>

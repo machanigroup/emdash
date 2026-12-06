@@ -184,6 +184,7 @@ export function OrganizationPage({ orgId }: { orgId: string }) {
 
 	return (
 		<SettingsFrame
+			width="full"
 			title={org.name}
 			description={t`A member's role here applies to every site in the organization, unless a site gives them a different role.`}
 			actions={
@@ -757,12 +758,14 @@ function RoleSelect({
 	onChange,
 	disabled,
 	allowOrgRole = false,
+	className,
 }: {
 	label: string;
 	value: string;
 	onChange: (value: string) => void;
 	disabled?: boolean;
 	allowOrgRole?: boolean;
+	className?: string;
 }) {
 	const { t } = useLingui();
 	const { roles } = useRolesConfig();
@@ -778,6 +781,7 @@ function RoleSelect({
 			onValueChange={(next) => next !== null && onChange(String(next))}
 			items={items}
 			disabled={disabled}
+			className={className}
 		>
 			{allowOrgRole && <Select.Option value={ORG_ROLE_VALUE}>{t`Organization role`}</Select.Option>}
 			{roles.map((role) => (
@@ -822,6 +826,60 @@ function MembersSection({ org, state }: { org: OrganizationDetail; state: ListUr
 		},
 	});
 
+	const siteRolesSummary = (member: OrganizationMember) =>
+		member.siteRoles.length > 0 ? (
+			plural(member.siteRoles.length, {
+				one: "Differs on # site",
+				other: "Differs on # sites",
+			})
+		) : (
+			<span className="text-kumo-subtle">{t`Same everywhere`}</span>
+		);
+
+	/** The role picker and the member's actions; `touch` sizes them for a finger on a phone card. */
+	const roleControls = (member: OrganizationMember, touch: boolean) => {
+		const label = memberLabel(member);
+		const target = touch ? "min-h-10 min-w-10" : undefined;
+		return org.canManageMembers ? (
+			<span className="inline-flex min-w-0 flex-wrap items-center gap-1">
+				<RoleSelect
+					label={t`Role of ${label}`}
+					value={String(member.role)}
+					disabled={roleMutation.isPending}
+					className={target}
+					onChange={(value) => roleMutation.mutate({ userId: member.userId, role: Number(value) })}
+				/>
+				{org.sites.length > 0 && (
+					<Button
+						variant="ghost"
+						size="sm"
+						shape="square"
+						className={target}
+						aria-label={t`Site roles of ${label}`}
+						onClick={() => setSiteRolesFor(member)}
+					>
+						<UserGear className="size-4" />
+					</Button>
+				)}
+				<Button
+					variant="ghost"
+					size="sm"
+					shape="square"
+					className={target}
+					aria-label={t`Remove ${label}`}
+					onClick={() => {
+						removeMutation.reset();
+						setRemoving(member);
+					}}
+				>
+					<Trash className="size-4 text-kumo-danger" />
+				</Button>
+			</span>
+		) : (
+			<Badge variant="neutral">{getRoleLabel(member.role)}</Badge>
+		);
+	};
+
 	const query = state.get("q");
 	const filtered = org.members.filter((member) => matches(query, member.name, member.email));
 	const { rows, pagination } = useLoadedPages({ state, rows: filtered });
@@ -839,61 +897,14 @@ function MembersSection({ org, state }: { org: OrganizationDetail; state: ListUr
 			label: t`Site roles`,
 			width: "9rem",
 			hideable: true,
-			render: (member) =>
-				member.siteRoles.length > 0 ? (
-					plural(member.siteRoles.length, {
-						one: "Differs on # site",
-						other: "Differs on # sites",
-					})
-				) : (
-					<span className="text-kumo-subtle">{t`Same everywhere`}</span>
-				),
+			render: siteRolesSummary,
 		},
 		{
 			key: "role",
 			label: t`Role`,
 			width: org.canManageMembers ? "15rem" : "9rem",
 			title: (member) => getRoleLabel(member.role),
-			render: (member) => {
-				const label = memberLabel(member);
-				return org.canManageMembers ? (
-					<span className="inline-flex items-center gap-1">
-						<RoleSelect
-							label={t`Role of ${label}`}
-							value={String(member.role)}
-							disabled={roleMutation.isPending}
-							onChange={(value) =>
-								roleMutation.mutate({ userId: member.userId, role: Number(value) })
-							}
-						/>
-						{org.sites.length > 0 && (
-							<Button
-								variant="ghost"
-								size="sm"
-								shape="square"
-								aria-label={t`Site roles of ${label}`}
-								onClick={() => setSiteRolesFor(member)}
-							>
-								<UserGear className="size-4" />
-							</Button>
-						)}
-						<Button
-							variant="ghost"
-							size="sm"
-							shape="square"
-							aria-label={t`Remove ${label}`}
-							onClick={() => {
-								removeMutation.reset();
-								setRemoving(member);
-							}}
-						>
-							<Trash className="size-4 text-kumo-danger" />
-						</Button>
-					</span>
-				) : (
-					<Badge variant="neutral">{getRoleLabel(member.role)}</Badge>
-				);
-			},
+			render: (member) => roleControls(member, false),
 		},
 	];
 
@@ -905,6 +916,20 @@ function MembersSection({ org, state }: { org: OrganizationDetail; state: ListUr
 				columns={columns}
 				rows={rows}
 				rowKey={(member) => member.userId}
+				card={(member) => (
+					<div className="grid min-w-0 gap-1.5">
+						<span className="block truncate font-medium text-kumo-default">
+							<bdi>{memberLabel(member)}</bdi>
+						</span>
+						{member.email && (
+							<span className="block truncate text-xs text-kumo-subtle">
+								<bdi dir="ltr">{member.email}</bdi>
+							</span>
+						)}
+						<span className="text-xs">{siteRolesSummary(member)}</span>
+						<div className="pt-1">{roleControls(member, true)}</div>
+					</div>
+				)}
 				preferencesKey="organization-members"
 				pagination={pagination}
 				empty={query ? t`No members match.` : t`No members yet.`}
