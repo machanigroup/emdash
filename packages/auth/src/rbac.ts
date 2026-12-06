@@ -247,6 +247,7 @@ const SCOPE_MIN_ROLE: Record<Exclude<ApiTokenScope, `mcp:tools:${string}`>, Role
 	"multisite:read": Role.ADMIN,
 	"multisite:sites": Role.ADMIN,
 	"multisite:people": Role.ADMIN,
+	"multisite:access": Role.ADMIN,
 	"multisite:teams": Role.ADMIN,
 	"multisite:plugins": Role.ADMIN,
 	"multisite:settings": Role.ADMIN,

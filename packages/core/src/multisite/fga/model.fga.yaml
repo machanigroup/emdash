@@ -1,0 +1,230 @@
+# OpenFGA model tests: `fga model test --tests model.fga.yaml`. Kept in YAML flow style (JSON with trailing commas) so the CMS tests read it without a YAML parser.
+# Derived relations (a site's organization, a collection's site, an entry's collection, team members) are listed as tuples here so OpenFGA sees what the CMS derives.
+{
+  "name": "EmDash resource access",
+  "model_file": "./model.fga",
+  "tuples":
+    [
+      { "user": "user:olga", "relation": "admin", "object": "organization:org1" },
+      { "user": "team:writers#member", "relation": "member", "object": "organization:org1" },
+      { "user": "user:wendy", "relation": "member", "object": "team:writers" },
+      { "user": "user:nina", "relation": "member", "object": "team:news" },
+      { "user": "organization:org1", "relation": "organization", "object": "site:site1" },
+      { "user": "organization:org1", "relation": "organization", "object": "site:site2" },
+      { "user": "user:ed", "relation": "editor", "object": "site:site1" },
+      { "user": "team:news#member", "relation": "approver", "object": "site:site1" },
+      { "user": "site:site1", "relation": "site", "object": "collection:site1/posts" },
+      { "user": "site:site1", "relation": "site", "object": "collection:site1/news" },
+      { "user": "site:site2", "relation": "site", "object": "collection:site2/posts" },
+      { "user": "user:carl", "relation": "editor", "object": "collection:site1/posts" },
+      { "user": "user:pat", "relation": "publisher", "object": "collection:site1/news" },
+      { "user": "collection:site1/posts", "relation": "parent", "object": "folder:site1/campaign" },
+      { "user": "user:agency", "relation": "editor", "object": "folder:site1/campaign" },
+      { "user": "collection:site1/posts", "relation": "parent", "object": "entry:site1/posts/e1" },
+      { "user": "collection:site1/posts", "relation": "parent", "object": "entry:site1/posts/e2" },
+      { "user": "folder:site1/campaign", "relation": "parent", "object": "entry:site1/posts/e2" },
+      { "user": "user:owen", "relation": "owner", "object": "entry:site1/posts/e1" },
+      { "user": "collection:site1/news", "relation": "parent", "object": "entry:site1/news/n1" },
+      { "user": "collection:site2/posts", "relation": "parent", "object": "entry:site2/posts/x1" },
+      { "user": "site:site1", "relation": "site", "object": "media_folder:site1/blog" },
+      { "user": "user:uma", "relation": "uploader", "object": "media_folder:site1/blog" },
+    ],
+  "tests":
+    [
+      {
+        "name": "inheritance from organization to entry",
+        "check":
+          [
+            {
+              "user": "user:olga",
+              "object": "site:site1",
+              "assertions": { "admin": true, "editor": true, "approver": true, "viewer": true },
+            },
+            { "user": "user:olga", "object": "site:site2", "assertions": { "admin": true } },
+            {
+              "user": "user:olga",
+              "object": "collection:site1/posts",
+              "assertions": { "editor": true, "publisher": true, "approver": true, "viewer": true },
+            },
+            {
+              "user": "user:olga",
+              "object": "entry:site1/posts/e1",
+              "assertions":
+                {
+                  "editor": true,
+                  "publisher": true,
+                  "approver": true,
+                  "viewer": true,
+                  "owner": false,
+                },
+            },
+            {
+              "user": "user:wendy",
+              "object": "site:site1",
+              "assertions": { "viewer": true, "editor": false, "admin": false },
+            },
+            {
+              "user": "user:wendy",
+              "object": "entry:site1/posts/e1",
+              "assertions": { "viewer": true, "editor": false, "publisher": false },
+            },
+            {
+              "user": "user:ed",
+              "object": "site:site1",
+              "assertions": { "editor": true, "admin": false, "viewer": true },
+            },
+            {
+              "user": "user:ed",
+              "object": "collection:site1/posts",
+              "assertions": { "editor": true, "publisher": false },
+            },
+            {
+              "user": "user:ed",
+              "object": "entry:site1/posts/e1",
+              "assertions": { "editor": true, "publisher": false },
+            },
+            {
+              "user": "user:ed",
+              "object": "site:site2",
+              "assertions": { "editor": false, "viewer": false },
+            },
+            {
+              "user": "user:ed",
+              "object": "media_folder:site1/blog",
+              "assertions": { "uploader": true, "viewer": true },
+            },
+            {
+              "user": "user:nina",
+              "object": "site:site1",
+              "assertions": { "approver": true, "editor": false, "viewer": false },
+            },
+            {
+              "user": "user:nina",
+              "object": "entry:site1/news/n1",
+              "assertions": { "approver": true, "editor": false, "viewer": false },
+            },
+            {
+              "user": "user:carl",
+              "object": "collection:site1/posts",
+              "assertions": { "editor": true, "viewer": true, "publisher": false },
+            },
+            {
+              "user": "user:carl",
+              "object": "collection:site1/news",
+              "assertions": { "editor": false, "viewer": false },
+            },
+            {
+              "user": "user:carl",
+              "object": "entry:site1/posts/e1",
+              "assertions": { "editor": true, "viewer": true, "publisher": false },
+            },
+            {
+              "user": "user:carl",
+              "object": "entry:site1/posts/e2",
+              "assertions": { "editor": true },
+            },
+            { "user": "user:carl", "object": "site:site1", "assertions": { "viewer": false } },
+            {
+              "user": "user:pat",
+              "object": "collection:site1/news",
+              "assertions": { "publisher": true, "editor": false },
+            },
+            {
+              "user": "user:pat",
+              "object": "entry:site1/news/n1",
+              "assertions": { "publisher": true, "editor": false },
+            },
+            {
+              "user": "user:pat",
+              "object": "collection:site1/posts",
+              "assertions": { "publisher": false },
+            },
+            {
+              "user": "user:agency",
+              "object": "entry:site1/posts/e2",
+              "assertions": { "editor": true, "viewer": true, "publisher": false },
+            },
+            {
+              "user": "user:agency",
+              "object": "entry:site1/posts/e1",
+              "assertions": { "editor": false, "viewer": false },
+            },
+            {
+              "user": "user:agency",
+              "object": "folder:site1/campaign",
+              "assertions": { "editor": true, "viewer": true },
+            },
+            {
+              "user": "user:agency",
+              "object": "collection:site1/posts",
+              "assertions": { "editor": false, "viewer": false },
+            },
+            {
+              "user": "user:owen",
+              "object": "entry:site1/posts/e1",
+              "assertions": { "owner": true, "editor": true, "viewer": true, "publisher": false },
+            },
+            {
+              "user": "user:owen",
+              "object": "entry:site1/posts/e2",
+              "assertions": { "editor": false },
+            },
+            {
+              "user": "user:uma",
+              "object": "media_folder:site1/blog",
+              "assertions": { "uploader": true, "viewer": true },
+            },
+            {
+              "user": "user:uma",
+              "object": "site:site1",
+              "assertions": { "editor": false, "viewer": false },
+            },
+            {
+              "user": "user:stranger",
+              "object": "site:site1",
+              "assertions": { "admin": false, "editor": false, "approver": false, "viewer": false },
+            },
+            {
+              "user": "user:stranger",
+              "object": "entry:site1/posts/e1",
+              "assertions":
+                {
+                  "owner": false,
+                  "editor": false,
+                  "publisher": false,
+                  "approver": false,
+                  "viewer": false,
+                },
+            },
+          ],
+        "list_objects":
+          [
+            {
+              "user": "user:carl",
+              "type": "entry",
+              "assertions": { "editor": ["entry:site1/posts/e1", "entry:site1/posts/e2"] },
+            },
+            {
+              "user": "user:ed",
+              "type": "collection",
+              "assertions": { "editor": ["collection:site1/news", "collection:site1/posts"] },
+            },
+            {
+              "user": "user:agency",
+              "type": "entry",
+              "assertions": { "editor": ["entry:site1/posts/e2"] },
+            },
+            {
+              "user": "user:olga",
+              "type": "collection",
+              "assertions":
+                {
+                  "publisher":
+                    ["collection:site1/news", "collection:site1/posts", "collection:site2/posts"],
+                },
+            },
+            { "user": "user:stranger", "type": "entry", "assertions": { "viewer": [] } },
+          ],
+      },
+    ],
+}

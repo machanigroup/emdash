@@ -65,6 +65,7 @@ import { DialogError, getMutationError } from "../DialogError.js";
 import { PagedDataTable, type PagedColumn } from "../PagedDataTable.js";
 import { SettingsFrame } from "../settings/SettingsLayout.js";
 import { useRolesConfig } from "../users/useRolesConfig.js";
+import { AccessSection } from "./AccessSection.js";
 import {
 	gmailComposeUrl,
 	mailtoUrl,
@@ -176,6 +177,7 @@ export function OrganizationPage({ orgId }: { orgId: string }) {
 		requested === "members" ||
 		(requested === "teams" && org.teams) ||
 		(requested === "roles" && org.roles) ||
+		(requested === "access" && org.resourceAccess) ||
 		(requested === "invites" && showInvites)
 			? requested
 			: "sites";
@@ -225,6 +227,9 @@ export function OrganizationPage({ orgId }: { orgId: string }) {
 									},
 								]
 							: []),
+						...(org.resourceAccess
+							? [{ value: "access", label: <TabLabel name={t`Access`} /> }]
+							: []),
 						...(showInvites
 							? [
 									{
@@ -242,6 +247,8 @@ export function OrganizationPage({ orgId }: { orgId: string }) {
 				<TeamsSection org={org} />
 			) : tab === "roles" && org.roles ? (
 				<RolesSection org={org} />
+			) : tab === "access" && org.resourceAccess ? (
+				<AccessSection org={org} />
 			) : tab === "invites" ? (
 				<InvitesSection org={org} state={state} />
 			) : (
@@ -329,12 +336,12 @@ function matches(query: string, ...values: Array<string | null | undefined>) {
  * A tab's name and its count. Where the tabs have less than 24rem (a phone), the count is only
  * read out, so the three tabs fit without scrolling sideways.
  */
-function TabLabel({ name, count }: { name: string; count: number }) {
+function TabLabel({ name, count }: { name: string; count?: number }) {
 	const { i18n } = useLingui();
 	return (
 		<>
 			{name}
-			<span className="@max-sm:sr-only"> ({i18n.number(count)})</span>
+			{count !== undefined && <span className="@max-sm:sr-only"> ({i18n.number(count)})</span>}
 		</>
 	);
 }

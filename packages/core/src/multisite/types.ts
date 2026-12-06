@@ -184,6 +184,26 @@ export interface CustomRoleAssignmentTable {
 	created_at: Generated<string>;
 }
 
+/**
+ * A relationship tuple: `subject` (optionally `subject#subject_relation`, a
+ * userset such as `team:t1#member`) has `relation` on `object`.
+ * `subject_relation` is "" when the subject is a single object.
+ */
+export interface FgaTupleTable {
+	object_type: string;
+	object_id: string;
+	relation: string;
+	subject_type: string;
+	subject_id: string;
+	subject_relation: Generated<string>;
+	/** The organization the object belongs to; its tuples go when it does. */
+	org_id: string;
+	/** The site the object belongs to, or null for organization and team objects. */
+	site_id: string | null;
+	created_by: string | null;
+	created_at: Generated<string>;
+}
+
 export interface GroupMediaTagTable {
 	media_id: string;
 	tag: string;
@@ -237,6 +257,7 @@ export interface ControlPlaneDatabase {
 	_emdash_group_media_orgs: GroupMediaOrgTable;
 	_emdash_brand_admins: BrandAdminTable;
 	_emdash_brand_kit_tokens: BrandKitTokenTable;
+	_emdash_fga_tuples: FgaTupleTable;
 }
 
 export interface Organization {

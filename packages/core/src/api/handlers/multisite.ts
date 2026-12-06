@@ -12,7 +12,7 @@ import {
 	type Permission,
 	type RoleLevel,
 } from "@emdash-cms/auth";
-import { type Kysely, sql } from "kysely";
+import { type Kysely, sql, type Transaction } from "kysely";
 import { encodeTime } from "ulidx";
 
 import type { EmDashConfig, MultiSiteConfig } from "../../astro/integration/runtime.js";
@@ -46,6 +46,27 @@ import {
 	updateRole,
 } from "../../multisite/custom-roles.js";
 import { MultiSiteError } from "../../multisite/errors.js";
+import { type CheckResult, createFgaEvaluator } from "../../multisite/fga/evaluator.js";
+import {
+	mapCustomRolesToAccess,
+	type RoleMappingReport,
+} from "../../multisite/fga/from-custom-roles.js";
+import {
+	type FgaObject,
+	type FgaTuple,
+	formatObject,
+	formatSubject,
+	hasRelation,
+	parseObject,
+	parseSubject,
+} from "../../multisite/fga/model.js";
+import {
+	deleteTuple,
+	objectScope,
+	readTuples,
+	type StoredTuple,
+	writeTuple,
+} from "../../multisite/fga/tuples.js";
 import { normalizeHostname } from "../../multisite/hosts.js";
 import { importSiteAccounts, type SiteAccountImport } from "../../multisite/identity.js";
 import { requireSiteLocales } from "../../multisite/locales.js";
@@ -185,13 +206,14 @@ async function audit(
 	ctx: MultiSiteHandlerContext,
 	actor: MultiSiteActor,
 	entry: Omit<CreateAuditLogInput, "actorId" | "actorIp" | "status">,
+	status: "success" | "failure" = "success",
 ): Promise<void> {
 	try {
 		await new AuditRepository(ctx.accounts).log({
 			...entry,
 			actorId: actor.id,
 			actorIp: ctx.actorIp ?? undefined,
-			status: "success",
+			status,
 		});
 	} catch (error) {
 		console.error("[emdash:multisite] writing the audit log failed:", error);
@@ -208,6 +230,7 @@ function fromError(error: unknown, fallback: string): Failure {
 			case "SLUG_TAKEN":
 				return fail("SLUG_TAKEN", error.message, 409);
 			case "UNKNOWN_TEAM":
+			case "INVALID_TUPLE":
 				return fail("VALIDATION_ERROR", error.message, 400);
 			case "INVALID_DATABASE":
 				return fail("VALIDATION_ERROR", error.message);
@@ -474,6 +497,8 @@ export interface OrgDetail {
 	roles: CustomRole[];
 	/** Whether adding members sends them an invitation email: an email provider is active and the viewer manages members. */
 	inviteEmail: boolean;
+	/** Whether the viewer manages resource access here: `multiSite.resourceAccess` is on and they manage members. */
+	resourceAccess: boolean;
 }
 
 export async function handleGetOrg(
@@ -546,6 +571,7 @@ export async function handleGetOrg(
 				teams,
 				roles,
 				inviteEmail: canManageMembers && Boolean(await ctx.mail?.sender()),
+				resourceAccess: canManageMembers && ctx.deployment.multiSite?.resourceAccess === true,
 			},
 		};
 	} catch (error) {
@@ -1203,7 +1229,9 @@ export async function handleRemoveMember(
 		if (denied) return denied;
 		const blocked = await keepsAnAdmin(ctx, orgId, userId, null);
 		if (blocked) return blocked;
-		await removeOrgMember(ctx.controlPlane, orgId, userId);
+		await removeOrgMember(ctx.controlPlane, orgId, userId, (trx, grants) =>
+			auditRemovedGrants(trx, ctx, actor, orgId, grants, "member_removed"),
+		);
 		const endedSessions = await endSiteSessions(
 			ctx,
 			await listOrgSites(ctx.controlPlane, orgId),
@@ -1642,7 +1670,9 @@ export async function handleDeleteTeam(
 	try {
 		const team = await managedTeam(ctx, actor, orgId, teamId);
 		if (isFailure(team)) return team;
-		await deleteTeam(ctx.controlPlane, teamId);
+		await deleteTeam(ctx.controlPlane, teamId, (trx, grants) =>
+			auditRemovedGrants(trx, ctx, actor, orgId, grants, "team_deleted"),
+		);
 		await audit(ctx, actor, {
 			action: "team_delete",
 			resourceType: "team",
@@ -1986,5 +2016,433 @@ export async function handleListOrgCollections(
 		};
 	} catch (error) {
 		return fromError(error, "Failed to list collections");
+	}
+}
+
+/** A grant on one of an organization's resources, as the Access screen shows it. */
+export interface AccessGrant {
+	/** Such as `collection:{siteId}/posts`. */
+	object: string;
+	relation: string;
+	/** `user:{id}`, or `team:{id}#member` for everyone in a team. */
+	subject: string;
+	siteId: string | null;
+	createdBy: string | null;
+	createdAt: string;
+}
+
+function toGrant(tuple: StoredTuple): AccessGrant {
+	return {
+		object: formatObject(tuple.object),
+		relation: tuple.relation,
+		subject: formatSubject(tuple.subject),
+		siteId: tuple.siteId,
+		createdBy: tuple.createdBy,
+		createdAt: tuple.createdAt,
+	};
+}
+
+/** A grant from the request, or the failure to return when it isn't one. */
+function parseGrant(input: {
+	object: string;
+	relation: string;
+	subject: string;
+}): FgaTuple | Failure {
+	const object = parseObject(input.object);
+	if (!object) return fail("VALIDATION_ERROR", "Unknown resource", 400);
+	const subject = parseSubject(input.subject);
+	if (!subject) return fail("VALIDATION_ERROR", "Unknown person or team", 400);
+	if (!hasRelation(object.type, input.relation)) {
+		return fail("VALIDATION_ERROR", `A ${object.type} has no relation ${input.relation}`, 400);
+	}
+	return { object, relation: input.relation, subject };
+}
+
+function isGrantFailure(value: FgaTuple | Failure): value is Failure {
+	return "success" in value;
+}
+
+/**
+ * The failure to return for a grant when `multiSite.resourceAccess` is off.
+ * Grants written then would take effect, unreviewed, the moment it's turned
+ * on. Revoking only narrows access, so it works while it's off.
+ */
+function resourceAccessOff(ctx: MultiSiteHandlerContext): Failure | null {
+	if (ctx.deployment.multiSite?.resourceAccess === true) return null;
+	return fail(
+		"RESOURCE_ACCESS_OFF",
+		"Resource access is turned off for this deployment (multiSite.resourceAccess). Turn it on before granting access.",
+		409,
+	);
+}
+
+const ENTRY_COLLECTION = /^[a-z][a-z0-9_]{0,62}$/;
+
+/**
+ * Null when an entry grant names an entry that exists, by its id. Grants are
+ * checked against the entry's id, so a slug, which may later belong to
+ * another entry, or an id that doesn't exist, is refused.
+ */
+async function checkEntryExists(
+	ctx: MultiSiteHandlerContext,
+	entry: FgaObject,
+): Promise<Failure | null> {
+	const [siteId, collection, entryId] = entry.id.split("/");
+	if (!siteId || !collection || !entryId || !ENTRY_COLLECTION.test(collection)) {
+		return fail("NOT_FOUND", "Entry not found");
+	}
+	const siteDb = await ctx.siteDatabase(siteId);
+	if (!siteDb) return fail("NOT_FOUND", "The entry's site isn't active");
+	const table = `ec_${collection}`;
+	try {
+		const byId = await sql<{ id: string }>`
+			SELECT id FROM ${sql.table(table)} WHERE id = ${entryId} LIMIT 1
+		`.execute(siteDb);
+		if (byId.rows.length > 0) return null;
+		const bySlug = await sql<{ id: string }>`
+			SELECT id FROM ${sql.table(table)} WHERE slug = ${entryId} LIMIT 1
+		`.execute(siteDb);
+		if (bySlug.rows.length > 0) {
+			return fail("VALIDATION_ERROR", "Use the entry's ID, not its slug", 400);
+		}
+	} catch {
+		// No such collection table.
+	}
+	return fail("NOT_FOUND", "Entry not found");
+}
+
+/**
+ * Null when the resource belongs to the organization and the subject may hold
+ * a grant there: a member, one of its teams, or (for a parent) another of its
+ * resources. Otherwise the failure to return. `writeTuple` checks the
+ * subject's organization again.
+ */
+async function checkGrantScope(
+	ctx: MultiSiteHandlerContext,
+	orgId: string,
+	tuple: FgaTuple,
+): Promise<Failure | null> {
+	const scope = await objectScope(ctx.controlPlane, tuple.object);
+	if (!scope || scope.orgId !== orgId) return fail("NOT_FOUND", "Resource not found");
+	const { subject } = tuple;
+	if (subject.type === "user") {
+		if ((await orgRoleFor(ctx.controlPlane, orgId, subject.id)) === null) {
+			return fail("NOT_A_MEMBER", "Only members of the organization can be given access", 400);
+		}
+		return null;
+	}
+	const subjectScope = await objectScope(ctx.controlPlane, {
+		type: subject.type,
+		id: subject.id,
+	});
+	if (!subjectScope || subjectScope.orgId !== orgId) {
+		return fail("VALIDATION_ERROR", "The organization has no such team or resource", 400);
+	}
+	return null;
+}
+
+function grantKey(grant: { object: string; relation: string; subject: string }): string {
+	return `${grant.object}#${grant.relation}@${grant.subject}`;
+}
+
+/**
+ * Records a refused grant or revoke, so attempts show in the audit log. The
+ * access route also calls it for a stale session or a token without the
+ * `multisite:access` scope.
+ */
+export async function auditAccessRefused(
+	ctx: MultiSiteHandlerContext,
+	actor: MultiSiteActor,
+	orgId: string,
+	action: "fga_tuple_write" | "fga_tuple_delete",
+	input: { object: string; relation: string; subject: string },
+	reason: string,
+): Promise<void> {
+	await auditRefused(ctx, actor, orgId, action, input, {
+		success: false,
+		error: { code: reason, message: reason },
+	});
+}
+
+/** Records a refused grant or revoke, so attempts show in the audit log. */
+async function auditRefused(
+	ctx: MultiSiteHandlerContext,
+	actor: MultiSiteActor,
+	orgId: string,
+	action: "fga_tuple_write" | "fga_tuple_delete",
+	input: { object: string; relation: string; subject: string },
+	failure: Failure,
+): Promise<void> {
+	await audit(
+		ctx,
+		actor,
+		{
+			action,
+			resourceType: "fga_tuple",
+			resourceId: grantKey(input).slice(0, 900),
+			details: {
+				orgId,
+				object: input.object,
+				relation: input.relation,
+				subject: input.subject,
+				reason: failure.error.code,
+			},
+		},
+		"failure",
+	);
+}
+
+/**
+ * Writes one audit entry for each grant removed with a member or a team, in
+ * the transaction that removes them.
+ */
+async function auditRemovedGrants(
+	trx: Transaction<ControlPlaneDatabase>,
+	ctx: MultiSiteHandlerContext,
+	actor: MultiSiteActor,
+	orgId: string,
+	grants: StoredTuple[],
+	source: "member_removed" | "team_deleted",
+): Promise<void> {
+	for (const removed of grants) {
+		const grant = toGrant(removed);
+		// oxlint-disable-next-line no-await-in-loop -- one audit entry per grant, in order
+		await auditIn(trx, ctx, actor, {
+			action: "fga_tuple_delete",
+			resourceType: "fga_tuple",
+			resourceId: grantKey(grant),
+			details: {
+				orgId,
+				object: grant.object,
+				relation: grant.relation,
+				subject: grant.subject,
+				grantedBy: grant.createdBy,
+				grantedAt: grant.createdAt,
+				source,
+			},
+		});
+	}
+}
+
+/** The audit log on the control plane's transaction: tuples and accounts share one database. */
+function auditIn(
+	trx: Transaction<ControlPlaneDatabase>,
+	ctx: MultiSiteHandlerContext,
+	actor: MultiSiteActor,
+	entry: Omit<CreateAuditLogInput, "actorId" | "actorIp" | "status">,
+): Promise<unknown> {
+	// eslint-disable-next-line typescript/no-unsafe-type-assertion -- the control plane and its accounts are one database
+	const accounts = trx as unknown as Kysely<Database>;
+	return new AuditRepository(accounts).log({
+		...entry,
+		actorId: actor.id,
+		actorIp: ctx.actorIp ?? undefined,
+		status: "success",
+	});
+}
+
+/** An organization's grants, newest first and paged, optionally on one site or inside one resource. */
+export async function handleListAccess(
+	ctx: MultiSiteHandlerContext,
+	actor: MultiSiteActor,
+	orgId: string,
+	query: { siteId?: string; object?: string; cursor?: string; limit?: number },
+): Promise<ApiResult<{ items: AccessGrant[]; nextCursor?: string }>> {
+	try {
+		const denied = await checkOrgPermission(ctx, actor, orgId, "orgs:members");
+		if (denied) return denied;
+		const within = query.object ? parseObject(query.object) : undefined;
+		if (within === null) return fail("VALIDATION_ERROR", "Unknown resource", 400);
+		const page = await readTuples(
+			ctx.controlPlane,
+			{ orgId, ...(query.siteId ? { siteId: query.siteId } : {}), ...(within ? { within } : {}) },
+			{ limit: query.limit, cursor: query.cursor },
+		);
+		return {
+			success: true,
+			data: {
+				items: page.items.map(toGrant),
+				...(page.nextCursor ? { nextCursor: page.nextCursor } : {}),
+			},
+		};
+	} catch (error) {
+		return fromError(error, "Failed to list access");
+	}
+}
+
+/**
+ * Gives a member or a team a relation on one of the organization's
+ * resources. The grant and its audit entry are written in one transaction, so
+ * a grant that can't be audited isn't stored. A grant that already exists is
+ * reported with `created: false` and isn't audited again. Refused attempts
+ * are audited as failures.
+ */
+export async function handleGrantAccess(
+	ctx: MultiSiteHandlerContext,
+	actor: MultiSiteActor,
+	orgId: string,
+	input: { object: string; relation: string; subject: string },
+): Promise<ApiResult<{ grant: AccessGrant; created: boolean }>> {
+	try {
+		const refusedEarly =
+			(await checkOrgPermission(ctx, actor, orgId, "orgs:members")) ?? resourceAccessOff(ctx);
+		if (refusedEarly) {
+			await auditRefused(ctx, actor, orgId, "fga_tuple_write", input, refusedEarly);
+			return refusedEarly;
+		}
+		const tuple = parseGrant(input);
+		if (isGrantFailure(tuple)) {
+			await auditRefused(ctx, actor, orgId, "fga_tuple_write", input, tuple);
+			return tuple;
+		}
+		const refused =
+			(await checkGrantScope(ctx, orgId, tuple)) ??
+			(tuple.object.type === "entry" ? await checkEntryExists(ctx, tuple.object) : null);
+		if (refused) {
+			await auditRefused(ctx, actor, orgId, "fga_tuple_write", input, refused);
+			return refused;
+		}
+		let result: { tuple: StoredTuple; created: boolean };
+		try {
+			result = await ctx.controlPlane.transaction().execute(async (trx) => {
+				const written = await writeTuple(trx, tuple, actor.id);
+				if (written.created) {
+					const grant = toGrant(written.tuple);
+					await auditIn(trx, ctx, actor, {
+						action: "fga_tuple_write",
+						resourceType: "fga_tuple",
+						resourceId: grantKey(grant),
+						details: {
+							orgId,
+							object: grant.object,
+							relation: grant.relation,
+							subject: grant.subject,
+						},
+					});
+				}
+				return written;
+			});
+		} catch (error) {
+			if (error instanceof MultiSiteError) {
+				const failure = fromError(error, "Failed to grant access");
+				await auditRefused(ctx, actor, orgId, "fga_tuple_write", input, failure);
+				return failure;
+			}
+			throw error;
+		}
+		return { success: true, data: { grant: toGrant(result.tuple), created: result.created } };
+	} catch (error) {
+		return fromError(error, "Failed to grant access");
+	}
+}
+
+/**
+ * Takes a grant back. It applies on the person's next request. The removal
+ * and its audit entry are written in one transaction. It works while
+ * `multiSite.resourceAccess` is off, so a bad grant can be removed before
+ * access is turned back on. Refused attempts are audited as failures.
+ */
+export async function handleRevokeAccess(
+	ctx: MultiSiteHandlerContext,
+	actor: MultiSiteActor,
+	orgId: string,
+	input: { object: string; relation: string; subject: string },
+): Promise<ApiResult<{ removed: boolean }>> {
+	try {
+		const denied = await checkOrgPermission(ctx, actor, orgId, "orgs:members");
+		if (denied) {
+			await auditRefused(ctx, actor, orgId, "fga_tuple_delete", input, denied);
+			return denied;
+		}
+		const tuple = parseGrant(input);
+		if (isGrantFailure(tuple)) {
+			await auditRefused(ctx, actor, orgId, "fga_tuple_delete", input, tuple);
+			return tuple;
+		}
+		const scope = await objectScope(ctx.controlPlane, tuple.object);
+		if (!scope || scope.orgId !== orgId) {
+			const failure = fail("NOT_FOUND", "Resource not found");
+			await auditRefused(ctx, actor, orgId, "fga_tuple_delete", input, failure);
+			return failure;
+		}
+		const removed = await ctx.controlPlane.transaction().execute(async (trx) => {
+			const deleted = await deleteTuple(trx, tuple);
+			if (deleted) {
+				const grant = toGrant(deleted);
+				await auditIn(trx, ctx, actor, {
+					action: "fga_tuple_delete",
+					resourceType: "fga_tuple",
+					resourceId: grantKey(grant),
+					details: {
+						orgId,
+						object: grant.object,
+						relation: grant.relation,
+						subject: grant.subject,
+						grantedBy: grant.createdBy,
+						grantedAt: grant.createdAt,
+					},
+				});
+			}
+			return deleted;
+		});
+		return { success: true, data: { removed: removed !== null } };
+	} catch (error) {
+		return fromError(error, "Failed to revoke access");
+	}
+}
+
+/** Whether a person has a relation on one of the organization's resources, and why. */
+export async function handleCheckAccess(
+	ctx: MultiSiteHandlerContext,
+	actor: MultiSiteActor,
+	orgId: string,
+	input: { userId: string; relation: string; object: string },
+): Promise<ApiResult<CheckResult>> {
+	try {
+		const denied = await checkOrgPermission(ctx, actor, orgId, "orgs:members");
+		if (denied) return denied;
+		const object = parseObject(input.object);
+		if (!object) return fail("VALIDATION_ERROR", "Unknown resource", 400);
+		if (!hasRelation(object.type, input.relation)) {
+			return fail("VALIDATION_ERROR", `A ${object.type} has no relation ${input.relation}`, 400);
+		}
+		const scope = await objectScope(ctx.controlPlane, object);
+		if (!scope || scope.orgId !== orgId) return fail("NOT_FOUND", "Resource not found");
+		const result = await createFgaEvaluator(ctx.controlPlane).explain(
+			input.userId,
+			input.relation,
+			object,
+		);
+		return { success: true, data: result };
+	} catch (error) {
+		return fromError(error, "Failed to check access");
+	}
+}
+
+/**
+ * What the organization's custom-role assignments would map to as resource
+ * access relations, and the gaps. Report only: it writes nothing, and custom
+ * roles stay in force. Grants copied from a role would outlive changes to the
+ * role, so they are never stored.
+ */
+export async function handleImportCustomRoles(
+	ctx: MultiSiteHandlerContext,
+	actor: MultiSiteActor,
+	orgId: string,
+): Promise<ApiResult<RoleMappingReport>> {
+	try {
+		const denied = await checkOrgPermission(ctx, actor, orgId, "orgs:members");
+		if (denied) return denied;
+		const report = await mapCustomRolesToAccess(ctx.controlPlane, orgId, {
+			collectionsOf: async (siteId) => {
+				const siteDb = await ctx.siteDatabase(siteId);
+				if (!siteDb) return [];
+				const rows = await siteDb.selectFrom("_emdash_collections").select("slug").execute();
+				return rows.map((row) => row.slug);
+			},
+		});
+		return { success: true, data: report };
+	} catch (error) {
+		return fromError(error, "Failed to map custom roles to access");
 	}
 }

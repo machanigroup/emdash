@@ -64,11 +64,11 @@ export async function signedInRecently(
 	return age >= 0 && age <= FRESH_SIGN_IN_MAX_AGE_MS;
 }
 
-/** The response asking the admin to sign in again first. */
-export function reauthenticationRequired(): Response {
+/** The response asking the admin to sign in again first, before `action`. */
+export function reauthenticationRequired(action = "create an IT dashboard token"): Response {
 	return apiError(
 		REAUTHENTICATION_REQUIRED,
-		"Sign in again, with your passkey or your sign-in provider, to create an IT dashboard token",
+		`Sign in again, with your passkey or your sign-in provider, to ${action}`,
 		403,
 	);
 }

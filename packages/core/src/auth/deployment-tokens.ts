@@ -24,6 +24,7 @@ export const MULTISITE_ROUTE_SCOPES: readonly (DeploymentScope | "admin")[] = [
 	"multisite:read",
 	"multisite:sites",
 	"multisite:people",
+	"multisite:access",
 	"multisite:teams",
 	"multisite:plugins",
 	"multisite:settings",

@@ -127,6 +127,18 @@ async function expectVisibleText(
 }
 
 describe("OrganizationPage", () => {
+	it("has no Access tab while resource access is off", async () => {
+		const screen = await renderPage();
+		await expect.element(screen.getByRole("tab", { name: /Members/ })).toBeVisible();
+		expect(screen.getByRole("tab", { name: "Access" }).elements()).toHaveLength(0);
+	});
+
+	it("shows the Access tab when the deployment turns resource access on", async () => {
+		api.fetchOrganization.mockResolvedValue(org({ resourceAccess: true }));
+		const screen = await renderPage();
+		await expect.element(screen.getByRole("tab", { name: "Access" })).toBeVisible();
+	});
+
 	it("lists the organization's sites, members, and pending invitations", async () => {
 		const screen = await renderPage();
 

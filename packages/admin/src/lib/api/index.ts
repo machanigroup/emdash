@@ -481,6 +481,9 @@ export {
 
 // Multi-site organizations and sites
 export {
+	type AccessGrant,
+	type AccessGrantInput,
+	type AccessPage,
 	type AddMemberResult,
 	type CreateSiteInput,
 	type InviteEmailDelivery,
@@ -512,6 +515,9 @@ export {
 	createCustomRole,
 	deleteCustomRole,
 	fetchOrganizationCollections,
+	fetchAccessGrants,
+	grantAccess,
+	revokeAccess,
 	unassignCustomRole,
 	updateCustomRole,
 	cancelInvite,

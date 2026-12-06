@@ -16,6 +16,7 @@ import { ContentRepository } from "../database/repositories/content.js";
 import { RevisionRepository } from "../database/repositories/revision.js";
 import type { EmDashRuntime } from "../emdash-runtime.js";
 import { levelForCollection } from "../multisite/custom-access.js";
+import { resourceFor, tupleLevelFor, widenLevel } from "../multisite/fga/enforce.js";
 import { getRequestContext } from "../request-context.js";
 import { assertSiteWriteAllowed } from "../transfer/fence.js";
 import { isMissingTableError } from "../utils/db-errors.js";
@@ -118,10 +119,18 @@ async function saveCheckpoint(
 	if (!actor || actor.disabled) {
 		return refused({ code: "FORBIDDEN", message: "The user can't edit this entry" });
 	}
-	const custom = getRequestContext()?.customAccessFor?.(actor.id);
-	const role = custom
+	const requestContext = getRequestContext();
+	const custom = requestContext?.customAccessFor?.(actor.id);
+	const roleLevel = custom
 		? levelForCollection(custom, entry.collection, "write")
 		: toRoleLevel(actor.role);
+	const tupleLevel = await tupleLevelFor(
+		requestContext?.resourceAccess,
+		actor.id,
+		roleLevel,
+		(siteId) => resourceFor(siteId, entry.collection, entry.id, "write"),
+	);
+	const role = widenLevel(roleLevel, tupleLevel);
 	if (role === null) {
 		return refused({ code: "FORBIDDEN", message: "The user can't edit this entry" });
 	}

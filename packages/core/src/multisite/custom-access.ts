@@ -144,7 +144,8 @@ const VIEW_ACTIONS = new Set([
 	"references",
 ]);
 
-function collectionRequest(rest: string[], method: string): CollectionRequest {
+/** What a content request below `/content/{collection}/` asks of its collection; `rest` is the path after the collection. */
+export function collectionRequest(rest: string[], method: string): CollectionRequest {
 	const read = method === "GET" || method === "HEAD";
 	const [id, sub, subAction] = rest;
 	if (!id || id === "trash" || id === "authors") return read ? "view" : "create";
@@ -161,7 +162,7 @@ function collectionRequest(rest: string[], method: string): CollectionRequest {
 	return "write";
 }
 
-function safeDecode(segment: string): string {
+export function safeDecode(segment: string): string {
 	try {
 		return decodeURIComponent(segment);
 	} catch {
@@ -200,7 +201,7 @@ export function levelForRequest(
 }
 
 /** MCP content tools and what each asks of its collection. */
-const MCP_COLLECTION_TOOLS: Record<string, CollectionRequest> = {
+export const MCP_COLLECTION_TOOLS: Readonly<Record<string, CollectionRequest>> = {
 	content_list: "view",
 	content_get: "view",
 	content_compare: "view",

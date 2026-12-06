@@ -1,9 +1,10 @@
 import { Role, toRoleLevel, type RoleLevel } from "@emdash-cms/auth";
-import { sql, type ExpressionBuilder, type Kysely } from "kysely";
+import { sql, type ExpressionBuilder, type Kysely, type Transaction } from "kysely";
 import { ulid } from "ulidx";
 
 import { removeOrgRoleAssignments } from "./custom-roles.js";
 import { MultiSiteError } from "./errors.js";
+import { removeOrgTuplesForUser, type StoredTuple } from "./fga/tuples.js";
 import { requireHostname } from "./hosts.js";
 import { parseSiteLocales } from "./locales.js";
 import { removeFromOrgTeams } from "./teams.js";
@@ -105,13 +106,22 @@ export async function setOrgMember(
 		.execute();
 }
 
-/** Removes a member, the member's role overrides on the organization's sites, and their places in its teams. */
+/**
+ * Removes a member, the member's role overrides on the organization's sites,
+ * their places in its teams, and their custom roles and resource grants.
+ * `onGrantsRemoved` runs in the same transaction, so a failure there (such as
+ * writing the audit log) keeps the member.
+ */
 export async function removeOrgMember(
 	db: Kysely<ControlPlaneDatabase>,
 	orgId: string,
 	userId: string,
-): Promise<void> {
-	await db.transaction().execute(async (trx) => {
+	onGrantsRemoved?: (
+		trx: Transaction<ControlPlaneDatabase>,
+		grants: StoredTuple[],
+	) => Promise<void>,
+): Promise<StoredTuple[]> {
+	return db.transaction().execute(async (trx) => {
 		await trx
 			.deleteFrom("_emdash_site_role_overrides")
 			.where("user_id", "=", userId)
@@ -123,11 +133,14 @@ export async function removeOrgMember(
 			.execute();
 		await removeFromOrgTeams(trx, orgId, userId);
 		await removeOrgRoleAssignments(trx, orgId, userId);
+		const grants = await removeOrgTuplesForUser(trx, orgId, userId);
 		await trx
 			.deleteFrom("_emdash_org_members")
 			.where("org_id", "=", orgId)
 			.where("user_id", "=", userId)
 			.execute();
+		await onGrantsRemoved?.(trx, grants);
+		return grants;
 	});
 }
 
