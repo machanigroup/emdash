@@ -836,7 +836,7 @@ export function MediaLibrary({
 				</div>
 			)}
 			{/* Header: page title (start) + primary actions (end) */}
-			<div className="flex items-center justify-between gap-2 sm:gap-4">
+			<div className="flex flex-wrap items-center justify-between gap-2 sm:gap-4">
 				<div className="min-w-0">
 					{activeProvider === "local" && folderId && (currentFolderLoading || currentFolder) && (
 						<NestedBreadcrumb label={currentFolder?.name} />
@@ -849,7 +849,7 @@ export function MediaLibrary({
 						{t`Media Library`}
 					</h1>
 				</div>
-				<div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+				<div className="ms-auto flex shrink-0 items-center gap-1.5 sm:gap-2">
 					{activeProvider === "local" && !folderId && isAdmin && onStorageImported && (
 						<Button
 							variant="secondary"
