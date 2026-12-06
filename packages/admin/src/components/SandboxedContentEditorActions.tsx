@@ -243,8 +243,8 @@ export function SandboxedContentEditorActions({
 								type="button"
 								variant="ghost"
 								shape="square"
+								size="sm"
 								aria-label={t`Plugin actions`}
-								className="max-sm:w-full"
 								disabled={allActionsDisabled}
 								title={
 									allActionsDisabled ? t`Save changes before running plugin actions` : undefined

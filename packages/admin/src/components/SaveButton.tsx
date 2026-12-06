@@ -122,7 +122,12 @@ export const SaveButton = forwardRef<HTMLButtonElement, SaveButtonProps>(functio
 		<Button
 			{...props}
 			ref={ref}
-			className={cn("min-w-[100px] justify-center", className)}
+			className={cn(
+				"min-w-[100px] justify-center",
+				// Saved is a state, not a dead control: it keeps secondary contrast in both themes.
+				activeState === "saved" && "disabled:text-kumo-subtle disabled:opacity-100",
+				className,
+			)}
 			disabled={sync ? disabled : disabled || !isDirty || isBusy}
 			variant={variant ?? ((isDirty || isBusy) && !sync ? "primary" : "secondary")}
 			aria-label={ariaLabel ?? activeLabel}
