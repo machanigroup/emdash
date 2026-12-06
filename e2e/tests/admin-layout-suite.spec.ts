@@ -575,7 +575,24 @@ function measure(page: Page, phone: boolean) {
 					continue;
 				const range = document.createRange();
 				range.selectNodeContents(node);
-				rects.push(range.getBoundingClientRect());
+				let rect = range.getBoundingClientRect();
+				// Text an ellipsis truncates on purpose paints only inside the box that truncates it;
+				// the range still measures the whole string, which runs past that box (and, in a
+				// right-to-left page, past the card's edge for a left-to-right sentence).
+				for (let box: Element | null = node.parentElement; box; box = box.parentElement) {
+					const style = getComputedStyle(box);
+					if (style.textOverflow === "ellipsis" || Number(style.webkitLineClamp) > 0) {
+						const edge = box.getBoundingClientRect();
+						const left = Math.max(rect.left, edge.left);
+						const top = Math.max(rect.top, edge.top);
+						const right = Math.min(rect.right, edge.right);
+						const bottom = Math.min(rect.bottom, edge.bottom);
+						rect = new DOMRect(left, top, Math.max(0, right - left), Math.max(0, bottom - top));
+						break;
+					}
+					if (box === element) break;
+				}
+				rects.push(rect);
 			}
 			for (const icon of element.querySelectorAll("svg, img"))
 				if (visible(icon)) rects.push(icon.getBoundingClientRect());
