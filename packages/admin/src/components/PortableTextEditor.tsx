@@ -200,6 +200,10 @@ import {
 	turnIntoMenuTypes,
 	type TextBlockTypeId,
 } from "./editor/blockTypes.js";
+import {
+	type CarriedImageSelection,
+	useCarriedImageSelection,
+} from "./editor/carried-image-selection";
 import { CodeBlockExtension } from "./editor/CodeBlockNode";
 import { DragHandleWrapper } from "./editor/DragHandleWrapper";
 import {
@@ -2199,6 +2203,12 @@ export interface PortableTextEditorProps {
 	 */
 	collaboration?: RichTextBinding;
 	/**
+	 * An image selection that outlives this editor: while read-only, a click on an image is kept
+	 * here, and once editable, the kept image is selected again. The host passes the same object
+	 * to the editor that replaces this one, such as the room's editor after a join.
+	 */
+	carriedImage?: CarriedImageSelection;
+	/**
 	 * Editorial comments: `onComment` adds a Comment button to the selection
 	 * toolbar and handles the shortcut; `onActivate` fires when the caret lands
 	 * in a commented range, and `onDeactivate` when a click lands outside every one.
@@ -2282,6 +2292,7 @@ export function PortableTextEditor({
 	variant = "boxed",
 	onArrowUpAtStart,
 	collaboration: collaborationProp,
+	carriedImage,
 	editorialComments,
 }: PortableTextEditorProps) {
 	const { t } = useLingui();
@@ -2851,6 +2862,7 @@ export function PortableTextEditor({
 			editor.setEditable(editorEditable, false);
 		}
 	}, [editor, editorEditable]);
+	useCarriedImageSelection(editor, carriedImage, editorEditable);
 
 	/**
 	 * Takes the line the block insert button typed back out, or only its slash
