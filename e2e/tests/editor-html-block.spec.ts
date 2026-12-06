@@ -23,6 +23,8 @@ test.describe("HTML block", () => {
 		try {
 			await admin.goToEditContent("posts", id);
 			await admin.waitForLoading();
+			// The editor is read-only while the entry's room joins, so "/html" typed before then is lost.
+			await admin.waitForEntryEditable();
 
 			await page.locator(".ProseMirror").first().click();
 			await page.keyboard.type("/html");
