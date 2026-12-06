@@ -5,6 +5,7 @@ import { z, type ZodType } from "zod";
 import type { Database } from "../database/types.js";
 import { BlockTypeRegistry } from "./block-type-registry.js";
 import type { BlockType, BlockTypeVersion } from "./block-types.js";
+import { currentPluginBlockTypes, isPluginBlockTypeSlug } from "./plugin-block-types.js";
 import { SchemaError } from "./registry.js";
 import type { CollectionWithFields, Field } from "./types.js";
 import { generateBlockFieldSchema } from "./zod-generator.js";
@@ -23,9 +24,20 @@ export interface StoredBlockValue extends Record<string, unknown> {
 
 export type ResolvedBlockTypes = ReadonlyMap<string, BlockType>;
 
-export async function resolveBlockTypes(db: Kysely<Database>): Promise<ResolvedBlockTypes> {
+/**
+ * Every block type a blocks field on the current site can use: the database's,
+ * then those the site's enabled plugins declare.
+ */
+export async function resolveBlockTypes(
+	db: Kysely<Database>,
+	pluginTypes: readonly BlockType[] = currentPluginBlockTypes(),
+): Promise<ResolvedBlockTypes> {
 	const blockTypes = await new BlockTypeRegistry(db).listBlockTypes();
-	return new Map(blockTypes.map((type) => [type.slug, type]));
+	const resolved = new Map(blockTypes.map((type) => [type.slug, type]));
+	for (const type of pluginTypes) {
+		if (!resolved.has(type.slug)) resolved.set(type.slug, type);
+	}
+	return resolved;
 }
 
 async function fingerprintResolvedTypes(
@@ -68,10 +80,13 @@ export async function expandCollectionBlockFields(
 				...allowedTypes,
 				...retiredTypes.filter((slug) => !allowedTypes.includes(slug)),
 			];
-			const blockTypes = slugs.map((slug) => {
+			// A plugin type whose plugin is off or gone is left out, so the field
+			// still loads; its saved blocks are kept as they are.
+			const blockTypes = slugs.flatMap((slug) => {
 				const type = resolved.get(slug);
-				if (!type) unsupported(field.slug, `block type "${slug}" is unavailable`);
-				return type;
+				if (type) return [type];
+				if (isPluginBlockTypeSlug(slug)) return [];
+				unsupported(field.slug, `block type "${slug}" is unavailable`);
 			});
 			return {
 				...field,
@@ -112,16 +127,19 @@ function versionFor(type: BlockType, version: number, path: string): BlockTypeVe
 }
 
 function blockSchema(
-	typeSlug: string,
+	type: BlockType,
 	definition: BlockTypeVersion,
 ): z.ZodObject<Record<string, ZodType>> {
+	const typeSlug = type.slug;
 	const shape: Record<string, ZodType> = {
 		_type: z.literal(typeSlug),
 		_version: z.literal(definition.version),
 		_key: z.string().min(1),
 	};
 	for (const field of definition.fields) shape[field.slug] = generateBlockFieldSchema(field);
-	return z.object(shape).strict();
+	// A plugin type has one version that changes with each release, so values
+	// of fields a release dropped are kept rather than rejected.
+	return type.source === "plugin" ? z.object(shape).loose() : z.object(shape).strict();
 }
 
 function existingByKey(value: unknown, path: string): Map<string, Record<string, unknown>> {
@@ -210,7 +228,22 @@ function normalizeBlockArray(
 		}
 
 		const type = types.get(blockTypeSlug);
-		if (!type) unsupported(`${blockPath}._type`, `block type "${blockTypeSlug}" is unavailable`);
+		if (!type) {
+			const keptKey = rawBlock._key;
+			if (
+				previous &&
+				typeof keptKey === "string" &&
+				typeof previous._version === "number" &&
+				previous._type === blockTypeSlug &&
+				isPluginBlockTypeSlug(blockTypeSlug)
+			) {
+				if (seen.has(keptKey))
+					validationError(`${blockPath}._key`, "must be unique within the field");
+				seen.add(keptKey);
+				return { ...previous, _type: blockTypeSlug, _version: previous._version, _key: keptKey };
+			}
+			unsupported(`${blockPath}._type`, `block type "${blockTypeSlug}" is unavailable`);
+		}
 		if (previous) {
 			if (previous._type !== blockTypeSlug) {
 				validationError(`${blockPath}._type`, "cannot change an existing block's type");
@@ -266,7 +299,7 @@ function normalizeBlockArray(
 				validationError(`${blockPath}.${nestedField.slug}`, "required field cannot be empty");
 			}
 		}
-		const parsed = blockSchema(type.slug, definition).safeParse(normalized);
+		const parsed = blockSchema(type, definition).safeParse(normalized);
 		if (!parsed.success) {
 			const issue = parsed.error.issues[0];
 			const issuePath = issue?.path.length ? `.${issue.path.map(String).join(".")}` : "";

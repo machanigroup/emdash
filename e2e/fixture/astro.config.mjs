@@ -72,6 +72,25 @@ const editorExtensionsPlugin = {
 	capabilities: ["admin.editor-draft:read", "admin.editor-draft:patch"],
 	allowedHosts: [],
 	storage: {},
+	// A company block, as a company's blocks plugin declares it.
+	portableTextBlocks: [
+		{
+			type: "e2e.feature_card",
+			label: "Feature card",
+			fields: [
+				{ type: "text_input", action_id: "title", label: "Card title" },
+				{
+					type: "select",
+					action_id: "tone",
+					label: "Tone",
+					options: [
+						{ label: "Plain", value: "plain" },
+						{ label: "Accent", value: "accent" },
+					],
+				},
+			],
+		},
+	],
 	editorPanels: [
 		{
 			id: "entry-health",
