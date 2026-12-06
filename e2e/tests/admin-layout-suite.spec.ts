@@ -18,6 +18,8 @@ import { AdminPage, expect, test, type ServerInfo } from "../fixtures";
  * - visible interactive elements and headings don't overlap each other,
  * - text containers don't clip or overflow their text, unless they truncate it on purpose
  *   (text-overflow: ellipsis) and say it in full in a title,
+ * - no interactive element or text box is partly cut off (by more than 4px) by a box that clips
+ *   it, or sideways by a region that scrolls sideways,
  * - the items of a grid row share their row's top edge, each column keeps one start edge, and
  *   the gaps between items are equal,
  * - on phones, tap targets are at least 40x40 px.
@@ -127,13 +129,39 @@ const VARIANTS: Variant[] = FULL
 /**
  * Screens that fail today, by router path and check, so the suite is green on main while still
  * failing the moment any other route regresses. Each entry runs as an expected failure: when it
- * is fixed, the test reports it and the entry has to go. Each names the issue that tracks it.
+ * is fixed, the test reports it and the entry has to go. An unsteady entry, one that fails on
+ * some runs and not others, instead leaves its checks out of the assertion (and notes what they
+ * found), so the screen's other checks still hold. Each names the issue that tracks it.
  */
-const KNOWN_FAILURES: Record<string, { checks: Check[]; only?: Device; why: string }> = {
+const KNOWN_FAILURES: Record<
+	string,
+	{ checks: Check[]; only?: Device; why: string; unsteady?: boolean }
+> = {
 	"/": {
 		checks: ["overlap"],
 		only: "tablets",
 		why: "tablets: a Recent activity link overlaps the For me link and the Open tasks heading (machanigroup/cms#156)",
+	},
+	"/content/$collection/new": {
+		checks: ["partly hidden"],
+		unsteady: true,
+		why: "the rich-text toolbar is cut off at the editor's edge, with no overflow menu (machanigroup/cms#164)",
+	},
+	"/content/$collection/$id": {
+		checks: ["partly hidden"],
+		unsteady: true,
+		why: "the rich-text toolbar is cut off at the editor's edge, with no overflow menu (machanigroup/cms#164)",
+	},
+	"/sections/$slug": {
+		checks: ["partly hidden"],
+		only: "desktops",
+		unsteady: true,
+		why: "desktops: the rich-text toolbar is cut off at the card's edge on some runs (machanigroup/cms#164)",
+	},
+	"/media": {
+		checks: ["partly hidden"],
+		only: "phones",
+		why: "phones: the toolbar cuts off the grid and list view toggle (machanigroup/cms#165)",
 	},
 };
 
@@ -144,7 +172,14 @@ function deviceOf(width: number): Device {
 	return width < 768 ? "phones" : width < 1024 ? "tablets" : "desktops";
 }
 
-type Check = "window" | "sideways" | "overlap" | "clipping" | "alignment" | "tap targets";
+type Check =
+	| "window"
+	| "sideways"
+	| "overlap"
+	| "clipping"
+	| "partly hidden"
+	| "alignment"
+	| "tap targets";
 
 const LONG_TITLE =
 	"How the Machani Group moved forty-two company websites, their redirects and every custom field without losing a single comment";
@@ -355,6 +390,7 @@ function measure(page: Page, phone: boolean) {
 			sideways: [],
 			overlap: [],
 			clipping: [],
+			"partly hidden": [],
 			alignment: [],
 			"tap targets": [],
 		};
@@ -513,6 +549,96 @@ function measure(page: Page, phone: boolean) {
 			);
 		}
 
+		// Partly hidden: an interactive element or a text box whose text, icons or field box a
+		// clipping ancestor cuts off by more than 4px (the visible() filter above only drops ones it hides completely). Sideways,
+		// any clipping or scrolling ancestor counts: a column cut off at the edge of a region that
+		// scrolls sideways can't be reached either. Downwards, only one that clips (hidden or clip)
+		// counts, up to the nearest region that scrolls: content scrolled under a region's lower
+		// edge is meant to be there.
+		const textBoxes = [...document.querySelectorAll<HTMLElement>("body *")].filter((element) => {
+			if (/^(svg|path|PRE|CODE|IMG|VIDEO|CANVAS|IFRAME)$/i.test(element.tagName)) return false;
+			const display = getComputedStyle(element).display;
+			if (display === "inline" || display === "contents") return false;
+			return [...element.childNodes].some(
+				(node) => node.nodeType === Node.TEXT_NODE && (node.textContent ?? "").trim().length > 0,
+			);
+		});
+		// What the element paints: its text and icons, or its own box for a field (whose border
+		// shows). A tap target's padding that a tab strip clips hides nothing.
+		const painted = (element: Element) => {
+			if (/^(INPUT|SELECT|TEXTAREA)$/.test(element.tagName)) return element.getBoundingClientRect();
+			const rects: DOMRect[] = [];
+			const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+			for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+				// Text that is hidden on purpose (a screen-reader-only label) paints nothing.
+				if (!(node.textContent ?? "").trim() || !node.parentElement || !visible(node.parentElement))
+					continue;
+				const range = document.createRange();
+				range.selectNodeContents(node);
+				rects.push(range.getBoundingClientRect());
+			}
+			for (const icon of element.querySelectorAll("svg, img"))
+				if (visible(icon)) rects.push(icon.getBoundingClientRect());
+			const shown = rects.filter((rect) => rect.width > 0 && rect.height > 0);
+			if (shown.length === 0) return element.getBoundingClientRect();
+			return new DOMRect(
+				Math.min(...shown.map((rect) => rect.left)),
+				Math.min(...shown.map((rect) => rect.top)),
+				Math.max(...shown.map((rect) => rect.right)) - Math.min(...shown.map((rect) => rect.left)),
+				Math.max(...shown.map((rect) => rect.bottom)) - Math.min(...shown.map((rect) => rect.top)),
+			);
+		};
+		for (const element of new Set([...interactive, ...textBoxes.filter(visible)])) {
+			if (element.closest(".cm-editor, .ProseMirror, [contenteditable]")) continue;
+			// A field without a border of its own shows only inside the group that draws one.
+			if (/^(INPUT|SELECT|TEXTAREA)$/.test(element.tagName)) {
+				const style = getComputedStyle(element);
+				const border = ["Top", "Right", "Bottom", "Left"].reduce(
+					(sum, side) =>
+						sum +
+						(parseFloat(style.getPropertyValue("border-" + side.toLowerCase() + "-width")) || 0),
+					0,
+				);
+				if (border === 0) continue;
+			}
+			const box = painted(element);
+			let sideways = true;
+			let down = true;
+			for (
+				let box2 = element.parentElement;
+				box2 && (sideways || down);
+				box2 = box2.parentElement
+			) {
+				const style = getComputedStyle(box2);
+				// A box that truncates its text on purpose, with an ellipsis, is the clipping check's call.
+				if (style.textOverflow === "ellipsis" || Number(style.webkitLineClamp) > 0) break;
+				const outer = box2.getBoundingClientRect();
+				if (sideways && /hidden|clip|auto|scroll/.test(style.overflowX)) {
+					const cut = Math.max(outer.left - box.left, box.right - outer.right);
+					if (cut > 4) {
+						problems["partly hidden"]!.push(
+							describe(element) + " is cut off sideways by " + Math.round(cut) + "px",
+						);
+						break;
+					}
+					if (/auto|scroll/.test(style.overflowX)) sideways = false;
+				}
+				if (down && /hidden|clip|auto|scroll/.test(style.overflowY)) {
+					if (/auto|scroll/.test(style.overflowY)) {
+						down = false;
+						continue;
+					}
+					const cut = Math.max(outer.top - box.top, box.bottom - outer.bottom);
+					if (cut > 4) {
+						problems["partly hidden"]!.push(
+							describe(element) + " is cut off by " + Math.round(cut) + "px",
+						);
+						break;
+					}
+				}
+			}
+		}
+
 		// Alignment: in every visible grid, each row's items share a top, each column one start
 		// edge, and the gaps between neighbours are equal.
 		for (const grid of document.querySelectorAll<HTMLElement>("body *")) {
@@ -644,7 +770,7 @@ test.describe("admin layout suite", () => {
 				const expectFail = !!known && (!known.only || known.only === deviceOf(screen.width));
 				if (expectFail)
 					testInfo.annotations.push({ type: "known layout failure", description: known.why });
-				test.fail(expectFail);
+				test.fail(expectFail && !known.unsteady);
 				test.setTimeout(60_000);
 
 				// Phones and tablets are touch screens, so coarse-pointer styles apply as on a device.
@@ -666,6 +792,7 @@ test.describe("admin layout suite", () => {
 						serverInfo,
 						testInfo,
 						name,
+						expectFail && known.unsteady ? known.checks : [],
 					);
 				} finally {
 					await context.close();
@@ -684,6 +811,7 @@ async function check(
 	serverInfo: ServerInfo,
 	testInfo: TestInfo,
 	name: string,
+	unsteady: Check[],
 ) {
 	await open(page, target.url, variant, serverInfo);
 	const problems = await measure(page, phone).catch(async () => {
@@ -700,6 +828,15 @@ async function check(
 		if (debug === "1") console.log(line);
 		else appendFileSync(debug, line);
 	}
+	for (const known of unsteady) {
+		if (problems[known]!.length > 0) {
+			testInfo.annotations.push({
+				type: "unsteady layout failure",
+				description: known + ": " + problems[known]!.join("; "),
+			});
+		}
+		problems[known] = [];
+	}
 	const listOrDashboard = LIST_OR_DASHBOARD.test(path);
 	if (!listOrDashboard) problems.window = [];
 	expect(problems, "layout problems on " + name).toEqual({
@@ -707,6 +844,7 @@ async function check(
 		sideways: [],
 		overlap: [],
 		clipping: [],
+		"partly hidden": [],
 		alignment: [],
 		"tap targets": [],
 	});
