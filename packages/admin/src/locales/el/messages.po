@@ -2309,12 +2309,12 @@ msgstr ""
 msgid "Add a member"
 msgstr ""
 
-#: packages/admin/src/components/settings/SecuritySettings.tsx:166
+#: packages/admin/src/components/settings/SecuritySettings.tsx:169
 msgid "Add a new passkey"
 msgstr "Προσθήκη νέου κλειδιού πρόσβασης"
 
 #. placeholder {0}: window.location.host
-#: packages/admin/src/components/settings/SecuritySettings.tsx:172
+#: packages/admin/src/components/settings/SecuritySettings.tsx:175
 msgid "Add a passkey for {0}"
 msgstr "Προσθήκη κλειδιού πρόσβασης για {0}"
 
@@ -2543,7 +2543,7 @@ msgstr ""
 msgid "Add one or more link buttons"
 msgstr "Προσθέστε ένα ή περισσότερα κουμπιά σύνδεσης."
 
-#: packages/admin/src/components/settings/SecuritySettings.tsx:199
+#: packages/admin/src/components/settings/SecuritySettings.tsx:206
 msgid "Add Passkey"
 msgstr "Προσθήκη κλειδιού πρόσβασης"
 
@@ -2717,6 +2717,10 @@ msgstr "Προστέθηκε:"
 #. placeholder {1}: progress.total
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:1195
 msgid "Adding {0} of {1}..."
+msgstr ""
+
+#: packages/admin/src/components/settings/SecuritySettings.tsx:226
+msgid "Adding a passkey needs a sign-in from the last 5 minutes."
 msgstr ""
 
 #: packages/admin/src/components/MediaStorageImportDialog.tsx:267
@@ -3111,9 +3115,9 @@ msgstr ""
 #: packages/admin/src/components/settings/ReviewSettings.tsx:77
 #: packages/admin/src/components/settings/ReviewSettings.tsx:106
 #: packages/admin/src/components/settings/ReviewSettings.tsx:107
-#: packages/admin/src/components/settings/SecuritySettings.tsx:57
-#: packages/admin/src/components/settings/SecuritySettings.tsx:73
-#: packages/admin/src/components/settings/SecuritySettings.tsx:130
+#: packages/admin/src/components/settings/SecuritySettings.tsx:60
+#: packages/admin/src/components/settings/SecuritySettings.tsx:76
+#: packages/admin/src/components/settings/SecuritySettings.tsx:133
 #: packages/admin/src/components/settings/SeoSettings.tsx:88
 #: packages/admin/src/components/settings/SeoSettings.tsx:150
 #: packages/admin/src/components/settings/SeoSettings.tsx:151
@@ -3530,7 +3534,7 @@ msgid "Authentication failed"
 msgstr "Η ταυτοποίηση απέτυχε"
 
 #. placeholder {0}: manifest?.authMode
-#: packages/admin/src/components/settings/SecuritySettings.tsx:117
+#: packages/admin/src/components/settings/SecuritySettings.tsx:120
 msgid "Authentication is managed by an external provider ({0}). Passkey settings are not available when using external authentication."
 msgstr "Η ταυτοποίηση γίνεται μέσω εξωτερικού παρόχου ({0}). Όταν χρησιμοποιείται εξωτερική ταυτοποίηση, οι ρυθμίσεις κλειδιών πρόσβασης δεν είναι διαθέσιμες."
 
@@ -4102,7 +4106,7 @@ msgstr "Δεν είναι δυνατή η σύνδεση με το EmDash"
 #: packages/admin/src/components/settings/ApiTokenSettings.tsx:326
 #: packages/admin/src/components/settings/ChangeDomainDialog.tsx:216
 #: packages/admin/src/components/settings/ItDashboardTokens.tsx:102
-#: packages/admin/src/components/settings/SecuritySettings.tsx:178
+#: packages/admin/src/components/settings/SecuritySettings.tsx:181
 #: packages/admin/src/components/tasks/TaskDialog.tsx:135
 #: packages/admin/src/components/TaxonomyManager.tsx:524
 #: packages/admin/src/components/TaxonomyManager.tsx:825
@@ -4831,11 +4835,6 @@ msgstr "Πατήστε σε αυτόν τον σύνδεσμο για να συ�
 msgid "Click to copy"
 msgstr "Κάντε κλικ για να αντιγράψετε"
 
-#. js-lingui-explicit-id
-#: packages/admin/src/locales/server.ts:134
-msgid "visualEditing.close"
-msgstr ""
-
 #: packages/admin/src/components/BulkTagDialog.tsx:275
 #: packages/admin/src/components/calendar/CalendarEntryPanel.tsx:328
 #: packages/admin/src/components/comments/CommentDetail.tsx:60
@@ -4863,6 +4862,11 @@ msgstr ""
 #: packages/admin/src/locales/KumoTranslationsProvider.tsx:13
 msgid "Close"
 msgstr "Κλείσιμο"
+
+#. js-lingui-explicit-id
+#: packages/admin/src/locales/server.ts:134
+msgid "visualEditing.close"
+msgstr ""
 
 #: packages/admin/src/components/BylineCreditsEditor.tsx:326
 msgid "Close byline search"
@@ -5216,7 +5220,7 @@ msgstr "Διαμορφώστε τον πάροχο email, δείτε την κα
 msgid "Confirm"
 msgstr "Επιβεβαίωση"
 
-#: packages/admin/src/components/auth/SecondFactorGate.tsx:38
+#: packages/admin/src/components/auth/SecondFactorGate.tsx:39
 #: packages/admin/src/components/settings/ReauthenticateDialog.tsx:56
 msgid "Confirm it's you"
 msgstr ""
@@ -5461,7 +5465,7 @@ msgstr ""
 msgid "Continue with another device"
 msgstr "Συνεχίστε με μια άλλη συσκευή"
 
-#: packages/admin/src/components/auth/SecondFactorGate.tsx:68
+#: packages/admin/src/components/auth/SecondFactorGate.tsx:69
 #: packages/admin/src/components/settings/ReauthenticateDialog.tsx:74
 msgid "Continue with passkey"
 msgstr ""
@@ -8501,7 +8505,7 @@ msgstr "Δεν ήταν δυνατή η προσθήκη του τομέα."
 msgid "Failed to add member"
 msgstr ""
 
-#: packages/admin/src/components/settings/SecuritySettings.tsx:187
+#: packages/admin/src/components/settings/SecuritySettings.tsx:194
 msgid "Failed to add passkey"
 msgstr "Δεν ήταν δυνατή η προσθήκη του κλειδιού πρόσβασης."
 
@@ -9395,7 +9399,7 @@ msgstr ""
 msgid "Failed to load other sites' media libraries"
 msgstr ""
 
-#: packages/admin/src/components/settings/SecuritySettings.tsx:129
+#: packages/admin/src/components/settings/SecuritySettings.tsx:132
 msgid "Failed to load passkeys"
 msgstr "Δεν ήταν δυνατή η φόρτωση των κλειδιών πρόσβασης."
 
@@ -9624,7 +9628,7 @@ msgid "Failed to remove member"
 msgstr ""
 
 #: packages/admin/src/components/settings/PasskeyItem.tsx:73
-#: packages/admin/src/components/settings/SecuritySettings.tsx:72
+#: packages/admin/src/components/settings/SecuritySettings.tsx:75
 msgid "Failed to remove passkey"
 msgstr "Δεν ήταν δυνατή η αφαίρεση του κλειδιού πρόσβασης."
 
@@ -9660,7 +9664,7 @@ msgstr "Δεν ήταν δυνατή η μετονομασία του φακέλ
 msgid "Failed to rename organization"
 msgstr ""
 
-#: packages/admin/src/components/settings/SecuritySettings.tsx:56
+#: packages/admin/src/components/settings/SecuritySettings.tsx:59
 #: packages/admin/src/lib/api/users.ts:250
 msgid "Failed to rename passkey"
 msgstr "Δεν ήταν δυνατή η μετονομασία του κλειδιού πρόσβασης."
@@ -12518,7 +12522,7 @@ msgstr "Φόρτωση χρήσης"
 msgid "Loading widgets..."
 msgstr "Φόρτωση μικροεφαρμογών…"
 
-#: packages/admin/src/components/auth/SecondFactorGate.tsx:60
+#: packages/admin/src/components/auth/SecondFactorGate.tsx:61
 #: packages/admin/src/components/ContentList.tsx:861
 #: packages/admin/src/components/ContentList.tsx:954
 #: packages/admin/src/components/ContentList.tsx:993
@@ -12552,7 +12556,7 @@ msgstr "Φόρτωση μικροεφαρμογών…"
 #: packages/admin/src/components/settings/BackupSettings.tsx:156
 #: packages/admin/src/components/settings/EmailSettings.tsx:192
 #: packages/admin/src/components/settings/LandingPageSetting.tsx:72
-#: packages/admin/src/components/settings/SecuritySettings.tsx:105
+#: packages/admin/src/components/settings/SecuritySettings.tsx:108
 #: packages/admin/src/components/settings/SessionList.tsx:102
 #: packages/admin/src/components/settings/TransferSettings.tsx:58
 #: packages/admin/src/components/tasks/ForMePage.tsx:494
@@ -12760,7 +12764,7 @@ msgid "Manage URL redirects and view 404 errors."
 msgstr "Διαχειριστείτε τις ανακατευθύνσεις URL και δείτε τα σφάλματα 404."
 
 #: packages/admin/src/components/Settings.tsx:124
-#: packages/admin/src/components/settings/SecuritySettings.tsx:95
+#: packages/admin/src/components/settings/SecuritySettings.tsx:98
 msgid "Manage your passkeys and authentication"
 msgstr "Διαχειριστείτε τα κλειδιά πρόσβασης και τις ρυθμίσεις ταυτοποίησης."
 
@@ -14272,7 +14276,7 @@ msgstr "Δεν υπάρχει γονικό στοιχείο (επάνω επίπ
 msgid "No passkeys registered"
 msgstr "Δεν υπάρχουν καταχωρισμένα κλειδιά πρόσβασης"
 
-#: packages/admin/src/components/settings/SecuritySettings.tsx:160
+#: packages/admin/src/components/settings/SecuritySettings.tsx:163
 msgid "No passkeys registered yet."
 msgstr "Δεν έχετε καταχωρίσει ακόμη κλειδί πρόσβασης."
 
@@ -15259,7 +15263,7 @@ msgstr "Επιτυχία"
 msgid "Passkey"
 msgstr ""
 
-#: packages/admin/src/components/settings/SecuritySettings.tsx:91
+#: packages/admin/src/components/settings/SecuritySettings.tsx:94
 msgid "Passkey added successfully"
 msgstr "Το κλειδί πρόσβασης προστέθηκε"
 
@@ -15280,15 +15284,15 @@ msgstr "Όνομα κλειδιού πρόσβασης (προαιρετικό)"
 msgid "Passkey registered successfully!"
 msgstr "Το κλειδί πρόσβασης καταχωρίστηκε!"
 
-#: packages/admin/src/components/settings/SecuritySettings.tsx:68
+#: packages/admin/src/components/settings/SecuritySettings.tsx:71
 msgid "Passkey removed"
 msgstr "Το κλειδί πρόσβασης αφαιρέθηκε"
 
-#: packages/admin/src/components/settings/SecuritySettings.tsx:52
+#: packages/admin/src/components/settings/SecuritySettings.tsx:55
 msgid "Passkey renamed"
 msgstr "Το κλειδί πρόσβασης μετονομάστηκε"
 
-#: packages/admin/src/components/settings/SecuritySettings.tsx:141
+#: packages/admin/src/components/settings/SecuritySettings.tsx:144
 #: packages/admin/src/components/users/UserList.tsx:116
 msgid "Passkeys"
 msgstr "Κλειδιά πρόσβασης"
@@ -15298,7 +15302,7 @@ msgstr "Κλειδιά πρόσβασης"
 msgid "Passkeys ({0})"
 msgstr "Κλειδιά πρόσβασης ({0})"
 
-#: packages/admin/src/components/settings/SecuritySettings.tsx:142
+#: packages/admin/src/components/settings/SecuritySettings.tsx:145
 msgid "Passkeys are a secure, passwordless way to sign in to your account. You can register multiple passkeys for different devices."
 msgstr "Τα κλειδιά πρόσβασης σάς επιτρέπουν να συνδέεστε με ασφάλεια στον λογαριασμό σας χωρίς κωδικό. Μπορείτε να καταχωρίσετε περισσότερα από ένα, για διαφορετικές συσκευές."
 
@@ -15315,7 +15319,7 @@ msgstr "Τα κλειδιά πρόσβασης δεν είναι διαθέσι�
 msgid "Passkeys only work at the address where they were created."
 msgstr "Τα κλειδιά πρόσβασης λειτουργούν μόνο στη διεύθυνση όπου δημιουργήθηκαν."
 
-#: packages/admin/src/components/settings/SecuritySettings.tsx:173
+#: packages/admin/src/components/settings/SecuritySettings.tsx:176
 msgid "Passkeys only work at the address where they were created. Add one here so you can sign in at this address next time."
 msgstr "Τα κλειδιά πρόσβασης λειτουργούν μόνο στη διεύθυνση όπου δημιουργήθηκαν. Προσθέστε ένα εδώ για να μπορείτε να συνδεθείτε σε αυτή τη διεύθυνση την επόμενη φορά."
 
@@ -16015,11 +16019,6 @@ msgstr "Δημοσιεύστε τώρα;"
 msgid "Publish, unpublish, schedule, and unschedule content"
 msgstr "Δημοσίευση και απόσυρση περιεχομένου, προγραμματισμός και ακύρωση προγραμματισμένης δημοσίευσης"
 
-#. js-lingui-explicit-id
-#: packages/admin/src/locales/server.ts:91
-msgid "visualEditing.published"
-msgstr "Δημοσιευμένο"
-
 #: packages/admin/src/components/calendar/CalendarEntry.tsx:43
 #: packages/admin/src/components/calendar/CalendarEntryPanel.tsx:228
 #: packages/admin/src/components/calendar/CalendarReleases.tsx:54
@@ -16038,6 +16037,11 @@ msgstr "Δημοσιευμένο"
 #: packages/admin/src/components/revisions/RevisionViewBar.tsx:177
 #: packages/admin/src/router.tsx:2093
 msgid "Published"
+msgstr "Δημοσιευμένο"
+
+#. js-lingui-explicit-id
+#: packages/admin/src/locales/server.ts:91
+msgid "visualEditing.published"
 msgstr "Δημοσιευμένο"
 
 #. placeholder {0}: formatPublishingInstantWithZone(release.publishedAt, i18n.locale)
@@ -16405,9 +16409,13 @@ msgid "Register"
 msgstr "Εγγραφή"
 
 #: packages/admin/src/components/auth/PasskeyRegistration.tsx:273
-#: packages/admin/src/components/settings/SecuritySettings.tsx:194
+#: packages/admin/src/components/settings/SecuritySettings.tsx:201
 msgid "Register Passkey"
 msgstr "Καταχώριση κλειδιού πρόσβασης"
+
+#: packages/admin/src/components/settings/SecuritySettings.tsx:221
+msgid "Register your new passkey within 5 minutes."
+msgstr ""
 
 #: packages/admin/src/components/comments/CommentDetail.tsx:86
 msgid "Registered user"
@@ -18355,8 +18363,8 @@ msgstr "Σφάλμα ασφαλείας. Βεβαιωθείτε ότι χρησ�
 #: packages/admin/src/components/AdminCommandPalette.tsx:272
 #: packages/admin/src/components/Header.tsx:173
 #: packages/admin/src/components/Settings.tsx:119
-#: packages/admin/src/components/settings/SecuritySettings.tsx:94
-#: packages/admin/src/components/settings/SecuritySettings.tsx:116
+#: packages/admin/src/components/settings/SecuritySettings.tsx:97
+#: packages/admin/src/components/settings/SecuritySettings.tsx:119
 #: packages/admin/src/router.tsx:3457
 msgid "Security Settings"
 msgstr "Ρυθμίσεις ασφαλείας"
@@ -18773,7 +18781,7 @@ msgstr "Ρυθμίστε έναν πάροχο email στις ρυθμίσεις
 msgid "Set up media usage tracking"
 msgstr "Ρύθμιση παρακολούθησης χρήσης πολυμέσων"
 
-#: packages/admin/src/components/auth/SecondFactorGate.tsx:77
+#: packages/admin/src/components/auth/SecondFactorGate.tsx:84
 msgid "Set up passkey"
 msgstr ""
 
@@ -18786,7 +18794,7 @@ msgstr "Ρυθμίστε το Windows Hello"
 msgid "Set up your organizations"
 msgstr ""
 
-#: packages/admin/src/components/auth/SecondFactorGate.tsx:38
+#: packages/admin/src/components/auth/SecondFactorGate.tsx:39
 msgid "Set up your passkey"
 msgstr ""
 
@@ -19069,13 +19077,17 @@ msgstr ""
 msgid "Sign in with your Bluesky/Atmosphere handle"
 msgstr "Συνδεθείτε χρησιμοποιώντας το όνομα χρήστη σας στο Bluesky/Atmosphere."
 
-#: packages/admin/src/components/auth/SecondFactorGate.tsx:47
+#: packages/admin/src/components/auth/SecondFactorGate.tsx:48
 #: packages/admin/src/components/settings/SessionList.tsx:151
 msgid "Sign out"
 msgstr ""
 
 #: packages/admin/src/components/settings/SessionList.tsx:176
 msgid "Sign out all other sessions"
+msgstr ""
+
+#: packages/admin/src/components/settings/SecuritySettings.tsx:228
+msgid "Sign out and sign in again, then add the passkey within 5 minutes."
 msgstr ""
 
 #: packages/admin/src/components/settings/ReauthenticateDialog.tsx:93
@@ -19116,6 +19128,10 @@ msgstr ""
 msgid "Signed in {0}"
 msgstr ""
 
+#: packages/admin/src/components/settings/SecuritySettings.tsx:220
+msgid "Signed in again"
+msgstr ""
+
 #. placeholder {0}: user.email
 #: packages/admin/src/components/DeviceAuthorizePage.tsx:300
 msgid "Signed in as {0}"
@@ -19139,6 +19155,10 @@ msgstr "Η σύνδεση απέτυχε. Δοκιμάστε ξανά."
 
 #: packages/admin/src/components/settings/ReauthenticateDialog.tsx:86
 msgid "Signing in with a provider takes you back to the dashboard. Return to Settings, API tokens and create the token within 5 minutes."
+msgstr ""
+
+#: packages/admin/src/components/settings/SecuritySettings.tsx:227
+msgid "Signing in with a provider takes you back to the dashboard. Return to Settings, Security and add the passkey within 5 minutes."
 msgstr ""
 
 #: packages/admin/src/components/multisite/AccessSection.tsx:50
@@ -21242,11 +21262,11 @@ msgstr "Αυτή η ιστοσελίδα έχει ήδη περιεχόμενο.
 msgid "This site already has content, so it can’t receive an import."
 msgstr "Αυτή η ιστοσελίδα έχει ήδη περιεχόμενο, επομένως δεν μπορεί να εισαχθεί νέο περιεχόμενο."
 
-#: packages/admin/src/components/auth/SecondFactorGate.tsx:42
+#: packages/admin/src/components/auth/SecondFactorGate.tsx:43
 msgid "This site asks for a passkey after you sign in. Set one up on this device to continue."
 msgstr ""
 
-#: packages/admin/src/components/auth/SecondFactorGate.tsx:41
+#: packages/admin/src/components/auth/SecondFactorGate.tsx:42
 msgid "This site asks for a passkey after you sign in. Use your passkey to continue."
 msgstr ""
 
@@ -23565,6 +23585,10 @@ msgstr "Ο ρόλος σας δεν μπορεί να επεξεργαστεί �
 #: packages/admin/src/components/DeviceAuthorizePage.tsx:463
 msgid "Your role does not permit any of the permissions this device requested."
 msgstr "Ο ρόλος σας δεν σας επιτρέπει να έχετε τα δικαιώματα που ζητά αυτό το σύστημα."
+
+#: packages/admin/src/components/auth/SecondFactorGate.tsx:79
+msgid "Your sign-in is more than 5 minutes old. Sign out and sign in again to set up your passkey."
+msgstr ""
 
 #: packages/admin/src/components/LoginPage.tsx:206
 msgid "Your sign-in took too long. Please try again."

@@ -7,6 +7,7 @@ import { userEvent } from "vitest/browser";
 
 import { SecuritySettings } from "../../../src/components/settings/SecuritySettings";
 import type { PasskeyInfo } from "../../../src/lib/api";
+import { ApiResponseError } from "../../../src/lib/api/client";
 import { render } from "../../utils/render";
 
 const mockFetchManifest = vi.fn();
@@ -28,6 +29,7 @@ vi.mock("../../../src/lib/api", async () => {
 		...actual,
 		fetchManifest: (...args: unknown[]) => mockFetchManifest(...args),
 		fetchPasskeys: (...args: unknown[]) => mockFetchPasskeys(...args),
+		fetchAuthMode: async () => ({ authMode: "passkey", providersOnly: false }),
 		renamePasskey: (...args: unknown[]) => mockRenamePasskey(...args),
 		deletePasskey: (...args: unknown[]) => mockDeletePasskey(...args),
 	};
@@ -47,6 +49,20 @@ vi.mock("../../../src/components/auth/PasskeyRegistration", () => ({
 				onClick={() => onError?.(new Error("Authenticator rejected registration"))}
 			>
 				Simulate registration error
+			</button>
+			<button
+				type="button"
+				onClick={() =>
+					onError?.(
+						new ApiResponseError(
+							403,
+							"REAUTHENTICATION_REQUIRED",
+							"Sign in again, with your passkey or your sign-in provider, to add a passkey",
+						),
+					)
+				}
+			>
+				Simulate stale sign-in
 			</button>
 			<button type="button" onClick={() => onSuccess?.()}>
 				Simulate registration success
@@ -158,6 +174,22 @@ describe("SecuritySettings", () => {
 		await expect
 			.element(screen.getByText("Authenticator rejected registration"))
 			.toBeInTheDocument();
+	});
+
+	it("asks for a fresh sign-in when the server wants one, instead of showing an error", async () => {
+		const screen = await renderSecuritySettings();
+		await userEvent.click(screen.getByRole("button", { name: "Add Passkey" }));
+		await userEvent.click(screen.getByRole("button", { name: "Simulate stale sign-in" }));
+
+		const dialog = screen.getByRole("dialog", { name: "Confirm it's you" });
+		await expect.element(dialog).toBeInTheDocument();
+		await expect
+			.element(dialog.getByText("Adding a passkey needs a sign-in from the last 5 minutes."))
+			.toBeInTheDocument();
+		await expect
+			.element(dialog.getByRole("button", { name: "Continue with passkey" }))
+			.toBeInTheDocument();
+		expect(screen.getByText("Failed to add passkey").query()).toBeNull();
 	});
 
 	it("closes registration after success", async () => {

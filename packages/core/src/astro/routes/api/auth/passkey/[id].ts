@@ -13,6 +13,7 @@ import { createKyselyAdapter } from "@emdash-cms/auth/adapters/kysely";
 import { apiError, apiSuccess, handleError } from "#api/error.js";
 import { isParseError, parseBody } from "#api/parse.js";
 import { passkeyRenameBody } from "#api/schemas.js";
+import { auditPasskey } from "#auth/passkey-audit.js";
 
 interface PasskeyResponse {
 	id: string;
@@ -80,7 +81,7 @@ export const PATCH: APIRoute = async ({ params, request, locals }) => {
 /**
  * DELETE - Remove a passkey
  */
-export const DELETE: APIRoute = async ({ params, locals }) => {
+export const DELETE: APIRoute = async ({ params, request, locals }) => {
 	const { emdash, user } = locals;
 	const { id } = params;
 
@@ -116,6 +117,13 @@ export const DELETE: APIRoute = async ({ params, locals }) => {
 
 		// Delete the passkey
 		await adapter.deleteCredential(id);
+		await auditPasskey(emdash.db, {
+			action: "passkey_remove",
+			actorId: user.id,
+			request,
+			config: emdash.config,
+			passkey: { id: credential.id, name: credential.name },
+		});
 
 		return apiSuccess({ success: true });
 	} catch (error) {

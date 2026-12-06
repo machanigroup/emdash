@@ -2309,12 +2309,12 @@ msgstr "Add a hostname"
 msgid "Add a member"
 msgstr "Add a member"
 
-#: packages/admin/src/components/settings/SecuritySettings.tsx:166
+#: packages/admin/src/components/settings/SecuritySettings.tsx:169
 msgid "Add a new passkey"
 msgstr "Add a new passkey"
 
 #. placeholder {0}: window.location.host
-#: packages/admin/src/components/settings/SecuritySettings.tsx:172
+#: packages/admin/src/components/settings/SecuritySettings.tsx:175
 msgid "Add a passkey for {0}"
 msgstr "Add a passkey for {0}"
 
@@ -2543,7 +2543,7 @@ msgstr "Add one address or many. People without an account are invited to create
 msgid "Add one or more link buttons"
 msgstr "Add one or more link buttons"
 
-#: packages/admin/src/components/settings/SecuritySettings.tsx:199
+#: packages/admin/src/components/settings/SecuritySettings.tsx:206
 msgid "Add Passkey"
 msgstr "Add Passkey"
 
@@ -2718,6 +2718,10 @@ msgstr "Added:"
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:1195
 msgid "Adding {0} of {1}..."
 msgstr "Adding {0} of {1}..."
+
+#: packages/admin/src/components/settings/SecuritySettings.tsx:226
+msgid "Adding a passkey needs a sign-in from the last 5 minutes."
+msgstr "Adding a passkey needs a sign-in from the last 5 minutes."
 
 #: packages/admin/src/components/MediaStorageImportDialog.tsx:267
 #: packages/admin/src/components/MenuEditor.tsx:670
@@ -3111,9 +3115,9 @@ msgstr "an entry"
 #: packages/admin/src/components/settings/ReviewSettings.tsx:77
 #: packages/admin/src/components/settings/ReviewSettings.tsx:106
 #: packages/admin/src/components/settings/ReviewSettings.tsx:107
-#: packages/admin/src/components/settings/SecuritySettings.tsx:57
-#: packages/admin/src/components/settings/SecuritySettings.tsx:73
-#: packages/admin/src/components/settings/SecuritySettings.tsx:130
+#: packages/admin/src/components/settings/SecuritySettings.tsx:60
+#: packages/admin/src/components/settings/SecuritySettings.tsx:76
+#: packages/admin/src/components/settings/SecuritySettings.tsx:133
 #: packages/admin/src/components/settings/SeoSettings.tsx:88
 #: packages/admin/src/components/settings/SeoSettings.tsx:150
 #: packages/admin/src/components/settings/SeoSettings.tsx:151
@@ -3530,7 +3534,7 @@ msgid "Authentication failed"
 msgstr "Authentication failed"
 
 #. placeholder {0}: manifest?.authMode
-#: packages/admin/src/components/settings/SecuritySettings.tsx:117
+#: packages/admin/src/components/settings/SecuritySettings.tsx:120
 msgid "Authentication is managed by an external provider ({0}). Passkey settings are not available when using external authentication."
 msgstr "Authentication is managed by an external provider ({0}). Passkey settings are not available when using external authentication."
 
@@ -4102,7 +4106,7 @@ msgstr "Can’t reach EmDash"
 #: packages/admin/src/components/settings/ApiTokenSettings.tsx:326
 #: packages/admin/src/components/settings/ChangeDomainDialog.tsx:216
 #: packages/admin/src/components/settings/ItDashboardTokens.tsx:102
-#: packages/admin/src/components/settings/SecuritySettings.tsx:178
+#: packages/admin/src/components/settings/SecuritySettings.tsx:181
 #: packages/admin/src/components/tasks/TaskDialog.tsx:135
 #: packages/admin/src/components/TaxonomyManager.tsx:524
 #: packages/admin/src/components/TaxonomyManager.tsx:825
@@ -4831,11 +4835,6 @@ msgstr "Click this link to sign in to {siteName}:"
 msgid "Click to copy"
 msgstr "Click to copy"
 
-#. js-lingui-explicit-id
-#: packages/admin/src/locales/server.ts:134
-msgid "visualEditing.close"
-msgstr "Close"
-
 #: packages/admin/src/components/BulkTagDialog.tsx:275
 #: packages/admin/src/components/calendar/CalendarEntryPanel.tsx:328
 #: packages/admin/src/components/comments/CommentDetail.tsx:60
@@ -4862,6 +4861,11 @@ msgstr "Close"
 #: packages/admin/src/components/ToolbarFilters.tsx:50
 #: packages/admin/src/locales/KumoTranslationsProvider.tsx:13
 msgid "Close"
+msgstr "Close"
+
+#. js-lingui-explicit-id
+#: packages/admin/src/locales/server.ts:134
+msgid "visualEditing.close"
 msgstr "Close"
 
 #: packages/admin/src/components/BylineCreditsEditor.tsx:326
@@ -5216,7 +5220,7 @@ msgstr "Configure the email provider, view pipeline status, and send test emails
 msgid "Confirm"
 msgstr "Confirm"
 
-#: packages/admin/src/components/auth/SecondFactorGate.tsx:38
+#: packages/admin/src/components/auth/SecondFactorGate.tsx:39
 #: packages/admin/src/components/settings/ReauthenticateDialog.tsx:56
 msgid "Confirm it's you"
 msgstr "Confirm it's you"
@@ -5461,7 +5465,7 @@ msgstr "Continue with {name}"
 msgid "Continue with another device"
 msgstr "Continue with another device"
 
-#: packages/admin/src/components/auth/SecondFactorGate.tsx:68
+#: packages/admin/src/components/auth/SecondFactorGate.tsx:69
 #: packages/admin/src/components/settings/ReauthenticateDialog.tsx:74
 msgid "Continue with passkey"
 msgstr "Continue with passkey"
@@ -8501,7 +8505,7 @@ msgstr "Failed to add domain"
 msgid "Failed to add member"
 msgstr "Failed to add member"
 
-#: packages/admin/src/components/settings/SecuritySettings.tsx:187
+#: packages/admin/src/components/settings/SecuritySettings.tsx:194
 msgid "Failed to add passkey"
 msgstr "Failed to add passkey"
 
@@ -9395,7 +9399,7 @@ msgstr "Failed to load organizations"
 msgid "Failed to load other sites' media libraries"
 msgstr "Failed to load other sites' media libraries"
 
-#: packages/admin/src/components/settings/SecuritySettings.tsx:129
+#: packages/admin/src/components/settings/SecuritySettings.tsx:132
 msgid "Failed to load passkeys"
 msgstr "Failed to load passkeys"
 
@@ -9624,7 +9628,7 @@ msgid "Failed to remove member"
 msgstr "Failed to remove member"
 
 #: packages/admin/src/components/settings/PasskeyItem.tsx:73
-#: packages/admin/src/components/settings/SecuritySettings.tsx:72
+#: packages/admin/src/components/settings/SecuritySettings.tsx:75
 msgid "Failed to remove passkey"
 msgstr "Failed to remove passkey"
 
@@ -9660,7 +9664,7 @@ msgstr "Failed to rename media folder"
 msgid "Failed to rename organization"
 msgstr "Failed to rename organization"
 
-#: packages/admin/src/components/settings/SecuritySettings.tsx:56
+#: packages/admin/src/components/settings/SecuritySettings.tsx:59
 #: packages/admin/src/lib/api/users.ts:250
 msgid "Failed to rename passkey"
 msgstr "Failed to rename passkey"
@@ -12526,7 +12530,7 @@ msgstr "Loading usage"
 msgid "Loading widgets..."
 msgstr "Loading widgets..."
 
-#: packages/admin/src/components/auth/SecondFactorGate.tsx:60
+#: packages/admin/src/components/auth/SecondFactorGate.tsx:61
 #: packages/admin/src/components/ContentList.tsx:861
 #: packages/admin/src/components/ContentList.tsx:954
 #: packages/admin/src/components/ContentList.tsx:993
@@ -12560,7 +12564,7 @@ msgstr "Loading widgets..."
 #: packages/admin/src/components/settings/BackupSettings.tsx:156
 #: packages/admin/src/components/settings/EmailSettings.tsx:192
 #: packages/admin/src/components/settings/LandingPageSetting.tsx:72
-#: packages/admin/src/components/settings/SecuritySettings.tsx:105
+#: packages/admin/src/components/settings/SecuritySettings.tsx:108
 #: packages/admin/src/components/settings/SessionList.tsx:102
 #: packages/admin/src/components/settings/TransferSettings.tsx:58
 #: packages/admin/src/components/tasks/ForMePage.tsx:494
@@ -12768,7 +12772,7 @@ msgid "Manage URL redirects and view 404 errors."
 msgstr "Manage URL redirects and view 404 errors."
 
 #: packages/admin/src/components/Settings.tsx:124
-#: packages/admin/src/components/settings/SecuritySettings.tsx:95
+#: packages/admin/src/components/settings/SecuritySettings.tsx:98
 msgid "Manage your passkeys and authentication"
 msgstr "Manage your passkeys and authentication"
 
@@ -14280,7 +14284,7 @@ msgstr "No parent (top level)"
 msgid "No passkeys registered"
 msgstr "No passkeys registered"
 
-#: packages/admin/src/components/settings/SecuritySettings.tsx:160
+#: packages/admin/src/components/settings/SecuritySettings.tsx:163
 msgid "No passkeys registered yet."
 msgstr "No passkeys registered yet."
 
@@ -15267,7 +15271,7 @@ msgstr "Pass"
 msgid "Passkey"
 msgstr "Passkey"
 
-#: packages/admin/src/components/settings/SecuritySettings.tsx:91
+#: packages/admin/src/components/settings/SecuritySettings.tsx:94
 msgid "Passkey added successfully"
 msgstr "Passkey added successfully"
 
@@ -15288,15 +15292,15 @@ msgstr "Passkey Name (optional)"
 msgid "Passkey registered successfully!"
 msgstr "Passkey registered successfully!"
 
-#: packages/admin/src/components/settings/SecuritySettings.tsx:68
+#: packages/admin/src/components/settings/SecuritySettings.tsx:71
 msgid "Passkey removed"
 msgstr "Passkey removed"
 
-#: packages/admin/src/components/settings/SecuritySettings.tsx:52
+#: packages/admin/src/components/settings/SecuritySettings.tsx:55
 msgid "Passkey renamed"
 msgstr "Passkey renamed"
 
-#: packages/admin/src/components/settings/SecuritySettings.tsx:141
+#: packages/admin/src/components/settings/SecuritySettings.tsx:144
 #: packages/admin/src/components/users/UserList.tsx:116
 msgid "Passkeys"
 msgstr "Passkeys"
@@ -15306,7 +15310,7 @@ msgstr "Passkeys"
 msgid "Passkeys ({0})"
 msgstr "Passkeys ({0})"
 
-#: packages/admin/src/components/settings/SecuritySettings.tsx:142
+#: packages/admin/src/components/settings/SecuritySettings.tsx:145
 msgid "Passkeys are a secure, passwordless way to sign in to your account. You can register multiple passkeys for different devices."
 msgstr "Passkeys are a secure, passwordless way to sign in to your account. You can register multiple passkeys for different devices."
 
@@ -15323,7 +15327,7 @@ msgstr "Passkeys Not Available Here"
 msgid "Passkeys only work at the address where they were created."
 msgstr "Passkeys only work at the address where they were created."
 
-#: packages/admin/src/components/settings/SecuritySettings.tsx:173
+#: packages/admin/src/components/settings/SecuritySettings.tsx:176
 msgid "Passkeys only work at the address where they were created. Add one here so you can sign in at this address next time."
 msgstr "Passkeys only work at the address where they were created. Add one here so you can sign in at this address next time."
 
@@ -16023,11 +16027,6 @@ msgstr "Publish now?"
 msgid "Publish, unpublish, schedule, and unschedule content"
 msgstr "Publish, unpublish, schedule, and unschedule content"
 
-#. js-lingui-explicit-id
-#: packages/admin/src/locales/server.ts:91
-msgid "visualEditing.published"
-msgstr "Published"
-
 #: packages/admin/src/components/calendar/CalendarEntry.tsx:43
 #: packages/admin/src/components/calendar/CalendarEntryPanel.tsx:228
 #: packages/admin/src/components/calendar/CalendarReleases.tsx:54
@@ -16046,6 +16045,11 @@ msgstr "Published"
 #: packages/admin/src/components/revisions/RevisionViewBar.tsx:177
 #: packages/admin/src/router.tsx:2093
 msgid "Published"
+msgstr "Published"
+
+#. js-lingui-explicit-id
+#: packages/admin/src/locales/server.ts:91
+msgid "visualEditing.published"
 msgstr "Published"
 
 #. placeholder {0}: formatPublishingInstantWithZone(release.publishedAt, i18n.locale)
@@ -16413,9 +16417,13 @@ msgid "Register"
 msgstr "Register"
 
 #: packages/admin/src/components/auth/PasskeyRegistration.tsx:273
-#: packages/admin/src/components/settings/SecuritySettings.tsx:194
+#: packages/admin/src/components/settings/SecuritySettings.tsx:201
 msgid "Register Passkey"
 msgstr "Register Passkey"
+
+#: packages/admin/src/components/settings/SecuritySettings.tsx:221
+msgid "Register your new passkey within 5 minutes."
+msgstr "Register your new passkey within 5 minutes."
 
 #: packages/admin/src/components/comments/CommentDetail.tsx:86
 msgid "Registered user"
@@ -18363,8 +18371,8 @@ msgstr "Security error. Make sure you're on a secure connection."
 #: packages/admin/src/components/AdminCommandPalette.tsx:272
 #: packages/admin/src/components/Header.tsx:173
 #: packages/admin/src/components/Settings.tsx:119
-#: packages/admin/src/components/settings/SecuritySettings.tsx:94
-#: packages/admin/src/components/settings/SecuritySettings.tsx:116
+#: packages/admin/src/components/settings/SecuritySettings.tsx:97
+#: packages/admin/src/components/settings/SecuritySettings.tsx:119
 #: packages/admin/src/router.tsx:3457
 msgid "Security Settings"
 msgstr "Security Settings"
@@ -18781,7 +18789,7 @@ msgstr "Set up an email provider in Email settings to email users."
 msgid "Set up media usage tracking"
 msgstr "Set up media usage tracking"
 
-#: packages/admin/src/components/auth/SecondFactorGate.tsx:77
+#: packages/admin/src/components/auth/SecondFactorGate.tsx:84
 msgid "Set up passkey"
 msgstr "Set up passkey"
 
@@ -18794,7 +18802,7 @@ msgstr "Set up Windows Hello"
 msgid "Set up your organizations"
 msgstr "Set up your organizations"
 
-#: packages/admin/src/components/auth/SecondFactorGate.tsx:38
+#: packages/admin/src/components/auth/SecondFactorGate.tsx:39
 msgid "Set up your passkey"
 msgstr "Set up your passkey"
 
@@ -19077,7 +19085,7 @@ msgstr "Sign in with the account for {0} to accept the invitation."
 msgid "Sign in with your Bluesky/Atmosphere handle"
 msgstr "Sign in with your Bluesky/Atmosphere handle"
 
-#: packages/admin/src/components/auth/SecondFactorGate.tsx:47
+#: packages/admin/src/components/auth/SecondFactorGate.tsx:48
 #: packages/admin/src/components/settings/SessionList.tsx:151
 msgid "Sign out"
 msgstr "Sign out"
@@ -19085,6 +19093,10 @@ msgstr "Sign out"
 #: packages/admin/src/components/settings/SessionList.tsx:176
 msgid "Sign out all other sessions"
 msgstr "Sign out all other sessions"
+
+#: packages/admin/src/components/settings/SecuritySettings.tsx:228
+msgid "Sign out and sign in again, then add the passkey within 5 minutes."
+msgstr "Sign out and sign in again, then add the passkey within 5 minutes."
 
 #: packages/admin/src/components/settings/ReauthenticateDialog.tsx:93
 msgid "Sign out and sign in again, then create the token within 5 minutes."
@@ -19124,6 +19136,10 @@ msgstr "Sign-in was cancelled. Try again when you're ready."
 msgid "Signed in {0}"
 msgstr "Signed in {0}"
 
+#: packages/admin/src/components/settings/SecuritySettings.tsx:220
+msgid "Signed in again"
+msgstr "Signed in again"
+
 #. placeholder {0}: user.email
 #: packages/admin/src/components/DeviceAuthorizePage.tsx:300
 msgid "Signed in as {0}"
@@ -19148,6 +19164,10 @@ msgstr "Signing in failed. Please try again."
 #: packages/admin/src/components/settings/ReauthenticateDialog.tsx:86
 msgid "Signing in with a provider takes you back to the dashboard. Return to Settings, API tokens and create the token within 5 minutes."
 msgstr "Signing in with a provider takes you back to the dashboard. Return to Settings, API tokens and create the token within 5 minutes."
+
+#: packages/admin/src/components/settings/SecuritySettings.tsx:227
+msgid "Signing in with a provider takes you back to the dashboard. Return to Settings, Security and add the passkey within 5 minutes."
+msgstr "Signing in with a provider takes you back to the dashboard. Return to Settings, Security and add the passkey within 5 minutes."
 
 #: packages/admin/src/components/multisite/AccessSection.tsx:50
 msgid "Signing in with a provider takes you back to the dashboard. Return to the organization's Access tab and make the change within 5 minutes."
@@ -21250,11 +21270,11 @@ msgstr "This site already has content"
 msgid "This site already has content, so it can’t receive an import."
 msgstr "This site already has content, so it can’t receive an import."
 
-#: packages/admin/src/components/auth/SecondFactorGate.tsx:42
+#: packages/admin/src/components/auth/SecondFactorGate.tsx:43
 msgid "This site asks for a passkey after you sign in. Set one up on this device to continue."
 msgstr "This site asks for a passkey after you sign in. Set one up on this device to continue."
 
-#: packages/admin/src/components/auth/SecondFactorGate.tsx:41
+#: packages/admin/src/components/auth/SecondFactorGate.tsx:42
 msgid "This site asks for a passkey after you sign in. Use your passkey to continue."
 msgstr "This site asks for a passkey after you sign in. Use your passkey to continue."
 
@@ -23573,6 +23593,10 @@ msgstr "Your role can't edit this entry."
 #: packages/admin/src/components/DeviceAuthorizePage.tsx:463
 msgid "Your role does not permit any of the permissions this device requested."
 msgstr "Your role does not permit any of the permissions this device requested."
+
+#: packages/admin/src/components/auth/SecondFactorGate.tsx:79
+msgid "Your sign-in is more than 5 minutes old. Sign out and sign in again to set up your passkey."
+msgstr "Your sign-in is more than 5 minutes old. Sign out and sign in again to set up your passkey."
 
 #: packages/admin/src/components/LoginPage.tsx:206
 msgid "Your sign-in took too long. Please try again."

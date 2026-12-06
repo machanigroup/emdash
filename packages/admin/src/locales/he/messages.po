@@ -2310,12 +2310,12 @@ msgstr ""
 msgid "Add a member"
 msgstr ""
 
-#: packages/admin/src/components/settings/SecuritySettings.tsx:166
+#: packages/admin/src/components/settings/SecuritySettings.tsx:169
 msgid "Add a new passkey"
 msgstr "הוספת מפתח גישה חדש"
 
 #. placeholder {0}: window.location.host
-#: packages/admin/src/components/settings/SecuritySettings.tsx:172
+#: packages/admin/src/components/settings/SecuritySettings.tsx:175
 msgid "Add a passkey for {0}"
 msgstr "הוספת מפתח גישה עבור {0}"
 
@@ -2544,7 +2544,7 @@ msgstr ""
 msgid "Add one or more link buttons"
 msgstr ""
 
-#: packages/admin/src/components/settings/SecuritySettings.tsx:199
+#: packages/admin/src/components/settings/SecuritySettings.tsx:206
 msgid "Add Passkey"
 msgstr "הוספת מפתח גישה"
 
@@ -2718,6 +2718,10 @@ msgstr ""
 #. placeholder {1}: progress.total
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:1195
 msgid "Adding {0} of {1}..."
+msgstr ""
+
+#: packages/admin/src/components/settings/SecuritySettings.tsx:226
+msgid "Adding a passkey needs a sign-in from the last 5 minutes."
 msgstr ""
 
 #: packages/admin/src/components/MediaStorageImportDialog.tsx:267
@@ -3112,9 +3116,9 @@ msgstr ""
 #: packages/admin/src/components/settings/ReviewSettings.tsx:77
 #: packages/admin/src/components/settings/ReviewSettings.tsx:106
 #: packages/admin/src/components/settings/ReviewSettings.tsx:107
-#: packages/admin/src/components/settings/SecuritySettings.tsx:57
-#: packages/admin/src/components/settings/SecuritySettings.tsx:73
-#: packages/admin/src/components/settings/SecuritySettings.tsx:130
+#: packages/admin/src/components/settings/SecuritySettings.tsx:60
+#: packages/admin/src/components/settings/SecuritySettings.tsx:76
+#: packages/admin/src/components/settings/SecuritySettings.tsx:133
 #: packages/admin/src/components/settings/SeoSettings.tsx:88
 #: packages/admin/src/components/settings/SeoSettings.tsx:150
 #: packages/admin/src/components/settings/SeoSettings.tsx:151
@@ -3531,7 +3535,7 @@ msgid "Authentication failed"
 msgstr "האימות נכשל"
 
 #. placeholder {0}: manifest?.authMode
-#: packages/admin/src/components/settings/SecuritySettings.tsx:117
+#: packages/admin/src/components/settings/SecuritySettings.tsx:120
 msgid "Authentication is managed by an external provider ({0}). Passkey settings are not available when using external authentication."
 msgstr "האימות מנוהל על ידי ספק חיצוני ({0}). הגדרות מפתח גישה אינן זמינות בעת שימוש באימות חיצוני."
 
@@ -4103,7 +4107,7 @@ msgstr ""
 #: packages/admin/src/components/settings/ApiTokenSettings.tsx:326
 #: packages/admin/src/components/settings/ChangeDomainDialog.tsx:216
 #: packages/admin/src/components/settings/ItDashboardTokens.tsx:102
-#: packages/admin/src/components/settings/SecuritySettings.tsx:178
+#: packages/admin/src/components/settings/SecuritySettings.tsx:181
 #: packages/admin/src/components/tasks/TaskDialog.tsx:135
 #: packages/admin/src/components/TaxonomyManager.tsx:524
 #: packages/admin/src/components/TaxonomyManager.tsx:825
@@ -4832,11 +4836,6 @@ msgstr "לחצו על הקישור הזה כדי להתחבר אל {siteName}:"
 msgid "Click to copy"
 msgstr ""
 
-#. js-lingui-explicit-id
-#: packages/admin/src/locales/server.ts:134
-msgid "visualEditing.close"
-msgstr ""
-
 #: packages/admin/src/components/BulkTagDialog.tsx:275
 #: packages/admin/src/components/calendar/CalendarEntryPanel.tsx:328
 #: packages/admin/src/components/comments/CommentDetail.tsx:60
@@ -4864,6 +4863,11 @@ msgstr ""
 #: packages/admin/src/locales/KumoTranslationsProvider.tsx:13
 msgid "Close"
 msgstr "סגירה"
+
+#. js-lingui-explicit-id
+#: packages/admin/src/locales/server.ts:134
+msgid "visualEditing.close"
+msgstr ""
 
 #: packages/admin/src/components/BylineCreditsEditor.tsx:326
 msgid "Close byline search"
@@ -5217,7 +5221,7 @@ msgstr ""
 msgid "Confirm"
 msgstr "אישור"
 
-#: packages/admin/src/components/auth/SecondFactorGate.tsx:38
+#: packages/admin/src/components/auth/SecondFactorGate.tsx:39
 #: packages/admin/src/components/settings/ReauthenticateDialog.tsx:56
 msgid "Confirm it's you"
 msgstr ""
@@ -5462,7 +5466,7 @@ msgstr ""
 msgid "Continue with another device"
 msgstr "המשך עם מכשיר אחר"
 
-#: packages/admin/src/components/auth/SecondFactorGate.tsx:68
+#: packages/admin/src/components/auth/SecondFactorGate.tsx:69
 #: packages/admin/src/components/settings/ReauthenticateDialog.tsx:74
 msgid "Continue with passkey"
 msgstr ""
@@ -8502,7 +8506,7 @@ msgstr "הוספת דומיין נכשלה"
 msgid "Failed to add member"
 msgstr ""
 
-#: packages/admin/src/components/settings/SecuritySettings.tsx:187
+#: packages/admin/src/components/settings/SecuritySettings.tsx:194
 msgid "Failed to add passkey"
 msgstr "הוספת מפתח גישה נכשלה"
 
@@ -9396,7 +9400,7 @@ msgstr ""
 msgid "Failed to load other sites' media libraries"
 msgstr ""
 
-#: packages/admin/src/components/settings/SecuritySettings.tsx:129
+#: packages/admin/src/components/settings/SecuritySettings.tsx:132
 msgid "Failed to load passkeys"
 msgstr "טעינת מפתחות גישה נכשלה"
 
@@ -9625,7 +9629,7 @@ msgid "Failed to remove member"
 msgstr ""
 
 #: packages/admin/src/components/settings/PasskeyItem.tsx:73
-#: packages/admin/src/components/settings/SecuritySettings.tsx:72
+#: packages/admin/src/components/settings/SecuritySettings.tsx:75
 msgid "Failed to remove passkey"
 msgstr "הסרת מפתח גישה נכשלה"
 
@@ -9661,7 +9665,7 @@ msgstr "שינוי שם תיקיית מדיה נכשל"
 msgid "Failed to rename organization"
 msgstr ""
 
-#: packages/admin/src/components/settings/SecuritySettings.tsx:56
+#: packages/admin/src/components/settings/SecuritySettings.tsx:59
 #: packages/admin/src/lib/api/users.ts:250
 msgid "Failed to rename passkey"
 msgstr "שינוי שם מפתח גישה נכשל"
@@ -12519,7 +12523,7 @@ msgstr "מתבצעת טעינת שימוש"
 msgid "Loading widgets..."
 msgstr "מתבצעת טעינת וידג׳טים..."
 
-#: packages/admin/src/components/auth/SecondFactorGate.tsx:60
+#: packages/admin/src/components/auth/SecondFactorGate.tsx:61
 #: packages/admin/src/components/ContentList.tsx:861
 #: packages/admin/src/components/ContentList.tsx:954
 #: packages/admin/src/components/ContentList.tsx:993
@@ -12553,7 +12557,7 @@ msgstr "מתבצעת טעינת וידג׳טים..."
 #: packages/admin/src/components/settings/BackupSettings.tsx:156
 #: packages/admin/src/components/settings/EmailSettings.tsx:192
 #: packages/admin/src/components/settings/LandingPageSetting.tsx:72
-#: packages/admin/src/components/settings/SecuritySettings.tsx:105
+#: packages/admin/src/components/settings/SecuritySettings.tsx:108
 #: packages/admin/src/components/settings/SessionList.tsx:102
 #: packages/admin/src/components/settings/TransferSettings.tsx:58
 #: packages/admin/src/components/tasks/ForMePage.tsx:494
@@ -12761,7 +12765,7 @@ msgid "Manage URL redirects and view 404 errors."
 msgstr "ניהול הפניות URL והצגת שגיאות 404."
 
 #: packages/admin/src/components/Settings.tsx:124
-#: packages/admin/src/components/settings/SecuritySettings.tsx:95
+#: packages/admin/src/components/settings/SecuritySettings.tsx:98
 msgid "Manage your passkeys and authentication"
 msgstr "ניהול מפתחות הגישה והאימות שלכם"
 
@@ -14273,7 +14277,7 @@ msgstr "ללא הורה (רמה עליונה)"
 msgid "No passkeys registered"
 msgstr "לא נרשמו מפתחות גישה"
 
-#: packages/admin/src/components/settings/SecuritySettings.tsx:160
+#: packages/admin/src/components/settings/SecuritySettings.tsx:163
 msgid "No passkeys registered yet."
 msgstr "עדיין לא נרשמו מפתחות גישה."
 
@@ -15260,7 +15264,7 @@ msgstr "עבר"
 msgid "Passkey"
 msgstr ""
 
-#: packages/admin/src/components/settings/SecuritySettings.tsx:91
+#: packages/admin/src/components/settings/SecuritySettings.tsx:94
 msgid "Passkey added successfully"
 msgstr "מפתח הגישה נוסף בהצלחה"
 
@@ -15281,15 +15285,15 @@ msgstr "שם מפתח הגישה (אופציונלי)"
 msgid "Passkey registered successfully!"
 msgstr "מפתח הגישה נרשם בהצלחה!"
 
-#: packages/admin/src/components/settings/SecuritySettings.tsx:68
+#: packages/admin/src/components/settings/SecuritySettings.tsx:71
 msgid "Passkey removed"
 msgstr "מפתח הגישה הוסר"
 
-#: packages/admin/src/components/settings/SecuritySettings.tsx:52
+#: packages/admin/src/components/settings/SecuritySettings.tsx:55
 msgid "Passkey renamed"
 msgstr "שם מפתח הגישה שונה"
 
-#: packages/admin/src/components/settings/SecuritySettings.tsx:141
+#: packages/admin/src/components/settings/SecuritySettings.tsx:144
 #: packages/admin/src/components/users/UserList.tsx:116
 msgid "Passkeys"
 msgstr "מפתחות גישה"
@@ -15299,7 +15303,7 @@ msgstr "מפתחות גישה"
 msgid "Passkeys ({0})"
 msgstr "מפתחות גישה ({0})"
 
-#: packages/admin/src/components/settings/SecuritySettings.tsx:142
+#: packages/admin/src/components/settings/SecuritySettings.tsx:145
 msgid "Passkeys are a secure, passwordless way to sign in to your account. You can register multiple passkeys for different devices."
 msgstr "מפתחות גישה הם דרך מאובטחת וללא סיסמה להתחבר לחשבון שלכם. תוכלו לרשום מספר מפתחות גישה למכשירים שונים."
 
@@ -15316,7 +15320,7 @@ msgstr "מפתחות גישה אינם זמינים כאן"
 msgid "Passkeys only work at the address where they were created."
 msgstr "מפתחות גישה עובדים רק בכתובת שבה הם נוצרו."
 
-#: packages/admin/src/components/settings/SecuritySettings.tsx:173
+#: packages/admin/src/components/settings/SecuritySettings.tsx:176
 msgid "Passkeys only work at the address where they were created. Add one here so you can sign in at this address next time."
 msgstr "מפתחות גישה עובדים רק בכתובת שבה הם נוצרו. הוסיפו מפתח כאן כדי שתוכלו להתחבר בכתובת הזו בפעם הבאה."
 
@@ -16016,11 +16020,6 @@ msgstr "לפרסם כעת?"
 msgid "Publish, unpublish, schedule, and unschedule content"
 msgstr "פרסום, ביטול פרסום, תזמון וביטול תזמון של תוכן"
 
-#. js-lingui-explicit-id
-#: packages/admin/src/locales/server.ts:91
-msgid "visualEditing.published"
-msgstr "פורסם"
-
 #: packages/admin/src/components/calendar/CalendarEntry.tsx:43
 #: packages/admin/src/components/calendar/CalendarEntryPanel.tsx:228
 #: packages/admin/src/components/calendar/CalendarReleases.tsx:54
@@ -16039,6 +16038,11 @@ msgstr "פורסם"
 #: packages/admin/src/components/revisions/RevisionViewBar.tsx:177
 #: packages/admin/src/router.tsx:2093
 msgid "Published"
+msgstr "פורסם"
+
+#. js-lingui-explicit-id
+#: packages/admin/src/locales/server.ts:91
+msgid "visualEditing.published"
 msgstr "פורסם"
 
 #. placeholder {0}: formatPublishingInstantWithZone(release.publishedAt, i18n.locale)
@@ -16406,9 +16410,13 @@ msgid "Register"
 msgstr "הרשמה"
 
 #: packages/admin/src/components/auth/PasskeyRegistration.tsx:273
-#: packages/admin/src/components/settings/SecuritySettings.tsx:194
+#: packages/admin/src/components/settings/SecuritySettings.tsx:201
 msgid "Register Passkey"
 msgstr "רישום מפתח גישה"
+
+#: packages/admin/src/components/settings/SecuritySettings.tsx:221
+msgid "Register your new passkey within 5 minutes."
+msgstr ""
 
 #: packages/admin/src/components/comments/CommentDetail.tsx:86
 msgid "Registered user"
@@ -18356,8 +18364,8 @@ msgstr "שגיאת אבטחה. ודאו שאתם בחיבור מאובטח."
 #: packages/admin/src/components/AdminCommandPalette.tsx:272
 #: packages/admin/src/components/Header.tsx:173
 #: packages/admin/src/components/Settings.tsx:119
-#: packages/admin/src/components/settings/SecuritySettings.tsx:94
-#: packages/admin/src/components/settings/SecuritySettings.tsx:116
+#: packages/admin/src/components/settings/SecuritySettings.tsx:97
+#: packages/admin/src/components/settings/SecuritySettings.tsx:119
 #: packages/admin/src/router.tsx:3457
 msgid "Security Settings"
 msgstr "הגדרות אבטחה"
@@ -18774,7 +18782,7 @@ msgstr "הגדירו ספק אימייל בהגדרות האימייל כדי ל
 msgid "Set up media usage tracking"
 msgstr "הגדרת מעקב שימוש במדיה"
 
-#: packages/admin/src/components/auth/SecondFactorGate.tsx:77
+#: packages/admin/src/components/auth/SecondFactorGate.tsx:84
 msgid "Set up passkey"
 msgstr ""
 
@@ -18787,7 +18795,7 @@ msgstr "הגדרת Windows Hello"
 msgid "Set up your organizations"
 msgstr ""
 
-#: packages/admin/src/components/auth/SecondFactorGate.tsx:38
+#: packages/admin/src/components/auth/SecondFactorGate.tsx:39
 msgid "Set up your passkey"
 msgstr ""
 
@@ -19070,13 +19078,17 @@ msgstr ""
 msgid "Sign in with your Bluesky/Atmosphere handle"
 msgstr ""
 
-#: packages/admin/src/components/auth/SecondFactorGate.tsx:47
+#: packages/admin/src/components/auth/SecondFactorGate.tsx:48
 #: packages/admin/src/components/settings/SessionList.tsx:151
 msgid "Sign out"
 msgstr ""
 
 #: packages/admin/src/components/settings/SessionList.tsx:176
 msgid "Sign out all other sessions"
+msgstr ""
+
+#: packages/admin/src/components/settings/SecuritySettings.tsx:228
+msgid "Sign out and sign in again, then add the passkey within 5 minutes."
 msgstr ""
 
 #: packages/admin/src/components/settings/ReauthenticateDialog.tsx:93
@@ -19117,6 +19129,10 @@ msgstr ""
 msgid "Signed in {0}"
 msgstr ""
 
+#: packages/admin/src/components/settings/SecuritySettings.tsx:220
+msgid "Signed in again"
+msgstr ""
+
 #. placeholder {0}: user.email
 #: packages/admin/src/components/DeviceAuthorizePage.tsx:300
 msgid "Signed in as {0}"
@@ -19140,6 +19156,10 @@ msgstr "ההתחברות נכשלה. נסו שוב."
 
 #: packages/admin/src/components/settings/ReauthenticateDialog.tsx:86
 msgid "Signing in with a provider takes you back to the dashboard. Return to Settings, API tokens and create the token within 5 minutes."
+msgstr ""
+
+#: packages/admin/src/components/settings/SecuritySettings.tsx:227
+msgid "Signing in with a provider takes you back to the dashboard. Return to Settings, Security and add the passkey within 5 minutes."
 msgstr ""
 
 #: packages/admin/src/components/multisite/AccessSection.tsx:50
@@ -21243,11 +21263,11 @@ msgstr "באתר זה כבר יש תוכן"
 msgid "This site already has content, so it can’t receive an import."
 msgstr "באתר זה כבר יש תוכן, ולכן לא ניתן לייבא אליו."
 
-#: packages/admin/src/components/auth/SecondFactorGate.tsx:42
+#: packages/admin/src/components/auth/SecondFactorGate.tsx:43
 msgid "This site asks for a passkey after you sign in. Set one up on this device to continue."
 msgstr ""
 
-#: packages/admin/src/components/auth/SecondFactorGate.tsx:41
+#: packages/admin/src/components/auth/SecondFactorGate.tsx:42
 msgid "This site asks for a passkey after you sign in. Use your passkey to continue."
 msgstr ""
 
@@ -23566,6 +23586,10 @@ msgstr ""
 #: packages/admin/src/components/DeviceAuthorizePage.tsx:463
 msgid "Your role does not permit any of the permissions this device requested."
 msgstr "התפקיד שלכם אינו מאפשר אף אחת מההרשאות שהמכשיר הזה ביקש."
+
+#: packages/admin/src/components/auth/SecondFactorGate.tsx:79
+msgid "Your sign-in is more than 5 minutes old. Sign out and sign in again to set up your passkey."
+msgstr ""
 
 #: packages/admin/src/components/LoginPage.tsx:206
 msgid "Your sign-in took too long. Please try again."

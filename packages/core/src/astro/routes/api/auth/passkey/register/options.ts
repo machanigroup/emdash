@@ -17,12 +17,13 @@ import { getPublicOrigin } from "#api/public-url.js";
 import { passkeyRegisterOptionsBody } from "#api/schemas.js";
 import { getSiteTitle } from "#api/site-title.js";
 import { createChallengeStore } from "#auth/challenge-store.js";
+import { reauthenticationRequired, signedInRecently } from "#auth/deployment-token-guard.js";
 import { getPasskeyConfig } from "#auth/passkey-config.js";
 import { OptionsRepository } from "#db/repositories/options.js";
 
 const MAX_PASSKEYS = 10;
 
-export const POST: APIRoute = async ({ request, locals }) => {
+export const POST: APIRoute = async ({ request, locals, session }) => {
 	const { emdash, user } = locals;
 
 	if (!emdash?.db) {
@@ -41,6 +42,11 @@ export const POST: APIRoute = async ({ request, locals }) => {
 		const count = await adapter.countCredentialsByUserId(user.id);
 		if (count >= MAX_PASSKEYS) {
 			return apiError("PASSKEY_LIMIT", `Maximum of ${MAX_PASSKEYS} passkeys allowed`, 400);
+		}
+
+		// A stolen session must not be able to add a passkey it could then sign in with.
+		if (!(await signedInRecently(emdash.db, session, user.id))) {
+			return reauthenticationRequired("add a passkey");
 		}
 
 		// Parse optional name from request

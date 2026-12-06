@@ -12,8 +12,10 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import * as React from "react";
 
 import { deletePasskey, fetchManifest, fetchPasskeys, renamePasskey } from "../../lib/api";
+import { needsReauthentication } from "../../lib/api/api-tokens.js";
 import { PasskeyRegistration } from "../auth/PasskeyRegistration.js";
 import { PasskeyList } from "./PasskeyList.js";
+import { ReauthenticateDialog } from "./ReauthenticateDialog.js";
 import { SessionList } from "./SessionList.js";
 import { SettingRow, SettingsFrame, SettingsSection } from "./SettingsLayout.js";
 
@@ -27,6 +29,7 @@ export function SecuritySettings({ addPasskey = false }: SecuritySettingsProps) 
 	const queryClient = useQueryClient();
 	const toastManager = useKumoToastManager();
 	const [isAdding, setIsAdding] = React.useState(addPasskey);
+	const [awaitingSignIn, setAwaitingSignIn] = React.useState(false);
 
 	const { data: manifest, isLoading: manifestLoading } = useQuery({
 		queryKey: ["manifest"],
@@ -182,14 +185,18 @@ export function SecuritySettings({ addPasskey = false }: SecuritySettingsProps) 
 									optionsEndpoint="/_emdash/api/auth/passkey/register/options"
 									verifyEndpoint="/_emdash/api/auth/passkey/register/verify"
 									onSuccess={handleAddSuccess}
-									onError={(registrationError) =>
+									onError={(registrationError) => {
+										if (needsReauthentication(registrationError)) {
+											setAwaitingSignIn(true);
+											return;
+										}
 										toastManager.add({
 											title: t`Failed to add passkey`,
 											description: registrationError.message,
 											variant: "error",
 											timeout: 3000,
-										})
-									}
+										});
+									}}
 									showNameInput
 									buttonText={t`Register Passkey`}
 								/>
@@ -204,6 +211,22 @@ export function SecuritySettings({ addPasskey = false }: SecuritySettingsProps) 
 
 				<SessionList />
 			</div>
+			<ReauthenticateDialog
+				open={awaitingSignIn}
+				onClose={() => setAwaitingSignIn(false)}
+				onConfirmed={() => {
+					setAwaitingSignIn(false);
+					toastManager.add({
+						title: t`Signed in again`,
+						description: t`Register your new passkey within 5 minutes.`,
+						variant: "success",
+						timeout: 5000,
+					});
+				}}
+				reason={t`Adding a passkey needs a sign-in from the last 5 minutes.`}
+				providerHint={t`Signing in with a provider takes you back to the dashboard. Return to Settings, Security and add the passkey within 5 minutes.`}
+				fallbackHint={t`Sign out and sign in again, then add the passkey within 5 minutes.`}
+			/>
 		</SettingsFrame>
 	);
 }

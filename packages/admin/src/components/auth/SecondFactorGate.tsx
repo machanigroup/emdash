@@ -10,6 +10,7 @@ import { useQuery } from "@tanstack/react-query";
 import * as React from "react";
 
 import { apiFetch, fetchPasskeys } from "../../lib/api";
+import { needsReauthentication } from "../../lib/api/api-tokens.js";
 import { PasskeyLogin } from "./PasskeyLogin.js";
 import { PasskeyRegistration } from "./PasskeyRegistration.js";
 import { SignInLayout } from "./SignInLayout.js";
@@ -72,7 +73,13 @@ export function SecondFactorGate() {
 						optionsEndpoint="/_emdash/api/auth/passkey/register/options"
 						verifyEndpoint="/_emdash/api/auth/passkey/register/verify"
 						onSuccess={confirmed}
-						onError={(registrationError) => setError(registrationError.message)}
+						onError={(registrationError) =>
+							setError(
+								needsReauthentication(registrationError)
+									? t`Your sign-in is more than 5 minutes old. Sign out and sign in again to set up your passkey.`
+									: registrationError.message,
+							)
+						}
 						showNameInput
 						buttonText={t`Set up passkey`}
 					/>

@@ -9,7 +9,7 @@
  */
 
 import { test, expect } from "../fixtures";
-import { addVirtualWebAuthnAuthenticator } from "../fixtures/virtual-authenticator";
+import { createUser, Role } from "../fixtures/users";
 
 // Regex patterns
 const MASKED_TOKEN_PATTERN = /^[•]+$/;
@@ -219,21 +219,35 @@ test.describe("API Tokens", () => {
 			page.getByRole("button", { name: `Revoke token ${tokenName}`, exact: true }),
 		).toBeVisible();
 	});
-	test("the IT dashboard preset asks for a passkey, then creates a 30-day token limited to multi-site scopes", async ({
-		admin,
-		page,
-	}) => {
-		const removeAuthenticator = await addVirtualWebAuthnAuthenticator(page);
-		try {
-			await admin.goto("/settings/security");
-			await admin.waitForShell();
-			await page.getByRole("button", { name: "Add Passkey" }).click();
-			await page.getByRole("button", { name: "Register Passkey" }).click();
-			await expect(page.getByText("Passkey added successfully")).toBeVisible({ timeout: 15000 });
+	test("the IT dashboard preset asks a stale session to sign in again", async ({ admin, page }) => {
+		await admin.goto("/settings/api-tokens");
+		await admin.waitForShell();
+		await admin.waitForLoading();
 
-			await admin.goto("/settings/api-tokens");
-			await admin.waitForShell();
-			await admin.waitForLoading();
+		await page.getByRole("button", { name: "Create Token" }).click();
+		await page.getByRole("button", { name: "IT dashboard (mgneb desktop)" }).click();
+		await page.getByRole("button", { name: "Create Token" }).last().click();
+
+		await expect(page.getByRole("dialog", { name: "Confirm it's you" })).toBeVisible({
+			timeout: 10000,
+		});
+	});
+
+	test("an admin who just signed in with a passkey creates a 30-day IT dashboard token limited to multi-site scopes", async ({
+		browser,
+	}) => {
+		test.setTimeout(120_000);
+		const context = await createUser(browser, { role: Role.ADMIN, name: "IT Admin" });
+		try {
+			await context.request.post("/_emdash/api/auth/me", {
+				headers: { "X-EmDash-Request": "1" },
+				data: { action: "dismissWelcome" },
+			});
+			const page = context.pages()[0]!;
+			await page.goto("/_emdash/admin/settings/api-tokens");
+			await expect(page.getByRole("button", { name: "Create Token" })).toBeVisible({
+				timeout: 15000,
+			});
 
 			await page.getByRole("button", { name: "Create Token" }).click();
 			await page.getByRole("button", { name: "IT dashboard (mgneb desktop)" }).click();
@@ -242,10 +256,6 @@ test.describe("API Tokens", () => {
 			await expect(page.getByRole("checkbox", { name: "Audit history" })).toBeChecked();
 			await expect(page.getByRole("checkbox", { name: "Content Read" })).not.toBeChecked();
 			await page.getByRole("button", { name: "Create Token" }).last().click();
-
-			const confirm = page.getByRole("dialog", { name: "Confirm it's you" });
-			await expect(confirm).toBeVisible({ timeout: 10000 });
-			await confirm.getByRole("button", { name: "Continue with passkey" }).click();
 
 			await expect(page.getByText("Token created: mgneb desktop")).toBeVisible({ timeout: 15000 });
 			await page.getByLabel("Show token").click();
@@ -266,7 +276,7 @@ test.describe("API Tokens", () => {
 				"INSUFFICIENT_SCOPE",
 			);
 		} finally {
-			await removeAuthenticator();
+			await context.close();
 		}
 	});
 });

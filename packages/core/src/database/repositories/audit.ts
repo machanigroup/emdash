@@ -62,7 +62,9 @@ export type AuditAction =
 	| "fga_tuple_delete"
 	| "security_alert"
 	| "api_token_create"
-	| "api_token_revoke";
+	| "api_token_revoke"
+	| "passkey_add"
+	| "passkey_remove";
 
 export type AuditStatus = "success" | "failure" | "denied";
 
