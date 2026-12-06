@@ -2080,3 +2080,49 @@ div:has(> [role="listbox"] > .emdash-block-option)[data-open] {
 .ProseMirror .emdash-editorial-block.is-empty:dir(rtl) {
 	box-shadow: inset -3px 0 0 var(--emdash-editorial-line);
 }
+
+/*
+ * Phones are touch screens: every control in the admin takes at least a 40px square there, so
+ * header buttons, toolbar filters, tabs, row actions and pagination are easy to hit. The visual
+ * stays Kumo's; only the box grows.
+ *
+ * The rule sits in the base layer so a component that asks for more, such as min-h-11 (44px),
+ * keeps its size: Tailwind's utilities and components layers come after base.
+ */
+@layer base {
+	@media (pointer: coarse) and (width < 48rem) {
+		:is(
+			button,
+			a[href]:not(:is(p, li > span) a),
+			select,
+			input:not([type="checkbox"], [type="radio"], [type="hidden"], [type="range"]),
+			[role="button"],
+			[role="tab"],
+			[role="combobox"]
+		):not(
+			[aria-hidden="true"],
+			[role="checkbox"],
+			[role="switch"],
+			[data-emdash-editor-bar] *,
+			.ProseMirror *,
+			.cm-editor *
+		) {
+			min-block-size: 2.5rem;
+			min-inline-size: 2.5rem;
+		}
+
+		/* A checkbox or a switch keeps its size; its target grows outward to 40px around it. */
+		:is([role="checkbox"], [role="switch"]):not([aria-hidden="true"]) {
+			position: relative;
+		}
+
+		:is([role="checkbox"], [role="switch"]):not([aria-hidden="true"])::before {
+			position: absolute;
+			inset: 50% auto auto 50%;
+			width: 2.5rem;
+			height: 2.5rem;
+			translate: -50% -50%;
+			content: "";
+		}
+	}
+}
