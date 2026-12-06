@@ -191,7 +191,7 @@ msgstr ""
 msgid "(pre-release)"
 msgstr ""
 
-#: packages/admin/src/components/settings/PasskeyItem.tsx:131
+#: packages/admin/src/components/settings/PasskeyItem.tsx:133
 msgid "(synced)"
 msgstr "(همگام‌شده)"
 
@@ -2311,12 +2311,12 @@ msgstr ""
 msgid "Add a member"
 msgstr ""
 
-#: packages/admin/src/components/settings/SecuritySettings.tsx:166
+#: packages/admin/src/components/settings/SecuritySettings.tsx:182
 msgid "Add a new passkey"
 msgstr "افزودن شاه‌کلید جدید"
 
 #. placeholder {0}: window.location.host
-#: packages/admin/src/components/settings/SecuritySettings.tsx:172
+#: packages/admin/src/components/settings/SecuritySettings.tsx:188
 msgid "Add a passkey for {0}"
 msgstr ""
 
@@ -2545,7 +2545,7 @@ msgstr ""
 msgid "Add one or more link buttons"
 msgstr ""
 
-#: packages/admin/src/components/settings/SecuritySettings.tsx:199
+#: packages/admin/src/components/settings/SecuritySettings.tsx:219
 msgid "Add Passkey"
 msgstr "افزودن شاه‌کلید"
 
@@ -2719,6 +2719,10 @@ msgstr ""
 #. placeholder {1}: progress.total
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:1195
 msgid "Adding {0} of {1}..."
+msgstr ""
+
+#: packages/admin/src/components/settings/SecuritySettings.tsx:253
+msgid "Adding a passkey needs a sign-in from the last 5 minutes."
 msgstr ""
 
 #: packages/admin/src/components/MediaStorageImportDialog.tsx:267
@@ -3072,7 +3076,7 @@ msgstr ""
 msgid "An earlier import of this package wrote to this site before it was abandoned. Reset this site or set up a new one before importing again."
 msgstr ""
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:236
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:237
 msgid "An encrypted digital key you unlock using your fingerprint, face, PIN, or device password."
 msgstr ""
 
@@ -3113,9 +3117,9 @@ msgstr ""
 #: packages/admin/src/components/settings/ReviewSettings.tsx:77
 #: packages/admin/src/components/settings/ReviewSettings.tsx:106
 #: packages/admin/src/components/settings/ReviewSettings.tsx:107
-#: packages/admin/src/components/settings/SecuritySettings.tsx:57
-#: packages/admin/src/components/settings/SecuritySettings.tsx:73
-#: packages/admin/src/components/settings/SecuritySettings.tsx:130
+#: packages/admin/src/components/settings/SecuritySettings.tsx:63
+#: packages/admin/src/components/settings/SecuritySettings.tsx:83
+#: packages/admin/src/components/settings/SecuritySettings.tsx:146
 #: packages/admin/src/components/settings/SeoSettings.tsx:88
 #: packages/admin/src/components/settings/SeoSettings.tsx:150
 #: packages/admin/src/components/settings/SeoSettings.tsx:151
@@ -3350,7 +3354,7 @@ msgstr ""
 msgid "Approve this import?"
 msgstr ""
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:646
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:647
 msgid "Approve with that device's face, fingerprint, PIN, or passcode."
 msgstr ""
 
@@ -3523,7 +3527,7 @@ msgstr ""
 
 #. placeholder {0}: error.message
 #: packages/admin/src/components/auth/PasskeyLogin.tsx:274
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:438
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:439
 msgid "Authentication error: {0}"
 msgstr "خطای احراز هویت: {0}"
 
@@ -3536,7 +3540,7 @@ msgid "Authentication failed"
 msgstr ""
 
 #. placeholder {0}: manifest?.authMode
-#: packages/admin/src/components/settings/SecuritySettings.tsx:117
+#: packages/admin/src/components/settings/SecuritySettings.tsx:133
 msgid "Authentication is managed by an external provider ({0}). Passkey settings are not available when using external authentication."
 msgstr "احراز هویت توسط ارائه‌دهنده خارجی ({0}) مدیریت می‌شود. تنظیمات شاه‌کلید هنگام استفاده از احراز هویت خارجی در دسترس نیست."
 
@@ -3667,10 +3671,10 @@ msgstr ""
 msgid "visualEditing.back"
 msgstr ""
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:628
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:665
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:702
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:748
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:629
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:666
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:703
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:749
 #: packages/admin/src/components/BulkTagDialog.tsx:501
 #: packages/admin/src/components/FieldEditor.tsx:1840
 #: packages/admin/src/components/MediaDetailPanel.tsx:1849
@@ -4108,7 +4112,7 @@ msgstr ""
 #: packages/admin/src/components/settings/ApiTokenSettings.tsx:326
 #: packages/admin/src/components/settings/ChangeDomainDialog.tsx:216
 #: packages/admin/src/components/settings/ItDashboardTokens.tsx:102
-#: packages/admin/src/components/settings/SecuritySettings.tsx:178
+#: packages/admin/src/components/settings/SecuritySettings.tsx:194
 #: packages/admin/src/components/tasks/TaskDialog.tsx:135
 #: packages/admin/src/components/TaxonomyManager.tsx:524
 #: packages/admin/src/components/TaxonomyManager.tsx:825
@@ -4144,7 +4148,7 @@ msgstr ""
 msgid "Cancel remaining"
 msgstr ""
 
-#: packages/admin/src/components/settings/PasskeyItem.tsx:121
+#: packages/admin/src/components/settings/PasskeyItem.tsx:123
 msgid "Cancel rename"
 msgstr "لغو تغییر نام"
 
@@ -4516,7 +4520,7 @@ msgstr ""
 msgid "Checking the package"
 msgstr ""
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:493
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:494
 msgid "Checking this device for passkey support..."
 msgstr ""
 
@@ -4551,7 +4555,7 @@ msgstr ""
 msgid "Choose a content type."
 msgstr ""
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:577
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:578
 msgid "Choose a credential manager on this device, another device, or a security key."
 msgstr ""
 
@@ -4641,7 +4645,7 @@ msgstr ""
 msgid "Choose an image from the library or upload a new one."
 msgstr ""
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:567
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:568
 msgid "Choose another option"
 msgstr ""
 
@@ -4703,7 +4707,7 @@ msgstr ""
 msgid "Choose the same package file again to finish uploading it."
 msgstr ""
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:187
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:188
 msgid "Choose Touch ID or another available credential manager, then confirm with your fingerprint or Mac password."
 msgstr ""
 
@@ -4747,7 +4751,7 @@ msgstr ""
 msgid "Choose which file types people can upload to this site, and how large each type can be."
 msgstr ""
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:180
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:181
 msgid "Choose Windows Hello or another available credential manager, then confirm with your PIN, fingerprint, or face."
 msgstr ""
 
@@ -4840,11 +4844,6 @@ msgstr ""
 msgid "Click to copy"
 msgstr ""
 
-#. js-lingui-explicit-id
-#: packages/admin/src/locales/server.ts:134
-msgid "visualEditing.close"
-msgstr ""
-
 #: packages/admin/src/components/BulkTagDialog.tsx:275
 #: packages/admin/src/components/calendar/CalendarEntryPanel.tsx:328
 #: packages/admin/src/components/comments/CommentDetail.tsx:60
@@ -4872,6 +4871,11 @@ msgstr ""
 #: packages/admin/src/locales/KumoTranslationsProvider.tsx:13
 msgid "Close"
 msgstr "بستن"
+
+#. js-lingui-explicit-id
+#: packages/admin/src/locales/server.ts:134
+msgid "visualEditing.close"
+msgstr ""
 
 #: packages/admin/src/components/BylineCreditsEditor.tsx:326
 msgid "Close byline search"
@@ -5229,7 +5233,7 @@ msgstr ""
 msgid "Confirm"
 msgstr "تأیید"
 
-#: packages/admin/src/components/auth/SecondFactorGate.tsx:38
+#: packages/admin/src/components/auth/SecondFactorGate.tsx:39
 #: packages/admin/src/components/settings/ReauthenticateDialog.tsx:56
 msgid "Confirm it's you"
 msgstr ""
@@ -5238,15 +5242,15 @@ msgstr ""
 msgid "Confirm magic link"
 msgstr ""
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:208
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:209
 msgid "Confirm using the secure prompt from your device or credential manager."
 msgstr ""
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:194
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:195
 msgid "Confirm with Face ID, Touch ID, or your device passcode."
 msgstr ""
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:201
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:202
 msgid "Confirm with your fingerprint, face, or PIN."
 msgstr ""
 
@@ -5428,7 +5432,7 @@ msgstr "محتوا رد شد زیرا از قبل وجود دارد"
 msgid "Content Write"
 msgstr "نوشتن محتوا"
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:274
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:275
 #: packages/admin/src/components/MagicLinkConfirmPage.tsx:82
 #: packages/admin/src/components/SignupPage.tsx:112
 msgid "Continue"
@@ -5470,16 +5474,16 @@ msgstr ""
 msgid "Continue with {name}"
 msgstr ""
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:673
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:674
 msgid "Continue with another device"
 msgstr ""
 
-#: packages/admin/src/components/auth/SecondFactorGate.tsx:68
+#: packages/admin/src/components/auth/SecondFactorGate.tsx:69
 #: packages/admin/src/components/settings/ReauthenticateDialog.tsx:74
 msgid "Continue with passkey"
 msgstr ""
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:710
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:711
 msgid "Continue with security key"
 msgstr ""
 
@@ -5952,7 +5956,7 @@ msgstr ""
 msgid "Create organization"
 msgstr ""
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:741
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:742
 msgid "Create passkey"
 msgstr ""
 
@@ -6875,7 +6879,7 @@ msgstr "کد دستگاه"
 msgid "Device-bound"
 msgstr "متصل به دستگاه"
 
-#: packages/admin/src/components/settings/PasskeyItem.tsx:78
+#: packages/admin/src/components/settings/PasskeyItem.tsx:79
 msgid "Device-bound passkey"
 msgstr "شاه‌کلید متصل به دستگاه"
 
@@ -7393,7 +7397,7 @@ msgstr ""
 msgid "e.g., CI/CD Pipeline"
 msgstr "مثلاً CI/CD Pipeline"
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:765
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:767
 msgid "e.g., MacBook Pro, iPhone"
 msgstr "مثلاً MacBook Pro، iPhone"
 
@@ -7920,7 +7924,7 @@ msgstr "افزونه برون‌ریزنده EmDash شناسایی شد! می‌
 msgid "EmDash is scanning existing content."
 msgstr ""
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:744
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:745
 msgid "EmDash never receives your PIN, password, or biometric information."
 msgstr ""
 
@@ -8512,7 +8516,7 @@ msgstr "افزودن دامنه ناموفق بود"
 msgid "Failed to add member"
 msgstr ""
 
-#: packages/admin/src/components/settings/SecuritySettings.tsx:187
+#: packages/admin/src/components/settings/SecuritySettings.tsx:207
 msgid "Failed to add passkey"
 msgstr ""
 
@@ -8643,7 +8647,7 @@ msgstr ""
 msgid "Failed to create admin"
 msgstr ""
 
-#: packages/admin/src/lib/api/users.ts:313
+#: packages/admin/src/lib/api/users.ts:316
 msgid "Failed to create allowed domain"
 msgstr ""
 
@@ -8771,7 +8775,7 @@ msgstr ""
 msgid "Failed to delete"
 msgstr ""
 
-#: packages/admin/src/lib/api/users.ts:351
+#: packages/admin/src/lib/api/users.ts:354
 msgid "Failed to delete allowed domain"
 msgstr ""
 
@@ -8823,7 +8827,7 @@ msgstr ""
 msgid "Failed to delete menu item"
 msgstr ""
 
-#: packages/admin/src/lib/api/users.ts:262
+#: packages/admin/src/lib/api/users.ts:265
 msgid "Failed to delete passkey"
 msgstr ""
 
@@ -8959,7 +8963,7 @@ msgstr ""
 msgid "Failed to fetch 404 summary"
 msgstr ""
 
-#: packages/admin/src/lib/api/users.ts:297
+#: packages/admin/src/lib/api/users.ts:300
 msgid "Failed to fetch allowed domains"
 msgstr ""
 
@@ -9086,7 +9090,7 @@ msgstr ""
 msgid "Failed to fetch orphaned tables"
 msgstr ""
 
-#: packages/admin/src/lib/api/users.ts:234
+#: packages/admin/src/lib/api/users.ts:237
 msgid "Failed to fetch passkeys"
 msgstr ""
 
@@ -9230,7 +9234,7 @@ msgstr "تولید آدرس پیش‌نمایش ناموفق بود"
 msgid "Failed to get authentication options"
 msgstr ""
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:336
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:337
 msgid "Failed to get registration options"
 msgstr ""
 
@@ -9406,7 +9410,7 @@ msgstr ""
 msgid "Failed to load other sites' media libraries"
 msgstr ""
 
-#: packages/admin/src/components/settings/SecuritySettings.tsx:129
+#: packages/admin/src/components/settings/SecuritySettings.tsx:145
 msgid "Failed to load passkeys"
 msgstr "بارگذاری شاه‌کلیدها ناموفق بود"
 
@@ -9634,8 +9638,8 @@ msgstr ""
 msgid "Failed to remove member"
 msgstr ""
 
-#: packages/admin/src/components/settings/PasskeyItem.tsx:73
-#: packages/admin/src/components/settings/SecuritySettings.tsx:72
+#: packages/admin/src/components/settings/PasskeyItem.tsx:74
+#: packages/admin/src/components/settings/SecuritySettings.tsx:82
 msgid "Failed to remove passkey"
 msgstr "حذف شاه‌کلید ناموفق بود"
 
@@ -9671,8 +9675,8 @@ msgstr ""
 msgid "Failed to rename organization"
 msgstr ""
 
-#: packages/admin/src/components/settings/SecuritySettings.tsx:56
-#: packages/admin/src/lib/api/users.ts:250
+#: packages/admin/src/components/settings/SecuritySettings.tsx:62
+#: packages/admin/src/lib/api/users.ts:253
 msgid "Failed to rename passkey"
 msgstr "تغییر نام شاه‌کلید ناموفق بود"
 
@@ -9948,7 +9952,7 @@ msgstr ""
 msgid "Failed to update {0}"
 msgstr "به‌روزرسانی {0} ناموفق بود"
 
-#: packages/admin/src/lib/api/users.ts:335
+#: packages/admin/src/lib/api/users.ts:338
 msgid "Failed to update allowed domain"
 msgstr ""
 
@@ -10090,7 +10094,7 @@ msgstr ""
 msgid "Failed to verify plugin"
 msgstr ""
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:412
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:413
 msgid "Failed to verify registration"
 msgstr ""
 
@@ -10581,7 +10585,7 @@ msgstr ""
 msgid "Give this navigation a label and a site identifier."
 msgstr ""
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:769
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:771
 msgid "Give this passkey a name to help you identify it later."
 msgstr "به این شاه‌کلید یک نام بدهید تا بعداً آن را شناسایی کنید."
 
@@ -11065,7 +11069,7 @@ msgstr ""
 msgid "I’ve completed these steps and understand tracking can’t be turned off."
 msgstr ""
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:554
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:555
 msgid "I've set it up — check again"
 msgstr ""
 
@@ -11407,7 +11411,7 @@ msgstr ""
 msgid "In trash"
 msgstr ""
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:536
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:537
 msgid "In Windows Settings, open Accounts, then Sign-in options, and set up a PIN. Fingerprint and face recognition are optional."
 msgstr ""
 
@@ -11526,7 +11530,7 @@ msgstr ""
 msgid "Insert image"
 msgstr ""
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:691
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:692
 msgid "Insert or tap your security key when the browser asks."
 msgstr ""
 
@@ -11759,7 +11763,7 @@ msgstr ""
 msgid "It has formatting this editor can’t keep."
 msgstr ""
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:507
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:508
 msgid "It is stored by the authenticator or credential manager you selected in the secure system prompt."
 msgstr ""
 
@@ -12086,7 +12090,7 @@ msgstr ""
 
 #: packages/admin/src/components/settings/ApiTokenSettings.tsx:476
 #: packages/admin/src/components/settings/ItDashboardTokens.tsx:254
-#: packages/admin/src/components/settings/PasskeyItem.tsx:134
+#: packages/admin/src/components/settings/PasskeyItem.tsx:136
 msgid "Last used"
 msgstr "آخرین استفاده"
 
@@ -12533,7 +12537,7 @@ msgstr ""
 msgid "Loading widgets..."
 msgstr ""
 
-#: packages/admin/src/components/auth/SecondFactorGate.tsx:60
+#: packages/admin/src/components/auth/SecondFactorGate.tsx:61
 #: packages/admin/src/components/ContentList.tsx:861
 #: packages/admin/src/components/ContentList.tsx:954
 #: packages/admin/src/components/ContentList.tsx:993
@@ -12567,7 +12571,7 @@ msgstr ""
 #: packages/admin/src/components/settings/BackupSettings.tsx:156
 #: packages/admin/src/components/settings/EmailSettings.tsx:192
 #: packages/admin/src/components/settings/LandingPageSetting.tsx:72
-#: packages/admin/src/components/settings/SecuritySettings.tsx:105
+#: packages/admin/src/components/settings/SecuritySettings.tsx:121
 #: packages/admin/src/components/settings/SessionList.tsx:102
 #: packages/admin/src/components/settings/TransferSettings.tsx:58
 #: packages/admin/src/components/tasks/ForMePage.tsx:494
@@ -12775,7 +12779,7 @@ msgid "Manage URL redirects and view 404 errors."
 msgstr "مدیریت    تغییر مسیر‌های آدرس و مشاهده خطاهای ۴۰۴."
 
 #: packages/admin/src/components/Settings.tsx:124
-#: packages/admin/src/components/settings/SecuritySettings.tsx:95
+#: packages/admin/src/components/settings/SecuritySettings.tsx:111
 msgid "Manage your passkeys and authentication"
 msgstr "مدیریت شاه‌کلیدها و احراز هویت شما"
 
@@ -13785,12 +13789,12 @@ msgid "Next screenshot"
 msgstr "تصویر بعدی"
 
 #. placeholder {0}: platformCopy.name
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:726
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:727
 msgid "Next, {0} will open"
 msgstr ""
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:652
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:689
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:653
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:690
 msgid "Next, the browser's passkey window will open"
 msgstr ""
 
@@ -13873,7 +13877,7 @@ msgstr ""
 msgid "No brand assets yet."
 msgstr ""
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:585
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:586
 msgid "No built-in passkey authenticator found"
 msgstr ""
 
@@ -14287,7 +14291,7 @@ msgstr ""
 msgid "No passkeys registered"
 msgstr "شاه‌کلیدی ثبت نشده"
 
-#: packages/admin/src/components/settings/SecuritySettings.tsx:160
+#: packages/admin/src/components/settings/SecuritySettings.tsx:176
 msgid "No passkeys registered yet."
 msgstr "هنوز شاه‌کلیدی ثبت نشده."
 
@@ -14500,7 +14504,7 @@ msgstr ""
 msgid "No widget areas yet. Create one to get started."
 msgstr ""
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:584
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:585
 msgid "No Windows Hello authenticator found"
 msgstr ""
 
@@ -14954,7 +14958,7 @@ msgstr ""
 msgid "Open the sign-in page at the new address:"
 msgstr ""
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:545
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:546
 msgid "Open Windows settings"
 msgstr ""
 
@@ -15271,36 +15275,36 @@ msgstr "موفق"
 msgid "Passkey"
 msgstr ""
 
-#: packages/admin/src/components/settings/SecuritySettings.tsx:91
+#: packages/admin/src/components/settings/SecuritySettings.tsx:107
 msgid "Passkey added successfully"
 msgstr "شاه‌کلید با موفقیت افزوده شد"
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:505
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:506
 msgid "Passkey created"
 msgstr ""
 
-#: packages/admin/src/components/settings/PasskeyItem.tsx:103
-#: packages/admin/src/components/settings/PasskeyItem.tsx:104
+#: packages/admin/src/components/settings/PasskeyItem.tsx:105
+#: packages/admin/src/components/settings/PasskeyItem.tsx:106
 msgid "Passkey name"
 msgstr "نام شاه‌کلید"
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:761
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:762
 msgid "Passkey Name (optional)"
 msgstr "نام شاه‌کلید (اختیاری)"
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:784
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:786
 msgid "Passkey registered successfully!"
 msgstr "شاه‌کلید با موفقیت ثبت شد!"
 
-#: packages/admin/src/components/settings/SecuritySettings.tsx:68
+#: packages/admin/src/components/settings/SecuritySettings.tsx:74
 msgid "Passkey removed"
 msgstr "شاه‌کلید حذف شد"
 
-#: packages/admin/src/components/settings/SecuritySettings.tsx:52
+#: packages/admin/src/components/settings/SecuritySettings.tsx:58
 msgid "Passkey renamed"
 msgstr "نام شاه‌کلید تغییر کرد"
 
-#: packages/admin/src/components/settings/SecuritySettings.tsx:141
+#: packages/admin/src/components/settings/SecuritySettings.tsx:157
 #: packages/admin/src/components/users/UserList.tsx:116
 msgid "Passkeys"
 msgstr "شاه‌کلیدها"
@@ -15310,7 +15314,7 @@ msgstr "شاه‌کلیدها"
 msgid "Passkeys ({0})"
 msgstr "شاه‌کلیدها ({0})"
 
-#: packages/admin/src/components/settings/SecuritySettings.tsx:142
+#: packages/admin/src/components/settings/SecuritySettings.tsx:158
 msgid "Passkeys are a secure, passwordless way to sign in to your account. You can register multiple passkeys for different devices."
 msgstr "شاه‌کلیدها روشی امن و بدون گذرواژه برای ورود به حساب کاربری شما هستند. می‌توانید چندین شاه‌کلید برای دستگاه‌های مختلف ثبت کنید."
 
@@ -15319,7 +15323,7 @@ msgid "Passkeys from the old address don't work there. Sign in with an email lin
 msgstr ""
 
 #: packages/admin/src/components/auth/PasskeyLogin.tsx:297
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:475
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:476
 msgid "Passkeys Not Available Here"
 msgstr "شاه‌کلیدها اینجا در دسترس نیستند"
 
@@ -15327,7 +15331,7 @@ msgstr "شاه‌کلیدها اینجا در دسترس نیستند"
 msgid "Passkeys only work at the address where they were created."
 msgstr ""
 
-#: packages/admin/src/components/settings/SecuritySettings.tsx:173
+#: packages/admin/src/components/settings/SecuritySettings.tsx:189
 msgid "Passkeys only work at the address where they were created. Add one here so you can sign in at this address next time."
 msgstr ""
 
@@ -15803,7 +15807,7 @@ msgstr ""
 msgid "Preparing categories and tags..."
 msgstr ""
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:326
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:327
 msgid "Preparing registration..."
 msgstr "در حال آماده‌سازی ثبت‌نام..."
 
@@ -16416,20 +16420,24 @@ msgstr ""
 msgid "Register"
 msgstr "ثبت‌نام"
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:273
-#: packages/admin/src/components/settings/SecuritySettings.tsx:194
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:274
+#: packages/admin/src/components/settings/SecuritySettings.tsx:214
 msgid "Register Passkey"
 msgstr "ثبت شاه‌کلید"
+
+#: packages/admin/src/components/settings/SecuritySettings.tsx:248
+msgid "Register your new passkey within 5 minutes."
+msgstr ""
 
 #: packages/admin/src/components/comments/CommentDetail.tsx:86
 msgid "Registered user"
 msgstr "کاربر ثبت‌شده"
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:419
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:420
 msgid "Registration failed"
 msgstr ""
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:426
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:427
 msgid "Registration was cancelled or timed out. Please try again."
 msgstr "ثبت‌نام لغو شد یا زمان آن به پایان رسید. لطفاً دوباره تلاش کنید."
 
@@ -16564,8 +16572,8 @@ msgstr ""
 #: packages/admin/src/components/settings/GeneralSettings.tsx:482
 #: packages/admin/src/components/settings/GeneralSettings.tsx:542
 #: packages/admin/src/components/settings/LandingPageSetting.tsx:97
-#: packages/admin/src/components/settings/PasskeyItem.tsx:160
-#: packages/admin/src/components/settings/PasskeyItem.tsx:182
+#: packages/admin/src/components/settings/PasskeyItem.tsx:162
+#: packages/admin/src/components/settings/PasskeyItem.tsx:184
 #: packages/admin/src/components/settings/SeoSettings.tsx:224
 msgid "Remove"
 msgstr "حذف"
@@ -16578,7 +16586,7 @@ msgstr "حذف"
 #: packages/admin/src/components/MediaUploadDialog.tsx:224
 #: packages/admin/src/components/multisite/BrandAdminsDialog.tsx:84
 #: packages/admin/src/components/plugin-store/DeploymentPluginStorePage.tsx:191
-#: packages/admin/src/components/settings/PasskeyItem.tsx:161
+#: packages/admin/src/components/settings/PasskeyItem.tsx:163
 #: packages/admin/src/components/TaxonomySidebar.tsx:482
 msgid "Remove {0}"
 msgstr "حذف {0}"
@@ -16706,11 +16714,11 @@ msgstr ""
 msgid "Remove member?"
 msgstr ""
 
-#: packages/admin/src/components/settings/PasskeyItem.tsx:161
+#: packages/admin/src/components/settings/PasskeyItem.tsx:163
 msgid "Remove passkey"
 msgstr "حذف شاه‌کلید"
 
-#: packages/admin/src/components/settings/PasskeyItem.tsx:176
+#: packages/admin/src/components/settings/PasskeyItem.tsx:178
 msgid "Remove passkey?"
 msgstr "حذف شاه‌کلید؟"
 
@@ -16826,6 +16834,10 @@ msgstr ""
 msgid "Removes the sidebar entry, command palette link, dashboard quick action, and dashboard Content card row; entries stay reachable by URL, API, and plugins"
 msgstr ""
 
+#: packages/admin/src/components/settings/SecuritySettings.tsx:236
+msgid "Removing a passkey needs a sign-in from the last 5 minutes."
+msgstr ""
+
 #: packages/admin/src/components/settings/transfer/labels.ts:57
 msgid "Removing starter content"
 msgstr ""
@@ -16837,17 +16849,17 @@ msgstr ""
 #: packages/admin/src/components/plugin-store/DeploymentPluginStorePage.tsx:231
 #: packages/admin/src/components/plugin-store/SitePluginStorePage.tsx:108
 #: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:441
-#: packages/admin/src/components/settings/PasskeyItem.tsx:183
+#: packages/admin/src/components/settings/PasskeyItem.tsx:185
 msgid "Removing..."
 msgstr "در حال حذف..."
 
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:192
-#: packages/admin/src/components/settings/PasskeyItem.tsx:149
+#: packages/admin/src/components/settings/PasskeyItem.tsx:151
 msgid "Rename"
 msgstr "تغییر نام"
 
 #. placeholder {0}: passkey.name
-#: packages/admin/src/components/settings/PasskeyItem.tsx:150
+#: packages/admin/src/components/settings/PasskeyItem.tsx:152
 msgid "Rename {0}"
 msgstr "تغییر نام {0}"
 
@@ -16860,7 +16872,7 @@ msgstr ""
 msgid "Rename organization"
 msgstr ""
 
-#: packages/admin/src/components/settings/PasskeyItem.tsx:150
+#: packages/admin/src/components/settings/PasskeyItem.tsx:152
 msgid "Rename passkey"
 msgstr "تغییر نام شاه‌کلید"
 
@@ -17768,7 +17780,7 @@ msgstr ""
 msgid "Save image URL"
 msgstr ""
 
-#: packages/admin/src/components/settings/PasskeyItem.tsx:112
+#: packages/admin/src/components/settings/PasskeyItem.tsx:114
 msgid "Save name"
 msgstr "ذخیره نام"
 
@@ -17895,7 +17907,7 @@ msgstr ""
 msgid "Scan again"
 msgstr ""
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:645
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:646
 msgid "Scan it with a nearby phone or tablet."
 msgstr ""
 
@@ -18365,15 +18377,15 @@ msgid "Security contacts"
 msgstr ""
 
 #: packages/admin/src/components/auth/PasskeyLogin.tsx:267
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:435
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:436
 msgid "Security error. Make sure you're on a secure connection."
 msgstr "خطای امنیتی. مطمئن شوید که روی یک اتصال امن هستید."
 
 #: packages/admin/src/components/AdminCommandPalette.tsx:272
 #: packages/admin/src/components/Header.tsx:173
 #: packages/admin/src/components/Settings.tsx:119
-#: packages/admin/src/components/settings/SecuritySettings.tsx:94
-#: packages/admin/src/components/settings/SecuritySettings.tsx:116
+#: packages/admin/src/components/settings/SecuritySettings.tsx:110
+#: packages/admin/src/components/settings/SecuritySettings.tsx:132
 #: packages/admin/src/router.tsx:3457
 msgid "Security Settings"
 msgstr "تنظیمات امنیتی"
@@ -18790,12 +18802,12 @@ msgstr ""
 msgid "Set up media usage tracking"
 msgstr ""
 
-#: packages/admin/src/components/auth/SecondFactorGate.tsx:77
+#: packages/admin/src/components/auth/SecondFactorGate.tsx:84
 msgid "Set up passkey"
 msgstr ""
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:534
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:602
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:535
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:603
 msgid "Set up Windows Hello"
 msgstr ""
 
@@ -18803,7 +18815,7 @@ msgstr ""
 msgid "Set up your organizations"
 msgstr ""
 
-#: packages/admin/src/components/auth/SecondFactorGate.tsx:38
+#: packages/admin/src/components/auth/SecondFactorGate.tsx:39
 msgid "Set up your passkey"
 msgstr ""
 
@@ -19078,7 +19090,7 @@ msgstr ""
 msgid "Sign in with your Bluesky/Atmosphere handle"
 msgstr ""
 
-#: packages/admin/src/components/auth/SecondFactorGate.tsx:47
+#: packages/admin/src/components/auth/SecondFactorGate.tsx:48
 #: packages/admin/src/components/settings/SessionList.tsx:151
 msgid "Sign out"
 msgstr ""
@@ -19087,12 +19099,20 @@ msgstr ""
 msgid "Sign out all other sessions"
 msgstr ""
 
+#: packages/admin/src/components/settings/SecuritySettings.tsx:255
+msgid "Sign out and sign in again, then add the passkey within 5 minutes."
+msgstr ""
+
 #: packages/admin/src/components/settings/ReauthenticateDialog.tsx:93
 msgid "Sign out and sign in again, then create the token within 5 minutes."
 msgstr ""
 
 #: packages/admin/src/components/multisite/AccessSection.tsx:51
 msgid "Sign out and sign in again, then make the change within 5 minutes."
+msgstr ""
+
+#: packages/admin/src/components/settings/SecuritySettings.tsx:238
+msgid "Sign out and sign in again, then remove the passkey within 5 minutes."
 msgstr ""
 
 #: packages/admin/src/components/multisite/PeoplePage.tsx:248
@@ -19125,6 +19145,10 @@ msgstr ""
 msgid "Signed in {0}"
 msgstr ""
 
+#: packages/admin/src/components/settings/SecuritySettings.tsx:247
+msgid "Signed in again"
+msgstr ""
+
 #. placeholder {0}: user.email
 #: packages/admin/src/components/DeviceAuthorizePage.tsx:300
 msgid "Signed in as {0}"
@@ -19150,6 +19174,14 @@ msgstr ""
 msgid "Signing in with a provider takes you back to the dashboard. Return to Settings, API tokens and create the token within 5 minutes."
 msgstr ""
 
+#: packages/admin/src/components/settings/SecuritySettings.tsx:254
+msgid "Signing in with a provider takes you back to the dashboard. Return to Settings, Security and add the passkey within 5 minutes."
+msgstr ""
+
+#: packages/admin/src/components/settings/SecuritySettings.tsx:237
+msgid "Signing in with a provider takes you back to the dashboard. Return to Settings, Security and remove the passkey within 5 minutes."
+msgstr ""
+
 #: packages/admin/src/components/multisite/AccessSection.tsx:50
 msgid "Signing in with a provider takes you back to the dashboard. Return to the organization's Access tab and make the change within 5 minutes."
 msgstr ""
@@ -19158,11 +19190,11 @@ msgstr ""
 msgid "Signing out..."
 msgstr ""
 
-#: packages/admin/src/lib/api/users.ts:431
+#: packages/admin/src/lib/api/users.ts:434
 msgid "Signup completion failed"
 msgstr ""
 
-#: packages/admin/src/lib/api/users.ts:377
+#: packages/admin/src/lib/api/users.ts:380
 msgid "Signup request failed"
 msgstr ""
 
@@ -19841,7 +19873,7 @@ msgstr ""
 msgid "Synced"
 msgstr "همگام‌شده"
 
-#: packages/admin/src/components/settings/PasskeyItem.tsx:78
+#: packages/admin/src/components/settings/PasskeyItem.tsx:79
 msgid "Synced passkey"
 msgstr "شاه‌کلید همگام‌شده"
 
@@ -20159,7 +20191,7 @@ msgstr ""
 msgid "The admin's security policy blocked some resources this block loads, such as external scripts, fonts or frames. Your site may still load them."
 msgstr ""
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:200
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:201
 msgid "the Android passkey prompt"
 msgstr ""
 
@@ -20179,11 +20211,11 @@ msgstr ""
 msgid "The backup was made by a newer version of EmDash. Update this site first."
 msgstr ""
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:654
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:655
 msgid "The browser controls the exact prompt and may offer another compatible method."
 msgstr ""
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:644
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:645
 msgid "The browser will usually show a QR code."
 msgstr ""
 
@@ -20224,7 +20256,7 @@ msgstr ""
 msgid "The content types and the slug are fixed. What each side is called and how many entries it holds are not."
 msgstr ""
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:639
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:640
 msgid "The credential manager on the phone or tablet you choose saves it. EmDash does not receive the passkey."
 msgstr ""
 
@@ -20383,7 +20415,7 @@ msgstr "لینک در ۱۵ دقیقه منقضی خواهد شد."
 msgid "The logo is saved, but this site's media has no public address yet. Give the site a hostname to show it."
 msgstr ""
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:186
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:187
 msgid "the macOS passkey prompt"
 msgstr ""
 
@@ -20496,7 +20528,7 @@ msgstr ""
 msgid "The page you're looking for doesn't exist."
 msgstr ""
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:684
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:685
 msgid "The passkey is saved on your physical security key and can be used on compatible devices."
 msgstr ""
 
@@ -20715,7 +20747,7 @@ msgstr ""
 msgid "The whole site"
 msgstr ""
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:179
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:180
 msgid "the Windows passkey prompt"
 msgstr ""
 
@@ -21124,7 +21156,7 @@ msgstr ""
 msgid "This package was made by a newer or different version of EmDash."
 msgstr ""
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:429
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:430
 msgid "This passkey is already registered on this device."
 msgstr "این شاه‌کلید از قبل روی این دستگاه ثبت شده است."
 
@@ -21255,11 +21287,11 @@ msgstr ""
 msgid "This site already has content, so it can’t receive an import."
 msgstr ""
 
-#: packages/admin/src/components/auth/SecondFactorGate.tsx:42
+#: packages/admin/src/components/auth/SecondFactorGate.tsx:43
 msgid "This site asks for a passkey after you sign in. Set one up on this device to continue."
 msgstr ""
 
-#: packages/admin/src/components/auth/SecondFactorGate.tsx:41
+#: packages/admin/src/components/auth/SecondFactorGate.tsx:42
 msgid "This site asks for a passkey after you sign in. Use your passkey to continue."
 msgstr ""
 
@@ -21494,7 +21526,7 @@ msgstr ""
 msgid "Token set"
 msgstr ""
 
-#: packages/admin/src/lib/api/users.ts:393
+#: packages/admin/src/lib/api/users.ts:396
 msgid "Token verification failed"
 msgstr ""
 
@@ -21895,7 +21927,7 @@ msgstr "باز کردن قفل نسبت تصویر"
 msgid "Unnamed application"
 msgstr ""
 
-#: packages/admin/src/components/settings/PasskeyItem.tsx:127
+#: packages/admin/src/components/settings/PasskeyItem.tsx:129
 #: packages/admin/src/components/users/UserDetail.tsx:264
 msgid "Unnamed passkey"
 msgstr "شاه‌کلید بدون نام"
@@ -22404,7 +22436,7 @@ msgstr ""
 msgid "Use 63 characters or fewer."
 msgstr ""
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:623
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:624
 msgid "Use a security key"
 msgstr ""
 
@@ -22412,7 +22444,7 @@ msgstr ""
 msgid "Use a URL ending in a recognized image extension, such as .jpg or .png."
 msgstr ""
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:613
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:614
 msgid "Use another device"
 msgstr ""
 
@@ -22606,7 +22638,7 @@ msgid "Verifying your link..."
 msgstr "در حال تأیید لینک شما..."
 
 #: packages/admin/src/components/auth/PasskeyLogin.tsx:208
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:372
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:373
 #: packages/admin/src/components/RegistryPluginDetail.tsx:646
 msgid "Verifying..."
 msgstr "در حال تأیید..."
@@ -22793,7 +22825,7 @@ msgid "Waiting for my review"
 msgstr ""
 
 #: packages/admin/src/components/auth/PasskeyLogin.tsx:177
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:340
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:341
 msgid "Waiting for passkey..."
 msgstr "در انتظار شاه‌کلید..."
 
@@ -22814,7 +22846,7 @@ msgstr ""
 msgid "Was due"
 msgstr ""
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:588
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:589
 msgid "We checked before opening the browser's passkey prompt so you can choose what happens next."
 msgstr ""
 
@@ -22840,7 +22872,7 @@ msgid "Web address"
 msgstr "آدرس وب"
 
 #: packages/admin/src/components/auth/PasskeyLogin.tsx:156
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:319
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:320
 msgid "WebAuthn is not supported in this browser"
 msgstr "WebAuthn در این مرورگر پشتیبانی نمی‌شود"
 
@@ -22905,7 +22937,7 @@ msgstr ""
 msgid "What happened"
 msgstr ""
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:642
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:643
 msgid "What happens next?"
 msgstr ""
 
@@ -22913,7 +22945,7 @@ msgstr ""
 msgid "What happens when you import:"
 msgstr "هنگام درون‌ریزی چه اتفاقی می‌افتد:"
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:234
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:235
 msgid "What is a passkey?"
 msgstr ""
 
@@ -22989,7 +23021,7 @@ msgstr ""
 msgid "Where"
 msgstr ""
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:246
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:247
 msgid "Where is it saved?"
 msgstr ""
 
@@ -23134,15 +23166,15 @@ msgstr ""
 msgid "Will create"
 msgstr "ساخته خواهد شد"
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:558
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:559
 msgid "Windows Hello still isn't available to this browser. You can try another device or a security key instead."
 msgstr ""
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:181
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:182
 msgid "Windows will show which credential manager will save it before creating it."
 msgstr ""
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:224
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:225
 msgid "With a passkey, you don’t need to remember complex passwords"
 msgstr ""
 
@@ -23285,7 +23317,7 @@ msgstr ""
 msgid "You can view and contribute to the site."
 msgstr "می‌توانید وبسایت را مشاهده کرده و مشارکت کنید."
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:511
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:512
 msgid "You can view, rename, or add more passkeys later in Security settings."
 msgstr ""
 
@@ -23351,11 +23383,11 @@ msgid "You no longer hold this entry"
 msgstr ""
 
 #. placeholder {0}: passkey.name
-#: packages/admin/src/components/settings/PasskeyItem.tsx:179
+#: packages/admin/src/components/settings/PasskeyItem.tsx:181
 msgid "You won't be able to use \"{0}\" to sign in anymore. This action cannot be undone."
 msgstr "دیگر نمی‌توانید از «{0}» برای ورود استفاده کنید. این عمل قابل بازگشت نیست."
 
-#: packages/admin/src/components/settings/PasskeyItem.tsx:180
+#: packages/admin/src/components/settings/PasskeyItem.tsx:182
 msgid "You won't be able to use this passkey to sign in anymore. This action cannot be undone."
 msgstr "دیگر نمی‌توانید از این شاه‌کلید برای ورود استفاده کنید. این عمل قابل بازگشت نیست."
 
@@ -23364,7 +23396,7 @@ msgstr "دیگر نمی‌توانید از این شاه‌کلید برای و
 msgid "You'll be joining as <0>{0}</0>"
 msgstr ""
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:801
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:803
 msgid "You'll be prompted to use your device's biometric authentication, security key, or PIN."
 msgstr "از شما خواسته می‌شود از احراز هویت بیومتریک، کلید امنیتی یا پین دستگاه خود استفاده کنید."
 
@@ -23458,7 +23490,7 @@ msgid "Your account no longer exists. Ask your administrator to invite you again
 msgstr ""
 
 #: packages/admin/src/components/auth/PasskeyLogin.tsx:303
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:481
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:482
 msgid "Your browser doesn't support passkeys. Please use a modern browser like Chrome, Safari, Firefox, or Edge."
 msgstr "مرورگر شما از شاه‌کلیدها پشتیبانی نمی‌کند. لطفاً از مرورگر مدرنی مانند Chrome، Safari، Firefox یا Edge استفاده کنید."
 
@@ -23474,26 +23506,26 @@ msgstr ""
 msgid "Your changes are no longer being saved. Join them to carry on."
 msgstr ""
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:202
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:203
 msgid "Your credential manager, such as Google Password Manager, saves it and may sync it to your other devices."
 msgstr ""
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:188
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:195
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:189
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:196
 msgid "Your credential manager, such as iCloud Keychain, saves it and may sync it to your other devices."
 msgstr ""
 
 #: packages/admin/src/components/auth/PasskeyLogin.tsx:264
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:432
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:433
 msgid "Your device doesn't support the required security features."
 msgstr "دستگاه شما از ویژگی‌های امنیتی مورد نیاز پشتیبانی نمی‌کند."
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:209
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:210
 msgid "Your device's credential manager saves it and will show you where before creating it."
 msgstr ""
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:193
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:207
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:194
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:208
 msgid "your device's passkey prompt"
 msgstr ""
 
@@ -23582,6 +23614,10 @@ msgstr ""
 
 #: packages/admin/src/components/DeviceAuthorizePage.tsx:463
 msgid "Your role does not permit any of the permissions this device requested."
+msgstr ""
+
+#: packages/admin/src/components/auth/SecondFactorGate.tsx:79
+msgid "Your sign-in is more than 5 minutes old. Sign out and sign in again to set up your passkey."
 msgstr ""
 
 #: packages/admin/src/components/LoginPage.tsx:206

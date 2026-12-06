@@ -1,5 +1,6 @@
 import { z } from "zod";
 
+import { isPrintableTokenName } from "../../auth/printable-name.js";
 import { roleLevel } from "./common.js";
 
 // ---------------------------------------------------------------------------
@@ -106,22 +107,31 @@ export const passkeyVerifyBody = z
 	})
 	.meta({ id: "PasskeyVerifyBody" });
 
+/** The longest name a passkey can have. */
+export const PASSKEY_NAME_MAX_LENGTH = 100;
+
+/** A passkey's name goes into lists and the audit log, so it is short and has no control characters. */
+const passkeyName = z
+	.string()
+	.max(PASSKEY_NAME_MAX_LENGTH)
+	.refine(isPrintableTokenName, "Passkey names can't contain control characters");
+
 export const passkeyRegisterOptionsBody = z
 	.object({
-		name: z.string().optional(),
+		name: passkeyName.optional(),
 	})
 	.meta({ id: "PasskeyRegisterOptionsBody" });
 
 export const passkeyRegisterVerifyBody = z
 	.object({
 		credential: registrationCredential,
-		name: z.string().optional(),
+		name: passkeyName.optional(),
 	})
 	.meta({ id: "PasskeyRegisterVerifyBody" });
 
 export const passkeyRenameBody = z
 	.object({
-		name: z.string().min(1),
+		name: passkeyName.min(1),
 	})
 	.meta({ id: "PasskeyRenameBody" });
 

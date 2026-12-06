@@ -189,7 +189,7 @@ msgstr "（任意）"
 msgid "(pre-release)"
 msgstr "（プレリリース）"
 
-#: packages/admin/src/components/settings/PasskeyItem.tsx:131
+#: packages/admin/src/components/settings/PasskeyItem.tsx:133
 msgid "(synced)"
 msgstr "（同期済み）"
 
@@ -2309,12 +2309,12 @@ msgstr ""
 msgid "Add a member"
 msgstr ""
 
-#: packages/admin/src/components/settings/SecuritySettings.tsx:166
+#: packages/admin/src/components/settings/SecuritySettings.tsx:182
 msgid "Add a new passkey"
 msgstr "新しいパスキーを追加"
 
 #. placeholder {0}: window.location.host
-#: packages/admin/src/components/settings/SecuritySettings.tsx:172
+#: packages/admin/src/components/settings/SecuritySettings.tsx:188
 msgid "Add a passkey for {0}"
 msgstr "{0}用のパスキーを追加"
 
@@ -2543,7 +2543,7 @@ msgstr ""
 msgid "Add one or more link buttons"
 msgstr "リンクボタンを1つ以上追加"
 
-#: packages/admin/src/components/settings/SecuritySettings.tsx:199
+#: packages/admin/src/components/settings/SecuritySettings.tsx:219
 msgid "Add Passkey"
 msgstr "パスキーを追加"
 
@@ -2717,6 +2717,10 @@ msgstr "追加："
 #. placeholder {1}: progress.total
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:1195
 msgid "Adding {0} of {1}..."
+msgstr ""
+
+#: packages/admin/src/components/settings/SecuritySettings.tsx:253
+msgid "Adding a passkey needs a sign-in from the last 5 minutes."
 msgstr ""
 
 #: packages/admin/src/components/MediaStorageImportDialog.tsx:267
@@ -3070,7 +3074,7 @@ msgstr "このパッケージの以前のインポートは、サイトへの書
 msgid "An earlier import of this package wrote to this site before it was abandoned. Reset this site or set up a new one before importing again."
 msgstr "このパッケージの以前のインポートは、中止される前にサイトへデータを書き込みました。このサイトをリセットするか新しいサイトを用意してから、再度インポートしてください。"
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:236
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:237
 msgid "An encrypted digital key you unlock using your fingerprint, face, PIN, or device password."
 msgstr "指紋、顔、PIN、またはデバイスのパスワードでロックを解除する、暗号化されたデジタルキーです。"
 
@@ -3111,9 +3115,9 @@ msgstr ""
 #: packages/admin/src/components/settings/ReviewSettings.tsx:77
 #: packages/admin/src/components/settings/ReviewSettings.tsx:106
 #: packages/admin/src/components/settings/ReviewSettings.tsx:107
-#: packages/admin/src/components/settings/SecuritySettings.tsx:57
-#: packages/admin/src/components/settings/SecuritySettings.tsx:73
-#: packages/admin/src/components/settings/SecuritySettings.tsx:130
+#: packages/admin/src/components/settings/SecuritySettings.tsx:63
+#: packages/admin/src/components/settings/SecuritySettings.tsx:83
+#: packages/admin/src/components/settings/SecuritySettings.tsx:146
 #: packages/admin/src/components/settings/SeoSettings.tsx:88
 #: packages/admin/src/components/settings/SeoSettings.tsx:150
 #: packages/admin/src/components/settings/SeoSettings.tsx:151
@@ -3348,7 +3352,7 @@ msgstr "このエクスポートを承認しますか？"
 msgid "Approve this import?"
 msgstr "このインポートを承認しますか？"
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:646
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:647
 msgid "Approve with that device's face, fingerprint, PIN, or passcode."
 msgstr "そのデバイスの顔認証、指紋認証、PIN、またはパスコードで承認してください。"
 
@@ -3521,7 +3525,7 @@ msgstr ""
 
 #. placeholder {0}: error.message
 #: packages/admin/src/components/auth/PasskeyLogin.tsx:274
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:438
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:439
 msgid "Authentication error: {0}"
 msgstr "認証エラー：{0}"
 
@@ -3534,7 +3538,7 @@ msgid "Authentication failed"
 msgstr "認証に失敗しました"
 
 #. placeholder {0}: manifest?.authMode
-#: packages/admin/src/components/settings/SecuritySettings.tsx:117
+#: packages/admin/src/components/settings/SecuritySettings.tsx:133
 msgid "Authentication is managed by an external provider ({0}). Passkey settings are not available when using external authentication."
 msgstr "認証は外部認証サービス（{0}）で管理されています。そのため、パスキーは設定できません。"
 
@@ -3665,10 +3669,10 @@ msgstr "アバター"
 msgid "visualEditing.back"
 msgstr "戻る"
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:628
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:665
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:702
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:748
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:629
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:666
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:703
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:749
 #: packages/admin/src/components/BulkTagDialog.tsx:501
 #: packages/admin/src/components/FieldEditor.tsx:1840
 #: packages/admin/src/components/MediaDetailPanel.tsx:1849
@@ -4106,7 +4110,7 @@ msgstr "EmDashに接続できません"
 #: packages/admin/src/components/settings/ApiTokenSettings.tsx:326
 #: packages/admin/src/components/settings/ChangeDomainDialog.tsx:216
 #: packages/admin/src/components/settings/ItDashboardTokens.tsx:102
-#: packages/admin/src/components/settings/SecuritySettings.tsx:178
+#: packages/admin/src/components/settings/SecuritySettings.tsx:194
 #: packages/admin/src/components/tasks/TaskDialog.tsx:135
 #: packages/admin/src/components/TaxonomyManager.tsx:524
 #: packages/admin/src/components/TaxonomyManager.tsx:825
@@ -4142,7 +4146,7 @@ msgstr ""
 msgid "Cancel remaining"
 msgstr "残りのアップロードをキャンセル"
 
-#: packages/admin/src/components/settings/PasskeyItem.tsx:121
+#: packages/admin/src/components/settings/PasskeyItem.tsx:123
 msgid "Cancel rename"
 msgstr "名前変更をキャンセル"
 
@@ -4514,7 +4518,7 @@ msgstr ""
 msgid "Checking the package"
 msgstr "パッケージを確認中"
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:493
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:494
 msgid "Checking this device for passkey support..."
 msgstr "このデバイスがパスキーに対応しているか確認中..."
 
@@ -4549,7 +4553,7 @@ msgstr "コンテンツタイプを選択してください。"
 msgid "Choose a content type."
 msgstr "コンテンツタイプを選択してください。"
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:577
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:578
 msgid "Choose a credential manager on this device, another device, or a security key."
 msgstr "このデバイスの認証情報マネージャー、別のデバイス、またはセキュリティキーを選択してください。"
 
@@ -4639,7 +4643,7 @@ msgstr "ライブラリから動画を選ぶか、新しくアップロードし
 msgid "Choose an image from the library or upload a new one."
 msgstr "ライブラリから画像を選ぶか、新しくアップロードしてください。"
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:567
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:568
 msgid "Choose another option"
 msgstr "別の方法を選択"
 
@@ -4701,7 +4705,7 @@ msgstr ""
 msgid "Choose the same package file again to finish uploading it."
 msgstr "同じパッケージファイルを再度選択して、アップロードを完了してください。"
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:187
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:188
 msgid "Choose Touch ID or another available credential manager, then confirm with your fingerprint or Mac password."
 msgstr "Touch IDまたは利用可能な別の認証情報マネージャーを選択し、指紋またはMacのパスワードで確認してください。"
 
@@ -4745,7 +4749,7 @@ msgstr "コンテンツ一覧に表示する日付を選択します。"
 msgid "Choose which file types people can upload to this site, and how large each type can be."
 msgstr ""
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:180
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:181
 msgid "Choose Windows Hello or another available credential manager, then confirm with your PIN, fingerprint, or face."
 msgstr "Windows Helloまたは利用可能な別の認証情報マネージャーを選択し、PIN、指紋、または顔で確認してください。"
 
@@ -4838,11 +4842,6 @@ msgstr "次のリンクをクリックして、{siteName}にログインして�
 msgid "Click to copy"
 msgstr "クリックしてコピー"
 
-#. js-lingui-explicit-id
-#: packages/admin/src/locales/server.ts:134
-msgid "visualEditing.close"
-msgstr "閉じる"
-
 #: packages/admin/src/components/BulkTagDialog.tsx:275
 #: packages/admin/src/components/calendar/CalendarEntryPanel.tsx:328
 #: packages/admin/src/components/comments/CommentDetail.tsx:60
@@ -4869,6 +4868,11 @@ msgstr "閉じる"
 #: packages/admin/src/components/ToolbarFilters.tsx:70
 #: packages/admin/src/locales/KumoTranslationsProvider.tsx:13
 msgid "Close"
+msgstr "閉じる"
+
+#. js-lingui-explicit-id
+#: packages/admin/src/locales/server.ts:134
+msgid "visualEditing.close"
 msgstr "閉じる"
 
 #: packages/admin/src/components/BylineCreditsEditor.tsx:326
@@ -5227,7 +5231,7 @@ msgstr "メール送信サービスの設定、送信処理の状態確認、テ
 msgid "Confirm"
 msgstr "確認"
 
-#: packages/admin/src/components/auth/SecondFactorGate.tsx:38
+#: packages/admin/src/components/auth/SecondFactorGate.tsx:39
 #: packages/admin/src/components/settings/ReauthenticateDialog.tsx:56
 msgid "Confirm it's you"
 msgstr ""
@@ -5236,15 +5240,15 @@ msgstr ""
 msgid "Confirm magic link"
 msgstr "マジックリンクを確認"
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:208
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:209
 msgid "Confirm using the secure prompt from your device or credential manager."
 msgstr "デバイスまたは認証情報マネージャーが表示する安全な確認画面で承認してください。"
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:194
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:195
 msgid "Confirm with Face ID, Touch ID, or your device passcode."
 msgstr "Face ID、Touch ID、またはデバイスのパスコードで確認してください。"
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:201
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:202
 msgid "Confirm with your fingerprint, face, or PIN."
 msgstr "指紋、顔、またはPINで確認してください。"
 
@@ -5426,7 +5430,7 @@ msgstr "既に存在するためスキップされました"
 msgid "Content Write"
 msgstr "コンテンツの書き込み"
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:274
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:275
 #: packages/admin/src/components/MagicLinkConfirmPage.tsx:82
 #: packages/admin/src/components/SignupPage.tsx:112
 msgid "Continue"
@@ -5468,16 +5472,16 @@ msgstr "{0}でログインします。"
 msgid "Continue with {name}"
 msgstr ""
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:673
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:674
 msgid "Continue with another device"
 msgstr "別のデバイスで続行"
 
-#: packages/admin/src/components/auth/SecondFactorGate.tsx:68
+#: packages/admin/src/components/auth/SecondFactorGate.tsx:69
 #: packages/admin/src/components/settings/ReauthenticateDialog.tsx:74
 msgid "Continue with passkey"
 msgstr ""
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:710
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:711
 msgid "Continue with security key"
 msgstr "セキュリティキーで続行"
 
@@ -5950,7 +5954,7 @@ msgstr "関連付けを作成すると、このコンテンツタイプから別
 msgid "Create organization"
 msgstr ""
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:741
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:742
 msgid "Create passkey"
 msgstr "パスキーを作成"
 
@@ -6873,7 +6877,7 @@ msgstr "デバイスコード"
 msgid "Device-bound"
 msgstr "デバイスに紐付け"
 
-#: packages/admin/src/components/settings/PasskeyItem.tsx:78
+#: packages/admin/src/components/settings/PasskeyItem.tsx:79
 msgid "Device-bound passkey"
 msgstr "デバイスに紐付けられたパスキー"
 
@@ -7391,7 +7395,7 @@ msgstr "例：import、blog"
 msgid "e.g., CI/CD Pipeline"
 msgstr "例：CI/CDパイプライン"
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:765
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:767
 msgid "e.g., MacBook Pro, iPhone"
 msgstr "例：MacBook Pro、iPhone"
 
@@ -7921,7 +7925,7 @@ msgstr "EmDash Exporterプラグインを検出しました！直接インポー
 msgid "EmDash is scanning existing content."
 msgstr "EmDashが既存コンテンツを確認しています。"
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:744
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:745
 msgid "EmDash never receives your PIN, password, or biometric information."
 msgstr "PIN、パスワード、生体認証情報がEmDashに送信されることはありません。"
 
@@ -8513,7 +8517,7 @@ msgstr "ドメインを追加できませんでした"
 msgid "Failed to add member"
 msgstr ""
 
-#: packages/admin/src/components/settings/SecuritySettings.tsx:187
+#: packages/admin/src/components/settings/SecuritySettings.tsx:207
 msgid "Failed to add passkey"
 msgstr "パスキーを追加できませんでした"
 
@@ -8644,7 +8648,7 @@ msgstr "ログインリンクの作成に失敗しました"
 msgid "Failed to create admin"
 msgstr "管理者の作成に失敗しました"
 
-#: packages/admin/src/lib/api/users.ts:313
+#: packages/admin/src/lib/api/users.ts:316
 msgid "Failed to create allowed domain"
 msgstr "許可ドメインの作成に失敗しました"
 
@@ -8772,7 +8776,7 @@ msgstr "ウィジェットエリアの作成に失敗しました"
 msgid "Failed to delete"
 msgstr "削除に失敗しました"
 
-#: packages/admin/src/lib/api/users.ts:351
+#: packages/admin/src/lib/api/users.ts:354
 msgid "Failed to delete allowed domain"
 msgstr "許可ドメインの削除に失敗しました"
 
@@ -8824,7 +8828,7 @@ msgstr "メニューの削除に失敗しました"
 msgid "Failed to delete menu item"
 msgstr "メニュー項目の削除に失敗しました"
 
-#: packages/admin/src/lib/api/users.ts:262
+#: packages/admin/src/lib/api/users.ts:265
 msgid "Failed to delete passkey"
 msgstr "パスキーの削除に失敗しました"
 
@@ -8960,7 +8964,7 @@ msgstr "インポートの実行に失敗しました"
 msgid "Failed to fetch 404 summary"
 msgstr "404エラーの概要の取得に失敗しました"
 
-#: packages/admin/src/lib/api/users.ts:297
+#: packages/admin/src/lib/api/users.ts:300
 msgid "Failed to fetch allowed domains"
 msgstr "許可ドメインの取得に失敗しました"
 
@@ -9087,7 +9091,7 @@ msgstr "メニュー一覧の取得に失敗しました"
 msgid "Failed to fetch orphaned tables"
 msgstr "未登録テーブルの取得に失敗しました"
 
-#: packages/admin/src/lib/api/users.ts:234
+#: packages/admin/src/lib/api/users.ts:237
 msgid "Failed to fetch passkeys"
 msgstr "パスキーの取得に失敗しました"
 
@@ -9231,7 +9235,7 @@ msgstr "プレビューURLの生成に失敗しました"
 msgid "Failed to get authentication options"
 msgstr "認証オプションの取得に失敗しました"
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:336
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:337
 msgid "Failed to get registration options"
 msgstr "登録オプションの取得に失敗しました"
 
@@ -9407,7 +9411,7 @@ msgstr ""
 msgid "Failed to load other sites' media libraries"
 msgstr ""
 
-#: packages/admin/src/components/settings/SecuritySettings.tsx:129
+#: packages/admin/src/components/settings/SecuritySettings.tsx:145
 msgid "Failed to load passkeys"
 msgstr "パスキーを読み込めませんでした"
 
@@ -9635,8 +9639,8 @@ msgstr ""
 msgid "Failed to remove member"
 msgstr ""
 
-#: packages/admin/src/components/settings/PasskeyItem.tsx:73
-#: packages/admin/src/components/settings/SecuritySettings.tsx:72
+#: packages/admin/src/components/settings/PasskeyItem.tsx:74
+#: packages/admin/src/components/settings/SecuritySettings.tsx:82
 msgid "Failed to remove passkey"
 msgstr "パスキーを削除できませんでした"
 
@@ -9672,8 +9676,8 @@ msgstr "メディアフォルダーの名前を変更できませんでした"
 msgid "Failed to rename organization"
 msgstr ""
 
-#: packages/admin/src/components/settings/SecuritySettings.tsx:56
-#: packages/admin/src/lib/api/users.ts:250
+#: packages/admin/src/components/settings/SecuritySettings.tsx:62
+#: packages/admin/src/lib/api/users.ts:253
 msgid "Failed to rename passkey"
 msgstr "パスキーの名前を変更できませんでした"
 
@@ -9949,7 +9953,7 @@ msgstr "更新に失敗しました"
 msgid "Failed to update {0}"
 msgstr "{0}の更新に失敗しました"
 
-#: packages/admin/src/lib/api/users.ts:335
+#: packages/admin/src/lib/api/users.ts:338
 msgid "Failed to update allowed domain"
 msgstr "許可ドメインの更新に失敗しました"
 
@@ -10091,7 +10095,7 @@ msgstr "認証の検証に失敗しました"
 msgid "Failed to verify plugin"
 msgstr "プラグインの検証に失敗しました"
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:412
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:413
 msgid "Failed to verify registration"
 msgstr "登録の検証に失敗しました"
 
@@ -10582,7 +10586,7 @@ msgstr "このメニューに新しいラベルを付けます。"
 msgid "Give this navigation a label and a site identifier."
 msgstr "このナビゲーションのラベルと、サイトで使う識別子を設定してください。"
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:769
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:771
 msgid "Give this passkey a name to help you identify it later."
 msgstr "後で識別しやすいように、このパスキーに名前を付けてください。"
 
@@ -11066,7 +11070,7 @@ msgstr "https://yoursite.com"
 msgid "I’ve completed these steps and understand tracking can’t be turned off."
 msgstr "上記の手順を完了し、使用状況の記録を一度有効にすると無効に戻せないことを理解しました。"
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:554
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:555
 msgid "I've set it up — check again"
 msgstr "設定したので再確認"
 
@@ -11408,7 +11412,7 @@ msgstr ""
 msgid "In trash"
 msgstr "ゴミ箱内"
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:536
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:537
 msgid "In Windows Settings, open Accounts, then Sign-in options, and set up a PIN. Fingerprint and face recognition are optional."
 msgstr "Windowsの設定で「アカウント」→「サインイン オプション」を開き、PINを設定してください。指紋認証と顔認証の設定は任意です。"
 
@@ -11527,7 +11531,7 @@ msgstr "HTMLを挿入"
 msgid "Insert image"
 msgstr "画像を挿入"
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:691
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:692
 msgid "Insert or tap your security key when the browser asks."
 msgstr "ブラウザーの指示に従って、セキュリティキーを挿入するかタッチしてください。"
 
@@ -11760,7 +11764,7 @@ msgstr ""
 msgid "It has formatting this editor can’t keep."
 msgstr "このエディターでは保持できない書式が含まれています。"
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:507
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:508
 msgid "It is stored by the authenticator or credential manager you selected in the secure system prompt."
 msgstr "システムの安全な確認画面で選択した認証器または認証情報マネージャーに保存されます。"
 
@@ -12087,7 +12091,7 @@ msgstr "最終更新日（標準）"
 
 #: packages/admin/src/components/settings/ApiTokenSettings.tsx:476
 #: packages/admin/src/components/settings/ItDashboardTokens.tsx:254
-#: packages/admin/src/components/settings/PasskeyItem.tsx:134
+#: packages/admin/src/components/settings/PasskeyItem.tsx:136
 msgid "Last used"
 msgstr "最終使用日時"
 
@@ -12534,7 +12538,7 @@ msgstr "使用状況を読み込み中"
 msgid "Loading widgets..."
 msgstr "ウィジェットを読み込み中…"
 
-#: packages/admin/src/components/auth/SecondFactorGate.tsx:60
+#: packages/admin/src/components/auth/SecondFactorGate.tsx:61
 #: packages/admin/src/components/ContentList.tsx:861
 #: packages/admin/src/components/ContentList.tsx:954
 #: packages/admin/src/components/ContentList.tsx:993
@@ -12568,7 +12572,7 @@ msgstr "ウィジェットを読み込み中…"
 #: packages/admin/src/components/settings/BackupSettings.tsx:156
 #: packages/admin/src/components/settings/EmailSettings.tsx:192
 #: packages/admin/src/components/settings/LandingPageSetting.tsx:72
-#: packages/admin/src/components/settings/SecuritySettings.tsx:105
+#: packages/admin/src/components/settings/SecuritySettings.tsx:121
 #: packages/admin/src/components/settings/SessionList.tsx:102
 #: packages/admin/src/components/settings/TransferSettings.tsx:58
 #: packages/admin/src/components/tasks/ForMePage.tsx:494
@@ -12776,7 +12780,7 @@ msgid "Manage URL redirects and view 404 errors."
 msgstr "URLリダイレクトの管理と404エラーの確認"
 
 #: packages/admin/src/components/Settings.tsx:124
-#: packages/admin/src/components/settings/SecuritySettings.tsx:95
+#: packages/admin/src/components/settings/SecuritySettings.tsx:111
 msgid "Manage your passkeys and authentication"
 msgstr "パスキーと認証の管理"
 
@@ -13786,12 +13790,12 @@ msgid "Next screenshot"
 msgstr "次のスクリーンショット"
 
 #. placeholder {0}: platformCopy.name
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:726
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:727
 msgid "Next, {0} will open"
 msgstr "次に{0}が開きます"
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:652
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:689
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:653
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:690
 msgid "Next, the browser's passkey window will open"
 msgstr "次にブラウザーのパスキー画面が開きます"
 
@@ -13874,7 +13878,7 @@ msgstr ""
 msgid "No brand assets yet."
 msgstr ""
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:585
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:586
 msgid "No built-in passkey authenticator found"
 msgstr "内蔵のパスキー認証器が見つかりません"
 
@@ -14288,7 +14292,7 @@ msgstr "親なし（最上位）"
 msgid "No passkeys registered"
 msgstr "パスキーは登録されていません"
 
-#: packages/admin/src/components/settings/SecuritySettings.tsx:160
+#: packages/admin/src/components/settings/SecuritySettings.tsx:176
 msgid "No passkeys registered yet."
 msgstr "パスキーはまだ登録されていません。"
 
@@ -14501,7 +14505,7 @@ msgstr ""
 msgid "No widget areas yet. Create one to get started."
 msgstr "ウィジェットエリアを作成しましょう。"
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:584
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:585
 msgid "No Windows Hello authenticator found"
 msgstr "Windows Hello認証器が見つかりません"
 
@@ -14955,7 +14959,7 @@ msgstr "ダッシュボードを開く"
 msgid "Open the sign-in page at the new address:"
 msgstr "新しいアドレスのログイン画面を開いてください："
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:545
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:546
 msgid "Open Windows settings"
 msgstr "Windowsの設定を開く"
 
@@ -15275,36 +15279,36 @@ msgstr "合格"
 msgid "Passkey"
 msgstr ""
 
-#: packages/admin/src/components/settings/SecuritySettings.tsx:91
+#: packages/admin/src/components/settings/SecuritySettings.tsx:107
 msgid "Passkey added successfully"
 msgstr "パスキーを追加しました"
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:505
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:506
 msgid "Passkey created"
 msgstr "パスキーを作成しました"
 
-#: packages/admin/src/components/settings/PasskeyItem.tsx:103
-#: packages/admin/src/components/settings/PasskeyItem.tsx:104
+#: packages/admin/src/components/settings/PasskeyItem.tsx:105
+#: packages/admin/src/components/settings/PasskeyItem.tsx:106
 msgid "Passkey name"
 msgstr "パスキー名"
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:761
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:762
 msgid "Passkey Name (optional)"
 msgstr "パスキー名（任意）"
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:784
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:786
 msgid "Passkey registered successfully!"
 msgstr "パスキーを登録しました。"
 
-#: packages/admin/src/components/settings/SecuritySettings.tsx:68
+#: packages/admin/src/components/settings/SecuritySettings.tsx:74
 msgid "Passkey removed"
 msgstr "パスキーを削除しました"
 
-#: packages/admin/src/components/settings/SecuritySettings.tsx:52
+#: packages/admin/src/components/settings/SecuritySettings.tsx:58
 msgid "Passkey renamed"
 msgstr "パスキーの名前を変更しました"
 
-#: packages/admin/src/components/settings/SecuritySettings.tsx:141
+#: packages/admin/src/components/settings/SecuritySettings.tsx:157
 #: packages/admin/src/components/users/UserList.tsx:116
 msgid "Passkeys"
 msgstr "パスキー"
@@ -15314,7 +15318,7 @@ msgstr "パスキー"
 msgid "Passkeys ({0})"
 msgstr "パスキー（{0}）"
 
-#: packages/admin/src/components/settings/SecuritySettings.tsx:142
+#: packages/admin/src/components/settings/SecuritySettings.tsx:158
 msgid "Passkeys are a secure, passwordless way to sign in to your account. You can register multiple passkeys for different devices."
 msgstr "パスキーは安全なパスワードレスのログイン方法です。複数のパスキーを異なるデバイス用に登録することができます。"
 
@@ -15323,7 +15327,7 @@ msgid "Passkeys from the old address don't work there. Sign in with an email lin
 msgstr "以前のアドレスで登録したパスキーは使えません。メールのリンクでログインしてから、セキュリティ設定でパスキーを追加してください。"
 
 #: packages/admin/src/components/auth/PasskeyLogin.tsx:297
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:475
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:476
 msgid "Passkeys Not Available Here"
 msgstr "この環境ではパスキーを利用できません"
 
@@ -15331,7 +15335,7 @@ msgstr "この環境ではパスキーを利用できません"
 msgid "Passkeys only work at the address where they were created."
 msgstr "パスキーは作成したアドレスでのみ使用できます。"
 
-#: packages/admin/src/components/settings/SecuritySettings.tsx:173
+#: packages/admin/src/components/settings/SecuritySettings.tsx:189
 msgid "Passkeys only work at the address where they were created. Add one here so you can sign in at this address next time."
 msgstr "パスキーは作成したアドレスでのみ使用できます。次回このアドレスでログインできるよう、ここでパスキーを追加してください。"
 
@@ -15807,7 +15811,7 @@ msgstr "プレリリース"
 msgid "Preparing categories and tags..."
 msgstr "カテゴリとタグを準備しています..."
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:326
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:327
 msgid "Preparing registration..."
 msgstr "登録の準備中…"
 
@@ -16420,20 +16424,24 @@ msgstr "ページを再読み込みするか、もう一度お試しください
 msgid "Register"
 msgstr "登録"
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:273
-#: packages/admin/src/components/settings/SecuritySettings.tsx:194
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:274
+#: packages/admin/src/components/settings/SecuritySettings.tsx:214
 msgid "Register Passkey"
 msgstr "パスキーを登録"
+
+#: packages/admin/src/components/settings/SecuritySettings.tsx:248
+msgid "Register your new passkey within 5 minutes."
+msgstr ""
 
 #: packages/admin/src/components/comments/CommentDetail.tsx:86
 msgid "Registered user"
 msgstr "登録済みユーザー"
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:419
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:420
 msgid "Registration failed"
 msgstr "登録に失敗しました"
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:426
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:427
 msgid "Registration was cancelled or timed out. Please try again."
 msgstr "登録がキャンセルされたかタイムアウトしました。もう一度お試しください。"
 
@@ -16568,8 +16576,8 @@ msgstr "削除"
 #: packages/admin/src/components/settings/GeneralSettings.tsx:482
 #: packages/admin/src/components/settings/GeneralSettings.tsx:542
 #: packages/admin/src/components/settings/LandingPageSetting.tsx:97
-#: packages/admin/src/components/settings/PasskeyItem.tsx:160
-#: packages/admin/src/components/settings/PasskeyItem.tsx:182
+#: packages/admin/src/components/settings/PasskeyItem.tsx:162
+#: packages/admin/src/components/settings/PasskeyItem.tsx:184
 #: packages/admin/src/components/settings/SeoSettings.tsx:224
 msgid "Remove"
 msgstr "削除"
@@ -16582,7 +16590,7 @@ msgstr "削除"
 #: packages/admin/src/components/MediaUploadDialog.tsx:224
 #: packages/admin/src/components/multisite/BrandAdminsDialog.tsx:84
 #: packages/admin/src/components/plugin-store/DeploymentPluginStorePage.tsx:191
-#: packages/admin/src/components/settings/PasskeyItem.tsx:161
+#: packages/admin/src/components/settings/PasskeyItem.tsx:163
 #: packages/admin/src/components/TaxonomySidebar.tsx:482
 msgid "Remove {0}"
 msgstr "{0}を削除"
@@ -16710,11 +16718,11 @@ msgstr "リンクを解除"
 msgid "Remove member?"
 msgstr ""
 
-#: packages/admin/src/components/settings/PasskeyItem.tsx:161
+#: packages/admin/src/components/settings/PasskeyItem.tsx:163
 msgid "Remove passkey"
 msgstr "パスキーを削除"
 
-#: packages/admin/src/components/settings/PasskeyItem.tsx:176
+#: packages/admin/src/components/settings/PasskeyItem.tsx:178
 msgid "Remove passkey?"
 msgstr "パスキーを削除しますか？"
 
@@ -16830,6 +16838,10 @@ msgstr "削除："
 msgid "Removes the sidebar entry, command palette link, dashboard quick action, and dashboard Content card row; entries stay reachable by URL, API, and plugins"
 msgstr "サイドバー、コマンドパレット、ダッシュボードのクイック操作、ダッシュボードの「コンテンツ」カードに表示されなくなります。コンテンツには引き続きURL、API、プラグインからアクセスできます"
 
+#: packages/admin/src/components/settings/SecuritySettings.tsx:236
+msgid "Removing a passkey needs a sign-in from the last 5 minutes."
+msgstr ""
+
 #: packages/admin/src/components/settings/transfer/labels.ts:57
 msgid "Removing starter content"
 msgstr "初期コンテンツを削除中"
@@ -16841,17 +16853,17 @@ msgstr "初期コンテンツを削除中"
 #: packages/admin/src/components/plugin-store/DeploymentPluginStorePage.tsx:231
 #: packages/admin/src/components/plugin-store/SitePluginStorePage.tsx:108
 #: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:441
-#: packages/admin/src/components/settings/PasskeyItem.tsx:183
+#: packages/admin/src/components/settings/PasskeyItem.tsx:185
 msgid "Removing..."
 msgstr "削除中…"
 
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:192
-#: packages/admin/src/components/settings/PasskeyItem.tsx:149
+#: packages/admin/src/components/settings/PasskeyItem.tsx:151
 msgid "Rename"
 msgstr "名前を変更"
 
 #. placeholder {0}: passkey.name
-#: packages/admin/src/components/settings/PasskeyItem.tsx:150
+#: packages/admin/src/components/settings/PasskeyItem.tsx:152
 msgid "Rename {0}"
 msgstr "{0}の名前を変更"
 
@@ -16864,7 +16876,7 @@ msgstr "メニューの名前を変更"
 msgid "Rename organization"
 msgstr ""
 
-#: packages/admin/src/components/settings/PasskeyItem.tsx:150
+#: packages/admin/src/components/settings/PasskeyItem.tsx:152
 msgid "Rename passkey"
 msgstr "パスキーの名前を変更"
 
@@ -17772,7 +17784,7 @@ msgstr "保存できませんでした"
 msgid "Save image URL"
 msgstr "画像URLを保存"
 
-#: packages/admin/src/components/settings/PasskeyItem.tsx:112
+#: packages/admin/src/components/settings/PasskeyItem.tsx:114
 msgid "Save name"
 msgstr "名前を保存"
 
@@ -17899,7 +17911,7 @@ msgstr "SBOM · {0}"
 msgid "Scan again"
 msgstr ""
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:645
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:646
 msgid "Scan it with a nearby phone or tablet."
 msgstr "近くにあるスマートフォンまたはタブレットで読み取ってください。"
 
@@ -18369,15 +18381,15 @@ msgid "Security contacts"
 msgstr "セキュリティ連絡先"
 
 #: packages/admin/src/components/auth/PasskeyLogin.tsx:267
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:435
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:436
 msgid "Security error. Make sure you're on a secure connection."
 msgstr "セキュリティ上の問題が発生しました。セキュアな接続でアクセスしていることを確認してください。"
 
 #: packages/admin/src/components/AdminCommandPalette.tsx:272
 #: packages/admin/src/components/Header.tsx:173
 #: packages/admin/src/components/Settings.tsx:119
-#: packages/admin/src/components/settings/SecuritySettings.tsx:94
-#: packages/admin/src/components/settings/SecuritySettings.tsx:116
+#: packages/admin/src/components/settings/SecuritySettings.tsx:110
+#: packages/admin/src/components/settings/SecuritySettings.tsx:132
 #: packages/admin/src/router.tsx:3457
 msgid "Security Settings"
 msgstr "セキュリティ設定"
@@ -18794,12 +18806,12 @@ msgstr "ユーザーにメールを送るには、メール設定でメールプ
 msgid "Set up media usage tracking"
 msgstr "メディアの使用状況を設定"
 
-#: packages/admin/src/components/auth/SecondFactorGate.tsx:77
+#: packages/admin/src/components/auth/SecondFactorGate.tsx:84
 msgid "Set up passkey"
 msgstr ""
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:534
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:602
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:535
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:603
 msgid "Set up Windows Hello"
 msgstr "Windows Helloを設定"
 
@@ -18807,7 +18819,7 @@ msgstr "Windows Helloを設定"
 msgid "Set up your organizations"
 msgstr ""
 
-#: packages/admin/src/components/auth/SecondFactorGate.tsx:38
+#: packages/admin/src/components/auth/SecondFactorGate.tsx:39
 msgid "Set up your passkey"
 msgstr ""
 
@@ -19082,7 +19094,7 @@ msgstr ""
 msgid "Sign in with your Bluesky/Atmosphere handle"
 msgstr "Bluesky/Atmosphereハンドルでログイン"
 
-#: packages/admin/src/components/auth/SecondFactorGate.tsx:47
+#: packages/admin/src/components/auth/SecondFactorGate.tsx:48
 #: packages/admin/src/components/settings/SessionList.tsx:151
 msgid "Sign out"
 msgstr ""
@@ -19091,12 +19103,20 @@ msgstr ""
 msgid "Sign out all other sessions"
 msgstr ""
 
+#: packages/admin/src/components/settings/SecuritySettings.tsx:255
+msgid "Sign out and sign in again, then add the passkey within 5 minutes."
+msgstr ""
+
 #: packages/admin/src/components/settings/ReauthenticateDialog.tsx:93
 msgid "Sign out and sign in again, then create the token within 5 minutes."
 msgstr ""
 
 #: packages/admin/src/components/multisite/AccessSection.tsx:51
 msgid "Sign out and sign in again, then make the change within 5 minutes."
+msgstr ""
+
+#: packages/admin/src/components/settings/SecuritySettings.tsx:238
+msgid "Sign out and sign in again, then remove the passkey within 5 minutes."
 msgstr ""
 
 #: packages/admin/src/components/multisite/PeoplePage.tsx:248
@@ -19129,6 +19149,10 @@ msgstr ""
 msgid "Signed in {0}"
 msgstr ""
 
+#: packages/admin/src/components/settings/SecuritySettings.tsx:247
+msgid "Signed in again"
+msgstr ""
+
 #. placeholder {0}: user.email
 #: packages/admin/src/components/DeviceAuthorizePage.tsx:300
 msgid "Signed in as {0}"
@@ -19154,6 +19178,14 @@ msgstr "ログインに失敗しました。もう一度お試しください。
 msgid "Signing in with a provider takes you back to the dashboard. Return to Settings, API tokens and create the token within 5 minutes."
 msgstr ""
 
+#: packages/admin/src/components/settings/SecuritySettings.tsx:254
+msgid "Signing in with a provider takes you back to the dashboard. Return to Settings, Security and add the passkey within 5 minutes."
+msgstr ""
+
+#: packages/admin/src/components/settings/SecuritySettings.tsx:237
+msgid "Signing in with a provider takes you back to the dashboard. Return to Settings, Security and remove the passkey within 5 minutes."
+msgstr ""
+
 #: packages/admin/src/components/multisite/AccessSection.tsx:50
 msgid "Signing in with a provider takes you back to the dashboard. Return to the organization's Access tab and make the change within 5 minutes."
 msgstr ""
@@ -19162,11 +19194,11 @@ msgstr ""
 msgid "Signing out..."
 msgstr ""
 
-#: packages/admin/src/lib/api/users.ts:431
+#: packages/admin/src/lib/api/users.ts:434
 msgid "Signup completion failed"
 msgstr "ユーザー登録の完了に失敗しました"
 
-#: packages/admin/src/lib/api/users.ts:377
+#: packages/admin/src/lib/api/users.ts:380
 msgid "Signup request failed"
 msgstr "ユーザー登録のリクエストに失敗しました"
 
@@ -19845,7 +19877,7 @@ msgstr "ライトモードに切り替え"
 msgid "Synced"
 msgstr "同期済み"
 
-#: packages/admin/src/components/settings/PasskeyItem.tsx:78
+#: packages/admin/src/components/settings/PasskeyItem.tsx:79
 msgid "Synced passkey"
 msgstr "同期パスキー"
 
@@ -20163,7 +20195,7 @@ msgstr "管理画面が更新されました"
 msgid "The admin's security policy blocked some resources this block loads, such as external scripts, fonts or frames. Your site may still load them."
 msgstr "管理画面のセキュリティポリシーにより、このブロックが読み込む外部スクリプト・フォント・フレームなどの一部リソースがブロックされました。サイト側では読み込める場合があります。"
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:200
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:201
 msgid "the Android passkey prompt"
 msgstr "Androidのパスキー画面"
 
@@ -20183,11 +20215,11 @@ msgstr ""
 msgid "The backup was made by a newer version of EmDash. Update this site first."
 msgstr ""
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:654
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:655
 msgid "The browser controls the exact prompt and may offer another compatible method."
 msgstr "実際に表示される画面はブラウザーによって異なり、対応する別の方法が提示されることもあります。"
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:644
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:645
 msgid "The browser will usually show a QR code."
 msgstr "通常、ブラウザーにQRコードが表示されます。"
 
@@ -20228,7 +20260,7 @@ msgstr "関連付けの作成後は、コンテンツタイプとスラッグを
 msgid "The content types and the slug are fixed. What each side is called and how many entries it holds are not."
 msgstr "コンテンツタイプとスラッグは変更できません。各側の名称と件数の制限は変更できます。"
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:639
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:640
 msgid "The credential manager on the phone or tablet you choose saves it. EmDash does not receive the passkey."
 msgstr "選択したスマートフォンまたはタブレットの認証情報マネージャーに保存されます。パスキーがEmDashに送信されることはありません。"
 
@@ -20387,7 +20419,7 @@ msgstr "リンクの有効期限は15分です。"
 msgid "The logo is saved, but this site's media has no public address yet. Give the site a hostname to show it."
 msgstr ""
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:186
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:187
 msgid "the macOS passkey prompt"
 msgstr "macOSのパスキー画面"
 
@@ -20500,7 +20532,7 @@ msgstr "パッケージのファイルインデックスが無効です。"
 msgid "The page you're looking for doesn't exist."
 msgstr "お探しのページは存在しません。"
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:684
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:685
 msgid "The passkey is saved on your physical security key and can be used on compatible devices."
 msgstr "パスキーは物理的なセキュリティキーに保存され、対応するデバイスで使用できます。"
 
@@ -20719,7 +20751,7 @@ msgstr "動画はメディアライブラリに追加されましたが、この
 msgid "The whole site"
 msgstr ""
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:179
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:180
 msgid "the Windows passkey prompt"
 msgstr "Windowsのパスキー画面"
 
@@ -21128,7 +21160,7 @@ msgstr "このパッケージには、このバージョンのEmDashが対応し
 msgid "This package was made by a newer or different version of EmDash."
 msgstr "このパッケージは、より新しいバージョンまたは別のバージョンのEmDashで作成されました。"
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:429
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:430
 msgid "This passkey is already registered on this device."
 msgstr "このパスキーはこのデバイスに既に登録されています。"
 
@@ -21259,11 +21291,11 @@ msgstr "このサイトにはすでにコンテンツがあります"
 msgid "This site already has content, so it can’t receive an import."
 msgstr "このサイトにはすでにコンテンツがあるため、インポートできません。"
 
-#: packages/admin/src/components/auth/SecondFactorGate.tsx:42
+#: packages/admin/src/components/auth/SecondFactorGate.tsx:43
 msgid "This site asks for a passkey after you sign in. Set one up on this device to continue."
 msgstr ""
 
-#: packages/admin/src/components/auth/SecondFactorGate.tsx:41
+#: packages/admin/src/components/auth/SecondFactorGate.tsx:42
 msgid "This site asks for a passkey after you sign in. Use your passkey to continue."
 msgstr ""
 
@@ -21498,7 +21530,7 @@ msgstr ""
 msgid "Token set"
 msgstr ""
 
-#: packages/admin/src/lib/api/users.ts:393
+#: packages/admin/src/lib/api/users.ts:396
 msgid "Token verification failed"
 msgstr "トークンの検証に失敗しました"
 
@@ -21899,7 +21931,7 @@ msgstr "アスペクト比を解除"
 msgid "Unnamed application"
 msgstr ""
 
-#: packages/admin/src/components/settings/PasskeyItem.tsx:127
+#: packages/admin/src/components/settings/PasskeyItem.tsx:129
 #: packages/admin/src/components/users/UserDetail.tsx:264
 msgid "Unnamed passkey"
 msgstr "名前のないパスキー"
@@ -22408,7 +22440,7 @@ msgstr "587（STARTTLS）または465（Implicit TLS）を使用してくださ�
 msgid "Use 63 characters or fewer."
 msgstr "63文字以内で入力してください。"
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:623
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:624
 msgid "Use a security key"
 msgstr "セキュリティキーを使用"
 
@@ -22416,7 +22448,7 @@ msgstr "セキュリティキーを使用"
 msgid "Use a URL ending in a recognized image extension, such as .jpg or .png."
 msgstr ".jpg や .png など、画像の拡張子で終わるURLを使ってください。"
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:613
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:614
 msgid "Use another device"
 msgstr "別のデバイスを使用"
 
@@ -22610,7 +22642,7 @@ msgid "Verifying your link..."
 msgstr "リンクを確認中…"
 
 #: packages/admin/src/components/auth/PasskeyLogin.tsx:208
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:372
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:373
 #: packages/admin/src/components/RegistryPluginDetail.tsx:646
 msgid "Verifying..."
 msgstr "確認中…"
@@ -22797,7 +22829,7 @@ msgid "Waiting for my review"
 msgstr ""
 
 #: packages/admin/src/components/auth/PasskeyLogin.tsx:177
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:340
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:341
 msgid "Waiting for passkey..."
 msgstr "パスキーを待機中…"
 
@@ -22818,7 +22850,7 @@ msgstr "警告"
 msgid "Was due"
 msgstr "超過した公開予定日時"
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:588
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:589
 msgid "We checked before opening the browser's passkey prompt so you can choose what happens next."
 msgstr "次に行う操作を選べるよう、ブラウザーのパスキー画面を開く前に対応状況を確認しました。"
 
@@ -22844,7 +22876,7 @@ msgid "Web address"
 msgstr "ウェブアドレス"
 
 #: packages/admin/src/components/auth/PasskeyLogin.tsx:156
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:319
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:320
 msgid "WebAuthn is not supported in this browser"
 msgstr "このブラウザーはWebAuthnに対応していません"
 
@@ -22909,7 +22941,7 @@ msgstr "各側の名称です。この関連付けを使用するフィールド
 msgid "What happened"
 msgstr ""
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:642
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:643
 msgid "What happens next?"
 msgstr "次の手順は？"
 
@@ -22917,7 +22949,7 @@ msgstr "次の手順は？"
 msgid "What happens when you import:"
 msgstr "インポート時の動作："
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:234
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:235
 msgid "What is a passkey?"
 msgstr "パスキーとは？"
 
@@ -22993,7 +23025,7 @@ msgstr ""
 msgid "Where"
 msgstr ""
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:246
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:247
 msgid "Where is it saved?"
 msgstr "保存先は？"
 
@@ -23138,15 +23170,15 @@ msgstr "保存時にクリアされます"
 msgid "Will create"
 msgstr "作成予定"
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:558
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:559
 msgid "Windows Hello still isn't available to this browser. You can try another device or a security key instead."
 msgstr "このブラウザーでは、まだWindows Helloを利用できません。別のデバイスまたはセキュリティキーをお試しください。"
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:181
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:182
 msgid "Windows will show which credential manager will save it before creating it."
 msgstr "パスキーを作成する前に、保存先の認証情報マネージャーがWindowsに表示されます。"
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:224
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:225
 msgid "With a passkey, you don’t need to remember complex passwords"
 msgstr "パスキーを使えば、複雑なパスワードを覚える必要はありません"
 
@@ -23289,7 +23321,7 @@ msgstr ""
 msgid "You can view and contribute to the site."
 msgstr "サイトの閲覧と投稿ができます。"
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:511
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:512
 msgid "You can view, rename, or add more passkeys later in Security settings."
 msgstr "パスキーの確認、名前の変更、追加は、後からセキュリティ設定で行えます。"
 
@@ -23355,11 +23387,11 @@ msgid "You no longer hold this entry"
 msgstr "このコンテンツの編集権がなくなりました"
 
 #. placeholder {0}: passkey.name
-#: packages/admin/src/components/settings/PasskeyItem.tsx:179
+#: packages/admin/src/components/settings/PasskeyItem.tsx:181
 msgid "You won't be able to use \"{0}\" to sign in anymore. This action cannot be undone."
 msgstr "「{0}」ではログインできなくなります。この操作は取り消せません。"
 
-#: packages/admin/src/components/settings/PasskeyItem.tsx:180
+#: packages/admin/src/components/settings/PasskeyItem.tsx:182
 msgid "You won't be able to use this passkey to sign in anymore. This action cannot be undone."
 msgstr "このパスキーでログインできなくなります。この操作は取り消せません。"
 
@@ -23368,7 +23400,7 @@ msgstr "このパスキーでログインできなくなります。この操作
 msgid "You'll be joining as <0>{0}</0>"
 msgstr "<0>{0}</0>として参加します"
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:801
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:803
 msgid "You'll be prompted to use your device's biometric authentication, security key, or PIN."
 msgstr "デバイスの生体認証、セキュリティキー、またはPINの使用を求められます。"
 
@@ -23462,7 +23494,7 @@ msgid "Your account no longer exists. Ask your administrator to invite you again
 msgstr ""
 
 #: packages/admin/src/components/auth/PasskeyLogin.tsx:303
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:481
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:482
 msgid "Your browser doesn't support passkeys. Please use a modern browser like Chrome, Safari, Firefox, or Edge."
 msgstr "お使いのブラウザーはパスキーに対応していません。Chrome、Safari、Firefox、Edgeなどの最新ブラウザーをご使用ください。"
 
@@ -23478,26 +23510,26 @@ msgstr "あなたの変更は保存されなくなりました。"
 msgid "Your changes are no longer being saved. Join them to carry on."
 msgstr "あなたの変更は保存されなくなりました。続けるには、共同編集に参加してください。"
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:202
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:203
 msgid "Your credential manager, such as Google Password Manager, saves it and may sync it to your other devices."
 msgstr "Google パスワード マネージャーなどの認証情報マネージャーに保存され、他のデバイスにも同期される場合があります。"
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:188
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:195
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:189
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:196
 msgid "Your credential manager, such as iCloud Keychain, saves it and may sync it to your other devices."
 msgstr "iCloudキーチェーンなどの認証情報マネージャーに保存され、他のデバイスにも同期される場合があります。"
 
 #: packages/admin/src/components/auth/PasskeyLogin.tsx:264
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:432
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:433
 msgid "Your device doesn't support the required security features."
 msgstr "お使いのデバイスは必要なセキュリティ機能に対応していません。"
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:209
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:210
 msgid "Your device's credential manager saves it and will show you where before creating it."
 msgstr "デバイスの認証情報マネージャーに保存されます。作成前に保存先が表示されます。"
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:193
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:207
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:194
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:208
 msgid "your device's passkey prompt"
 msgstr "デバイスのパスキー画面"
 
@@ -23587,6 +23619,10 @@ msgstr "あなたの権限では、このコンテンツを編集できません
 #: packages/admin/src/components/DeviceAuthorizePage.tsx:463
 msgid "Your role does not permit any of the permissions this device requested."
 msgstr "現在のロールでは、このデバイスが要求した権限をどれも許可できません。"
+
+#: packages/admin/src/components/auth/SecondFactorGate.tsx:79
+msgid "Your sign-in is more than 5 minutes old. Sign out and sign in again to set up your passkey."
+msgstr ""
 
 #: packages/admin/src/components/LoginPage.tsx:206
 msgid "Your sign-in took too long. Please try again."

@@ -12,8 +12,10 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import * as React from "react";
 
 import { deletePasskey, fetchManifest, fetchPasskeys, renamePasskey } from "../../lib/api";
+import { needsReauthentication } from "../../lib/api/api-tokens.js";
 import { PasskeyRegistration } from "../auth/PasskeyRegistration.js";
 import { PasskeyList } from "./PasskeyList.js";
+import { ReauthenticateDialog } from "./ReauthenticateDialog.js";
 import { SessionList } from "./SessionList.js";
 import { SettingRow, SettingsFrame, SettingsSection } from "./SettingsLayout.js";
 
@@ -27,6 +29,10 @@ export function SecuritySettings({ addPasskey = false }: SecuritySettingsProps) 
 	const queryClient = useQueryClient();
 	const toastManager = useKumoToastManager();
 	const [isAdding, setIsAdding] = React.useState(addPasskey);
+	/** What waits on a fresh sign-in: adding a passkey, or removing the passkey with this id. */
+	const [awaitingSignIn, setAwaitingSignIn] = React.useState<
+		{ action: "add" } | { action: "remove"; id: string } | null
+	>(null);
 
 	const { data: manifest, isLoading: manifestLoading } = useQuery({
 		queryKey: ["manifest"],
@@ -67,7 +73,11 @@ export function SecuritySettings({ addPasskey = false }: SecuritySettingsProps) 
 			void queryClient.invalidateQueries({ queryKey: ["passkeys"] });
 			toastManager.add({ title: t`Passkey removed`, variant: "success", timeout: 3000 });
 		},
-		onError: (mutationError) => {
+		onError: (mutationError, id) => {
+			if (needsReauthentication(mutationError)) {
+				setAwaitingSignIn({ action: "remove", id });
+				return;
+			}
 			toastManager.add({
 				title: t`Failed to remove passkey`,
 				description: mutationError instanceof Error ? mutationError.message : t`An error occurred`,
@@ -82,7 +92,13 @@ export function SecuritySettings({ addPasskey = false }: SecuritySettingsProps) 
 	};
 
 	const handleDelete = async (id: string) => {
-		await deleteMutation.mutateAsync(id);
+		try {
+			await deleteMutation.mutateAsync(id);
+		} catch (deleteError) {
+			// The "Confirm it's you" dialog takes over, so the remove dialog can close.
+			if (needsReauthentication(deleteError)) return;
+			throw deleteError;
+		}
 	};
 
 	const handleAddSuccess = () => {
@@ -182,14 +198,18 @@ export function SecuritySettings({ addPasskey = false }: SecuritySettingsProps) 
 									optionsEndpoint="/_emdash/api/auth/passkey/register/options"
 									verifyEndpoint="/_emdash/api/auth/passkey/register/verify"
 									onSuccess={handleAddSuccess}
-									onError={(registrationError) =>
+									onError={(registrationError) => {
+										if (needsReauthentication(registrationError)) {
+											setAwaitingSignIn({ action: "add" });
+											return;
+										}
 										toastManager.add({
 											title: t`Failed to add passkey`,
 											description: registrationError.message,
 											variant: "error",
 											timeout: 3000,
-										})
-									}
+										});
+									}}
 									showNameInput
 									buttonText={t`Register Passkey`}
 								/>
@@ -204,6 +224,37 @@ export function SecuritySettings({ addPasskey = false }: SecuritySettingsProps) 
 
 				<SessionList />
 			</div>
+			{awaitingSignIn?.action === "remove" ? (
+				<ReauthenticateDialog
+					open
+					onClose={() => setAwaitingSignIn(null)}
+					onConfirmed={() => {
+						const { id } = awaitingSignIn;
+						setAwaitingSignIn(null);
+						deleteMutation.mutate(id);
+					}}
+					reason={t`Removing a passkey needs a sign-in from the last 5 minutes.`}
+					providerHint={t`Signing in with a provider takes you back to the dashboard. Return to Settings, Security and remove the passkey within 5 minutes.`}
+					fallbackHint={t`Sign out and sign in again, then remove the passkey within 5 minutes.`}
+				/>
+			) : (
+				<ReauthenticateDialog
+					open={awaitingSignIn?.action === "add"}
+					onClose={() => setAwaitingSignIn(null)}
+					onConfirmed={() => {
+						setAwaitingSignIn(null);
+						toastManager.add({
+							title: t`Signed in again`,
+							description: t`Register your new passkey within 5 minutes.`,
+							variant: "success",
+							timeout: 5000,
+						});
+					}}
+					reason={t`Adding a passkey needs a sign-in from the last 5 minutes.`}
+					providerHint={t`Signing in with a provider takes you back to the dashboard. Return to Settings, Security and add the passkey within 5 minutes.`}
+					fallbackHint={t`Sign out and sign in again, then add the passkey within 5 minutes.`}
+				/>
+			)}
 		</SettingsFrame>
 	);
 }

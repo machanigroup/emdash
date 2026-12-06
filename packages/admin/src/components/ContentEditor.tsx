@@ -125,6 +125,7 @@ import {
 	EditorActions,
 } from "./ContentSettingsPanel.js";
 import { focusDocumentStart } from "./editor/BlockCommands.js";
+import type { CarriedImageSelection } from "./editor/carried-image-selection.js";
 import { EditorDraftPatchPreview } from "./EditorDraftPatchPreview.js";
 import {
 	EditorPreviewPane,
@@ -1231,6 +1232,18 @@ export function ContentEditor({
 	// Track portableText editor for document outline. Only the "content"
 	// field wires its editor into this slot (see onEditorReady below).
 	const [portableTextEditor, setPortableTextEditor] = React.useState<Editor | null>(null);
+	// The room's editor replaces a rich-text field's editor once the room is live, so an image
+	// selected while it joins is kept here, by field and entry, until the room's editor selects it.
+	const carriedImagesRef = React.useRef(new Map<string, CarriedImageSelection>());
+	const carriedImageFor = (key: string): CarriedImageSelection | undefined => {
+		let carried = carriedImagesRef.current.get(key);
+		if (!carried) {
+			if (roomSync?.kind !== "joining") return undefined;
+			carried = { current: null };
+			carriedImagesRef.current.set(key, carried);
+		}
+		return roomSync?.kind === "joining" || carried.current !== null ? carried : undefined;
+	};
 	/** Every Portable Text field's editor, by field slug, for editorial comments. */
 	const [editorialEditors, setEditorialEditors] = React.useState<ReadonlyMap<string, Editor>>(
 		() => new Map(),
@@ -3484,6 +3497,10 @@ export function ContentEditor({
 														// Existing entries carry their locale on `item`; new entries only
 														// have the URL-derived `entryLocale`. Mirror ContentSettingsPanel.
 														entryLocale: item?.locale ?? entryLocale,
+														carriedImage:
+															field.kind === "portableText"
+																? carriedImageFor(`${name}:${item?.id ?? "new"}`)
+																: undefined,
 													};
 													const fieldEl = room ? (
 														<RoomFieldRenderer
@@ -4125,6 +4142,8 @@ interface FieldRendererProps {
 	onArrowUpAtStart?: () => void;
 	/** Binds a rich-text field's editor to the room, which then owns its content. */
 	collaboration?: RichTextBinding;
+	/** An image selected in a rich-text field while the room joins, for the room's editor. */
+	carriedImage?: CarriedImageSelection;
 	/** Draws a field that a blocks field lays out: no label of its own, and quiet until reached for. */
 	chrome?: FieldChrome;
 	/** For a blocks field: shows its problems and focuses one, as Save does. */
@@ -4259,6 +4278,7 @@ function FieldRenderer({
 	isDocumentBody = false,
 	onArrowUpAtStart,
 	collaboration,
+	carriedImage,
 	chrome,
 	blockReveal,
 	focusField,
@@ -4528,6 +4548,7 @@ function FieldRenderer({
 						onBlockSidebarClose={onBlockSidebarClose}
 						editable={!readOnly}
 						collaboration={collaboration}
+						carriedImage={carriedImage}
 					/>
 				</div>
 			);

@@ -7,6 +7,7 @@ import { userEvent } from "vitest/browser";
 
 import { SecuritySettings } from "../../../src/components/settings/SecuritySettings";
 import type { PasskeyInfo } from "../../../src/lib/api";
+import { ApiResponseError } from "../../../src/lib/api/client";
 import { render } from "../../utils/render";
 
 const mockFetchManifest = vi.fn();
@@ -28,6 +29,7 @@ vi.mock("../../../src/lib/api", async () => {
 		...actual,
 		fetchManifest: (...args: unknown[]) => mockFetchManifest(...args),
 		fetchPasskeys: (...args: unknown[]) => mockFetchPasskeys(...args),
+		fetchAuthMode: async () => ({ authMode: "passkey", providersOnly: false }),
 		renamePasskey: (...args: unknown[]) => mockRenamePasskey(...args),
 		deletePasskey: (...args: unknown[]) => mockDeletePasskey(...args),
 	};
@@ -48,10 +50,32 @@ vi.mock("../../../src/components/auth/PasskeyRegistration", () => ({
 			>
 				Simulate registration error
 			</button>
+			<button
+				type="button"
+				onClick={() =>
+					onError?.(
+						new ApiResponseError(
+							403,
+							"REAUTHENTICATION_REQUIRED",
+							"Sign in again, with your passkey or your sign-in provider, to add a passkey",
+						),
+					)
+				}
+			>
+				Simulate stale sign-in
+			</button>
 			<button type="button" onClick={() => onSuccess?.()}>
 				Simulate registration success
 			</button>
 		</div>
+	),
+}));
+
+vi.mock("../../../src/components/auth/PasskeyLogin", () => ({
+	PasskeyLogin: ({ onSuccess, buttonText }: { onSuccess?: () => void; buttonText?: string }) => (
+		<button type="button" onClick={() => onSuccess?.()}>
+			{buttonText}
+		</button>
 	),
 }));
 
@@ -160,6 +184,22 @@ describe("SecuritySettings", () => {
 			.toBeInTheDocument();
 	});
 
+	it("asks for a fresh sign-in when the server wants one, instead of showing an error", async () => {
+		const screen = await renderSecuritySettings();
+		await userEvent.click(screen.getByRole("button", { name: "Add Passkey" }));
+		await userEvent.click(screen.getByRole("button", { name: "Simulate stale sign-in" }));
+
+		const dialog = screen.getByRole("dialog", { name: "Confirm it's you" });
+		await expect.element(dialog).toBeInTheDocument();
+		await expect
+			.element(dialog.getByText("Adding a passkey needs a sign-in from the last 5 minutes."))
+			.toBeInTheDocument();
+		await expect
+			.element(dialog.getByRole("button", { name: "Continue with passkey" }))
+			.toBeInTheDocument();
+		expect(screen.getByText("Failed to add passkey").query()).toBeNull();
+	});
+
 	it("closes registration after success", async () => {
 		const screen = await renderSecuritySettings();
 		await userEvent.click(screen.getByRole("button", { name: "Add Passkey" }));
@@ -231,6 +271,48 @@ describe("SecuritySettings", () => {
 			expect(mockDeletePasskey).toHaveBeenCalledWith("passkey-1");
 		});
 		await expect.element(screen.getByText("Passkey removed")).toBeInTheDocument();
+	});
+
+	it("asks for a fresh sign-in before removing a passkey, then removes it", async () => {
+		mockFetchPasskeys.mockResolvedValue(passkeys);
+		mockDeletePasskey.mockRejectedValueOnce(
+			new ApiResponseError(
+				403,
+				"REAUTHENTICATION_REQUIRED",
+				"Sign in again, with your passkey or your sign-in provider, to remove a passkey",
+			),
+		);
+		const screen = await renderSecuritySettings();
+		await expect.element(screen.getByText("Laptop")).toBeInTheDocument();
+
+		await userEvent.click(screen.getByRole("button", { name: "Remove Laptop" }));
+		(
+			screen.getByRole("button", { name: "Remove", exact: true }).element() as HTMLButtonElement
+		).click();
+
+		const dialog = screen.getByRole("dialog", { name: "Confirm it's you" });
+		await expect.element(dialog).toBeInTheDocument();
+		await expect
+			.element(dialog.getByText("Removing a passkey needs a sign-in from the last 5 minutes."))
+			.toBeInTheDocument();
+		expect(screen.getByText("Failed to remove passkey").query()).toBeNull();
+		expect(screen.getByRole("heading", { name: "Remove passkey?" }).query()).toBeNull();
+
+		await userEvent.click(dialog.getByRole("button", { name: "Continue with passkey" }));
+		await vi.waitFor(() => {
+			expect(mockDeletePasskey).toHaveBeenCalledTimes(2);
+		});
+		expect(mockDeletePasskey).toHaveBeenLastCalledWith("passkey-1");
+		await expect.element(screen.getByText("Passkey removed")).toBeInTheDocument();
+	});
+
+	it("caps passkey names at the server's limit", async () => {
+		mockFetchPasskeys.mockResolvedValue(passkeys);
+		const screen = await renderSecuritySettings();
+		await userEvent.click(screen.getByRole("button", { name: "Rename Laptop" }));
+		await expect
+			.element(screen.getByPlaceholder("Passkey name"))
+			.toHaveAttribute("maxlength", "100");
 	});
 
 	it("opens the add-passkey form for this address after a sign-in handover", async () => {

@@ -8,6 +8,7 @@ import { Pencil, Trash, Check, X, DeviceMobile, Cloud } from "@phosphor-icons/re
 import * as React from "react";
 
 import type { PasskeyInfo } from "../../lib/api";
+import { PASSKEY_NAME_MAX_LENGTH } from "../../lib/api/users";
 import { formatRelativeTime } from "../../lib/utils.js";
 import { ConfirmDialog } from "../ConfirmDialog.js";
 
@@ -99,6 +100,7 @@ export function PasskeyItem({
 								value={editName}
 								onChange={(e) => setEditName(e.target.value)}
 								onKeyDown={handleKeyDown}
+								maxLength={PASSKEY_NAME_MAX_LENGTH}
 								className="h-8 w-full sm:w-48"
 								placeholder={t`Passkey name`}
 								aria-label={t`Passkey name`}

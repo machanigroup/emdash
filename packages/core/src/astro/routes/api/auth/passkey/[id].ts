@@ -13,6 +13,9 @@ import { createKyselyAdapter } from "@emdash-cms/auth/adapters/kysely";
 import { apiError, apiSuccess, handleError } from "#api/error.js";
 import { isParseError, parseBody } from "#api/parse.js";
 import { passkeyRenameBody } from "#api/schemas.js";
+import { signedInRecently } from "#auth/deployment-token-guard.js";
+import { auditPasskey, refusePasskeyChange } from "#auth/passkey-audit.js";
+import { withTransaction } from "#db/transaction.js";
 
 interface PasskeyResponse {
 	id: string;
@@ -80,7 +83,7 @@ export const PATCH: APIRoute = async ({ params, request, locals }) => {
 /**
  * DELETE - Remove a passkey
  */
-export const DELETE: APIRoute = async ({ params, locals }) => {
+export const DELETE: APIRoute = async ({ params, request, locals, session }) => {
 	const { emdash, user } = locals;
 	const { id } = params;
 
@@ -114,8 +117,28 @@ export const DELETE: APIRoute = async ({ params, locals }) => {
 			return apiError("LAST_PASSKEY", "Cannot remove your last passkey", 400);
 		}
 
-		// Delete the passkey
-		await adapter.deleteCredential(id);
+		// A stolen session must not be able to remove the owner's passkeys and lock them out.
+		if (!(await signedInRecently(emdash.db, session, user.id))) {
+			return refusePasskeyChange(emdash.db, {
+				action: "passkey_remove",
+				actorId: user.id,
+				request,
+				config: emdash.config,
+				passkeyId: credential.id,
+			});
+		}
+
+		// Remove the passkey and save its audit entry together: a failed audit write keeps the passkey.
+		await withTransaction(emdash.db, async (trx) => {
+			await createKyselyAdapter(trx).deleteCredential(id);
+			await auditPasskey(trx, {
+				action: "passkey_remove",
+				actorId: user.id,
+				request,
+				config: emdash.config,
+				passkey: { id: credential.id, name: credential.name },
+			});
+		});
 
 		return apiSuccess({ success: true });
 	} catch (error) {

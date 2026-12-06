@@ -24,7 +24,8 @@ import {
 } from "@phosphor-icons/react";
 import * as React from "react";
 
-import { apiFetch, parseApiResponse } from "../../lib/api/client";
+import { ApiResponseError, apiFetch, parseApiResponse } from "../../lib/api/client";
+import { PASSKEY_NAME_MAX_LENGTH } from "../../lib/api/users";
 import {
 	detectPasskeyPlatform,
 	getPasskeyClientCapabilities,
@@ -440,7 +441,7 @@ export function PasskeyRegistration({
 				}
 
 				setState({ status: "error", message: userMessage });
-				onError?.(new Error(userMessage));
+				onError?.(error instanceof ApiResponseError ? error : new Error(userMessage));
 			}
 		},
 		[
@@ -762,6 +763,7 @@ export function PasskeyRegistration({
 						type="text"
 						value={passkeyName}
 						onChange={(e) => setPasskeyName(e.target.value)}
+						maxLength={PASSKEY_NAME_MAX_LENGTH}
 						placeholder={t`e.g., MacBook Pro, iPhone`}
 						disabled={state.status === "loading"}
 					/>

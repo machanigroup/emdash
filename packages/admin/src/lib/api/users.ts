@@ -215,6 +215,9 @@ export async function validateInviteToken(token: string): Promise<InviteVerifyRe
 /**
  * Passkey info returned from API
  */
+/** The longest passkey name the server accepts. */
+export const PASSKEY_NAME_MAX_LENGTH = 100;
+
 export interface PasskeyInfo {
 	id: string;
 	name: string | null;
