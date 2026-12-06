@@ -102,7 +102,7 @@ import { MediaFolderDialog } from "./MediaFolderDialog.js";
 import { MediaStorageImportDialog } from "./MediaStorageImportDialog.js";
 import { LOCAL_MEDIA_UPLOAD_ACCEPT, MediaUploadDialog } from "./MediaUploadDialog.js";
 import { RouterLinkButton } from "./RouterLinkButton.js";
-import { TableToolbar, TableToolbarSearch } from "./TableToolbar.js";
+import { FILTER_CONTROL_CLASS, TableToolbar, TableToolbarSearch } from "./TableToolbar.js";
 
 export interface MediaLibraryProps {
 	items?: MediaItem[];
@@ -1010,6 +1010,7 @@ export function MediaLibrary({
 								document: t`Documents`,
 							}}
 							aria-label={t`Filter by type`}
+							className={FILTER_CONTROL_CLASS}
 						/>
 					)}
 				</TableToolbar>

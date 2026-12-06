@@ -27,7 +27,11 @@ import {
 import { LocaleSwitcher, useI18nConfig } from "../components/LocaleSwitcher.js";
 import { RouterLinkButton } from "../components/RouterLinkButton.js";
 import { BYLINE_SCHEMA_NAV_ITEM } from "../components/Sidebar.js";
-import { TableToolbar, TableToolbarSearch } from "../components/TableToolbar.js";
+import {
+	FILTER_CONTROL_CLASS,
+	TableToolbar,
+	TableToolbarSearch,
+} from "../components/TableToolbar.js";
 import { TranslationsPanel } from "../components/TranslationsPanel.js";
 import {
 	createByline,
@@ -346,7 +350,7 @@ export function BylinesPage() {
 						guest: t`Guest only`,
 						linked: t`Non-guest`,
 					}}
-					className="w-full sm:w-44"
+					className={`${FILTER_CONTROL_CLASS} w-full sm:w-44`}
 				/>
 			</TableToolbar>
 

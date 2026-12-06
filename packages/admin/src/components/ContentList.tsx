@@ -81,7 +81,13 @@ import { ListPaginationFooter, type ListPagination } from "./ListPaginationFoote
 import { LocaleSwitcher } from "./LocaleSwitcher";
 import { RouterLinkButton } from "./RouterLinkButton.js";
 import { declaredLabelTranslator } from "./Sidebar.js";
-import { TableToolbar, TableToolbarSearch } from "./TableToolbar.js";
+import {
+	FILTER_CONTROL_CLASS,
+	FILTER_CONTROL_SIZE,
+	TableToolbar,
+	TableToolbarSearch,
+} from "./TableToolbar.js";
+import { ToolbarFilters } from "./ToolbarFilters.js";
 
 /** The author filter's "All authors" value: an empty value would show as a placeholder. */
 const ALL_AUTHORS = "__all__";
@@ -565,7 +571,6 @@ export function ContentList({
 						value: "trash",
 						label: (
 							<span className="flex items-center gap-2">
-								<Trash className="h-4 w-4" aria-hidden="true" />
 								{t`Trash`}
 								{trashedCount > 0 && <Badge variant="secondary">{trashedCount}</Badge>}
 							</span>
@@ -578,7 +583,7 @@ export function ContentList({
 			{activeTab === "all" ? (
 				<>
 					{(serverSearch || items.length > 0 || onStatusFilterChange) && (
-						<TableToolbar>
+						<TableToolbar className="@container">
 							{(serverSearch || items.length > 0) && (
 								<TableToolbarSearch
 									placeholder={t`Search ${inlineLabel(collectionLabel, lingui.locale)}...`}
@@ -1090,12 +1095,12 @@ function FilterBar({
 		publishedAt: t`Published`,
 	};
 
-	const hasActiveFilter =
-		statusFilter !== "all" ||
-		authorFilter !== "" ||
-		!!dateFilter.from ||
-		!!dateFilter.to ||
-		isBylineFilterActive(bylineFilter);
+	const activeFilters =
+		Number(statusFilter !== "all") +
+		Number(authorFilter !== "") +
+		Number(!!dateFilter.from || !!dateFilter.to) +
+		Number(isBylineFilterActive(bylineFilter));
+	const hasActiveFilter = activeFilters > 0;
 
 	const handleClear = () => {
 		onStatusFilterChange("all");
@@ -1109,11 +1114,14 @@ function FilterBar({
 		});
 	};
 
+	// Below a 48rem toolbar the filters move into the admin's Filter sheet, behind one Filter button
+	// beside the search, so they never wrap into leftover rows.
 	return (
-		<>
+		<div className="contents [&>button]:h-9 max-sm:[&>button]:h-10">
+			<ToolbarFilters active={activeFilters} onClear={handleClear}>
 			<Select
-				size="sm"
-				className="emdash-status-filter-trigger min-w-32 ps-3.5"
+				size={FILTER_CONTROL_SIZE}
+				className={cn(FILTER_CONTROL_CLASS, "emdash-status-filter-trigger min-w-32 ps-3.5")}
 				aria-label={t`Filter by status`}
 				value={statusFilter}
 				onValueChange={(v) => onStatusFilterChange((v as ContentStatusFilter) ?? "all")}
@@ -1131,7 +1139,8 @@ function FilterBar({
 
 			{showAuthorFilter && (
 				<Select
-					size="sm"
+					size={FILTER_CONTROL_SIZE}
+					className={FILTER_CONTROL_CLASS}
 					aria-label={t`Filter by author`}
 					// "All authors" is a value of its own, so it shows in the normal text colour
 					// rather than as a placeholder.
@@ -1158,8 +1167,8 @@ function FilterBar({
 			{showDateFilter && (
 				<>
 					<Select
-						size="sm"
-						className="emdash-date-field-filter-trigger min-w-28 ps-3.5"
+						size={FILTER_CONTROL_SIZE}
+						className={cn(FILTER_CONTROL_CLASS, "emdash-date-field-filter-trigger min-w-28 ps-3.5")}
 						aria-label={t`Date field to filter on`}
 						value={dateFilter.field}
 						onValueChange={(v) =>
@@ -1182,11 +1191,19 @@ function FilterBar({
 			)}
 
 			{hasActiveFilter && (
-				<Button variant="ghost" size="sm" onClick={handleClear} icon={<X />}>
+				// The Filter sheet has its own Clear filters button.
+				<Button
+					variant="ghost"
+					size={FILTER_CONTROL_SIZE}
+					className="hidden @3xl:inline-flex"
+					onClick={handleClear}
+					icon={<X />}
+				>
 					{t`Clear filters`}
 				</Button>
 			)}
-		</>
+			</ToolbarFilters>
+		</div>
 	);
 }
 
@@ -1247,7 +1264,7 @@ function DateRangeFilter({
 				render={
 					<Button
 						variant="secondary"
-						size="sm"
+						size={FILTER_CONTROL_SIZE}
 						icon={
 							<span
 								className="emdash-date-range-icon flex size-3 shrink-0 items-center justify-center"
@@ -1257,7 +1274,7 @@ function DateRangeFilter({
 							</span>
 						}
 						aria-label={t`Filter by date range: ${rangeLabel}`}
-						className="emdash-date-range-trigger px-3.5 font-normal"
+						className={cn(FILTER_CONTROL_CLASS, "emdash-date-range-trigger px-3.5 font-normal")}
 					/>
 				}
 			>

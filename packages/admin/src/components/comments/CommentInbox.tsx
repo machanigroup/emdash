@@ -39,7 +39,7 @@ import {
 	tertiaryColumn,
 } from "../DataTable.js";
 import { PageHeader } from "../PageHeader.js";
-import { TableToolbarSearch } from "../TableToolbar.js";
+import { FILTER_CONTROL_CLASS, TableToolbarSearch } from "../TableToolbar.js";
 import { CommentDetail } from "./CommentDetail.js";
 
 /** The collection filter's "All collections" value: an empty value would show as a placeholder. */
@@ -215,7 +215,7 @@ export function CommentInbox({
 						/>
 						{Object.keys(collections).length > 1 && (
 							<Select
-								className="w-full sm:w-auto"
+								className={`${FILTER_CONTROL_CLASS} w-full sm:w-auto`}
 								value={collectionFilter || ALL_COLLECTIONS}
 								onValueChange={(v) =>
 									onCollectionFilterChange(!v || v === ALL_COLLECTIONS ? "" : v)

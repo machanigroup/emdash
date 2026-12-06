@@ -24,6 +24,10 @@ import { AdminPage, expect, test, type ServerInfo } from "../fixtures";
  *   control has a label (aria-label, aria-labelledby or title),
  * - no select, date, time or file input is the browser's own control, and no select shows its
  *   chosen value in the placeholder colour,
+ * - the drawn controls on one line of a row share their top and height, and a list page's filter
+ *   bar uses one control height (36px, 40px on phones),
+ * - a wrapping row of controls doesn't leave one control alone on its last line,
+ * - no field's placeholder and no select's value is cut off,
  * - the items of a grid row share their row's top edge, each column keeps one start edge, and
  *   the gaps between items are equal,
  * - on phones, tap targets are at least 40x40 px.
@@ -135,11 +139,11 @@ const VARIANTS: Variant[] = FULL
  * failing the moment any other route regresses. Each entry runs as an expected failure: when it
  * is fixed, the test reports it and the entry has to go. An unsteady entry, one that fails on
  * some runs and not others, instead leaves its checks out of the assertion (and notes what they
- * found), so the screen's other checks still hold. Each names the issue that tracks it.
+ * Each names the issue that tracks it.
  */
 const KNOWN_FAILURES: Record<
 	string,
-	{ checks: Check[]; only?: Device; why: string; unsteady?: boolean }
+	{ checks: Check[]; only?: Device; why: string }
 > = {
 	"/": {
 		checks: ["overlap"],
@@ -147,9 +151,9 @@ const KNOWN_FAILURES: Record<
 		why: "tablets: a Recent activity link overlaps the For me link and the Open tasks heading (machanigroup/cms#156)",
 	},
 	"/media": {
-		checks: ["partly hidden"],
+		checks: ["partly hidden", "cut-off placeholders"],
 		only: "phones",
-		why: "phones: the toolbar cuts off the grid and list view toggle (machanigroup/cms#165)",
+		why: "phones: the toolbar cuts off the grid and list view toggle, and squeezes the search field (machanigroup/cms#165)",
 	},
 };
 
@@ -170,6 +174,9 @@ type Check =
 	| "icon labels"
 	| "native controls"
 	| "grey values"
+	| "same size"
+	| "orphans"
+	| "cut-off placeholders"
 	| "alignment"
 	| "tap targets";
 
@@ -387,6 +394,9 @@ function measure(page: Page, phone: boolean) {
 			"icon labels": [],
 			"native controls": [],
 			"grey values": [],
+			"same size": [],
+			orphans: [],
+			"cut-off placeholders": [],
 			alignment: [],
 			"tap targets": [],
 		};
@@ -493,12 +503,19 @@ function measure(page: Page, phone: boolean) {
 						'[role="dialog"], [role="menu"], [role="listbox"], [role="tooltip"], [data-sonner-toaster]',
 					),
 			);
+		const stuckOf = (element: Element) => {
+			for (let box: Element | null = element; box; box = box.parentElement)
+				if (/sticky|fixed/.test(getComputedStyle(box).position)) return box;
+			return null;
+		};
 		const seen = new Set<string>();
 		for (let i = 0; i < boxes.length; i++) {
 			for (let j = i + 1; j < boxes.length; j++) {
 				const a = boxes[i]!;
 				const b = boxes[j]!;
 				if (a.contains(b) || b.contains(a)) continue;
+				// Content scrolls under a sticky or fixed bar (a pagination footer) by design.
+				if (stuckOf(a) !== stuckOf(b)) continue;
 				const ra = a.getBoundingClientRect();
 				const rb = b.getBoundingClientRect();
 				const across = Math.min(ra.right, rb.right) - Math.max(ra.left, rb.left);
@@ -717,6 +734,133 @@ function measure(page: Page, phone: boolean) {
 			);
 		}
 
+		// Rows of controls. A control is a button, link, field or select, or the group that draws a
+		// single field's box (an InputGroup); only drawn ones (a background, border or ring) count
+		// for sizes, since a ghost button or a link has no visible box to line up.
+		const CONTROL =
+			'button, a[href], input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]), [role="combobox"], [role="button"]';
+		const itemsOf = (row: Element): Element[] =>
+			[...row.children].flatMap((child) =>
+				getComputedStyle(child).display === "contents" ? itemsOf(child) : [child],
+			);
+		const controlOf = (item: Element) => {
+			if (item.matches(CONTROL)) return item;
+			if (item.querySelector("input") && item.querySelectorAll(CONTROL).length === 1) return item;
+			return undefined;
+		};
+		const drawn = (element: Element) => {
+			const style = getComputedStyle(element);
+			return (
+				!/rgba\(0, 0, 0, 0\)|transparent/.test(style.backgroundColor) ||
+				style.boxShadow !== "none" ||
+				parseFloat(style.borderTopWidth) > 0
+			);
+		};
+		const linesOf = (controls: Element[]) => {
+			const lines: Element[][] = [];
+			for (const control of controls.toSorted(
+				(a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top,
+			)) {
+				const box = control.getBoundingClientRect();
+				const line = lines.find((other) => {
+					const first = other[0]!.getBoundingClientRect();
+					return Math.min(first.bottom, box.bottom) - Math.max(first.top, box.top) > 1;
+				});
+				if (line) line.push(control);
+				else lines.push([control]);
+			}
+			return lines;
+		};
+		const outside = '[role="dialog"], [role="menu"], [role="listbox"], [role="tooltip"], table';
+		for (const row of document.querySelectorAll<HTMLElement>("body *")) {
+			const style = getComputedStyle(row);
+			if (style.display !== "flex" && style.display !== "inline-flex") continue;
+			if (!style.flexDirection.startsWith("row") || !visible(row) || row.closest(outside)) continue;
+			const items = itemsOf(row).filter(visible);
+			const controls = items.map(controlOf);
+
+			// Same row, same size: the drawn controls on one line share their top and height.
+			const sized = controls.filter(
+				(c): c is Element => !!c && drawn(c) && c.getAttribute("role") !== "switch",
+			);
+			for (const line of linesOf(sized)) {
+				if (line.length < 2) continue;
+				const boxes = line.map((control) => control.getBoundingClientRect());
+				const heights = boxes.map((box) => Math.round(box.height));
+				const tops = boxes.map((box) => Math.round(box.top));
+				if (Math.max(...heights) - Math.min(...heights) > 1) {
+					problems["same size"]!.push(
+						line.map((control, i) => describe(control) + " " + heights[i] + "px").join(", "),
+					);
+				} else if (Math.max(...tops) - Math.min(...tops) > 1) {
+					problems["same size"]!.push(
+						line.map((control, i) => describe(control) + " at " + tops[i] + "px").join(", "),
+					);
+				}
+			}
+
+			// No orphans: a wrapping row of controls doesn't leave one alone on its last line
+			// while the line above holds two or more.
+			if (style.flexWrap === "wrap" && items.length >= 3 && controls.every(Boolean)) {
+				const lines = linesOf(controls as Element[]);
+				const last = lines.at(-1)!;
+				if (lines.length > 1 && last.length === 1 && lines.at(-2)!.length > 1) {
+					problems.orphans!.push(describe(last[0]!) + " is alone on the last line of its row");
+				}
+			}
+		}
+
+		// One filter height: a list page's filter bar, the row that holds its search field, draws
+		// every control 36px tall, and 40px on phones.
+		const filterHeight = onPhone ? 40 : 36;
+		for (const search of document.querySelectorAll('input[type="search"]')) {
+			if (!visible(search) || search.closest(outside) || !search.closest("main")) continue;
+			let bar = search.parentElement;
+			while (bar && !(/flex|grid/.test(getComputedStyle(bar).display) && !controlOf(bar)))
+				bar = bar.parentElement;
+			if (!bar) continue;
+			const fields = [...bar.querySelectorAll('input, [role="combobox"], button:not([role="switch"])')]
+				.map((control) =>
+					control.tagName === "INPUT" && controlOf(control.parentElement!) ? control.parentElement! : control,
+				)
+				.filter((control) => visible(control) && drawn(control));
+			for (const control of new Set(fields)) {
+				const height = Math.round(control.getBoundingClientRect().height);
+				if (Math.abs(height - filterHeight) > 1) {
+					problems["same size"]!.push(
+						describe(control) + " is " + height + "px in a filter bar of " + filterHeight + "px",
+					);
+				}
+			}
+		}
+
+		// Cut-off placeholders: a field's placeholder, or a select's value, wider than its box.
+		const context = document.createElement("canvas").getContext("2d")!;
+		for (const field of document.querySelectorAll<HTMLInputElement>("input[placeholder]")) {
+			if (field.value || !visible(field)) continue;
+			const style = getComputedStyle(field);
+			context.font = style.font;
+			const room =
+				field.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+			const width = context.measureText(field.placeholder).width;
+			if (width > room + 1) {
+				problems["cut-off placeholders"]!.push(
+					describe(field) + ' cuts off "' + field.placeholder + '" by ' + Math.round(width - room) + "px",
+				);
+			}
+		}
+		for (const select of document.querySelectorAll('[role="combobox"]')) {
+			if (select.tagName === "INPUT" || !visible(select)) continue;
+			for (const value of select.querySelectorAll<HTMLElement>("*")) {
+				if (!(value.textContent ?? "").trim() || value.querySelector("*:not(svg *)")) continue;
+				if (value.scrollWidth > value.clientWidth + 1) {
+					problems["cut-off placeholders"]!.push(
+						describe(select) + ' cuts off "' + (value.textContent ?? "").trim() + '"',
+					);
+				}
+			}
+		}
+
 		// Alignment: in every visible grid, each row's items share a top, each column one start
 		// edge, and the gaps between neighbours are equal.
 		for (const grid of document.querySelectorAll<HTMLElement>("body *")) {
@@ -848,7 +992,7 @@ test.describe("admin layout suite", () => {
 				const expectFail = !!known && (!known.only || known.only === deviceOf(screen.width));
 				if (expectFail)
 					testInfo.annotations.push({ type: "known layout failure", description: known.why });
-				test.fail(expectFail && !known.unsteady);
+				test.fail(expectFail);
 				test.setTimeout(60_000);
 
 				// Phones and tablets are touch screens, so coarse-pointer styles apply as on a device.
@@ -870,7 +1014,6 @@ test.describe("admin layout suite", () => {
 						serverInfo,
 						testInfo,
 						name,
-						expectFail && known.unsteady ? known.checks : [],
 					);
 				} finally {
 					await context.close();
@@ -889,7 +1032,6 @@ async function check(
 	serverInfo: ServerInfo,
 	testInfo: TestInfo,
 	name: string,
-	unsteady: Check[],
 ) {
 	await open(page, target.url, variant, serverInfo);
 	const problems = await measure(page, phone).catch(async () => {
@@ -906,15 +1048,6 @@ async function check(
 		if (debug === "1") console.log(line);
 		else appendFileSync(debug, line);
 	}
-	for (const known of unsteady) {
-		if (problems[known]!.length > 0) {
-			testInfo.annotations.push({
-				type: "unsteady layout failure",
-				description: known + ": " + problems[known]!.join("; "),
-			});
-		}
-		problems[known] = [];
-	}
 	const listOrDashboard = LIST_OR_DASHBOARD.test(path);
 	if (!listOrDashboard) problems.window = [];
 	expect(problems, "layout problems on " + name).toEqual({
@@ -927,6 +1060,9 @@ async function check(
 		"icon labels": [],
 		"native controls": [],
 		"grey values": [],
+		"same size": [],
+		orphans: [],
+		"cut-off placeholders": [],
 		alignment: [],
 		"tap targets": [],
 	});

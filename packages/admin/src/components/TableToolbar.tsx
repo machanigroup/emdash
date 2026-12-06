@@ -4,6 +4,13 @@ import type * as React from "react";
 
 import { cn } from "../lib/utils.js";
 
+/**
+ * One size for the filter-bar controls of every list page: Kumo's base size (36px), and 40px on
+ * phones, so each one is a comfortable tap target.
+ */
+export const FILTER_CONTROL_SIZE = "base";
+export const FILTER_CONTROL_CLASS = "max-sm:h-10";
+
 interface TableToolbarProps {
 	children: React.ReactNode;
 	trailing?: React.ReactNode;
@@ -40,13 +47,20 @@ export function TableToolbarSearch({
 	onChange,
 	placeholder,
 	"aria-label": ariaLabel,
-	size = "sm",
+	size = FILTER_CONTROL_SIZE,
 	maxLength,
 	className,
 	inputRef,
 }: TableToolbarSearchProps) {
 	return (
-		<InputGroup size={size} className={cn("w-full min-w-0 sm:w-64 sm:flex-none", className)}>
+		<InputGroup
+			size={size}
+			className={cn(
+				FILTER_CONTROL_CLASS,
+				"min-w-0 flex-1 basis-40 sm:w-64 sm:flex-none sm:basis-auto",
+				className,
+			)}
+		>
 			<InputGroup.Addon>
 				<MagnifyingGlass className="h-4 w-4" aria-hidden="true" />
 			</InputGroup.Addon>
