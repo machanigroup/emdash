@@ -25,7 +25,7 @@ const { POST: registerOptions } =
 	await import("../../../src/astro/routes/api/auth/passkey/register/options.js");
 const { POST: registerVerify } =
 	await import("../../../src/astro/routes/api/auth/passkey/register/verify.js");
-const { DELETE: removePasskey } =
+const { DELETE: removePasskey, PATCH: renamePasskey } =
 	await import("../../../src/astro/routes/api/auth/passkey/[id].js");
 
 const CLIENT_IP = "203.0.113.9";
@@ -54,6 +54,7 @@ describe("adding a passkey needs a fresh sign-in", () => {
 	});
 
 	afterEach(async () => {
+		vi.restoreAllMocks();
 		await teardownTestDatabase(db);
 	});
 
@@ -219,6 +220,164 @@ describe("adding a passkey needs a fresh sign-in", () => {
 		expect(entries.find((entry) => entry.action === "passkey_remove")).toMatchObject({
 			...expected,
 			resourceId: other.data.passkey.id,
+		});
+	});
+
+	async function addPasskey(session: unknown, name = "Work laptop") {
+		const response = await registerVerify(
+			context("register/verify", session, { body: { ...credential, name } }),
+		);
+		expect(response.status).toBe(200);
+		return ((await response.json()) as { data: { passkey: { id: string } } }).data.passkey.id;
+	}
+
+	function remove(session: unknown, id: string) {
+		return removePasskey(context(id, session, { method: "DELETE", params: { id } }));
+	}
+
+	describe("removing a passkey", () => {
+		it("needs a fresh sign-in too, and records the refused attempt", async () => {
+			const fresh = await signedIn("passkey");
+			const first = await addPasskey(fresh.session);
+			await addPasskey(fresh.session);
+
+			const stale = await signedIn("oauth", FRESH_SIGN_IN_MAX_AGE_MS + 60_000);
+			const refused = await remove(stale.session, first);
+			expect(refused.status).toBe(403);
+			expect(await errorCode(refused)).toBe("REAUTHENTICATION_REQUIRED");
+			expect(await passkeyCount()).toBe(2);
+
+			const denied = (await auditEntries()).filter((entry) => entry.status === "denied");
+			expect(denied).toEqual([
+				expect.objectContaining({
+					action: "passkey_remove",
+					actorId: "admin-1",
+					actorIp: CLIENT_IP,
+					resourceType: "passkey",
+					resourceId: first,
+					details: { reason: "reauthentication_required" },
+				}),
+			]);
+
+			expect((await remove(fresh.session, first)).status).toBe(200);
+			expect(await passkeyCount()).toBe(1);
+		});
+
+		it.each(["handoff", "external", "legacy"])("refuses a %s session", async (method) => {
+			const fresh = await signedIn("passkey");
+			const first = await addPasskey(fresh.session);
+			await addPasskey(fresh.session);
+			const { session } = await signedIn(method);
+			expect(await errorCode(await remove(session, first))).toBe("REAUTHENTICATION_REQUIRED");
+			expect(await passkeyCount()).toBe(2);
+		});
+
+		it("keeps the passkey when its audit entry can't be saved", async () => {
+			const { session } = await signedIn("passkey");
+			const first = await addPasskey(session);
+			await addPasskey(session);
+
+			vi.spyOn(console, "error").mockImplementation(() => undefined);
+			vi.spyOn(AuditRepository.prototype, "log").mockRejectedValueOnce(
+				new Error("database is busy"),
+			);
+			expect((await remove(session, first)).status).toBe(500);
+			expect(await passkeyCount()).toBe(2);
+			expect((await auditEntries()).filter((entry) => entry.action === "passkey_remove")).toEqual(
+				[],
+			);
+		});
+	});
+
+	describe("refused attempts to add a passkey", () => {
+		it("are audited as denied, without the name", async () => {
+			const stale = await signedIn("passkey", FRESH_SIGN_IN_MAX_AGE_MS + 60_000);
+			await registerOptions(
+				context("register/options", stale.session, { body: { name: "Attacker key" } }),
+			);
+			await verify(stale.session);
+
+			const denied = (await auditEntries()).filter((entry) => entry.status === "denied");
+			expect(denied).toHaveLength(2);
+			for (const entry of denied) {
+				expect(entry).toMatchObject({
+					action: "passkey_add",
+					actorId: "admin-1",
+					actorIp: CLIENT_IP,
+					resourceType: "passkey",
+					resourceId: null,
+					details: { reason: "reauthentication_required" },
+				});
+			}
+		});
+
+		it("still get the fresh sign-in answer when the audit write fails", async () => {
+			const stale = await signedIn("passkey", FRESH_SIGN_IN_MAX_AGE_MS + 60_000);
+			vi.spyOn(console, "error").mockImplementation(() => undefined);
+			vi.spyOn(AuditRepository.prototype, "log").mockRejectedValueOnce(
+				new Error("database is busy"),
+			);
+			expect(await errorCode(await verify(stale.session))).toBe("REAUTHENTICATION_REQUIRED");
+		});
+	});
+
+	it("saves no passkey when its audit entry can't be saved", async () => {
+		const { session } = await signedIn("passkey");
+		vi.spyOn(console, "error").mockImplementation(() => undefined);
+		vi.spyOn(AuditRepository.prototype, "log").mockRejectedValueOnce(new Error("database is busy"));
+		expect((await verify(session)).status).toBe(500);
+		expect(await passkeyCount()).toBe(0);
+		expect((await auditEntries()).filter((entry) => entry.action === "passkey_add")).toEqual([]);
+
+		// The same session can try again, and the passkey is saved with its entry.
+		expect((await verify(session)).status).toBe(200);
+		expect(await passkeyCount()).toBe(1);
+	});
+
+	describe("passkey names", () => {
+		const tooLong = "a".repeat(101);
+		const unprintable = [
+			"Work\u0007laptop",
+			"Work\nlaptop",
+			"Work\u2028laptop",
+			"Work\u2029laptop",
+		];
+
+		it("accept up to 100 printable characters", async () => {
+			const { session } = await signedIn("passkey");
+			const id = await addPasskey(session, "a".repeat(100));
+			const renamed = await renamePasskey(
+				context(id, session, { method: "PATCH", params: { id }, body: { name: "Café key 2" } }),
+			);
+			expect(renamed.status).toBe(200);
+		});
+
+		it.each([tooLong, ...unprintable])("refuse %j when adding a passkey", async (name) => {
+			const { session } = await signedIn("passkey");
+			const options = await registerOptions(
+				context("register/options", session, { body: { name } }),
+			);
+			expect(options.status).toBe(400);
+			const verified = await registerVerify(
+				context("register/verify", session, { body: { ...credential, name } }),
+			);
+			expect(verified.status).toBe(400);
+			expect(await passkeyCount()).toBe(0);
+		});
+
+		it.each([tooLong, ...unprintable])("refuse %j when renaming a passkey", async (name) => {
+			const { session } = await signedIn("passkey");
+			const id = await addPasskey(session);
+			const renamed = await renamePasskey(
+				context(id, session, { method: "PATCH", params: { id }, body: { name } }),
+			);
+			expect(renamed.status).toBe(400);
+			const row = await db
+				.selectFrom("credentials")
+				.select("name")
+				.where("id", "=", id)
+				.executeTakeFirstOrThrow();
+			expect(row.name).toBe("Work laptop");
 		});
 	});
 });

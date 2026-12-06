@@ -1,6 +1,7 @@
 /**
  * Adding a passkey from Settings, Security needs a sign-in from the last 5 minutes, so a stolen
- * session can't add a passkey of its own and then use it to pass "Confirm it's you".
+ * session can't add a passkey of its own and then use it to pass "Confirm it's you". Removing one
+ * needs the same, so a stolen session can't lock the owner out.
  */
 
 import { test, expect } from "../fixtures";
@@ -41,7 +42,9 @@ test.describe("Adding a passkey", () => {
 		}
 	});
 
-	test("someone who just signed in with a passkey adds another one", async ({ browser }) => {
+	test("someone who just signed in with a passkey adds another one and removes it", async ({
+		browser,
+	}) => {
 		test.setTimeout(120_000);
 		const context = await createUser(browser, { role: Role.EDITOR, name: "Second Key" });
 		try {
@@ -63,6 +66,21 @@ test.describe("Adding a passkey", () => {
 				expect(((await passkeys.json()) as { data: { items: unknown[] } }).data.items).toHaveLength(
 					2,
 				);
+
+				const remove = page.getByRole("button", { name: /^Remove / }).first();
+				await remove.click();
+				const removed = page.waitForResponse(
+					(response) =>
+						response.request().method() === "DELETE" &&
+						new URL(response.url()).pathname.startsWith("/_emdash/api/auth/passkey/"),
+				);
+				await page.getByRole("button", { name: "Remove", exact: true }).click();
+				expect((await removed).status()).toBe(200);
+				await expect(page.getByText("Passkey removed")).toBeVisible({ timeout: 15000 });
+				await expect(page.getByRole("dialog", { name: "Confirm it's you" })).toHaveCount(0);
+
+				const after = await page.request.get("/_emdash/api/auth/passkey");
+				expect(((await after.json()) as { data: { items: unknown[] } }).data.items).toHaveLength(1);
 			} finally {
 				await removeAuthenticator();
 			}

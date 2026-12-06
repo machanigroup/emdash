@@ -189,7 +189,7 @@ msgstr "(nebūtina)"
 msgid "(pre-release)"
 msgstr "(išankstinė versija)"
 
-#: packages/admin/src/components/settings/PasskeyItem.tsx:131
+#: packages/admin/src/components/settings/PasskeyItem.tsx:133
 msgid "(synced)"
 msgstr "(sinchronizuota)"
 
@@ -2309,12 +2309,12 @@ msgstr ""
 msgid "Add a member"
 msgstr ""
 
-#: packages/admin/src/components/settings/SecuritySettings.tsx:169
+#: packages/admin/src/components/settings/SecuritySettings.tsx:182
 msgid "Add a new passkey"
 msgstr "Pridėti naują prieigos raktą"
 
 #. placeholder {0}: window.location.host
-#: packages/admin/src/components/settings/SecuritySettings.tsx:175
+#: packages/admin/src/components/settings/SecuritySettings.tsx:188
 msgid "Add a passkey for {0}"
 msgstr "Pridėti prieigos raktą paskyrai „{0}“"
 
@@ -2543,7 +2543,7 @@ msgstr ""
 msgid "Add one or more link buttons"
 msgstr "Pridėkite vieną ar kelis nuorodų mygtukus"
 
-#: packages/admin/src/components/settings/SecuritySettings.tsx:206
+#: packages/admin/src/components/settings/SecuritySettings.tsx:219
 msgid "Add Passkey"
 msgstr "Pridėti prieigos raktą"
 
@@ -2719,7 +2719,7 @@ msgstr "Pridėta:"
 msgid "Adding {0} of {1}..."
 msgstr ""
 
-#: packages/admin/src/components/settings/SecuritySettings.tsx:226
+#: packages/admin/src/components/settings/SecuritySettings.tsx:253
 msgid "Adding a passkey needs a sign-in from the last 5 minutes."
 msgstr ""
 
@@ -3074,7 +3074,7 @@ msgstr "Ankstesnis šio paketo importavimas sustojo pradėjus įrašyti duomenis
 msgid "An earlier import of this package wrote to this site before it was abandoned. Reset this site or set up a new one before importing again."
 msgstr "Ankstesnio šio paketo importavimo metu į svetainę įrašyta duomenų, kol importavimas buvo nutrauktas. Prieš importuodami dar kartą, atkurkite pradinę svetainės būseną arba sukurkite naują svetainę."
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:236
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:237
 msgid "An encrypted digital key you unlock using your fingerprint, face, PIN, or device password."
 msgstr "Šifruotas skaitmeninis raktas, kurį atrakinate piršto atspaudu, veido atpažinimu, PIN kodu arba įrenginio slaptažodžiu."
 
@@ -3115,9 +3115,9 @@ msgstr ""
 #: packages/admin/src/components/settings/ReviewSettings.tsx:77
 #: packages/admin/src/components/settings/ReviewSettings.tsx:106
 #: packages/admin/src/components/settings/ReviewSettings.tsx:107
-#: packages/admin/src/components/settings/SecuritySettings.tsx:60
-#: packages/admin/src/components/settings/SecuritySettings.tsx:76
-#: packages/admin/src/components/settings/SecuritySettings.tsx:133
+#: packages/admin/src/components/settings/SecuritySettings.tsx:63
+#: packages/admin/src/components/settings/SecuritySettings.tsx:83
+#: packages/admin/src/components/settings/SecuritySettings.tsx:146
 #: packages/admin/src/components/settings/SeoSettings.tsx:88
 #: packages/admin/src/components/settings/SeoSettings.tsx:150
 #: packages/admin/src/components/settings/SeoSettings.tsx:151
@@ -3348,7 +3348,7 @@ msgstr "Patvirtinti šį eksportavimą?"
 msgid "Approve this import?"
 msgstr "Patvirtinti šį importavimą?"
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:646
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:647
 msgid "Approve with that device's face, fingerprint, PIN, or passcode."
 msgstr "Patvirtinkite tame įrenginyje naudodami veido atpažinimą, piršto atspaudą, PIN kodą arba atrakinimo kodą."
 
@@ -3521,7 +3521,7 @@ msgstr ""
 
 #. placeholder {0}: error.message
 #: packages/admin/src/components/auth/PasskeyLogin.tsx:274
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:438
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:439
 msgid "Authentication error: {0}"
 msgstr "Tapatybės patvirtinimo klaida: {0}"
 
@@ -3534,7 +3534,7 @@ msgid "Authentication failed"
 msgstr "Nepavyko patvirtinti tapatybės"
 
 #. placeholder {0}: manifest?.authMode
-#: packages/admin/src/components/settings/SecuritySettings.tsx:120
+#: packages/admin/src/components/settings/SecuritySettings.tsx:133
 msgid "Authentication is managed by an external provider ({0}). Passkey settings are not available when using external authentication."
 msgstr "Tapatybės patvirtinimą valdo išorinis teikėjas ({0}). Naudojant išorinį tapatybės patvirtinimą, prieigos raktų nustatymai nepasiekiami."
 
@@ -3665,10 +3665,10 @@ msgstr "Profilio paveikslėlis"
 msgid "visualEditing.back"
 msgstr "Atgal"
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:628
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:665
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:702
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:748
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:629
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:666
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:703
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:749
 #: packages/admin/src/components/BulkTagDialog.tsx:501
 #: packages/admin/src/components/FieldEditor.tsx:1840
 #: packages/admin/src/components/MediaDetailPanel.tsx:1849
@@ -4106,7 +4106,7 @@ msgstr "Nepavyko prisijungti prie „EmDash“"
 #: packages/admin/src/components/settings/ApiTokenSettings.tsx:326
 #: packages/admin/src/components/settings/ChangeDomainDialog.tsx:216
 #: packages/admin/src/components/settings/ItDashboardTokens.tsx:102
-#: packages/admin/src/components/settings/SecuritySettings.tsx:181
+#: packages/admin/src/components/settings/SecuritySettings.tsx:194
 #: packages/admin/src/components/tasks/TaskDialog.tsx:135
 #: packages/admin/src/components/TaxonomyManager.tsx:524
 #: packages/admin/src/components/TaxonomyManager.tsx:825
@@ -4142,7 +4142,7 @@ msgstr ""
 msgid "Cancel remaining"
 msgstr "Atšaukti likusius"
 
-#: packages/admin/src/components/settings/PasskeyItem.tsx:121
+#: packages/admin/src/components/settings/PasskeyItem.tsx:123
 msgid "Cancel rename"
 msgstr "Atšaukti pervardijimą"
 
@@ -4514,7 +4514,7 @@ msgstr ""
 msgid "Checking the package"
 msgstr "Tikrinamas paketas"
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:493
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:494
 msgid "Checking this device for passkey support..."
 msgstr "Tikrinama, ar šis įrenginys palaiko prieigos raktus..."
 
@@ -4549,7 +4549,7 @@ msgstr "Pasirinkite kolekciją."
 msgid "Choose a content type."
 msgstr "Pasirinkite turinio tipą."
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:577
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:578
 msgid "Choose a credential manager on this device, another device, or a security key."
 msgstr "Pasirinkite prisijungimo duomenų tvarkytuvę šiame įrenginyje, kitą įrenginį arba saugos raktą."
 
@@ -4638,7 +4638,7 @@ msgstr "Pasirinkite vaizdo įrašą iš bibliotekos arba įkelkite naują."
 msgid "Choose an image from the library or upload a new one."
 msgstr "Pasirinkite paveikslėlį iš bibliotekos arba įkelkite naują."
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:567
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:568
 msgid "Choose another option"
 msgstr "Pasirinkti kitą parinktį"
 
@@ -4700,7 +4700,7 @@ msgstr ""
 msgid "Choose the same package file again to finish uploading it."
 msgstr "Dar kartą pasirinkite tą patį paketo failą, kad baigtumėte jį įkelti."
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:187
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:188
 msgid "Choose Touch ID or another available credential manager, then confirm with your fingerprint or Mac password."
 msgstr "Pasirinkite „Touch ID“ arba kitą prieinamą prisijungimo duomenų tvarkytuvę ir patvirtinkite piršto atspaudu arba „Mac“ slaptažodžiu."
 
@@ -4744,7 +4744,7 @@ msgstr "Pasirinkite, kuri data bus rodoma turinio sąraše."
 msgid "Choose which file types people can upload to this site, and how large each type can be."
 msgstr ""
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:180
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:181
 msgid "Choose Windows Hello or another available credential manager, then confirm with your PIN, fingerprint, or face."
 msgstr "Pasirinkite „Windows Hello“ arba kitą prieinamą prisijungimo duomenų tvarkytuvę ir patvirtinkite PIN kodu, piršto atspaudu arba veido atpažinimu."
 
@@ -5229,15 +5229,15 @@ msgstr ""
 msgid "Confirm magic link"
 msgstr "Patvirtinti prisijungimo nuorodą"
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:208
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:209
 msgid "Confirm using the secure prompt from your device or credential manager."
 msgstr "Patvirtinkite saugiame įrenginio arba prisijungimo duomenų tvarkytuvės lange."
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:194
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:195
 msgid "Confirm with Face ID, Touch ID, or your device passcode."
 msgstr "Patvirtinkite naudodami „Face ID“, „Touch ID“ arba įrenginio atrakinimo kodą."
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:201
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:202
 msgid "Confirm with your fingerprint, face, or PIN."
 msgstr "Patvirtinkite piršto atspaudu, veido atpažinimu arba PIN kodu."
 
@@ -5419,7 +5419,7 @@ msgstr "Turinys praleistas, nes jau yra"
 msgid "Content Write"
 msgstr "Turinio rašymas"
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:274
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:275
 #: packages/admin/src/components/MagicLinkConfirmPage.tsx:82
 #: packages/admin/src/components/SignupPage.tsx:112
 msgid "Continue"
@@ -5461,7 +5461,7 @@ msgstr "Tęskite naudodami {0}."
 msgid "Continue with {name}"
 msgstr ""
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:673
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:674
 msgid "Continue with another device"
 msgstr "Tęsti kitame įrenginyje"
 
@@ -5470,7 +5470,7 @@ msgstr "Tęsti kitame įrenginyje"
 msgid "Continue with passkey"
 msgstr ""
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:710
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:711
 msgid "Continue with security key"
 msgstr "Tęsti naudojant saugos raktą"
 
@@ -5943,7 +5943,7 @@ msgstr "Sukurkite ryšį, kad šio tipo įrašai galėtų nurodyti kito turinio 
 msgid "Create organization"
 msgstr ""
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:741
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:742
 msgid "Create passkey"
 msgstr "Sukurti prieigos raktą"
 
@@ -6866,7 +6866,7 @@ msgstr "Įrenginio kodas"
 msgid "Device-bound"
 msgstr "Susietas su įrenginiu"
 
-#: packages/admin/src/components/settings/PasskeyItem.tsx:78
+#: packages/admin/src/components/settings/PasskeyItem.tsx:79
 msgid "Device-bound passkey"
 msgstr "Su įrenginiu susietas prieigos raktas"
 
@@ -7383,7 +7383,7 @@ msgstr "pvz., importas, tinklaraštis"
 msgid "e.g., CI/CD Pipeline"
 msgstr "pvz., CI/CD procesas"
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:765
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:767
 msgid "e.g., MacBook Pro, iPhone"
 msgstr "pvz., MacBook Pro, iPhone"
 
@@ -7913,7 +7913,7 @@ msgstr "Aptiktas įskiepis „EmDash Exporter“! Galite importuoti tiesiogiai."
 msgid "EmDash is scanning existing content."
 msgstr "„EmDash“ peržiūri esamą turinį."
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:744
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:745
 msgid "EmDash never receives your PIN, password, or biometric information."
 msgstr "„EmDash“ niekada negauna jūsų PIN kodo, slaptažodžio ar biometrinių duomenų."
 
@@ -8505,7 +8505,7 @@ msgstr "Nepavyko pridėti domeno"
 msgid "Failed to add member"
 msgstr ""
 
-#: packages/admin/src/components/settings/SecuritySettings.tsx:194
+#: packages/admin/src/components/settings/SecuritySettings.tsx:207
 msgid "Failed to add passkey"
 msgstr "Nepavyko pridėti prieigos rakto"
 
@@ -8636,7 +8636,7 @@ msgstr "Nepavyko sukurti prisijungimo nuorodos"
 msgid "Failed to create admin"
 msgstr "Nepavyko sukurti administratoriaus paskyros"
 
-#: packages/admin/src/lib/api/users.ts:313
+#: packages/admin/src/lib/api/users.ts:316
 msgid "Failed to create allowed domain"
 msgstr "Nepavyko pridėti leidžiamo domeno"
 
@@ -8764,7 +8764,7 @@ msgstr "Nepavyko sukurti valdiklių srities"
 msgid "Failed to delete"
 msgstr "Nepavyko ištrinti"
 
-#: packages/admin/src/lib/api/users.ts:351
+#: packages/admin/src/lib/api/users.ts:354
 msgid "Failed to delete allowed domain"
 msgstr "Nepavyko ištrinti leidžiamo domeno"
 
@@ -8816,7 +8816,7 @@ msgstr "Nepavyko ištrinti meniu"
 msgid "Failed to delete menu item"
 msgstr "Nepavyko ištrinti meniu punkto"
 
-#: packages/admin/src/lib/api/users.ts:262
+#: packages/admin/src/lib/api/users.ts:265
 msgid "Failed to delete passkey"
 msgstr "Nepavyko ištrinti prieigos rakto"
 
@@ -8952,7 +8952,7 @@ msgstr "Nepavyko atlikti importavimo"
 msgid "Failed to fetch 404 summary"
 msgstr "Nepavyko gauti 404 klaidų suvestinės"
 
-#: packages/admin/src/lib/api/users.ts:297
+#: packages/admin/src/lib/api/users.ts:300
 msgid "Failed to fetch allowed domains"
 msgstr "Nepavyko gauti leidžiamų domenų sąrašo"
 
@@ -9079,7 +9079,7 @@ msgstr "Nepavyko gauti meniu sąrašo"
 msgid "Failed to fetch orphaned tables"
 msgstr "Nepavyko gauti nesusietų lentelių sąrašo"
 
-#: packages/admin/src/lib/api/users.ts:234
+#: packages/admin/src/lib/api/users.ts:237
 msgid "Failed to fetch passkeys"
 msgstr "Nepavyko gauti prieigos raktų"
 
@@ -9223,7 +9223,7 @@ msgstr "Nepavyko sukurti peržiūros URL adreso"
 msgid "Failed to get authentication options"
 msgstr "Nepavyko gauti tapatybės patvirtinimo parinkčių"
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:336
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:337
 msgid "Failed to get registration options"
 msgstr "Nepavyko gauti registracijos parinkčių"
 
@@ -9399,7 +9399,7 @@ msgstr ""
 msgid "Failed to load other sites' media libraries"
 msgstr ""
 
-#: packages/admin/src/components/settings/SecuritySettings.tsx:132
+#: packages/admin/src/components/settings/SecuritySettings.tsx:145
 msgid "Failed to load passkeys"
 msgstr "Nepavyko įkelti prieigos raktų"
 
@@ -9627,8 +9627,8 @@ msgstr ""
 msgid "Failed to remove member"
 msgstr ""
 
-#: packages/admin/src/components/settings/PasskeyItem.tsx:73
-#: packages/admin/src/components/settings/SecuritySettings.tsx:75
+#: packages/admin/src/components/settings/PasskeyItem.tsx:74
+#: packages/admin/src/components/settings/SecuritySettings.tsx:82
 msgid "Failed to remove passkey"
 msgstr "Nepavyko pašalinti prieigos rakto"
 
@@ -9664,8 +9664,8 @@ msgstr "Nepavyko pervadinti medijos aplanko"
 msgid "Failed to rename organization"
 msgstr ""
 
-#: packages/admin/src/components/settings/SecuritySettings.tsx:59
-#: packages/admin/src/lib/api/users.ts:250
+#: packages/admin/src/components/settings/SecuritySettings.tsx:62
+#: packages/admin/src/lib/api/users.ts:253
 msgid "Failed to rename passkey"
 msgstr "Nepavyko pervadinti prieigos rakto"
 
@@ -9941,7 +9941,7 @@ msgstr "Nepavyko atnaujinti"
 msgid "Failed to update {0}"
 msgstr "Nepavyko atnaujinti „{0}“"
 
-#: packages/admin/src/lib/api/users.ts:335
+#: packages/admin/src/lib/api/users.ts:338
 msgid "Failed to update allowed domain"
 msgstr "Nepavyko atnaujinti leidžiamo domeno"
 
@@ -10083,7 +10083,7 @@ msgstr "Nepavyko patvirtinti tapatybės"
 msgid "Failed to verify plugin"
 msgstr "Nepavyko patikrinti įskiepio"
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:412
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:413
 msgid "Failed to verify registration"
 msgstr "Nepavyko patvirtinti registracijos"
 
@@ -10570,7 +10570,7 @@ msgstr "Įveskite naują šio meniu etiketę."
 msgid "Give this navigation a label and a site identifier."
 msgstr "Įveskite šio naršymo meniu etiketę ir svetainės identifikatorių."
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:769
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:771
 msgid "Give this passkey a name to help you identify it later."
 msgstr "Pavadinkite šį prieigos raktą, kad vėliau jį atpažintumėte."
 
@@ -11054,7 +11054,7 @@ msgstr "https://yoursite.com"
 msgid "I’ve completed these steps and understand tracking can’t be turned off."
 msgstr "Atlikau šiuos veiksmus ir suprantu, kad stebėjimo išjungti nebegalėsiu."
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:554
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:555
 msgid "I've set it up — check again"
 msgstr "Viskas nustatyta, tikrinti dar kartą"
 
@@ -11396,7 +11396,7 @@ msgstr ""
 msgid "In trash"
 msgstr "Šiukšlinėje"
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:536
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:537
 msgid "In Windows Settings, open Accounts, then Sign-in options, and set up a PIN. Fingerprint and face recognition are optional."
 msgstr "„Windows“ nustatymuose atverkite „Paskyros“, tada „Prisijungimo parinktys“ ir nustatykite PIN kodą. Piršto atspaudo ar veido atpažinimo nustatyti nebūtina."
 
@@ -11515,7 +11515,7 @@ msgstr "Įterpti HTML"
 msgid "Insert image"
 msgstr "Įterpti paveikslėlį"
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:691
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:692
 msgid "Insert or tap your security key when the browser asks."
 msgstr "Naršyklei paprašius, prijunkite arba palieskite saugos raktą."
 
@@ -11748,7 +11748,7 @@ msgstr ""
 msgid "It has formatting this editor can’t keep."
 msgstr "Turinyje yra formatavimo, kurio ši rengyklė negali išsaugoti."
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:507
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:508
 msgid "It is stored by the authenticator or credential manager you selected in the secure system prompt."
 msgstr "Jį saugo tapatybės patvirtinimo priemonė arba prisijungimo duomenų tvarkytuvė, kurią pasirinkote saugiame sistemos lange."
 
@@ -12075,7 +12075,7 @@ msgstr "Paskutinį kartą atnaujinta (numatytoji tvarka)"
 
 #: packages/admin/src/components/settings/ApiTokenSettings.tsx:476
 #: packages/admin/src/components/settings/ItDashboardTokens.tsx:254
-#: packages/admin/src/components/settings/PasskeyItem.tsx:134
+#: packages/admin/src/components/settings/PasskeyItem.tsx:136
 msgid "Last used"
 msgstr "Paskutinį kartą naudota"
 
@@ -12556,7 +12556,7 @@ msgstr "Įkeliami valdikliai..."
 #: packages/admin/src/components/settings/BackupSettings.tsx:156
 #: packages/admin/src/components/settings/EmailSettings.tsx:192
 #: packages/admin/src/components/settings/LandingPageSetting.tsx:72
-#: packages/admin/src/components/settings/SecuritySettings.tsx:108
+#: packages/admin/src/components/settings/SecuritySettings.tsx:121
 #: packages/admin/src/components/settings/SessionList.tsx:102
 #: packages/admin/src/components/settings/TransferSettings.tsx:58
 #: packages/admin/src/components/tasks/ForMePage.tsx:494
@@ -12764,7 +12764,7 @@ msgid "Manage URL redirects and view 404 errors."
 msgstr "Tvarkykite URL peradresavimus ir peržiūrėkite 404 klaidas."
 
 #: packages/admin/src/components/Settings.tsx:124
-#: packages/admin/src/components/settings/SecuritySettings.tsx:98
+#: packages/admin/src/components/settings/SecuritySettings.tsx:111
 msgid "Manage your passkeys and authentication"
 msgstr "Tvarkykite savo prieigos raktus ir tapatybės patvirtinimo nustatymus."
 
@@ -13774,12 +13774,12 @@ msgid "Next screenshot"
 msgstr "Kita ekrano kopija"
 
 #. placeholder {0}: platformCopy.name
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:726
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:727
 msgid "Next, {0} will open"
 msgstr "Toliau atsivers {0}"
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:652
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:689
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:653
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:690
 msgid "Next, the browser's passkey window will open"
 msgstr "Toliau naršyklėje atsivers prieigos rakto langas"
 
@@ -13862,7 +13862,7 @@ msgstr ""
 msgid "No brand assets yet."
 msgstr ""
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:585
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:586
 msgid "No built-in passkey authenticator found"
 msgstr "Integruota prieigos raktų tapatybės patvirtinimo priemonė nerasta"
 
@@ -14276,7 +14276,7 @@ msgstr "Be pirminio elemento (aukščiausias lygis)"
 msgid "No passkeys registered"
 msgstr "Neužregistruotas nė vienas prieigos raktas"
 
-#: packages/admin/src/components/settings/SecuritySettings.tsx:163
+#: packages/admin/src/components/settings/SecuritySettings.tsx:176
 msgid "No passkeys registered yet."
 msgstr "Prieigos raktų dar neužregistruota."
 
@@ -14489,7 +14489,7 @@ msgstr ""
 msgid "No widget areas yet. Create one to get started."
 msgstr "Valdiklių sričių dar nėra. Sukurkite pirmąją sritį."
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:584
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:585
 msgid "No Windows Hello authenticator found"
 msgstr "„Windows Hello“ tapatybės patvirtinimo priemonė nerasta"
 
@@ -14943,7 +14943,7 @@ msgstr "Atverti valdymo skydą"
 msgid "Open the sign-in page at the new address:"
 msgstr "Atverkite prisijungimo puslapį naujuoju adresu:"
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:545
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:546
 msgid "Open Windows settings"
 msgstr "Atverti „Windows“ nustatymus"
 
@@ -15263,36 +15263,36 @@ msgstr "Išlaikyta"
 msgid "Passkey"
 msgstr ""
 
-#: packages/admin/src/components/settings/SecuritySettings.tsx:94
+#: packages/admin/src/components/settings/SecuritySettings.tsx:107
 msgid "Passkey added successfully"
 msgstr "Prieigos raktas pridėtas"
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:505
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:506
 msgid "Passkey created"
 msgstr "Prieigos raktas sukurtas"
 
-#: packages/admin/src/components/settings/PasskeyItem.tsx:103
-#: packages/admin/src/components/settings/PasskeyItem.tsx:104
+#: packages/admin/src/components/settings/PasskeyItem.tsx:105
+#: packages/admin/src/components/settings/PasskeyItem.tsx:106
 msgid "Passkey name"
 msgstr "Prieigos rakto pavadinimas"
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:761
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:762
 msgid "Passkey Name (optional)"
 msgstr "Prieigos rakto pavadinimas (neprivaloma)"
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:784
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:786
 msgid "Passkey registered successfully!"
 msgstr "Prieigos raktas užregistruotas!"
 
-#: packages/admin/src/components/settings/SecuritySettings.tsx:71
+#: packages/admin/src/components/settings/SecuritySettings.tsx:74
 msgid "Passkey removed"
 msgstr "Prieigos raktas pašalintas"
 
-#: packages/admin/src/components/settings/SecuritySettings.tsx:55
+#: packages/admin/src/components/settings/SecuritySettings.tsx:58
 msgid "Passkey renamed"
 msgstr "Prieigos raktas pervadintas"
 
-#: packages/admin/src/components/settings/SecuritySettings.tsx:144
+#: packages/admin/src/components/settings/SecuritySettings.tsx:157
 #: packages/admin/src/components/users/UserList.tsx:116
 msgid "Passkeys"
 msgstr "Prieigos raktai"
@@ -15302,7 +15302,7 @@ msgstr "Prieigos raktai"
 msgid "Passkeys ({0})"
 msgstr "Prieigos raktai ({0})"
 
-#: packages/admin/src/components/settings/SecuritySettings.tsx:145
+#: packages/admin/src/components/settings/SecuritySettings.tsx:158
 msgid "Passkeys are a secure, passwordless way to sign in to your account. You can register multiple passkeys for different devices."
 msgstr "Prieigos raktai leidžia saugiai prisijungti prie paskyros be slaptažodžio. Galite užregistruoti kelis prieigos raktus skirtingiems įrenginiams."
 
@@ -15311,7 +15311,7 @@ msgid "Passkeys from the old address don't work there. Sign in with an email lin
 msgstr "Senuoju adresu sukurti prieigos raktai ten neveiks. Prisijunkite naudodami el. paštu gautą nuorodą, tada saugumo nustatymuose pridėkite prieigos raktą."
 
 #: packages/admin/src/components/auth/PasskeyLogin.tsx:297
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:475
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:476
 msgid "Passkeys Not Available Here"
 msgstr "Šiuo adresu prieigos raktai neveikia"
 
@@ -15319,7 +15319,7 @@ msgstr "Šiuo adresu prieigos raktai neveikia"
 msgid "Passkeys only work at the address where they were created."
 msgstr "Prieigos raktai veikia tik tuo adresu, kuriuo jie sukurti."
 
-#: packages/admin/src/components/settings/SecuritySettings.tsx:176
+#: packages/admin/src/components/settings/SecuritySettings.tsx:189
 msgid "Passkeys only work at the address where they were created. Add one here so you can sign in at this address next time."
 msgstr "Prieigos raktai veikia tik tuo adresu, kuriuo jie sukurti. Pridėkite raktą čia, kad kitą kartą galėtumėte juo prisijungti šiuo adresu."
 
@@ -15795,7 +15795,7 @@ msgstr "Išankstinė versija"
 msgid "Preparing categories and tags..."
 msgstr "Ruošiamos kategorijos ir žymos..."
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:326
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:327
 msgid "Preparing registration..."
 msgstr "Ruošiamasi registracijai..."
 
@@ -16408,12 +16408,12 @@ msgstr "Atnaujinkite puslapį arba bandykite dar kartą."
 msgid "Register"
 msgstr "Užregistruoti"
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:273
-#: packages/admin/src/components/settings/SecuritySettings.tsx:201
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:274
+#: packages/admin/src/components/settings/SecuritySettings.tsx:214
 msgid "Register Passkey"
 msgstr "Užregistruoti prieigos raktą"
 
-#: packages/admin/src/components/settings/SecuritySettings.tsx:221
+#: packages/admin/src/components/settings/SecuritySettings.tsx:248
 msgid "Register your new passkey within 5 minutes."
 msgstr ""
 
@@ -16421,11 +16421,11 @@ msgstr ""
 msgid "Registered user"
 msgstr "Registruotas naudotojas"
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:419
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:420
 msgid "Registration failed"
 msgstr "Registracija nepavyko"
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:426
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:427
 msgid "Registration was cancelled or timed out. Please try again."
 msgstr "Registracija atšaukta arba baigėsi jai skirtas laikas. Bandykite dar kartą."
 
@@ -16560,8 +16560,8 @@ msgstr "Pašalinti"
 #: packages/admin/src/components/settings/GeneralSettings.tsx:482
 #: packages/admin/src/components/settings/GeneralSettings.tsx:542
 #: packages/admin/src/components/settings/LandingPageSetting.tsx:97
-#: packages/admin/src/components/settings/PasskeyItem.tsx:160
-#: packages/admin/src/components/settings/PasskeyItem.tsx:182
+#: packages/admin/src/components/settings/PasskeyItem.tsx:162
+#: packages/admin/src/components/settings/PasskeyItem.tsx:184
 #: packages/admin/src/components/settings/SeoSettings.tsx:224
 msgid "Remove"
 msgstr "Pašalinti"
@@ -16574,7 +16574,7 @@ msgstr "Pašalinti"
 #: packages/admin/src/components/MediaUploadDialog.tsx:224
 #: packages/admin/src/components/multisite/BrandAdminsDialog.tsx:84
 #: packages/admin/src/components/plugin-store/DeploymentPluginStorePage.tsx:191
-#: packages/admin/src/components/settings/PasskeyItem.tsx:161
+#: packages/admin/src/components/settings/PasskeyItem.tsx:163
 #: packages/admin/src/components/TaxonomySidebar.tsx:482
 msgid "Remove {0}"
 msgstr "Pašalinti „{0}“"
@@ -16702,11 +16702,11 @@ msgstr "Pašalinti nuorodą"
 msgid "Remove member?"
 msgstr ""
 
-#: packages/admin/src/components/settings/PasskeyItem.tsx:161
+#: packages/admin/src/components/settings/PasskeyItem.tsx:163
 msgid "Remove passkey"
 msgstr "Pašalinti prieigos raktą"
 
-#: packages/admin/src/components/settings/PasskeyItem.tsx:176
+#: packages/admin/src/components/settings/PasskeyItem.tsx:178
 msgid "Remove passkey?"
 msgstr "Pašalinti prieigos raktą?"
 
@@ -16822,6 +16822,10 @@ msgstr "Pašalinta:"
 msgid "Removes the sidebar entry, command palette link, dashboard quick action, and dashboard Content card row; entries stay reachable by URL, API, and plugins"
 msgstr "Pašalina šoninės juostos punktą, komandų paletės nuorodą, valdymo skydo spartųjį veiksmą ir eilutę kortelėje „Turinys“. Įrašai lieka pasiekiami per URL, API ir įskiepius."
 
+#: packages/admin/src/components/settings/SecuritySettings.tsx:236
+msgid "Removing a passkey needs a sign-in from the last 5 minutes."
+msgstr ""
+
 #: packages/admin/src/components/settings/transfer/labels.ts:57
 msgid "Removing starter content"
 msgstr "Šalinamas pradinis turinys"
@@ -16833,17 +16837,17 @@ msgstr "Šalinamas pradinis turinys"
 #: packages/admin/src/components/plugin-store/DeploymentPluginStorePage.tsx:231
 #: packages/admin/src/components/plugin-store/SitePluginStorePage.tsx:108
 #: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:441
-#: packages/admin/src/components/settings/PasskeyItem.tsx:183
+#: packages/admin/src/components/settings/PasskeyItem.tsx:185
 msgid "Removing..."
 msgstr "Šalinama..."
 
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:192
-#: packages/admin/src/components/settings/PasskeyItem.tsx:149
+#: packages/admin/src/components/settings/PasskeyItem.tsx:151
 msgid "Rename"
 msgstr "Pervadinti"
 
 #. placeholder {0}: passkey.name
-#: packages/admin/src/components/settings/PasskeyItem.tsx:150
+#: packages/admin/src/components/settings/PasskeyItem.tsx:152
 msgid "Rename {0}"
 msgstr "Pervadinti „{0}“"
 
@@ -16856,7 +16860,7 @@ msgstr "Pervadinti meniu"
 msgid "Rename organization"
 msgstr ""
 
-#: packages/admin/src/components/settings/PasskeyItem.tsx:150
+#: packages/admin/src/components/settings/PasskeyItem.tsx:152
 msgid "Rename passkey"
 msgstr "Pervadinti prieigos raktą"
 
@@ -17759,7 +17763,7 @@ msgstr "Nepavyko išsaugoti"
 msgid "Save image URL"
 msgstr "Išsaugoti paveikslėlio URL"
 
-#: packages/admin/src/components/settings/PasskeyItem.tsx:112
+#: packages/admin/src/components/settings/PasskeyItem.tsx:114
 msgid "Save name"
 msgstr "Išsaugoti pavadinimą"
 
@@ -17886,7 +17890,7 @@ msgstr "SBOM · {0}"
 msgid "Scan again"
 msgstr ""
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:645
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:646
 msgid "Scan it with a nearby phone or tablet."
 msgstr "Nuskaitykite netoliese esančiu telefonu arba planšetiniu kompiuteriu."
 
@@ -18356,15 +18360,15 @@ msgid "Security contacts"
 msgstr "Kontaktai saugumo klausimais"
 
 #: packages/admin/src/components/auth/PasskeyLogin.tsx:267
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:435
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:436
 msgid "Security error. Make sure you're on a secure connection."
 msgstr "Saugumo klaida. Įsitikinkite, kad naudojate saugų ryšį."
 
 #: packages/admin/src/components/AdminCommandPalette.tsx:272
 #: packages/admin/src/components/Header.tsx:173
 #: packages/admin/src/components/Settings.tsx:119
-#: packages/admin/src/components/settings/SecuritySettings.tsx:97
-#: packages/admin/src/components/settings/SecuritySettings.tsx:119
+#: packages/admin/src/components/settings/SecuritySettings.tsx:110
+#: packages/admin/src/components/settings/SecuritySettings.tsx:132
 #: packages/admin/src/router.tsx:3457
 msgid "Security Settings"
 msgstr "Saugumo nustatymai"
@@ -18785,8 +18789,8 @@ msgstr "Nustatyti medijos failų naudojimo stebėjimą"
 msgid "Set up passkey"
 msgstr ""
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:534
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:602
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:535
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:603
 msgid "Set up Windows Hello"
 msgstr "Nustatyti „Windows Hello“"
 
@@ -19086,7 +19090,7 @@ msgstr ""
 msgid "Sign out all other sessions"
 msgstr ""
 
-#: packages/admin/src/components/settings/SecuritySettings.tsx:228
+#: packages/admin/src/components/settings/SecuritySettings.tsx:255
 msgid "Sign out and sign in again, then add the passkey within 5 minutes."
 msgstr ""
 
@@ -19096,6 +19100,10 @@ msgstr ""
 
 #: packages/admin/src/components/multisite/AccessSection.tsx:51
 msgid "Sign out and sign in again, then make the change within 5 minutes."
+msgstr ""
+
+#: packages/admin/src/components/settings/SecuritySettings.tsx:238
+msgid "Sign out and sign in again, then remove the passkey within 5 minutes."
 msgstr ""
 
 #: packages/admin/src/components/multisite/PeoplePage.tsx:248
@@ -19128,7 +19136,7 @@ msgstr ""
 msgid "Signed in {0}"
 msgstr ""
 
-#: packages/admin/src/components/settings/SecuritySettings.tsx:220
+#: packages/admin/src/components/settings/SecuritySettings.tsx:247
 msgid "Signed in again"
 msgstr ""
 
@@ -19157,8 +19165,12 @@ msgstr "Nepavyko prisijungti. Bandykite dar kartą."
 msgid "Signing in with a provider takes you back to the dashboard. Return to Settings, API tokens and create the token within 5 minutes."
 msgstr ""
 
-#: packages/admin/src/components/settings/SecuritySettings.tsx:227
+#: packages/admin/src/components/settings/SecuritySettings.tsx:254
 msgid "Signing in with a provider takes you back to the dashboard. Return to Settings, Security and add the passkey within 5 minutes."
+msgstr ""
+
+#: packages/admin/src/components/settings/SecuritySettings.tsx:237
+msgid "Signing in with a provider takes you back to the dashboard. Return to Settings, Security and remove the passkey within 5 minutes."
 msgstr ""
 
 #: packages/admin/src/components/multisite/AccessSection.tsx:50
@@ -19169,11 +19181,11 @@ msgstr ""
 msgid "Signing out..."
 msgstr ""
 
-#: packages/admin/src/lib/api/users.ts:431
+#: packages/admin/src/lib/api/users.ts:434
 msgid "Signup completion failed"
 msgstr "Nepavyko užbaigti registracijos"
 
-#: packages/admin/src/lib/api/users.ts:377
+#: packages/admin/src/lib/api/users.ts:380
 msgid "Signup request failed"
 msgstr "Nepavyko pateikti registracijos užklausos"
 
@@ -19852,7 +19864,7 @@ msgstr "Įjungti šviesiąją veikseną"
 msgid "Synced"
 msgstr "Sinchronizuota"
 
-#: packages/admin/src/components/settings/PasskeyItem.tsx:78
+#: packages/admin/src/components/settings/PasskeyItem.tsx:79
 msgid "Synced passkey"
 msgstr "Sinchronizuotas prieigos raktas"
 
@@ -20166,7 +20178,7 @@ msgstr "Administravimo sąsaja atnaujinta"
 msgid "The admin's security policy blocked some resources this block loads, such as external scripts, fonts or frames. Your site may still load them."
 msgstr "Administravimo sąsajos saugumo taisyklės užblokavo dalį šio bloko įkeliamų išteklių, pvz., išorinius scenarijus, šriftus ar įterptuosius rėmelius. Pačioje svetainėje jie vis tiek gali būti įkeliami."
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:200
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:201
 msgid "the Android passkey prompt"
 msgstr "„Android“ prieigos rakto dialogas"
 
@@ -20186,11 +20198,11 @@ msgstr ""
 msgid "The backup was made by a newer version of EmDash. Update this site first."
 msgstr ""
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:654
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:655
 msgid "The browser controls the exact prompt and may offer another compatible method."
 msgstr "Tikslų dialogo tekstą parenka naršyklė. Ji gali pasiūlyti ir kitą tinkamą būdą."
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:644
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:645
 msgid "The browser will usually show a QR code."
 msgstr "Paprastai naršyklė parodo QR kodą."
 
@@ -20231,7 +20243,7 @@ msgstr "Sukūrus ryšį, turinio tipų ir nuorodos dalies keisti nebegalima."
 msgid "The content types and the slug are fixed. What each side is called and how many entries it holds are not."
 msgstr "Turinio tipai ir nuorodos dalis yra fiksuoti. Galite keisti abiejų ryšio pusių pavadinimus ir leidžiamą įrašų skaičių."
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:639
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:640
 msgid "The credential manager on the phone or tablet you choose saves it. EmDash does not receive the passkey."
 msgstr "Prieigos raktą išsaugo pasirinkto telefono arba planšetinio kompiuterio prisijungimo duomenų tvarkytuvė. „EmDash“ šio rakto negauna."
 
@@ -20390,7 +20402,7 @@ msgstr "Nuoroda nustos galioti po 15 minučių."
 msgid "The logo is saved, but this site's media has no public address yet. Give the site a hostname to show it."
 msgstr ""
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:186
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:187
 msgid "the macOS passkey prompt"
 msgstr "„macOS“ prieigos rakto dialogas"
 
@@ -20503,7 +20515,7 @@ msgstr "Paketo failų rodyklė netinkama."
 msgid "The page you're looking for doesn't exist."
 msgstr "Puslapio, kurio ieškote, nėra."
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:684
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:685
 msgid "The passkey is saved on your physical security key and can be used on compatible devices."
 msgstr "Prieigos raktas išsaugotas fiziniame saugos rakte. Jį galima naudoti suderinamuose įrenginiuose."
 
@@ -20722,7 +20734,7 @@ msgstr "Vaizdo įrašas yra medijos bibliotekoje, tačiau šį įrašą dabar ga
 msgid "The whole site"
 msgstr ""
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:179
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:180
 msgid "the Windows passkey prompt"
 msgstr "„Windows“ prieigos rakto dialogas"
 
@@ -21131,7 +21143,7 @@ msgstr "Paketui reikia funkcijų, kurių ši „EmDash“ versija nepalaiko."
 msgid "This package was made by a newer or different version of EmDash."
 msgstr "Paketas sukurtas naudojant naujesnę arba kitokią „EmDash“ versiją."
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:429
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:430
 msgid "This passkey is already registered on this device."
 msgstr "Šis prieigos raktas įrenginyje jau užregistruotas."
 
@@ -21501,7 +21513,7 @@ msgstr ""
 msgid "Token set"
 msgstr ""
 
-#: packages/admin/src/lib/api/users.ts:393
+#: packages/admin/src/lib/api/users.ts:396
 msgid "Token verification failed"
 msgstr "Nepavyko patikrinti registracijos rakto"
 
@@ -21902,7 +21914,7 @@ msgstr "Atrakinti kraštinių santykį"
 msgid "Unnamed application"
 msgstr ""
 
-#: packages/admin/src/components/settings/PasskeyItem.tsx:127
+#: packages/admin/src/components/settings/PasskeyItem.tsx:129
 #: packages/admin/src/components/users/UserDetail.tsx:264
 msgid "Unnamed passkey"
 msgstr "Bevardis prieigos raktas"
@@ -22407,7 +22419,7 @@ msgstr "Naudokite 587 (STARTTLS) arba 465 (tiesioginio TLS) prievadą."
 msgid "Use 63 characters or fewer."
 msgstr "Įveskite iki 63 ženklų."
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:623
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:624
 msgid "Use a security key"
 msgstr "Naudoti saugos raktą"
 
@@ -22415,7 +22427,7 @@ msgstr "Naudoti saugos raktą"
 msgid "Use a URL ending in a recognized image extension, such as .jpg or .png."
 msgstr "Įveskite URL su atpažįstamu paveikslėlio plėtiniu, pvz., .jpg arba .png."
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:613
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:614
 msgid "Use another device"
 msgstr "Naudoti kitą įrenginį"
 
@@ -22609,7 +22621,7 @@ msgid "Verifying your link..."
 msgstr "Tikrinama nuoroda..."
 
 #: packages/admin/src/components/auth/PasskeyLogin.tsx:208
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:372
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:373
 #: packages/admin/src/components/RegistryPluginDetail.tsx:646
 msgid "Verifying..."
 msgstr "Tikrinama..."
@@ -22795,7 +22807,7 @@ msgid "Waiting for my review"
 msgstr ""
 
 #: packages/admin/src/components/auth/PasskeyLogin.tsx:177
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:340
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:341
 msgid "Waiting for passkey..."
 msgstr "Laukiama prieigos rakto..."
 
@@ -22816,7 +22828,7 @@ msgstr "Įspėjimai"
 msgid "Was due"
 msgstr "Turėjo būti paskelbta"
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:588
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:589
 msgid "We checked before opening the browser's passkey prompt so you can choose what happens next."
 msgstr "Prieš atverdami naršyklės prieigos rakto dialogą atlikome patikrą, kad galėtumėte pasirinkti tolesnį veiksmą."
 
@@ -22842,7 +22854,7 @@ msgid "Web address"
 msgstr "Žiniatinklio adresas"
 
 #: packages/admin/src/components/auth/PasskeyLogin.tsx:156
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:319
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:320
 msgid "WebAuthn is not supported in this browser"
 msgstr "Ši naršyklė nepalaiko „WebAuthn“"
 
@@ -22907,7 +22919,7 @@ msgstr "Abiejų ryšio pusių pavadinimai. Jie naudojami su šiuo ryšiu susieti
 msgid "What happened"
 msgstr ""
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:642
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:643
 msgid "What happens next?"
 msgstr "Kas vyks toliau?"
 
@@ -22915,7 +22927,7 @@ msgstr "Kas vyks toliau?"
 msgid "What happens when you import:"
 msgstr "Kas vyksta importuojant:"
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:234
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:235
 msgid "What is a passkey?"
 msgstr "Kas yra prieigos raktas?"
 
@@ -22991,7 +23003,7 @@ msgstr ""
 msgid "Where"
 msgstr ""
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:246
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:247
 msgid "Where is it saved?"
 msgstr "Kur jis išsaugomas?"
 
@@ -23136,15 +23148,15 @@ msgstr "Bus išvalyta išsaugant"
 msgid "Will create"
 msgstr "Bus sukurta"
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:558
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:559
 msgid "Windows Hello still isn't available to this browser. You can try another device or a security key instead."
 msgstr "Šiai naršyklei „Windows Hello“ vis dar nepasiekiama. Pabandykite naudoti kitą įrenginį arba saugos raktą."
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:181
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:182
 msgid "Windows will show which credential manager will save it before creating it."
 msgstr "Prieš sukuriant prieigos raktą „Windows“ parodys, kuri prisijungimo duomenų tvarkytuvė jį išsaugos."
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:224
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:225
 msgid "With a passkey, you don’t need to remember complex passwords"
 msgstr "Naudojant prieigos raktą nereikia įsiminti sudėtingų slaptažodžių"
 
@@ -23287,7 +23299,7 @@ msgstr ""
 msgid "You can view and contribute to the site."
 msgstr "Galite peržiūrėti svetainę ir prisidėti prie jos turinio."
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:511
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:512
 msgid "You can view, rename, or add more passkeys later in Security settings."
 msgstr "Vėliau saugumo nustatymuose galėsite peržiūrėti ir pervadinti prieigos raktus arba pridėti naujų."
 
@@ -23353,11 +23365,11 @@ msgid "You no longer hold this entry"
 msgstr "Nebeturite šio įrašo redagavimo teisės"
 
 #. placeholder {0}: passkey.name
-#: packages/admin/src/components/settings/PasskeyItem.tsx:179
+#: packages/admin/src/components/settings/PasskeyItem.tsx:181
 msgid "You won't be able to use \"{0}\" to sign in anymore. This action cannot be undone."
 msgstr "Prisijungti naudojant „{0}“ nebebus galima. Šio veiksmo atšaukti negalima."
 
-#: packages/admin/src/components/settings/PasskeyItem.tsx:180
+#: packages/admin/src/components/settings/PasskeyItem.tsx:182
 msgid "You won't be able to use this passkey to sign in anymore. This action cannot be undone."
 msgstr "Šiuo prieigos raktu prisijungti nebebus galima. Šio veiksmo atšaukti negalima."
 
@@ -23366,7 +23378,7 @@ msgstr "Šiuo prieigos raktu prisijungti nebebus galima. Šio veiksmo atšaukti 
 msgid "You'll be joining as <0>{0}</0>"
 msgstr "Jums bus suteikta rolė <0>{0}</0>"
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:801
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:803
 msgid "You'll be prompted to use your device's biometric authentication, security key, or PIN."
 msgstr "Jūsų bus paprašyta patvirtinti tapatybę biometriniais duomenimis, saugos raktu arba PIN kodu."
 
@@ -23460,7 +23472,7 @@ msgid "Your account no longer exists. Ask your administrator to invite you again
 msgstr ""
 
 #: packages/admin/src/components/auth/PasskeyLogin.tsx:303
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:481
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:482
 msgid "Your browser doesn't support passkeys. Please use a modern browser like Chrome, Safari, Firefox, or Edge."
 msgstr "Ši naršyklė nepalaiko prieigos raktų. Naudokite šiuolaikinę naršyklę, pvz., „Chrome“, „Safari“, „Firefox“ arba „Edge“."
 
@@ -23476,26 +23488,26 @@ msgstr "Pakeitimai nebesaugomi."
 msgid "Your changes are no longer being saved. Join them to carry on."
 msgstr "Pakeitimai nebesaugomi. Prisijunkite prie kitų redaktorių ir tęskite darbą."
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:202
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:203
 msgid "Your credential manager, such as Google Password Manager, saves it and may sync it to your other devices."
 msgstr "Prisijungimo duomenų tvarkytuvė, pvz., „Google“ slaptažodžių tvarkytuvė, išsaugo prieigos raktą ir gali jį sinchronizuoti su kitais jūsų įrenginiais."
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:188
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:195
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:189
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:196
 msgid "Your credential manager, such as iCloud Keychain, saves it and may sync it to your other devices."
 msgstr "Prisijungimo duomenų tvarkytuvė, pvz., „iCloud Keychain“, išsaugo prieigos raktą ir gali jį sinchronizuoti su kitais jūsų įrenginiais."
 
 #: packages/admin/src/components/auth/PasskeyLogin.tsx:264
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:432
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:433
 msgid "Your device doesn't support the required security features."
 msgstr "Šis įrenginys nepalaiko reikiamų saugumo funkcijų."
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:209
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:210
 msgid "Your device's credential manager saves it and will show you where before creating it."
 msgstr "Prieigos raktą išsaugo įrenginio prisijungimo duomenų tvarkytuvė. Prieš kuriant raktą ji parodys, kur jis bus saugomas."
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:193
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:207
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:194
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:208
 msgid "your device's passkey prompt"
 msgstr "jūsų įrenginio prieigos rakto dialogas"
 

@@ -18,11 +18,12 @@ import { passkeyRegisterVerifyBody } from "#api/schemas.js";
 import { getSiteTitle } from "#api/site-title.js";
 import { getConfiguredAllowedOrigins, validateAllowedOrigins } from "#auth/allowed-origins.js";
 import { createChallengeStore } from "#auth/challenge-store.js";
-import { reauthenticationRequired, signedInRecently } from "#auth/deployment-token-guard.js";
-import { auditPasskey } from "#auth/passkey-audit.js";
+import { signedInRecently } from "#auth/deployment-token-guard.js";
+import { auditPasskey, refusePasskeyChange } from "#auth/passkey-audit.js";
 import { getPasskeyConfig } from "#auth/passkey-config.js";
 import { confirmUserSessionSecondFactor } from "#auth/user-sessions.js";
 import { OptionsRepository } from "#db/repositories/options.js";
+import { withTransaction } from "#db/transaction.js";
 
 import { resolveSessionUser } from "../../../../../session-user.js";
 
@@ -59,7 +60,12 @@ export const POST: APIRoute = async ({ request, locals, session }) => {
 		}
 
 		if (!(await signedInRecently(emdash.db, session, user.id))) {
-			return reauthenticationRequired("add a passkey");
+			return refusePasskeyChange(emdash.db, {
+				action: "passkey_add",
+				actorId: user.id,
+				request,
+				config: emdash.config,
+			});
 		}
 
 		// Parse request body
@@ -97,14 +103,17 @@ export const POST: APIRoute = async ({ request, locals, session }) => {
 		// Clean up pending state
 		await optionsRepo.delete(`emdash:passkey_pending:${user.id}`);
 
-		// Register the passkey
-		const credential = await registerPasskey(adapter, user.id, verified, passKeyName);
-		await auditPasskey(emdash.db, {
-			action: "passkey_add",
-			actorId: user.id,
-			request,
-			config: emdash.config,
-			passkey: { id: credential.id, name: credential.name },
+		// Save the passkey and its audit entry together: a failed audit write leaves no passkey.
+		const credential = await withTransaction(emdash.db, async (trx) => {
+			const saved = await registerPasskey(createKyselyAdapter(trx), user.id, verified, passKeyName);
+			await auditPasskey(trx, {
+				action: "passkey_add",
+				actorId: user.id,
+				request,
+				config: emdash.config,
+				passkey: { id: saved.id, name: saved.name },
+			});
+			return saved;
 		});
 
 		// Whoever holds this session could sign in with the passkey just added,

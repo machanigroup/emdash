@@ -25,6 +25,7 @@ import {
 import * as React from "react";
 
 import { ApiResponseError, apiFetch, parseApiResponse } from "../../lib/api/client";
+import { PASSKEY_NAME_MAX_LENGTH } from "../../lib/api/users";
 import {
 	detectPasskeyPlatform,
 	getPasskeyClientCapabilities,
@@ -762,6 +763,7 @@ export function PasskeyRegistration({
 						type="text"
 						value={passkeyName}
 						onChange={(e) => setPasskeyName(e.target.value)}
+						maxLength={PASSKEY_NAME_MAX_LENGTH}
 						placeholder={t`e.g., MacBook Pro, iPhone`}
 						disabled={state.status === "loading"}
 					/>

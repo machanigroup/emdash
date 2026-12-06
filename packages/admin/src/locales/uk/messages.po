@@ -189,7 +189,7 @@ msgstr "(необов'язково)"
 msgid "(pre-release)"
 msgstr "(передреліз)"
 
-#: packages/admin/src/components/settings/PasskeyItem.tsx:131
+#: packages/admin/src/components/settings/PasskeyItem.tsx:133
 msgid "(synced)"
 msgstr "(синхронізовано)"
 
@@ -2309,12 +2309,12 @@ msgstr ""
 msgid "Add a member"
 msgstr ""
 
-#: packages/admin/src/components/settings/SecuritySettings.tsx:169
+#: packages/admin/src/components/settings/SecuritySettings.tsx:182
 msgid "Add a new passkey"
 msgstr "Додати новий ключ доступу"
 
 #. placeholder {0}: window.location.host
-#: packages/admin/src/components/settings/SecuritySettings.tsx:175
+#: packages/admin/src/components/settings/SecuritySettings.tsx:188
 msgid "Add a passkey for {0}"
 msgstr "Додайте ключ доступу для {0}"
 
@@ -2543,7 +2543,7 @@ msgstr ""
 msgid "Add one or more link buttons"
 msgstr "Додати одну або кілька кнопок-посилань"
 
-#: packages/admin/src/components/settings/SecuritySettings.tsx:206
+#: packages/admin/src/components/settings/SecuritySettings.tsx:219
 msgid "Add Passkey"
 msgstr "Додати ключ доступу"
 
@@ -2719,7 +2719,7 @@ msgstr "Додано:"
 msgid "Adding {0} of {1}..."
 msgstr ""
 
-#: packages/admin/src/components/settings/SecuritySettings.tsx:226
+#: packages/admin/src/components/settings/SecuritySettings.tsx:253
 msgid "Adding a passkey needs a sign-in from the last 5 minutes."
 msgstr ""
 
@@ -3074,7 +3074,7 @@ msgstr "Попередній імпорт цього пакета зупинив
 msgid "An earlier import of this package wrote to this site before it was abandoned. Reset this site or set up a new one before importing again."
 msgstr "Попередній імпорт цього пакета встиг записати дані на цей сайт, перш ніж від нього відмовилися. Скиньте цей сайт або налаштуйте новий, перш ніж імпортувати знову."
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:236
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:237
 msgid "An encrypted digital key you unlock using your fingerprint, face, PIN, or device password."
 msgstr "Зашифрований цифровий ключ, який ви розблоковуєте відбитком пальця, обличчям, PIN-кодом або паролем пристрою."
 
@@ -3115,9 +3115,9 @@ msgstr ""
 #: packages/admin/src/components/settings/ReviewSettings.tsx:77
 #: packages/admin/src/components/settings/ReviewSettings.tsx:106
 #: packages/admin/src/components/settings/ReviewSettings.tsx:107
-#: packages/admin/src/components/settings/SecuritySettings.tsx:60
-#: packages/admin/src/components/settings/SecuritySettings.tsx:76
-#: packages/admin/src/components/settings/SecuritySettings.tsx:133
+#: packages/admin/src/components/settings/SecuritySettings.tsx:63
+#: packages/admin/src/components/settings/SecuritySettings.tsx:83
+#: packages/admin/src/components/settings/SecuritySettings.tsx:146
 #: packages/admin/src/components/settings/SeoSettings.tsx:88
 #: packages/admin/src/components/settings/SeoSettings.tsx:150
 #: packages/admin/src/components/settings/SeoSettings.tsx:151
@@ -3348,7 +3348,7 @@ msgstr "Схвалити цей експорт?"
 msgid "Approve this import?"
 msgstr "Схвалити цей імпорт?"
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:646
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:647
 msgid "Approve with that device's face, fingerprint, PIN, or passcode."
 msgstr "Підтвердьте на тому пристрої обличчям, відбитком пальця, PIN-кодом або кодом розблокування."
 
@@ -3521,7 +3521,7 @@ msgstr ""
 
 #. placeholder {0}: error.message
 #: packages/admin/src/components/auth/PasskeyLogin.tsx:274
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:438
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:439
 msgid "Authentication error: {0}"
 msgstr "Помилка автентифікації: {0}"
 
@@ -3534,7 +3534,7 @@ msgid "Authentication failed"
 msgstr "Автентифікація не вдалася"
 
 #. placeholder {0}: manifest?.authMode
-#: packages/admin/src/components/settings/SecuritySettings.tsx:120
+#: packages/admin/src/components/settings/SecuritySettings.tsx:133
 msgid "Authentication is managed by an external provider ({0}). Passkey settings are not available when using external authentication."
 msgstr "Автентифікацією керує зовнішній провайдер ({0}), тому налаштування ключів доступу недоступні."
 
@@ -3665,10 +3665,10 @@ msgstr "Аватар"
 msgid "visualEditing.back"
 msgstr "Назад"
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:628
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:665
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:702
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:748
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:629
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:666
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:703
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:749
 #: packages/admin/src/components/BulkTagDialog.tsx:501
 #: packages/admin/src/components/FieldEditor.tsx:1840
 #: packages/admin/src/components/MediaDetailPanel.tsx:1849
@@ -4106,7 +4106,7 @@ msgstr "Немає зв'язку з EmDash"
 #: packages/admin/src/components/settings/ApiTokenSettings.tsx:326
 #: packages/admin/src/components/settings/ChangeDomainDialog.tsx:216
 #: packages/admin/src/components/settings/ItDashboardTokens.tsx:102
-#: packages/admin/src/components/settings/SecuritySettings.tsx:181
+#: packages/admin/src/components/settings/SecuritySettings.tsx:194
 #: packages/admin/src/components/tasks/TaskDialog.tsx:135
 #: packages/admin/src/components/TaxonomyManager.tsx:524
 #: packages/admin/src/components/TaxonomyManager.tsx:825
@@ -4142,7 +4142,7 @@ msgstr ""
 msgid "Cancel remaining"
 msgstr "Скасувати решту"
 
-#: packages/admin/src/components/settings/PasskeyItem.tsx:121
+#: packages/admin/src/components/settings/PasskeyItem.tsx:123
 msgid "Cancel rename"
 msgstr "Скасувати перейменування"
 
@@ -4514,7 +4514,7 @@ msgstr ""
 msgid "Checking the package"
 msgstr "Перевірка пакета"
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:493
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:494
 msgid "Checking this device for passkey support..."
 msgstr "Перевірка підтримки ключів доступу на цьому пристрої..."
 
@@ -4549,7 +4549,7 @@ msgstr "Оберіть колекцію."
 msgid "Choose a content type."
 msgstr "Оберіть тип вмісту."
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:577
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:578
 msgid "Choose a credential manager on this device, another device, or a security key."
 msgstr "Оберіть менеджер облікових даних на цьому пристрої, інший пристрій або ключ безпеки."
 
@@ -4638,7 +4638,7 @@ msgstr "Оберіть відео в бібліотеці або заванта�
 msgid "Choose an image from the library or upload a new one."
 msgstr "Оберіть зображення в бібліотеці або завантажте нове."
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:567
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:568
 msgid "Choose another option"
 msgstr "Обрати інший спосіб"
 
@@ -4700,7 +4700,7 @@ msgstr ""
 msgid "Choose the same package file again to finish uploading it."
 msgstr "Оберіть той самий файл пакета ще раз, щоб завершити завантаження."
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:187
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:188
 msgid "Choose Touch ID or another available credential manager, then confirm with your fingerprint or Mac password."
 msgstr "Оберіть Touch ID або інший доступний менеджер облікових даних і підтвердьте відбитком пальця чи паролем Mac."
 
@@ -4744,7 +4744,7 @@ msgstr "Оберіть, яку дату показувати в списку в�
 msgid "Choose which file types people can upload to this site, and how large each type can be."
 msgstr ""
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:180
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:181
 msgid "Choose Windows Hello or another available credential manager, then confirm with your PIN, fingerprint, or face."
 msgstr "Оберіть Windows Hello або інший доступний менеджер облікових даних і підтвердьте PIN-кодом, відбитком пальця чи обличчям."
 
@@ -5229,15 +5229,15 @@ msgstr ""
 msgid "Confirm magic link"
 msgstr "Підтвердження посилання для входу"
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:208
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:209
 msgid "Confirm using the secure prompt from your device or credential manager."
 msgstr "Підтвердьте в захищеному вікні вашого пристрою або менеджера облікових даних."
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:194
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:195
 msgid "Confirm with Face ID, Touch ID, or your device passcode."
 msgstr "Підтвердьте за допомогою Face ID, Touch ID або коду-пароля пристрою."
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:201
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:202
 msgid "Confirm with your fingerprint, face, or PIN."
 msgstr "Підтвердьте відбитком пальця, обличчям або PIN-кодом."
 
@@ -5419,7 +5419,7 @@ msgstr "Вміст пропущено, бо він уже існує"
 msgid "Content Write"
 msgstr "Запис вмісту"
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:274
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:275
 #: packages/admin/src/components/MagicLinkConfirmPage.tsx:82
 #: packages/admin/src/components/SignupPage.tsx:112
 msgid "Continue"
@@ -5461,7 +5461,7 @@ msgstr "Продовжте вхід через {0}."
 msgid "Continue with {name}"
 msgstr ""
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:673
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:674
 msgid "Continue with another device"
 msgstr "Продовжити з іншим пристроєм"
 
@@ -5470,7 +5470,7 @@ msgstr "Продовжити з іншим пристроєм"
 msgid "Continue with passkey"
 msgstr ""
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:710
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:711
 msgid "Continue with security key"
 msgstr "Продовжити з ключем безпеки"
 
@@ -5943,7 +5943,7 @@ msgstr "Створіть зв'язок, щоб записи цього типу 
 msgid "Create organization"
 msgstr ""
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:741
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:742
 msgid "Create passkey"
 msgstr "Створити ключ доступу"
 
@@ -6866,7 +6866,7 @@ msgstr "Код пристрою"
 msgid "Device-bound"
 msgstr "Прив'язаний до пристрою"
 
-#: packages/admin/src/components/settings/PasskeyItem.tsx:78
+#: packages/admin/src/components/settings/PasskeyItem.tsx:79
 msgid "Device-bound passkey"
 msgstr "Ключ доступу, прив'язаний до пристрою"
 
@@ -7383,7 +7383,7 @@ msgstr "напр. import, blog"
 msgid "e.g., CI/CD Pipeline"
 msgstr "напр., CI/CD Pipeline"
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:765
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:767
 msgid "e.g., MacBook Pro, iPhone"
 msgstr "напр., MacBook Pro, iPhone"
 
@@ -7913,7 +7913,7 @@ msgstr "Виявлено плагін EmDash Exporter! Можна імпорту
 msgid "EmDash is scanning existing content."
 msgstr "EmDash сканує наявний вміст."
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:744
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:745
 msgid "EmDash never receives your PIN, password, or biometric information."
 msgstr "EmDash ніколи не отримує ваш PIN-код, пароль чи біометричні дані."
 
@@ -8505,7 +8505,7 @@ msgstr "Не вдалося додати домен"
 msgid "Failed to add member"
 msgstr ""
 
-#: packages/admin/src/components/settings/SecuritySettings.tsx:194
+#: packages/admin/src/components/settings/SecuritySettings.tsx:207
 msgid "Failed to add passkey"
 msgstr "Не вдалося додати ключ доступу"
 
@@ -8636,7 +8636,7 @@ msgstr "Не вдалося створити посилання для вход�
 msgid "Failed to create admin"
 msgstr "Не вдалося створити адміністратора"
 
-#: packages/admin/src/lib/api/users.ts:313
+#: packages/admin/src/lib/api/users.ts:316
 msgid "Failed to create allowed domain"
 msgstr "Не вдалося додати дозволений домен"
 
@@ -8764,7 +8764,7 @@ msgstr "Не вдалося створити область віджетів"
 msgid "Failed to delete"
 msgstr "Не вдалося видалити"
 
-#: packages/admin/src/lib/api/users.ts:351
+#: packages/admin/src/lib/api/users.ts:354
 msgid "Failed to delete allowed domain"
 msgstr "Не вдалося видалити дозволений домен"
 
@@ -8816,7 +8816,7 @@ msgstr "Не вдалося видалити меню"
 msgid "Failed to delete menu item"
 msgstr "Не вдалося видалити пункт меню"
 
-#: packages/admin/src/lib/api/users.ts:262
+#: packages/admin/src/lib/api/users.ts:265
 msgid "Failed to delete passkey"
 msgstr "Не вдалося видалити ключ доступу"
 
@@ -8952,7 +8952,7 @@ msgstr "Не вдалося виконати імпорт"
 msgid "Failed to fetch 404 summary"
 msgstr "Не вдалося отримати зведення помилок 404"
 
-#: packages/admin/src/lib/api/users.ts:297
+#: packages/admin/src/lib/api/users.ts:300
 msgid "Failed to fetch allowed domains"
 msgstr "Не вдалося отримати дозволені домени"
 
@@ -9079,7 +9079,7 @@ msgstr "Не вдалося отримати меню"
 msgid "Failed to fetch orphaned tables"
 msgstr "Не вдалося отримати незареєстровані таблиці"
 
-#: packages/admin/src/lib/api/users.ts:234
+#: packages/admin/src/lib/api/users.ts:237
 msgid "Failed to fetch passkeys"
 msgstr "Не вдалося отримати ключі доступу"
 
@@ -9223,7 +9223,7 @@ msgstr "Не вдалося згенерувати URL попереднього 
 msgid "Failed to get authentication options"
 msgstr "Не вдалося отримати параметри автентифікації"
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:336
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:337
 msgid "Failed to get registration options"
 msgstr "Не вдалося отримати параметри реєстрації"
 
@@ -9399,7 +9399,7 @@ msgstr ""
 msgid "Failed to load other sites' media libraries"
 msgstr ""
 
-#: packages/admin/src/components/settings/SecuritySettings.tsx:132
+#: packages/admin/src/components/settings/SecuritySettings.tsx:145
 msgid "Failed to load passkeys"
 msgstr "Не вдалося завантажити ключі доступу"
 
@@ -9627,8 +9627,8 @@ msgstr ""
 msgid "Failed to remove member"
 msgstr ""
 
-#: packages/admin/src/components/settings/PasskeyItem.tsx:73
-#: packages/admin/src/components/settings/SecuritySettings.tsx:75
+#: packages/admin/src/components/settings/PasskeyItem.tsx:74
+#: packages/admin/src/components/settings/SecuritySettings.tsx:82
 msgid "Failed to remove passkey"
 msgstr "Не вдалося видалити ключ доступу"
 
@@ -9664,8 +9664,8 @@ msgstr "Не вдалося перейменувати папку медіате
 msgid "Failed to rename organization"
 msgstr ""
 
-#: packages/admin/src/components/settings/SecuritySettings.tsx:59
-#: packages/admin/src/lib/api/users.ts:250
+#: packages/admin/src/components/settings/SecuritySettings.tsx:62
+#: packages/admin/src/lib/api/users.ts:253
 msgid "Failed to rename passkey"
 msgstr "Не вдалося перейменувати ключ доступу"
 
@@ -9941,7 +9941,7 @@ msgstr "Не вдалося оновити"
 msgid "Failed to update {0}"
 msgstr "Не вдалося оновити {0}"
 
-#: packages/admin/src/lib/api/users.ts:335
+#: packages/admin/src/lib/api/users.ts:338
 msgid "Failed to update allowed domain"
 msgstr "Не вдалося оновити дозволений домен"
 
@@ -10083,7 +10083,7 @@ msgstr "Не вдалося підтвердити автентифікацію"
 msgid "Failed to verify plugin"
 msgstr "Не вдалося перевірити плагін"
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:412
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:413
 msgid "Failed to verify registration"
 msgstr "Не вдалося підтвердити реєстрацію"
 
@@ -10570,7 +10570,7 @@ msgstr "Вкажіть нову мітку для цього меню."
 msgid "Give this navigation a label and a site identifier."
 msgstr "Вкажіть мітку меню та його ідентифікатор для сайту."
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:769
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:771
 msgid "Give this passkey a name to help you identify it later."
 msgstr "Дайте цьому ключу доступу назву, щоб потім легко його впізнати."
 
@@ -11054,7 +11054,7 @@ msgstr "https://yoursite.com"
 msgid "I’ve completed these steps and understand tracking can’t be turned off."
 msgstr "Кроки виконано. Я розумію, що відстеження не можна буде вимкнути."
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:554
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:555
 msgid "I've set it up — check again"
 msgstr "Готово — перевірити ще раз"
 
@@ -11396,7 +11396,7 @@ msgstr ""
 msgid "In trash"
 msgstr "У кошику"
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:536
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:537
 msgid "In Windows Settings, open Accounts, then Sign-in options, and set up a PIN. Fingerprint and face recognition are optional."
 msgstr "У параметрах Windows відкрийте \"Облікові записи\", потім \"Параметри входу\" і налаштуйте PIN-код. Відбиток пальця та розпізнавання обличчя — за бажанням."
 
@@ -11515,7 +11515,7 @@ msgstr "Вставити HTML"
 msgid "Insert image"
 msgstr "Вставити зображення"
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:691
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:692
 msgid "Insert or tap your security key when the browser asks."
 msgstr "Коли браузер попросить, вставте ключ безпеки або торкніться його."
 
@@ -11748,7 +11748,7 @@ msgstr ""
 msgid "It has formatting this editor can’t keep."
 msgstr "Вона містить форматування, якого цей редактор не може зберегти."
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:507
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:508
 msgid "It is stored by the authenticator or credential manager you selected in the secure system prompt."
 msgstr "Його зберігає автентифікатор або менеджер облікових даних, який ви обрали в захищеному системному вікні."
 
@@ -12075,7 +12075,7 @@ msgstr "Останнє оновлення (за замовчуванням)"
 
 #: packages/admin/src/components/settings/ApiTokenSettings.tsx:476
 #: packages/admin/src/components/settings/ItDashboardTokens.tsx:254
-#: packages/admin/src/components/settings/PasskeyItem.tsx:134
+#: packages/admin/src/components/settings/PasskeyItem.tsx:136
 msgid "Last used"
 msgstr "Останнє використання"
 
@@ -12556,7 +12556,7 @@ msgstr "Завантаження віджетів..."
 #: packages/admin/src/components/settings/BackupSettings.tsx:156
 #: packages/admin/src/components/settings/EmailSettings.tsx:192
 #: packages/admin/src/components/settings/LandingPageSetting.tsx:72
-#: packages/admin/src/components/settings/SecuritySettings.tsx:108
+#: packages/admin/src/components/settings/SecuritySettings.tsx:121
 #: packages/admin/src/components/settings/SessionList.tsx:102
 #: packages/admin/src/components/settings/TransferSettings.tsx:58
 #: packages/admin/src/components/tasks/ForMePage.tsx:494
@@ -12764,7 +12764,7 @@ msgid "Manage URL redirects and view 404 errors."
 msgstr "Керуйте URL-перенаправленнями та переглядайте помилки 404."
 
 #: packages/admin/src/components/Settings.tsx:124
-#: packages/admin/src/components/settings/SecuritySettings.tsx:98
+#: packages/admin/src/components/settings/SecuritySettings.tsx:111
 msgid "Manage your passkeys and authentication"
 msgstr "Керуйте ключами доступу та автентифікацією"
 
@@ -13774,12 +13774,12 @@ msgid "Next screenshot"
 msgstr "Наступний скріншот"
 
 #. placeholder {0}: platformCopy.name
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:726
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:727
 msgid "Next, {0} will open"
 msgstr "Далі відкриється {0}"
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:652
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:689
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:653
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:690
 msgid "Next, the browser's passkey window will open"
 msgstr "Далі відкриється вікно браузера для створення ключа доступу"
 
@@ -13862,7 +13862,7 @@ msgstr ""
 msgid "No brand assets yet."
 msgstr ""
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:585
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:586
 msgid "No built-in passkey authenticator found"
 msgstr "Не знайдено вбудованого автентифікатора для ключів доступу"
 
@@ -14276,7 +14276,7 @@ msgstr "Без батьківського (верхній рівень)"
 msgid "No passkeys registered"
 msgstr "Немає зареєстрованих ключів доступу"
 
-#: packages/admin/src/components/settings/SecuritySettings.tsx:163
+#: packages/admin/src/components/settings/SecuritySettings.tsx:176
 msgid "No passkeys registered yet."
 msgstr "Ще не зареєстровано жодного ключа доступу."
 
@@ -14489,7 +14489,7 @@ msgstr ""
 msgid "No widget areas yet. Create one to get started."
 msgstr "Ще немає областей віджетів. Створіть, щоб почати."
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:584
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:585
 msgid "No Windows Hello authenticator found"
 msgstr "Windows Hello не знайдено"
 
@@ -14943,7 +14943,7 @@ msgstr "Відкрити панель керування"
 msgid "Open the sign-in page at the new address:"
 msgstr "Відкрийте сторінку входу за новою адресою:"
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:545
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:546
 msgid "Open Windows settings"
 msgstr "Відкрити параметри Windows"
 
@@ -15263,36 +15263,36 @@ msgstr "Пройдено"
 msgid "Passkey"
 msgstr ""
 
-#: packages/admin/src/components/settings/SecuritySettings.tsx:94
+#: packages/admin/src/components/settings/SecuritySettings.tsx:107
 msgid "Passkey added successfully"
 msgstr "Ключ доступу додано"
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:505
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:506
 msgid "Passkey created"
 msgstr "Ключ доступу створено"
 
-#: packages/admin/src/components/settings/PasskeyItem.tsx:103
-#: packages/admin/src/components/settings/PasskeyItem.tsx:104
+#: packages/admin/src/components/settings/PasskeyItem.tsx:105
+#: packages/admin/src/components/settings/PasskeyItem.tsx:106
 msgid "Passkey name"
 msgstr "Назва ключа доступу"
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:761
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:762
 msgid "Passkey Name (optional)"
 msgstr "Назва ключа доступу (необов'язково)"
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:784
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:786
 msgid "Passkey registered successfully!"
 msgstr "Ключ доступу зареєстровано!"
 
-#: packages/admin/src/components/settings/SecuritySettings.tsx:71
+#: packages/admin/src/components/settings/SecuritySettings.tsx:74
 msgid "Passkey removed"
 msgstr "Ключ доступу видалено"
 
-#: packages/admin/src/components/settings/SecuritySettings.tsx:55
+#: packages/admin/src/components/settings/SecuritySettings.tsx:58
 msgid "Passkey renamed"
 msgstr "Ключ доступу перейменовано"
 
-#: packages/admin/src/components/settings/SecuritySettings.tsx:144
+#: packages/admin/src/components/settings/SecuritySettings.tsx:157
 #: packages/admin/src/components/users/UserList.tsx:116
 msgid "Passkeys"
 msgstr "Ключі доступу"
@@ -15302,7 +15302,7 @@ msgstr "Ключі доступу"
 msgid "Passkeys ({0})"
 msgstr "Ключі доступу ({0})"
 
-#: packages/admin/src/components/settings/SecuritySettings.tsx:145
+#: packages/admin/src/components/settings/SecuritySettings.tsx:158
 msgid "Passkeys are a secure, passwordless way to sign in to your account. You can register multiple passkeys for different devices."
 msgstr "Ключі доступу — безпечний спосіб входити в обліковий запис без пароля. Можна зареєструвати кілька ключів доступу для різних пристроїв."
 
@@ -15311,7 +15311,7 @@ msgid "Passkeys from the old address don't work there. Sign in with an email lin
 msgstr "Ключі доступу, створені для старої адреси, на новій не працюють. Увійдіть за посиланням для входу, надісланим на email, а потім додайте ключ доступу в налаштуваннях безпеки."
 
 #: packages/admin/src/components/auth/PasskeyLogin.tsx:297
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:475
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:476
 msgid "Passkeys Not Available Here"
 msgstr "Ключі доступу тут недоступні"
 
@@ -15319,7 +15319,7 @@ msgstr "Ключі доступу тут недоступні"
 msgid "Passkeys only work at the address where they were created."
 msgstr "Ключі доступу працюють лише за адресою, на якій їх створено."
 
-#: packages/admin/src/components/settings/SecuritySettings.tsx:176
+#: packages/admin/src/components/settings/SecuritySettings.tsx:189
 msgid "Passkeys only work at the address where they were created. Add one here so you can sign in at this address next time."
 msgstr "Ключі доступу працюють лише за адресою, на якій їх створено. Додайте ключ тут, щоб наступного разу входити за цією адресою."
 
@@ -15795,7 +15795,7 @@ msgstr "Передрелізна версія"
 msgid "Preparing categories and tags..."
 msgstr "Підготовка категорій і тегів..."
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:326
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:327
 msgid "Preparing registration..."
 msgstr "Підготовка реєстрації..."
 
@@ -16408,12 +16408,12 @@ msgstr "Оновіть сторінку або спробуйте ще раз."
 msgid "Register"
 msgstr "Зареєструвати"
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:273
-#: packages/admin/src/components/settings/SecuritySettings.tsx:201
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:274
+#: packages/admin/src/components/settings/SecuritySettings.tsx:214
 msgid "Register Passkey"
 msgstr "Зареєструвати ключ доступу"
 
-#: packages/admin/src/components/settings/SecuritySettings.tsx:221
+#: packages/admin/src/components/settings/SecuritySettings.tsx:248
 msgid "Register your new passkey within 5 minutes."
 msgstr ""
 
@@ -16421,11 +16421,11 @@ msgstr ""
 msgid "Registered user"
 msgstr "Зареєстрований користувач"
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:419
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:420
 msgid "Registration failed"
 msgstr "Реєстрація не вдалася"
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:426
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:427
 msgid "Registration was cancelled or timed out. Please try again."
 msgstr "Реєстрацію скасовано або час очікування минув. Спробуйте ще раз."
 
@@ -16560,8 +16560,8 @@ msgstr "Видалити"
 #: packages/admin/src/components/settings/GeneralSettings.tsx:482
 #: packages/admin/src/components/settings/GeneralSettings.tsx:542
 #: packages/admin/src/components/settings/LandingPageSetting.tsx:97
-#: packages/admin/src/components/settings/PasskeyItem.tsx:160
-#: packages/admin/src/components/settings/PasskeyItem.tsx:182
+#: packages/admin/src/components/settings/PasskeyItem.tsx:162
+#: packages/admin/src/components/settings/PasskeyItem.tsx:184
 #: packages/admin/src/components/settings/SeoSettings.tsx:224
 msgid "Remove"
 msgstr "Видалити"
@@ -16574,7 +16574,7 @@ msgstr "Видалити"
 #: packages/admin/src/components/MediaUploadDialog.tsx:224
 #: packages/admin/src/components/multisite/BrandAdminsDialog.tsx:84
 #: packages/admin/src/components/plugin-store/DeploymentPluginStorePage.tsx:191
-#: packages/admin/src/components/settings/PasskeyItem.tsx:161
+#: packages/admin/src/components/settings/PasskeyItem.tsx:163
 #: packages/admin/src/components/TaxonomySidebar.tsx:482
 msgid "Remove {0}"
 msgstr "Видалити {0}"
@@ -16702,11 +16702,11 @@ msgstr "Видалити посилання"
 msgid "Remove member?"
 msgstr ""
 
-#: packages/admin/src/components/settings/PasskeyItem.tsx:161
+#: packages/admin/src/components/settings/PasskeyItem.tsx:163
 msgid "Remove passkey"
 msgstr "Видалити ключ доступу"
 
-#: packages/admin/src/components/settings/PasskeyItem.tsx:176
+#: packages/admin/src/components/settings/PasskeyItem.tsx:178
 msgid "Remove passkey?"
 msgstr "Видалити ключ доступу?"
 
@@ -16822,6 +16822,10 @@ msgstr "Видалено:"
 msgid "Removes the sidebar entry, command palette link, dashboard quick action, and dashboard Content card row; entries stay reachable by URL, API, and plugins"
 msgstr "Прибирає пункт із бічної панелі, посилання з палітри команд, швидку дію та рядок у картці \"Вміст\" на панелі керування; записи залишаються доступними через URL, API та плагіни"
 
+#: packages/admin/src/components/settings/SecuritySettings.tsx:236
+msgid "Removing a passkey needs a sign-in from the last 5 minutes."
+msgstr ""
+
 #: packages/admin/src/components/settings/transfer/labels.ts:57
 msgid "Removing starter content"
 msgstr "Видалення початкового вмісту"
@@ -16833,17 +16837,17 @@ msgstr "Видалення початкового вмісту"
 #: packages/admin/src/components/plugin-store/DeploymentPluginStorePage.tsx:231
 #: packages/admin/src/components/plugin-store/SitePluginStorePage.tsx:108
 #: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:441
-#: packages/admin/src/components/settings/PasskeyItem.tsx:183
+#: packages/admin/src/components/settings/PasskeyItem.tsx:185
 msgid "Removing..."
 msgstr "Видалення..."
 
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:192
-#: packages/admin/src/components/settings/PasskeyItem.tsx:149
+#: packages/admin/src/components/settings/PasskeyItem.tsx:151
 msgid "Rename"
 msgstr "Перейменувати"
 
 #. placeholder {0}: passkey.name
-#: packages/admin/src/components/settings/PasskeyItem.tsx:150
+#: packages/admin/src/components/settings/PasskeyItem.tsx:152
 msgid "Rename {0}"
 msgstr "Перейменувати {0}"
 
@@ -16856,7 +16860,7 @@ msgstr "Перейменувати меню"
 msgid "Rename organization"
 msgstr ""
 
-#: packages/admin/src/components/settings/PasskeyItem.tsx:150
+#: packages/admin/src/components/settings/PasskeyItem.tsx:152
 msgid "Rename passkey"
 msgstr "Перейменувати ключ доступу"
 
@@ -17759,7 +17763,7 @@ msgstr "Помилка збереження"
 msgid "Save image URL"
 msgstr "Зберегти URL зображення"
 
-#: packages/admin/src/components/settings/PasskeyItem.tsx:112
+#: packages/admin/src/components/settings/PasskeyItem.tsx:114
 msgid "Save name"
 msgstr "Зберегти назву"
 
@@ -17886,7 +17890,7 @@ msgstr "SBOM · {0}"
 msgid "Scan again"
 msgstr ""
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:645
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:646
 msgid "Scan it with a nearby phone or tablet."
 msgstr "Відскануйте його телефоном або планшетом поблизу."
 
@@ -18356,15 +18360,15 @@ msgid "Security contacts"
 msgstr "Контакти з питань безпеки"
 
 #: packages/admin/src/components/auth/PasskeyLogin.tsx:267
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:435
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:436
 msgid "Security error. Make sure you're on a secure connection."
 msgstr "Помилка безпеки. Переконайтеся, що ви використовуєте безпечне з'єднання."
 
 #: packages/admin/src/components/AdminCommandPalette.tsx:272
 #: packages/admin/src/components/Header.tsx:173
 #: packages/admin/src/components/Settings.tsx:119
-#: packages/admin/src/components/settings/SecuritySettings.tsx:97
-#: packages/admin/src/components/settings/SecuritySettings.tsx:119
+#: packages/admin/src/components/settings/SecuritySettings.tsx:110
+#: packages/admin/src/components/settings/SecuritySettings.tsx:132
 #: packages/admin/src/router.tsx:3457
 msgid "Security Settings"
 msgstr "Налаштування безпеки"
@@ -18785,8 +18789,8 @@ msgstr "Налаштуйте відстеження використання м�
 msgid "Set up passkey"
 msgstr ""
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:534
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:602
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:535
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:603
 msgid "Set up Windows Hello"
 msgstr "Налаштувати Windows Hello"
 
@@ -19086,7 +19090,7 @@ msgstr ""
 msgid "Sign out all other sessions"
 msgstr ""
 
-#: packages/admin/src/components/settings/SecuritySettings.tsx:228
+#: packages/admin/src/components/settings/SecuritySettings.tsx:255
 msgid "Sign out and sign in again, then add the passkey within 5 minutes."
 msgstr ""
 
@@ -19096,6 +19100,10 @@ msgstr ""
 
 #: packages/admin/src/components/multisite/AccessSection.tsx:51
 msgid "Sign out and sign in again, then make the change within 5 minutes."
+msgstr ""
+
+#: packages/admin/src/components/settings/SecuritySettings.tsx:238
+msgid "Sign out and sign in again, then remove the passkey within 5 minutes."
 msgstr ""
 
 #: packages/admin/src/components/multisite/PeoplePage.tsx:248
@@ -19128,7 +19136,7 @@ msgstr ""
 msgid "Signed in {0}"
 msgstr ""
 
-#: packages/admin/src/components/settings/SecuritySettings.tsx:220
+#: packages/admin/src/components/settings/SecuritySettings.tsx:247
 msgid "Signed in again"
 msgstr ""
 
@@ -19157,8 +19165,12 @@ msgstr "Не вдалося увійти. Спробуйте ще раз."
 msgid "Signing in with a provider takes you back to the dashboard. Return to Settings, API tokens and create the token within 5 minutes."
 msgstr ""
 
-#: packages/admin/src/components/settings/SecuritySettings.tsx:227
+#: packages/admin/src/components/settings/SecuritySettings.tsx:254
 msgid "Signing in with a provider takes you back to the dashboard. Return to Settings, Security and add the passkey within 5 minutes."
+msgstr ""
+
+#: packages/admin/src/components/settings/SecuritySettings.tsx:237
+msgid "Signing in with a provider takes you back to the dashboard. Return to Settings, Security and remove the passkey within 5 minutes."
 msgstr ""
 
 #: packages/admin/src/components/multisite/AccessSection.tsx:50
@@ -19169,11 +19181,11 @@ msgstr ""
 msgid "Signing out..."
 msgstr ""
 
-#: packages/admin/src/lib/api/users.ts:431
+#: packages/admin/src/lib/api/users.ts:434
 msgid "Signup completion failed"
 msgstr "Не вдалося завершити реєстрацію"
 
-#: packages/admin/src/lib/api/users.ts:377
+#: packages/admin/src/lib/api/users.ts:380
 msgid "Signup request failed"
 msgstr "Не вдалося надіслати запит на реєстрацію"
 
@@ -19852,7 +19864,7 @@ msgstr "Увімкнути світлий режим"
 msgid "Synced"
 msgstr "Синхронізований"
 
-#: packages/admin/src/components/settings/PasskeyItem.tsx:78
+#: packages/admin/src/components/settings/PasskeyItem.tsx:79
 msgid "Synced passkey"
 msgstr "Синхронізований ключ доступу"
 
@@ -20166,7 +20178,7 @@ msgstr "Адмін-панель оновлено"
 msgid "The admin's security policy blocked some resources this block loads, such as external scripts, fonts or frames. Your site may still load them."
 msgstr "Політика безпеки адмін-панелі заблокувала деякі ресурси, які завантажує цей блок, як-от зовнішні скрипти, шрифти чи фрейми. Ваш сайт усе одно може їх завантажувати."
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:200
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:201
 msgid "the Android passkey prompt"
 msgstr "вікно Android для створення ключа доступу"
 
@@ -20186,11 +20198,11 @@ msgstr ""
 msgid "The backup was made by a newer version of EmDash. Update this site first."
 msgstr ""
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:654
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:655
 msgid "The browser controls the exact prompt and may offer another compatible method."
 msgstr "Точний вигляд вікна залежить від браузера; він може запропонувати інший сумісний спосіб."
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:644
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:645
 msgid "The browser will usually show a QR code."
 msgstr "Зазвичай браузер показує QR-код."
 
@@ -20231,7 +20243,7 @@ msgstr "Після створення зв'язку типи вмісту й slu
 msgid "The content types and the slug are fixed. What each side is called and how many entries it holds are not."
 msgstr "Типи вмісту й slug змінити не можна, а назви сторін і обмеження кількості — можна."
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:639
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:640
 msgid "The credential manager on the phone or tablet you choose saves it. EmDash does not receive the passkey."
 msgstr "Його збереже менеджер облікових даних на телефоні чи планшеті, який ви оберете. EmDash не отримує ключ доступу."
 
@@ -20390,7 +20402,7 @@ msgstr "Посилання діє 15 хвилин."
 msgid "The logo is saved, but this site's media has no public address yet. Give the site a hostname to show it."
 msgstr ""
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:186
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:187
 msgid "the macOS passkey prompt"
 msgstr "вікно macOS для створення ключа доступу"
 
@@ -20503,7 +20515,7 @@ msgstr "Перелік файлів пакета недійсний."
 msgid "The page you're looking for doesn't exist."
 msgstr "Сторінку, яку ви шукаєте, не знайдено."
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:684
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:685
 msgid "The passkey is saved on your physical security key and can be used on compatible devices."
 msgstr "Ключ доступу зберігається на вашому фізичному ключі безпеки, і ним можна користуватися на сумісних пристроях."
 
@@ -20722,7 +20734,7 @@ msgstr "Відео вже в медіатеці, але цей запис теп
 msgid "The whole site"
 msgstr ""
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:179
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:180
 msgid "the Windows passkey prompt"
 msgstr "вікно Windows для створення ключа доступу"
 
@@ -21131,7 +21143,7 @@ msgstr "Цей пакет потребує функцій, яких ця вер�
 msgid "This package was made by a newer or different version of EmDash."
 msgstr "Цей пакет створено новішою або іншою версією EmDash."
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:429
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:430
 msgid "This passkey is already registered on this device."
 msgstr "Цей ключ доступу вже зареєстровано на цьому пристрої."
 
@@ -21501,7 +21513,7 @@ msgstr ""
 msgid "Token set"
 msgstr ""
 
-#: packages/admin/src/lib/api/users.ts:393
+#: packages/admin/src/lib/api/users.ts:396
 msgid "Token verification failed"
 msgstr "Не вдалося перевірити токен"
 
@@ -21902,7 +21914,7 @@ msgstr "Розблокувати пропорції"
 msgid "Unnamed application"
 msgstr ""
 
-#: packages/admin/src/components/settings/PasskeyItem.tsx:127
+#: packages/admin/src/components/settings/PasskeyItem.tsx:129
 #: packages/admin/src/components/users/UserDetail.tsx:264
 msgid "Unnamed passkey"
 msgstr "Ключ доступу без назви"
@@ -22407,7 +22419,7 @@ msgstr "Використовуйте порт 587 (STARTTLS) або 465 (нея�
 msgid "Use 63 characters or fewer."
 msgstr "Введіть не більше 63 символів."
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:623
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:624
 msgid "Use a security key"
 msgstr "Використати ключ безпеки"
 
@@ -22415,7 +22427,7 @@ msgstr "Використати ключ безпеки"
 msgid "Use a URL ending in a recognized image extension, such as .jpg or .png."
 msgstr "Вкажіть URL, що закінчується відомим розширенням зображення, наприклад .jpg або .png."
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:613
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:614
 msgid "Use another device"
 msgstr "Використати інший пристрій"
 
@@ -22609,7 +22621,7 @@ msgid "Verifying your link..."
 msgstr "Перевірка посилання..."
 
 #: packages/admin/src/components/auth/PasskeyLogin.tsx:208
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:372
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:373
 #: packages/admin/src/components/RegistryPluginDetail.tsx:646
 msgid "Verifying..."
 msgstr "Перевірка..."
@@ -22795,7 +22807,7 @@ msgid "Waiting for my review"
 msgstr ""
 
 #: packages/admin/src/components/auth/PasskeyLogin.tsx:177
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:340
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:341
 msgid "Waiting for passkey..."
 msgstr "Очікування ключа доступу..."
 
@@ -22816,7 +22828,7 @@ msgstr "Попередження"
 msgid "Was due"
 msgstr "Мало бути опубліковано"
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:588
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:589
 msgid "We checked before opening the browser's passkey prompt so you can choose what happens next."
 msgstr "Ми перевірили це ще до відкриття вікна браузера, щоб ви могли обрати, що робити далі."
 
@@ -22842,7 +22854,7 @@ msgid "Web address"
 msgstr "Веб-адреса"
 
 #: packages/admin/src/components/auth/PasskeyLogin.tsx:156
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:319
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:320
 msgid "WebAuthn is not supported in this browser"
 msgstr "WebAuthn не підтримується в цьому браузері"
 
@@ -22907,7 +22919,7 @@ msgstr "Як називається кожна сторона. Ці назви �
 msgid "What happened"
 msgstr ""
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:642
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:643
 msgid "What happens next?"
 msgstr "Що далі?"
 
@@ -22915,7 +22927,7 @@ msgstr "Що далі?"
 msgid "What happens when you import:"
 msgstr "Що відбувається під час імпорту:"
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:234
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:235
 msgid "What is a passkey?"
 msgstr "Що таке ключ доступу?"
 
@@ -22991,7 +23003,7 @@ msgstr ""
 msgid "Where"
 msgstr ""
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:246
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:247
 msgid "Where is it saved?"
 msgstr "Де він зберігається?"
 
@@ -23136,15 +23148,15 @@ msgstr "Буде очищено під час збереження"
 msgid "Will create"
 msgstr "Буде створено"
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:558
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:559
 msgid "Windows Hello still isn't available to this browser. You can try another device or a security key instead."
 msgstr "Windows Hello досі недоступний для цього браузера. Натомість спробуйте інший пристрій або ключ безпеки."
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:181
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:182
 msgid "Windows will show which credential manager will save it before creating it."
 msgstr "Перед створенням Windows покаже, який менеджер облікових даних його збереже."
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:224
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:225
 msgid "With a passkey, you don’t need to remember complex passwords"
 msgstr "З ключем доступу не потрібно запам'ятовувати складні паролі"
 
@@ -23287,7 +23299,7 @@ msgstr ""
 msgid "You can view and contribute to the site."
 msgstr "Ви можете переглядати сайт і долучатися до роботи з ним."
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:511
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:512
 msgid "You can view, rename, or add more passkeys later in Security settings."
 msgstr "Пізніше в налаштуваннях безпеки ви зможете переглянути, перейменувати чи додати ключі доступу."
 
@@ -23353,11 +23365,11 @@ msgid "You no longer hold this entry"
 msgstr "Ви більше не редагуєте цей запис"
 
 #. placeholder {0}: passkey.name
-#: packages/admin/src/components/settings/PasskeyItem.tsx:179
+#: packages/admin/src/components/settings/PasskeyItem.tsx:181
 msgid "You won't be able to use \"{0}\" to sign in anymore. This action cannot be undone."
 msgstr "Ви більше не зможете входити за допомогою \"{0}\". Цю дію не можна скасувати."
 
-#: packages/admin/src/components/settings/PasskeyItem.tsx:180
+#: packages/admin/src/components/settings/PasskeyItem.tsx:182
 msgid "You won't be able to use this passkey to sign in anymore. This action cannot be undone."
 msgstr "Ви більше не зможете входити з цим ключем доступу. Цю дію не можна скасувати."
 
@@ -23366,7 +23378,7 @@ msgstr "Ви більше не зможете входити з цим ключ�
 msgid "You'll be joining as <0>{0}</0>"
 msgstr "Ви приєднаєтеся як <0>{0}</0>"
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:801
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:803
 msgid "You'll be prompted to use your device's biometric authentication, security key, or PIN."
 msgstr "Вас попросять скористатися біометрією, ключем безпеки або PIN-кодом на пристрої."
 
@@ -23460,7 +23472,7 @@ msgid "Your account no longer exists. Ask your administrator to invite you again
 msgstr ""
 
 #: packages/admin/src/components/auth/PasskeyLogin.tsx:303
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:481
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:482
 msgid "Your browser doesn't support passkeys. Please use a modern browser like Chrome, Safari, Firefox, or Edge."
 msgstr "Ваш браузер не підтримує ключі доступу. Скористайтеся сучасним браузером, наприклад Chrome, Safari, Firefox або Edge."
 
@@ -23476,26 +23488,26 @@ msgstr "Ваші зміни більше не зберігаються."
 msgid "Your changes are no longer being saved. Join them to carry on."
 msgstr "Ваші зміни більше не зберігаються. Приєднайтеся до спільного редагування, щоб продовжити."
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:202
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:203
 msgid "Your credential manager, such as Google Password Manager, saves it and may sync it to your other devices."
 msgstr "Його зберігає ваш менеджер облікових даних, наприклад Менеджер паролів Google, і може синхронізувати з іншими вашими пристроями."
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:188
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:195
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:189
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:196
 msgid "Your credential manager, such as iCloud Keychain, saves it and may sync it to your other devices."
 msgstr "Його зберігає ваш менеджер облікових даних, наприклад Зв'язка ключів iCloud, і може синхронізувати з іншими вашими пристроями."
 
 #: packages/admin/src/components/auth/PasskeyLogin.tsx:264
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:432
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:433
 msgid "Your device doesn't support the required security features."
 msgstr "Ваш пристрій не підтримує потрібні функції безпеки."
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:209
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:210
 msgid "Your device's credential manager saves it and will show you where before creating it."
 msgstr "Його збереже менеджер облікових даних вашого пристрою — перед створенням він покаже, де саме."
 
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:193
-#: packages/admin/src/components/auth/PasskeyRegistration.tsx:207
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:194
+#: packages/admin/src/components/auth/PasskeyRegistration.tsx:208
 msgid "your device's passkey prompt"
 msgstr "вікно вашого пристрою для створення ключа доступу"
 

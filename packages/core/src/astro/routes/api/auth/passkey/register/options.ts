@@ -17,7 +17,8 @@ import { getPublicOrigin } from "#api/public-url.js";
 import { passkeyRegisterOptionsBody } from "#api/schemas.js";
 import { getSiteTitle } from "#api/site-title.js";
 import { createChallengeStore } from "#auth/challenge-store.js";
-import { reauthenticationRequired, signedInRecently } from "#auth/deployment-token-guard.js";
+import { signedInRecently } from "#auth/deployment-token-guard.js";
+import { refusePasskeyChange } from "#auth/passkey-audit.js";
 import { getPasskeyConfig } from "#auth/passkey-config.js";
 import { OptionsRepository } from "#db/repositories/options.js";
 
@@ -46,7 +47,12 @@ export const POST: APIRoute = async ({ request, locals, session }) => {
 
 		// A stolen session must not be able to add a passkey it could then sign in with.
 		if (!(await signedInRecently(emdash.db, session, user.id))) {
-			return reauthenticationRequired("add a passkey");
+			return refusePasskeyChange(emdash.db, {
+				action: "passkey_add",
+				actorId: user.id,
+				request,
+				config: emdash.config,
+			});
 		}
 
 		// Parse optional name from request

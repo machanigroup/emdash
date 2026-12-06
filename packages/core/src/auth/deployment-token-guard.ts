@@ -26,13 +26,7 @@ export const REAUTHENTICATION_REQUIRED = "REAUTHENTICATION_REQUIRED";
  */
 const FRESH_SIGN_IN_METHODS: ReadonlySet<string> = new Set(["passkey", "oauth", "magic_link"]);
 
-/** Control characters and line or paragraph separators. */
-const UNPRINTABLE = /[\p{Cc}\p{Zl}\p{Zp}]/u;
-
-/** Token names are shown in lists and kept in the audit log, so they hold no control characters. */
-export function isPrintableTokenName(name: string): boolean {
-	return !UNPRINTABLE.test(name);
-}
+export { isPrintableTokenName } from "./printable-name.js";
 
 interface SessionReader {
 	get(key: "user"): Promise<{ id: string; sid?: string } | undefined>;
