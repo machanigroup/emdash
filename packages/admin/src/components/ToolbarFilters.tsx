@@ -76,7 +76,7 @@ export function ToolbarFilters({
 					<div className="grid min-h-0 flex-1 gap-3 overflow-y-auto p-4">
 						{open && (sheetContent ? sheetContent() : children)}
 					</div>
-					<div className="flex shrink-0 flex-wrap items-center justify-end gap-2 border-t border-kumo-line px-4 py-3">
+					<div className="flex shrink-0 flex-wrap items-center justify-end gap-2 border-t border-kumo-line px-4 py-3 [&_button]:min-h-10">
 						{footer && <div className="me-auto flex items-center gap-2">{footer}</div>}
 						{onClear && active > 0 && (
 							<Button variant="ghost" onClick={onClear}>
