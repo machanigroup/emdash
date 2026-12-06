@@ -206,15 +206,18 @@ function SectionEditorForm({ section, isSaving, pluginBlocks, onSave }: SectionE
 
 					{/* Save action at the bottom of the main column so users hit
 					    it naturally when they finish editing, without needing to
-					    scroll past the entire sidebar. */}
-					<div className="flex items-center justify-end gap-2">
-						<SaveButton
-							isSaving={isSaving}
-							isDirty={isDirty}
-							announce={false}
-							onClick={handleSave}
-						/>
-					</div>
+					    scroll past the entire sidebar. Only while there is
+					    something to save: the header shows the saved state once. */}
+					{(isDirty || isSaving) && (
+						<div className="flex items-center justify-end gap-2">
+							<SaveButton
+								isSaving={isSaving}
+								isDirty={isDirty}
+								announce={false}
+								onClick={handleSave}
+							/>
+						</div>
+					)}
 				</div>
 
 				{/* Sidebar */}

@@ -5296,7 +5296,8 @@ function EditorToolbar({
 	const controls = (
 		<div
 			className={cn(
-				"emdash-editor-toolbar flex flex-nowrap scroll-px-1 items-center gap-0.5 overflow-x-auto rounded-[inherit] p-1",
+				// Wraps onto another row when narrower than its buttons, so no tool is cut off.
+				"emdash-editor-toolbar flex flex-wrap items-center gap-0.5 rounded-[inherit] p-1",
 				isDocument && "justify-between",
 			)}
 			style={isDocument ? undefined : { justifyContent: "safe center" }}

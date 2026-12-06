@@ -20,6 +20,8 @@ import { AdminPage, expect, test, type ServerInfo } from "../fixtures";
  *   (text-overflow: ellipsis) and say it in full in a title,
  * - no interactive element or text box is partly cut off (by more than 4px) by a box that clips
  *   it, or sideways by a region that scrolls sideways,
+ * - a row of actions has at most one solid (primary or danger) button, and every icon-only
+ *   control has a label (aria-label, aria-labelledby or title),
  * - the items of a grid row share their row's top edge, each column keeps one start edge, and
  *   the gaps between items are equal,
  * - on phones, tap targets are at least 40x40 px.
@@ -142,22 +144,6 @@ const KNOWN_FAILURES: Record<
 		only: "tablets",
 		why: "tablets: a Recent activity link overlaps the For me link and the Open tasks heading (machanigroup/cms#156)",
 	},
-	"/content/$collection/new": {
-		checks: ["partly hidden"],
-		unsteady: true,
-		why: "the rich-text toolbar is cut off at the editor's edge, with no overflow menu (machanigroup/cms#164)",
-	},
-	"/content/$collection/$id": {
-		checks: ["partly hidden"],
-		unsteady: true,
-		why: "the rich-text toolbar is cut off at the editor's edge, with no overflow menu (machanigroup/cms#164)",
-	},
-	"/sections/$slug": {
-		checks: ["partly hidden"],
-		only: "desktops",
-		unsteady: true,
-		why: "desktops: the rich-text toolbar is cut off at the card's edge on some runs (machanigroup/cms#164)",
-	},
 	"/media": {
 		checks: ["partly hidden"],
 		only: "phones",
@@ -178,6 +164,8 @@ type Check =
 	| "overlap"
 	| "clipping"
 	| "partly hidden"
+	| "one primary"
+	| "icon labels"
 	| "alignment"
 	| "tap targets";
 
@@ -391,6 +379,8 @@ function measure(page: Page, phone: boolean) {
 			overlap: [],
 			clipping: [],
 			"partly hidden": [],
+			"one primary": [],
+			"icon labels": [],
 			alignment: [],
 			"tap targets": [],
 		};
@@ -656,6 +646,43 @@ function measure(page: Page, phone: boolean) {
 			}
 		}
 
+		// One primary per region: at most one solid (primary or danger) Kumo button in a row of
+		// actions, so the main action reads as the main action.
+		const solid = interactive.filter((element) =>
+			(element.getAttribute("class") ?? "").includes("bg-(--kumo-button-emphasis-bg)"),
+		);
+		const rowOf = (element: Element) => {
+			let row = element.parentElement;
+			while (row && /contents|inline/.test(getComputedStyle(row).display)) row = row.parentElement;
+			return row;
+		};
+		const byRow = new Map<Element, Element[]>();
+		for (const element of solid) {
+			const row = rowOf(element);
+			if (row) byRow.set(row, [...(byRow.get(row) ?? []), element]);
+		}
+		for (const [row, buttons] of byRow) {
+			if (buttons.length > 1) {
+				problems["one primary"]!.push(
+					describe(row).slice(0, 60) + ": " + buttons.map(describe).join(", ") + " are all solid",
+				);
+			}
+		}
+
+		// Icon-only controls say what they do, in an aria-label, aria-labelledby or title.
+		for (const element of interactive) {
+			if (/^(INPUT|SELECT|TEXTAREA)$/.test(element.tagName)) continue;
+			if ((element.textContent ?? "").trim()) continue;
+			if (
+				element.getAttribute("aria-label")?.trim() ||
+				element.getAttribute("aria-labelledby") ||
+				element.getAttribute("title")?.trim() ||
+				element.querySelector("img[alt]:not([alt='']), svg title")
+			)
+				continue;
+			problems["icon labels"]!.push(describe(element) + " has no label");
+		}
+
 		// Alignment: in every visible grid, each row's items share a top, each column one start
 		// edge, and the gaps between neighbours are equal.
 		for (const grid of document.querySelectorAll<HTMLElement>("body *")) {
@@ -862,6 +889,8 @@ async function check(
 		overlap: [],
 		clipping: [],
 		"partly hidden": [],
+		"one primary": [],
+		"icon labels": [],
 		alignment: [],
 		"tap targets": [],
 	});
