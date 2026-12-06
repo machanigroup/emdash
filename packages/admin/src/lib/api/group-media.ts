@@ -130,8 +130,10 @@ function jsonInit(method: string, body: unknown): RequestInit {
 	return { method, headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) };
 }
 
-export async function fetchGroupLibraryOverview(): Promise<GroupLibraryOverview> {
-	const response = await apiFetch(`${BASE}/overview`);
+export async function fetchGroupLibraryOverview(
+	options: { signal?: AbortSignal } = {},
+): Promise<GroupLibraryOverview> {
+	const response = await apiFetch(`${BASE}/overview`, { signal: options.signal });
 	return parseApiResponse<GroupLibraryOverview>(
 		response,
 		i18n._(msg`Failed to load the Group library`),

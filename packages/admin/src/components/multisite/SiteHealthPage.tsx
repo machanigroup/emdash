@@ -10,11 +10,12 @@ import { useQuery } from "@tanstack/react-query";
 import * as React from "react";
 
 import { fetchSiteHealth, type SiteHealth } from "../../lib/api/multisite-ops.js";
+import { retryUnlessTimeout, timeoutSignal } from "../../lib/api/query-timeout.js";
 import { useListUrlState, useLoadedPages } from "../../lib/list-url-state.js";
 import { siteHealthProblems } from "../../lib/site-health.js";
 import { formatDate, formatRelativeTime } from "../../lib/utils.js";
 import { DetailsPanel } from "../DetailsPanel.js";
-import { getMutationError } from "../DialogError.js";
+import { LoadError } from "../LoadError.js";
 import { PagedDataTable, type CursorPagination, type PagedColumn } from "../PagedDataTable.js";
 
 export { siteHealthProblems };
@@ -336,7 +337,8 @@ export function SiteHealthPage() {
 	const { t, i18n } = useLingui();
 	const { data, isLoading, error, refetch, isFetching } = useQuery({
 		queryKey: ["multisite", "health"],
-		queryFn: fetchSiteHealth,
+		queryFn: ({ signal }) => fetchSiteHealth({ signal: timeoutSignal(signal) }),
+		retry: retryUnlessTimeout,
 	});
 	const checkedAt = data ? formatDate(data.checkedAt, i18n.locale, { timeStyle: "short" }) : "";
 	const needsAttention = data?.items.filter((site) => siteHealthProblems(site).length > 0) ?? [];
@@ -381,11 +383,11 @@ export function SiteHealthPage() {
 					<span>{t`Checking sites...`}</span>
 				</div>
 			) : error || !data ? (
-				<Banner
-					variant="error"
-					role="alert"
+				<LoadError
 					title={t`Failed to check site health`}
-					description={getMutationError(error) ?? undefined}
+					error={error}
+					onRetry={() => void refetch()}
+					retrying={isFetching}
 				/>
 			) : (
 				<>

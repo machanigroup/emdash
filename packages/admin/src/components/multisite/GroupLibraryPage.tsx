@@ -28,7 +28,9 @@ import {
 	type GroupLibraryOverview,
 	type GroupMediaItem,
 } from "../../lib/api/group-media.js";
+import { retryUnlessTimeout, timeoutSignal } from "../../lib/api/query-timeout.js";
 import { getMutationError } from "../DialogError.js";
+import { LoadError } from "../LoadError.js";
 import { BrandAdminsDialog } from "./BrandAdminsDialog.js";
 import { BrandKitPanel } from "./BrandKitPanel.js";
 import { useBrandRoleLabels } from "./group-library-labels.js";
@@ -57,7 +59,8 @@ export function GroupLibraryPage() {
 	const { t } = useLingui();
 	const overviewQuery = useQuery({
 		queryKey: [...GROUP_LIBRARY_KEY, "overview"],
-		queryFn: fetchGroupLibraryOverview,
+		queryFn: ({ signal }) => fetchGroupLibraryOverview({ signal: timeoutSignal(signal) }),
+		retry: retryUnlessTimeout,
 	});
 	const title = t`Group library`;
 	const description = t`Media every company's sites can pick from: group imagery, logos and approved photography, kept once in the group's media storage.`;
@@ -76,11 +79,11 @@ export function GroupLibraryPage() {
 	if (!overview) {
 		return (
 			<PageFrame title={title} description={description}>
-				<Banner
-					variant="error"
-					role="alert"
+				<LoadError
 					title={t`Failed to load the Group library`}
-					description={getMutationError(overviewQuery.error) ?? undefined}
+					error={overviewQuery.error}
+					onRetry={() => void overviewQuery.refetch()}
+					retrying={overviewQuery.isFetching}
 				/>
 			</PageFrame>
 		);

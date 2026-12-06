@@ -176,6 +176,7 @@ describe("AuditHistoryPage", () => {
 				expect.objectContaining({ userId: "u-priya" }),
 				undefined,
 				50,
+				{ signal: expect.any(AbortSignal) },
 			),
 		);
 		expect(new URLSearchParams(window.location.search).get("user")).toBe("u-priya");
