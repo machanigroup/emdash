@@ -188,7 +188,7 @@ The IT team's desktop app manages the deployment through the `/_emdash/api/multi
 | `multisite:webhooks` | Reserved for webhook deliveries and endpoints. No route uses it yet. | None yet |
 | `audit:read` | Read and export the audit history of every site. | `GET /multisite/audit` |
 
-`multisite:read` comes with every other `multisite:` scope, and `admin` grants every scope. Routes that are not part of these areas, such as the Group library, For me, insights, connected applications, other sites' media and rollback, and approving plugins, repositories and the GitHub token of the plugin store, need `admin`. Group library files stay public.
+`multisite:read` comes with every other `multisite:` scope, and `admin` grants every scope except that granting and revoking resource access needs a token that holds `multisite:access` itself. Routes that are not part of these areas, such as the Group library, For me, insights, connected applications, other sites' media and rollback, and approving plugins, repositories and the GitHub token of the plugin store, need `admin`. Group library files stay public.
 
 The `/_emdash/api/admin/*` routes run as a site, so they read tokens from that site's database and keep requiring `admin`. An IT dashboard token works only on the multi-site routes.
 
