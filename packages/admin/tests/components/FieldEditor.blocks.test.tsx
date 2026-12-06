@@ -118,4 +118,57 @@ describe("FieldEditor blocks configuration", () => {
 		const version = screen.getByText("v1").element();
 		expect(startOfText(version)).toBeCloseTo(startOfText(name.element()), 0);
 	});
+	it("offers a plugin's block types, marked as from a plugin", async () => {
+		const pluginType: BlockType = {
+			id: "plugin:tresa-blocks:tresa.vehicle_spec",
+			slug: "tresa.vehicle_spec",
+			label: "Vehicle spec",
+			currentVersion: 1,
+			source: "plugin",
+			pluginId: "tresa-blocks",
+			createdAt: "",
+			updatedAt: "",
+			versions: [
+				{
+					id: "plugin:tresa-blocks:tresa.vehicle_spec:1",
+					blockTypeId: "plugin:tresa-blocks:tresa.vehicle_spec",
+					version: 1,
+					fields: [],
+					fingerprint: "plugin:v1:fnv1a:0badf00d",
+					active: true,
+					createdAt: "",
+					updatedAt: "",
+				},
+			],
+		};
+		vi.stubGlobal(
+			"fetch",
+			vi
+				.fn()
+				.mockResolvedValue(
+					new Response(
+						JSON.stringify({ success: true, data: { items: [...blockTypes, pluginType] } }),
+						{ status: 200, headers: { "Content-Type": "application/json" } },
+					),
+				),
+		);
+		const onSave = vi.fn<(input: CreateFieldInput) => void>();
+		const screen = await render(<FieldEditor open onOpenChange={vi.fn()} onSave={onSave} />);
+		screen
+			.getByRole("button", { name: /^Blocks/ })
+			.element()
+			.click();
+
+		await expect.element(screen.getByText("Plugin", { exact: true })).toBeInTheDocument();
+		await screen.getByLabelText("Label").fill("Sections");
+		screen.getByRole("checkbox", { name: "Vehicle spec" }).element().click();
+		screen.getByRole("button", { name: "Add Field" }).element().click();
+
+		expect(onSave).toHaveBeenCalledWith(
+			expect.objectContaining({
+				type: "blocks",
+				validation: expect.objectContaining({ allowedTypes: ["tresa.vehicle_spec"] }),
+			}),
+		);
+	});
 });
