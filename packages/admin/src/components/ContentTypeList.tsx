@@ -346,7 +346,11 @@ function ContentTypeRow({ collection, canReorder, onRequestDelete }: ContentType
 						<Link
 							to="/content-types/$slug"
 							params={{ slug: collection.slug }}
-							className={rowTitleClassName}
+							className={cn(
+								rowTitleClassName,
+								// A 40px target on touch phones, where the row's name is the way in.
+								"max-md:pointer-coarse:inline-flex max-md:pointer-coarse:min-h-10 max-md:pointer-coarse:items-center",
+							)}
 						>
 							{collection.label}
 						</Link>

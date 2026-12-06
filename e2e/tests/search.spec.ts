@@ -149,8 +149,9 @@ test.describe("Search", () => {
 			// Type a query that matches "Settings"
 			await input.fill("sett");
 
-			// Settings should still be visible, but Dashboard should be filtered out
-			await expect(page.getByText("Settings")).toBeVisible({ timeout: 5000 });
+			// Settings should still be visible, but Dashboard should be filtered out. Exact, since a
+			// plugin's settings page ("Webhook Settings") matches the query too.
+			await expect(page.getByText("Settings", { exact: true })).toBeVisible({ timeout: 5000 });
 		});
 
 		test("shows empty state for no matches", async ({ admin, page }) => {

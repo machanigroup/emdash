@@ -123,9 +123,15 @@ function RowBody<T extends LayoutRowItem>({
 				{entryLabel(entry)}
 			</span>
 			{meta && <span className="hidden shrink-0 text-sm text-kumo-subtle sm:inline">{meta}</span>}
-			<span className="grid size-6 shrink-0 place-items-center">{handle}</span>
+			{/* On touch phones the handle and the switch take 40px targets, so their slots grow to match. */}
+			<span className="grid size-6 shrink-0 place-items-center max-md:pointer-coarse:size-10">
+				{handle}
+			</span>
 			{/* A press on the switch must never start a drag. */}
-			<span className="flex w-8 shrink-0 items-center" onPointerDown={stopPropagation}>
+			<span
+				className="flex w-8 shrink-0 items-center max-md:pointer-coarse:w-10"
+				onPointerDown={stopPropagation}
+			>
 				{toggle}
 			</span>
 		</>

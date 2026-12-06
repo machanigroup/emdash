@@ -47,7 +47,7 @@ export function EntryTasksButton({
 						variant="ghost"
 						size="sm"
 						type="button"
-						className="gap-1 px-2"
+						className="gap-1 px-2 max-sm:w-full"
 						aria-label={label}
 						title={label}
 						data-testid="entry-tasks-button"

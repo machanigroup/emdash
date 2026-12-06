@@ -491,7 +491,12 @@ function PluginCard({
 
 						{/* Description */}
 						{plugin.description && registryIdentity?.status !== "invalid" && (
-							<p className="mt-0.5 text-sm text-kumo-subtle line-clamp-1">{plugin.description}</p>
+							<p
+								className="mt-0.5 text-sm text-kumo-subtle line-clamp-1"
+								title={plugin.description}
+							>
+								{plugin.description}
+							</p>
 						)}
 
 						{/* Feature indicators + inline capabilities */}

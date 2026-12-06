@@ -3101,6 +3101,8 @@ export function ContentEditor({
 					variant="ghost"
 					shape="square"
 					size="sm"
+					// As big as the bar's other buttons on touch phones, so its target reaches 40px.
+					className="max-md:pointer-coarse:size-8"
 					icon={<ArrowPrev className="size-4" />}
 				/>
 				{/* As tall as an avatar, so the row keeps its height when people arrive. */}
@@ -3241,7 +3243,7 @@ export function ContentEditor({
 							onClick={() => setCommentsOpen(!showComments)}
 							aria-label={showComments ? t`Hide comments` : t`Show comments`}
 							title={showComments ? t`Hide comments` : t`Show comments`}
-							className="gap-1 px-2"
+							className="gap-1 px-2 max-sm:w-full"
 						>
 							<ChatCircleText className="h-4 w-4" aria-hidden="true" />
 							{editorial.openCount > 0 && (

@@ -89,6 +89,7 @@ function rects(toolbar: HTMLElement) {
 	return [...toolbar.querySelectorAll<HTMLElement>(":scope button, :scope a")]
 		.filter((element) => element.getClientRects().length > 0)
 		.map((element) => ({
+			element,
 			name: element.getAttribute("aria-label") ?? element.textContent?.trim(),
 			rect: element.getBoundingClientRect(),
 		}));
@@ -109,6 +110,17 @@ function actionRects(toolbar: HTMLElement) {
 	return rects(actionGrid(toolbar));
 }
 
+/** The save control: on phones it spans the whole grid, its status line above the button. */
+function saveControl(toolbar: HTMLElement) {
+	return actionGrid(toolbar).querySelector<HTMLElement>("[data-emdash-editor-save]");
+}
+
+/** The grid's actions other than the full-width save control. */
+function cellActionRects(toolbar: HTMLElement) {
+	const save = saveControl(toolbar);
+	return rects(actionGrid(toolbar)).filter(({ element }) => !save || !save.contains(element));
+}
+
 function gridCell(grid: HTMLElement) {
 	const gap = Number.parseFloat(getComputedStyle(grid).columnGap);
 	return { gap, width: (grid.clientWidth - gap * 3) / 4 };
@@ -117,8 +129,12 @@ function gridCell(grid: HTMLElement) {
 function expectFourColumnGrid(toolbar: HTMLElement) {
 	const grid = actionGrid(toolbar);
 	const columnWidth = grid.clientWidth / 4;
-	for (const { rect } of actionRects(toolbar)) {
+	for (const { rect } of cellActionRects(toolbar)) {
 		expect(rect.width).toBeLessThanOrEqual(columnWidth * 2 + 1);
+	}
+	const save = saveControl(toolbar);
+	if (save && save.getClientRects().length > 0) {
+		expect(save.getBoundingClientRect().width).toBeCloseTo(grid.clientWidth, 0);
 	}
 	expect(grid.scrollWidth).toBeLessThanOrEqual(grid.clientWidth);
 	return grid;
@@ -234,7 +250,7 @@ describe("ContentEditor mobile action bar", () => {
 		await screen.getByRole("textbox", { name: "Title" }).fill("Unsaved title");
 		await expect.element(screen.getByRole("button", { name: "Save", exact: true })).toBeVisible();
 		expectFourColumnGrid(toolbar);
-		const buttons = actionRects(toolbar);
+		const buttons = cellActionRects(toolbar);
 		expect(new Set(buttons.map(({ rect }) => Math.round(rect.top))).size).toBe(2);
 		expect(new Set(buttons.map(({ rect }) => Math.round(rect.width))).size).toBe(1);
 		const settings = screen.getByRole("button", { name: "Show settings", exact: true }).first();

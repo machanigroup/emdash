@@ -27,6 +27,7 @@ interface Target {
 }
 
 const REGISTRY_TEST_PLUGIN_DIST = resolve(ROOT, "packages/plugins/marketplace-test/dist/index.mjs");
+const WEBHOOK_PLUGIN_DIST = resolve(ROOT, "packages/plugins/webhook-notifier/dist/index.mjs");
 const WORKERD_DIST = resolve(ROOT, "packages/workerd/dist/index.mjs");
 const CLOUDFLARE_DIST = resolve(ROOT, "packages/cloudflare/dist/index.mjs");
 
@@ -34,7 +35,7 @@ const TARGETS: Record<string, Target> = {
 	node: {
 		fixtureDir: resolve(ROOT, "e2e/fixture"),
 		buildFilter: "emdash-e2e-fixture...",
-		depsMarkers: [REGISTRY_TEST_PLUGIN_DIST, WORKERD_DIST],
+		depsMarkers: [REGISTRY_TEST_PLUGIN_DIST, WEBHOOK_PLUGIN_DIST, WORKERD_DIST],
 		usesTempDb: true,
 	},
 	cloudflare: {

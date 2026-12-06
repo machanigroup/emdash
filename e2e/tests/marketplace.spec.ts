@@ -1,6 +1,48 @@
+import type { Page } from "@playwright/test";
+
 import { expect, test } from "../fixtures";
 
 const UNINSTALL_GALLERY_TITLE = /^Uninstall .*Gallery.*\?$/;
+const GALLERY_DID = "did:plc:delegated00000000000000";
+
+interface PluginListItem {
+	id: string;
+	source?: string;
+	registryPublisherDid?: string;
+	registrySlug?: string;
+}
+
+/**
+ * Closes every toast. They stack over the bottom of the plugin list, where the Gallery card lands
+ * once the e2e site has more plugins (the Webhooks plugin), and a toast over a switch or button
+ * takes the click until the test times out.
+ */
+async function closeToasts(page: Page) {
+	const closers = page.getByRole("region", { name: "Notifications" }).getByRole("button", {
+		name: "Close",
+	});
+	for (const close of await closers.all()) await close.click().catch(() => {});
+	await expect(closers).toHaveCount(0);
+}
+
+/** Uninstalls Gallery when an earlier attempt left it installed, so a retry starts clean. */
+async function uninstallGallery(page: Page) {
+	const response = await page.request.get("/_emdash/api/admin/plugins");
+	expect(response.status()).toBe(200);
+	const { data } = (await response.json()) as { data: { items: PluginListItem[] } };
+	const gallery = data.items.find(
+		(item) =>
+			item.source === "registry" &&
+			item.registryPublisherDid === GALLERY_DID &&
+			item.registrySlug === "gallery",
+	);
+	if (!gallery) return;
+	const uninstall = await page.request.post(
+		"/_emdash/api/admin/plugins/registry/" + encodeURIComponent(gallery.id) + "/uninstall",
+		{ headers: { "X-EmDash-Request": "1" }, data: { deleteData: true } },
+	);
+	expect(uninstall.ok(), await uninstall.text()).toBe(true);
+}
 
 test.describe("Registry cutover", () => {
 	test.beforeEach(async ({ admin }) => {
@@ -61,6 +103,7 @@ test.describe("Registry cutover", () => {
 		page,
 	}) => {
 		test.setTimeout(90_000);
+		await uninstallGallery(page);
 		await page.addInitScript(() => {
 			localStorage.setItem(
 				"emdash:did-handle:did:plc:delegated00000000000000",
@@ -149,9 +192,11 @@ test.describe("Registry cutover", () => {
 		await expect(card).toBeVisible();
 		await card.getByRole("switch", { name: "Disable plugin" }).click();
 		await expect(card.getByText("Disabled", { exact: true })).toBeVisible();
+		await closeToasts(page);
 		expect((await page.request.get(`/_emdash/api/plugins/${pluginPath}/hello`)).status()).toBe(404);
 		await card.getByRole("switch", { name: "Enable plugin" }).click();
 		await expect(card.getByText("Disabled", { exact: true })).toHaveCount(0);
+		await closeToasts(page);
 		const reenabledHello = await page.request.get(`/_emdash/api/plugins/${pluginPath}/hello`);
 		expect(reenabledHello.status(), await reenabledHello.text()).toBe(200);
 
@@ -175,6 +220,7 @@ test.describe("Registry cutover", () => {
 		const updatedCard = page
 			.locator(".rounded-lg.border.bg-kumo-base", { hasText: "Gallery" })
 			.first();
+		await closeToasts(page);
 		await updatedCard.getByRole("button", { name: "Expand details" }).click();
 		await updatedCard.getByRole("button", { name: "Uninstall", exact: true }).click();
 		const uninstallDialog = page.getByRole("dialog", { name: UNINSTALL_GALLERY_TITLE });
