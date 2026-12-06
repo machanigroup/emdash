@@ -457,24 +457,18 @@ describe("admin breadcrumbs", () => {
 		expect(getComputedStyle(separator).rotate).toBe("none");
 	});
 
-	it("truncates a long menu name at phone width without pushing the header actions off screen", async () => {
+	it("shows only the current page at phone width, truncating a long menu name without pushing the header actions off screen", async () => {
 		manifest = { ...MANIFEST, staging: true };
 		const label = "Primary navigation for the spring product launch campaign";
 		on("/_emdash/api/menus/main", () => json({ data: menuWithLabel(label) }));
 		await page.viewport(320, 800);
 		await openAdmin("/menus/main");
 
-		await vi.waitFor(() =>
-			expect(readTrail()).toEqual([
-				{ label: "Menus", href: `${ADMIN}/menus` },
-				{ label, current: "page" },
-			]),
-		);
+		await vi.waitFor(() => expect(readTrail()).toEqual([{ label, current: "page" }]));
 		const header = document.querySelector("header")!;
 		const trail = trailNav().element();
-		const menus = visibleIn(trail, "a")!;
+		expect(visibleIn(trail, "a")).toBeUndefined();
 		const name = visibleIn(trail, "[aria-current='page'] [dir='auto']")!;
-		expect(menus.scrollWidth).toBeLessThanOrEqual(menus.clientWidth);
 		expect(name.clientWidth).toBeGreaterThan(0);
 		expect(name.scrollWidth).toBeGreaterThan(name.clientWidth);
 		expect(header.scrollWidth).toBeLessThanOrEqual(header.clientWidth);
