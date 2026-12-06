@@ -5,7 +5,7 @@
 
 import { Banner, Button, Loader, Tabs } from "@cloudflare/kumo";
 import { useLingui } from "@lingui/react/macro";
-import { At, CheckCircle, FileText, Plus, SealCheck } from "@phosphor-icons/react";
+import { At, CheckCircle, FileText, SealCheck } from "@phosphor-icons/react";
 import { useQuery } from "@tanstack/react-query";
 import { Link, useNavigate, useSearch } from "@tanstack/react-router";
 import * as React from "react";
@@ -24,7 +24,6 @@ import {
 } from "../../lib/api/tasks.js";
 import { formatRelativeTime } from "../../lib/utils.js";
 import { UserAvatar } from "../UserAvatar.js";
-import { TaskDialog } from "./TaskDialog.js";
 import { TaskRow } from "./TaskRow.js";
 
 export type ForMeTab = "tasks" | "mentions" | "reviews" | "drafts";
@@ -345,7 +344,6 @@ export function ForMePage() {
 	const tab: ForMeTab = search.tab ?? "tasks";
 	const taskStatus: TaskStatus = search.tasks ?? "open";
 	const { data: manifest } = useQuery({ queryKey: ["manifest"], queryFn: fetchManifest });
-	const [creating, setCreating] = React.useState(false);
 	const acrossSites = Boolean(manifest?.multiSite);
 	const currentSiteId = manifest?.multiSite?.siteId ?? null;
 	const inbox = useQuery({
@@ -392,7 +390,7 @@ export function ForMePage() {
 	}, [search.task, inbox.isLoading]);
 
 	return (
-		<div className="flex max-w-4xl flex-col gap-4 pb-6">
+		<div className="flex flex-col gap-4 pb-6">
 			<div className="flex flex-wrap items-start justify-between gap-3">
 				<div className="min-w-0">
 					<h1 className="text-2xl font-semibold leading-tight text-balance">{t`For me`}</h1>
@@ -402,79 +400,72 @@ export function ForMePage() {
 							: t`Tasks assigned to you, mentions, reviews waiting for you, and your drafts.`}
 					</p>
 				</div>
-				{manifest && (!manifest.multiSite || currentSiteId) && (
-					<Button
-						variant="secondary"
-						icon={<Plus className="size-4" aria-hidden="true" />}
-						onClick={() => setCreating(true)}
-					>
-						{t`New task`}
-					</Button>
+			</div>
+
+			{/* The app header has New task, so the page doesn't repeat it. */}
+			<div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+				<Tabs
+					value={tab}
+					onValueChange={(value) =>
+						setSearch({ ...search, tab: TABS.find((candidate) => candidate === value) ?? "tasks" })
+					}
+					tabs={[
+						{
+							value: "tasks",
+							label: tabLabel(
+								t`Tasks`,
+								total((data) => (taskStatus === "open" ? data.tasks.total : 0)),
+							),
+						},
+						{
+							value: "mentions",
+							label: tabLabel(
+								t`Mentions`,
+								total((data) => data.mentions.total),
+							),
+						},
+						...(reviewsEnabled
+							? [
+									{
+										value: "reviews",
+										label: tabLabel(
+											t`Reviews`,
+											total((data) => data.reviews?.total ?? 0),
+										),
+									},
+								]
+							: []),
+						{
+							value: "drafts",
+							label: tabLabel(
+								t`Drafts`,
+								total((data) => data.drafts.total),
+							),
+						},
+					]}
+					className="w-full max-w-full sm:w-fit"
+					listClassName="w-full"
+				/>
+
+				{tab === "tasks" && (
+					<div className="flex flex-wrap items-center gap-2">
+						<Tabs
+							variant="segmented"
+							value={taskStatus}
+							onValueChange={(value) =>
+								setSearch({ ...search, tasks: value === "done" ? "done" : undefined })
+							}
+							tabs={[
+								{ value: "open", label: t`Open` },
+								{ value: "done", label: t`Done` },
+							]}
+						/>
+						{taskStatus === "open" && overdue > 0 && (
+							<span className="text-sm font-medium text-kumo-danger">{t`${overdue} overdue`}</span>
+						)}
+					</div>
 				)}
 			</div>
-			<TaskDialog open={creating} onClose={() => setCreating(false)} />
-
-			<Tabs
-				value={tab}
-				onValueChange={(value) =>
-					setSearch({ ...search, tab: TABS.find((candidate) => candidate === value) ?? "tasks" })
-				}
-				tabs={[
-					{
-						value: "tasks",
-						label: tabLabel(
-							t`Tasks`,
-							total((data) => (taskStatus === "open" ? data.tasks.total : 0)),
-						),
-					},
-					{
-						value: "mentions",
-						label: tabLabel(
-							t`Mentions`,
-							total((data) => data.mentions.total),
-						),
-					},
-					...(reviewsEnabled
-						? [
-								{
-									value: "reviews",
-									label: tabLabel(
-										t`Reviews`,
-										total((data) => data.reviews?.total ?? 0),
-									),
-								},
-							]
-						: []),
-					{
-						value: "drafts",
-						label: tabLabel(
-							t`Drafts`,
-							total((data) => data.drafts.total),
-						),
-					},
-				]}
-				className="w-full max-w-full sm:w-fit"
-				listClassName="w-full"
-			/>
-
-			{tab === "tasks" && (
-				<div className="flex flex-wrap items-center justify-between gap-2">
-					<Tabs
-						variant="segmented"
-						value={taskStatus}
-						onValueChange={(value) =>
-							setSearch({ ...search, tasks: value === "done" ? "done" : undefined })
-						}
-						tabs={[
-							{ value: "open", label: t`Open` },
-							{ value: "done", label: t`Done` },
-						]}
-					/>
-					{taskStatus === "open" && overdue > 0 && (
-						<span className="text-sm font-medium text-kumo-danger">{t`${overdue} overdue`}</span>
-					)}
-				</div>
-			)}
 
 			{unreadable.length > 0 && (
 				<Banner

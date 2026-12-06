@@ -102,7 +102,7 @@ import { MediaFolderDialog } from "./MediaFolderDialog.js";
 import { MediaStorageImportDialog } from "./MediaStorageImportDialog.js";
 import { LOCAL_MEDIA_UPLOAD_ACCEPT, MediaUploadDialog } from "./MediaUploadDialog.js";
 import { RouterLinkButton } from "./RouterLinkButton.js";
-import { TableToolbar, TableToolbarSearch } from "./TableToolbar.js";
+import { FILTER_CONTROL_CLASS, TableToolbar, TableToolbarSearch } from "./TableToolbar.js";
 
 export interface MediaLibraryProps {
 	items?: MediaItem[];
@@ -878,6 +878,7 @@ export function MediaLibrary({
 					)}
 					{canUploadHere && (
 						<Button
+							variant="primary"
 							onClick={openUploadDialog}
 							size="base"
 							icon={<Upload className="hidden sm:block" aria-hidden="true" />}
@@ -946,40 +947,7 @@ export function MediaLibrary({
 			{/* Toolbar: search + type filter (start) · view toggle (end).
 			    Local library search/filter is handled server-side. */}
 			{showToolbar && (
-				<TableToolbar
-					className="flex-row flex-nowrap gap-2"
-					trailing={
-						<div role="group" aria-label={t`View mode`}>
-							<Tabs
-								variant="segmented"
-								value={viewMode}
-								onValueChange={(v) => {
-									if (v === "grid" || v === "list") setViewMode(v);
-								}}
-								tabs={[
-									{
-										value: "grid",
-										label: (
-											<>
-												<SquaresFour className="h-4 w-4" aria-hidden="true" />
-												<span className="sr-only">{t`Grid view`}</span>
-											</>
-										),
-									},
-									{
-										value: "list",
-										label: (
-											<>
-												<List className="h-4 w-4" aria-hidden="true" />
-												<span className="sr-only">{t`List view`}</span>
-											</>
-										),
-									},
-								]}
-							/>
-						</div>
-					}
-				>
+				<TableToolbar>
 					{(canSearch || activeProvider === "local") && (
 						<TableToolbarSearch
 							size="base"
@@ -988,7 +956,7 @@ export function MediaLibrary({
 							value={searchQuery}
 							onChange={handleSearchChange}
 							maxLength={MEDIA_SEARCH_MAX_LENGTH}
-							className="w-auto flex-1 sm:w-72"
+							className="sm:w-72"
 						/>
 					)}
 					{activeProvider === "local" && (
@@ -1010,8 +978,41 @@ export function MediaLibrary({
 								document: t`Documents`,
 							}}
 							aria-label={t`Filter by type`}
+							className={FILTER_CONTROL_CLASS}
 						/>
 					)}
+					{/* On phones the search has a row of its own; the filter and the view toggle share the next. */}
+					<div role="group" aria-label={t`View mode`} className="ms-auto">
+						<Tabs
+							variant="segmented"
+							// Phones grow each tab to a 40px target; the list grows with them.
+							listClassName="max-md:pointer-coarse:h-auto"
+							value={viewMode}
+							onValueChange={(v) => {
+								if (v === "grid" || v === "list") setViewMode(v);
+							}}
+							tabs={[
+								{
+									value: "grid",
+									label: (
+										<>
+											<SquaresFour className="h-4 w-4" aria-hidden="true" />
+											<span className="sr-only">{t`Grid view`}</span>
+										</>
+									),
+								},
+								{
+									value: "list",
+									label: (
+										<>
+											<List className="h-4 w-4" aria-hidden="true" />
+											<span className="sr-only">{t`List view`}</span>
+										</>
+									),
+								},
+							]}
+						/>
+					</div>
 				</TableToolbar>
 			)}
 

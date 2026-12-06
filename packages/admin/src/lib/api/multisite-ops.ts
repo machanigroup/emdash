@@ -34,8 +34,10 @@ export interface SiteHealth {
 	} | null;
 }
 
-export async function fetchSiteHealth(): Promise<{ items: SiteHealth[]; checkedAt: string }> {
-	const response = await apiFetch(`${BASE}/health`);
+export async function fetchSiteHealth(
+	options: { signal?: AbortSignal } = {},
+): Promise<{ items: SiteHealth[]; checkedAt: string }> {
+	const response = await apiFetch(`${BASE}/health`, { signal: options.signal });
 	return parseApiResponse(response, i18n._(msg`Failed to check site health`));
 }
 
@@ -87,9 +89,10 @@ export async function fetchAuditHistory(
 	filters: AuditFilters,
 	cursor?: string,
 	limit = 50,
+	options: { signal?: AbortSignal } = {},
 ): Promise<{ items: AuditEntry[]; nextCursor?: string }> {
 	const search = auditSearch(filters, { limit: String(limit), ...(cursor ? { cursor } : {}) });
-	const response = await apiFetch(`${BASE}/audit?${search.toString()}`);
+	const response = await apiFetch(`${BASE}/audit?${search.toString()}`, { signal: options.signal });
 	return parseApiResponse(response, i18n._(msg`Failed to load audit history`));
 }
 

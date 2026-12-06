@@ -9,7 +9,7 @@ import {
 	Toast,
 } from "@cloudflare/kumo";
 import { useLingui } from "@lingui/react/macro";
-import { IdentificationCard, Pencil, Plus, Trash } from "@phosphor-icons/react";
+import { DotsThree, IdentificationCard, Pencil, Plus, Trash } from "@phosphor-icons/react";
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useNavigate, useSearch } from "@tanstack/react-router";
 import * as React from "react";
@@ -25,9 +25,12 @@ import {
 	tertiaryColumn,
 } from "../components/DataTable.js";
 import { LocaleSwitcher, useI18nConfig } from "../components/LocaleSwitcher.js";
-import { RouterLinkButton } from "../components/RouterLinkButton.js";
 import { BYLINE_SCHEMA_NAV_ITEM } from "../components/Sidebar.js";
-import { TableToolbar, TableToolbarSearch } from "../components/TableToolbar.js";
+import {
+	FILTER_CONTROL_CLASS,
+	TableToolbar,
+	TableToolbarSearch,
+} from "../components/TableToolbar.js";
 import { TranslationsPanel } from "../components/TranslationsPanel.js";
 import {
 	createByline,
@@ -313,18 +316,34 @@ export function BylinesPage() {
 							onChange={handleLocaleChange}
 						/>
 					)}
-					{canManageBylineSchema && (
-						<RouterLinkButton
-							to={BYLINE_SCHEMA_NAV_ITEM.to}
-							variant="secondary"
-							icon={<BYLINE_SCHEMA_NAV_ITEM.icon aria-hidden="true" />}
-						>
-							{t`Byline schema`}
-						</RouterLinkButton>
-					)}
-					<Button variant="primary" icon={<Plus aria-hidden="true" />} onClick={openCreate}>
-						{t`New byline`}
-					</Button>
+					<div className="flex items-center gap-2">
+						<Button variant="primary" icon={<Plus aria-hidden="true" />} onClick={openCreate}>
+							{t`New byline`}
+						</Button>
+						{canManageBylineSchema && (
+							<DropdownMenu>
+								<DropdownMenu.Trigger
+									render={
+										<Button
+											type="button"
+											variant="secondary"
+											shape="square"
+											icon={<DotsThree aria-hidden="true" />}
+											aria-label={t`More actions for Bylines`}
+										/>
+									}
+								/>
+								<DropdownMenu.Content align="end">
+									<DropdownMenu.Item
+										icon={<BYLINE_SCHEMA_NAV_ITEM.icon className="size-4" aria-hidden="true" />}
+										onClick={() => void navigate({ to: BYLINE_SCHEMA_NAV_ITEM.to })}
+									>
+										{t`Byline schema`}
+									</DropdownMenu.Item>
+								</DropdownMenu.Content>
+							</DropdownMenu>
+						)}
+					</div>
 				</div>
 			</header>
 
@@ -346,7 +365,7 @@ export function BylinesPage() {
 						guest: t`Guest only`,
 						linked: t`Non-guest`,
 					}}
-					className="w-full sm:w-44"
+					className={`${FILTER_CONTROL_CLASS} w-full sm:w-44`}
 				/>
 			</TableToolbar>
 

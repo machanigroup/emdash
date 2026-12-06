@@ -13,7 +13,12 @@ import {
 	secondaryColumn,
 	tertiaryColumn,
 } from "../DataTable.js";
-import { TableToolbar, TableToolbarSearch } from "../TableToolbar.js";
+import {
+	FILTER_CONTROL_CLASS,
+	FILTER_CONTROL_SIZE,
+	TableToolbar,
+	TableToolbarSearch,
+} from "../TableToolbar.js";
 import { UserAvatar } from "../UserAvatar.js";
 import { RoleBadge } from "./RoleBadge";
 import { useRolesConfig } from "./useRolesConfig.js";
@@ -83,7 +88,8 @@ export function UserList({
 					aria-label={t`Search users`}
 				/>
 				<Select
-					size="sm"
+					size={FILTER_CONTROL_SIZE}
+					className={FILTER_CONTROL_CLASS}
 					value={roleFilter?.toString() ?? "all"}
 					onValueChange={(value) =>
 						onRoleFilterChange(value === "all" || value === null ? undefined : parseInt(value, 10))

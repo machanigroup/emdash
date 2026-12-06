@@ -215,13 +215,13 @@ export async function fetchSwitcherSites(): Promise<SwitcherSite[]> {
 	return data.items;
 }
 
-export async function fetchOrganizations(): Promise<{
+export async function fetchOrganizations(options: { signal?: AbortSignal } = {}): Promise<{
 	items: OrganizationSummary[];
 	canCreate: boolean;
 	/** Whether the user can open site health and the audit history of every site. */
 	canMonitor?: boolean;
 }> {
-	const response = await apiFetch(`${BASE}/orgs`);
+	const response = await apiFetch(`${BASE}/orgs`, { signal: options.signal });
 	return parseApiResponse(response, i18n._(msg`Failed to load organizations`));
 }
 
@@ -553,13 +553,14 @@ export interface PeoplePage {
 
 export async function fetchPeople(
 	input: { cursor?: string; limit?: number; search?: string } = {},
+	options: { signal?: AbortSignal } = {},
 ): Promise<PeoplePage> {
 	const params = new URLSearchParams();
 	if (input.cursor) params.set("cursor", input.cursor);
 	if (input.limit) params.set("limit", String(input.limit));
 	if (input.search) params.set("search", input.search);
 	const query = params.size > 0 ? `?${params}` : "";
-	const response = await apiFetch(`${BASE}/people${query}`);
+	const response = await apiFetch(`${BASE}/people${query}`, { signal: options.signal });
 	return parseApiResponse(response, i18n._(msg`Failed to load people`));
 }
 

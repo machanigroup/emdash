@@ -5293,10 +5293,13 @@ function EditorToolbar({
 			? t`Edit link`
 			: t`Add link`;
 
+	useWrappedSeparators(toolbarRef);
+
 	const controls = (
 		<div
 			className={cn(
-				"emdash-editor-toolbar flex flex-nowrap scroll-px-1 items-center gap-0.5 overflow-x-auto rounded-[inherit] p-1",
+				// Wraps onto another row when narrower than its buttons, so no tool is cut off.
+				"emdash-editor-toolbar flex flex-wrap items-center gap-0.5 rounded-[inherit] p-1",
 				isDocument && "justify-between",
 			)}
 			style={isDocument ? undefined : { justifyContent: "safe center" }}
@@ -5668,8 +5671,42 @@ function ToolbarGroup({ children }: { children: React.ReactNode }) {
 	return <div className="flex flex-none gap-0.5">{children}</div>;
 }
 
+/**
+ * Hides each divider of a wrapping toolbar that starts or ends one of its rows, where it would
+ * divide nothing. Hidden, not removed, so hiding one never moves the tools around it.
+ */
+function useWrappedSeparators(toolbarRef: React.RefObject<HTMLElement | null>) {
+	React.useLayoutEffect(() => {
+		const toolbar = toolbarRef.current;
+		if (!toolbar) return;
+		const update = () => {
+			for (const separator of toolbar.querySelectorAll<HTMLElement>("[data-toolbar-separator]")) {
+				const own = separator.getBoundingClientRect();
+				const sameRow = (neighbour: globalThis.Element | null) => {
+					if (!neighbour) return false;
+					const box = neighbour.getBoundingClientRect();
+					return box.top < own.bottom && box.bottom > own.top;
+				};
+				const divides =
+					sameRow(separator.previousElementSibling) && sameRow(separator.nextElementSibling);
+				separator.style.visibility = divides ? "" : "hidden";
+			}
+		};
+		update();
+		const observer = new ResizeObserver(update);
+		observer.observe(toolbar);
+		return () => observer.disconnect();
+	});
+}
+
 function ToolbarSeparator() {
-	return <div aria-hidden="true" className="mx-0.5 h-4 w-px flex-none self-center bg-kumo-line" />;
+	return (
+		<div
+			aria-hidden="true"
+			data-toolbar-separator=""
+			className="mx-0.5 h-4 w-px flex-none self-center bg-kumo-line"
+		/>
+	);
 }
 
 interface ToolbarButtonProps {

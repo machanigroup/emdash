@@ -3,7 +3,7 @@
  * audit log, for Deployment Admins.
  */
 
-import { Banner, Button, Input, LinkButton, Select } from "@cloudflare/kumo";
+import { Button, Input, LinkButton, Select } from "@cloudflare/kumo";
 import type { MessageDescriptor } from "@lingui/core";
 import { msg } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
@@ -18,11 +18,12 @@ import {
 	type AuditEntry,
 	type AuditFilters,
 } from "../../lib/api/multisite-ops.js";
+import { retryUnlessTimeout, timeoutSignal } from "../../lib/api/query-timeout.js";
 import type { RollbackTarget } from "../../lib/api/rollback.js";
 import { cursorQuery, useCursorPages, useListUrlState } from "../../lib/list-url-state.js";
 import { cn, formatDate } from "../../lib/utils.js";
 import { DetailsPanel } from "../DetailsPanel.js";
-import { getMutationError } from "../DialogError.js";
+import { LoadError } from "../LoadError.js";
 import { PagedDataTable, type CursorPagination, type PagedColumn } from "../PagedDataTable.js";
 import { RevisionRollbackDialog } from "../revisions/RevisionRollbackDialog.js";
 import { ToolbarFilters } from "../ToolbarFilters.js";
@@ -409,8 +410,10 @@ export function AuditHistoryPage() {
 	const { cursor, limit } = cursorQuery(state);
 	const historyQuery = useQuery({
 		queryKey: ["multisite", "audit", filters, cursor, limit],
-		queryFn: () => fetchAuditHistory(filters, cursor, limit),
+		queryFn: ({ signal }) =>
+			fetchAuditHistory(filters, cursor, limit, { signal: timeoutSignal(signal) }),
 		placeholderData: keepPreviousData,
+		retry: retryUnlessTimeout,
 	});
 	const items = React.useMemo(() => historyQuery.data?.items ?? [], [historyQuery.data]);
 	const pagination = useCursorPages({
@@ -550,11 +553,11 @@ export function AuditHistoryPage() {
 			</div>
 
 			{historyQuery.error ? (
-				<Banner
-					variant="error"
-					role="alert"
+				<LoadError
 					title={t`Failed to load audit history`}
-					description={getMutationError(historyQuery.error) ?? undefined}
+					error={historyQuery.error}
+					onRetry={() => void historyQuery.refetch()}
+					retrying={historyQuery.isFetching}
 				/>
 			) : (
 				<AuditHistoryTable

@@ -1223,73 +1223,77 @@ export function TaxonomyManager({ taxonomyName, onDeleted }: TaxonomyManagerProp
 							onChange={setActiveLocale}
 						/>
 					) : null}
-					{taxonomyName === "tag" ? (
-						<>
+					<div className="flex items-center gap-2">
+						{taxonomyName === "tag" ? (
+							<>
+								<Button
+									variant="primary"
+									icon={<Tag aria-hidden="true" />}
+									onClick={() => setFormOpen(true)}
+								>
+									{t`Add tag`}
+								</Button>
+								<Button
+									variant="secondary"
+									icon={<ADMIN_NAV_ICONS.posts weight="regular" aria-hidden="true" />}
+									onClick={() => setBulkTagOpen(true)}
+								>
+									{t`Add to posts`}
+								</Button>
+							</>
+						) : (
 							<Button
-								variant="secondary"
-								icon={<Tag aria-hidden="true" />}
+								variant="primary"
+								icon={<Plus aria-hidden="true" />}
 								onClick={() => setFormOpen(true)}
 							>
-								{t`Add tag`}
-							</Button>
-							<Button
-								variant="secondary"
-								icon={<ADMIN_NAV_ICONS.posts weight="regular" aria-hidden="true" />}
-								onClick={() => setBulkTagOpen(true)}
-							>
-								{t`Add to posts`}
-							</Button>
-						</>
-					) : (
-						<>
-							<Button variant="outline" icon={<Plus />} onClick={() => setCreateTaxonomyOpen(true)}>
-								{t`New Taxonomy`}
-							</Button>
-							<Button icon={<Plus />} onClick={() => setFormOpen(true)}>
 								{t`Add ${taxonomyDef.labelSingular || t`Term`}`}
 							</Button>
-							<Button
-								variant="outline"
-								icon={<ADMIN_NAV_ICONS.posts weight="regular" aria-hidden="true" />}
-								onClick={() => setBulkTagOpen(true)}
-							>
-								{t`Add to posts`}
-							</Button>
-						</>
-					)}
-					<DropdownMenu>
-						<DropdownMenu.Trigger
-							render={
-								<Button
-									type="button"
-									variant={taxonomyName === "tag" ? "secondary" : "outline"}
-									shape="square"
-									icon={<DotsThree aria-hidden="true" />}
-									aria-label={t`More actions for ${taxonomyDef.label}`}
-								/>
-							}
-						/>
-						<DropdownMenu.Content align="end">
-							{taxonomyName === "tag" && (
-								<>
+						)}
+						<DropdownMenu>
+							<DropdownMenu.Trigger
+								render={
+									<Button
+										type="button"
+										variant="secondary"
+										shape="square"
+										icon={<DotsThree aria-hidden="true" />}
+										aria-label={t`More actions for ${taxonomyDef.label}`}
+									/>
+								}
+							/>
+							<DropdownMenu.Content align="end">
+								<DropdownMenu.Item
+									icon={<StackSimple className="size-4" aria-hidden="true" />}
+									onClick={() => setCreateTaxonomyOpen(true)}
+								>
+									{t`New taxonomy`}
+								</DropdownMenu.Item>
+								{taxonomyName !== "tag" && (
 									<DropdownMenu.Item
-										icon={<StackSimple className="size-4" aria-hidden="true" />}
-										onClick={() => setCreateTaxonomyOpen(true)}
+										icon={
+											<ADMIN_NAV_ICONS.posts
+												className="size-4"
+												weight="regular"
+												aria-hidden="true"
+											/>
+										}
+										onClick={() => setBulkTagOpen(true)}
 									>
-										{t`New taxonomy`}
+										{t`Add to posts`}
 									</DropdownMenu.Item>
-									<DropdownMenu.Separator />
-								</>
-							)}
-							<DropdownMenu.Item
-								variant="danger"
-								icon={<Trash className="size-4" aria-hidden="true" />}
-								onClick={() => setDeleteTaxonomyOpen(true)}
-							>
-								{t`Delete taxonomy`}
-							</DropdownMenu.Item>
-						</DropdownMenu.Content>
-					</DropdownMenu>
+								)}
+								<DropdownMenu.Separator />
+								<DropdownMenu.Item
+									variant="danger"
+									icon={<Trash className="size-4" aria-hidden="true" />}
+									onClick={() => setDeleteTaxonomyOpen(true)}
+								>
+									{t`Delete taxonomy`}
+								</DropdownMenu.Item>
+							</DropdownMenu.Content>
+						</DropdownMenu>
+					</div>
 				</div>
 			</div>
 

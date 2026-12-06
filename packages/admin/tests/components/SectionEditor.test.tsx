@@ -173,12 +173,12 @@ describe("SectionEditor", () => {
 		await expect.element(screen.getByRole("img", { name: "Logo" })).toBeInTheDocument();
 	});
 
-	it("shows both clean save actions as Saved", async () => {
+	it("shows the clean saved state once, in the header", async () => {
 		const screen = await render(<SectionEditor />, { wrapper: Wrapper });
 
 		await expect.element(screen.getByTestId("portable-text-editor")).toBeInTheDocument();
 		const saveButtons = screen.getByRole("button", { name: "Saved", exact: true }).all();
-		expect(saveButtons).toHaveLength(2);
+		expect(saveButtons).toHaveLength(1);
 		for (const button of saveButtons) await expect.element(button).toBeDisabled();
 		expect(screen.getByRole("status").element().textContent).toBe("Saved");
 	});

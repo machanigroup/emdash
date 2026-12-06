@@ -18,6 +18,16 @@ import { AdminPage, expect, test, type ServerInfo } from "../fixtures";
  * - visible interactive elements and headings don't overlap each other,
  * - text containers don't clip or overflow their text, unless they truncate it on purpose
  *   (text-overflow: ellipsis) and say it in full in a title,
+ * - no interactive element or text box is partly cut off (by more than 4px) by a box that clips
+ *   it, or sideways by a region that scrolls sideways,
+ * - a row of actions has at most one solid (primary or danger) button, and every icon-only
+ *   control has a label (aria-label, aria-labelledby or title),
+ * - no select, date, time or file input is the browser's own control, and no select shows its
+ *   chosen value in the placeholder colour,
+ * - the drawn controls on one line of a row share their top and height, and a list page's filter
+ *   bar uses one control height (36px, 40px on phones),
+ * - a wrapping row of controls doesn't leave one control alone on its last line,
+ * - no field's placeholder and no select's value is cut off,
  * - the items of a grid row share their row's top edge, each column keeps one start edge, and
  *   the gaps between items are equal,
  * - on phones, tap targets are at least 40x40 px.
@@ -303,7 +313,9 @@ const VARIANTS: Variant[] = FULL
 /**
  * Screens that fail today, by router path and check, so the suite is green on main while still
  * failing the moment any other route regresses. Each entry runs as an expected failure: when it
- * is fixed, the test reports it and the entry has to go. Each names the issue that tracks it.
+ * is fixed, the test reports it and the entry has to go. An unsteady entry, one that fails on
+ * some runs and not others, instead leaves its checks out of the assertion (and notes what they
+ * Each names the issue that tracks it.
  */
 const KNOWN_FAILURES: Record<string, { checks: Check[]; only?: Device; why: string }> = {
 	"/": {
@@ -320,7 +332,22 @@ function deviceOf(width: number): Device {
 	return width < 768 ? "phones" : width < 1024 ? "tablets" : "desktops";
 }
 
-type Check = "window" | "sideways" | "overlap" | "clipping" | "alignment" | "tap targets";
+type Check =
+	| "window"
+	| "sideways"
+	| "overlap"
+	| "clipping"
+	| "partly hidden"
+	| "one primary"
+	| "icon labels"
+	| "native controls"
+	| "grey values"
+	| "same size"
+	| "orphans"
+	| "cut-off placeholders"
+	| "alignment"
+	| "tap targets"
+	| "bidi";
 
 const LONG_TITLE =
 	"How the Machani Group moved forty-two company websites, their redirects and every custom field without losing a single comment";
@@ -538,8 +565,17 @@ function measure(page: Page, phone: boolean) {
 			sideways: [],
 			overlap: [],
 			clipping: [],
+			"partly hidden": [],
+			"one primary": [],
+			"icon labels": [],
+			"native controls": [],
+			"grey values": [],
+			"same size": [],
+			orphans: [],
+			"cut-off placeholders": [],
 			alignment: [],
 			"tap targets": [],
+			bidi: [],
 		};
 		const describe = (element: Element) => {
 			const label =
@@ -644,12 +680,19 @@ function measure(page: Page, phone: boolean) {
 						'[role="dialog"], [role="menu"], [role="listbox"], [role="tooltip"], [data-sonner-toaster]',
 					),
 			);
+		const stuckOf = (element: Element) => {
+			for (let box: Element | null = element; box; box = box.parentElement)
+				if (/sticky|fixed/.test(getComputedStyle(box).position)) return box;
+			return null;
+		};
 		const seen = new Set<string>();
 		for (let i = 0; i < boxes.length; i++) {
 			for (let j = i + 1; j < boxes.length; j++) {
 				const a = boxes[i]!;
 				const b = boxes[j]!;
 				if (a.contains(b) || b.contains(a)) continue;
+				// Content scrolls under a sticky or fixed bar (a pagination footer) by design.
+				if (stuckOf(a) !== stuckOf(b)) continue;
 				const ra = a.getBoundingClientRect();
 				const rb = b.getBoundingClientRect();
 				const across = Math.min(ra.right, rb.right) - Math.max(ra.left, rb.left);
@@ -694,6 +737,329 @@ function measure(page: Page, phone: boolean) {
 			problems.clipping!.push(
 				describe(element) + (wide ? " overflows sideways" : " is cut off below"),
 			);
+		}
+
+		// Partly hidden: an interactive element or a text box whose text, icons or field box a
+		// clipping ancestor cuts off by more than 4px (the visible() filter above only drops ones it hides completely). Sideways,
+		// any clipping or scrolling ancestor counts: a column cut off at the edge of a region that
+		// scrolls sideways can't be reached either. Downwards, only one that clips (hidden or clip)
+		// counts, up to the nearest region that scrolls: content scrolled under a region's lower
+		// edge is meant to be there.
+		const textBoxes = [...document.querySelectorAll<HTMLElement>("body *")].filter((element) => {
+			if (/^(svg|path|PRE|CODE|IMG|VIDEO|CANVAS|IFRAME)$/i.test(element.tagName)) return false;
+			const display = getComputedStyle(element).display;
+			if (display === "inline" || display === "contents") return false;
+			return [...element.childNodes].some(
+				(node) => node.nodeType === Node.TEXT_NODE && (node.textContent ?? "").trim().length > 0,
+			);
+		});
+		// What the element paints: its text and icons, or its own box for a field (whose border
+		// shows). A tap target's padding that a tab strip clips hides nothing.
+		const painted = (element: Element) => {
+			if (/^(INPUT|SELECT|TEXTAREA)$/.test(element.tagName)) return element.getBoundingClientRect();
+			const rects: DOMRect[] = [];
+			const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+			for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+				// Text that is hidden on purpose (a screen-reader-only label) paints nothing.
+				if (!(node.textContent ?? "").trim() || !node.parentElement || !visible(node.parentElement))
+					continue;
+				const range = document.createRange();
+				range.selectNodeContents(node);
+				let rect = range.getBoundingClientRect();
+				// Text an ellipsis truncates on purpose paints only inside the box that truncates it;
+				// the range still measures the whole string, which runs past that box (and, in a
+				// right-to-left page, past the card's edge for a left-to-right sentence).
+				for (let box: Element | null = node.parentElement; box; box = box.parentElement) {
+					const style = getComputedStyle(box);
+					if (style.textOverflow === "ellipsis" || Number(style.webkitLineClamp) > 0) {
+						const edge = box.getBoundingClientRect();
+						const left = Math.max(rect.left, edge.left);
+						const top = Math.max(rect.top, edge.top);
+						const right = Math.min(rect.right, edge.right);
+						const bottom = Math.min(rect.bottom, edge.bottom);
+						rect = new DOMRect(left, top, Math.max(0, right - left), Math.max(0, bottom - top));
+						break;
+					}
+					if (box === element) break;
+				}
+				rects.push(rect);
+			}
+			for (const icon of element.querySelectorAll("svg, img"))
+				if (visible(icon)) rects.push(icon.getBoundingClientRect());
+			const shown = rects.filter((rect) => rect.width > 0 && rect.height > 0);
+			if (shown.length === 0) return element.getBoundingClientRect();
+			return new DOMRect(
+				Math.min(...shown.map((rect) => rect.left)),
+				Math.min(...shown.map((rect) => rect.top)),
+				Math.max(...shown.map((rect) => rect.right)) - Math.min(...shown.map((rect) => rect.left)),
+				Math.max(...shown.map((rect) => rect.bottom)) - Math.min(...shown.map((rect) => rect.top)),
+			);
+		};
+		for (const element of new Set([...interactive, ...textBoxes.filter(visible)])) {
+			if (element.closest(".cm-editor, .ProseMirror, [contenteditable]")) continue;
+			// A field without a border of its own shows only inside the group that draws one.
+			if (/^(INPUT|SELECT|TEXTAREA)$/.test(element.tagName)) {
+				const style = getComputedStyle(element);
+				const border = ["Top", "Right", "Bottom", "Left"].reduce(
+					(sum, side) =>
+						sum +
+						(parseFloat(style.getPropertyValue("border-" + side.toLowerCase() + "-width")) || 0),
+					0,
+				);
+				if (border === 0) continue;
+			}
+			const box = painted(element);
+			let sideways = true;
+			let down = true;
+			for (
+				let box2 = element.parentElement;
+				box2 && (sideways || down);
+				box2 = box2.parentElement
+			) {
+				const style = getComputedStyle(box2);
+				// A box that truncates its text on purpose, with an ellipsis, is the clipping check's call.
+				if (style.textOverflow === "ellipsis" || Number(style.webkitLineClamp) > 0) break;
+				const outer = box2.getBoundingClientRect();
+				if (sideways && /hidden|clip|auto|scroll/.test(style.overflowX)) {
+					const cut = Math.max(outer.left - box.left, box.right - outer.right);
+					if (cut > 4) {
+						problems["partly hidden"]!.push(
+							describe(element) + " is cut off sideways by " + Math.round(cut) + "px",
+						);
+						break;
+					}
+					if (/auto|scroll/.test(style.overflowX)) sideways = false;
+				}
+				if (down && /hidden|clip|auto|scroll/.test(style.overflowY)) {
+					if (/auto|scroll/.test(style.overflowY)) {
+						down = false;
+						continue;
+					}
+					const cut = Math.max(outer.top - box.top, box.bottom - outer.bottom);
+					if (cut > 4) {
+						problems["partly hidden"]!.push(
+							describe(element) + " is cut off by " + Math.round(cut) + "px",
+						);
+						break;
+					}
+				}
+			}
+		}
+
+		// One primary per region: at most one solid (primary or danger) Kumo button in a row of
+		// actions, so the main action reads as the main action.
+		const solid = interactive.filter((element) =>
+			(element.getAttribute("class") ?? "").includes("bg-(--kumo-button-emphasis-bg)"),
+		);
+		const rowOf = (element: Element) => {
+			let row = element.parentElement;
+			while (row && /contents|inline/.test(getComputedStyle(row).display)) row = row.parentElement;
+			return row;
+		};
+		const byRow = new Map<Element, Element[]>();
+		for (const element of solid) {
+			const row = rowOf(element);
+			if (row) byRow.set(row, [...(byRow.get(row) ?? []), element]);
+		}
+		for (const [row, buttons] of byRow) {
+			if (buttons.length > 1) {
+				problems["one primary"]!.push(
+					describe(row).slice(0, 60) + ": " + buttons.map(describe).join(", ") + " are all solid",
+				);
+			}
+		}
+
+		// Icon-only controls say what they do, in an aria-label, aria-labelledby or title.
+		for (const element of interactive) {
+			if (/^(INPUT|SELECT|TEXTAREA)$/.test(element.tagName)) continue;
+			if ((element.textContent ?? "").trim()) continue;
+			if (
+				element.getAttribute("aria-label")?.trim() ||
+				element.getAttribute("aria-labelledby") ||
+				element.getAttribute("title")?.trim() ||
+				element.querySelector("img[alt]:not([alt='']), svg title")
+			)
+				continue;
+			problems["icon labels"]!.push(describe(element) + " has no label");
+		}
+
+		// Browser-default controls: a visible select or date, time or file input the browser draws
+		// itself, on pages whose other controls are Kumo's.
+		for (const element of document.querySelectorAll<HTMLElement>(
+			'select, input[type="date"], input[type="time"], input[type="datetime-local"], input[type="month"], input[type="week"], input[type="file"]',
+		)) {
+			if (!visible(element)) continue;
+			if (getComputedStyle(element).appearance === "none") continue;
+			problems["native controls"]!.push(describe(element) + " is the browser's own control");
+		}
+
+		// Grey values: a select that shows its chosen value ("All authors") in the placeholder
+		// colour, so a usable filter looks disabled. A real placeholder (Kumo's placeholder prop)
+		// sits in its own span and is left alone.
+		for (const value of document.querySelectorAll<HTMLElement>(
+			'[role="combobox"] [data-placeholder]',
+		)) {
+			if (!visible(value)) continue;
+			const ownText = [...value.childNodes]
+				.filter((node) => node.nodeType === Node.TEXT_NODE)
+				.map((node) => node.textContent ?? "")
+				.join("")
+				.trim();
+			if (!ownText) continue;
+			problems["grey values"]!.push(
+				describe(value.closest('[role="combobox"]')!) + ' shows "' + ownText + '" as a placeholder',
+			);
+		}
+
+		// Rows of controls. A control is a button, link, field or select, or the group that draws a
+		// single field's box (an InputGroup); only drawn ones (a background, border or ring) count
+		// for sizes, since a ghost button or a link has no visible box to line up.
+		const CONTROL =
+			'button, a[href], input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]), [role="combobox"], [role="button"]';
+		const itemsOf = (row: Element): Element[] =>
+			[...row.children].flatMap((child) =>
+				getComputedStyle(child).display === "contents" ? itemsOf(child) : [child],
+			);
+		const controlOf = (item: Element) => {
+			if (item.matches(CONTROL)) return item;
+			if (item.querySelector("input") && item.querySelectorAll(CONTROL).length === 1) return item;
+			return undefined;
+		};
+		// Tailwind gives every element transparent, zero-width ring shadows, which draw nothing.
+		const clear = /rgba\(0, 0, 0, 0\)|transparent|\/ 0\)$/;
+		const drawn = (element: Element) => {
+			const style = getComputedStyle(element);
+			const ring = style.boxShadow.split(/,(?![^(]*\))/).some((shadow) => {
+				const [, colour = "", lengths = ""] = shadow.trim().match(/^(.*?)\s+(-?[\d.]+px.*)$/) ?? [];
+				return !clear.test(colour) && /[1-9][\d.]*px/.test(lengths);
+			});
+			return (
+				!clear.test(style.backgroundColor) ||
+				ring ||
+				(parseFloat(style.borderTopWidth) > 0 && !clear.test(style.borderTopColor))
+			);
+		};
+		const linesOf = (controls: Element[]) => {
+			const lines: Element[][] = [];
+			for (const control of controls.toSorted(
+				(a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top,
+			)) {
+				const box = control.getBoundingClientRect();
+				const line = lines.find((other) => {
+					const first = other[0]!.getBoundingClientRect();
+					return Math.min(first.bottom, box.bottom) - Math.max(first.top, box.top) > 1;
+				});
+				if (line) line.push(control);
+				else lines.push([control]);
+			}
+			return lines;
+		};
+		const outside = '[role="dialog"], [role="menu"], [role="listbox"], [role="tooltip"], table';
+		for (const row of document.querySelectorAll<HTMLElement>("body *")) {
+			const style = getComputedStyle(row);
+			if (style.display !== "flex" && style.display !== "inline-flex") continue;
+			if (!style.flexDirection.startsWith("row") || !visible(row) || row.closest(outside)) continue;
+			const items = itemsOf(row).filter(visible);
+			const controls = items.map(controlOf);
+
+			// Same row, same size: the drawn controls on one line share their top and height.
+			const sized = controls.filter(
+				(c): c is Element => !!c && drawn(c) && c.getAttribute("role") !== "switch",
+			);
+			for (const line of linesOf(sized)) {
+				if (line.length < 2) continue;
+				const rects = line.map((control) => control.getBoundingClientRect());
+				const heights = rects.map((rect) => Math.round(rect.height));
+				const tops = rects.map((rect) => Math.round(rect.top));
+				if (Math.max(...heights) - Math.min(...heights) > 1) {
+					problems["same size"]!.push(
+						line.map((control, i) => describe(control) + " " + heights[i] + "px").join(", "),
+					);
+				} else if (Math.max(...tops) - Math.min(...tops) > 1) {
+					problems["same size"]!.push(
+						line.map((control, i) => describe(control) + " at " + tops[i] + "px").join(", "),
+					);
+				}
+			}
+
+			// No orphans: a wrapping row of controls doesn't leave one alone on its last line
+			// while the line above holds two or more. A single control drawn with something beside
+			// it, such as a locale switch with its icon, counts as a control.
+			const groups = items.map(
+				(item, i) =>
+					controls[i] ??
+					([...item.querySelectorAll(CONTROL)].filter(visible).length === 1 ? item : undefined),
+			);
+			if (style.flexWrap === "wrap" && items.length >= 3 && groups.every(Boolean)) {
+				const lines = linesOf(groups as Element[]);
+				const last = lines.at(-1)!;
+				if (lines.length > 1 && last.length === 1 && lines.at(-2)!.length > 1) {
+					problems.orphans!.push(describe(last[0]!) + " is alone on the last line of its row");
+				}
+			}
+		}
+
+		// One filter height: a list page's filter bar, the row that holds its search field, draws
+		// every control 36px tall, and 40px on phones.
+		const filterHeight = onPhone ? 40 : 36;
+		for (const search of document.querySelectorAll('input[type="search"]')) {
+			if (!visible(search) || search.closest(outside) || !search.closest("main")) continue;
+			let bar = search.parentElement;
+			while (bar && !(/flex|grid/.test(getComputedStyle(bar).display) && !controlOf(bar)))
+				bar = bar.parentElement;
+			if (!bar) continue;
+			const fields = [
+				...bar.querySelectorAll(
+					'input:not([type="file"]):not([type="checkbox"]):not([type="radio"]):not([type="hidden"]), [role="combobox"], button:not([role="switch"])',
+				),
+			]
+				.filter(visible)
+				.map((control) =>
+					control.tagName === "INPUT" && controlOf(control.parentElement!)
+						? control.parentElement!
+						: control,
+				)
+				.filter((control) => visible(control) && drawn(control));
+			for (const control of new Set(fields)) {
+				const height = Math.round(control.getBoundingClientRect().height);
+				if (Math.abs(height - filterHeight) > 1) {
+					problems["same size"]!.push(
+						describe(control) + " is " + height + "px in a filter bar of " + filterHeight + "px",
+					);
+				}
+			}
+		}
+
+		// Cut-off placeholders: a field's placeholder, or a select's value, wider than its box.
+		const context = document.createElement("canvas").getContext("2d")!;
+		for (const field of document.querySelectorAll<HTMLInputElement>("input[placeholder]")) {
+			if (field.value || !visible(field)) continue;
+			const style = getComputedStyle(field);
+			context.font = style.font;
+			const room =
+				field.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+			const width = context.measureText(field.placeholder).width;
+			if (width > room + 1) {
+				problems["cut-off placeholders"]!.push(
+					describe(field) +
+						' cuts off "' +
+						field.placeholder +
+						'" by ' +
+						Math.round(width - room) +
+						"px",
+				);
+			}
+		}
+		for (const select of document.querySelectorAll('[role="combobox"]')) {
+			if (select.tagName === "INPUT" || !visible(select)) continue;
+			for (const value of select.querySelectorAll<HTMLElement>("*")) {
+				if (!(value.textContent ?? "").trim() || value.querySelector("*:not(svg *)")) continue;
+				if (value.scrollWidth > value.clientWidth + 1) {
+					problems["cut-off placeholders"]!.push(
+						describe(select) + ' cuts off "' + (value.textContent ?? "").trim() + '"',
+					);
+				}
+			}
 		}
 
 		// Alignment: in every visible grid, each row's items share a top, each column one start
@@ -768,6 +1134,74 @@ function measure(page: Page, phone: boolean) {
 				}
 			}
 		}
+		// Bidi truncation: a block cut off with an ellipsis keeps the start of its text, which says
+		// what it is. So its text doesn't mix Latin and Arabic runs unless one is isolated (a <bdi>, a
+		// dir attribute or unicode-bidi: isolate), and its direction follows its text (dir="auto"):
+		// an English value in a right-to-left row otherwise loses its first words, and an Arabic
+		// title in a left-to-right sentence its first words. Code and form fields are left out.
+		const latin = /[A-Za-z]/;
+		const arabic =
+			/[\u{0600}-\u{06FF}\u{0750}-\u{077F}\u{08A0}-\u{08FF}\u{FB50}-\u{FDFF}\u{FE70}-\u{FEFF}]/u;
+		const firstStrong =
+			/[A-Za-z\u{0600}-\u{06FF}\u{0750}-\u{077F}\u{08A0}-\u{08FF}\u{FB50}-\u{FDFF}\u{FE70}-\u{FEFF}]/u;
+		const isolates = (element: Element) =>
+			element.tagName === "BDI" ||
+			element.hasAttribute("dir") ||
+			/isolate|plaintext/.test(getComputedStyle(element).unicodeBidi);
+		const runs = new Map<Element, string>();
+		const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+		for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+			const text = node.textContent ?? "";
+			if (!latin.test(text) && !arabic.test(text)) continue;
+			let element = node.parentElement;
+			if (!element || element.closest("script, style, code, pre, kbd, textarea, svg")) continue;
+			if (!visible(element)) continue;
+			let isolated = false;
+			while (element && /^inline|^contents/.test(getComputedStyle(element).display)) {
+				if (isolates(element)) isolated = true;
+				element = element.parentElement;
+			}
+			if (!element || isolated) continue;
+			runs.set(element, (runs.get(element) ?? "") + text);
+		}
+		for (const [block, text] of runs) {
+			const style = getComputedStyle(block);
+			const ellipsis =
+				style.textOverflow === "ellipsis" ||
+				(style.getPropertyValue("-webkit-line-clamp") || "none") !== "none";
+			if (!ellipsis) continue;
+			const cut =
+				block.scrollWidth > block.clientWidth + 1 || block.scrollHeight > block.clientHeight + 1;
+			if (!cut) continue;
+			const first = text.match(firstStrong)?.[0] ?? "";
+			const textDirection = latin.test(first) ? "ltr" : "rtl";
+			if (latin.test(text) && arabic.test(text)) {
+				problems.bidi!.push(
+					describe(block).slice(0, 60) +
+						" is cut off and mixes Latin and Arabic without isolating either",
+				);
+			} else if (textDirection !== style.direction) {
+				problems.bidi!.push(
+					describe(block).slice(0, 60) +
+						" is " +
+						textDirection +
+						" text cut off in a " +
+						style.direction +
+						" box",
+				);
+			}
+		}
+
+		// Code reads left to right in every direction: a right-to-left code block reorders its
+		// punctuation, so the example is wrong.
+		for (const code of document.querySelectorAll("pre")) {
+			if (!visible(code)) continue;
+			const style = getComputedStyle(code);
+			if (style.direction !== "ltr" || style.textAlign === "right") {
+				problems.bidi!.push(describe(code).slice(0, 60) + " is code set right to left");
+			}
+		}
+
 		for (const key of Object.keys(problems))
 			problems[key] = [...new Set(problems[key])].slice(0, 25);
 		return problems;
@@ -940,8 +1374,17 @@ async function check(
 		sideways: [],
 		overlap: [],
 		clipping: [],
+		"partly hidden": [],
+		"one primary": [],
+		"icon labels": [],
+		"native controls": [],
+		"grey values": [],
+		"same size": [],
+		orphans: [],
+		"cut-off placeholders": [],
 		alignment: [],
 		"tap targets": [],
+		bidi: [],
 	});
 }
 

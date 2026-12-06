@@ -54,7 +54,7 @@ import { ADMIN_NAV_ICONS } from "./admin-navigation-icons.js";
 import { ConfirmDialog } from "./ConfirmDialog.js";
 import { DialogError, getMutationError } from "./DialogError.js";
 import { HelpLabel } from "./FieldHelpLabel.js";
-import { TableToolbarSearch } from "./TableToolbar.js";
+import { FILTER_CONTROL_CLASS, TableToolbarSearch } from "./TableToolbar.js";
 
 const sourceIcons: Record<SectionSource, React.ElementType> = {
 	theme: Globe,
@@ -319,13 +319,14 @@ export function Sections() {
 						onChange={(event) => setSearchQuery(event.target.value)}
 					/>
 					<Select
-						className="w-full sm:w-auto"
-						value={selectedSource ?? ""}
+						className={`${FILTER_CONTROL_CLASS} w-full sm:w-auto`}
+						// "All sources" is a value of its own, so it shows in the normal text colour.
+						value={selectedSource ?? "all"}
 						onValueChange={(v) => {
 							setSelectedSource(v === "theme" || v === "user" || v === "import" ? v : null);
 						}}
 						items={{
-							"": t`All sources`,
+							all: t`All sources`,
 							...Object.fromEntries(
 								Object.entries(sourceLabels).map(([key, label]) => [key, t(label)]),
 							),

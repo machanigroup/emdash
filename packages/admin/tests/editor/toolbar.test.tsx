@@ -300,12 +300,13 @@ describe("Toolbar Presence and Structure", () => {
 		await expect.element(toolbar).toHaveAttribute("aria-label", "Text formatting");
 	});
 
-	it("centers controls when they fit and preserves horizontal overflow", async () => {
+	it("centers controls when they fit and wraps them onto another row instead of scrolling", async () => {
 		const { screen } = await renderEditor();
 		const toolbar = screen.getByRole("toolbar", { name: "Text formatting" }).element();
 		const controls = toolbar.firstElementChild as HTMLElement;
 
-		expect(controls.className).toContain("overflow-x-auto");
+		expect(controls.className).toContain("flex-wrap");
+		expect(controls.className).not.toContain("overflow-x-auto");
 		expect(getComputedStyle(controls).justifyContent).toBe("safe center");
 	});
 

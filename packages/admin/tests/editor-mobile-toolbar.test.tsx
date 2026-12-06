@@ -110,34 +110,18 @@ function actionRects(toolbar: HTMLElement) {
 	return rects(actionGrid(toolbar));
 }
 
-/** The save control: on phones it spans the whole grid, its status line above the button. */
-function saveControl(toolbar: HTMLElement) {
-	return actionGrid(toolbar).querySelector<HTMLElement>("[data-emdash-editor-save]");
-}
-
-/** The grid's actions other than the full-width save control. */
-function cellActionRects(toolbar: HTMLElement) {
-	const save = saveControl(toolbar);
-	return rects(actionGrid(toolbar)).filter(({ element }) => !save || !save.contains(element));
-}
-
-function gridCell(grid: HTMLElement) {
-	const gap = Number.parseFloat(getComputedStyle(grid).columnGap);
-	return { gap, width: (grid.clientWidth - gap * 3) / 4 };
-}
-
-function expectFourColumnGrid(toolbar: HTMLElement) {
-	const grid = actionGrid(toolbar);
-	const columnWidth = grid.clientWidth / 4;
-	for (const { rect } of cellActionRects(toolbar)) {
-		expect(rect.width).toBeLessThanOrEqual(columnWidth * 2 + 1);
-	}
-	const save = saveControl(toolbar);
-	if (save && save.getClientRects().length > 0) {
-		expect(save.getBoundingClientRect().width).toBeCloseTo(grid.clientWidth, 0);
-	}
-	expect(grid.scrollWidth).toBeLessThanOrEqual(grid.clientWidth);
-	return grid;
+/**
+ * On phones the bar's actions share one row under the title: nothing wraps into a leftover row
+ * or runs past the edge, and every action is at least 40px wide.
+ */
+function expectOneActionRow(toolbar: HTMLElement) {
+	const row = actionGrid(toolbar);
+	const actions = actionRects(toolbar);
+	const centres = new Set(actions.map(({ rect }) => Math.round(rect.top + rect.height / 2)));
+	expect(centres.size).toBe(1);
+	for (const { rect } of actions) expect(rect.width).toBeGreaterThanOrEqual(39.5);
+	expect(row.scrollWidth).toBeLessThanOrEqual(row.clientWidth);
+	return row;
 }
 
 afterEach(async () => {
@@ -159,10 +143,10 @@ describe("ContentEditor mobile action bar", () => {
 		).toBeNull();
 	});
 
-	it("keeps a clean draft toolbar in a four-column mobile grid", async () => {
+	it("keeps a clean draft toolbar in one mobile row", async () => {
 		await page.viewport(390, 800);
 		const { toolbar } = await renderDirectEditor(item(false));
-		const grid = expectFourColumnGrid(toolbar);
+		const row = expectOneActionRow(toolbar);
 		const buttons = actionRects(toolbar);
 		const publish = buttons.find(({ name }) => name === "Publish now" || name === "Publish");
 		const settings = buttons.find(({ name }) => name === "Show settings");
@@ -170,11 +154,10 @@ describe("ContentEditor mobile action bar", () => {
 		expect(settings).toBeDefined();
 		expect(toolbar.textContent).not.toContain("Saved");
 		expect(toolbar.scrollWidth).toBeLessThanOrEqual(toolbar.clientWidth);
-		const cell = gridCell(grid);
-		expect(settings!.rect.width).toBeCloseTo(cell.width, 0);
-		expect(publish!.rect.width).toBeCloseTo(cell.width * 2 + cell.gap, 0);
+		// Publish fills the row beside the icons.
+		expect(publish!.rect.width).toBeGreaterThan(settings!.rect.width * 2);
 		expect(publish!.rect.top).toBeCloseTo(settings!.rect.top, 0);
-		expect(grid.clientWidth).toBeGreaterThanOrEqual(toolbar.clientWidth - 24);
+		expect(row.clientWidth).toBeGreaterThanOrEqual(toolbar.clientWidth - 24);
 	});
 
 	it("keeps autosaving actions in place while editing a draft", async () => {
@@ -198,7 +181,7 @@ describe("ContentEditor mobile action bar", () => {
 	});
 
 	it.each(["published-with-changes", "scheduled"])(
-		"wraps %s actions without horizontal overflow",
+		"fits %s actions in one row without horizontal overflow",
 		async (state) => {
 			await page.viewport(320, 800);
 			const entry =
@@ -206,7 +189,7 @@ describe("ContentEditor mobile action bar", () => {
 					? { ...item(true), draftRevisionId: "changed" }
 					: { ...item(false), scheduledAt: "2026-12-01T10:00:00Z" };
 			const { toolbar } = await renderDirectEditor(entry);
-			expectFourColumnGrid(toolbar);
+			expectOneActionRow(toolbar);
 			const actions = actionRects(toolbar);
 			const publish = actions.find(({ name }) => name?.startsWith("Publish"))!;
 			expect(publish.rect.width).toBeGreaterThan(actionGrid(toolbar).clientWidth / 4);
@@ -217,10 +200,10 @@ describe("ContentEditor mobile action bar", () => {
 		},
 	);
 
-	it("uses equal action cells for a published post", async () => {
+	it("uses equal icon actions for a published post", async () => {
 		await page.viewport(390, 800);
 		const { toolbar } = await renderDirectEditor(item(true));
-		const grid = expectFourColumnGrid(toolbar);
+		const row = expectOneActionRow(toolbar);
 		const buttons = actionRects(toolbar);
 		for (const name of ["Unpublish Post", "Live View", "Show settings"]) {
 			expect(buttons.find(({ name: found }) => found === name)).toBeDefined();
@@ -229,30 +212,26 @@ describe("ContentEditor mobile action bar", () => {
 			({ name }) => name !== "Save" && name !== "Saved" && !name?.startsWith("Back to"),
 		);
 		expect(actionButtons).toHaveLength(3);
-		const cell = gridCell(grid);
-		for (const { rect } of actionButtons) expect(rect.width).toBeCloseTo(cell.width, 0);
+		const widths = new Set(actionButtons.map(({ rect }) => Math.round(rect.width)));
+		expect(widths.size).toBe(1);
 		const byPosition = actionButtons.toSorted((a, b) => a.rect.left - b.rect.left);
 		expect(byPosition.map(({ name }) => name)).toEqual([
 			"Unpublish Post",
 			"Live View",
 			"Show settings",
 		]);
-		expect(byPosition[0]!.rect.left).toBeCloseTo(grid.getBoundingClientRect().left, 0);
 		expect(toolbar.scrollWidth).toBeLessThanOrEqual(toolbar.clientWidth);
-		expect(grid.clientWidth).toBeGreaterThanOrEqual(toolbar.clientWidth - 24);
+		expect(row.clientWidth).toBeGreaterThanOrEqual(toolbar.clientWidth - 24);
 	});
 
-	it("wraps extra actions into a second row while keeping four fixed columns", async () => {
+	it("keeps extra actions in the same row", async () => {
 		await page.viewport(390, 800);
 		const { toolbar, screen } = await renderDirectEditor(item(true), "en", {
 			supportsPreview: true,
 		});
 		await screen.getByRole("textbox", { name: "Title" }).fill("Unsaved title");
 		await expect.element(screen.getByRole("button", { name: "Save", exact: true })).toBeVisible();
-		expectFourColumnGrid(toolbar);
-		const buttons = cellActionRects(toolbar);
-		expect(new Set(buttons.map(({ rect }) => Math.round(rect.top))).size).toBe(2);
-		expect(new Set(buttons.map(({ rect }) => Math.round(rect.width))).size).toBe(1);
+		expectOneActionRow(toolbar);
 		const settings = screen.getByRole("button", { name: "Show settings", exact: true }).first();
 		await settings.click();
 		await expect.element(screen.getByRole("button", { name: "Close settings" })).toBeVisible();
@@ -334,7 +313,7 @@ describe("ContentEditor mobile action bar", () => {
 		await page.viewport(390, 800);
 		const { toolbar } = await renderDirectEditor(item(false), "ar");
 		expect(document.documentElement.dir).toBe("rtl");
-		expectFourColumnGrid(toolbar);
+		expectOneActionRow(toolbar);
 		expect(toolbar.scrollWidth).toBeLessThanOrEqual(toolbar.clientWidth);
 	});
 

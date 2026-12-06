@@ -81,7 +81,16 @@ import { ListPaginationFooter, type ListPagination } from "./ListPaginationFoote
 import { LocaleSwitcher } from "./LocaleSwitcher";
 import { RouterLinkButton } from "./RouterLinkButton.js";
 import { declaredLabelTranslator } from "./Sidebar.js";
-import { TableToolbar, TableToolbarSearch } from "./TableToolbar.js";
+import {
+	FILTER_CONTROL_CLASS,
+	FILTER_CONTROL_SIZE,
+	TableToolbar,
+	TableToolbarSearch,
+} from "./TableToolbar.js";
+import { ToolbarFilters } from "./ToolbarFilters.js";
+
+/** The author filter's "All authors" value: an empty value would show as a placeholder. */
+const ALL_AUTHORS = "__all__";
 
 /**
  * Sortable content list columns. The named values map to the server's system
@@ -562,7 +571,6 @@ export function ContentList({
 						value: "trash",
 						label: (
 							<span className="flex items-center gap-2">
-								<Trash className="h-4 w-4" aria-hidden="true" />
 								{t`Trash`}
 								{trashedCount > 0 && <Badge variant="secondary">{trashedCount}</Badge>}
 							</span>
@@ -575,9 +583,11 @@ export function ContentList({
 			{activeTab === "all" ? (
 				<>
 					{(serverSearch || items.length > 0 || onStatusFilterChange) && (
-						<TableToolbar>
+						<TableToolbar className="@container">
 							{(serverSearch || items.length > 0) && (
 								<TableToolbarSearch
+									// Shares its row with the Filter button on narrow screens.
+									className="w-auto min-w-40 flex-1"
 									placeholder={t`Search ${inlineLabel(collectionLabel, lingui.locale)}...`}
 									aria-label={t`Search ${inlineLabel(collectionLabel, lingui.locale)}`}
 									value={searchQuery}
@@ -1087,12 +1097,12 @@ function FilterBar({
 		publishedAt: t`Published`,
 	};
 
-	const hasActiveFilter =
-		statusFilter !== "all" ||
-		authorFilter !== "" ||
-		!!dateFilter.from ||
-		!!dateFilter.to ||
-		isBylineFilterActive(bylineFilter);
+	const activeFilters =
+		Number(statusFilter !== "all") +
+		Number(authorFilter !== "") +
+		Number(!!dateFilter.from || !!dateFilter.to) +
+		Number(isBylineFilterActive(bylineFilter));
+	const hasActiveFilter = activeFilters > 0;
 
 	const handleClear = () => {
 		onStatusFilterChange("all");
@@ -1106,82 +1116,108 @@ function FilterBar({
 		});
 	};
 
+	// Below a 48rem toolbar the filters move into the admin's Filter sheet, behind one Filter button
+	// beside the search, so they never wrap into leftover rows.
 	return (
-		<>
-			<Select
-				size="sm"
-				className="emdash-status-filter-trigger min-w-32 ps-3.5"
-				aria-label={t`Filter by status`}
-				value={statusFilter}
-				onValueChange={(v) => onStatusFilterChange((v as ContentStatusFilter) ?? "all")}
-				renderValue={(v) =>
-					renderStatusLabel(typeof v === "string" && Object.hasOwn(statusItems, v) ? v : "all")
-				}
-				items={statusItems}
-			>
-				{Object.entries(statusItems).map(([value]) => (
-					<Select.Option key={value} value={value} className="emdash-compact-select-option text-xs">
-						{renderStatusLabel(value as ContentStatusFilter)}
-					</Select.Option>
-				))}
-			</Select>
-
-			{showAuthorFilter && (
+		<div className="contents [&>button]:h-9 max-sm:[&>button]:h-10">
+			<ToolbarFilters active={activeFilters} onClear={handleClear}>
 				<Select
-					size="sm"
-					aria-label={t`Filter by author`}
-					value={authorFilter}
-					onValueChange={(v) => onAuthorFilterChange?.(v ?? "")}
-					items={{
-						"": t`All authors`,
-						...Object.fromEntries(authors.map((a) => [a.id, a.name || a.email || t`Unnamed user`])),
-					}}
+					size={FILTER_CONTROL_SIZE}
+					className={cn(FILTER_CONTROL_CLASS, "emdash-status-filter-trigger min-w-32 ps-3.5")}
+					aria-label={t`Filter by status`}
+					value={statusFilter}
+					onValueChange={(v) => onStatusFilterChange((v as ContentStatusFilter) ?? "all")}
+					renderValue={(v) =>
+						renderStatusLabel(typeof v === "string" && Object.hasOwn(statusItems, v) ? v : "all")
+					}
+					items={statusItems}
 				>
-					<Select.Option value="">{t`All authors`}</Select.Option>
-					{authors.map((a) => (
-						<Select.Option key={a.id} value={a.id}>
-							{a.name || a.email || t`Unnamed user`}
+					{Object.entries(statusItems).map(([value]) => (
+						<Select.Option
+							key={value}
+							value={value}
+							className="emdash-compact-select-option text-xs"
+						>
+							{renderStatusLabel(value as ContentStatusFilter)}
 						</Select.Option>
 					))}
 				</Select>
-			)}
 
-			{onBylineFilterChange && (
-				<BylineFilter value={bylineFilter} onChange={onBylineFilterChange} locale={locale} />
-			)}
-
-			{showDateFilter && (
-				<>
+				{showAuthorFilter && (
 					<Select
-						size="sm"
-						className="emdash-date-field-filter-trigger min-w-28 ps-3.5"
-						aria-label={t`Date field to filter on`}
-						value={dateFilter.field}
-						onValueChange={(v) =>
-							onDateFilterChange?.({ ...dateFilter, field: (v as ContentDateField) ?? "createdAt" })
-						}
-						items={dateFieldItems}
+						size={FILTER_CONTROL_SIZE}
+						className={FILTER_CONTROL_CLASS}
+						aria-label={t`Filter by author`}
+						// "All authors" is a value of its own, so it shows in the normal text colour
+						// rather than as a placeholder.
+						value={authorFilter || ALL_AUTHORS}
+						onValueChange={(v) => onAuthorFilterChange?.(!v || v === ALL_AUTHORS ? "" : v)}
+						items={{
+							[ALL_AUTHORS]: t`All authors`,
+							...Object.fromEntries(
+								authors.map((a) => [a.id, a.name || a.email || t`Unnamed user`]),
+							),
+						}}
 					>
-						{Object.entries(dateFieldItems).map(([value, label]) => (
-							<Select.Option
-								key={value}
-								value={value}
-								className="emdash-compact-select-option text-xs"
-							>
-								{label}
+						<Select.Option value={ALL_AUTHORS}>{t`All authors`}</Select.Option>
+						{authors.map((a) => (
+							<Select.Option key={a.id} value={a.id}>
+								{a.name || a.email || t`Unnamed user`}
 							</Select.Option>
 						))}
 					</Select>
-					<DateRangeFilter value={dateFilter} onChange={onDateFilterChange} />
-				</>
-			)}
+				)}
 
-			{hasActiveFilter && (
-				<Button variant="ghost" size="sm" onClick={handleClear} icon={<X />}>
-					{t`Clear filters`}
-				</Button>
-			)}
-		</>
+				{onBylineFilterChange && (
+					<BylineFilter value={bylineFilter} onChange={onBylineFilterChange} locale={locale} />
+				)}
+
+				{showDateFilter && (
+					<>
+						<Select
+							size={FILTER_CONTROL_SIZE}
+							className={cn(
+								FILTER_CONTROL_CLASS,
+								"emdash-date-field-filter-trigger min-w-28 ps-3.5",
+							)}
+							aria-label={t`Date field to filter on`}
+							value={dateFilter.field}
+							onValueChange={(v) =>
+								onDateFilterChange?.({
+									...dateFilter,
+									field: (v as ContentDateField) ?? "createdAt",
+								})
+							}
+							items={dateFieldItems}
+						>
+							{Object.entries(dateFieldItems).map(([value, label]) => (
+								<Select.Option
+									key={value}
+									value={value}
+									className="emdash-compact-select-option text-xs"
+								>
+									{label}
+								</Select.Option>
+							))}
+						</Select>
+						<DateRangeFilter value={dateFilter} onChange={onDateFilterChange} />
+					</>
+				)}
+
+				{hasActiveFilter && (
+					// The Filter sheet has its own Clear filters button.
+					<Button
+						variant="ghost"
+						size={FILTER_CONTROL_SIZE}
+						className="hidden @3xl:inline-flex"
+						onClick={handleClear}
+						icon={<X />}
+					>
+						{t`Clear filters`}
+					</Button>
+				)}
+			</ToolbarFilters>
+		</div>
 	);
 }
 
@@ -1242,7 +1278,7 @@ function DateRangeFilter({
 				render={
 					<Button
 						variant="secondary"
-						size="sm"
+						size={FILTER_CONTROL_SIZE}
 						icon={
 							<span
 								className="emdash-date-range-icon flex size-3 shrink-0 items-center justify-center"
@@ -1252,7 +1288,7 @@ function DateRangeFilter({
 							</span>
 						}
 						aria-label={t`Filter by date range: ${rangeLabel}`}
-						className="emdash-date-range-trigger px-3.5 font-normal"
+						className={cn(FILTER_CONTROL_CLASS, "emdash-date-range-trigger px-3.5 font-normal")}
 					/>
 				}
 			>

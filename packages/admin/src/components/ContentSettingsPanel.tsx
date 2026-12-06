@@ -316,7 +316,7 @@ function TimestampRow({
  * grid cell on mobile.
  */
 export const compactBarButtonClassName =
-	"@max-2xl/editor-bar:sm:w-6.5 @max-2xl/editor-bar:justify-center @max-2xl/editor-bar:px-0 max-sm:w-full";
+	"@max-2xl/editor-bar:sm:w-6.5 @max-2xl/editor-bar:justify-center @max-2xl/editor-bar:px-0";
 export const compactBarLabelClassName = "@max-2xl/editor-bar:sr-only";
 
 /** Discard-draft confirmation for the settings panel's publishing rows. */
@@ -571,7 +571,7 @@ export function PublishActions({
 					}
 					className={
 						compact
-							? "max-sm:relative max-sm:w-full max-sm:col-span-2 max-sm:-order-1 max-sm:min-w-0 max-sm:justify-center max-sm:gap-0 max-sm:px-7 max-sm:[&>span.relative]:static max-sm:[&>span.relative]:z-1 max-sm:[&>span.relative]:min-w-0"
+							? "max-sm:relative max-sm:flex-1 max-sm:-order-1 max-sm:min-w-0 max-sm:justify-center max-sm:gap-0 max-sm:px-7 max-sm:[&>span.relative]:static max-sm:[&>span.relative]:z-1 max-sm:[&>span.relative]:min-w-0"
 							: undefined
 					}
 					loading={isPending}
@@ -737,8 +737,8 @@ export function EditorActions({
 			type={sync ? "button" : "submit"}
 			size="sm"
 			variant={saveVariant}
-			className={cn("min-w-0 max-sm:w-full", !savesFirstDraft && compactBarButtonClassName)}
-			labelClassName={savesFirstDraft ? undefined : "@max-2xl/editor-bar:sm:hidden"}
+			className={cn("min-w-0", savesFirstDraft ? "max-sm:flex-1" : compactBarButtonClassName)}
+			labelClassName={savesFirstDraft ? undefined : "@max-2xl/editor-bar:hidden"}
 			isDirty={isDirty}
 			isSaving={busy}
 			sync={sync === undefined ? undefined : (sync?.kind ?? null)}
@@ -747,20 +747,8 @@ export function EditorActions({
 		/>
 	);
 
-	// On phones the save control takes the action grid's whole width: the status on its own line,
-	// then the button full width beneath it. The button's label says the state to screen readers.
-	const saveStatus =
-		sync?.kind === "joining"
-			? t`Joining…`
-			: sync?.kind === "offline"
-				? t`Offline`
-				: sync?.kind === "not-saved" || sync?.kind === "not-kept"
-					? t`Not saved`
-					: busy
-						? t`Saving...`
-						: isDirty
-							? t`Unsaved changes`
-							: t`All changes saved`;
+	// On phones the bar's actions share one row: a first draft's Save fills what the icons leave,
+	// and a later save shows as an icon whose label says the state.
 	const showSaveControl =
 		sync !== undefined ? true : showSave && (showMobileSave ? true : "desktop-only");
 
@@ -769,14 +757,8 @@ export function EditorActions({
 			{showSaveControl && (
 				<div
 					data-emdash-editor-save=""
-					className={cn(
-						"contents max-sm:col-span-full max-sm:flex max-sm:flex-col max-sm:gap-1.5",
-						showSaveControl === "desktop-only" && "max-sm:hidden",
-					)}
+					className={cn("contents", showSaveControl === "desktop-only" && "max-sm:hidden")}
 				>
-					<p aria-hidden="true" className="text-sm leading-5 text-kumo-subtle sm:hidden">
-						{saveStatus}
-					</p>
 					{sync !== undefined ? (
 						<SyncStatus problem={sync} readOnly={readOnly} onCopyEdits={onCopyEdits}>
 							{saveButton}

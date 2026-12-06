@@ -5,7 +5,7 @@
  * of the organizations they administer.
  */
 
-import { Badge, Banner, Button, Input, useKumoToastManager } from "@cloudflare/kumo";
+import { Badge, Button, Input, useKumoToastManager } from "@cloudflare/kumo";
 import { plural } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
 import { MagnifyingGlass } from "@phosphor-icons/react";
@@ -14,10 +14,12 @@ import { Link } from "@tanstack/react-router";
 import * as React from "react";
 
 import { endPersonSessions, fetchPeople, type PersonSummary } from "../../lib/api";
+import { retryUnlessTimeout, timeoutSignal } from "../../lib/api/query-timeout.js";
 import { cursorQuery, useCursorPages, useListUrlState } from "../../lib/list-url-state.js";
 import { formatRelativeTime } from "../../lib/utils.js";
 import { ConfirmDialog } from "../ConfirmDialog.js";
 import { DetailsPanel } from "../DetailsPanel.js";
+import { LoadError } from "../LoadError.js";
 import { PagedDataTable, type PagedColumn } from "../PagedDataTable.js";
 import { SettingsFrame } from "../settings/SettingsLayout.js";
 import { useRolesConfig } from "../users/useRolesConfig.js";
@@ -43,8 +45,13 @@ export function PeoplePage() {
 	const { cursor, limit } = cursorQuery(state);
 	const query = useQuery({
 		queryKey: ["multisite", "people", submitted, cursor, limit],
-		queryFn: () => fetchPeople({ cursor, limit, search: submitted || undefined }),
+		queryFn: ({ signal }) =>
+			fetchPeople(
+				{ cursor, limit, search: submitted || undefined },
+				{ signal: timeoutSignal(signal) },
+			),
 		placeholderData: keepPreviousData,
+		retry: retryUnlessTimeout,
 	});
 	const people = query.data?.items ?? [];
 	const pagination = useCursorPages({
@@ -134,11 +141,11 @@ export function PeoplePage() {
 	return (
 		<SettingsFrame title={title} description={description}>
 			{query.error ? (
-				<Banner
-					variant="error"
+				<LoadError
 					title={t`Failed to load people`}
-					description={query.error instanceof Error ? query.error.message : undefined}
-					role="alert"
+					error={query.error}
+					onRetry={() => void query.refetch()}
+					retrying={query.isFetching}
 				/>
 			) : (
 				<PagedDataTable

@@ -98,11 +98,10 @@ describe("PeoplePage", () => {
 		await userEvent.fill(screen.getByLabelText("Search people"), "ravi");
 		await screen.getByRole("button", { name: "Search" }).click();
 		await vi.waitFor(() =>
-			expect(api.fetchPeople).toHaveBeenLastCalledWith({
-				cursor: undefined,
-				limit: 50,
-				search: "ravi",
-			}),
+			expect(api.fetchPeople).toHaveBeenLastCalledWith(
+				{ cursor: undefined, limit: 50, search: "ravi" },
+				{ signal: expect.any(AbortSignal) },
+			),
 		);
 		expect(new URLSearchParams(window.location.search).get("q")).toBe("ravi");
 	});

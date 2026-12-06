@@ -183,13 +183,16 @@ test.describe("i18n", () => {
 			await admin.goToContent("posts");
 			await admin.waitForLoading();
 
-			// Should have a select element for locale filtering
-			const select = admin.page.locator("select").first();
+			// A Kumo select for locale filtering
+			const select = admin.page.getByRole("combobox", { name: "Locale" });
 			await expect(select).toBeVisible();
 
 			// Should show available locale options
-			const options = select.locator("option");
+			await select.click();
+			const options = admin.page.getByRole("option");
+			await expect(options.first()).toBeVisible();
 			const optionTexts = await options.allTextContents();
+			await admin.page.keyboard.press("Escape");
 			// Expect EN, FR, ES options (may also have "All locales")
 			expect(optionTexts.some((t) => t.includes("EN"))).toBe(true);
 			expect(optionTexts.some((t) => t.includes("FR"))).toBe(true);

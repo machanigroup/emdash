@@ -242,8 +242,9 @@ describe("Dashboard widgets", () => {
 		await expect.element(health.getByText("Failed (HTTP 502)")).toBeVisible();
 
 		const activity = screen.getByTestId("dashboard-team-activity");
-		await expect.element(activity.getByText(`Asha Rao published ${LONG_TITLE}`)).toBeVisible();
-		await expect.element(activity.getByText("Ravi Kumar uploaded hero.jpg")).toBeVisible();
+		await expect.element(activity.getByTitle(`Asha Rao published ${LONG_TITLE}`)).toBeVisible();
+		await expect.element(activity.getByTitle("Ravi Kumar uploaded hero.jpg")).toBeVisible();
+		await expect.element(activity.getByText(LONG_TITLE)).toBeVisible();
 	});
 
 	it("asks for new leads since the user's last visit to this site", async () => {

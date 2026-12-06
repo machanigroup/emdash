@@ -3161,7 +3161,7 @@ export function ContentEditor({
 				    explains a co-editing problem such as joining the room. */}
 				<div
 					data-emdash-editor-actions=""
-					className="grid w-full grid-cols-4 items-center gap-1.5 sm:ms-1.5 sm:flex sm:w-auto sm:flex-wrap sm:justify-end"
+					className="flex w-full flex-wrap items-center justify-end gap-1.5 sm:ms-1.5 sm:w-auto max-sm:[&_a]:min-w-10 max-sm:[&_button]:min-w-10"
 				>
 					{item && sandboxedEditorActions.length > 0 ? (
 						<fieldset disabled={readOnly} className="contents">
@@ -3256,7 +3256,7 @@ export function ContentEditor({
 							onClick={() => setCommentsOpen(!showComments)}
 							aria-label={showComments ? t`Hide comments` : t`Show comments`}
 							title={showComments ? t`Hide comments` : t`Show comments`}
-							className="gap-1 px-2 max-sm:w-full"
+							className="gap-1 px-2"
 						>
 							<ChatCircleText className="h-4 w-4" aria-hidden="true" />
 							{editorial.openCount > 0 && (
@@ -4078,7 +4078,6 @@ function MobileSettingsButton({
 			controls={panelId}
 			buttonRef={buttonRef}
 			disabled={disabled}
-			className="max-sm:w-full"
 		/>
 	);
 }

@@ -1,4 +1,14 @@
-import { Badge, Button, Checkbox, Input, InputArea, Label, Select, Switch } from "@cloudflare/kumo";
+import {
+	Badge,
+	Button,
+	Checkbox,
+	DropdownMenu,
+	Input,
+	InputArea,
+	Label,
+	Select,
+	Switch,
+} from "@cloudflare/kumo";
 import {
 	DndContext,
 	closestCenter,
@@ -19,7 +29,15 @@ import { CSS } from "@dnd-kit/utilities";
 import type { MessageDescriptor } from "@lingui/core";
 import { msg, plural } from "@lingui/core/macro";
 import { Trans, useLingui } from "@lingui/react/macro";
-import { Plus, DotsSixVertical, Pencil, Trash, Database, FileText } from "@phosphor-icons/react";
+import {
+	Plus,
+	DotsSixVertical,
+	DotsThree,
+	Pencil,
+	Trash,
+	Database,
+	FileText,
+} from "@phosphor-icons/react";
 import { useQuery } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
 import * as React from "react";
@@ -442,7 +460,16 @@ export function ContentTypeEditor({
 		<div className="space-y-6">
 			<EditorHeader
 				actions={
-					!isFromCode && !isNew ? (
+					isFromCode ? null : isNew ? (
+						<Button
+							type="submit"
+							form="content-type-editor-form"
+							disabled={!hasChanges || !urlPatternValid}
+							loading={isSaving}
+						>
+							{t`Create Content Type`}
+						</Button>
+					) : (
 						<SaveButton
 							type="submit"
 							form="content-type-editor-form"
@@ -450,7 +477,7 @@ export function ContentTypeEditor({
 							isSaving={!!isSaving}
 							disabled={!urlPatternValid}
 						/>
-					) : null
+					)
 				}
 			>
 				<h1 className="truncate text-2xl font-semibold">
@@ -477,9 +504,9 @@ export function ContentTypeEditor({
 				</div>
 			)}
 
-			<div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+			<div className={cn("grid grid-cols-1 gap-6", !isNew && "lg:grid-cols-3")}>
 				{/* Settings form */}
-				<div className="lg:col-span-1">
+				<div className={isNew ? "max-w-3xl" : "lg:col-span-1"}>
 					<form id="content-type-editor-form" onSubmit={handleSubmit} className="space-y-4">
 						<div className="rounded-lg border bg-kumo-base p-4 space-y-4">
 							<h2 className="font-semibold">{t`Settings`}</h2>
@@ -766,26 +793,17 @@ export function ContentTypeEditor({
 							</div>
 						)}
 
-						{!isFromCode &&
-							(isNew ? (
-								<Button
-									type="submit"
-									disabled={!hasChanges || !urlPatternValid}
-									loading={isSaving}
-									className="w-full justify-center"
-								>
-									{t`Create Content Type`}
-								</Button>
-							) : (
-								<SaveButton
-									type="submit"
-									isDirty={!!hasChanges}
-									isSaving={!!isSaving}
-									announce={false}
-									disabled={!urlPatternValid}
-									className="w-full justify-center"
-								/>
-							))}
+						{/* A new type is created from the header, which stays in view. */}
+						{!isFromCode && !isNew && (
+							<SaveButton
+								type="submit"
+								isDirty={!!hasChanges}
+								isSaving={!!isSaving}
+								announce={false}
+								disabled={!urlPatternValid}
+								className="w-full justify-center"
+							/>
+						)}
 					</form>
 				</div>
 
@@ -987,25 +1005,39 @@ function FieldRow({ field, isFromCode, onEdit, onDelete }: FieldRowProps) {
 				</div>
 			</div>
 			{!isFromCode && (
-				<div className="flex items-center space-x-1">
-					<Button
-						variant="ghost"
-						shape="square"
-						onClick={onEdit}
-						disabled={Boolean(field.unsupportedType)}
-						aria-label={t`Edit ${field.label} field`}
-					>
-						<Pencil className="h-4 w-4" />
-					</Button>
-					<Button
-						variant="ghost"
-						shape="square"
-						onClick={onDelete}
-						aria-label={t`Delete ${field.label} field`}
-					>
-						<Trash className="h-4 w-4 text-kumo-danger" />
-					</Button>
-				</div>
+				<DropdownMenu>
+					<DropdownMenu.Trigger
+						render={
+							<Button
+								type="button"
+								variant="ghost"
+								shape="square"
+								className="shrink-0"
+								icon={<DotsThree className="size-4" aria-hidden="true" />}
+								aria-label={t`Actions for ${field.label} field`}
+							/>
+						}
+					/>
+					<DropdownMenu.Content align="end">
+						<DropdownMenu.Item
+							icon={<Pencil className="size-4" aria-hidden="true" />}
+							onClick={onEdit}
+							disabled={Boolean(field.unsupportedType)}
+							aria-label={t`Edit ${field.label} field`}
+						>
+							{t`Edit`}
+						</DropdownMenu.Item>
+						<DropdownMenu.Separator />
+						<DropdownMenu.Item
+							variant="danger"
+							icon={<Trash className="size-4" aria-hidden="true" />}
+							onClick={onDelete}
+							aria-label={t`Delete ${field.label} field`}
+						>
+							{t`Delete`}
+						</DropdownMenu.Item>
+					</DropdownMenu.Content>
+				</DropdownMenu>
 			)}
 		</div>
 	);

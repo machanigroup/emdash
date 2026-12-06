@@ -28,7 +28,7 @@ export function ReviewQueue() {
 	});
 
 	return (
-		<div className="max-w-4xl pb-6">
+		<div className="pb-6">
 			<SiteContext className="mb-4" />
 			<h1 className="text-2xl font-semibold leading-tight text-balance">{t`Needs my review`}</h1>
 			<p className="mt-1.5 max-w-2xl text-sm leading-5 text-pretty text-kumo-subtle">

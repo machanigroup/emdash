@@ -716,7 +716,7 @@ describe("TaxonomyManager", () => {
 		const screen = await render(<TaxonomyManager taxonomyName="tag" />, { wrapper: Wrapper });
 		const search = screen.getByRole("searchbox", { name: "Search tags" });
 		const status = screen.getByRole("status");
-		await expect.element(screen.getByRole("combobox", { name: "Locale" })).toHaveValue("tr");
+		await expect.element(screen.getByRole("combobox", { name: "Locale" })).toHaveTextContent("TR");
 		await expect.element(screen.getByText("İzin", { exact: true })).toBeInTheDocument();
 		await search.fill("izin");
 		await expect.element(screen.getByText("İzin", { exact: true })).toBeInTheDocument();
@@ -1056,7 +1056,8 @@ describe("TaxonomyManager", () => {
 		const screen = await render(<TaxonomyManager taxonomyName="categories" />, {
 			wrapper: Wrapper,
 		});
-		await screen.getByRole("button", { name: "New Taxonomy" }).click();
+		await screen.getByRole("button", { name: "More actions for Categories" }).click();
+		await screen.getByRole("menuitem", { name: "New taxonomy" }).click();
 		const dialog = screen.getByRole("dialog", { name: "Create Taxonomy" });
 		const label = dialog.getByRole("textbox", { name: "Label", exact: true });
 		await dialog.getByRole("button", { name: "Create Taxonomy" }).click();
@@ -1074,7 +1075,8 @@ describe("TaxonomyManager", () => {
 		const screen = await render(<TaxonomyManager taxonomyName="categories" />, {
 			wrapper: Wrapper,
 		});
-		await screen.getByRole("button", { name: "New Taxonomy" }).click();
+		await screen.getByRole("button", { name: "More actions for Categories" }).click();
+		await screen.getByRole("menuitem", { name: "New taxonomy" }).click();
 		const dialog = screen.getByRole("dialog", { name: "Create Taxonomy" });
 		const name = dialog.getByRole("textbox", { name: "Name", exact: true });
 		await dialog.getByRole("textbox", { name: "Label", exact: true }).fill("أنواع");
@@ -1102,7 +1104,8 @@ describe("TaxonomyManager", () => {
 		const screen = await render(<TaxonomyManager taxonomyName="categories" />, {
 			wrapper: Wrapper,
 		});
-		await screen.getByRole("button", { name: "New Taxonomy" }).click();
+		await screen.getByRole("button", { name: "More actions for Categories" }).click();
+		await screen.getByRole("menuitem", { name: "New taxonomy" }).click();
 		const dialog = screen.getByRole("dialog", { name: "Create Taxonomy" });
 		const name = dialog.getByRole("textbox", { name: "Name", exact: true });
 		await dialog.getByRole("textbox", { name: "Label", exact: true }).fill("Categories");
@@ -1126,7 +1129,8 @@ describe("TaxonomyManager", () => {
 		const screen = await render(<TaxonomyManager taxonomyName="categories" />, {
 			wrapper: Wrapper,
 		});
-		await screen.getByRole("button", { name: "New Taxonomy" }).click();
+		await screen.getByRole("button", { name: "More actions for Categories" }).click();
+		await screen.getByRole("menuitem", { name: "New taxonomy" }).click();
 		const dialog = screen.getByRole("dialog", { name: "Create Taxonomy" });
 		const name = dialog.getByRole("textbox", { name: "Name", exact: true });
 		await dialog.getByRole("textbox", { name: "Label", exact: true }).fill("Categories");
@@ -1154,13 +1158,15 @@ describe("TaxonomyManager", () => {
 		const screen = await render(<TaxonomyManager taxonomyName="categories" />, {
 			wrapper: Wrapper,
 		});
-		await screen.getByRole("button", { name: "New Taxonomy" }).click();
+		await screen.getByRole("button", { name: "More actions for Categories" }).click();
+		await screen.getByRole("menuitem", { name: "New taxonomy" }).click();
 		const dialog = screen.getByRole("dialog", { name: "Create Taxonomy" });
 		await expect.element(dialog).toBeVisible();
 		await pressOutside();
 		await expect.element(dialog).not.toBeInTheDocument();
 
-		await screen.getByRole("button", { name: "New Taxonomy" }).click();
+		await screen.getByRole("button", { name: "More actions for Categories" }).click();
+		await screen.getByRole("menuitem", { name: "New taxonomy" }).click();
 		await dialog.getByRole("textbox", { name: "Label", exact: true }).fill("Genres");
 		await pressOutside();
 		await expect.element(dialog).toBeVisible();

@@ -221,7 +221,9 @@ export function SandboxedContentEditorActions({
 						key={key}
 						type="button"
 						size="sm"
-						variant={action.extension.style === "danger" ? "destructive" : "secondary"}
+						// One primary action per header: plugin actions stay secondary here, and a
+						// dangerous one says so in its confirmation instead.
+						variant="secondary"
 						loading={pending.has(key)}
 						disabled={isActionDisabled(action)}
 						title={
@@ -241,8 +243,8 @@ export function SandboxedContentEditorActions({
 								type="button"
 								variant="ghost"
 								shape="square"
+								size="sm"
 								aria-label={t`Plugin actions`}
-								className="max-sm:w-full"
 								disabled={allActionsDisabled}
 								title={
 									allActionsDisabled ? t`Save changes before running plugin actions` : undefined

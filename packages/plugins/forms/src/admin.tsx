@@ -5,7 +5,16 @@
  * Communicates with the plugin's API routes via fetch.
  */
 
-import { Badge, Button, Checkbox, Input, InputArea, Loader, Select } from "@cloudflare/kumo";
+import {
+	Badge,
+	Button,
+	Checkbox,
+	DropdownMenu,
+	Input,
+	InputArea,
+	Loader,
+	Select,
+} from "@cloudflare/kumo";
 import { LinguiContext } from "@lingui/react";
 import {
 	Plus,
@@ -14,9 +23,10 @@ import {
 	Pause,
 	Play,
 	PencilSimple,
+	DotsThree,
 	Star as StarIcon,
 	Eye,
-	Export,
+	DownloadSimple,
 	Envelope,
 	ListBullets,
 	ArrowLeft,
@@ -399,9 +409,20 @@ function FormsListPage() {
 							{forms.map((form) => (
 								<tr key={form.id} className="border-t border-kumo-line hover:bg-kumo-tint">
 									<td className={`${TD} min-w-0`}>
-										<span className="block font-medium wrap-anywhere">{form.name}</span>
+										<button
+											type="button"
+											className="block rounded-sm text-start font-medium wrap-anywhere hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-kumo-brand"
+											onClick={() => setEditingForm(form)}
+										>
+											{form.name}
+										</button>
 										<span className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-kumo-subtle @2xl:hidden">
-											<code className="font-mono text-xs wrap-anywhere">{form.slug}</code>
+											<code
+												className="max-w-full truncate whitespace-nowrap font-mono text-xs"
+												title={form.slug}
+											>
+												{form.slug}
+											</code>
 											<span className="@md:hidden">
 												<Badge variant={form.status === "active" ? "success" : "warning"}>
 													{form.status === "active" ? "Active" : "Paused"}
@@ -413,7 +434,10 @@ function FormsListPage() {
 											</span>
 										</span>
 									</td>
-									<td className={`${TD} font-mono text-xs text-kumo-subtle @max-2xl:hidden`}>
+									<td
+										className={`${TD} max-w-56 truncate whitespace-nowrap font-mono text-xs text-kumo-subtle @max-2xl:hidden`}
+										title={form.slug}
+									>
 										{form.slug}
 									</td>
 									<td className={`${TD} @max-md:hidden`}>
@@ -428,45 +452,53 @@ function FormsListPage() {
 										{form.lastSubmissionAt ? formatDate(form.lastSubmissionAt) : "Never"}
 									</td>
 									<td className={`${TD} w-0`}>
-										<div className="flex items-center justify-end gap-1 @max-md:grid @max-md:grid-cols-[repeat(2,auto)]">
-											<Button
-												variant="ghost"
-												shape="square"
-												onClick={() => setEditingForm(form)}
-												aria-label="Edit"
-											>
-												<PencilSimple className="h-4 w-4" />
-											</Button>
-											<Button
-												variant="ghost"
-												shape="square"
-												onClick={() => void handleToggleStatus(form)}
-												aria-label={form.status === "active" ? "Pause" : "Resume"}
-											>
-												{form.status === "active" ? (
-													<Pause className="h-4 w-4" />
-												) : (
-													<Play className="h-4 w-4" />
-												)}
-											</Button>
-											<Button
-												variant="ghost"
-												shape="square"
-												onClick={() => void handleDuplicate(form)}
-												aria-label="Duplicate"
-											>
-												<Copy className="h-4 w-4" />
-											</Button>
-											<Button
-												variant="ghost"
-												shape="square"
-												onClick={() => void handleDelete(form)}
-												aria-label="Delete"
-												className="text-kumo-danger"
-											>
-												<Trash className="h-4 w-4" />
-											</Button>
-										</div>
+										<DropdownMenu>
+											<DropdownMenu.Trigger
+												render={
+													<Button
+														type="button"
+														variant="ghost"
+														shape="square"
+														icon={<DotsThree className="h-4 w-4" aria-hidden="true" />}
+														aria-label={`Actions for ${form.name}`}
+													/>
+												}
+											/>
+											<DropdownMenu.Content align="end">
+												<DropdownMenu.Item
+													icon={<PencilSimple className="h-4 w-4" aria-hidden="true" />}
+													onClick={() => setEditingForm(form)}
+												>
+													Edit
+												</DropdownMenu.Item>
+												<DropdownMenu.Item
+													icon={
+														form.status === "active" ? (
+															<Pause className="h-4 w-4" aria-hidden="true" />
+														) : (
+															<Play className="h-4 w-4" aria-hidden="true" />
+														)
+													}
+													onClick={() => void handleToggleStatus(form)}
+												>
+													{form.status === "active" ? "Pause" : "Resume"}
+												</DropdownMenu.Item>
+												<DropdownMenu.Item
+													icon={<Copy className="h-4 w-4" aria-hidden="true" />}
+													onClick={() => void handleDuplicate(form)}
+												>
+													Duplicate
+												</DropdownMenu.Item>
+												<DropdownMenu.Separator />
+												<DropdownMenu.Item
+													variant="danger"
+													icon={<Trash className="h-4 w-4" aria-hidden="true" />}
+													onClick={() => void handleDelete(form)}
+												>
+													Delete
+												</DropdownMenu.Item>
+											</DropdownMenu.Content>
+										</DropdownMenu>
 									</td>
 								</tr>
 							))}
@@ -1384,7 +1416,7 @@ function SubmissionsPage() {
 	const selectedForm = forms.find((f) => f.id === selectedFormId);
 	const formItems = forms.map((f) => ({ label: f.name, value: f.id }));
 	const statusItems = [
-		{ label: "All Status", value: "" },
+		{ label: "All statuses", value: "all" },
 		{ label: "New", value: "new" },
 		{ label: "Read", value: "read" },
 		{ label: "Archived", value: "archived" },
@@ -1396,24 +1428,25 @@ function SubmissionsPage() {
 				title="Submissions"
 				actions={
 					canManage && (
-						<>
-							<Button
-								variant="outline"
-								icon={<Export />}
-								onClick={() => void handleExport("csv")}
-								disabled={submissions.length === 0}
-							>
-								CSV
-							</Button>
-							<Button
-								variant="outline"
-								icon={<Export />}
-								onClick={() => void handleExport("json")}
-								disabled={submissions.length === 0}
-							>
-								JSON
-							</Button>
-						</>
+						<DropdownMenu>
+							<DropdownMenu.Trigger
+								render={
+									<Button
+										variant="outline"
+										icon={<DownloadSimple aria-hidden="true" />}
+										disabled={submissions.length === 0}
+									>
+										Export
+									</Button>
+								}
+							/>
+							<DropdownMenu.Content align="end">
+								<DropdownMenu.Item onClick={() => void handleExport("csv")}>CSV</DropdownMenu.Item>
+								<DropdownMenu.Item onClick={() => void handleExport("json")}>
+									JSON
+								</DropdownMenu.Item>
+							</DropdownMenu.Content>
+						</DropdownMenu>
 					)
 				}
 			/>
@@ -1429,7 +1462,7 @@ function SubmissionsPage() {
 
 			{/* Filters */}
 			<div className="flex flex-wrap items-center gap-3">
-				<div className="w-full min-w-0 @xl:w-80">
+				<div className="w-full min-w-0 @xl:w-auto @xl:max-w-2xl @xl:flex-1">
 					<Select
 						className="w-full min-w-0"
 						value={selectedFormId}
@@ -1441,8 +1474,8 @@ function SubmissionsPage() {
 				<div className="w-40">
 					<Select
 						className="w-full min-w-0"
-						value={statusFilter}
-						onValueChange={(v) => setStatusFilter(v ?? "")}
+						value={statusFilter || "all"}
+						onValueChange={(v) => setStatusFilter(!v || v === "all" ? "" : v)}
 						items={statusItems}
 						aria-label="Filter by status"
 					/>

@@ -7,8 +7,9 @@
  * Only renders when i18n is configured (manifest.i18n is present).
  */
 
+import { Select } from "@cloudflare/kumo";
 import { useLingui } from "@lingui/react/macro";
-import { CaretDown, GlobeSimple } from "@phosphor-icons/react";
+import { GlobeSimple } from "@phosphor-icons/react";
 import React from "react";
 
 import { cn } from "../lib/utils.js";
@@ -24,6 +25,9 @@ interface LocaleSwitcherProps {
 	/** Size variant */
 	size?: "sm" | "md";
 }
+
+/** The "All locales" option's value: an empty value would show as a placeholder. */
+const ALL_LOCALES = "__all__";
 
 /**
  * Get a display label for a locale code.
@@ -48,41 +52,39 @@ export function LocaleSwitcher({
 	size = "md",
 }: LocaleSwitcherProps) {
 	const { t } = useLingui();
+	// A Kumo Select like every other filter, not the browser's own select. "All locales" is a
+	// value of its own, so it shows in the normal text colour rather than as a placeholder.
+	const items: Record<string, string> = {
+		...(showAll ? { [ALL_LOCALES]: t`All locales` } : {}),
+		...Object.fromEntries(
+			locales.map((locale) => [
+				locale,
+				locale.toUpperCase() + (locale === defaultLocale ? t` (default)` : ""),
+			]),
+		),
+	};
 	return (
 		<div className={cn("flex items-center gap-1.5", className)}>
 			<GlobeSimple
 				className={cn("text-kumo-subtle shrink-0", size === "sm" ? "size-3.5" : "size-4")}
 				weight="bold"
+				aria-hidden="true"
 			/>
-			<div className="relative flex items-center">
-				<select
-					value={value}
-					onChange={(e) => onChange(e.target.value)}
-					aria-label={t`Locale`}
-					className={cn(
-						"rounded-md border bg-transparent font-medium transition-colors",
-						"focus:ring-kumo-ring focus:outline-none focus:ring-2 focus:ring-offset-1",
-						"hover:bg-kumo-tint/50 cursor-pointer",
-						size === "sm"
-							? "px-1.5 py-0.5 text-xs"
-							: "h-9 appearance-none rounded-lg ps-3 pe-9 text-base",
-					)}
-				>
-					{showAll && <option value="">{t`All locales`}</option>}
-					{locales.map((locale) => (
-						<option key={locale} value={locale}>
-							{locale.toUpperCase()}
-							{locale === defaultLocale ? t` (default)` : ""}
-						</option>
-					))}
-				</select>
-				{size !== "sm" && (
-					<CaretDown
-						className="pointer-events-none absolute end-3 top-1/2 size-4 -translate-y-1/2 text-kumo-subtle"
-						aria-hidden="true"
-					/>
-				)}
-			</div>
+			<Select
+				size={size === "sm" ? "sm" : "base"}
+				aria-label={t`Locale`}
+				value={value === "" && showAll ? ALL_LOCALES : value}
+				onValueChange={(next) =>
+					onChange(next === ALL_LOCALES || next === null ? "" : String(next))
+				}
+				items={items}
+			>
+				{Object.entries(items).map(([locale, label]) => (
+					<Select.Option key={locale} value={locale}>
+						{label}
+					</Select.Option>
+				))}
+			</Select>
 		</div>
 	);
 }

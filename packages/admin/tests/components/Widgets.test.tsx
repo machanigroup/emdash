@@ -374,16 +374,23 @@ describe("Widgets", () => {
 		await expect.element(screen.getByText("Shows recent posts")).toBeInTheDocument();
 	});
 
-	it("wraps the widget workspace in a horizontally scrollable container", async () => {
+	it("stacks the widget workspace below 1024px, widget areas first, without scrolling sideways", async () => {
 		const screen = await render(<Widgets />, { wrapper: Wrapper });
 
 		await expect
 			.element(screen.getByRole("heading", { name: "Available Widgets" }))
 			.toBeInTheDocument();
 
-		const grid = document.querySelector(".grid.grid-cols-12");
+		const palette = screen.getByRole("heading", { name: "Available Widgets" }).element();
+		const grid = palette.closest(".grid");
 		expect(grid).not.toBeNull();
-		expect(grid!.parentElement).toHaveClass("overflow-x-auto");
-		expect(grid).toHaveClass("min-w-[768px]");
+		expect(grid).toHaveClass("grid-cols-1", "lg:grid-cols-12");
+		expect(grid).not.toHaveClass("min-w-[768px]");
+		expect(grid!.closest(".overflow-x-auto")).toBeNull();
+		// The widget areas come first in the stacked layout; the palette moves to the start from lg up.
+		const [areas, paletteColumn] = [...grid!.children];
+		expect(paletteColumn!.contains(palette)).toBe(true);
+		expect(areas!.contains(palette)).toBe(false);
+		expect(paletteColumn).toHaveClass("lg:order-first");
 	});
 });
