@@ -146,6 +146,8 @@ export interface OrganizationDetail {
 	teams?: OrganizationTeam[];
 	/** Whether adding members sends them an invitation email. Absent from older servers. */
 	inviteEmail?: boolean;
+	/** Whether the viewer manages resource access: the deployment turns it on and they manage members. */
+	resourceAccess?: boolean;
 	/** The organization's custom roles, ordered by name. Absent from older servers. */
 	roles?: CustomRole[];
 }

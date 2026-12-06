@@ -177,7 +177,7 @@ export function OrganizationPage({ orgId }: { orgId: string }) {
 		requested === "members" ||
 		(requested === "teams" && org.teams) ||
 		(requested === "roles" && org.roles) ||
-		(requested === "access" && org.canManageMembers) ||
+		(requested === "access" && org.resourceAccess) ||
 		(requested === "invites" && showInvites)
 			? requested
 			: "sites";
@@ -227,7 +227,7 @@ export function OrganizationPage({ orgId }: { orgId: string }) {
 									},
 								]
 							: []),
-						...(org.canManageMembers
+						...(org.resourceAccess
 							? [{ value: "access", label: <TabLabel name={t`Access`} /> }]
 							: []),
 						...(showInvites
@@ -247,7 +247,7 @@ export function OrganizationPage({ orgId }: { orgId: string }) {
 				<TeamsSection org={org} />
 			) : tab === "roles" && org.roles ? (
 				<RolesSection org={org} />
-			) : tab === "access" && org.canManageMembers ? (
+			) : tab === "access" && org.resourceAccess ? (
 				<AccessSection org={org} />
 			) : tab === "invites" ? (
 				<InvitesSection org={org} state={state} />

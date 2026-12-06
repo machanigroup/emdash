@@ -490,6 +490,8 @@ export interface OrgDetail {
 	roles: CustomRole[];
 	/** Whether adding members sends them an invitation email: an email provider is active and the viewer manages members. */
 	inviteEmail: boolean;
+	/** Whether the viewer manages resource access here: `multiSite.resourceAccess` is on and they manage members. */
+	resourceAccess: boolean;
 }
 
 export async function handleGetOrg(
@@ -562,6 +564,7 @@ export async function handleGetOrg(
 				teams,
 				roles,
 				inviteEmail: canManageMembers && Boolean(await ctx.mail?.sender()),
+				resourceAccess: canManageMembers && ctx.deployment.multiSite?.resourceAccess === true,
 			},
 		};
 	} catch (error) {
