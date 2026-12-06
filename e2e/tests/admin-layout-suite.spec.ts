@@ -147,11 +147,6 @@ const KNOWN_FAILURES: Record<string, { checks: Check[]; only?: Device; why: stri
 		only: "tablets",
 		why: "tablets: a Recent activity link overlaps the For me link and the Open tasks heading (machanigroup/cms#156)",
 	},
-	"/media": {
-		checks: ["partly hidden", "cut-off placeholders"],
-		only: "phones",
-		why: "phones: the toolbar cuts off the grid and list view toggle, and squeezes the search field (machanigroup/cms#165)",
-	},
 };
 
 type Device = "phones" | "tablets" | "desktops";
