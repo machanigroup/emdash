@@ -280,7 +280,7 @@ For a long list, give a `table` server-side pages and open each row's details in
 
 Put the table's filters in `filters`, a `form` block drawn in a row in the table's toolbar, and buttons, links or menus such as **Export CSV** in `actions`, at the toolbar's end. The toolbar stays above the rows while they scroll. A `form` anywhere else can also take `layout: "inline"`.
 
-The filters form a grid: one row on a wide table, with the first field widest (put the search first), an even two-row grid on a tablet and one field per row on a phone. Every control is 36px high (40px on phones) under a label on one line.
+The filters form a grid: one row on a wide table, with the first field widest (put the search first), an even two-row grid on a tablet. On a phone the first field stays in the toolbar beside a **Filter** button, with the number of filters set, that opens the other fields and the actions in a sheet, so the table shows on the first screen. Every control is 36px high (40px on phones) under a label on one line.
 
 - `auto_submit: true` sends the form as soon as a field changes, text after a short pause, and drops the submit button.
 - `clearable: true` shows **Clear filters** while any field has a value; it empties them and sends the form.

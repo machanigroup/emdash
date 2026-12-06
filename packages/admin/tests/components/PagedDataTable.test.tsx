@@ -205,7 +205,18 @@ describe("Block Kit tables with pages", () => {
 				/>
 			</div>,
 		);
-		await expect.element(screen.getByRole("button", { name: "Export CSV" })).toBeVisible();
-		expect(layoutOverflow(screen.getByTestId("column").element())).toEqual(FITS);
+		const column = screen.getByTestId("column").element();
+		if (width < 36 * 16) {
+			// A narrow table keeps the search in the toolbar and moves the other filters and Export
+			// into the Filter sheet.
+			await expect.element(screen.getByRole("button", { name: "Filter" })).toBeVisible();
+			expect(layoutOverflow(column)).toEqual(FITS);
+			await userEvent.click(screen.getByRole("button", { name: "Filter" }));
+			await expect.element(page.getByRole("button", { name: "Export CSV" })).toBeVisible();
+			await userEvent.click(page.getByRole("button", { name: "Done" }));
+		} else {
+			await expect.element(screen.getByRole("button", { name: "Export CSV" })).toBeVisible();
+			expect(layoutOverflow(column)).toEqual(FITS);
+		}
 	});
 });

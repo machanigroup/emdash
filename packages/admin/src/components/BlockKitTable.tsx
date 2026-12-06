@@ -1,5 +1,6 @@
 import {
 	FormBlockComponent,
+	type FilterSheetProps,
 	formatTableCell,
 	renderElement,
 	type ActionElement,
@@ -8,6 +9,26 @@ import {
 import { useLingui } from "@lingui/react/macro";
 
 import { DEFAULT_PAGE_SIZES, PagedDataTable, type PagedColumn } from "./PagedDataTable.js";
+import { ToolbarFilters } from "./ToolbarFilters.js";
+
+/**
+ * Block Kit filters in the admin's Filter sheet: below 36rem of table the search stays in the
+ * toolbar and a Filter button, with the number of filters set, opens the rest, with Export in
+ * the sheet's footer, so a phone shows the table on its first screen.
+ */
+function BlockKitFilterSheet({ active, onClear, footer, sheet, children }: FilterSheetProps) {
+	return (
+		<ToolbarFilters
+			active={active}
+			onClear={onClear}
+			footer={footer}
+			sheetContent={sheet}
+			breakpoint="xl"
+		>
+			{children}
+		</ToolbarFilters>
+	);
+}
 
 type Row = Record<string, unknown>;
 
@@ -103,6 +124,7 @@ export function BlockKitTable({ block, onAction, resolveLinkTarget }: TableOverr
 							block={{ ...block.filters, layout: "inline" }}
 							onAction={onAction}
 							trailing={actions}
+							filterSheet={BlockKitFilterSheet}
 						/>
 					</div>
 				) : actions ? (

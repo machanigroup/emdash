@@ -6,6 +6,20 @@ import { FormOwnerContext } from "../form-context.js";
 import { renderElement } from "../render-element.js";
 import { BlockStringsContext } from "../strings.js";
 import type { BlockInteraction, FieldCondition, FormBlock, FormField } from "../types.js";
+
+/** What Block Kit gives a host's filter sheet. */
+export interface FilterSheetProps {
+	/** How many of the fields in the sheet are set. */
+	active: number;
+	/** Empties every field and sends the form; offered while any is set. */
+	onClear?: () => void;
+	/** The actions, such as Export, for the sheet's footer. */
+	footer?: React.ReactNode;
+	/** The fields as the open sheet shows them, one under another. */
+	sheet: () => React.ReactNode;
+	/** The fields and actions as the row shows them from 36rem. */
+	children: React.ReactNode;
+}
 import { cn } from "../utils.js";
 
 /** How long typing pauses before an `auto_submit` form sends a text field's value. */
@@ -69,23 +83,34 @@ function isEmpty(value: unknown): boolean {
  * From 58rem they make one row, the first field widest and the end column (Clear filters and
  * the host's actions, such as Export) last.
  */
-const INLINE_GRID = cn(
-	"grid w-full min-w-0 grid-cols-1 items-end gap-2",
-	"@min-[26rem]:grid-cols-2 @xl:grid-cols-4",
-	"@min-[58rem]:[grid-template-columns:var(--emdash-filter-columns)]",
-	// Phones get 40px tap targets.
-	"@max-xl:[&_button]:min-h-10 @max-xl:[&_input]:min-h-10",
-);
+function inlineGrid(sheet: boolean) {
+	return cn(
+		"grid w-full min-w-0 items-end gap-2",
+		sheet
+			? // The first field and the sheet's button share the row until 36rem.
+				"grid-cols-[minmax(0,1fr)_auto] @xl:grid-cols-4"
+			: "grid-cols-1 @min-[26rem]:grid-cols-2 @xl:grid-cols-4",
+		"@min-[58rem]:[grid-template-columns:var(--emdash-filter-columns)]",
+		// Phones get 40px tap targets.
+		"@max-xl:[&_button]:min-h-10 @max-xl:[&_input]:min-h-10",
+	);
+}
 
 export function FormBlockComponent({
 	block,
 	onAction,
 	trailing,
+	filterSheet,
 }: {
 	block: FormBlock;
 	onAction: (interaction: BlockInteraction) => void;
 	/** Host controls drawn at the end of an inline form's row, such as a table's Export button. */
 	trailing?: React.ReactNode;
+	/**
+	 * The host's filter sheet for narrow tables. Below 36rem it shows the inline form's first field
+	 * with a button that opens the other fields, and `footer` (the actions), in a sheet.
+	 */
+	filterSheet?: React.ComponentType<FilterSheetProps>;
 }) {
 	const strings = useContext(BlockStringsContext);
 	const container = useRef<HTMLDivElement>(null);
@@ -189,6 +214,103 @@ export function FormBlockComponent({
 		? `minmax(13.5rem, 2fr) repeat(${Math.max(visible.length - 1, 0)}, minmax(9rem, 1fr)) auto`
 		: undefined;
 
+	// Below 36rem a host sheet keeps the first field (the search) in the row and moves the others,
+	// with the actions, into a sheet, so the table shows on a phone's first screen.
+	const Sheet = inline && filterSheet && visible.length > 1 ? filterSheet : undefined;
+	/** Bumped by a change made in the sheet, so the row's own copy of the fields catches up. */
+	const [sheetEdits, setSheetEdits] = useState(0);
+
+	const renderField = (field: FormField, index: number, where: "row" | "sheet") => {
+		const synced = generation > 0 || sheetEdits > 0 || where === "sheet";
+		const shown =
+			synced && "initial_value" in field
+				? ({ ...field, initial_value: values[field.action_id] } as FormField)
+				: field;
+		const onChange =
+			where === "sheet"
+				? (actionId: string, value: unknown) => {
+						handleChange(actionId, value);
+						setSheetEdits((n) => n + 1);
+					}
+				: handleChange;
+		return (
+			<div
+				key={`${field.action_id}:${generation}:${where === "row" ? sheetEdits : "sheet"}`}
+				data-emdash-form-field={where === "row" ? field.action_id : undefined}
+				className={
+					inline && where === "row"
+						? cn(
+								"min-w-0",
+								index === 0 &&
+									(Sheet
+										? "@xl:col-span-2 @min-[58rem]:col-span-1"
+										: "@min-[26rem]:col-span-2 @min-[58rem]:col-span-1"),
+							)
+						: undefined
+				}
+			>
+				{renderElement(shown, onAction, onChange)}
+			</div>
+		);
+	};
+
+	const end = inline ? (
+		<div
+			data-emdash-form-end=""
+			className={cn(
+				"flex min-w-0 items-end gap-2 @min-[26rem]:col-span-2 @min-[58rem]:col-span-1",
+				// From 36rem, Clear filters sits on the labels' line above the actions, so it takes
+				// no width from the row; below, it shares one full-width row with them.
+				"@xl:flex-col @xl:items-end @xl:gap-1",
+			)}
+		>
+			<div className="flex flex-1 items-end justify-end empty:hidden @xl:min-h-5 @xl:flex-none @xl:empty:flex @max-xl:[&>button]:w-full @max-xl:[&>button]:justify-center">
+				{clear}
+			</div>
+			<div className="flex flex-1 items-center justify-end gap-2 @xl:flex-none @max-xl:[&>*]:flex-1 @max-xl:[&_button]:w-full @max-xl:[&_button]:justify-center">
+				{submitButton}
+				{trailing}
+			</div>
+		</div>
+	) : submitButton || clear ? (
+		<div className="flex items-center gap-2">
+			{submitButton}
+			{clear}
+		</div>
+	) : null;
+
+	const [first, ...rest] = visible;
+	const body = Sheet ? (
+		<>
+			{renderField(first!, 0, "row")}
+			<Sheet
+				active={rest.filter((field) => !isEmpty(values[field.action_id])).length}
+				onClear={block.clearable ? handleClear : undefined}
+				footer={
+					submitButton || trailing ? (
+						<>
+							{submitButton}
+							{trailing}
+						</>
+					) : undefined
+				}
+				sheet={() => (
+					<FormOwnerContext.Provider value="">
+						{rest.map((field, index) => renderField(field, index + 1, "sheet"))}
+					</FormOwnerContext.Provider>
+				)}
+			>
+				{rest.map((field, index) => renderField(field, index + 1, "row"))}
+				{end}
+			</Sheet>
+		</>
+	) : (
+		<>
+			{visible.map((field, index) => renderField(field, index, "row"))}
+			{end}
+		</>
+	);
+
 	return (
 		<FormOwnerContext.Provider value="">
 			<div
@@ -197,56 +319,12 @@ export function FormBlockComponent({
 				aria-label={block.submit.label}
 				onKeyDown={handleKeyDown}
 				data-emdash-form-layout={inline ? "inline" : "stack"}
-				className={inline ? INLINE_GRID : "flex flex-col gap-4"}
+				className={inline ? inlineGrid(Boolean(Sheet)) : "flex flex-col gap-4"}
 				style={
 					columns ? ({ "--emdash-filter-columns": columns } as React.CSSProperties) : undefined
 				}
 			>
-				{visible.map((field, index) => {
-					const shown =
-						generation > 0 && "initial_value" in field
-							? ({ ...field, initial_value: values[field.action_id] } as FormField)
-							: field;
-					return (
-						<div
-							key={`${field.action_id}:${generation}`}
-							data-emdash-form-field={field.action_id}
-							className={
-								inline
-									? cn("min-w-0", index === 0 && "@min-[26rem]:col-span-2 @min-[58rem]:col-span-1")
-									: undefined
-							}
-						>
-							{renderElement(shown, onAction, handleChange)}
-						</div>
-					);
-				})}
-				{inline ? (
-					<div
-						data-emdash-form-end=""
-						className={cn(
-							"flex min-w-0 items-end gap-2 @min-[26rem]:col-span-2 @min-[58rem]:col-span-1",
-							// From 36rem, Clear filters sits on the labels' line above the actions, so it takes
-							// no width from the row; below, it shares one full-width row with them.
-							"@xl:flex-col @xl:items-end @xl:gap-1",
-						)}
-					>
-						<div className="flex flex-1 items-end justify-end empty:hidden @xl:min-h-5 @xl:flex-none @xl:empty:flex @max-xl:[&>button]:w-full @max-xl:[&>button]:justify-center">
-							{clear}
-						</div>
-						<div className="flex flex-1 items-center justify-end gap-2 @xl:flex-none @max-xl:[&>*]:flex-1 @max-xl:[&_button]:w-full @max-xl:[&_button]:justify-center">
-							{submitButton}
-							{trailing}
-						</div>
-					</div>
-				) : (
-					(submitButton || clear) && (
-						<div className="flex items-center gap-2">
-							{submitButton}
-							{clear}
-						</div>
-					)
-				)}
+				{body}
 			</div>
 		</FormOwnerContext.Provider>
 	);
