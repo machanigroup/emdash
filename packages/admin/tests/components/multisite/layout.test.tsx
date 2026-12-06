@@ -211,6 +211,25 @@ describe("multi-site screens fit the admin's main column", () => {
 		expect(table.getBoundingClientRect().width).toBeGreaterThan(width - 4);
 	});
 
+	it.each(["/", "/?tab=members"])(
+		"Organization filter bar draws its search and add button at the filter height (%s)",
+		async (path) => {
+			window.history.replaceState(null, "", path);
+			const { screen } = await renderInColumn(
+				MAIN_COLUMN_WIDTHS[3],
+				"rtl",
+				<OrganizationPage orgId="org-1" />,
+			);
+			const search = screen.getByRole("searchbox");
+			await expect.element(search).toBeVisible();
+			const add = screen.getByRole("button", { name: path === "/" ? "Add site" : "Add member" });
+			const searchHeight = Math.round(search.element().getBoundingClientRect().height);
+			const addHeight = Math.round(add.element().getBoundingClientRect().height);
+			expect(searchHeight).toBeGreaterThanOrEqual(36);
+			expect(addHeight).toBe(searchHeight);
+		},
+	);
+
 	it("Members are cards with 40px targets on phones", async () => {
 		window.history.replaceState(null, "", "/?tab=members");
 		const { screen, column } = await renderInColumn(

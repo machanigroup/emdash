@@ -64,6 +64,7 @@ import { DetailsPanel } from "../DetailsPanel.js";
 import { DialogError, getMutationError } from "../DialogError.js";
 import { PagedDataTable, type PagedColumn } from "../PagedDataTable.js";
 import { SettingsFrame } from "../settings/SettingsLayout.js";
+import { FILTER_CONTROL_CLASS, FILTER_CONTROL_SIZE } from "../TableToolbar.js";
 import { useRolesConfig } from "../users/useRolesConfig.js";
 import { AccessSection } from "./AccessSection.js";
 import {
@@ -356,8 +357,8 @@ function TableToolbar({
 	return (
 		<>
 			<Input
-				size="sm"
-				className="min-w-0 flex-1"
+				size={FILTER_CONTROL_SIZE}
+				className={`${FILTER_CONTROL_CLASS} min-w-0 flex-1`}
 				type="search"
 				aria-label={label}
 				placeholder={label}
@@ -505,7 +506,12 @@ function SitesSection({ org, state }: { org: OrganizationDetail; state: ListUrlS
 						state={state}
 						action={
 							org.canManageSites ? (
-								<Button size="sm" icon={<Plus />} onClick={() => setAdding(true)}>
+								<Button
+									size={FILTER_CONTROL_SIZE}
+									className={FILTER_CONTROL_CLASS}
+									icon={<Plus />}
+									onClick={() => setAdding(true)}
+								>
 									{t`Add site`}
 								</Button>
 							) : undefined
@@ -999,7 +1005,12 @@ function MembersSection({ org, state }: { org: OrganizationDetail; state: ListUr
 						state={state}
 						action={
 							org.canManageMembers ? (
-								<Button size="sm" icon={<Plus />} onClick={() => setAdding(true)}>
+								<Button
+									size={FILTER_CONTROL_SIZE}
+									className={FILTER_CONTROL_CLASS}
+									icon={<Plus />}
+									onClick={() => setAdding(true)}
+								>
 									{t`Add member`}
 								</Button>
 							) : undefined
