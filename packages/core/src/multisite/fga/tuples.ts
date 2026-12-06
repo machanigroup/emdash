@@ -221,10 +221,12 @@ async function lockOrganization(db: Db, orgId: string): Promise<void> {
 	await sql`SELECT id FROM _emdash_orgs WHERE id = ${orgId} FOR UPDATE`.execute(db);
 }
 
+const SQLITE_UNIQUE_VIOLATION = /UNIQUE constraint failed/i;
+
 function isUniqueViolation(error: unknown): boolean {
 	if (!error || typeof error !== "object") return false;
 	if ("code" in error && error.code === "23505") return true;
-	return error instanceof Error && /UNIQUE constraint failed/i.test(error.message);
+	return error instanceof Error && SQLITE_UNIQUE_VIOLATION.test(error.message);
 }
 
 /**
