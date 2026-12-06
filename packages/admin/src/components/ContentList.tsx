@@ -586,6 +586,8 @@ export function ContentList({
 						<TableToolbar className="@container">
 							{(serverSearch || items.length > 0) && (
 								<TableToolbarSearch
+									// Shares its row with the Filter button on narrow screens.
+									className="w-auto min-w-40 flex-1"
 									placeholder={t`Search ${inlineLabel(collectionLabel, lingui.locale)}...`}
 									aria-label={t`Search ${inlineLabel(collectionLabel, lingui.locale)}`}
 									value={searchQuery}
@@ -1119,89 +1121,101 @@ function FilterBar({
 	return (
 		<div className="contents [&>button]:h-9 max-sm:[&>button]:h-10">
 			<ToolbarFilters active={activeFilters} onClear={handleClear}>
-			<Select
-				size={FILTER_CONTROL_SIZE}
-				className={cn(FILTER_CONTROL_CLASS, "emdash-status-filter-trigger min-w-32 ps-3.5")}
-				aria-label={t`Filter by status`}
-				value={statusFilter}
-				onValueChange={(v) => onStatusFilterChange((v as ContentStatusFilter) ?? "all")}
-				renderValue={(v) =>
-					renderStatusLabel(typeof v === "string" && Object.hasOwn(statusItems, v) ? v : "all")
-				}
-				items={statusItems}
-			>
-				{Object.entries(statusItems).map(([value]) => (
-					<Select.Option key={value} value={value} className="emdash-compact-select-option text-xs">
-						{renderStatusLabel(value as ContentStatusFilter)}
-					</Select.Option>
-				))}
-			</Select>
-
-			{showAuthorFilter && (
 				<Select
 					size={FILTER_CONTROL_SIZE}
-					className={FILTER_CONTROL_CLASS}
-					aria-label={t`Filter by author`}
-					// "All authors" is a value of its own, so it shows in the normal text colour
-					// rather than as a placeholder.
-					value={authorFilter || ALL_AUTHORS}
-					onValueChange={(v) => onAuthorFilterChange?.(!v || v === ALL_AUTHORS ? "" : v)}
-					items={{
-						[ALL_AUTHORS]: t`All authors`,
-						...Object.fromEntries(authors.map((a) => [a.id, a.name || a.email || t`Unnamed user`])),
-					}}
+					className={cn(FILTER_CONTROL_CLASS, "emdash-status-filter-trigger min-w-32 ps-3.5")}
+					aria-label={t`Filter by status`}
+					value={statusFilter}
+					onValueChange={(v) => onStatusFilterChange((v as ContentStatusFilter) ?? "all")}
+					renderValue={(v) =>
+						renderStatusLabel(typeof v === "string" && Object.hasOwn(statusItems, v) ? v : "all")
+					}
+					items={statusItems}
 				>
-					<Select.Option value={ALL_AUTHORS}>{t`All authors`}</Select.Option>
-					{authors.map((a) => (
-						<Select.Option key={a.id} value={a.id}>
-							{a.name || a.email || t`Unnamed user`}
+					{Object.entries(statusItems).map(([value]) => (
+						<Select.Option
+							key={value}
+							value={value}
+							className="emdash-compact-select-option text-xs"
+						>
+							{renderStatusLabel(value as ContentStatusFilter)}
 						</Select.Option>
 					))}
 				</Select>
-			)}
 
-			{onBylineFilterChange && (
-				<BylineFilter value={bylineFilter} onChange={onBylineFilterChange} locale={locale} />
-			)}
-
-			{showDateFilter && (
-				<>
+				{showAuthorFilter && (
 					<Select
 						size={FILTER_CONTROL_SIZE}
-						className={cn(FILTER_CONTROL_CLASS, "emdash-date-field-filter-trigger min-w-28 ps-3.5")}
-						aria-label={t`Date field to filter on`}
-						value={dateFilter.field}
-						onValueChange={(v) =>
-							onDateFilterChange?.({ ...dateFilter, field: (v as ContentDateField) ?? "createdAt" })
-						}
-						items={dateFieldItems}
+						className={FILTER_CONTROL_CLASS}
+						aria-label={t`Filter by author`}
+						// "All authors" is a value of its own, so it shows in the normal text colour
+						// rather than as a placeholder.
+						value={authorFilter || ALL_AUTHORS}
+						onValueChange={(v) => onAuthorFilterChange?.(!v || v === ALL_AUTHORS ? "" : v)}
+						items={{
+							[ALL_AUTHORS]: t`All authors`,
+							...Object.fromEntries(
+								authors.map((a) => [a.id, a.name || a.email || t`Unnamed user`]),
+							),
+						}}
 					>
-						{Object.entries(dateFieldItems).map(([value, label]) => (
-							<Select.Option
-								key={value}
-								value={value}
-								className="emdash-compact-select-option text-xs"
-							>
-								{label}
+						<Select.Option value={ALL_AUTHORS}>{t`All authors`}</Select.Option>
+						{authors.map((a) => (
+							<Select.Option key={a.id} value={a.id}>
+								{a.name || a.email || t`Unnamed user`}
 							</Select.Option>
 						))}
 					</Select>
-					<DateRangeFilter value={dateFilter} onChange={onDateFilterChange} />
-				</>
-			)}
+				)}
 
-			{hasActiveFilter && (
-				// The Filter sheet has its own Clear filters button.
-				<Button
-					variant="ghost"
-					size={FILTER_CONTROL_SIZE}
-					className="hidden @3xl:inline-flex"
-					onClick={handleClear}
-					icon={<X />}
-				>
-					{t`Clear filters`}
-				</Button>
-			)}
+				{onBylineFilterChange && (
+					<BylineFilter value={bylineFilter} onChange={onBylineFilterChange} locale={locale} />
+				)}
+
+				{showDateFilter && (
+					<>
+						<Select
+							size={FILTER_CONTROL_SIZE}
+							className={cn(
+								FILTER_CONTROL_CLASS,
+								"emdash-date-field-filter-trigger min-w-28 ps-3.5",
+							)}
+							aria-label={t`Date field to filter on`}
+							value={dateFilter.field}
+							onValueChange={(v) =>
+								onDateFilterChange?.({
+									...dateFilter,
+									field: (v as ContentDateField) ?? "createdAt",
+								})
+							}
+							items={dateFieldItems}
+						>
+							{Object.entries(dateFieldItems).map(([value, label]) => (
+								<Select.Option
+									key={value}
+									value={value}
+									className="emdash-compact-select-option text-xs"
+								>
+									{label}
+								</Select.Option>
+							))}
+						</Select>
+						<DateRangeFilter value={dateFilter} onChange={onDateFilterChange} />
+					</>
+				)}
+
+				{hasActiveFilter && (
+					// The Filter sheet has its own Clear filters button.
+					<Button
+						variant="ghost"
+						size={FILTER_CONTROL_SIZE}
+						className="hidden @3xl:inline-flex"
+						onClick={handleClear}
+						icon={<X />}
+					>
+						{t`Clear filters`}
+					</Button>
+				)}
 			</ToolbarFilters>
 		</div>
 	);

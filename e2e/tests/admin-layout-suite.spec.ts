@@ -141,10 +141,7 @@ const VARIANTS: Variant[] = FULL
  * some runs and not others, instead leaves its checks out of the assertion (and notes what they
  * Each names the issue that tracks it.
  */
-const KNOWN_FAILURES: Record<
-	string,
-	{ checks: Check[]; only?: Device; why: string }
-> = {
+const KNOWN_FAILURES: Record<string, { checks: Check[]; only?: Device; why: string }> = {
 	"/": {
 		checks: ["overlap"],
 		only: "tablets",
@@ -748,12 +745,18 @@ function measure(page: Page, phone: boolean) {
 			if (item.querySelector("input") && item.querySelectorAll(CONTROL).length === 1) return item;
 			return undefined;
 		};
+		// Tailwind gives every element transparent, zero-width ring shadows, which draw nothing.
+		const clear = /rgba\(0, 0, 0, 0\)|transparent|\/ 0\)$/;
 		const drawn = (element: Element) => {
 			const style = getComputedStyle(element);
+			const ring = style.boxShadow.split(/,(?![^(]*\))/).some((shadow) => {
+				const [, colour = "", lengths = ""] = shadow.trim().match(/^(.*?)\s+(-?[\d.]+px.*)$/) ?? [];
+				return !clear.test(colour) && /[1-9][\d.]*px/.test(lengths);
+			});
 			return (
-				!/rgba\(0, 0, 0, 0\)|transparent/.test(style.backgroundColor) ||
-				style.boxShadow !== "none" ||
-				parseFloat(style.borderTopWidth) > 0
+				!clear.test(style.backgroundColor) ||
+				ring ||
+				(parseFloat(style.borderTopWidth) > 0 && !clear.test(style.borderTopColor))
 			);
 		};
 		const linesOf = (controls: Element[]) => {
@@ -785,9 +788,9 @@ function measure(page: Page, phone: boolean) {
 			);
 			for (const line of linesOf(sized)) {
 				if (line.length < 2) continue;
-				const boxes = line.map((control) => control.getBoundingClientRect());
-				const heights = boxes.map((box) => Math.round(box.height));
-				const tops = boxes.map((box) => Math.round(box.top));
+				const rects = line.map((control) => control.getBoundingClientRect());
+				const heights = rects.map((rect) => Math.round(rect.height));
+				const tops = rects.map((rect) => Math.round(rect.top));
 				if (Math.max(...heights) - Math.min(...heights) > 1) {
 					problems["same size"]!.push(
 						line.map((control, i) => describe(control) + " " + heights[i] + "px").join(", "),
@@ -819,9 +822,16 @@ function measure(page: Page, phone: boolean) {
 			while (bar && !(/flex|grid/.test(getComputedStyle(bar).display) && !controlOf(bar)))
 				bar = bar.parentElement;
 			if (!bar) continue;
-			const fields = [...bar.querySelectorAll('input, [role="combobox"], button:not([role="switch"])')]
+			const fields = [
+				...bar.querySelectorAll(
+					'input:not([type="file"]):not([type="checkbox"]):not([type="radio"]):not([type="hidden"]), [role="combobox"], button:not([role="switch"])',
+				),
+			]
+				.filter(visible)
 				.map((control) =>
-					control.tagName === "INPUT" && controlOf(control.parentElement!) ? control.parentElement! : control,
+					control.tagName === "INPUT" && controlOf(control.parentElement!)
+						? control.parentElement!
+						: control,
 				)
 				.filter((control) => visible(control) && drawn(control));
 			for (const control of new Set(fields)) {
@@ -845,7 +855,12 @@ function measure(page: Page, phone: boolean) {
 			const width = context.measureText(field.placeholder).width;
 			if (width > room + 1) {
 				problems["cut-off placeholders"]!.push(
-					describe(field) + ' cuts off "' + field.placeholder + '" by ' + Math.round(width - room) + "px",
+					describe(field) +
+						' cuts off "' +
+						field.placeholder +
+						'" by ' +
+						Math.round(width - room) +
+						"px",
 				);
 			}
 		}

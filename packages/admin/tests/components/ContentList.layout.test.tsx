@@ -482,3 +482,54 @@ describe("Content list sort menu", () => {
 		).not.toBeVisible();
 	});
 });
+
+describe("Content list filter bar", () => {
+	function renderWithFilters() {
+		return render(
+			<main style={{ padding: 16 }}>
+				<ContentList
+					collection="posts"
+					collectionLabel="Posts"
+					items={posts.slice(0, 3)}
+					statusFilter="draft"
+					onStatusFilterChange={vi.fn()}
+					dateFilter={{ field: "createdAt", from: "", to: "" }}
+					onDateFilterChange={vi.fn()}
+				/>
+			</main>,
+		);
+	}
+
+	it("puts the filters behind a Filter button beside the search on phones", async () => {
+		await page.viewport(375, 800);
+		const screen = await renderWithFilters();
+		const search = screen.getByRole("searchbox", { name: "Search Posts" }).element();
+		const field = search.parentElement!;
+		const filter = screen.getByRole("button", { name: /Filter/ }).element();
+		expect(screen.getByRole("combobox", { name: "Filter by status" }).query()).toBeNull();
+		// One row, 40px controls.
+		const fieldBox = field.getBoundingClientRect();
+		const filterBox = filter.getBoundingClientRect();
+		expect(filterBox.top).toBeCloseTo(fieldBox.top, 0);
+		expect(fieldBox.height).toBeCloseTo(40, 0);
+		expect(filterBox.height).toBeCloseTo(40, 0);
+		// The active status filter is counted on the button.
+		expect(filter.textContent).toContain("1");
+
+		await screen.getByRole("button", { name: /Filter/ }).click();
+		await expect
+			.element(screen.getByRole("dialog").getByRole("combobox", { name: "Filter by status" }))
+			.toBeVisible();
+	});
+
+	it("shows the filters in the toolbar's row on wide screens, at one height", async () => {
+		await page.viewport(1280, 800);
+		const screen = await renderWithFilters();
+		const status = screen.getByRole("combobox", { name: "Filter by status" }).element();
+		const date = screen.getByRole("button", { name: /Filter by date range/ }).element();
+		expect(screen.getByRole("button", { name: "Filter", exact: true }).query()).toBeNull();
+		expect(status.getBoundingClientRect().height).toBeCloseTo(36, 0);
+		expect(date.getBoundingClientRect().height).toBeCloseTo(36, 0);
+		expect(date.getBoundingClientRect().top).toBeCloseTo(status.getBoundingClientRect().top, 0);
+	});
+});

@@ -55,11 +55,7 @@ export function TableToolbarSearch({
 	return (
 		<InputGroup
 			size={size}
-			className={cn(
-				FILTER_CONTROL_CLASS,
-				"min-w-0 flex-1 basis-40 sm:w-64 sm:flex-none sm:basis-auto",
-				className,
-			)}
+			className={cn(FILTER_CONTROL_CLASS, "w-full min-w-0 sm:w-64 sm:flex-none", className)}
 		>
 			<InputGroup.Addon>
 				<MagnifyingGlass className="h-4 w-4" aria-hidden="true" />
