@@ -55,7 +55,7 @@ Ids inside a site start with the site id, so the site an object belongs to never
 
 ### Derived relations
 
-Some relations follow from where an object is and are never stored, so they can't be forged: a site's `organization` (from `_emdash_sites.org_id`), a collection's and media folder's `site`, an entry's collection, and a team's `member` (from `_emdash_team_members`). Writing one is refused. A folder or entry `parent` is stored, must be in the same site, and is the only one the object has; a parent that sits below the object (a cycle) is refused.
+Some relations follow from where an object is and are never stored, so they can't be forged: a site's `organization` (from `_emdash_sites.org_id`), a collection's and media folder's `site`, an entry's collection, and a team's `member` (from `_emdash_team_members`). Writing one is refused. A folder or entry `parent` is stored, must be in the same site, and is the only one the object has; a parent that sits below the object (a cycle) is refused. A unique partial index on `(object_type, object_id)` where `relation = 'parent'` enforces the one parent in the database, and `writeTuple` locks the organization's row (`SELECT ... FOR UPDATE` on Postgres) before the cycle check, so concurrent parent writes in one organization run one after another.
 
 `writeTuple` itself checks that the subject belongs to the object's organization (a member, one of its teams, or another of its resources), so no writer depends on its caller for the organization boundary.
 
@@ -69,7 +69,8 @@ Behind `multiSite.resourceAccess`, off by default.
 
 - Tuples only ever add access, and only for people who already reach the site through their organization. With no tuples, every request behaves as before.
 - A content request is matched to a relation (view to `viewer`, save to `editor`, create to `creator`, publish to `publisher`, approve to `approver`, delete to `deleter`) and checked on the entry when the request names one, otherwise on the collection. `creator` includes `editor`, and `deleter` includes `publisher`, so deleting needs `publisher` or `deleter`; `editor` alone can't delete.
-- Only the entry sub-routes the CMS defines (publish, review, revisions, threads and so on) are opened by a grant. Anything else below an entry, including plugin editor extension routes, keeps the role check only. When Check allows it, the request runs at the built-in level the route needs (Contributor to view, Editor otherwise), as custom roles do. Nothing else is raised.
+- Only the entry sub-routes the CMS defines (publish, review, revisions, threads and so on) are opened by a grant. Anything else below an entry, including plugin editor extension routes, keeps the role check only. So does `terms`, which sets terms across the entry's whole translation group.
+- A grant on an entry applies only when the request names the entry by its exact ID. Routes look an entry up by ID or slug, slug first for an ID that isn't ULID-shaped, so an identifier that is also another entry's slug gets no grant-based access. When Check allows it, the request runs at the built-in level the route needs (Contributor to view, Editor otherwise), as custom roles do. Nothing else is raised.
 - The default is deny: no tuple, no extra access.
 
 ## Admin and API
