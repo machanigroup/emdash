@@ -555,7 +555,7 @@ msgid "{0, plural, one {# value} other {# values}}"
 msgstr ""
 
 #. placeholder {0}: blockType.versions.length
-#: packages/admin/src/components/BlockTypeList.tsx:72
+#: packages/admin/src/components/BlockTypeList.tsx:77
 msgid "{0, plural, one {# version} other {# versions}}"
 msgstr "{0, plural, other {# versi}}"
 
@@ -2069,7 +2069,7 @@ msgid "A slug cannot be generated from this label. Type one manually using lower
 msgstr "Slug tidak dapat dihasilkan dari label ini. Ketik secara manual menggunakan huruf kecil, angka, dan garis bawah."
 
 #: packages/admin/src/components/FieldEditor.tsx:491
-#: packages/admin/src/components/FieldEditor.tsx:1698
+#: packages/admin/src/components/FieldEditor.tsx:1701
 msgid "A slug cannot be generated from this label. Type one manually."
 msgstr "Slug tidak dapat dihasilkan dari label ini. Ketik secara manual."
 
@@ -2244,8 +2244,8 @@ msgstr "Aktif"
 
 #. placeholder {0}: blockType.currentVersion
 #. placeholder {0}: version.version
-#: packages/admin/src/components/BlockTypeList.tsx:81
-#: packages/admin/src/components/FieldEditor.tsx:1551
+#: packages/admin/src/components/BlockTypeList.tsx:86
+#: packages/admin/src/components/FieldEditor.tsx:1554
 msgid "Active v{0}"
 msgstr "Aktif v{0}"
 
@@ -2352,7 +2352,7 @@ msgid "Add at least one option."
 msgstr "Tambahkan setidaknya satu opsi."
 
 #: packages/admin/src/components/FieldEditor.tsx:482
-#: packages/admin/src/components/FieldEditor.tsx:1636
+#: packages/admin/src/components/FieldEditor.tsx:1639
 msgid "Add at least one sub-field to define the repeater structure."
 msgstr "Tambahkan setidaknya satu sub-kolom untuk menentukan struktur berulang."
 
@@ -2431,7 +2431,7 @@ msgstr ""
 
 #: packages/admin/src/components/ContentTypeEditor.tsx:808
 #: packages/admin/src/components/FieldEditor.tsx:1023
-#: packages/admin/src/components/FieldEditor.tsx:1852
+#: packages/admin/src/components/FieldEditor.tsx:1855
 msgid "Add Field"
 msgstr "Tambahkan Kolom"
 
@@ -2588,7 +2588,7 @@ msgstr ""
 msgid "Add sites and organizations, and change a site's name, hostnames, logo and status."
 msgstr ""
 
-#: packages/admin/src/components/FieldEditor.tsx:1623
+#: packages/admin/src/components/FieldEditor.tsx:1626
 msgid "Add Sub-Field"
 msgstr "Tambahkan Sub-Kolom"
 
@@ -3674,7 +3674,7 @@ msgstr "Kembali"
 #: packages/admin/src/components/auth/PasskeyRegistration.tsx:703
 #: packages/admin/src/components/auth/PasskeyRegistration.tsx:749
 #: packages/admin/src/components/BulkTagDialog.tsx:501
-#: packages/admin/src/components/FieldEditor.tsx:1840
+#: packages/admin/src/components/FieldEditor.tsx:1843
 #: packages/admin/src/components/MediaDetailPanel.tsx:1849
 #: packages/admin/src/components/WordPressImport.tsx:1584
 #: packages/admin/src/components/WordPressImport.tsx:2636
@@ -3835,7 +3835,7 @@ msgstr "Tebal"
 
 #: packages/admin/src/components/BylineFieldEditor.tsx:58
 #: packages/admin/src/components/FieldEditor.tsx:688
-#: packages/admin/src/components/FieldEditor.tsx:1717
+#: packages/admin/src/components/FieldEditor.tsx:1720
 msgid "Boolean"
 msgstr "Boolean"
 
@@ -4076,7 +4076,7 @@ msgstr "Tidak dapat mencapai EmDash"
 #: packages/admin/src/components/editorial/MarginComments.tsx:648
 #: packages/admin/src/components/editorial/MarginComments.tsx:1087
 #: packages/admin/src/components/editorial/MarginComments.tsx:1088
-#: packages/admin/src/components/FieldEditor.tsx:1845
+#: packages/admin/src/components/FieldEditor.tsx:1848
 #: packages/admin/src/components/ImageCropDialog.tsx:239
 #: packages/admin/src/components/MediaDetailPanel.tsx:1891
 #: packages/admin/src/components/MediaFolderDialog.tsx:205
@@ -4973,7 +4973,7 @@ msgstr "Koleksi “{0}” dibuat di situs ini"
 msgid "Collection \"{collection}\" not found"
 msgstr "Koleksi \"{collection}\" tidak ditemukan"
 
-#: packages/admin/src/lib/api/schema.ts:359
+#: packages/admin/src/lib/api/schema.ts:361
 msgid "Collection \"{slug}\" not found"
 msgstr "Koleksi \"{slug}\" tidak ditemukan"
 
@@ -6178,8 +6178,8 @@ msgstr "Pangkas pemilihan. Gunakan tombol Panah untuk memindahkannya."
 msgid "Crop shape"
 msgstr ""
 
-#: packages/admin/src/components/FieldEditor.tsx:1924
 #: packages/admin/src/components/FieldEditor.tsx:1927
+#: packages/admin/src/components/FieldEditor.tsx:1930
 #: packages/admin/src/components/Settings.tsx:111
 #: packages/admin/src/components/settings/CropPresetSettings.tsx:92
 #: packages/admin/src/router.tsx:3432
@@ -6286,8 +6286,8 @@ msgstr ""
 msgid "Daily backups on"
 msgstr ""
 
-#: packages/admin/src/components/FieldEditor.tsx:1811
 #: packages/admin/src/components/FieldEditor.tsx:1814
+#: packages/admin/src/components/FieldEditor.tsx:1817
 #: packages/admin/src/components/ImageFieldRenderer.tsx:641
 msgid "Dark mode variant"
 msgstr "Varian mode gelap"
@@ -6312,10 +6312,6 @@ msgstr ""
 msgid "Database answered in {0} ms"
 msgstr ""
 
-#: packages/admin/src/components/BlockTypeList.tsx:31
-msgid "Database-owned definitions available to blocks fields."
-msgstr "Definisi milik basis data tersedia untuk kolom blok."
-
 #: packages/admin/src/components/comments/CommentInbox.tsx:362
 #: packages/admin/src/components/ContentList.tsx:515
 #: packages/admin/src/components/ContentList.tsx:829
@@ -6323,7 +6319,7 @@ msgid "Date"
 msgstr "Tanggal"
 
 #: packages/admin/src/components/FieldEditor.tsx:694
-#: packages/admin/src/components/FieldEditor.tsx:1718
+#: packages/admin/src/components/FieldEditor.tsx:1721
 msgid "Date & Time"
 msgstr "Tanggal & Waktu"
 
@@ -6405,6 +6401,10 @@ msgstr "Definisikan struktur konten Anda"
 #: packages/admin/src/components/ContentTypeEditor.tsx:464
 msgid "Defined in code"
 msgstr "Didefinisikan dalam kode"
+
+#: packages/admin/src/components/BlockTypeList.tsx:31
+msgid "Definitions available to blocks fields. Types marked Plugin come from a plugin on this site and change only with its releases."
+msgstr ""
 
 #: packages/admin/src/components/BlocksField.tsx:1224
 #: packages/admin/src/components/BylineFormDialog.tsx:549
@@ -7769,7 +7769,7 @@ msgstr "Pengaturan ulang bilah samping penyunting"
 msgid "Editor sidebar sections"
 msgstr "Bagian bilah samping penyunting"
 
-#: packages/admin/src/components/FieldEditor.tsx:1809
+#: packages/admin/src/components/FieldEditor.tsx:1812
 msgid "Editors can select a second image that the site shows in dark mode."
 msgstr "Penyunting dapat memilih gambar kedua yang ditampilkan situs dalam mode gelap."
 
@@ -8505,7 +8505,7 @@ msgstr "Audit keamanan gagal"
 msgid "Failed to abandon import"
 msgstr "Gagal menghentikan impor"
 
-#: packages/admin/src/lib/api/schema.ts:329
+#: packages/admin/src/lib/api/schema.ts:331
 msgid "Failed to activate block type version"
 msgstr "Gagal mengaktifkan versi tipe blok"
 
@@ -8662,7 +8662,7 @@ msgstr "Gagal membuat token API"
 msgid "Failed to create backup"
 msgstr "Gagal membuat cadangan"
 
-#: packages/admin/src/lib/api/schema.ts:293
+#: packages/admin/src/lib/api/schema.ts:295
 msgid "Failed to create block type"
 msgstr "Gagal membuat tipe blok"
 
@@ -8678,7 +8678,7 @@ msgstr "Gagal membuat kolom byline"
 msgid "Failed to create byline translation"
 msgstr "Gagal membuat terjemahan byline"
 
-#: packages/admin/src/lib/api/schema.ts:381
+#: packages/admin/src/lib/api/schema.ts:383
 msgid "Failed to create collection"
 msgstr "Gagal membuat koleksi"
 
@@ -8686,7 +8686,7 @@ msgstr "Gagal membuat koleksi"
 msgid "Failed to create content"
 msgstr "Gagal membuat konten"
 
-#: packages/admin/src/lib/api/schema.ts:442
+#: packages/admin/src/lib/api/schema.ts:444
 msgid "Failed to create field"
 msgstr "Gagal membuat kolom"
 
@@ -8792,7 +8792,7 @@ msgstr "Gagal menghapus byline"
 msgid "Failed to delete byline field"
 msgstr "Gagal menghapus kolom byline"
 
-#: packages/admin/src/lib/api/schema.ts:413
+#: packages/admin/src/lib/api/schema.ts:415
 msgid "Failed to delete collection"
 msgstr "Gagal menghapus koleksi"
 
@@ -8804,7 +8804,7 @@ msgstr "Gagal menghapus komentar"
 msgid "Failed to delete content"
 msgstr "Gagal menghapus konten"
 
-#: packages/admin/src/lib/api/schema.ts:483
+#: packages/admin/src/lib/api/schema.ts:485
 msgid "Failed to delete field"
 msgstr "Gagal menghapus kolom"
 
@@ -8981,11 +8981,11 @@ msgstr "Gagal mengambil mode otentikasi"
 msgid "Failed to fetch backup settings"
 msgstr "Gagal mengambil pengaturan cadangan"
 
-#: packages/admin/src/lib/api/schema.ts:280
+#: packages/admin/src/lib/api/schema.ts:282
 msgid "Failed to fetch block type"
 msgstr "Gagal mengambil tipe blok"
 
-#: packages/admin/src/lib/api/schema.ts:271
+#: packages/admin/src/lib/api/schema.ts:273
 msgid "Failed to fetch block types"
 msgstr "Gagal mengambil tipe blok"
 
@@ -9001,12 +9001,12 @@ msgstr "Gagal mengambil terjemahan byline"
 msgid "Failed to fetch bylines"
 msgstr "Gagal mengambil byline"
 
-#: packages/admin/src/lib/api/schema.ts:361
-#: packages/admin/src/lib/api/schema.ts:365
+#: packages/admin/src/lib/api/schema.ts:363
+#: packages/admin/src/lib/api/schema.ts:367
 msgid "Failed to fetch collection"
 msgstr "Gagal mengambil koleksi"
 
-#: packages/admin/src/lib/api/schema.ts:341
+#: packages/admin/src/lib/api/schema.ts:343
 msgid "Failed to fetch collections"
 msgstr "Gagal mengambil koleksi"
 
@@ -9043,7 +9043,7 @@ msgstr "Gagal mengambil pengaturan surel"
 msgid "Failed to fetch entry terms"
 msgstr "Gagal mengambil istilah entri"
 
-#: packages/admin/src/lib/api/schema.ts:423
+#: packages/admin/src/lib/api/schema.ts:425
 msgid "Failed to fetch fields"
 msgstr "Gagal mengambil kolom"
 
@@ -9087,7 +9087,7 @@ msgstr "Gagal mengambil terjemahan menu"
 msgid "Failed to fetch menus"
 msgstr "Gagal mengambil menu"
 
-#: packages/admin/src/lib/api/schema.ts:535
+#: packages/admin/src/lib/api/schema.ts:537
 msgid "Failed to fetch orphaned tables"
 msgstr "Gagal mengambil tabel yang tidak tertaut"
 
@@ -9623,7 +9623,7 @@ msgstr ""
 msgid "Failed to register {slug}"
 msgstr "Gagal mendaftarkan {slug}"
 
-#: packages/admin/src/lib/api/schema.ts:558
+#: packages/admin/src/lib/api/schema.ts:560
 msgid "Failed to register orphaned table"
 msgstr "Gagal mendaftarkan tabel yang tidak tertaut"
 
@@ -9685,11 +9685,11 @@ msgstr "Gagal mengganti nama kunci sandi"
 msgid "Failed to reorder byline fields"
 msgstr "Gagal mengurutkan ulang kolom byline"
 
-#: packages/admin/src/lib/api/schema.ts:515
+#: packages/admin/src/lib/api/schema.ts:517
 msgid "Failed to reorder content types"
 msgstr "Gagal mengurutkan ulang tipe konten"
 
-#: packages/admin/src/lib/api/schema.ts:498
+#: packages/admin/src/lib/api/schema.ts:500
 #: packages/admin/src/routes/byline-schema.tsx:142
 msgid "Failed to reorder fields"
 msgstr "Gagal mengurutkan kolom"
@@ -9961,7 +9961,7 @@ msgstr "Gagal memperbarui domain yang diizinkan"
 msgid "Failed to update backup settings"
 msgstr "Gagal memperbarui pengaturan cadangan"
 
-#: packages/admin/src/lib/api/schema.ts:309
+#: packages/admin/src/lib/api/schema.ts:311
 msgid "Failed to update block type"
 msgstr "Gagal memperbarui tipe blok"
 
@@ -9973,7 +9973,7 @@ msgstr "Gagal memperbarui byline"
 msgid "Failed to update byline field"
 msgstr "Gagal memperbarui kolom byline"
 
-#: packages/admin/src/lib/api/schema.ts:400
+#: packages/admin/src/lib/api/schema.ts:402
 msgid "Failed to update collection"
 msgstr "Gagal memperbarui koleksi"
 
@@ -9993,7 +9993,7 @@ msgstr "Gagal memperbarui konten"
 msgid "Failed to update domain"
 msgstr "Gagal memperbarui domain"
 
-#: packages/admin/src/lib/api/schema.ts:465
+#: packages/admin/src/lib/api/schema.ts:467
 msgid "Failed to update field"
 msgstr "Gagal memperbarui kolom"
 
@@ -10138,7 +10138,7 @@ msgstr "Kolom dibuat"
 msgid "Field deleted"
 msgstr "Kolom dihapus"
 
-#: packages/admin/src/components/FieldEditor.tsx:1663
+#: packages/admin/src/components/FieldEditor.tsx:1666
 msgid "Field label"
 msgstr "Label kolom"
 
@@ -10158,7 +10158,7 @@ msgstr "Tipe kolom tidak dapat diubah setelah pembuatan."
 msgid "Field updated"
 msgstr "Kolom diperbarui"
 
-#: packages/admin/src/components/FieldEditor.tsx:1694
+#: packages/admin/src/components/FieldEditor.tsx:1697
 msgid "field_slug"
 msgstr "field_slug"
 
@@ -11128,7 +11128,7 @@ msgstr "Gambar"
 
 #: packages/admin/src/components/editor/BlockMenu.tsx:45
 #: packages/admin/src/components/FieldEditor.tsx:718
-#: packages/admin/src/components/FieldEditor.tsx:1721
+#: packages/admin/src/components/FieldEditor.tsx:1724
 #: packages/admin/src/components/PortableTextEditor.tsx:2548
 #: packages/admin/src/components/revisions/RevisionDocument.tsx:302
 #: packages/admin/src/components/revisions/RevisionDocument.tsx:458
@@ -11640,7 +11640,7 @@ msgid "Installs from its release without a CMS release, and runs in the sandbox 
 msgstr ""
 
 #: packages/admin/src/components/FieldEditor.tsx:682
-#: packages/admin/src/components/FieldEditor.tsx:1716
+#: packages/admin/src/components/FieldEditor.tsx:1719
 msgid "Integer"
 msgstr "Bulat"
 
@@ -11977,7 +11977,7 @@ msgstr "Kotlin"
 
 #: packages/admin/src/components/BylineFieldEditor.tsx:341
 #: packages/admin/src/components/FieldEditor.tsx:1166
-#: packages/admin/src/components/FieldEditor.tsx:1649
+#: packages/admin/src/components/FieldEditor.tsx:1652
 #: packages/admin/src/components/MenuEditor.tsx:550
 #: packages/admin/src/components/MenuEditor.tsx:553
 #: packages/admin/src/components/MenuEditor.tsx:615
@@ -12676,7 +12676,7 @@ msgid "Long text"
 msgstr "Teks panjang"
 
 #: packages/admin/src/components/FieldEditor.tsx:670
-#: packages/admin/src/components/FieldEditor.tsx:1714
+#: packages/admin/src/components/FieldEditor.tsx:1717
 msgid "Long Text"
 msgstr "Teks Panjang"
 
@@ -12860,7 +12860,7 @@ msgstr "Pencarian marketplace gagal"
 msgid "Matched by email"
 msgstr "Cocok berdasarkan surel"
 
-#: packages/admin/src/components/FieldEditor.tsx:1780
+#: packages/admin/src/components/FieldEditor.tsx:1783
 msgid "Max Items"
 msgstr "Item Maks"
 
@@ -12872,7 +12872,7 @@ msgstr "Nilai Maks"
 msgid "Maximum"
 msgstr "Maksimum"
 
-#: packages/admin/src/components/FieldEditor.tsx:1580
+#: packages/admin/src/components/FieldEditor.tsx:1583
 msgid "Maximum blocks"
 msgstr "Blok maksimum"
 
@@ -13155,7 +13155,7 @@ msgstr "Panduan migrasi"
 msgid "Migration key"
 msgstr "Kunci migrasi"
 
-#: packages/admin/src/components/FieldEditor.tsx:1770
+#: packages/admin/src/components/FieldEditor.tsx:1773
 msgid "Min Items"
 msgstr "Item Min"
 
@@ -13163,7 +13163,7 @@ msgstr "Item Min"
 msgid "Min Value"
 msgstr "Nilai Min"
 
-#: packages/admin/src/components/FieldEditor.tsx:1569
+#: packages/admin/src/components/FieldEditor.tsx:1572
 msgid "Minimum blocks"
 msgstr "Blok minimum"
 
@@ -13292,7 +13292,7 @@ msgstr "Pindahkan \"{title}\" ke tempat sampah? Anda dapat memulihkannya nanti."
 #. placeholder {0}: blockType.label
 #. placeholder {0}: referenceRowLabel(row)
 #: packages/admin/src/components/ContentEditor.tsx:5233
-#: packages/admin/src/components/FieldEditor.tsx:1540
+#: packages/admin/src/components/FieldEditor.tsx:1543
 msgid "Move {0} down"
 msgstr "Pindahkan {0} ke bawah"
 
@@ -13309,7 +13309,7 @@ msgstr "Pindahkan {0} setelahnya"
 #. placeholder {0}: blockType.label
 #. placeholder {0}: referenceRowLabel(row)
 #: packages/admin/src/components/ContentEditor.tsx:5222
-#: packages/admin/src/components/FieldEditor.tsx:1521
+#: packages/admin/src/components/FieldEditor.tsx:1524
 msgid "Move {0} up"
 msgstr "Pindahkan {0} ke atas"
 
@@ -13765,7 +13765,7 @@ msgid "News"
 msgstr "Berita"
 
 #: packages/admin/src/components/dashboard/CompanyInsights.tsx:159
-#: packages/admin/src/components/FieldEditor.tsx:1848
+#: packages/admin/src/components/FieldEditor.tsx:1851
 #: packages/admin/src/components/tasks/ForMePage.tsx:120
 #: packages/admin/src/components/ThemeMarketplaceDetail.tsx:315
 msgid "Next"
@@ -14129,7 +14129,7 @@ msgstr ""
 msgid "No items yet"
 msgstr "Belum ada item"
 
-#: packages/admin/src/components/FieldEditor.tsx:1785
+#: packages/admin/src/components/FieldEditor.tsx:1788
 msgid "No limit"
 msgstr "Tidak ada batas"
 
@@ -14712,7 +14712,7 @@ msgid "Now · {time}"
 msgstr "Sekarang · {time}"
 
 #: packages/admin/src/components/FieldEditor.tsx:676
-#: packages/admin/src/components/FieldEditor.tsx:1715
+#: packages/admin/src/components/FieldEditor.tsx:1718
 msgid "Number"
 msgstr "Nomor"
 
@@ -14968,7 +14968,7 @@ msgid "Open WordPress Profile"
 msgstr "Buka Profil WordPress"
 
 #: packages/admin/src/components/FieldEditor.tsx:1308
-#: packages/admin/src/components/FieldEditor.tsx:1734
+#: packages/admin/src/components/FieldEditor.tsx:1737
 msgid ""
 "Option 1\n"
 "Option 2\n"
@@ -15025,7 +15025,7 @@ msgstr ""
 
 #: packages/admin/src/components/BylineFieldEditor.tsx:432
 #: packages/admin/src/components/FieldEditor.tsx:1305
-#: packages/admin/src/components/FieldEditor.tsx:1727
+#: packages/admin/src/components/FieldEditor.tsx:1730
 msgid "Options (one per line)"
 msgstr "Opsi (satu per baris)"
 
@@ -15518,7 +15518,7 @@ msgstr "{label} dipilih."
 msgid "Picked up {name}, position {position} of {total}"
 msgstr "{name} diambil, posisi {position} dari {total}"
 
-#: packages/admin/src/components/FieldEditor.tsx:1905
+#: packages/admin/src/components/FieldEditor.tsx:1908
 msgid "Picking entries this one links to lets editors drag them into an order. The other direction lists whatever points at the entry and cannot be reordered."
 msgstr "Memilih entri yang ditautkan oleh ini membiarkan penyunting menyusunnya. Arah lainnya mencantumkan apa pun yang menunjuk ke entri dan tidak dapat diurutkan ulang."
 
@@ -15567,6 +15567,8 @@ msgstr "Silakan masukkan alamat surel yang valid"
 msgid "Please enter a valid URL"
 msgstr "Silakan masukkan URL yang valid"
 
+#: packages/admin/src/components/BlockTypeList.tsx:67
+#: packages/admin/src/components/FieldEditor.tsx:1505
 #: packages/admin/src/components/WordPressImport.tsx:1251
 #: packages/admin/src/router.tsx:4352
 msgid "Plugin"
@@ -16731,7 +16733,7 @@ msgstr "Hapus kunci sandi?"
 msgid "Remove schedule"
 msgstr "Hapus jadwal"
 
-#: packages/admin/src/components/FieldEditor.tsx:1760
+#: packages/admin/src/components/FieldEditor.tsx:1763
 msgid "Remove sub-field"
 msgstr "Hapus sub-kolom"
 
@@ -17094,7 +17096,7 @@ msgstr "Perlukan slug sebelum konten dapat dipublikasikan"
 #: packages/admin/src/components/BylineFieldEditor.tsx:406
 #: packages/admin/src/components/ContentTypeEditor.tsx:984
 #: packages/admin/src/components/FieldEditor.tsx:1208
-#: packages/admin/src/components/FieldEditor.tsx:1742
+#: packages/admin/src/components/FieldEditor.tsx:1745
 #: packages/admin/src/routes/byline-schema.tsx:235
 msgid "Required"
 msgstr "Diperlukan"
@@ -17307,7 +17309,7 @@ msgid "Results"
 msgstr "Hasil"
 
 #: packages/admin/src/components/BlocksField.tsx:1394
-#: packages/admin/src/components/FieldEditor.tsx:1504
+#: packages/admin/src/components/FieldEditor.tsx:1507
 msgid "Retired"
 msgstr "Pensiun"
 
@@ -17864,7 +17866,7 @@ msgstr "Menyimpan membuat draf yang tetap sembunyi dari situs. Anda dapat memubl
 #: packages/admin/src/components/ContentEditor.tsx:3783
 #: packages/admin/src/components/ContentEditor.tsx:3788
 #: packages/admin/src/components/ContentSettingsPanel.tsx:760
-#: packages/admin/src/components/FieldEditor.tsx:1852
+#: packages/admin/src/components/FieldEditor.tsx:1855
 #: packages/admin/src/components/MediaDetailPanel.tsx:1922
 #: packages/admin/src/components/MediaFolderDialog.tsx:207
 #: packages/admin/src/components/MenuEditor.tsx:571
@@ -18409,7 +18411,7 @@ msgstr "Pilih"
 
 #: packages/admin/src/components/BylineFieldEditor.tsx:59
 #: packages/admin/src/components/FieldEditor.tsx:700
-#: packages/admin/src/components/FieldEditor.tsx:1719
+#: packages/admin/src/components/FieldEditor.tsx:1722
 msgctxt "field type"
 msgid "Select"
 msgstr "Pilih"
@@ -18896,7 +18898,7 @@ msgid "Short text"
 msgstr "Teks pendek"
 
 #: packages/admin/src/components/FieldEditor.tsx:664
-#: packages/admin/src/components/FieldEditor.tsx:1713
+#: packages/admin/src/components/FieldEditor.tsx:1716
 msgid "Short Text"
 msgstr "Teks Pendek"
 
@@ -19401,9 +19403,9 @@ msgstr ""
 #: packages/admin/src/components/FieldEditor.tsx:1179
 #: packages/admin/src/components/FieldEditor.tsx:1182
 #: packages/admin/src/components/FieldEditor.tsx:1185
-#: packages/admin/src/components/FieldEditor.tsx:1675
 #: packages/admin/src/components/FieldEditor.tsx:1678
 #: packages/admin/src/components/FieldEditor.tsx:1681
+#: packages/admin/src/components/FieldEditor.tsx:1684
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:571
 #: packages/admin/src/components/multisite/OrganizationsPage.tsx:105
 #: packages/admin/src/components/multisite/OrganizationsPage.tsx:249
@@ -19796,11 +19798,11 @@ msgstr "Gaya"
 msgid "Style changed:"
 msgstr "Gaya diubah:"
 
-#: packages/admin/src/components/FieldEditor.tsx:1673
+#: packages/admin/src/components/FieldEditor.tsx:1676
 msgid "Sub-field slugs cannot be changed after creation."
 msgstr "Slug sub-kolom tidak dapat diubah setelah pembuatan."
 
-#: packages/admin/src/components/FieldEditor.tsx:1597
+#: packages/admin/src/components/FieldEditor.tsx:1600
 msgid "Sub-Fields"
 msgstr "Sub-Kolom"
 
@@ -20623,7 +20625,7 @@ msgstr "Gambar yang dipilih tidak dapat dibaca."
 msgid "The server was updated while this ran. Reload the page and try again."
 msgstr "Peladen diperbarui saat ini berjalan. Muat ulang halaman dan coba lagi."
 
-#: packages/admin/src/components/FieldEditor.tsx:1925
+#: packages/admin/src/components/FieldEditor.tsx:1928
 msgid "The shapes editors can crop this image to, with a preview of each. Leave all unticked to offer every shape."
 msgstr ""
 
@@ -21037,7 +21039,7 @@ msgstr ""
 msgid "This field is required"
 msgstr "Kolom ini diperlukan"
 
-#: packages/admin/src/components/FieldEditor.tsx:1875
+#: packages/admin/src/components/FieldEditor.tsx:1878
 msgid "This field lists entries that link to this one."
 msgstr "Kolom ini mencantumkan entri yang tertaut dengannya."
 
@@ -21046,16 +21048,16 @@ msgstr "Kolom ini mencantumkan entri yang tertaut dengannya."
 msgid "This field picks"
 msgstr "Kolom ini memilih"
 
-#: packages/admin/src/components/FieldEditor.tsx:1874
+#: packages/admin/src/components/FieldEditor.tsx:1877
 msgid "This field picks entries this one links to."
 msgstr "Kolom ini memilih entri yang ditautkan oleh kolom ini."
 
 #. placeholder {0}: relation.childLabel
-#: packages/admin/src/components/FieldEditor.tsx:1886
+#: packages/admin/src/components/FieldEditor.tsx:1889
 msgid "This field will show the <0>{0}</0> this {linkingSide} links to"
 msgstr "Kolom ini akan menampilkan <0>{0}</0> yang ditautkan oleh {linkingSide}"
 
-#: packages/admin/src/components/FieldEditor.tsx:1891
+#: packages/admin/src/components/FieldEditor.tsx:1894
 msgid "This field will show the <0>{linkingSide}</0> linking to this {linkedSide}"
 msgstr "Kolom ini akan menampilkan <0>{linkingSide}</0> yang ditautkan oleh {linkedSide}"
 
@@ -21777,7 +21779,7 @@ msgstr "Dua rekaman memiliki nilai yang sama di mana harus unik"
 #: packages/admin/src/components/BylineFieldEditor.tsx:385
 #: packages/admin/src/components/BylineFieldEditor.tsx:388
 #: packages/admin/src/components/BylineFieldEditor.tsx:391
-#: packages/admin/src/components/FieldEditor.tsx:1705
+#: packages/admin/src/components/FieldEditor.tsx:1708
 #: packages/admin/src/components/MediaLibrary.tsx:1232
 #: packages/admin/src/routes/byline-schema.tsx:229
 #: packages/admin/src/routes/bylines.tsx:359
@@ -22090,7 +22092,7 @@ msgstr "Perbarui"
 msgid "Update available"
 msgstr ""
 
-#: packages/admin/src/components/FieldEditor.tsx:1852
+#: packages/admin/src/components/FieldEditor.tsx:1855
 msgid "Update Field"
 msgstr "Perbarui Kolom"
 
@@ -22338,7 +22340,7 @@ msgstr ""
 
 #: packages/admin/src/components/BylineFieldEditor.tsx:57
 #: packages/admin/src/components/FieldEditor.tsx:748
-#: packages/admin/src/components/FieldEditor.tsx:1720
+#: packages/admin/src/components/FieldEditor.tsx:1723
 #: packages/admin/src/components/JsonShapeField.tsx:1059
 #: packages/admin/src/components/MenuEditor.tsx:626
 #: packages/admin/src/components/MenuEditor.tsx:848
@@ -22595,7 +22597,7 @@ msgid "Users with email addresses from these domains can sign up without an invi
 msgstr "Pengguna dengan alamat surel dari domain ini dapat mendaftar tanpa undangan. Mereka akan otomatis diberi peran yang ditentukan."
 
 #. placeholder {0}: version.version
-#: packages/admin/src/components/FieldEditor.tsx:1552
+#: packages/admin/src/components/FieldEditor.tsx:1555
 msgid "v{0}"
 msgstr "v{0}"
 
@@ -22658,13 +22660,13 @@ msgstr "Versi"
 #. placeholder {0}: release.version
 #. placeholder {0}: version.version
 #: packages/admin/src/components/BlocksField.tsx:1796
-#: packages/admin/src/components/BlockTypeList.tsx:89
+#: packages/admin/src/components/BlockTypeList.tsx:94
 #: packages/admin/src/components/RegistryPluginDetail.tsx:562
 msgid "Version {0}"
 msgstr "Versi {0}"
 
 #. placeholder {0}: version.version
-#: packages/admin/src/components/BlockTypeList.tsx:88
+#: packages/admin/src/components/BlockTypeList.tsx:93
 msgid "Version {0} (active)"
 msgstr "Versi {0} (aktif)"
 
@@ -22965,7 +22967,7 @@ msgstr ""
 msgid "What needs to change"
 msgstr ""
 
-#: packages/admin/src/components/FieldEditor.tsx:1906
+#: packages/admin/src/components/FieldEditor.tsx:1909
 msgid "What the direction changes"
 msgstr "Apa yang diubah arahnya"
 
