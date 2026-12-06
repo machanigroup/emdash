@@ -15,6 +15,9 @@ import {
 	isJsonPostRouteContract,
 	manifestRouteEntrySchema as sharedManifestRouteEntrySchema,
 	normalizeManifestRoute as normalizeSharedManifestRoute,
+	checkPortableTextBlockCompany,
+	pluginCompanySchema,
+	portableTextBlocksSchema,
 	routeNameSchema,
 } from "@emdash-cms/plugin-types";
 import { z } from "zod";
@@ -345,6 +348,8 @@ const pluginAdminConfigSchema = z
 		widgets: z.array(dashboardWidgetSchema).optional(),
 		editorPanels: z.array(editorPanelSchema).max(32).optional(),
 		editorActions: z.array(editorActionSchema).max(32).optional(),
+		portableTextBlocks: portableTextBlocksSchema.optional(),
+		company: pluginCompanySchema.optional(),
 		fieldWidgets: z
 			.array(
 				z.object({
@@ -369,6 +374,7 @@ const pluginAdminConfigSchema = z
 	.superRefine((admin, ctx) => {
 		uniqueExtensionIds(admin.editorPanels, ctx, "editorPanels");
 		uniqueExtensionIds(admin.editorActions, ctx, "editorActions");
+		checkPortableTextBlockCompany(admin, ctx);
 	});
 
 // ── declaredAccess ──────────────────────────────────────────────

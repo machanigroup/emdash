@@ -46,10 +46,24 @@ export interface StoreListing {
 	releaseNotes: string | null;
 	publishedAt: string | null;
 	capabilities: string[];
+	/** The routes the release's manifest declares; `public` ones answer without signing in. */
+	routes: StoreRoute[];
+	/** The Portable Text blocks the release's manifest declares. */
+	blocks: StoreBlock[];
 	error: string | null;
 	approved: boolean;
 	approvedAt: string | null;
 	checkedAt: string | null;
+}
+
+export interface StoreRoute {
+	name: string;
+	public: boolean;
+}
+
+export interface StoreBlock {
+	type: string;
+	label: string;
 }
 
 export interface CatalogCheck {
@@ -61,15 +75,32 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 	return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
-function parseCapabilities(value: string | null): string[] {
+const strings = (value: unknown): string[] =>
+	Array.isArray(value) ? value.filter((item) => typeof item === "string") : [];
+
+function parseJsonArray(value: string | null): unknown[] {
 	if (!value) return [];
 	try {
 		const parsed: unknown = JSON.parse(value);
-		return Array.isArray(parsed) ? parsed.filter((item) => typeof item === "string") : [];
+		return Array.isArray(parsed) ? parsed : [];
 	} catch {
 		return [];
 	}
 }
+
+const parseCapabilities = (value: string | null): string[] => strings(parseJsonArray(value));
+
+const parseRoutes = (value: string | null): StoreRoute[] =>
+	parseJsonArray(value).filter(
+		(route): route is StoreRoute =>
+			isRecord(route) && typeof route.name === "string" && typeof route.public === "boolean",
+	);
+
+const parseBlocks = (value: string | null): StoreBlock[] =>
+	parseJsonArray(value).filter(
+		(block): block is StoreBlock =>
+			isRecord(block) && typeof block.type === "string" && typeof block.label === "string",
+	);
 
 function toListing(row: PluginStoreListingTable): StoreListing {
 	return {
@@ -83,6 +114,8 @@ function toListing(row: PluginStoreListingTable): StoreListing {
 		releaseNotes: row.release_notes,
 		publishedAt: row.published_at,
 		capabilities: parseCapabilities(row.capabilities),
+		routes: parseRoutes(row.routes),
+		blocks: parseBlocks(row.blocks),
 		error: row.error,
 		approved: row.approved === 1,
 		approvedAt: row.approved_at,
@@ -271,6 +304,54 @@ export async function setApproval(
 	return Number(result.numUpdatedRows) > 0;
 }
 
+// ── Installing a release on a site ──────────────────────────────
+
+export class StoreBundleError extends Error {
+	constructor(
+		readonly code: "NO_RELEASE" | "BUNDLE_MISSING" | "BUNDLE_CHANGED",
+		message: string,
+	) {
+		super(message);
+		this.name = "StoreBundleError";
+	}
+}
+
+/**
+ * Downloads the bundle of the release a listing was last read from, and checks
+ * it is byte for byte the bundle the store read when the listing was approved.
+ */
+export async function downloadListedBundle(
+	db: Kysely<ControlPlaneDatabase>,
+	client: GitHubReleasesClient,
+	slug: string,
+): Promise<{ bytes: Uint8Array; version: string }> {
+	const row = await db
+		.selectFrom("_emdash_plugin_store_listings")
+		.select(["repo", "tag", "latest_version", "bundle_sha256"])
+		.where("slug", "=", slug)
+		.executeTakeFirst();
+	if (!row?.tag || !row.latest_version || !row.bundle_sha256) {
+		throw new StoreBundleError("NO_RELEASE", "The store has no readable release of this plugin.");
+	}
+	const release = (await client.listReleases(row.repo)).find(
+		(candidate) => candidate.tagName === row.tag,
+	);
+	const asset = release?.assets.find(
+		(candidate) => candidate.name === `${slug}-${row.latest_version}.tar.gz`,
+	);
+	if (!asset) {
+		throw new StoreBundleError("BUNDLE_MISSING", "The release no longer has its plugin bundle.");
+	}
+	const bytes = await client.downloadAsset(row.repo, asset.id);
+	if ((await sha256Hex(bytes)) !== row.bundle_sha256) {
+		throw new StoreBundleError(
+			"BUNDLE_CHANGED",
+			"The plugin bundle changed since the store read it. Check for releases and try again.",
+		);
+	}
+	return { bytes, version: row.latest_version };
+}
+
 // ── Checking GitHub ─────────────────────────────────────────────
 
 interface LatestRelease {
@@ -344,6 +425,8 @@ async function readRelease(
 		release_notes: release.body ? release.body.slice(0, MAX_RELEASE_NOTES) : null,
 		published_at: release.publishedAt,
 		capabilities: null,
+		routes: null,
+		blocks: null,
 		bundle_sha256: null,
 		error: null,
 	};
@@ -373,6 +456,19 @@ async function readRelease(
 		...base,
 		...config,
 		capabilities: JSON.stringify(manifest.data.capabilities ?? []),
+		routes: JSON.stringify(
+			manifest.data.routes.map((route) =>
+				typeof route === "string"
+					? { name: route, public: false }
+					: { name: route.name, public: route.public === true },
+			),
+		),
+		blocks: JSON.stringify(
+			(manifest.data.admin.portableTextBlocks ?? []).map((block) => ({
+				type: block.type,
+				label: block.label,
+			})),
+		),
 		bundle_sha256: sha256,
 	};
 }
@@ -381,12 +477,21 @@ async function readRelease(
  * Reads every allowed repository's releases and records the newest release of
  * each plugin. A release already read is not downloaded again. A plugin ID
  * already listed from another repository is skipped, so one repository can't
- * replace another's plugin.
+ * replace another's plugin. A new release of a plugin that isn't built in
+ * needs approving again; sites that installed it keep the bundle they have.
  */
 export async function checkCatalog(
 	db: Kysely<ControlPlaneDatabase>,
 	client: GitHubReleasesClient,
 	now: Date,
+	options: {
+		/**
+		 * Plugins whose approval carries over to a new release. Sites run a
+		 * built-in plugin's build version, so only its listing is approved;
+		 * any other plugin's new release needs approving again.
+		 */
+		keepsApproval?: (slug: string) => boolean;
+	} = {},
 ): Promise<CatalogCheck> {
 	const checkedAt = now.toISOString();
 	const errors: CatalogCheck["errors"] = [];
@@ -430,7 +535,17 @@ export async function checkCatalog(
 			await db
 				.insertInto("_emdash_plugin_store_listings")
 				.values({ slug: latest.slug, repo, ...fields, approved: 0, checked_at: checkedAt })
-				.onConflict((oc) => oc.column("slug").doUpdateSet({ ...fields, checked_at: checkedAt }))
+				.onConflict((oc) =>
+					oc.column("slug").doUpdateSet({
+						...fields,
+						checked_at: checkedAt,
+						...(existing &&
+						existing.tag !== latest.release.tagName &&
+						!options.keepsApproval?.(latest.slug)
+							? { approved: 0, approved_by: null, approved_at: null }
+							: {}),
+					}),
+				)
 				.execute();
 		}
 	}

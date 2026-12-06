@@ -2206,6 +2206,8 @@ export interface PluginAdminConfig {
 	editorActions?: PluginEditorAction[];
 	/** Portable Text block types this plugin provides */
 	portableTextBlocks?: PortableTextBlockConfig[];
+	/** The company slug that owns the plugin's blocks. Every block type starts with `<company>.`. */
+	company?: string;
 	/** Field widget types this plugin provides */
 	fieldWidgets?: FieldWidgetConfig[];
 }

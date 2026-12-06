@@ -34,6 +34,7 @@ import type { GitHubRelease, GitHubReleasesClient } from "../../../src/plugin-st
 import type { PluginLifecycleRuntime } from "../../../src/plugins/lifecycle.js";
 import { PluginStateRepository } from "../../../src/plugins/state.js";
 import type { ResolvedPlugin } from "../../../src/plugins/types.js";
+import type { Storage } from "../../../src/storage/types.js";
 import {
 	type DialectTestContext,
 	describeEachDialect,
@@ -62,7 +63,13 @@ function tarFile(name: string, body: string): TarEntry {
 	return { header: { name, size: bytes.byteLength, type: "file" }, body: bytes };
 }
 
-async function bundle(slug: string, version: string, capabilities: string[]): Promise<Uint8Array> {
+async function bundle(
+	slug: string,
+	version: string,
+	capabilities: string[],
+	admin: Record<string, unknown> = {},
+	adminCode?: string,
+): Promise<Uint8Array> {
 	const manifest = {
 		id: slug,
 		version,
@@ -71,16 +78,37 @@ async function bundle(slug: string, version: string, capabilities: string[]): Pr
 		storage: {},
 		hooks: [],
 		routes: [],
-		admin: {},
+		admin,
 	};
 	return new Uint8Array(
 		gzipSync(
 			await packTar([
 				tarFile("manifest.json", JSON.stringify(manifest)),
 				tarFile("backend.js", "export default {};"),
+				...(adminCode ? [tarFile("admin.js", adminCode)] : []),
 			]),
 		),
 	);
+}
+
+/** A site's storage, kept in memory. */
+class MemoryStorage {
+	files = new Map<string, Uint8Array>();
+	async upload(options: { key: string; body: Uint8Array }) {
+		this.files.set(options.key, options.body);
+		return { key: options.key, url: `memory://${options.key}`, size: options.body.byteLength };
+	}
+	async download(key: string) {
+		const bytes = this.files.get(key);
+		if (!bytes) throw new Error(`Missing ${key}`);
+		return { body: new Blob([bytes]).stream(), contentType: "application/octet-stream" };
+	}
+	async delete(key: string) {
+		this.files.delete(key);
+	}
+	keys() {
+		return [...this.files.keys()].toSorted();
+	}
 }
 
 async function sha256(bytes: Uint8Array): Promise<string> {
@@ -105,9 +133,17 @@ class FakeGitHub {
 			notes?: string;
 			prerelease?: boolean;
 			digest?: string;
+			admin?: Record<string, unknown>;
+			adminCode?: string;
 		} = {},
 	) {
-		const bytes = await bundle(slug, version, options.capabilities ?? ["content:read"]);
+		const bytes = await bundle(
+			slug,
+			version,
+			options.capabilities ?? ["content:read"],
+			options.admin,
+			options.adminCode,
+		);
 		const id = this.#nextAsset++;
 		this.assets.set(id, bytes);
 		const tag = `${slug}@${version}`;
@@ -170,6 +206,8 @@ describeEachDialect("plugin store", (dialect) => {
 	let keys: ParsedEncryptionKey[];
 	let clock: Date;
 	let deps: PluginStoreDeps;
+	let siteStorage: Map<string, MemoryStorage>;
+	let storeSyncs: string[];
 	const builtIn = [
 		{ id: "audit-log", version: "0.3.0" },
 		{ id: "webhook-notifier", version: "0.3.0" },
@@ -238,6 +276,11 @@ describeEachDialect("plugin store", (dialect) => {
 		await setOrgMember(controlPlane, machaniOrg, companyEditor.id, Role.EDITOR);
 
 		github = new FakeGitHub();
+		siteStorage = new Map([
+			[machaniSite, new MemoryStorage()],
+			[svasaSite, new MemoryStorage()],
+		]);
+		storeSyncs = [];
 		keys = await parseEncryptionKeys(generateEncryptionKey());
 		clock = NOW;
 		deps = {
@@ -256,6 +299,10 @@ describeEachDialect("plugin store", (dialect) => {
 					setPluginStatus: async () => {},
 					syncMarketplacePlugins: async () => {},
 					syncRegistryPlugins: async () => {},
+					syncStorePlugins: async () => {
+						storeSyncs.push(siteId);
+					},
+					storage: siteStorage.get(siteId) as unknown as Storage,
 				};
 				return fn(runtime);
 			},
@@ -445,7 +492,7 @@ describeEachDialect("plugin store", (dialect) => {
 			});
 		});
 
-		it("won't install a plugin that isn't approved or isn't in the CMS build", async () => {
+		it("won't install a plugin that isn't approved", async () => {
 			await setUpStore();
 			expect(
 				await handleStoreInstall(deps, deploymentAdmin, machaniSite, "audit-log"),
@@ -453,19 +500,216 @@ describeEachDialect("plugin store", (dialect) => {
 				success: false,
 				error: { code: "NOT_FOUND" },
 			});
+		});
+	});
 
-			await github.publish(REPO, "forms", "1.0.0");
-			ok(await handleStoreCheck(deps, deploymentAdmin, null));
-			ok(await handleStoreSetApproval(deps, deploymentAdmin, "forms", true));
-			const forms = ok(await handleSiteStore(deps, companyAdmin, machaniSite)).items.find(
-				(item) => item.slug === "forms",
-			);
-			expect(forms).toMatchObject({ availability: "not-in-build", installed: false });
-			expect(await handleStoreInstall(deps, companyAdmin, machaniSite, "forms")).toMatchObject({
-				success: false,
-				error: { code: "NEEDS_CMS_RELEASE" },
+	describe("plugins that aren't in the CMS build", () => {
+		const vehicleSpec = {
+			type: "tresa.vehicle_spec",
+			label: "Vehicle spec",
+			category: "Tresa",
+			fields: [{ type: "text_input", action_id: "model", label: "Model" }],
+		};
+
+		async function publishBlocks(options: { adminCode?: string; entry?: string } = {}) {
+			await setUpStore();
+			await github.publish(REPO, "tresa-blocks", "1.0.0", {
+				capabilities: [],
+				admin: {
+					company: "tresa",
+					portableTextBlocks: [vehicleSpec],
+					...(options.entry ? { entry: options.entry } : {}),
+				},
+				adminCode: options.adminCode,
 			});
-			expect(await siteState(machaniSite, "forms")).toBeNull();
+			ok(await handleStoreCheck(deps, deploymentAdmin, null));
+			ok(await handleStoreSetApproval(deps, deploymentAdmin, "tresa-blocks", true));
+		}
+
+		it("installs the release bundle, with its blocks, on the one site that asked", async () => {
+			await publishBlocks();
+			const listed = ok(await handleSiteStore(deps, companyAdmin, machaniSite)).items.find(
+				(item) => item.slug === "tresa-blocks",
+			);
+			expect(listed).toMatchObject({ availability: "not-in-build", installed: false });
+
+			expect(ok(await handleStoreInstall(deps, companyAdmin, machaniSite, "tresa-blocks"))).toEqual(
+				{ installed: true, installedVersion: "1.0.0" },
+			);
+
+			expect(await siteState(machaniSite, "tresa-blocks")).toMatchObject({
+				source: "store",
+				status: "active",
+				version: "1.0.0",
+				displayName: "tresa-blocks name",
+			});
+			const storage = siteStorage.get(machaniSite)!;
+			expect(storage.keys()).toEqual([
+				"store/tresa-blocks/1.0.0/backend.js",
+				"store/tresa-blocks/1.0.0/manifest.json",
+			]);
+			const manifest = JSON.parse(
+				new TextDecoder().decode(storage.files.get("store/tresa-blocks/1.0.0/manifest.json")),
+			);
+			expect(manifest.admin.portableTextBlocks).toEqual([vehicleSpec]);
+			expect(storeSyncs).toEqual([machaniSite]);
+
+			expect(await siteState(svasaSite, "tresa-blocks")).toBeNull();
+			expect(siteStorage.get(svasaSite)!.keys()).toEqual([]);
+			const overview = ok(await handleStoreOverview(deps, deploymentAdmin));
+			expect(
+				Object.fromEntries(
+					overview.sites.map((site) => [site.id, site.plugins["tresa-blocks"]?.installed]),
+				),
+			).toEqual({ [machaniSite]: true, [svasaSite]: false });
+		});
+
+		it("removes it from the site and keeps its bundle and data for a later install", async () => {
+			await publishBlocks();
+			ok(await handleStoreInstall(deps, companyAdmin, machaniSite, "tresa-blocks"));
+
+			expect(ok(await handleStoreRemove(deps, companyAdmin, machaniSite, "tresa-blocks"))).toEqual({
+				installed: false,
+				installedVersion: null,
+			});
+			expect(await siteState(machaniSite, "tresa-blocks")).toMatchObject({
+				source: "store",
+				status: "inactive",
+			});
+			expect(siteStorage.get(machaniSite)!.keys()).toHaveLength(2);
+
+			ok(await handleStoreInstall(deps, companyAdmin, machaniSite, "tresa-blocks"));
+			expect((await siteState(machaniSite, "tresa-blocks"))?.status).toBe("active");
+		});
+
+		it("refuses a plugin with its own admin code, which only a CMS release can bring", async () => {
+			await publishBlocks({ adminCode: "export default {};" });
+			expect(
+				await handleStoreInstall(deps, companyAdmin, machaniSite, "tresa-blocks"),
+			).toMatchObject({ success: false, error: { code: "NEEDS_CMS_RELEASE" } });
+			expect(await siteState(machaniSite, "tresa-blocks")).toBeNull();
+			expect(siteStorage.get(machaniSite)!.keys()).toEqual([]);
+		});
+
+		it("refuses a bundle that changed since the store read it", async () => {
+			await publishBlocks();
+			const [assetId] = github.assets.keys().toArray().slice(-1);
+			github.assets.set(assetId!, await bundle("tresa-blocks", "1.0.0", ["content:write"]));
+			expect(
+				await handleStoreInstall(deps, companyAdmin, machaniSite, "tresa-blocks"),
+			).toMatchObject({ success: false, error: { code: "BUNDLE_CHANGED" } });
+			expect(await siteState(machaniSite, "tresa-blocks")).toBeNull();
+		});
+
+		it("lists a release whose blocks aren't valid as unreadable, so it can't be installed", async () => {
+			await setUpStore();
+			await github.publish(REPO, "tresa-blocks", "1.0.0", {
+				capabilities: [],
+				admin: { company: "tresa", portableTextBlocks: [{ ...vehicleSpec, type: "vehicle_spec" }] },
+			});
+			ok(await handleStoreCheck(deps, deploymentAdmin, null));
+			const item = ok(await handleStoreOverview(deps, deploymentAdmin)).items.find(
+				(candidate) => candidate.slug === "tresa-blocks",
+			);
+			expect(item?.error).toBeTruthy();
+			expect(
+				await handleStoreSetApproval(deps, deploymentAdmin, "tresa-blocks", true),
+			).toMatchObject({ success: false });
+		});
+
+		it("shows the release's permissions, routes and blocks for approval", async () => {
+			await setUpStore();
+			await github.publish(REPO, "tresa-blocks", "1.0.0", {
+				capabilities: [],
+				admin: { company: "tresa", portableTextBlocks: [vehicleSpec] },
+			});
+			ok(await handleStoreCheck(deps, deploymentAdmin, null));
+			const item = ok(await handleStoreOverview(deps, deploymentAdmin)).items.find(
+				(candidate) => candidate.slug === "tresa-blocks",
+			);
+			expect(item).toMatchObject({
+				approved: false,
+				capabilities: [],
+				routes: [],
+				blocks: [{ type: "tresa.vehicle_spec", label: "Vehicle spec" }],
+			});
+		});
+
+		it("needs approval again for a new release, and keeps sites on the bundle they installed", async () => {
+			await publishBlocks();
+			ok(await handleStoreInstall(deps, companyAdmin, machaniSite, "tresa-blocks"));
+
+			await github.publish(REPO, "tresa-blocks", "1.1.0", {
+				capabilities: ["content:write"],
+				admin: { company: "tresa", portableTextBlocks: [vehicleSpec] },
+			});
+			ok(await handleStoreCheck(deps, deploymentAdmin, null));
+
+			const overview = ok(await handleStoreOverview(deps, deploymentAdmin));
+			expect(overview.items.find((item) => item.slug === "tresa-blocks")).toMatchObject({
+				latestVersion: "1.1.0",
+				approved: false,
+				approvedAt: null,
+				capabilities: ["content:write"],
+			});
+			expect(await siteState(machaniSite, "tresa-blocks")).toMatchObject({
+				status: "active",
+				version: "1.0.0",
+			});
+			expect(siteStorage.get(machaniSite)!.keys()).toEqual([
+				"store/tresa-blocks/1.0.0/backend.js",
+				"store/tresa-blocks/1.0.0/manifest.json",
+			]);
+
+			// The installing site still sees it, so it can be removed; other sites don't.
+			expect(
+				ok(await handleSiteStore(deps, companyAdmin, machaniSite)).items.find(
+					(item) => item.slug === "tresa-blocks",
+				),
+			).toMatchObject({ approved: false, installed: true, installedVersion: "1.0.0" });
+			expect(
+				ok(await handleSiteStore(deps, deploymentAdmin, svasaSite)).items.some(
+					(item) => item.slug === "tresa-blocks",
+				),
+			).toBe(false);
+			expect(
+				await handleStoreInstall(deps, deploymentAdmin, svasaSite, "tresa-blocks"),
+			).toMatchObject({ success: false, error: { code: "NOT_FOUND" } });
+
+			ok(await handleStoreSetApproval(deps, deploymentAdmin, "tresa-blocks", true));
+			ok(await handleStoreRemove(deps, companyAdmin, machaniSite, "tresa-blocks"));
+			expect(ok(await handleStoreInstall(deps, companyAdmin, machaniSite, "tresa-blocks"))).toEqual(
+				{ installed: true, installedVersion: "1.1.0" },
+			);
+			expect(siteStorage.get(machaniSite)!.keys()).toEqual([
+				"store/tresa-blocks/1.1.0/backend.js",
+				"store/tresa-blocks/1.1.0/manifest.json",
+			]);
+		});
+
+		it("keeps a built-in plugin's approval across releases", async () => {
+			await setUpStore();
+			ok(await handleStoreSetApproval(deps, deploymentAdmin, "audit-log", true));
+			await github.publish(REPO, "audit-log", "0.4.0");
+			ok(await handleStoreCheck(deps, deploymentAdmin, null));
+			expect(
+				ok(await handleStoreOverview(deps, deploymentAdmin)).items.find(
+					(item) => item.slug === "audit-log",
+				),
+			).toMatchObject({ latestVersion: "0.4.0", approved: true });
+		});
+
+		it("won't take over a plugin ID the site already has from another source", async () => {
+			await publishBlocks();
+			await new PluginStateRepository(siteDatabases.get(machaniSite)!).upsert(
+				"tresa-blocks",
+				"0.9.0",
+				"active",
+				{ source: "marketplace", marketplaceVersion: "0.9.0" },
+			);
+			expect(
+				await handleStoreInstall(deps, companyAdmin, machaniSite, "tresa-blocks"),
+			).toMatchObject({ success: false, error: { code: "PLUGIN_ID_CONFLICT" } });
 		});
 	});
 

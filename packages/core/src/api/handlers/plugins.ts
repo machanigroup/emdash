@@ -23,7 +23,7 @@ export interface PluginInfo {
 	package?: string;
 	enabled: boolean;
 	status: PluginStatus;
-	source?: "config" | "marketplace" | "registry";
+	source?: "config" | "marketplace" | "registry" | "store";
 	/** True for statically-sandboxed plugins (registered via `sandboxed: []`) */
 	sandboxed?: boolean;
 	marketplaceVersion?: string;
@@ -65,6 +65,11 @@ export interface PluginResponse {
 
 function marketplaceIconUrl(marketplaceUrl: string, pluginId: string): string {
 	return `${marketplaceUrl}/api/v1/plugins/${encodeURIComponent(pluginId)}/icon`;
+}
+
+/** Installed at runtime from the marketplace, the registry or the plugin store, not built in. */
+function isRuntimeInstalled(source: PluginState["source"]): boolean {
+	return source === "marketplace" || source === "registry" || source === "store";
 }
 
 /**
@@ -191,7 +196,7 @@ export async function handlePluginList(
 		// Include runtime-installed plugins (marketplace or registry) that
 		// aren't in the configured plugins list.
 		for (const state of allStates) {
-			if (state.source !== "marketplace" && state.source !== "registry") continue;
+			if (!isRuntimeInstalled(state.source)) continue;
 			if (configuredIds.has(state.pluginId)) continue;
 
 			items.push(buildStateOnlyPluginInfo(state, marketplaceUrl, runtimeSettingsSchemaLookup));
@@ -245,7 +250,7 @@ export async function handlePluginGet(
 		}
 
 		const state = await stateRepo.get(pluginId);
-		if (state && (state.source === "marketplace" || state.source === "registry")) {
+		if (state && isRuntimeInstalled(state.source)) {
 			return {
 				success: true,
 				data: {
@@ -343,7 +348,7 @@ export async function handlePluginEnable(
 		// addressable through the state row. Fall back to the existing
 		// version recorded there.
 		const existing = await stateRepo.get(pluginId);
-		if (!existing || (existing.source !== "marketplace" && existing.source !== "registry")) {
+		if (!existing || !isRuntimeInstalled(existing.source)) {
 			return {
 				success: false,
 				error: { code: "NOT_FOUND", message: `Plugin not found: ${pluginId}` },
@@ -387,7 +392,7 @@ export async function handlePluginDisable(
 		}
 
 		const existing = await stateRepo.get(pluginId);
-		if (!existing || (existing.source !== "marketplace" && existing.source !== "registry")) {
+		if (!existing || !isRuntimeInstalled(existing.source)) {
 			return {
 				success: false,
 				error: { code: "NOT_FOUND", message: `Plugin not found: ${pluginId}` },

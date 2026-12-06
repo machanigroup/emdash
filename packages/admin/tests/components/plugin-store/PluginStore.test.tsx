@@ -67,6 +67,8 @@ const auditLog: StoreItem = {
 		"media:read",
 		"users:read",
 	],
+	routes: [{ name: "admin", public: false }],
+	blocks: [],
 	error: null,
 	approved: true,
 	approvedAt: new Date().toISOString(),
@@ -90,6 +92,11 @@ const forms: StoreItem = {
 	slug: "forms",
 	name: "Forms",
 	latestVersion: "1.0.0",
+	routes: [
+		{ name: "admin", public: false },
+		{ name: "submit", public: true },
+	],
+	blocks: [{ type: "tresa.vehicle_spec", label: "Vehicle spec" }],
 	availability: "not-in-build",
 	builtInVersion: null,
 	updateNeedsCmsRelease: false,
@@ -117,7 +124,7 @@ const overview: StoreOverview = {
 		updatedByName: "Asha Admin",
 	},
 	repos: [{ repo: "machanigroup/emdash-plugins", addedAt: new Date().toISOString() }],
-	items: [auditLog, { ...webhooks, approved: false }],
+	items: [auditLog, { ...webhooks, approved: false }, { ...forms, approved: false }],
 	sites: [
 		{
 			id: "site-1",
@@ -175,7 +182,9 @@ describe("SitePluginStorePage", () => {
 		await expect.element(screen.getByText("Running v0.3.0")).toBeVisible();
 		await expect.element(screen.getByText("Update available")).toBeVisible();
 		await expect.element(screen.getByText("content:revisions:read").first()).toBeVisible();
-		await expect.element(screen.getByText("Needs a CMS release")).toBeVisible();
+		await expect
+			.element(screen.getByText(/Installs from its release without a CMS release/))
+			.toBeVisible();
 		expect(api.fetchSiteStore).toHaveBeenCalledWith("site-1");
 		await expect
 			.element(
@@ -184,7 +193,17 @@ describe("SitePluginStorePage", () => {
 					.filter({ hasText: "Forms" })
 					.getByRole("button", { name: "Install" }),
 			)
-			.toBeDisabled();
+			.toBeEnabled();
+	});
+
+	it("keeps an installed plugin listed while its new release awaits approval", async () => {
+		api.fetchSiteStore.mockResolvedValue({
+			...siteStore,
+			items: [{ ...forms, approved: false, installed: true, installedVersion: "1.0.0" }],
+		});
+		const screen = await render(<SitePluginStorePage />);
+		await expect.element(screen.getByText("New release awaiting approval")).toBeVisible();
+		await expect.element(screen.getByRole("button", { name: "Remove" })).toBeVisible();
 	});
 
 	it("installs on this site, and asks before removing", async () => {
@@ -241,6 +260,17 @@ describe("DeploymentPluginStorePage", () => {
 			.toBeDisabled();
 		await screen.getByRole("switch").nth(1).click();
 		expect(api.setStoreApproval).toHaveBeenCalledWith("webhook-notifier", true);
+	});
+
+	it("shows what a release declares before it is approved: permissions, routes and blocks", async () => {
+		const screen = await render(<DeploymentPluginStorePage />);
+		await expect.element(screen.getByRole("heading", { name: "Forms" })).toBeVisible();
+		await expect.element(screen.getByText("Routes").first()).toBeVisible();
+		await expect.element(screen.getByText("submit", { exact: true })).toBeVisible();
+		await expect.element(screen.getByText("Public", { exact: true })).toBeVisible();
+		await expect.element(screen.getByText("Editor blocks")).toBeVisible();
+		await expect.element(screen.getByText("Vehicle spec")).toBeVisible();
+		await expect.element(screen.getByText("tresa.vehicle_spec")).toBeVisible();
 	});
 
 	for (const [width, dir] of [

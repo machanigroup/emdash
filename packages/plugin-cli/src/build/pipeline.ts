@@ -276,6 +276,8 @@ export async function probeAndAssemble(ctx: ProbeAndAssembleContext): Promise<Re
 			widgets: entries.manifest.admin.widgets,
 			settingsSchema: entries.manifest.admin.settingsSchema,
 			fieldWidgets: entries.manifest.admin.fieldWidgets,
+			portableTextBlocks: entries.manifest.admin.portableTextBlocks,
+			company: entries.manifest.admin.company,
 			editorPanels: entries.manifest.admin.editorPanels,
 			editorActions: entries.manifest.admin.editorActions,
 		},
