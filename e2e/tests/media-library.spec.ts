@@ -1111,6 +1111,8 @@ test.describe("Media Library", () => {
 		).toBe(true);
 		await page.reload();
 		await expect(mediaGrid.locator("img").first()).toHaveAttribute("src", originalSrc!);
+		// Phones show only the current page in the breadcrumb, so the Media crumb needs the default width.
+		await page.setViewportSize({ width: 1280, height: 720 });
 		await page.route("**/_emdash/api/media/folders?**", async (route) => {
 			await new Promise((resolve) => setTimeout(resolve, 1200));
 			await route.continue();
