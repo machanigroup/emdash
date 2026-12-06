@@ -125,14 +125,14 @@ Access is inherited downwards: from the organization to its sites, from a site t
 > [!IMPORTANT]
 > Grants only add access, and only for members of the site's organization. A grant never lowers a role, and with no grants nothing changes. Taking a grant back, or the person leaving the organization, applies on their next request.
 
-The server applies grants to REST content routes, MCP content tools and co-editing saves: when the person's role or custom role doesn't allow a request, it runs at the level the request needs (Contributor to view, Editor otherwise) if a grant allows it on that entry or collection. Plugin editor extension routes, and any other route below an entry that isn't one of the CMS's own, are never opened by a grant; they keep the role check. Content lists aren't filtered by grants yet, so give **Can view** on the collection to someone who needs to browse it.
+The server applies grants to REST content routes, MCP content tools and co-editing saves: when the person's role or custom role doesn't allow a request, it runs at the level the request needs (Contributor to view, Editor otherwise) if a grant allows it on that entry or collection. Plugin editor extension routes, and any other route below an entry that isn't one of the CMS's own, are never opened by a grant; they keep the role check. So does the route that sets an entry's terms, since it changes every translation of the entry. A grant on an entry applies only when the request names the entry by its exact ID: an identifier that is also another entry's slug opens that entry, so it gets no grant-based access. Content lists aren't filtered by grants yet, so give **Can view** on the collection to someone who needs to browse it.
 
 > [!NOTE]
 > **Can view** also lets the person start comment threads on what they can see, as custom roles do.
 
-Granting and revoking need a sign-in from the last 5 minutes, with a passkey or the sign-in provider, or an IT dashboard token with the `multisite:access` scope. While `resourceAccess` is off, granting and revoking answer `409 RESOURCE_ACCESS_OFF`, so no grant waits unreviewed for the switch. An entry is named by its ID, not its slug.
+Granting and revoking need a sign-in from the last 5 minutes, with a passkey or the sign-in provider, or an IT dashboard token that holds the `multisite:access` scope itself. An `admin` token doesn't stand in for it. While `resourceAccess` is off, granting answers `409 RESOURCE_ACCESS_OFF`, so no grant waits unreviewed for the switch; revoking still works, so a bad grant can be removed before access is turned back on. An entry is named by its ID, not its slug.
 
-Every grant and revoke is written to the audit log (`fga_tuple_write`, `fga_tuple_delete`) with who did it and their IP address, in the same transaction as the change. Refused attempts are recorded as failures, and the grants removed when a member leaves or a team is deleted are recorded one by one.
+Every grant and revoke is written to the audit log (`fga_tuple_write`, `fga_tuple_delete`) with who did it and their IP address, in the same transaction as the change. Refused attempts are recorded as failures, including permission refusals, stale sign-ins and tokens without the scope. The grants removed when a member leaves or a team is deleted are recorded one by one in the same transaction, so a removal that can't be recorded doesn't happen.
 
 ### How custom roles would map to grants
 
