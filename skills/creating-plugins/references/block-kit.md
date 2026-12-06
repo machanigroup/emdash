@@ -94,6 +94,7 @@ routes: {
 | `checkbox`     | Multi-select checkboxes                                                                  |
 | `radio`        | Single-select radio buttons                                                              |
 | `date_input`   | Date picker                                                                              |
+| `date_range`   | Range of days in one control (`{ from, to }`), a calendar in a popover                   |
 | `combobox`     | Searchable dropdown select                                                               |
 | `repeater`     | Array of records with scalar sub-fields                                                  |
 | `media_picker` | Media-library picker that stores the asset URL                                           |
@@ -662,7 +663,7 @@ Return `download: { route, query }` to save a file: the admin requests that rout
 
 ## Paged tables and panels
 
-Add `pagination: { page_size, first?, previous?, next?, last?, summary? }` to a table for server-side pages (each cursor turns on its control, `""` is the first page; controls send `page_action_id` with `{ cursor, page_size }`). Put filters in `filters` (a `form`, drawn inline in the toolbar) and toolbar buttons in `actions`. Add `row_action_id` to open rows (`{ id }` from the `row_key` cell) and answer with `panel: { title, blocks, close_action_id }` for a side panel.
+Add `pagination: { page_size, first?, previous?, next?, last?, summary? }` to a table for server-side pages (each cursor turns on its control, `""` is the first page; controls send `page_action_id` with `{ cursor, page_size }`). Put filters in `filters` (a `form`, drawn inline in the toolbar: one row on wide tables, the first field widest, so put search first) and toolbar buttons in `actions` (they end the filters' row). Give filter forms `auto_submit: true` to apply each change as it's made (text after a short pause, no submit button) and `clearable: true` for a Clear filters button while any filter is set. Use one `date_range` for a period, not two `date_input`s. A `header` can take an `accessory` element beside the title, such as a link to a wider scope. Add `row_action_id` to open rows (`{ id }` from the `row_key` cell) and answer with `panel: { title, blocks, close_action_id }` for a side panel.
 
 ## Toast Responses
 

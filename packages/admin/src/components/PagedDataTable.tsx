@@ -5,8 +5,7 @@ import {
 	CaretDoubleRight,
 	CaretLeft,
 	CaretRight,
-	Columns,
-	Rows,
+	SlidersHorizontal,
 } from "@phosphor-icons/react";
 import * as React from "react";
 
@@ -216,6 +215,16 @@ export function PagedDataTable<Row>({
 		setPreferences({ ...preferences, hidden: [...next] });
 	};
 
+	const view = (
+		<ViewMenu
+			density={preferences.density}
+			onDensityChange={(density) => setPreferences({ ...preferences, density })}
+			columns={hideable}
+			hidden={hidden}
+			onToggleColumn={toggleColumn}
+		/>
+	);
+
 	const state =
 		loading && rows.length === 0 ? (
 			<div className="flex h-full items-center justify-center">
@@ -236,46 +245,13 @@ export function PagedDataTable<Row>({
 				className,
 			)}
 		>
-			<div className="flex flex-wrap items-center gap-2 border-b border-kumo-line px-3 py-2">
-				<div className="flex min-w-0 flex-1 flex-wrap items-center gap-2">{toolbar}</div>
-				<div className="flex shrink-0 items-center gap-1">
-					<Button
-						variant="ghost"
-						size="sm"
-						shape="square"
-						aria-label={compact ? t`Show roomier rows` : t`Show compact rows`}
-						aria-pressed={!compact}
-						onClick={() =>
-							setPreferences({ ...preferences, density: compact ? "comfortable" : "compact" })
-						}
-					>
-						<Rows aria-hidden="true" size={16} />
-					</Button>
-					{hideable.length > 0 && (
-						<DropdownMenu>
-							<DropdownMenu.Trigger
-								render={
-									<Button variant="ghost" size="sm" shape="square" aria-label={t`Columns`}>
-										<Columns aria-hidden="true" size={16} />
-									</Button>
-								}
-							/>
-							<DropdownMenu.Content align="end">
-								{hideable.map((column) => (
-									<DropdownMenu.CheckboxItem
-										key={column.key}
-										checked={!hidden.has(column.key)}
-										closeOnClick={false}
-										onCheckedChange={(checked) => toggleColumn(column.key, checked)}
-									>
-										{column.label}
-									</DropdownMenu.CheckboxItem>
-								))}
-							</DropdownMenu.Content>
-						</DropdownMenu>
-					)}
+			{(toolbar || !pagination) && (
+				<div className="flex flex-wrap items-end gap-2 border-b border-kumo-line px-3 py-2">
+					<div className="flex min-w-0 flex-1 flex-wrap items-end gap-2">{toolbar}</div>
+					{/* Without a page bar, the View menu sits at the end of the toolbar. */}
+					{!pagination && <div className="flex shrink-0 items-center">{view}</div>}
 				</div>
-			</div>
+			)}
 
 			<div
 				ref={fillRef}
@@ -428,17 +404,92 @@ export function PagedDataTable<Row>({
 				)}
 			</div>
 
-			{pagination && <PaginationBar pagination={pagination} disabled={loading} />}
+			{pagination && <PaginationBar pagination={pagination} disabled={loading} view={view} />}
 		</section>
+	);
+}
+
+/**
+ * One labelled menu for how the table looks: row density and which columns show. It replaces
+ * two unlabelled icon buttons, so the toolbar keeps its width for filters.
+ */
+function ViewMenu<Row>({
+	density,
+	onDensityChange,
+	columns,
+	hidden,
+	onToggleColumn,
+}: {
+	density: TableDensity;
+	onDensityChange: (density: TableDensity) => void;
+	columns: PagedColumn<Row>[];
+	hidden: Set<string>;
+	onToggleColumn: (key: string, visible: boolean) => void;
+}) {
+	const { t } = useLingui();
+	return (
+		<DropdownMenu>
+			<DropdownMenu.Trigger
+				render={
+					<Button
+						variant="ghost"
+						size="sm"
+						icon={<SlidersHorizontal aria-hidden="true" />}
+						aria-label={t`Table view`}
+					/>
+				}
+			>
+				{t`View`}
+			</DropdownMenu.Trigger>
+			<DropdownMenu.Content align="end">
+				<DropdownMenu.Group>
+					<DropdownMenu.Label>{t`Rows`}</DropdownMenu.Label>
+					<DropdownMenu.RadioGroup
+						value={density}
+						onValueChange={(value) =>
+							onDensityChange(value === "comfortable" ? "comfortable" : "compact")
+						}
+					>
+						<DropdownMenu.RadioItem value="compact" closeOnClick={false}>
+							{t`Compact`}
+						</DropdownMenu.RadioItem>
+						<DropdownMenu.RadioItem value="comfortable" closeOnClick={false}>
+							{t`Roomy`}
+						</DropdownMenu.RadioItem>
+					</DropdownMenu.RadioGroup>
+				</DropdownMenu.Group>
+				{columns.length > 0 && (
+					<>
+						<DropdownMenu.Separator />
+						<DropdownMenu.Group>
+							<DropdownMenu.Label>{t`Columns`}</DropdownMenu.Label>
+							{columns.map((column) => (
+								<DropdownMenu.CheckboxItem
+									key={column.key}
+									checked={!hidden.has(column.key)}
+									closeOnClick={false}
+									onCheckedChange={(checked) => onToggleColumn(column.key, checked)}
+								>
+									{column.label}
+								</DropdownMenu.CheckboxItem>
+							))}
+						</DropdownMenu.Group>
+					</>
+				)}
+			</DropdownMenu.Content>
+		</DropdownMenu>
 	);
 }
 
 function PaginationBar({
 	pagination,
 	disabled,
+	view,
 }: {
 	pagination: CursorPagination;
 	disabled: boolean;
+	/** The View menu, drawn before the page size. */
+	view?: React.ReactNode;
 }) {
 	const { t } = useLingui();
 	const sizes = pagination.pageSizes ?? DEFAULT_PAGE_SIZES;
@@ -469,6 +520,7 @@ function PaginationBar({
 				{pagination.summary ?? ""}
 			</span>
 			<div className="flex items-center gap-1">
+				{view && <div className="@max-md:hidden">{view}</div>}
 				<div className="w-24 @max-md:hidden">
 					<Select
 						size="sm"

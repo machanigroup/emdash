@@ -27,7 +27,13 @@ function renderBlock(
 ): React.ReactNode {
 	switch (block.type) {
 		case "header":
-			return <HeaderBlockComponent block={block} />;
+			return (
+				<HeaderBlockComponent
+					block={block}
+					onAction={onAction}
+					resolveLinkTarget={resolveLinkTarget}
+				/>
+			);
 		case "section":
 			return (
 				<SectionBlockComponent

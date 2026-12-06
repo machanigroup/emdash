@@ -83,23 +83,22 @@ export function TableBlockComponent({
 		});
 	}
 
-	const toolbar =
-		block.filters || block.actions?.length ? (
-			<div className="mb-3 flex flex-wrap items-end justify-between gap-2">
-				{block.filters && (
-					<FormBlockComponent block={{ ...block.filters, layout: "inline" }} onAction={onAction} />
-				)}
-				{block.actions?.length ? (
-					<div className="flex flex-wrap items-center gap-2">
-						{block.actions.map((action, index) => (
-							<span key={index}>
-								{renderElement(action, onAction, undefined, resolveLinkTarget)}
-							</span>
-						))}
-					</div>
-				) : null}
-			</div>
-		) : null;
+	const actions = block.actions?.length
+		? block.actions.map((action, index) => (
+				<span key={index}>{renderElement(action, onAction, undefined, resolveLinkTarget)}</span>
+			))
+		: null;
+	const toolbar = block.filters ? (
+		<div className="mb-3 @container">
+			<FormBlockComponent
+				block={{ ...block.filters, layout: "inline" }}
+				onAction={onAction}
+				trailing={actions}
+			/>
+		</div>
+	) : actions ? (
+		<div className="mb-3 flex flex-wrap items-center justify-end gap-2">{actions}</div>
+	) : null;
 
 	if (block.rows.length === 0 && block.empty_text) {
 		return (

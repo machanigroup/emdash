@@ -128,6 +128,19 @@ export interface DateInputElement {
 	placeholder?: string;
 }
 
+/**
+ * Picks a range of days in one control: a button that opens a calendar. Its value is
+ * `{ from, to }`, each a `YYYY-MM-DD` day or `""` when that end is open.
+ */
+export interface DateRangeElement {
+	type: "date_range";
+	action_id: string;
+	label: string;
+	initial_value?: { from?: string; to?: string };
+	/** Shown while no day is picked, such as "Any date". */
+	placeholder?: string;
+}
+
 export interface ComboboxElement {
 	type: "combobox";
 	action_id: string;
@@ -205,6 +218,7 @@ export type Element =
 	| SecretInputElement
 	| CheckboxElement
 	| DateInputElement
+	| DateRangeElement
 	| ComboboxElement
 	| RadioElement
 	| RepeaterElement
@@ -227,6 +241,7 @@ export type FormField = (
 	| SecretInputElement
 	| CheckboxElement
 	| DateInputElement
+	| DateRangeElement
 	| ComboboxElement
 	| RadioElement
 ) & {
@@ -306,6 +321,8 @@ interface BlockBase {
 export interface HeaderBlock extends BlockBase {
 	type: "header";
 	text: string;
+	/** A link, button or menu beside the title, such as a switch to a wider scope. */
+	accessory?: ActionElement;
 }
 
 export interface SectionBlock extends BlockBase {
@@ -381,6 +398,13 @@ export interface FormBlock extends BlockBase {
 	submit: { label: string; action_id: string };
 	/** `inline` lays the fields out in a wrapping row, as filters above a table. */
 	layout?: "stack" | "inline";
+	/**
+	 * Sends `submit` as soon as a field changes (text after a short pause), with no submit button.
+	 * `submit.label` still names the group for screen readers.
+	 */
+	auto_submit?: boolean;
+	/** Offers a Clear filters button while any field has a value; it empties them and submits. */
+	clearable?: boolean;
 }
 
 export interface ImageBlock extends BlockBase {

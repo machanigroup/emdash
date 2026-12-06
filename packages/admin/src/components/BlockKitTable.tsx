@@ -78,6 +78,13 @@ export function BlockKitTable({ block, onAction, resolveLinkTarget }: TableOverr
 						value: { cursor, page_size: pageSize },
 					});
 	const rowActionId = block.row_action_id;
+	const actions = block.actions?.length
+		? block.actions.map((action, index) => (
+				<span key={index} className="shrink-0">
+					{renderElement(action, onAction, undefined, resolveLinkTarget)}
+				</span>
+			))
+		: null;
 
 	return (
 		<PagedDataTable
@@ -90,22 +97,16 @@ export function BlockKitTable({ block, onAction, resolveLinkTarget }: TableOverr
 			preferencesKey={block.block_id ? `block:${block.block_id}` : undefined}
 			empty={block.empty_text}
 			toolbar={
-				block.filters || block.actions?.length ? (
-					<>
-						{block.filters && (
-							<div className="min-w-0 flex-1">
-								<FormBlockComponent
-									block={{ ...block.filters, layout: "inline" }}
-									onAction={onAction}
-								/>
-							</div>
-						)}
-						{block.actions?.map((action, index) => (
-							<span key={index} className="shrink-0">
-								{renderElement(action, onAction, undefined, resolveLinkTarget)}
-							</span>
-						))}
-					</>
+				block.filters ? (
+					<div className="w-full min-w-0">
+						<FormBlockComponent
+							block={{ ...block.filters, layout: "inline" }}
+							onAction={onAction}
+							trailing={actions}
+						/>
+					</div>
+				) : actions ? (
+					<div className="flex w-full flex-wrap items-center justify-end gap-2">{actions}</div>
 				) : undefined
 			}
 			onRowOpen={

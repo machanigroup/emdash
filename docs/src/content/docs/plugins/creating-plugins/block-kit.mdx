@@ -280,6 +280,28 @@ For a long list, give a `table` server-side pages and open each row's details in
 
 Put the table's filters in `filters`, a `form` block drawn in a row in the table's toolbar, and buttons, links or menus such as **Export CSV** in `actions`, at the toolbar's end. The toolbar stays above the rows while they scroll. A `form` anywhere else can also take `layout: "inline"`.
 
+The filters form a grid: one row on a wide table, with the first field widest (put the search first), an even two-row grid on a tablet and one field per row on a phone. Every control is 36px high (40px on phones) under a label on one line.
+
+- `auto_submit: true` sends the form as soon as a field changes, text after a short pause, and drops the submit button.
+- `clearable: true` shows **Clear filters** while any field has a value; it empties them and sends the form.
+- Use one `date_range` element for a period. Its value is `{ from, to }`, each a `YYYY-MM-DD` day or `""`.
+- A `header` block can take an `accessory` element beside its title, such as a link to a wider scope.
+
+```json
+{
+	"type": "form",
+	"block_id": "filters",
+	"auto_submit": true,
+	"clearable": true,
+	"fields": [
+		{ "type": "text_input", "action_id": "q", "label": "Search", "placeholder": "Entry, person or collection" },
+		{ "type": "select", "action_id": "who", "label": "Person", "options": [{ "label": "Anyone", "value": "" }] },
+		{ "type": "date_range", "action_id": "when", "label": "Date", "placeholder": "Any date" }
+	],
+	"submit": { "label": "Filter changes", "action_id": "filter" }
+}
+```
+
 Each cursor in `pagination` turns on its control; `""` stands for the first page. A control sends `page_action_id` with `{ cursor, page_size }`, and choosing a page size sends `{ cursor: "", page_size }`. Keep the page in the URL with `query` so a reload returns to it.
 
 With `row_action_id`, clicking a row, or pressing Enter on its first cell, sends `{ id }`, the row's `row_key` cell (`id` by default). Answer with `panel` to open the details beside the table; set `selected_row` to highlight the row:
@@ -476,6 +498,7 @@ Two behaviors described above differ for a native plugin's admin pages and dashb
 | `checkbox`      | Select several values from a fixed list      |
 | `combobox`      | Searchable single-value selection            |
 | `date_input`    | Date value                                   |
+| `date_range`    | Range of days, `{ from, to }`, in one control |
 | `radio`         | Single choice from a visible option list     |
 
 The Portable Text field editor also supports `repeater` and `media_picker`. They are not form fields for a sandboxed plugin admin page.
