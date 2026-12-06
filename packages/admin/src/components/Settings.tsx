@@ -28,7 +28,7 @@ import { hasAdminPermission } from "../lib/permissions.js";
 import { SUPPORTED_LOCALES } from "../locales/index.js";
 import { useLocale } from "../locales/useLocale.js";
 import { SiteContext } from "./multisite/SiteContext.js";
-import { SettingsNavRow, SettingsSection } from "./settings/SettingsLayout.js";
+import { SettingsNavRow, SettingsSection, SETTINGS_GRID } from "./settings/SettingsLayout.js";
 
 /**
  * Settings hub page — links to all settings sub-pages.
@@ -50,195 +50,197 @@ export function Settings() {
 	const selectedLocale = SUPPORTED_LOCALES.find((option) => option.code === locale) ?? null;
 
 	return (
-		<div className="max-w-4xl pb-6">
+		<div className="min-w-0 pb-6">
 			<header>
 				<SiteContext className="mb-4" />
 				<h1 className="text-2xl font-semibold leading-tight text-balance">{t`Settings`}</h1>
 			</header>
 
-			<div className="mt-6 grid gap-8">
-				{canManageSettings ? (
-					<SettingsSection title={t`Site`}>
-						<SettingsNavRow
-							to="/settings/general"
-							icon={<Gear className="h-5 w-5" />}
-							title={t`General`}
-							description={t`Site identity, logo, favicon, and reading preferences`}
-						/>
-						<SettingsNavRow
-							to="/settings/social"
-							icon={<ShareNetwork className="h-5 w-5" />}
-							title={t`Social Links`}
-							description={t`Social media profile links`}
-						/>
-						<SettingsNavRow
-							to="/settings/seo"
-							icon={<MagnifyingGlass className="h-5 w-5" />}
-							title={t`SEO`}
-							description={t`Search engine optimization and verification`}
-						/>
-						<SettingsNavRow
-							to="/settings/review"
-							icon={<SealCheck className="h-5 w-5" />}
-							title={t`Reviews`}
-							description={t`Approvals needed before publishing, and who can approve`}
-						/>
-					</SettingsSection>
-				) : null}
+			<div className="mt-6 @container">
+				<div className={SETTINGS_GRID}>
+					{canManageSettings ? (
+						<SettingsSection title={t`Site`}>
+							<SettingsNavRow
+								to="/settings/general"
+								icon={<Gear className="h-5 w-5" />}
+								title={t`General`}
+								description={t`Site identity, logo, favicon, and reading preferences`}
+							/>
+							<SettingsNavRow
+								to="/settings/social"
+								icon={<ShareNetwork className="h-5 w-5" />}
+								title={t`Social Links`}
+								description={t`Social media profile links`}
+							/>
+							<SettingsNavRow
+								to="/settings/seo"
+								icon={<MagnifyingGlass className="h-5 w-5" />}
+								title={t`SEO`}
+								description={t`Search engine optimization and verification`}
+							/>
+							<SettingsNavRow
+								to="/settings/review"
+								icon={<SealCheck className="h-5 w-5" />}
+								title={t`Reviews`}
+								description={t`Approvals needed before publishing, and who can approve`}
+							/>
+						</SettingsSection>
+					) : null}
 
-				{canManageSchema || canManageSettings ? (
-					<SettingsSection title={t`Media`}>
-						{canManageSchema ? (
-							<SettingsNavRow
-								to="/settings/media-usage"
-								icon={<Images className="h-5 w-5" />}
-								title={t`Media usage tracking`}
-								description={t`Track where media is used across your content`}
-							/>
-						) : null}
-						{canManageSettings ? (
-							<SettingsNavRow
-								to="/settings/uploads"
-								icon={<UploadSimple className="h-5 w-5" />}
-								title={t`Upload rules`}
-								description={t`Allowed file types and size limits per type`}
-							/>
-						) : null}
-						{canManageSettings ? (
-							<SettingsNavRow
-								to="/settings/crop-shapes"
-								icon={<Crop className="h-5 w-5" />}
-								title={t`Crop shapes`}
-								description={t`Aspect ratios editors crop images to for each use`}
-							/>
-						) : null}
-					</SettingsSection>
-				) : null}
+					{canManageSchema || canManageSettings ? (
+						<SettingsSection title={t`Media`}>
+							{canManageSchema ? (
+								<SettingsNavRow
+									to="/settings/media-usage"
+									icon={<Images className="h-5 w-5" />}
+									title={t`Media usage tracking`}
+									description={t`Track where media is used across your content`}
+								/>
+							) : null}
+							{canManageSettings ? (
+								<SettingsNavRow
+									to="/settings/uploads"
+									icon={<UploadSimple className="h-5 w-5" />}
+									title={t`Upload rules`}
+									description={t`Allowed file types and size limits per type`}
+								/>
+							) : null}
+							{canManageSettings ? (
+								<SettingsNavRow
+									to="/settings/crop-shapes"
+									icon={<Crop className="h-5 w-5" />}
+									title={t`Crop shapes`}
+									description={t`Aspect ratios editors crop images to for each use`}
+								/>
+							) : null}
+						</SettingsSection>
+					) : null}
 
-				{showSecuritySettings && (
-					<SettingsSection title={t`Security Settings`}>
-						<SettingsNavRow
-							to="/settings/security"
-							icon={<Shield className="h-5 w-5" />}
-							title={t`Security`}
-							description={t`Manage your passkeys and authentication`}
-						/>
-						{canManageSettings ? (
+					{showSecuritySettings && (
+						<SettingsSection title={t`Security Settings`}>
 							<SettingsNavRow
-								to="/settings/allowed-domains"
-								icon={<Globe className="h-5 w-5" />}
-								title={t`Self-Signup Domains`}
-								description={t`Allow users from specific domains to sign up`}
+								to="/settings/security"
+								icon={<Shield className="h-5 w-5" />}
+								title={t`Security`}
+								description={t`Manage your passkeys and authentication`}
 							/>
-						) : null}
-					</SettingsSection>
-				)}
-
-				{manifest?.multiSite ? (
-					<SettingsSection title={t`Connected applications`}>
-						<SettingsNavRow
-							to="/settings/connected-applications"
-							icon={<Plugs className="h-5 w-5" />}
-							title={t`Connected applications`}
-							description={t`AI clients and other applications you connected to your sites`}
-						/>
-					</SettingsSection>
-				) : null}
-
-				{canManageSettings ? (
-					<SettingsSection title={t`API Tokens`}>
-						<SettingsNavRow
-							to="/settings/api-tokens"
-							icon={<Key className="h-5 w-5" />}
-							title={t`API Tokens`}
-							description={t`Create personal access tokens for programmatic API access`}
-						/>
-					</SettingsSection>
-				) : null}
-
-				{canManageSettings || canManageBackups || canTransfer ? (
-					<SettingsSection title={t`Email Settings`}>
-						{canManageSettings ? (
-							<SettingsNavRow
-								to="/settings/email"
-								icon={<Envelope className="h-5 w-5" />}
-								title={t`Email`}
-								description={t`View email provider status and send test emails`}
-							/>
-						) : null}
-						{canManageBackups ? (
-							<SettingsNavRow
-								to="/settings/backups"
-								icon={<DownloadSimple className="h-5 w-5" />}
-								title={t`Backups`}
-								description={t`Download backups and schedule automatic backups to storage`}
-							/>
-						) : null}
-						{canTransfer ? (
-							<SettingsNavRow
-								to="/settings/transfer"
-								icon={<ArrowsLeftRight className="h-5 w-5" />}
-								title={t`Transfer`}
-								description={t`Move this site to another EmDash installation, or import a site package`}
-							/>
-						) : null}
-					</SettingsSection>
-				) : null}
-
-				<SettingsSection title={t`Personal`}>
-					<SettingsNavRow
-						to="/settings/sidebars"
-						icon={<SidebarSimple className="h-5 w-5" />}
-						title={t`Sidebars`}
-						description={t`Choose what the navigation and editor sidebars show, and in what order`}
-					/>
-					{SUPPORTED_LOCALES.length > 1 && (
-						<div className="flex flex-col gap-3 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
-							<div className="flex min-w-0 items-center gap-3">
-								<span
-									className="flex h-5 w-5 shrink-0 items-center justify-center text-kumo-subtle"
-									aria-hidden="true"
-								>
-									<GlobeSimple className="h-5 w-5" />
-								</span>
-								<div className="min-w-0">
-									<p className="text-base font-medium leading-5">{t`Language`}</p>
-									<p className="mt-0.5 text-sm leading-5 text-pretty text-kumo-subtle">
-										{t`Choose your preferred admin language`}
-									</p>
-								</div>
-							</div>
-							<Combobox
-								items={SUPPORTED_LOCALES}
-								value={selectedLocale}
-								isItemEqualToValue={(option, value) => option.code === value.code}
-								itemToStringValue={(option) => option.label}
-								onValueChange={(option) => option && setLocale(option.code)}
-							>
-								<Combobox.Trigger
-									aria-label={t`Language`}
-									className={`${inputVariants()} relative flex w-full items-center pe-8 text-start sm:w-48`}
-								>
-									<Combobox.Value>{(option) => option?.label ?? t`Select`}</Combobox.Value>
-									<Combobox.Icon className="absolute end-2 top-1/2 flex -translate-y-1/2 items-center text-kumo-subtle">
-										<CaretDown className="h-4 w-4" aria-hidden="true" />
-									</Combobox.Icon>
-								</Combobox.Trigger>
-								<Combobox.Content>
-									<Combobox.Input aria-label={t`Search`} placeholder={t`Search`} />
-									<Combobox.Empty>{t`No results found`}</Combobox.Empty>
-									<Combobox.List style={{ maxHeight: "16.5rem" }}>
-										{(option) => (
-											<Combobox.Item key={option.code} value={option}>
-												{option.label}
-											</Combobox.Item>
-										)}
-									</Combobox.List>
-								</Combobox.Content>
-							</Combobox>
-						</div>
+							{canManageSettings ? (
+								<SettingsNavRow
+									to="/settings/allowed-domains"
+									icon={<Globe className="h-5 w-5" />}
+									title={t`Self-Signup Domains`}
+									description={t`Allow users from specific domains to sign up`}
+								/>
+							) : null}
+						</SettingsSection>
 					)}
-				</SettingsSection>
+
+					{manifest?.multiSite ? (
+						<SettingsSection title={t`Connected applications`}>
+							<SettingsNavRow
+								to="/settings/connected-applications"
+								icon={<Plugs className="h-5 w-5" />}
+								title={t`Connected applications`}
+								description={t`AI clients and other applications you connected to your sites`}
+							/>
+						</SettingsSection>
+					) : null}
+
+					{canManageSettings ? (
+						<SettingsSection title={t`API Tokens`}>
+							<SettingsNavRow
+								to="/settings/api-tokens"
+								icon={<Key className="h-5 w-5" />}
+								title={t`API Tokens`}
+								description={t`Create personal access tokens for programmatic API access`}
+							/>
+						</SettingsSection>
+					) : null}
+
+					{canManageSettings || canManageBackups || canTransfer ? (
+						<SettingsSection title={t`Email Settings`}>
+							{canManageSettings ? (
+								<SettingsNavRow
+									to="/settings/email"
+									icon={<Envelope className="h-5 w-5" />}
+									title={t`Email`}
+									description={t`View email provider status and send test emails`}
+								/>
+							) : null}
+							{canManageBackups ? (
+								<SettingsNavRow
+									to="/settings/backups"
+									icon={<DownloadSimple className="h-5 w-5" />}
+									title={t`Backups`}
+									description={t`Download backups and schedule automatic backups to storage`}
+								/>
+							) : null}
+							{canTransfer ? (
+								<SettingsNavRow
+									to="/settings/transfer"
+									icon={<ArrowsLeftRight className="h-5 w-5" />}
+									title={t`Transfer`}
+									description={t`Move this site to another EmDash installation, or import a site package`}
+								/>
+							) : null}
+						</SettingsSection>
+					) : null}
+
+					<SettingsSection title={t`Personal`}>
+						<SettingsNavRow
+							to="/settings/sidebars"
+							icon={<SidebarSimple className="h-5 w-5" />}
+							title={t`Sidebars`}
+							description={t`Choose what the navigation and editor sidebars show, and in what order`}
+						/>
+						{SUPPORTED_LOCALES.length > 1 && (
+							<div className="flex flex-col gap-3 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
+								<div className="flex min-w-0 items-center gap-3">
+									<span
+										className="flex h-5 w-5 shrink-0 items-center justify-center text-kumo-subtle"
+										aria-hidden="true"
+									>
+										<GlobeSimple className="h-5 w-5" />
+									</span>
+									<div className="min-w-0">
+										<p className="text-base font-medium leading-5">{t`Language`}</p>
+										<p className="mt-0.5 text-sm leading-5 text-pretty text-kumo-subtle">
+											{t`Choose your preferred admin language`}
+										</p>
+									</div>
+								</div>
+								<Combobox
+									items={SUPPORTED_LOCALES}
+									value={selectedLocale}
+									isItemEqualToValue={(option, value) => option.code === value.code}
+									itemToStringValue={(option) => option.label}
+									onValueChange={(option) => option && setLocale(option.code)}
+								>
+									<Combobox.Trigger
+										aria-label={t`Language`}
+										className={`${inputVariants()} relative flex w-full items-center pe-8 text-start sm:w-48`}
+									>
+										<Combobox.Value>{(option) => option?.label ?? t`Select`}</Combobox.Value>
+										<Combobox.Icon className="absolute end-2 top-1/2 flex -translate-y-1/2 items-center text-kumo-subtle">
+											<CaretDown className="h-4 w-4" aria-hidden="true" />
+										</Combobox.Icon>
+									</Combobox.Trigger>
+									<Combobox.Content>
+										<Combobox.Input aria-label={t`Search`} placeholder={t`Search`} />
+										<Combobox.Empty>{t`No results found`}</Combobox.Empty>
+										<Combobox.List style={{ maxHeight: "16.5rem" }}>
+											{(option) => (
+												<Combobox.Item key={option.code} value={option}>
+													{option.label}
+												</Combobox.Item>
+											)}
+										</Combobox.List>
+									</Combobox.Content>
+								</Combobox>
+							</div>
+						)}
+					</SettingsSection>
+				</div>
 			</div>
 		</div>
 	);

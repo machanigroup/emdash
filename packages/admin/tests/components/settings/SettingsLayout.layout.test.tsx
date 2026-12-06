@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import "../../../dist/styles.css";
 import {
+	SETTINGS_GRID,
 	SettingRow,
 	SettingsFrame,
 	SettingsSection,
@@ -44,4 +45,34 @@ describe("settings sections in a grid", () => {
 			expect(layoutOverflow(screen.getByTestId("column").element())).toEqual(FITS);
 		},
 	);
+
+	it.each(MAIN_COLUMN_WIDTHS)("stretch to the whole column at %ipx", async (width) => {
+		const screen = await render(
+			<div data-testid="column" style={{ width }}>
+				<SettingsFrame title="SEO" description="Search engines">
+					<form className={SETTINGS_GRID}>
+						<SettingsSection title="Search Engine Optimization">
+							<SettingRow>
+								<p className="text-sm">Title separator</p>
+							</SettingRow>
+						</SettingsSection>
+						<SettingsSection title="Search Engine Verification">
+							<SettingRow>
+								<p className="text-sm">Google verification</p>
+							</SettingRow>
+						</SettingsSection>
+					</form>
+				</SettingsFrame>
+			</div>,
+		);
+		const first = screen.getByText("Title separator").element().closest("section")!;
+		const second = screen.getByText("Google verification").element().closest("section")!;
+		const form = first.parentElement!;
+		expect(form.getBoundingClientRect().width).toBe(width);
+		const sideBySide = width >= 896;
+		expect(first.getBoundingClientRect().top === second.getBoundingClientRect().top).toBe(
+			sideBySide,
+		);
+		expect(layoutOverflow(screen.getByTestId("column").element())).toEqual(FITS);
+	});
 });

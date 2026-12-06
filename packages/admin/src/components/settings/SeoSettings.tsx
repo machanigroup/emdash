@@ -29,7 +29,13 @@ import {
 } from "../../lib/api";
 import { MediaPickerModal } from "../MediaPickerModal";
 import { SaveButton } from "../SaveButton.js";
-import { SettingRow, SettingsFrame, SettingsSection } from "./SettingsLayout.js";
+import {
+	SETTINGS_GRID,
+	SETTINGS_GRID_WIDE,
+	SettingRow,
+	SettingsFrame,
+	SettingsSection,
+} from "./SettingsLayout.js";
 
 function seoSettingsSnapshot(settings: SiteSettingsUpdate) {
 	return JSON.stringify({
@@ -168,7 +174,7 @@ export function SeoSettings() {
 				/>
 			}
 		>
-			<form id="seo-settings-form" onSubmit={handleSubmit} className="grid gap-8">
+			<form id="seo-settings-form" onSubmit={handleSubmit} className={SETTINGS_GRID}>
 				<SettingsSection title={t`Search Engine Optimization`}>
 					<SettingRow>
 						<Input
@@ -318,7 +324,7 @@ export function SeoSettings() {
 					</SettingRow>
 				</SettingsSection>
 
-				<div className="flex justify-end">
+				<div className={`flex justify-end ${SETTINGS_GRID_WIDE}`}>
 					<SaveButton
 						type="submit"
 						isDirty={isDirty}

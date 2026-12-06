@@ -50,14 +50,14 @@ export function LandingPageSetting({ value, onChange, canChange }: LandingPageSe
 	return (
 		<SettingsSection title={t`Landing page`}>
 			<SettingRow>
-				<div className="grid gap-4 sm:grid-cols-2 sm:items-center">
+				<div className="grid gap-4 @2xl:grid-cols-2 @2xl:items-center">
 					<div className="grid gap-1">
 						<div className="text-base font-medium">{t`Home page entry`}</div>
 						<p className="text-sm text-kumo-subtle">
 							{t`Landing page, at the top of the sidebar and the dashboard, opens this entry in the language being edited.`}
 						</p>
 					</div>
-					<div className="flex min-w-0 flex-wrap items-center gap-3 sm:justify-end">
+					<div className="flex min-w-0 flex-wrap items-center gap-3 @2xl:justify-end">
 						{!value ? (
 							<span className="text-sm text-kumo-subtle">{t`Not set`}</span>
 						) : isError && pickedTitle === undefined ? (
