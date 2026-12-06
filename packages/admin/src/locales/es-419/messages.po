@@ -1567,7 +1567,7 @@ msgstr ""
 msgid "{siteZone} · Your time: {viewerZone}"
 msgstr "{siteZone} · Tu zona horaria: {viewerZone}"
 
-#: packages/admin/src/components/PagedDataTable.tsx:479
+#: packages/admin/src/components/PagedDataTable.tsx:531
 msgid "{size} rows"
 msgstr ""
 
@@ -3233,6 +3233,10 @@ msgstr ""
 msgid "Any action"
 msgstr ""
 
+#: packages/admin/src/lib/block-strings.tsx:12
+msgid "Any date"
+msgstr ""
+
 #: packages/admin/src/components/AllowedTypesEditor.tsx:138
 msgid "Any media type allowed (subject to global limits)."
 msgstr "Se permite cualquier tipo de medio (sujeto a los límites globales)."
@@ -4555,6 +4559,7 @@ msgstr ""
 
 #: packages/admin/src/components/ContentList.tsx:1262
 #: packages/admin/src/components/ContentList.tsx:1268
+#: packages/admin/src/lib/block-strings.tsx:15
 msgid "Choose a date range"
 msgstr "Elige un rango de fechas"
 
@@ -4758,6 +4763,7 @@ msgstr ""
 
 #: packages/admin/src/components/ContentList.tsx:1276
 #: packages/admin/src/components/DataTable.tsx:365
+#: packages/admin/src/lib/block-strings.tsx:16
 msgid "Clear"
 msgstr "Limpiar"
 
@@ -4771,8 +4777,9 @@ msgstr ""
 #: packages/admin/src/components/ContentList.tsx:1181
 #: packages/admin/src/components/MediaLibrary.tsx:1106
 #: packages/admin/src/components/Sections.tsx:369
-#: packages/admin/src/components/ToolbarFilters.tsx:60
+#: packages/admin/src/components/ToolbarFilters.tsx:83
 #: packages/admin/src/components/users/UserList.tsx:134
+#: packages/admin/src/lib/block-strings.tsx:11
 #: packages/admin/src/routes/bylines.tsx:472
 msgid "Clear filters"
 msgstr "Limpiar filtros"
@@ -4859,7 +4866,7 @@ msgstr ""
 #: packages/admin/src/components/SectionPickerModal.tsx:71
 #: packages/admin/src/components/TaxonomySidebar.tsx:636
 #: packages/admin/src/components/ThemeMarketplaceDetail.tsx:298
-#: packages/admin/src/components/ToolbarFilters.tsx:50
+#: packages/admin/src/components/ToolbarFilters.tsx:70
 #: packages/admin/src/locales/KumoTranslationsProvider.tsx:13
 msgid "Close"
 msgstr "Cerrar"
@@ -5020,7 +5027,7 @@ msgstr ""
 #: packages/admin/src/components/editor/GalleryDetailPanel.tsx:249
 #: packages/admin/src/components/editor/TableControls.tsx:26
 #: packages/admin/src/components/editor/TableControls.tsx:162
-#: packages/admin/src/components/PagedDataTable.tsx:258
+#: packages/admin/src/components/PagedDataTable.tsx:465
 msgid "Columns"
 msgstr "Columnas"
 
@@ -5163,6 +5170,10 @@ msgstr ""
 
 #: packages/admin/src/components/comments/CommentInbox.tsx:642
 msgid "Comments with this status will appear here."
+msgstr ""
+
+#: packages/admin/src/components/PagedDataTable.tsx:454
+msgid "Compact"
 msgstr ""
 
 #: packages/admin/src/components/multisite/GroupAssetPanel.tsx:251
@@ -7124,9 +7135,10 @@ msgstr ""
 #: packages/admin/src/components/multisite/RolesSection.tsx:658
 #: packages/admin/src/components/multisite/TeamsSection.tsx:358
 #: packages/admin/src/components/tasks/ForMePage.tsx:470
-#: packages/admin/src/components/ToolbarFilters.tsx:64
+#: packages/admin/src/components/ToolbarFilters.tsx:87
 #: packages/admin/src/components/users/InviteUserModal.tsx:225
 #: packages/admin/src/components/WordPressImport.tsx:2195
+#: packages/admin/src/lib/block-strings.tsx:17
 msgid "Done"
 msgstr "Hecho"
 
@@ -8598,7 +8610,7 @@ msgstr ""
 msgid "Failed to check site health"
 msgstr ""
 
-#: packages/admin/src/components/SandboxedPluginPage.tsx:146
+#: packages/admin/src/components/SandboxedPluginPage.tsx:147
 msgid "Failed to communicate with plugin"
 msgstr "No se pudo comunicar con el plugin"
 
@@ -9537,7 +9549,7 @@ msgstr "No se pudieron cargar los usuarios: {0}"
 msgid "Failed to load where the asset is used"
 msgstr ""
 
-#: packages/admin/src/components/SandboxedPluginWidget.tsx:65
+#: packages/admin/src/components/SandboxedPluginWidget.tsx:66
 msgid "Failed to load widget"
 msgstr "No se pudo cargar el widget"
 
@@ -10222,8 +10234,8 @@ msgid "Filled in from the display name. Use lowercase letters, numbers, and hyph
 msgstr ""
 
 #: packages/admin/src/components/calendar/CalendarFilters.tsx:131
-#: packages/admin/src/components/ToolbarFilters.tsx:38
-#: packages/admin/src/components/ToolbarFilters.tsx:45
+#: packages/admin/src/components/ToolbarFilters.tsx:54
+#: packages/admin/src/components/ToolbarFilters.tsx:65
 msgid "Filter"
 msgstr "Filtrar"
 
@@ -10302,7 +10314,7 @@ msgstr ""
 #: packages/admin/src/components/ListPaginationFooter.tsx:109
 #: packages/admin/src/components/MediaPickerModal.tsx:1727
 #: packages/admin/src/components/multisite/RolesSection.tsx:199
-#: packages/admin/src/components/PagedDataTable.tsx:483
+#: packages/admin/src/components/PagedDataTable.tsx:535
 msgid "First page"
 msgstr ""
 
@@ -10469,6 +10481,10 @@ msgstr ""
 #: packages/admin/src/components/ContentList.tsx:1205
 msgid "From {0}"
 msgstr "Desde {0}"
+
+#: packages/admin/src/lib/block-strings.tsx:13
+msgid "From {date}"
+msgstr ""
 
 #. placeholder {0}: session.ip
 #: packages/admin/src/components/settings/SessionList.tsx:127
@@ -12037,7 +12053,7 @@ msgstr "Último acceso"
 #: packages/admin/src/components/ListPaginationFooter.tsx:112
 #: packages/admin/src/components/MediaPickerModal.tsx:1730
 #: packages/admin/src/components/multisite/RolesSection.tsx:202
-#: packages/admin/src/components/PagedDataTable.tsx:495
+#: packages/admin/src/components/PagedDataTable.tsx:547
 msgid "Last page"
 msgstr ""
 
@@ -12537,8 +12553,8 @@ msgstr "Cargando widgets..."
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:159
 #: packages/admin/src/components/multisite/SiteSettingsFields.tsx:173
 #: packages/admin/src/components/multisite/SiteSettingsFields.tsx:209
-#: packages/admin/src/components/PagedDataTable.tsx:222
-#: packages/admin/src/components/PagedDataTable.tsx:426
+#: packages/admin/src/components/PagedDataTable.tsx:231
+#: packages/admin/src/components/PagedDataTable.tsx:402
 #: packages/admin/src/components/PortableTextEditor.tsx:1971
 #: packages/admin/src/components/Redirects.tsx:867
 #: packages/admin/src/components/RegistryBrowse.tsx:179
@@ -12546,7 +12562,7 @@ msgstr "Cargando widgets..."
 #: packages/admin/src/components/releases/ReleasesPage.tsx:143
 #: packages/admin/src/components/review/ReviewQueue.tsx:41
 #: packages/admin/src/components/revisions/RevisionRollbackDialog.tsx:138
-#: packages/admin/src/components/SandboxedPluginPage.tsx:184
+#: packages/admin/src/components/SandboxedPluginPage.tsx:185
 #: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:230
 #: packages/admin/src/components/settings/ApiTokenSettings.tsx:298
 #: packages/admin/src/components/settings/BackupSettings.tsx:156
@@ -13761,7 +13777,7 @@ msgstr "Mes siguiente"
 #: packages/admin/src/components/MediaPickerModal.tsx:1729
 #: packages/admin/src/components/multisite/GroupLibraryPage.tsx:517
 #: packages/admin/src/components/multisite/RolesSection.tsx:201
-#: packages/admin/src/components/PagedDataTable.tsx:493
+#: packages/admin/src/components/PagedDataTable.tsx:545
 msgid "Next page"
 msgstr "Página siguiente"
 
@@ -13919,7 +13935,7 @@ msgstr ""
 msgid "No companies yet"
 msgstr ""
 
-#: packages/admin/src/components/SandboxedPluginWidget.tsx:106
+#: packages/admin/src/components/SandboxedPluginWidget.tsx:107
 msgid "No content"
 msgstr "Sin contenido"
 
@@ -14665,7 +14681,7 @@ msgstr ""
 msgid "Nothing to preview yet."
 msgstr ""
 
-#: packages/admin/src/components/PagedDataTable.tsx:226
+#: packages/admin/src/components/PagedDataTable.tsx:235
 msgid "Nothing to show"
 msgstr ""
 
@@ -15203,7 +15219,7 @@ msgid "Page size"
 msgstr ""
 
 #: packages/admin/src/components/dashboard/CompanyInsights.tsx:141
-#: packages/admin/src/components/PagedDataTable.tsx:465
+#: packages/admin/src/components/PagedDataTable.tsx:516
 #: packages/admin/src/components/PluginManager.tsx:507
 #: packages/admin/src/components/tasks/ForMePage.tsx:107
 #: packages/admin/src/components/WordPressImport.tsx:1401
@@ -15599,12 +15615,12 @@ msgstr "Plugin deshabilitado"
 msgid "Plugin enabled"
 msgstr "Plugin habilitado"
 
-#: packages/admin/src/components/SandboxedPluginPage.tsx:195
+#: packages/admin/src/components/SandboxedPluginPage.tsx:196
 msgid "Plugin Error"
 msgstr "Error del plugin"
 
 #. placeholder {0}: response.status
-#: packages/admin/src/components/SandboxedPluginWidget.tsx:55
+#: packages/admin/src/components/SandboxedPluginWidget.tsx:56
 msgid "Plugin error ({0})"
 msgstr "Error de plugin ({0})"
 
@@ -15667,7 +15683,7 @@ msgid "Plugin registry is not configured."
 msgstr ""
 
 #. placeholder {0}: response.status
-#: packages/admin/src/components/SandboxedPluginPage.tsx:113
+#: packages/admin/src/components/SandboxedPluginPage.tsx:114
 msgid "Plugin responded with {0}: {text}"
 msgstr "El plugin respondió con {0}: {text}"
 
@@ -15881,7 +15897,7 @@ msgstr "Mes anterior"
 #: packages/admin/src/components/MediaPickerModal.tsx:1728
 #: packages/admin/src/components/multisite/GroupLibraryPage.tsx:508
 #: packages/admin/src/components/multisite/RolesSection.tsx:200
-#: packages/admin/src/components/PagedDataTable.tsx:489
+#: packages/admin/src/components/PagedDataTable.tsx:541
 msgid "Previous page"
 msgstr "Página anterior"
 
@@ -16015,11 +16031,6 @@ msgstr "¿Publicar ahora?"
 msgid "Publish, unpublish, schedule, and unschedule content"
 msgstr ""
 
-#. js-lingui-explicit-id
-#: packages/admin/src/locales/server.ts:91
-msgid "visualEditing.published"
-msgstr ""
-
 #: packages/admin/src/components/calendar/CalendarEntry.tsx:43
 #: packages/admin/src/components/calendar/CalendarEntryPanel.tsx:228
 #: packages/admin/src/components/calendar/CalendarReleases.tsx:54
@@ -16039,6 +16050,11 @@ msgstr ""
 #: packages/admin/src/router.tsx:2093
 msgid "Published"
 msgstr "Publicado"
+
+#. js-lingui-explicit-id
+#: packages/admin/src/locales/server.ts:91
+msgid "visualEditing.published"
+msgstr ""
 
 #. placeholder {0}: formatPublishingInstantWithZone(release.publishedAt, i18n.locale)
 #. placeholder {0}: isolate(formatDate(latest.publishedAt, i18n.locale))
@@ -17603,6 +17619,10 @@ msgstr ""
 msgid "Rolled back to the version from {0}"
 msgstr ""
 
+#: packages/admin/src/components/PagedDataTable.tsx:457
+msgid "Roomy"
+msgstr ""
+
 #: packages/admin/src/components/ContentTypeEditor.tsx:533
 msgid "Routable"
 msgstr ""
@@ -17629,11 +17649,12 @@ msgstr ""
 
 #: packages/admin/src/components/editor/TableControls.tsx:25
 #: packages/admin/src/components/editor/TableControls.tsx:162
+#: packages/admin/src/components/PagedDataTable.tsx:446
 msgid "Rows"
 msgstr ""
 
 #: packages/admin/src/components/multisite/GroupLibraryPage.tsx:493
-#: packages/admin/src/components/PagedDataTable.tsx:475
+#: packages/admin/src/components/PagedDataTable.tsx:527
 msgid "Rows per page"
 msgstr ""
 
@@ -18896,10 +18917,6 @@ msgstr ""
 msgid "Show comments"
 msgstr ""
 
-#: packages/admin/src/components/PagedDataTable.tsx:246
-msgid "Show compact rows"
-msgstr ""
-
 #: packages/admin/src/components/Widgets.tsx:162
 msgid "Show count"
 msgstr "Mostrar conteo"
@@ -18930,10 +18947,6 @@ msgstr "Mostrar conteo de entradas"
 
 #: packages/admin/src/components/editorial/MarginComments.tsx:489
 msgid "Show resolved"
-msgstr ""
-
-#: packages/admin/src/components/PagedDataTable.tsx:246
-msgid "Show roomier rows"
 msgstr ""
 
 #: packages/admin/src/components/SettingsPanelToggle.tsx:222
@@ -19844,7 +19857,7 @@ msgstr "Sistema"
 msgid "System Fields"
 msgstr "Campos del sistema"
 
-#: packages/admin/src/components/BlockKitTable.tsx:85
+#: packages/admin/src/components/BlockKitTable.tsx:113
 #: packages/admin/src/components/editor/BlockMenu.tsx:48
 #: packages/admin/src/components/editor/TableControls.tsx:31
 #: packages/admin/src/components/editor/TableControls.tsx:368
@@ -19872,6 +19885,10 @@ msgstr ""
 
 #: packages/admin/src/components/editor/TableControls.tsx:127
 msgid "Table size"
+msgstr ""
+
+#: packages/admin/src/components/PagedDataTable.tsx:438
+msgid "Table view"
 msgstr ""
 
 #: packages/admin/src/components/PortableTextEditor.tsx:3470
@@ -20231,11 +20248,11 @@ msgstr "No se concederá acceso al dispositivo."
 msgid "The differences couldn't be shown."
 msgstr ""
 
-#: packages/admin/src/components/SandboxedPluginPage.tsx:137
+#: packages/admin/src/components/SandboxedPluginPage.tsx:138
 msgid "The download failed ({status})."
 msgstr ""
 
-#: packages/admin/src/components/SandboxedPluginPage.tsx:138
+#: packages/admin/src/components/SandboxedPluginPage.tsx:139
 msgid "The download failed. Check your connection and try again."
 msgstr ""
 
@@ -21993,6 +22010,10 @@ msgstr "Tipo de elemento de widget no compatible: {0}"
 msgid "Until {0}"
 msgstr "Hasta {0}"
 
+#: packages/admin/src/lib/block-strings.tsx:14
+msgid "Until {date}"
+msgstr ""
+
 #: packages/admin/src/components/BlockListField.tsx:401
 #: packages/admin/src/components/Dashboard.tsx:1271
 #: packages/admin/src/components/Dashboard.tsx:1328
@@ -22111,10 +22132,10 @@ msgstr ""
 
 #: packages/admin/src/components/CapabilityConsentDialog.tsx:347
 #: packages/admin/src/components/PluginManager.tsx:557
-#: packages/admin/src/components/SandboxedPluginPage.tsx:236
-#: packages/admin/src/components/SandboxedPluginPage.tsx:240
-#: packages/admin/src/components/SandboxedPluginWidget.tsx:127
-#: packages/admin/src/components/SandboxedPluginWidget.tsx:131
+#: packages/admin/src/components/SandboxedPluginPage.tsx:238
+#: packages/admin/src/components/SandboxedPluginPage.tsx:242
+#: packages/admin/src/components/SandboxedPluginWidget.tsx:129
+#: packages/admin/src/components/SandboxedPluginWidget.tsx:133
 msgid "Updating..."
 msgstr "Actualizando..."
 
@@ -22665,6 +22686,7 @@ msgstr ""
 #: packages/admin/src/components/multisite/GroupLibraryPage.tsx:312
 #: packages/admin/src/components/multisite/RolesSection.tsx:49
 #: packages/admin/src/components/multisite/RolesSection.tsx:351
+#: packages/admin/src/components/PagedDataTable.tsx:442
 msgid "View"
 msgstr ""
 
