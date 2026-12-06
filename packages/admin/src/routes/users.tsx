@@ -17,6 +17,7 @@ import {
 	UserListSkeleton,
 	UserDetail,
 	InviteUserModal,
+	SitePermissionsPanel,
 	useRolesConfig,
 } from "../components/users";
 import {
@@ -53,7 +54,7 @@ function OrganizationManagedNotice({ orgId }: { orgId: string | null }) {
 		<Banner
 			variant="secondary"
 			title={t`People are managed by the organization`}
-			description={t`Everyone in this site's organization can work on it with their organization role. Add or remove people, and change roles, on the organization's page.`}
+			description={t`Everyone in this site's organization can work on it with their organization role. Open a person to change their permissions on this site. Add or remove people on the organization's page.`}
 			action={
 				orgId ? (
 					<RouterLinkButton
@@ -79,6 +80,7 @@ export function UsersPage() {
 	// State
 	const [searchQuery, setSearchQuery] = React.useState("");
 	const [roleFilter, setRoleFilter] = React.useState<number | undefined>();
+	const [permissionsUserId, setPermissionsUserId] = React.useState<string | null>(null);
 	const [selectedUserId, setSelectedUserId] = React.useState<string | null>(null);
 	const [isDetailOpen, setIsDetailOpen] = React.useState(false);
 	const [isInviteOpen, setIsInviteOpen] = React.useState(false);
@@ -248,20 +250,35 @@ export function UsersPage() {
 
 	// On the shared admin of a multi-site deployment, a site's people and roles
 	// come from its organization; the site only keeps copies of their accounts.
-	const managingOrgId = manifest?.multiSite?.siteId ? manifest.multiSite.orgId : undefined;
+	const managingSiteId = manifest?.multiSite?.siteId ?? null;
+	const managingOrgId = managingSiteId ? manifest?.multiSite?.orgId : undefined;
 	if (managingOrgId !== undefined) {
+		const panelUser = users.find((user) => user.id === permissionsUserId);
 		return (
-			<UserList
-				users={users}
-				isLoading={usersQuery.isFetching}
-				hasMore={!!usersQuery.hasNextPage}
-				searchQuery={searchQuery}
-				roleFilter={roleFilter}
-				onSearchChange={setSearchQuery}
-				onRoleFilterChange={setRoleFilter}
-				onLoadMore={() => void usersQuery.fetchNextPage()}
-				notice={<OrganizationManagedNotice orgId={managingOrgId} />}
-			/>
+			<>
+				<UserList
+					users={users}
+					isLoading={usersQuery.isFetching}
+					hasMore={!!usersQuery.hasNextPage}
+					searchQuery={searchQuery}
+					roleFilter={roleFilter}
+					onSearchChange={setSearchQuery}
+					onRoleFilterChange={setRoleFilter}
+					onLoadMore={() => void usersQuery.fetchNextPage()}
+					onSelectUser={managingOrgId ? setPermissionsUserId : undefined}
+					notice={<OrganizationManagedNotice orgId={managingOrgId} />}
+				/>
+				{managingOrgId && managingSiteId && permissionsUserId && (
+					<SitePermissionsPanel
+						key={permissionsUserId}
+						orgId={managingOrgId}
+						siteId={managingSiteId}
+						userId={permissionsUserId}
+						userName={panelUser?.name || panelUser?.email || ""}
+						onClose={() => setPermissionsUserId(null)}
+					/>
+				)}
+			</>
 		);
 	}
 

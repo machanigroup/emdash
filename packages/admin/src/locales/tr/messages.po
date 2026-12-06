@@ -263,7 +263,7 @@ msgid "{0, plural, one {# comment imported} other {# comments imported}}"
 msgstr "{0, plural, one {# yorum içe aktarıldı} other {# yorum içe aktarıldı}}"
 
 #. placeholder {0}: result.affected
-#: packages/admin/src/router.tsx:3329
+#: packages/admin/src/router.tsx:3333
 msgid "{0, plural, one {# comment updated} other {# comments updated}}"
 msgstr "{0, plural, one {# yorum güncellendi} other {# yorum güncellendi}}"
 
@@ -377,7 +377,7 @@ msgid "{0, plural, one {# matching tag} other {# matching tags}}"
 msgstr "{0, plural, one {# eşleşen etiket} other {# eşleşen etiket}}"
 
 #. placeholder {0}: mcpTools.length
-#: packages/admin/src/components/PluginManager.tsx:525
+#: packages/admin/src/components/PluginManager.tsx:536
 msgid "{0, plural, one {# MCP tool} other {# MCP tools}}"
 msgstr "{0, plural, one {# MCP aracı} other {# MCP aracı}}"
 
@@ -443,7 +443,7 @@ msgstr "{0, plural, one {# izin istendi} other {# izin istendi}}"
 
 #. placeholder {0}: plugin.capabilities.length
 #: packages/admin/src/components/MarketplaceBrowse.tsx:290
-#: packages/admin/src/components/PluginManager.tsx:539
+#: packages/admin/src/components/PluginManager.tsx:550
 msgid "{0, plural, one {# permission} other {# permissions}}"
 msgstr "{0, plural, one {# izin} other {# izin}}"
 
@@ -453,7 +453,7 @@ msgid "{0, plural, one {# plugin update available} other {# plugin updates avail
 msgstr ""
 
 #. placeholder {0}: plugins?.length ?? 0
-#: packages/admin/src/components/PluginManager.tsx:227
+#: packages/admin/src/components/PluginManager.tsx:233
 msgid "{0, plural, one {# plugin} other {# plugins}}"
 msgstr ""
 
@@ -577,7 +577,7 @@ msgid "{0, plural, one {Add # image} other {Add # images}}"
 msgstr "{0, plural, one {# görsel ekle} other {# görsel ekle}}"
 
 #. placeholder {0}: parsed.valid.length
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1230
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1315
 msgid "{0, plural, one {Add # member} other {Add # members}}"
 msgstr ""
 
@@ -587,7 +587,7 @@ msgid "{0, plural, one {Add # video} other {Add # videos}}"
 msgstr "{0, plural, one {# video ekle} other {# video ekle}}"
 
 #. placeholder {0}: parsed.valid.length
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1226
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1311
 msgid "{0, plural, one {Add and email # person} other {Add and email # people}}"
 msgstr ""
 
@@ -602,7 +602,7 @@ msgid "{0, plural, one {Column deleted} other {# columns deleted}}"
 msgstr "{0, plural, one {Sütun silindi} other {# sütun silindi}}"
 
 #. placeholder {0}: member.siteRoles.length
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:844
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:871
 msgid "{0, plural, one {Differs on # site} other {Differs on # sites}}"
 msgstr ""
 
@@ -729,12 +729,12 @@ msgid "{0} fallback"
 msgstr "{0} dilinden gösteriliyor"
 
 #. placeholder {0}: plugin.name
-#: packages/admin/src/components/PluginManager.tsx:162
+#: packages/admin/src/components/PluginManager.tsx:166
 msgid "{0} has been deactivated"
 msgstr "{0} devre dışı bırakıldı"
 
 #. placeholder {0}: plugin.name
-#: packages/admin/src/components/PluginManager.tsx:415
+#: packages/admin/src/components/PluginManager.tsx:426
 msgid "{0} has been removed"
 msgstr "{0} kaldırıldı"
 
@@ -744,7 +744,7 @@ msgid "{0} icon"
 msgstr "{0} simgesi"
 
 #. placeholder {0}: item.name
-#: packages/admin/src/components/plugin-store/SitePluginStorePage.tsx:51
+#: packages/admin/src/components/plugin-store/SitePluginStorePage.tsx:107
 msgid "{0} installed on {siteName}"
 msgstr ""
 
@@ -765,7 +765,7 @@ msgid "{0} is deleted. The people and teams who held it go back to their built-i
 msgstr ""
 
 #. placeholder {0}: plugin.name
-#: packages/admin/src/components/PluginManager.tsx:143
+#: packages/admin/src/components/PluginManager.tsx:147
 msgid "{0} is now active"
 msgstr "{0} artık aktif"
 
@@ -789,7 +789,7 @@ msgstr ""
 
 #. placeholder {0}: removing?.name || removing?.email || ""
 #. placeholder {1}: org.name
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:933
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1018
 msgid "{0} loses access to every site in {1}, including any API tokens they created there."
 msgstr ""
 
@@ -841,17 +841,17 @@ msgid "{0} of {1} steps · {2} of {3}"
 msgstr "{0}/{1} adım · {2}/{3}"
 
 #. placeholder {0}: failedIds.length
-#: packages/admin/src/router.tsx:906
+#: packages/admin/src/router.tsx:910
 msgid "{0} of {total} could not be deleted"
 msgstr "{total} öğeden {0} tanesi silinemedi"
 
 #. placeholder {0}: failedIds.length
-#: packages/admin/src/router.tsx:862
+#: packages/admin/src/router.tsx:866
 msgid "{0} of {total} could not be published"
 msgstr "{total} öğeden {0} tanesi yayınlanamadı"
 
 #. placeholder {0}: failedIds.length
-#: packages/admin/src/router.tsx:885
+#: packages/admin/src/router.tsx:889
 msgid "{0} of {total} could not be updated"
 msgstr "{total} öğeden {0} tanesi güncellenemedi"
 
@@ -870,11 +870,6 @@ msgstr ""
 #: packages/admin/src/components/ThemeMarketplaceBrowse.tsx:206
 msgid "{0} preview"
 msgstr "{0} önizlemesi"
-
-#. placeholder {0}: item.name
-#: packages/admin/src/components/plugin-store/SitePluginStorePage.tsx:68
-msgid "{0} removed from {siteName}"
-msgstr ""
 
 #. placeholder {0}: byline.displayName
 #: packages/admin/src/components/BylineCreditsEditor.tsx:529
@@ -904,7 +899,7 @@ msgid "{0} updated everywhere it appears."
 msgstr "{0} göründüğü her yerde güncellendi."
 
 #. placeholder {0}: plugin.name
-#: packages/admin/src/components/PluginManager.tsx:324
+#: packages/admin/src/components/PluginManager.tsx:335
 msgid "{0} updated to v{installedVersion}"
 msgstr "{0}, v{installedVersion} sürümüne güncellendi"
 
@@ -1060,7 +1055,7 @@ msgstr "{dayLabel}, {timeLabel}"
 msgid "{earlierCount, plural, one {Show # earlier entry} other {Show # earlier entries}}"
 msgstr "{earlierCount, plural, one {Önceki # kaydı göster} other {Önceki # kaydı göster}}"
 
-#: packages/admin/src/components/settings/GeneralSettings.tsx:242
+#: packages/admin/src/components/settings/GeneralSettings.tsx:249
 msgid "{failed, plural, one {# email could not be sent. Check the email provider.} other {# emails could not be sent. Check the email provider.}}"
 msgstr "{failed, plural, one {# e-posta gönderilemedi. E-posta sağlayıcısını kontrol edin.} other {# e-posta gönderilemedi. E-posta sağlayıcısını kontrol edin.}}"
 
@@ -1311,7 +1306,7 @@ msgstr ""
 msgid "{name} (default)"
 msgstr ""
 
-#: packages/admin/src/router.tsx:1352
+#: packages/admin/src/router.tsx:1356
 msgid "{name} changed this entry"
 msgstr ""
 
@@ -1339,6 +1334,11 @@ msgstr ""
 msgid "{name} is required."
 msgstr "{name} alanı zorunlu."
 
+#. placeholder {0}: org.data.name
+#: packages/admin/src/components/users/SitePermissionsPanel.tsx:85
+msgid "{name} isn't a member of {0}. Add them on the organization's page."
+msgstr ""
+
 #: packages/admin/src/lib/content-validation-errors.ts:71
 msgid "{name} links to an entry that does not exist or is in the trash."
 msgstr "{name} alanı var olmayan veya çöp kutusundaki bir kayda bağlantı veriyor."
@@ -1354,6 +1354,10 @@ msgstr "{name} alanı en az {bound} olmalı."
 #: packages/admin/src/lib/content-validation-errors.ts:113
 msgid "{name} must be at most {bound}."
 msgstr "{name} alanı en fazla {bound} olmalı."
+
+#: packages/admin/src/components/plugin-store/SitePluginStorePage.tsx:57
+msgid "{name} removed from {siteName}"
+msgstr ""
 
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:177
 msgid "{name} restored the version of {subject} from {date}"
@@ -1374,6 +1378,10 @@ msgstr ""
 #: packages/admin/src/components/settings/transfer/labels.ts:101
 msgid "{name}: this site already has some"
 msgstr "{name}: bu sitede zaten var"
+
+#: packages/admin/src/components/users/SitePermissionsPanel.tsx:67
+msgid "{name}'s permissions"
+msgstr ""
 
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:348
 msgid "{named} and {more} more"
@@ -1543,7 +1551,7 @@ msgstr ""
 msgid "{selectedCount, plural, one {Visitors won't see it until you publish it again.} other {Visitors won't see them until you publish them again.}}"
 msgstr ""
 
-#: packages/admin/src/components/settings/GeneralSettings.tsx:239
+#: packages/admin/src/components/settings/GeneralSettings.tsx:246
 msgid "{sent, plural, one {Emailed # user} other {Emailed # users}}"
 msgstr "{sent, plural, one {# kullanıcıya e-posta gönderildi} other {# kullanıcıya e-posta gönderildi}}"
 
@@ -1985,7 +1993,7 @@ msgstr ""
 msgid "A full-width hero banner with heading, text, and CTA button"
 msgstr "Başlık, metin ve CTA düğmesi içeren tam genişlikli hero banner"
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:316
+#: packages/admin/src/components/settings/SeoSettings.tsx:322
 msgid "A Markdown summary of the site for AI tools, served at /llms.txt and at the start of /llms-full.txt. Leave empty to list the pages in the sitemap."
 msgstr ""
 
@@ -1997,7 +2005,7 @@ msgstr "Bir medya dosyası bu sitenin kabul ettiği boyuttan büyük"
 msgid "A media file is missing from the package"
 msgstr "Pakette bir medya dosyası eksik"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:188
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:208
 msgid "A member's role here applies to every site in the organization, unless a site gives them a different role."
 msgstr ""
 
@@ -2048,11 +2056,15 @@ msgstr ""
 msgid "A role given on one site comes before the person's built-in role there. Organization Admins keep full access."
 msgstr ""
 
-#: packages/admin/src/components/settings/GeneralSettings.tsx:371
+#: packages/admin/src/components/users/SitePermissionsPanel.tsx:185
+msgid "A role here replaces their organization role on {siteName} only."
+msgstr ""
+
+#: packages/admin/src/components/settings/GeneralSettings.tsx:378
 msgid "A short description of your site"
 msgstr "Sitenizin kısa bir açıklaması"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:723
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:764
 msgid "A site that isn't online answers every request with \"Site not found\", and nobody can manage it until it is back online."
 msgstr ""
 
@@ -2128,7 +2140,7 @@ msgid "Accept & Update"
 msgstr "Kabul Et ve Güncelle"
 
 #: packages/admin/src/locales/emails.ts:152
-#: packages/admin/src/router.tsx:554
+#: packages/admin/src/router.tsx:558
 msgid "Accept invitation"
 msgstr ""
 
@@ -2140,12 +2152,17 @@ msgstr "Daveti Kabul Et"
 #: packages/admin/src/components/multisite/AccessSection.tsx:164
 #: packages/admin/src/components/multisite/AccessSection.tsx:215
 #: packages/admin/src/components/multisite/AccessSection.tsx:451
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:231
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:192
+#: packages/admin/src/components/users/SitePermissionsPanel.tsx:464
 msgid "Access"
 msgstr ""
 
 #: packages/admin/src/components/multisite/AccessSection.tsx:387
 msgid "Access adds to a member's role on the resource and everything inside it. It never takes access away."
+msgstr ""
+
+#: packages/admin/src/components/users/SitePermissionsPanel.tsx:411
+msgid "Access adds to their role on this site. It never takes access away."
 msgstr ""
 
 #: packages/admin/src/components/RequireAdmin.tsx:22
@@ -2155,7 +2172,7 @@ msgstr ""
 msgid "Access denied"
 msgstr "Erişim engellendi"
 
-#: packages/admin/src/router.tsx:3351
+#: packages/admin/src/router.tsx:3355
 msgid "Access Denied"
 msgstr "Erişim engellendi"
 
@@ -2196,8 +2213,9 @@ msgstr ""
 #: packages/admin/src/components/ContentList.tsx:984
 #: packages/admin/src/components/ContentTypeList.tsx:227
 #: packages/admin/src/components/multisite/AccessSection.tsx:183
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:412
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1589
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:409
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:958
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1674
 #: packages/admin/src/components/Redirects.tsx:362
 #: packages/admin/src/components/Redirects.tsx:843
 #: packages/admin/src/components/RelationList.tsx:99
@@ -2499,11 +2517,11 @@ msgstr "Bağlantı ekle"
 msgid "Add links to build your navigation menu"
 msgstr "Gezinme menünüzü oluşturmak için bağlantılar ekleyin"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:918
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1003
 msgid "Add member"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1065
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1150
 msgid "Add members"
 msgstr ""
 
@@ -2511,7 +2529,7 @@ msgstr ""
 msgid "Add MIME type or extension"
 msgstr "MIME türü veya uzantısı ekleyin"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1213
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1298
 msgid "Add more"
 msgstr ""
 
@@ -2530,12 +2548,12 @@ msgid "Add noindex meta tag"
 msgstr "Noindex meta etiketi ekle"
 
 #. placeholder {0}: org.name
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1075
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1160
 msgid "Add one address or many. Each person gets their own invitation email; people without an account are invited to create one and join {0}."
 msgstr ""
 
 #. placeholder {0}: org.name
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1076
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1161
 msgid "Add one address or many. People without an account are invited to create one and join {0}."
 msgstr ""
 
@@ -2578,9 +2596,9 @@ msgstr "Seçilenleri ekle"
 msgid "Add SEO metadata fields (title, description, image) and include in sitemap"
 msgstr "SEO meta veri alanlarını (başlık, açıklama, resim) ekleyin ve site haritasına ekleyin"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:468
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:546
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:617
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:509
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:587
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:658
 msgid "Add site"
 msgstr ""
 
@@ -2608,7 +2626,7 @@ msgstr ""
 msgid "Add term"
 msgstr "Terim ekle"
 
-#: packages/admin/src/components/plugin-store/SitePluginStorePage.tsx:197
+#: packages/admin/src/components/plugin-store/SitePluginStorePage.tsx:233
 msgid "Add the plugin repositories and the GitHub token, then approve the plugins sites can install."
 msgstr ""
 
@@ -2634,7 +2652,7 @@ msgid "Add your social media profiles. These are available to your site's theme 
 msgstr "Sosyal medya profillerinizi ekleyin. Bunlar sitenizin temasında mevcuttur ve üstbilgilerde, altbilgilerde veya yazar biyografilerinde görüntülenebilir."
 
 #: packages/admin/src/components/BulkTagDialog.tsx:66
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1273
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1358
 #: packages/admin/src/components/settings/RestoreBackupSection.tsx:84
 msgid "Added"
 msgstr "Eklendi"
@@ -2643,7 +2661,7 @@ msgstr "Eklendi"
 msgid "Added “{snippet}”"
 msgstr "“{snippet}” eklendi"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1262
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1347
 msgid "Added (email sent)"
 msgstr ""
 
@@ -2715,7 +2733,7 @@ msgstr "Eklenen:"
 
 #. placeholder {0}: progress.done + 1
 #. placeholder {1}: progress.total
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1195
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1280
 msgid "Adding {0} of {1}..."
 msgstr ""
 
@@ -2725,8 +2743,8 @@ msgstr ""
 
 #: packages/admin/src/components/MediaStorageImportDialog.tsx:267
 #: packages/admin/src/components/MenuEditor.tsx:670
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:617
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1224
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:658
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1309
 #: packages/admin/src/components/multisite/TeamsSection.tsx:364
 #: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:384
 msgid "Adding..."
@@ -2744,11 +2762,11 @@ msgstr "İçe aktarılacak ek veriler."
 msgid "Additional details"
 msgstr "Ek bilgiler"
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:278
+#: packages/admin/src/components/settings/SeoSettings.tsx:284
 msgid "Adds rules to robots.txt that ask AI crawlers not to use this site for training. Search engines can still index it."
 msgstr "Yapay zekâ tarayıcılarından bu siteyi eğitim amacıyla kullanmamalarını isteyen kuralları robots.txt dosyasına ekler. Arama motorları siteyi dizine eklemeye devam edebilir."
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:294
+#: packages/admin/src/components/settings/SeoSettings.tsx:300
 msgid "Adds rules to robots.txt that ask crawlers for AI search results and AI assistants, such as ChatGPT and Perplexity, not to fetch this site. Search engines can still index it."
 msgstr ""
 
@@ -2767,7 +2785,7 @@ msgctxt "navigation group"
 msgid "Admin"
 msgstr ""
 
-#: packages/admin/src/components/Sidebar.tsx:859
+#: packages/admin/src/components/Sidebar.tsx:849
 msgid "Admin navigation"
 msgstr "Yönetici gezinmesi"
 
@@ -2806,12 +2824,12 @@ msgstr "Bu eklentiyi açıkça çağırdıktan sonra eklenti, düzenleyicide se�
 msgid "Agenda"
 msgstr "Ajanda"
 
-#: packages/admin/src/components/PluginManager.tsx:636
+#: packages/admin/src/components/PluginManager.tsx:647
 msgid "Agent access"
 msgstr "Ajan erişimi"
 
 #. placeholder {0}: plugin.name
-#: packages/admin/src/components/PluginManager.tsx:426
+#: packages/admin/src/components/PluginManager.tsx:437
 msgid "Agent access for {0} has been updated"
 msgstr "{0} için ajan erişimi güncellendi"
 
@@ -2823,7 +2841,7 @@ msgstr "Ajanların çağırabildiği MCP araçları"
 msgid "AI clients and other applications you allowed to work on your sites. Each one acts on one site, with your role there."
 msgstr ""
 
-#: packages/admin/src/components/Settings.tsx:143
+#: packages/admin/src/components/Settings.tsx:144
 msgid "AI clients and other applications you connected to your sites"
 msgstr ""
 
@@ -2958,7 +2976,7 @@ msgstr "Tüm türler"
 msgid "All uploads finished"
 msgstr "Tüm yüklemeler tamamlandı"
 
-#: packages/admin/src/components/PluginManager.tsx:638
+#: packages/admin/src/components/PluginManager.tsx:649
 msgid "Allow MCP tokens with plugin-tool scope to invoke these routes."
 msgstr "Eklenti aracı kapsamına sahip MCP belirteçlerinin bu yolları çağırmasına izin verin."
 
@@ -2966,7 +2984,7 @@ msgstr "Eklenti aracı kapsamına sahip MCP belirteçlerinin bu yolları çağı
 msgid "Allow multiple references"
 msgstr "Birden fazla referansa izin ver"
 
-#: packages/admin/src/components/Settings.tsx:131
+#: packages/admin/src/components/Settings.tsx:132
 #: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:220
 msgid "Allow users from specific domains to sign up"
 msgstr "Belirli alan adlarındaki kullanıcıların kaydolmasına izin ver"
@@ -2981,7 +2999,7 @@ msgid "Allowed block types"
 msgstr "İzin verilen blok türleri"
 
 #: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:265
-#: packages/admin/src/router.tsx:3481
+#: packages/admin/src/router.tsx:3485
 msgid "Allowed Domains"
 msgstr "İzin Verilen Alanlar"
 
@@ -2989,7 +3007,7 @@ msgstr "İzin Verilen Alanlar"
 msgid "Allowed file types"
 msgstr ""
 
-#: packages/admin/src/components/Settings.tsx:104
+#: packages/admin/src/components/Settings.tsx:105
 msgid "Allowed file types and size limits per type"
 msgstr ""
 
@@ -3005,7 +3023,7 @@ msgstr "Zaten atanmış veya yinelenen"
 msgid "Already have an account?"
 msgstr "Zaten bir hesabınız var mı?"
 
-#: packages/admin/src/components/PluginManager.tsx:833
+#: packages/admin/src/components/PluginManager.tsx:846
 msgid "Also delete plugin storage data"
 msgstr "Ayrıca eklenti depolama verilerini de silin"
 
@@ -3085,9 +3103,9 @@ msgstr ""
 
 #: packages/admin/src/components/DialogError.tsx:15
 #: packages/admin/src/components/MarketplaceBrowse.tsx:135
-#: packages/admin/src/components/PluginManager.tsx:149
-#: packages/admin/src/components/PluginManager.tsx:168
-#: packages/admin/src/components/PluginManager.tsx:357
+#: packages/admin/src/components/PluginManager.tsx:153
+#: packages/admin/src/components/PluginManager.tsx:172
+#: packages/admin/src/components/PluginManager.tsx:368
 #: packages/admin/src/components/PluginSettings.tsx:76
 #: packages/admin/src/components/review/EntryReviewBar.tsx:148
 #: packages/admin/src/components/review/ReviewQueue.tsx:46
@@ -3105,11 +3123,11 @@ msgstr ""
 #: packages/admin/src/components/settings/CropPresetSettings.tsx:115
 #: packages/admin/src/components/settings/EmailSettings.tsx:89
 #: packages/admin/src/components/settings/EmailSettings.tsx:105
-#: packages/admin/src/components/settings/GeneralSettings.tsx:102
-#: packages/admin/src/components/settings/GeneralSettings.tsx:214
-#: packages/admin/src/components/settings/GeneralSettings.tsx:227
-#: packages/admin/src/components/settings/GeneralSettings.tsx:333
-#: packages/admin/src/components/settings/GeneralSettings.tsx:334
+#: packages/admin/src/components/settings/GeneralSettings.tsx:108
+#: packages/admin/src/components/settings/GeneralSettings.tsx:221
+#: packages/admin/src/components/settings/GeneralSettings.tsx:234
+#: packages/admin/src/components/settings/GeneralSettings.tsx:340
+#: packages/admin/src/components/settings/GeneralSettings.tsx:341
 #: packages/admin/src/components/settings/ItDashboardTokens.tsx:194
 #: packages/admin/src/components/settings/RestoreBackupSection.tsx:193
 #: packages/admin/src/components/settings/ReviewSettings.tsx:77
@@ -3118,9 +3136,9 @@ msgstr ""
 #: packages/admin/src/components/settings/SecuritySettings.tsx:63
 #: packages/admin/src/components/settings/SecuritySettings.tsx:83
 #: packages/admin/src/components/settings/SecuritySettings.tsx:146
-#: packages/admin/src/components/settings/SeoSettings.tsx:88
-#: packages/admin/src/components/settings/SeoSettings.tsx:150
-#: packages/admin/src/components/settings/SeoSettings.tsx:151
+#: packages/admin/src/components/settings/SeoSettings.tsx:94
+#: packages/admin/src/components/settings/SeoSettings.tsx:156
+#: packages/admin/src/components/settings/SeoSettings.tsx:157
 #: packages/admin/src/components/settings/SocialSettings.tsx:67
 #: packages/admin/src/components/settings/SocialSettings.tsx:111
 #: packages/admin/src/components/settings/SocialSettings.tsx:112
@@ -3132,22 +3150,22 @@ msgstr ""
 #: packages/admin/src/components/TaxonomySidebar.tsx:712
 #: packages/admin/src/components/TaxonomySidebar.tsx:875
 #: packages/admin/src/components/ThemeMarketplaceBrowse.tsx:114
-#: packages/admin/src/router.tsx:811
-#: packages/admin/src/router.tsx:837
-#: packages/admin/src/router.tsx:1065
-#: packages/admin/src/router.tsx:1297
-#: packages/admin/src/router.tsx:1463
-#: packages/admin/src/router.tsx:1531
-#: packages/admin/src/router.tsx:1921
-#: packages/admin/src/router.tsx:2099
-#: packages/admin/src/router.tsx:2124
-#: packages/admin/src/router.tsx:2211
-#: packages/admin/src/router.tsx:2243
-#: packages/admin/src/router.tsx:2264
-#: packages/admin/src/router.tsx:3301
-#: packages/admin/src/router.tsx:3337
-#: packages/admin/src/router.tsx:4007
-#: packages/admin/src/router.tsx:4201
+#: packages/admin/src/router.tsx:815
+#: packages/admin/src/router.tsx:841
+#: packages/admin/src/router.tsx:1069
+#: packages/admin/src/router.tsx:1301
+#: packages/admin/src/router.tsx:1467
+#: packages/admin/src/router.tsx:1535
+#: packages/admin/src/router.tsx:1925
+#: packages/admin/src/router.tsx:2103
+#: packages/admin/src/router.tsx:2128
+#: packages/admin/src/router.tsx:2215
+#: packages/admin/src/router.tsx:2247
+#: packages/admin/src/router.tsx:2268
+#: packages/admin/src/router.tsx:3305
+#: packages/admin/src/router.tsx:3341
+#: packages/admin/src/router.tsx:4091
+#: packages/admin/src/router.tsx:4285
 #: packages/admin/src/routes/byline-schema.tsx:143
 msgid "An error occurred"
 msgstr "Bir hata oluştu"
@@ -3270,11 +3288,11 @@ msgstr ""
 msgid "Anything typed into the changed fields during the restore will be lost."
 msgstr ""
 
-#: packages/admin/src/components/Settings.tsx:149
-#: packages/admin/src/components/Settings.tsx:153
+#: packages/admin/src/components/Settings.tsx:150
+#: packages/admin/src/components/Settings.tsx:154
 #: packages/admin/src/components/settings/ApiTokenSettings.tsx:287
 #: packages/admin/src/components/settings/ApiTokenSettings.tsx:433
-#: packages/admin/src/router.tsx:3495
+#: packages/admin/src/router.tsx:3499
 msgid "API Tokens"
 msgstr "API Belirteçleri"
 
@@ -3322,7 +3340,7 @@ msgstr ""
 msgid "Approvals count for the draft that was reviewed. Any edit after an approval means the draft needs approving again."
 msgstr ""
 
-#: packages/admin/src/components/Settings.tsx:84
+#: packages/admin/src/components/Settings.tsx:85
 msgid "Approvals needed before publishing, and who can approve"
 msgstr ""
 
@@ -3437,7 +3455,7 @@ msgstr "Bu kurulumu tamamlaması için bir yöneticiye başvurun."
 msgid "Aspect ratio"
 msgstr "En boy oranı"
 
-#: packages/admin/src/components/Settings.tsx:112
+#: packages/admin/src/components/Settings.tsx:113
 msgid "Aspect ratios editors crop images to for each use"
 msgstr ""
 
@@ -3519,7 +3537,7 @@ msgstr "Ses"
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:536
 #: packages/admin/src/components/multisite/OrganizationsPage.tsx:172
 #: packages/admin/src/components/settings/ApiTokenSettings.tsx:169
-#: packages/admin/src/router.tsx:3829
+#: packages/admin/src/router.tsx:3866
 msgid "Audit history"
 msgstr ""
 
@@ -3570,7 +3588,7 @@ msgstr "Yetkilendirme başarısız oldu"
 msgid "Authorize"
 msgstr "Yetkilendir"
 
-#: packages/admin/src/router.tsx:565
+#: packages/admin/src/router.tsx:569
 msgid "Authorize device"
 msgstr ""
 
@@ -3634,7 +3652,7 @@ msgstr "Otomatik Yedeklemeler"
 msgid "Automatic backups need a storage backend (R2, S3, or local storage). Configure storage in your EmDash config to enable them."
 msgstr "Otomatik yedeklemeler için bir depolama arka ucu (R2, S3 veya yerel depolama) gerekir. Bunları etkinleştirmek için EmDash yapılandırmanızda depolamayı ayarlayın."
 
-#: packages/admin/src/router.tsx:2066
+#: packages/admin/src/router.tsx:2070
 msgid "Autosave failed"
 msgstr "Otomatik kaydetme başarısız oldu"
 
@@ -3746,9 +3764,9 @@ msgstr ""
 msgid "Backup settings saved"
 msgstr "Yedekleme ayarları kaydedildi"
 
-#: packages/admin/src/components/Settings.tsx:173
+#: packages/admin/src/components/Settings.tsx:174
 #: packages/admin/src/components/settings/BackupSettings.tsx:145
-#: packages/admin/src/router.tsx:3533
+#: packages/admin/src/router.tsx:3537
 msgid "Backups"
 msgstr "Yedekler"
 
@@ -3780,7 +3798,7 @@ msgstr "Devam etmeden önce:"
 msgid "Between {min} and {max}"
 msgstr "{min} ile {max} arasında"
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:255
+#: packages/admin/src/components/settings/SeoSettings.tsx:261
 msgid "Bing Verification"
 msgstr "Bing Doğrulaması"
 
@@ -3972,7 +3990,7 @@ msgid "Byline schema"
 msgstr "Yazar bilgisi şeması"
 
 #: packages/admin/src/components/Sidebar.tsx:635
-#: packages/admin/src/router.tsx:3944
+#: packages/admin/src/router.tsx:4028
 msgid "Byline Schema"
 msgstr "Yazar bilgisi şeması"
 
@@ -3987,7 +4005,7 @@ msgstr "Yazar bilgisi güncellendi"
 #: packages/admin/src/components/settings/transfer/labels.ts:79
 #: packages/admin/src/components/Sidebar.tsx:601
 #: packages/admin/src/lib/editor-sections.ts:34
-#: packages/admin/src/router.tsx:3933
+#: packages/admin/src/router.tsx:4017
 #: packages/admin/src/routes/bylines.tsx:302
 msgid "Bylines"
 msgstr "Yazar bilgileri"
@@ -4008,7 +4026,7 @@ msgstr "C++"
 #: packages/admin/src/components/ContentTypeEditor.tsx:586
 #: packages/admin/src/components/dashboard/OpsWidgets.tsx:258
 #: packages/admin/src/components/Sidebar.tsx:497
-#: packages/admin/src/router.tsx:643
+#: packages/admin/src/router.tsx:647
 #: packages/admin/src/routes/calendar.tsx:287
 msgid "Calendar"
 msgstr "Takvim"
@@ -4087,10 +4105,10 @@ msgstr ""
 #: packages/admin/src/components/MenuList.tsx:238
 #: packages/admin/src/components/multisite/AccessSection.tsx:469
 #: packages/admin/src/components/multisite/GroupBulkEditDialog.tsx:178
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:316
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:615
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:744
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1217
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:313
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:656
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:785
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1302
 #: packages/admin/src/components/multisite/OrganizationsPage.tsx:261
 #: packages/admin/src/components/multisite/RolesSection.tsx:504
 #: packages/admin/src/components/multisite/SiteSettingsFields.tsx:216
@@ -4136,9 +4154,9 @@ msgstr "{0} yüklemesini iptal et"
 msgid "Cancel import"
 msgstr "İçe aktarmayı iptal et"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1549
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1550
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1669
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1634
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1635
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1754
 msgid "Cancel invitation"
 msgstr ""
 
@@ -4171,7 +4189,7 @@ msgstr "Tema bölümleri silinemiyor"
 msgid "Canonical URL"
 msgstr "Kanonik URL"
 
-#: packages/admin/src/components/PluginManager.tsx:612
+#: packages/admin/src/components/PluginManager.tsx:623
 msgid "Capabilities"
 msgstr "İzinler"
 
@@ -4237,7 +4255,7 @@ msgstr "Değiştir"
 #. placeholder {0}: selectedUser?.name || selectedUser?.email
 #. placeholder {1}: getRoleLabel(selectedUser?.role ?? 0)
 #. placeholder {2}: getRoleLabel(pendingSaveData?.role ?? 0)
-#: packages/admin/src/routes/users.tsx:351
+#: packages/admin/src/routes/users.tsx:368
 msgid "Change <0>{0}</0> from <1>{1}</1> to <2>{2}</2>? They will lose access to higher-level features."
 msgstr "<0>{0}</0>'i <1>{1}</1>'ten <2>{2}</2>'e değiştirmek ister misiniz? Daha üst düzey özelliklere erişimlerini kaybedecekler."
 
@@ -4246,7 +4264,7 @@ msgid "Change deployment settings such as the invitation email."
 msgstr ""
 
 #: packages/admin/src/components/settings/ChangeDomainDialog.tsx:145
-#: packages/admin/src/components/settings/GeneralSettings.tsx:397
+#: packages/admin/src/components/settings/GeneralSettings.tsx:408
 msgid "Change domain"
 msgstr "Alan adını değiştir"
 
@@ -4254,7 +4272,7 @@ msgstr "Alan adını değiştir"
 msgid "Change entry"
 msgstr ""
 
-#: packages/admin/src/components/settings/GeneralSettings.tsx:533
+#: packages/admin/src/components/settings/GeneralSettings.tsx:545
 msgid "Change Favicon"
 msgstr "Favicon'u Değiştir"
 
@@ -4266,11 +4284,11 @@ msgstr ""
 msgid "Change how bylines fill in this detail."
 msgstr ""
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:215
+#: packages/admin/src/components/settings/SeoSettings.tsx:221
 msgid "Change Image"
 msgstr "Resmi Değiştir"
 
-#: packages/admin/src/components/settings/GeneralSettings.tsx:473
+#: packages/admin/src/components/settings/GeneralSettings.tsx:484
 msgid "Change Logo"
 msgstr "Logoyu Değiştir"
 
@@ -4382,7 +4400,7 @@ msgstr "Değişiklik günlüğü"
 msgid "Changes apply everywhere this byline appears."
 msgstr "Değişiklikler bu yazar bilgisinin göründüğü her yere uygulanır."
 
-#: packages/admin/src/router.tsx:2142
+#: packages/admin/src/router.tsx:2146
 msgid "Changes discarded"
 msgstr "Değişikliklerden vazgeçildi"
 
@@ -4408,7 +4426,7 @@ msgstr ""
 msgid "Changing resource access needs a sign-in from the last 5 minutes."
 msgstr ""
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:179
+#: packages/admin/src/components/settings/SeoSettings.tsx:185
 msgid "Character between page title and site name (e.g., \"My Post | My Site\")"
 msgstr "Sayfa başlığı ile site adı arasındaki karakter (ör. \"Gönderim | Sitem\")"
 
@@ -4421,8 +4439,8 @@ msgid "Check and switch"
 msgstr "Kontrol et ve geçiş yap"
 
 #: packages/admin/src/components/plugin-store/DeploymentPluginStorePage.tsx:357
-#: packages/admin/src/components/plugin-store/SitePluginStorePage.tsx:167
-#: packages/admin/src/components/PluginManager.tsx:218
+#: packages/admin/src/components/plugin-store/SitePluginStorePage.tsx:202
+#: packages/admin/src/components/PluginManager.tsx:224
 msgid "Check for updates"
 msgstr "Güncellemeleri kontrol et"
 
@@ -4603,7 +4621,7 @@ msgstr "Boş olmayan bir {0} görseli seçin."
 msgid "Choose a preset"
 msgstr ""
 
-#: packages/admin/src/components/settings/GeneralSettings.tsx:605
+#: packages/admin/src/components/settings/GeneralSettings.tsx:623
 msgid "Choose a recognized timezone for reliable date display."
 msgstr "Tarihlerin doğru gösterilmesi için tanınan bir saat dilimi seçin."
 
@@ -4615,11 +4633,16 @@ msgstr ""
 msgid "Choose a release"
 msgstr ""
 
+#: packages/admin/src/components/users/SitePermissionsPanel.tsx:252
+#: packages/admin/src/components/users/SitePermissionsPanel.tsx:302
+msgid "Choose a role"
+msgstr ""
+
 #: packages/admin/src/components/multisite/SiteSwitcher.tsx:56
 msgid "Choose a site"
 msgstr ""
 
-#: packages/admin/src/components/plugin-store/SitePluginStorePage.tsx:137
+#: packages/admin/src/components/plugin-store/SitePluginStorePage.tsx:172
 msgid "Choose a site to see the plugins you can install on it."
 msgstr ""
 
@@ -4713,7 +4736,7 @@ msgstr "Touch ID'yi veya kullanılabilir başka bir kimlik bilgisi yöneticisini
 msgid "Choose what kind of content the field holds."
 msgstr ""
 
-#: packages/admin/src/components/Settings.tsx:193
+#: packages/admin/src/components/Settings.tsx:194
 msgid "Choose what the navigation and editor sidebars show, and in what order"
 msgstr ""
 
@@ -4753,7 +4776,7 @@ msgstr ""
 msgid "Choose Windows Hello or another available credential manager, then confirm with your PIN, fingerprint, or face."
 msgstr "Windows Hello'yu veya kullanılabilir başka bir kimlik bilgisi yöneticisini seçin, ardından PIN'iniz, parmak iziniz veya yüz tanıma ile onaylayın."
 
-#: packages/admin/src/components/Settings.tsx:207
+#: packages/admin/src/components/Settings.tsx:208
 msgid "Choose your preferred admin language"
 msgstr "Tercih ettiğiniz yönetici dilini seçin"
 
@@ -4842,11 +4865,6 @@ msgstr "{siteName} sitesinde oturum açmak için bu bağlantıya tıklayın:"
 msgid "Click to copy"
 msgstr ""
 
-#. js-lingui-explicit-id
-#: packages/admin/src/locales/server.ts:134
-msgid "visualEditing.close"
-msgstr ""
-
 #: packages/admin/src/components/BulkTagDialog.tsx:275
 #: packages/admin/src/components/calendar/CalendarEntryPanel.tsx:328
 #: packages/admin/src/components/comments/CommentDetail.tsx:60
@@ -4874,6 +4892,11 @@ msgstr ""
 #: packages/admin/src/locales/KumoTranslationsProvider.tsx:13
 msgid "Close"
 msgstr "Kapat"
+
+#. js-lingui-explicit-id
+#: packages/admin/src/locales/server.ts:134
+msgid "visualEditing.close"
+msgstr ""
 
 #: packages/admin/src/components/BylineCreditsEditor.tsx:326
 msgid "Close byline search"
@@ -4936,8 +4959,8 @@ msgstr "Kod bloğu işlemleri"
 msgid "Collapse all"
 msgstr ""
 
-#: packages/admin/src/components/PluginManager.tsx:595
-#: packages/admin/src/components/PluginManager.tsx:600
+#: packages/admin/src/components/PluginManager.tsx:606
+#: packages/admin/src/components/PluginManager.tsx:611
 msgid "Collapse details"
 msgstr "Ayrıntıları daralt"
 
@@ -4954,6 +4977,7 @@ msgstr "meslektaş@example.com"
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:502
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:503
 #: packages/admin/src/components/multisite/RolesSection.tsx:429
+#: packages/admin/src/components/users/SitePermissionsPanel.tsx:450
 msgid "Collection"
 msgstr "Koleksiyon"
 
@@ -4967,9 +4991,9 @@ msgstr "“{0}” koleksiyonunda içerik kayıtları var"
 msgid "Collection “{0}” was created on this site"
 msgstr "“{0}” koleksiyonu bu sitede oluşturuldu"
 
-#: packages/admin/src/router.tsx:926
-#: packages/admin/src/router.tsx:1132
-#: packages/admin/src/router.tsx:2695
+#: packages/admin/src/router.tsx:930
+#: packages/admin/src/router.tsx:1136
+#: packages/admin/src/router.tsx:2699
 msgid "Collection \"{collection}\" not found"
 msgstr ""
 
@@ -5136,7 +5160,7 @@ msgstr ""
 #: packages/admin/src/components/settings/transfer/labels.ts:34
 #: packages/admin/src/components/settings/transfer/labels.ts:88
 #: packages/admin/src/components/Sidebar.tsx:565
-#: packages/admin/src/router.tsx:3226
+#: packages/admin/src/router.tsx:3230
 msgid "Comments"
 msgstr "Yorumlar"
 
@@ -5236,7 +5260,7 @@ msgstr "Onayla"
 msgid "Confirm it's you"
 msgstr ""
 
-#: packages/admin/src/router.tsx:528
+#: packages/admin/src/router.tsx:532
 msgid "Confirm magic link"
 msgstr ""
 
@@ -5290,9 +5314,9 @@ msgid "Connected {0}"
 msgstr "Bağlı {0}"
 
 #: packages/admin/src/components/multisite/ConnectedApplications.tsx:46
-#: packages/admin/src/components/Settings.tsx:138
-#: packages/admin/src/components/Settings.tsx:142
-#: packages/admin/src/router.tsx:3504
+#: packages/admin/src/components/Settings.tsx:139
+#: packages/admin/src/components/Settings.tsx:143
+#: packages/admin/src/router.tsx:3508
 msgid "Connected applications"
 msgstr ""
 
@@ -5321,7 +5345,7 @@ msgstr "içerik"
 #: packages/admin/src/components/SectionEditor.tsx:197
 #: packages/admin/src/components/Sidebar.tsx:470
 #: packages/admin/src/components/Widgets.tsx:986
-#: packages/admin/src/router.tsx:678
+#: packages/admin/src/router.tsx:682
 msgid "Content"
 msgstr "İçerik"
 
@@ -5342,7 +5366,7 @@ msgstr "İçerik Hataları ({0})"
 msgid "Content found:"
 msgstr "Bulunan içerik:"
 
-#: packages/admin/src/router.tsx:2192
+#: packages/admin/src/router.tsx:2196
 msgid "Content has been scheduled for publishing"
 msgstr "İçeriğin yayınlanması planlandı"
 
@@ -5350,7 +5374,7 @@ msgstr "İçeriğin yayınlanması planlandı"
 msgid "Content ID:"
 msgstr "İçerik Kimliği:"
 
-#: packages/admin/src/router.tsx:2093
+#: packages/admin/src/router.tsx:2097
 msgid "Content is now live"
 msgstr "İçerik artık yayında"
 
@@ -5379,11 +5403,11 @@ msgstr "İçerik medyaya geçersiz bir şekilde referans veriyor"
 msgid "Content refers to media that is not in the package"
 msgstr "İçerik, pakette bulunmayan medyaya referans veriyor"
 
-#: packages/admin/src/router.tsx:2118
+#: packages/admin/src/router.tsx:2122
 msgid "Content removed from public view"
 msgstr "İçerik herkese açık görünümden kaldırıldı"
 
-#: packages/admin/src/router.tsx:2204
+#: packages/admin/src/router.tsx:2208
 msgid "Content reverted to draft"
 msgstr "İçerik taslağa geri döndürüldü"
 
@@ -5410,7 +5434,7 @@ msgstr "İçerik türleri"
 #: packages/admin/src/components/AdminCommandPalette.tsx:206
 #: packages/admin/src/components/ContentTypeList.tsx:148
 #: packages/admin/src/components/Sidebar.tsx:631
-#: packages/admin/src/router.tsx:3952
+#: packages/admin/src/router.tsx:4036
 msgid "Content Types"
 msgstr "İçerik Türleri"
 
@@ -5450,7 +5474,7 @@ msgstr "İçe Aktarmaya Devam Et"
 msgid "Continue numbering"
 msgstr "Numaralandırmaya devam et"
 
-#: packages/admin/src/components/settings/GeneralSettings.tsx:414
+#: packages/admin/src/components/settings/GeneralSettings.tsx:425
 msgid "Continue on {handoverHost}"
 msgstr "{handoverHost} adresinde devam et"
 
@@ -5494,9 +5518,9 @@ msgstr "Katkıda Bulunan"
 #: packages/admin/src/components/co-editing/SyncStatus.tsx:240
 #: packages/admin/src/components/editor/CodeBlockNode.tsx:254
 #: packages/admin/src/components/editor/CodeBlockNode.tsx:278
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1111
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1298
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1648
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1196
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1383
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1733
 #: packages/admin/src/components/settings/transfer/CopyableDigest.tsx:43
 #: packages/admin/src/components/settings/transfer/ImportSection.tsx:576
 msgid "Copied"
@@ -5529,12 +5553,12 @@ msgstr "Kopyalama başarısız"
 msgid "Copy invite link"
 msgstr "Davet bağlantısını kopyala"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1298
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1648
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1383
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1733
 msgid "Copy link"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1111
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1196
 msgid "Copy message"
 msgstr ""
 
@@ -5683,7 +5707,7 @@ msgstr ""
 msgid "Couldn’t add the menu item"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1012
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1097
 msgid "Couldn't add this address"
 msgstr ""
 
@@ -5958,7 +5982,7 @@ msgstr ""
 msgid "Create passkey"
 msgstr "Geçiş anahtarı oluştur"
 
-#: packages/admin/src/components/Settings.tsx:154
+#: packages/admin/src/components/Settings.tsx:155
 #: packages/admin/src/components/settings/ApiTokenSettings.tsx:288
 #: packages/admin/src/components/settings/ApiTokenSettings.tsx:322
 #: packages/admin/src/components/settings/ApiTokenSettings.tsx:426
@@ -6101,7 +6125,7 @@ msgid "Created {0}"
 msgstr "{0} oluşturuldu"
 
 #. placeholder {0}: result.locale?.toUpperCase() ?? t`new`
-#: packages/admin/src/router.tsx:2235
+#: packages/admin/src/router.tsx:2239
 msgid "Created {0} translation"
 msgstr "{0} çevirisi oluşturuldu"
 
@@ -6180,10 +6204,10 @@ msgstr ""
 
 #: packages/admin/src/components/FieldEditor.tsx:1924
 #: packages/admin/src/components/FieldEditor.tsx:1927
-#: packages/admin/src/components/Settings.tsx:111
+#: packages/admin/src/components/Settings.tsx:112
 #: packages/admin/src/components/settings/CropPresetSettings.tsx:92
-#: packages/admin/src/router.tsx:3432
-#: packages/admin/src/router.tsx:3433
+#: packages/admin/src/router.tsx:3436
+#: packages/admin/src/router.tsx:3437
 msgid "Crop shapes"
 msgstr ""
 
@@ -6251,9 +6275,14 @@ msgstr "Özel"
 msgid "Custom Fields"
 msgstr "Özel Alanlar"
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:271
+#: packages/admin/src/components/settings/SeoSettings.tsx:277
 msgid "Custom robots.txt content. Leave empty to use the default."
 msgstr "Özel robots.txt içeriği. Varsayılanı kullanmak için boş bırakın."
+
+#: packages/admin/src/components/users/SitePermissionsPanel.tsx:258
+#: packages/admin/src/components/users/SitePermissionsPanel.tsx:264
+msgid "Custom roles"
+msgstr ""
 
 #: packages/admin/src/components/multisite/RolesSection.tsx:129
 msgid "Custom roles grant actions per collection, such as editing and publishing Careers only. Built-in roles stay the default."
@@ -6268,7 +6297,7 @@ msgid "Custom Taxonomies"
 msgstr "Özel Sınıflandırmalar"
 
 #: packages/admin/src/components/ContentEditor.tsx:3750
-#: packages/admin/src/components/Sidebar.tsx:922
+#: packages/admin/src/components/Sidebar.tsx:912
 msgid "Customize sidebar"
 msgstr ""
 
@@ -6297,12 +6326,12 @@ msgstr "Koyu mod varyantı"
 #: packages/admin/src/components/dashboard/DashboardGreeting.tsx:49
 #: packages/admin/src/components/Shell.tsx:95
 #: packages/admin/src/components/Sidebar.tsx:487
-#: packages/admin/src/router.tsx:619
+#: packages/admin/src/router.tsx:623
 msgid "Dashboard"
 msgstr "Kontrol Paneli"
 
 #: packages/admin/src/components/dashboard/OpsWidgets.tsx:438
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:589
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:630
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:178
 msgid "Database"
 msgstr ""
@@ -6339,7 +6368,7 @@ msgstr ""
 msgid "Date field to filter on"
 msgstr "Filtrelenecek tarih alanı"
 
-#: packages/admin/src/components/settings/GeneralSettings.tsx:584
+#: packages/admin/src/components/settings/GeneralSettings.tsx:600
 msgid "Date Format"
 msgstr "Tarih Formatı"
 
@@ -6377,12 +6406,12 @@ msgstr "Varsayılan Rol"
 msgid "Default role:"
 msgstr "Varsayılan rol:"
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:193
+#: packages/admin/src/components/settings/SeoSettings.tsx:199
 msgid "Default social image"
 msgstr "Varsayılan sosyal resim"
 
 #: packages/admin/src/components/MediaUsedIn.tsx:46
-#: packages/admin/src/components/settings/SeoSettings.tsx:184
+#: packages/admin/src/components/settings/SeoSettings.tsx:190
 msgid "Default Social Image"
 msgstr "Varsayılan Sosyal İmaj"
 
@@ -6763,15 +6792,15 @@ msgstr ""
 msgid "Demo"
 msgstr "Demo"
 
-#: packages/admin/src/routes/users.tsx:358
+#: packages/admin/src/routes/users.tsx:375
 msgid "Demote User"
 msgstr "Kullanıcıyı Düşür"
 
-#: packages/admin/src/routes/users.tsx:349
+#: packages/admin/src/routes/users.tsx:366
 msgid "Demote User?"
 msgstr "Kullanıcı Düşürülsün mü?"
 
-#: packages/admin/src/routes/users.tsx:359
+#: packages/admin/src/routes/users.tsx:376
 msgid "Demoting..."
 msgstr "Düşüyor..."
 
@@ -6852,7 +6881,7 @@ msgid "Destination path"
 msgstr "Hedef yolu"
 
 #: packages/admin/src/components/CapabilityConsentDialog.tsx:309
-#: packages/admin/src/components/PluginManager.tsx:657
+#: packages/admin/src/components/PluginManager.tsx:668
 msgid "Destructive"
 msgstr "Yıkıcı"
 
@@ -6881,7 +6910,7 @@ msgstr "Cihaza bağlı"
 msgid "Device-bound passkey"
 msgstr "Cihaza bağlı geçiş anahtarı"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:729
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:770
 msgid "Did this site have its own accounts before it joined? Import them so those people can sign in here, with the roles they had on the site."
 msgstr ""
 
@@ -6913,11 +6942,11 @@ msgstr "Boyutlar:"
 msgid "Disable"
 msgstr "Devre dışı bırak"
 
-#: packages/admin/src/components/PluginManager.tsx:588
+#: packages/admin/src/components/PluginManager.tsx:599
 msgid "Disable plugin"
 msgstr "Eklentiyi devre dışı bırak"
 
-#: packages/admin/src/components/PluginManager.tsx:647
+#: packages/admin/src/components/PluginManager.tsx:658
 msgid "Disable plugin MCP tools"
 msgstr "Eklentinin MCP araçlarını devre dışı bırak"
 
@@ -6926,47 +6955,48 @@ msgstr "Eklentinin MCP araçlarını devre dışı bırak"
 msgid "Disable redirect {0}"
 msgstr ""
 
-#: packages/admin/src/routes/users.tsx:333
+#: packages/admin/src/routes/users.tsx:350
 msgid "Disable User"
 msgstr "Kullanıcıyı Devre Dışı Bırak"
 
-#: packages/admin/src/routes/users.tsx:326
+#: packages/admin/src/routes/users.tsx:343
 msgid "Disable User?"
 msgstr "Kullanıcı Devre Dışı Bırakılsın mı?"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:393
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:390
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:452
 #: packages/admin/src/components/multisite/PeoplePage.tsx:86
 #: packages/admin/src/components/multisite/PeoplePage.tsx:196
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:40
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:222
 #: packages/admin/src/components/plugin-store/DeploymentPluginStorePage.tsx:265
-#: packages/admin/src/components/PluginManager.tsx:475
+#: packages/admin/src/components/PluginManager.tsx:486
 #: packages/admin/src/components/Redirects.tsx:722
 #: packages/admin/src/components/users/UserDetail.tsx:205
 #: packages/admin/src/components/users/UserList.tsx:197
 msgid "Disabled"
 msgstr "Devre dışı"
 
-#: packages/admin/src/components/PluginManager.tsx:709
+#: packages/admin/src/components/PluginManager.tsx:720
 msgid "Disabled:"
 msgstr "Devre dışı:"
 
 #. placeholder {0}: selectedUser?.name || selectedUser?.email
-#: packages/admin/src/routes/users.tsx:328
+#: packages/admin/src/routes/users.tsx:345
 msgid "Disabling <0>{0}</0> will prevent them from logging in until re-enabled. Their content will be preserved."
 msgstr "<0>{0}</0>'in devre dışı bırakılması, yeniden etkinleştirilene kadar oturum açmalarını engelleyecektir. İçerikleri korunacaktır."
 
-#: packages/admin/src/routes/users.tsx:334
+#: packages/admin/src/routes/users.tsx:351
 msgid "Disabling..."
 msgstr "Devre dışı bırakılıyor..."
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:292
-#: packages/admin/src/components/settings/SeoSettings.tsx:302
+#: packages/admin/src/components/settings/SeoSettings.tsx:298
+#: packages/admin/src/components/settings/SeoSettings.tsx:308
 msgid "Disallow AI search and assistants"
 msgstr ""
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:276
-#: packages/admin/src/components/settings/SeoSettings.tsx:286
+#: packages/admin/src/components/settings/SeoSettings.tsx:282
+#: packages/admin/src/components/settings/SeoSettings.tsx:292
 msgid "Disallow AI training"
 msgstr "Yapay zekâ eğitimine izin verme"
 
@@ -7105,7 +7135,7 @@ msgstr "Alan adı"
 msgid "Domain added successfully"
 msgstr "Alan adı başarıyla eklendi"
 
-#: packages/admin/src/components/settings/GeneralSettings.tsx:296
+#: packages/admin/src/components/settings/GeneralSettings.tsx:303
 msgid "Domain changed to {url}"
 msgstr "Alan adı {url} olarak değiştirildi"
 
@@ -7117,7 +7147,7 @@ msgstr "Alan adı kaldırıldı"
 msgid "Domain updated"
 msgstr "Alan adı güncellendi"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:400
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:397
 msgid "Domains"
 msgstr ""
 
@@ -7134,8 +7164,8 @@ msgstr "Eşleştirilmesin"
 #: packages/admin/src/components/ContentList.tsx:1284
 #: packages/admin/src/components/MediaUploadDialog.tsx:498
 #: packages/admin/src/components/multisite/BrandAdminsDialog.tsx:113
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1202
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1448
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1287
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1533
 #: packages/admin/src/components/multisite/RolesSection.tsx:658
 #: packages/admin/src/components/multisite/TeamsSection.tsx:358
 #: packages/admin/src/components/tasks/ForMePage.tsx:470
@@ -7179,7 +7209,7 @@ msgstr "Yedeği indir"
 msgid "Download Backup"
 msgstr "Yedeği İndir"
 
-#: packages/admin/src/components/Settings.tsx:174
+#: packages/admin/src/components/Settings.tsx:175
 #: packages/admin/src/components/settings/BackupSettings.tsx:146
 msgid "Download backups and schedule automatic backups to storage"
 msgstr "Yedekleri indirin ve depolama alanına otomatik yedeklemeler zamanlayın"
@@ -7379,7 +7409,7 @@ msgstr ""
 msgid "Duplicated {name}"
 msgstr ""
 
-#: packages/admin/src/router.tsx:2259
+#: packages/admin/src/router.tsx:2263
 msgid "Duplicated as a new draft"
 msgstr ""
 
@@ -7420,7 +7450,7 @@ msgstr ""
 msgid "Each path segment can contain at most one placeholder, e.g. {0}"
 msgstr "Her yol bölümünde en fazla bir yer tutucu bulunabilir, ör. {0}"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1070
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1155
 msgid "Each person got their own email with a link to accept. They sign in using the address it was sent to."
 msgstr ""
 
@@ -7466,8 +7496,8 @@ msgstr "Düzenle"
 #. placeholder {0}: collection.label
 #. placeholder {0}: domain.domain
 #: packages/admin/src/components/ContentTypeList.tsx:388
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:451
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:689
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:492
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:730
 #: packages/admin/src/components/multisite/RolesSection.tsx:161
 #: packages/admin/src/components/multisite/TeamsSection.tsx:101
 #: packages/admin/src/components/PortableTextEditor.tsx:1405
@@ -7536,12 +7566,12 @@ msgstr "Resim yazısını düzenle"
 msgid "Edit comment"
 msgstr ""
 
-#: packages/admin/src/router.tsx:1176
+#: packages/admin/src/router.tsx:1180
 msgid "Edit content"
 msgstr ""
 
-#: packages/admin/src/router.tsx:4147
-#: packages/admin/src/router.tsx:4166
+#: packages/admin/src/router.tsx:4231
+#: packages/admin/src/router.tsx:4250
 msgid "Edit content type"
 msgstr ""
 
@@ -7597,7 +7627,7 @@ msgid "Edit media alt text, captions, and focal points"
 msgstr "Medya alt metinlerini, resim yazılarını ve odak noktalarını düzenleyin"
 
 #: packages/admin/src/components/MenuEditor.tsx:186
-#: packages/admin/src/router.tsx:3765
+#: packages/admin/src/router.tsx:3802
 msgid "Edit menu"
 msgstr ""
 
@@ -7633,7 +7663,7 @@ msgid "Edit role"
 msgstr "Rolü düzenle"
 
 #: packages/admin/src/components/SectionEditor.tsx:50
-#: packages/admin/src/router.tsx:3897
+#: packages/admin/src/router.tsx:3981
 msgid "Edit section"
 msgstr ""
 
@@ -7779,14 +7809,14 @@ msgstr "em1.…"
 
 #: packages/admin/src/components/InviteAcceptPage.tsx:69
 #: packages/admin/src/components/multisite/BrandAdminsDialog.tsx:104
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:832
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1561
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:935
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1646
 #: packages/admin/src/components/multisite/PeoplePage.tsx:93
 #: packages/admin/src/components/multisite/PeoplePage.tsx:186
-#: packages/admin/src/components/Settings.tsx:165
+#: packages/admin/src/components/Settings.tsx:166
 #: packages/admin/src/components/SignupPage.tsx:220
 #: packages/admin/src/components/users/UserDetail.tsx:158
-#: packages/admin/src/router.tsx:3520
+#: packages/admin/src/router.tsx:3524
 msgid "Email"
 msgstr "E-posta"
 
@@ -7796,15 +7826,15 @@ msgstr "E-posta"
 msgid "Email address"
 msgstr "E-posta adresi"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1130
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1215
 msgid "Email addresses"
 msgstr ""
 
-#: packages/admin/src/components/settings/GeneralSettings.tsx:669
+#: packages/admin/src/components/settings/GeneralSettings.tsx:688
 msgid "Email all users?"
 msgstr "Tüm kullanıcılara e-posta gönderilsin mi?"
 
-#: packages/admin/src/components/settings/GeneralSettings.tsx:426
+#: packages/admin/src/components/settings/GeneralSettings.tsx:437
 msgid "Email every other user a link to the sign-in page at {siteHost}."
 msgstr "Diğer tüm kullanıcılara {siteHost} adresindeki oturum açma sayfasının bağlantısını e-postayla gönderin."
 
@@ -7833,9 +7863,9 @@ msgstr ""
 msgid "Email provider active"
 msgstr "E-posta sağlayıcısı etkin"
 
-#: packages/admin/src/components/Settings.tsx:160
+#: packages/admin/src/components/Settings.tsx:161
 #: packages/admin/src/components/settings/EmailSettings.tsx:181
-#: packages/admin/src/router.tsx:3519
+#: packages/admin/src/router.tsx:3523
 msgid "Email Settings"
 msgstr "E-posta Ayarları"
 
@@ -7843,7 +7873,7 @@ msgstr "E-posta Ayarları"
 msgid "Email settings saved"
 msgstr ""
 
-#: packages/admin/src/components/settings/GeneralSettings.tsx:436
+#: packages/admin/src/components/settings/GeneralSettings.tsx:447
 msgid "Email users"
 msgstr "Kullanıcılara e-posta gönder"
 
@@ -7929,7 +7959,7 @@ msgstr "EmDash mevcut içeriği tarıyor."
 msgid "EmDash never receives your PIN, password, or biometric information."
 msgstr "EmDash PIN'inizi, parolanızı veya biyometrik bilgilerinizi hiçbir zaman almaz."
 
-#: packages/admin/src/router.tsx:2742
+#: packages/admin/src/router.tsx:2746
 msgid "EmDash or this entry’s fields changed since you opened it."
 msgstr ""
 
@@ -7971,11 +8001,11 @@ msgstr "Yorumları etkinleştir"
 msgid "Enable full-text search on this collection"
 msgstr "Bu koleksiyonda tam metin aramasını etkinleştir"
 
-#: packages/admin/src/components/PluginManager.tsx:588
+#: packages/admin/src/components/PluginManager.tsx:599
 msgid "Enable plugin"
 msgstr "Eklentiyi etkinleştir"
 
-#: packages/admin/src/components/PluginManager.tsx:648
+#: packages/admin/src/components/PluginManager.tsx:659
 msgid "Enable plugin MCP tools"
 msgstr "Eklentinin MCP araçlarını etkinleştir"
 
@@ -8105,7 +8135,7 @@ msgstr ""
 msgid "Enter a path that starts with a single /."
 msgstr ""
 
-#: packages/admin/src/components/settings/GeneralSettings.tsx:609
+#: packages/admin/src/components/settings/GeneralSettings.tsx:627
 msgid "Enter a recognized timezone to save"
 msgstr "Kaydetmek için tanınan bir saat dilimi girin"
 
@@ -8255,6 +8285,11 @@ msgid "Entries you publish show up here."
 msgstr ""
 
 #. placeholder {0}: entry ?? ""
+#: packages/admin/src/components/users/SitePermissionsPanel.tsx:394
+msgid "Entry {0} in {collectionName}"
+msgstr ""
+
+#. placeholder {0}: entry ?? ""
 #: packages/admin/src/components/multisite/AccessSection.tsx:139
 msgid "Entry {0} in {collectionName} on {siteName}"
 msgstr ""
@@ -8276,7 +8311,7 @@ msgstr "bağlantı veren taraftaki kayıt"
 #: packages/admin/src/components/MenuEditor.tsx:358
 #: packages/admin/src/components/SetupWizard.tsx:609
 #: packages/admin/src/components/TaxonomyManager.tsx:1127
-#: packages/admin/src/router.tsx:4534
+#: packages/admin/src/router.tsx:4618
 msgid "Error"
 msgstr "Hata"
 
@@ -8320,7 +8355,7 @@ msgstr ""
 msgid "Every imported record and media file was read back and matched the package. Keep this receipt as a record of the transfer."
 msgstr "İçe aktarılan her kayıt ve medya dosyası yeniden okundu ve paketle eşleşti. Bu doğrulama kaydını aktarımın belgesi olarak saklayın."
 
-#: packages/admin/src/components/settings/GeneralSettings.tsx:670
+#: packages/admin/src/components/settings/GeneralSettings.tsx:689
 msgid "Every other user with an active account gets an email saying the site is now at {siteHost}, with a link to sign in there. Passkeys from another address don't work at {siteHost}, so users sign in with an email link and add a new passkey."
 msgstr "Etkin hesabı olan diğer tüm kullanıcılara, sitenin artık {siteHost} adresinde olduğunu belirten ve oturum açma bağlantısı içeren bir e-posta gönderilir. Başka bir adreste oluşturulan geçiş anahtarları {siteHost} adresinde çalışmaz. Kullanıcıların e-posta bağlantısıyla oturum açıp yeni bir geçiş anahtarı eklemesi gerekir."
 
@@ -8340,6 +8375,10 @@ msgstr "Bu eklentinin yayınlanan her sürümü geri çekildi veya doğrulanamad
 msgid "Every relationship this content type takes part in goes too:"
 msgstr "Bu içerik türünün dahil olduğu tüm ilişkiler de silinir:"
 
+#: packages/admin/src/components/users/SitePermissionsPanel.tsx:274
+msgid "Every site"
+msgstr ""
+
 #: packages/admin/src/components/multisite/GroupAssetPanel.tsx:358
 msgid "Every use shows the new file straight away, on {usageSummary}. The URL stays the same, so caches may show the old file for a short while."
 msgstr ""
@@ -8349,8 +8388,8 @@ msgstr ""
 msgid "Everyone in {0} is in this team."
 msgstr ""
 
-#: packages/admin/src/routes/users.tsx:56
-msgid "Everyone in this site's organization can work on it with their organization role. Add or remove people, and change roles, on the organization's page."
+#: packages/admin/src/routes/users.tsx:57
+msgid "Everyone in this site's organization can work on it with their organization role. Open a person to change their permissions on this site. Add or remove people on the organization's page."
 msgstr ""
 
 #: packages/admin/src/components/multisite/PeoplePage.tsx:67
@@ -8369,7 +8408,7 @@ msgstr ""
 msgid "Exact group name..."
 msgstr ""
 
-#: packages/admin/src/components/settings/GeneralSettings.tsx:590
+#: packages/admin/src/components/settings/GeneralSettings.tsx:606
 msgid "Example: {pattern} → {preview}"
 msgstr "Örnek: {pattern} → {preview}"
 
@@ -8394,12 +8433,12 @@ msgstr "Var"
 msgid "Expand all"
 msgstr ""
 
-#: packages/admin/src/components/PluginManager.tsx:595
-#: packages/admin/src/components/PluginManager.tsx:600
+#: packages/admin/src/components/PluginManager.tsx:606
+#: packages/admin/src/components/PluginManager.tsx:611
 msgid "Expand details"
 msgstr "Ayrıntıları genişlet"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1524
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1609
 #: packages/admin/src/components/settings/transfer/ExportSection.tsx:303
 #: packages/admin/src/components/settings/transfer/ExportSection.tsx:307
 msgid "Expired"
@@ -8409,8 +8448,8 @@ msgstr "Süresi doldu"
 msgid "Expired licences"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1586
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1629
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1671
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1714
 msgid "Expires"
 msgstr ""
 
@@ -8583,7 +8622,7 @@ msgstr "İçe aktarma iptal edilemedi"
 msgid "Failed to cancel invitation"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:811
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:855
 #: packages/admin/src/lib/api/multisite.ts:442
 msgid "Failed to change role"
 msgstr ""
@@ -8639,7 +8678,7 @@ msgstr "İçe aktarmaya devam edilemedi"
 msgid "Failed to create {0}"
 msgstr "{0} oluşturulamadı"
 
-#: packages/admin/src/components/settings/GeneralSettings.tsx:226
+#: packages/admin/src/components/settings/GeneralSettings.tsx:233
 #: packages/admin/src/lib/api/settings.ts:115
 msgid "Failed to create a sign-in link"
 msgstr "Oturum açma bağlantısı oluşturulamadı"
@@ -8760,7 +8799,7 @@ msgid "Failed to create the team"
 msgstr ""
 
 #: packages/admin/src/components/TaxonomySidebar.tsx:874
-#: packages/admin/src/router.tsx:2240
+#: packages/admin/src/router.tsx:2244
 msgid "Failed to create translation"
 msgstr "Çeviri oluşturulamadı"
 
@@ -8772,7 +8811,7 @@ msgstr "Widget oluşturulamadı"
 msgid "Failed to create widget area"
 msgstr "Widget alanı oluşturulamadı"
 
-#: packages/admin/src/router.tsx:905
+#: packages/admin/src/router.tsx:909
 msgid "Failed to delete"
 msgstr "Silinemedi"
 
@@ -8892,7 +8931,7 @@ msgstr "Widget alanı silinemedi"
 msgid "Failed to deny request"
 msgstr "İstek reddedilemedi"
 
-#: packages/admin/src/components/PluginManager.tsx:167
+#: packages/admin/src/components/PluginManager.tsx:171
 #: packages/admin/src/lib/api/plugins.ts:161
 msgid "Failed to disable plugin"
 msgstr "Eklenti devre dışı bırakılamadı"
@@ -8926,8 +8965,8 @@ msgstr "Hoş geldiniz reddedilemedi"
 msgid "Failed to download a package file"
 msgstr "Bir paket dosyası indirilemedi"
 
-#: packages/admin/src/router.tsx:836
-#: packages/admin/src/router.tsx:2263
+#: packages/admin/src/router.tsx:840
+#: packages/admin/src/router.tsx:2267
 msgid "Failed to duplicate"
 msgstr "Kopyalanamadı"
 
@@ -8943,7 +8982,7 @@ msgstr ""
 msgid "Failed to email users"
 msgstr "Kullanıcılara e-posta gönderilemedi"
 
-#: packages/admin/src/components/PluginManager.tsx:148
+#: packages/admin/src/components/PluginManager.tsx:152
 #: packages/admin/src/lib/api/plugins.ts:147
 msgid "Failed to enable plugin"
 msgstr "Eklenti etkinleştirilemedi"
@@ -9198,7 +9237,7 @@ msgstr "Güncelleme durumu getirilemedi"
 #: packages/admin/src/lib/api/current-user.ts:43
 #: packages/admin/src/lib/api/users.ts:91
 #: packages/admin/src/lib/api/users.ts:96
-#: packages/admin/src/router.tsx:3247
+#: packages/admin/src/router.tsx:3251
 msgid "Failed to fetch user"
 msgstr "Kullanıcı getirilemedi"
 
@@ -9279,7 +9318,7 @@ msgstr "Medya içe aktarılamadı"
 msgid "Failed to install plugin"
 msgstr "Eklenti yüklenemedi"
 
-#: packages/admin/src/components/plugin-store/SitePluginStorePage.tsx:55
+#: packages/admin/src/components/plugin-store/SitePluginStorePage.tsx:111
 #: packages/admin/src/lib/api/plugin-store.ts:98
 msgid "Failed to install the plugin"
 msgstr ""
@@ -9300,7 +9339,7 @@ msgstr "Yüklenecek dosyalar listelenemedi"
 msgid "Failed to load access"
 msgstr ""
 
-#: packages/admin/src/router.tsx:603
+#: packages/admin/src/router.tsx:607
 msgid "Failed to load admin"
 msgstr "Yönetici yüklenemedi"
 
@@ -9397,6 +9436,7 @@ msgid "Failed to load notifications"
 msgstr ""
 
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:167
+#: packages/admin/src/components/users/SitePermissionsPanel.tsx:76
 #: packages/admin/src/lib/api/multisite.ts:256
 msgid "Failed to load organization"
 msgstr ""
@@ -9430,7 +9470,7 @@ msgid "Failed to load plugin settings"
 msgstr "Eklenti ayarları yüklenemedi"
 
 #. placeholder {0}: error.message
-#: packages/admin/src/components/PluginManager.tsx:196
+#: packages/admin/src/components/PluginManager.tsx:202
 msgid "Failed to load plugins: {0}"
 msgstr "Eklentiler yüklenemedi: {0}"
 
@@ -9486,7 +9526,7 @@ msgstr ""
 msgid "Failed to load the dashboard overview"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1362
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1447
 #: packages/admin/src/lib/api/multisite.ts:480
 msgid "Failed to load the email preview"
 msgstr ""
@@ -9545,7 +9585,7 @@ msgid "Failed to load upload rules"
 msgstr ""
 
 #. placeholder {0}: usersQuery.error.message
-#: packages/admin/src/routes/users.tsx:235
+#: packages/admin/src/routes/users.tsx:237
 msgid "Failed to load users: {0}"
 msgstr "Kullanıcılar yüklenemedi: {0}"
 
@@ -9580,7 +9620,7 @@ msgid "Failed to open the site"
 msgstr ""
 
 #: packages/admin/src/lib/api/comments.ts:131
-#: packages/admin/src/router.tsx:3336
+#: packages/admin/src/router.tsx:3340
 msgid "Failed to perform bulk action"
 msgstr "Toplu işlem gerçekleştirilemedi"
 
@@ -9597,9 +9637,9 @@ msgstr "İçe aktarma hazırlanamadı"
 msgid "Failed to probe URL"
 msgstr "URL denetlenemedi"
 
-#: packages/admin/src/router.tsx:861
-#: packages/admin/src/router.tsx:2098
-#: packages/admin/src/router.tsx:2473
+#: packages/admin/src/router.tsx:865
+#: packages/admin/src/router.tsx:2102
+#: packages/admin/src/router.tsx:2477
 msgid "Failed to publish"
 msgstr "Yayınlanamadı"
 
@@ -9619,7 +9659,7 @@ msgstr "Yazar bilgisi alanı kullanımı okunamadı"
 msgid "Failed to read the backup file"
 msgstr ""
 
-#: packages/admin/src/router.tsx:4006
+#: packages/admin/src/router.tsx:4090
 msgid "Failed to register {slug}"
 msgstr "{slug} kaydedilemedi"
 
@@ -9722,12 +9762,12 @@ msgstr ""
 msgid "Failed to request changes"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1508
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1593
 #: packages/admin/src/lib/api/multisite.ts:467
 msgid "Failed to resend the invitation"
 msgstr ""
 
-#: packages/admin/src/router.tsx:810
+#: packages/admin/src/router.tsx:814
 msgid "Failed to restore"
 msgstr "Geri yüklenemedi"
 
@@ -9765,9 +9805,9 @@ msgstr ""
 
 #: packages/admin/src/components/ContentEditor.tsx:3790
 #: packages/admin/src/components/ContentEditor.tsx:4042
-#: packages/admin/src/router.tsx:1060
-#: packages/admin/src/router.tsx:1916
-#: packages/admin/src/router.tsx:4200
+#: packages/admin/src/router.tsx:1064
+#: packages/admin/src/router.tsx:1920
+#: packages/admin/src/router.tsx:4284
 msgid "Failed to save"
 msgstr "Kaydedilemedi"
 
@@ -9795,9 +9835,9 @@ msgid "Failed to save review settings"
 msgstr ""
 
 #: packages/admin/src/components/PluginSettings.tsx:75
-#: packages/admin/src/components/settings/GeneralSettings.tsx:101
-#: packages/admin/src/components/settings/GeneralSettings.tsx:213
-#: packages/admin/src/components/settings/SeoSettings.tsx:87
+#: packages/admin/src/components/settings/GeneralSettings.tsx:107
+#: packages/admin/src/components/settings/GeneralSettings.tsx:220
+#: packages/admin/src/components/settings/SeoSettings.tsx:93
 #: packages/admin/src/components/settings/SocialSettings.tsx:66
 msgid "Failed to save settings"
 msgstr "Ayarlar kaydedilemedi"
@@ -9922,8 +9962,8 @@ msgstr ""
 msgid "Failed to uninstall plugin"
 msgstr "Eklenti kaldırılamadı"
 
-#: packages/admin/src/router.tsx:2123
-#: packages/admin/src/router.tsx:2520
+#: packages/admin/src/router.tsx:2127
+#: packages/admin/src/router.tsx:2524
 msgid "Failed to unpublish"
 msgstr "Yayından kaldırılamadı"
 
@@ -9931,8 +9971,8 @@ msgstr "Yayından kaldırılamadı"
 msgid "Failed to unpublish content"
 msgstr "İçerik yayından kaldırılamadı"
 
-#: packages/admin/src/router.tsx:2210
-#: packages/admin/src/router.tsx:2614
+#: packages/admin/src/router.tsx:2214
+#: packages/admin/src/router.tsx:2618
 msgid "Failed to unschedule"
 msgstr "Planlama iptal edilemedi"
 
@@ -9944,7 +9984,7 @@ msgstr "İçerik zamanlaması kaldırılamadı"
 msgid "Failed to unschedule the release"
 msgstr ""
 
-#: packages/admin/src/router.tsx:884
+#: packages/admin/src/router.tsx:888
 msgid "Failed to update"
 msgstr "Güncelleme başarısız oldu"
 
@@ -10009,7 +10049,7 @@ msgstr "Menü güncellenemedi"
 msgid "Failed to update menu item"
 msgstr "Menü öğesi güncellenemedi"
 
-#: packages/admin/src/components/PluginManager.tsx:356
+#: packages/admin/src/components/PluginManager.tsx:367
 #: packages/admin/src/lib/api/marketplace.ts:373
 #: packages/admin/src/lib/api/registry.ts:878
 msgid "Failed to update plugin"
@@ -10043,7 +10083,7 @@ msgstr "Ayarlar güncellenemedi"
 msgid "Failed to update site"
 msgstr ""
 
-#: packages/admin/src/router.tsx:3300
+#: packages/admin/src/router.tsx:3304
 msgid "Failed to update status"
 msgstr "Durum güncellenemedi"
 
@@ -10108,8 +10148,8 @@ msgid "FAQ"
 msgstr "SSS"
 
 #: packages/admin/src/components/MediaUsedIn.tsx:45
-#: packages/admin/src/components/settings/GeneralSettings.tsx:504
-#: packages/admin/src/components/settings/GeneralSettings.tsx:511
+#: packages/admin/src/components/settings/GeneralSettings.tsx:516
+#: packages/admin/src/components/settings/GeneralSettings.tsx:523
 msgid "Favicon"
 msgstr "Site simgesi"
 
@@ -10303,7 +10343,7 @@ msgstr ""
 msgid "Find files in this site's storage that are not in the media library yet, and add them."
 msgstr ""
 
-#: packages/admin/src/router.tsx:1308
+#: packages/admin/src/router.tsx:1312
 msgid "Find it in this entry’s revisions."
 msgstr ""
 
@@ -10381,7 +10421,7 @@ msgstr ""
 #: packages/admin/src/components/multisite/GroupAssetPanel.tsx:226
 #: packages/admin/src/components/multisite/GroupBulkEditDialog.tsx:139
 #: packages/admin/src/components/multisite/GroupLibraryPage.tsx:436
-#: packages/admin/src/router.tsx:3152
+#: packages/admin/src/router.tsx:3156
 msgid "Folder"
 msgstr "Klasör"
 
@@ -10389,7 +10429,7 @@ msgstr "Klasör"
 msgid "Folder deleted"
 msgstr "Klasör silindi"
 
-#: packages/admin/src/router.tsx:2931
+#: packages/admin/src/router.tsx:2935
 msgid "Folder no longer exists"
 msgstr "Klasör artık mevcut değil"
 
@@ -10455,7 +10495,7 @@ msgstr ""
 #: packages/admin/src/components/Sidebar.tsx:490
 #: packages/admin/src/components/tasks/ForMePage.tsx:398
 #: packages/admin/src/components/tasks/ForMePage.tsx:488
-#: packages/admin/src/router.tsx:659
+#: packages/admin/src/router.tsx:663
 msgid "For me"
 msgstr ""
 
@@ -10536,13 +10576,13 @@ msgstr "Galeri"
 msgid "Gallery settings"
 msgstr "Galeri ayarları"
 
-#: packages/admin/src/components/Settings.tsx:65
-#: packages/admin/src/router.tsx:3575
+#: packages/admin/src/components/Settings.tsx:66
+#: packages/admin/src/router.tsx:3579
 msgid "General"
 msgstr "Genel"
 
-#: packages/admin/src/components/settings/GeneralSettings.tsx:311
-#: packages/admin/src/router.tsx:3574
+#: packages/admin/src/components/settings/GeneralSettings.tsx:318
+#: packages/admin/src/router.tsx:3578
 msgid "General Settings"
 msgstr "Genel Ayarlar"
 
@@ -10562,8 +10602,12 @@ msgstr "GitHub"
 msgid "GitHub access"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1420
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1505
 msgid "Give {label} a different role on a site, or keep their organization role."
+msgstr ""
+
+#: packages/admin/src/components/users/SitePermissionsPanel.tsx:296
+msgid "Give a role"
 msgstr ""
 
 #: packages/admin/src/components/settings/ApiTokenSettings.tsx:145
@@ -10575,6 +10619,7 @@ msgid "Give each shape a name editors recognize and its width-to-height ratio, s
 msgstr ""
 
 #: packages/admin/src/components/multisite/RolesSection.tsx:664
+#: packages/admin/src/components/users/SitePermissionsPanel.tsx:316
 msgid "Give role"
 msgstr ""
 
@@ -10606,7 +10651,7 @@ msgstr "Git"
 msgid "Go back to editing first."
 msgstr "Önce düzenlemeye dönün."
 
-#: packages/admin/src/components/settings/GeneralSettings.tsx:136
+#: packages/admin/src/components/settings/GeneralSettings.tsx:143
 msgid "Go live"
 msgstr ""
 
@@ -10619,7 +10664,7 @@ msgid "Go to block"
 msgstr ""
 
 #: packages/admin/src/components/WordPressImport.tsx:2527
-#: packages/admin/src/router.tsx:4554
+#: packages/admin/src/router.tsx:4638
 msgid "Go to Dashboard"
 msgstr "Kontrol Paneline Git"
 
@@ -10667,13 +10712,14 @@ msgstr ""
 msgid "Good morning, {name}"
 msgstr ""
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:246
+#: packages/admin/src/components/settings/SeoSettings.tsx:252
 msgid "Google Verification"
 msgstr "Google Doğrulaması"
 
 #: packages/admin/src/components/multisite/AccessSection.tsx:256
 #: packages/admin/src/components/multisite/AccessSection.tsx:385
 #: packages/admin/src/components/multisite/AccessSection.tsx:471
+#: packages/admin/src/components/users/SitePermissionsPanel.tsx:484
 msgid "Grant access"
 msgstr ""
 
@@ -10686,6 +10732,7 @@ msgid "Granted"
 msgstr ""
 
 #: packages/admin/src/components/multisite/AccessSection.tsx:471
+#: packages/admin/src/components/users/SitePermissionsPanel.tsx:484
 msgid "Granting..."
 msgstr ""
 
@@ -10720,7 +10767,7 @@ msgstr ""
 #: packages/admin/src/components/MediaPickerModal.tsx:434
 #: packages/admin/src/components/multisite/GroupLibraryPage.tsx:62
 #: packages/admin/src/components/multisite/OrganizationsPage.tsx:155
-#: packages/admin/src/router.tsx:3836
+#: packages/admin/src/router.tsx:3873
 msgid "Group library"
 msgstr ""
 
@@ -10844,7 +10891,7 @@ msgid "Height"
 msgstr "Yükseklik"
 
 #. placeholder {0}: org.name
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1025
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1110
 msgid ""
 "Hello,\n"
 "\n"
@@ -10868,7 +10915,7 @@ msgstr "Hero Banner"
 msgid "hero, banner, cta"
 msgstr "kahraman, afiş, cta"
 
-#: packages/admin/src/components/settings/GeneralSettings.tsx:119
+#: packages/admin/src/components/settings/GeneralSettings.tsx:125
 msgid "Hidden from search engines"
 msgstr ""
 
@@ -10886,7 +10933,7 @@ msgstr ""
 msgid "Hide earlier entries"
 msgstr "Önceki kayıtları gizle"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1180
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1265
 msgid "Hide email preview"
 msgstr ""
 
@@ -10966,7 +11013,7 @@ msgstr ""
 msgid "Homepage"
 msgstr "Ana sayfa"
 
-#: packages/admin/src/components/PluginManager.tsx:519
+#: packages/admin/src/components/PluginManager.tsx:530
 msgid "Hooks"
 msgstr "Kancalar"
 
@@ -10988,7 +11035,7 @@ msgstr ""
 msgid "Host and user are required."
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:581
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:622
 #: packages/admin/src/components/multisite/SiteSettingsFields.tsx:257
 msgid "Hostnames"
 msgstr ""
@@ -11236,7 +11283,7 @@ msgstr ""
 #: packages/admin/src/components/AdminCommandPalette.tsx:248
 #: packages/admin/src/components/MediaLibrary.tsx:862
 #: packages/admin/src/components/settings/transfer/ImportSection.tsx:210
-#: packages/admin/src/components/Sidebar.tsx:688
+#: packages/admin/src/components/Sidebar.tsx:678
 #: packages/admin/src/components/WordPressImport.tsx:793
 msgid "Import"
 msgstr "İçe aktar"
@@ -11254,7 +11301,7 @@ msgstr "Site paketi içe aktar"
 msgid "Import a site package into this site while it is empty, overwriting its initial setup. Admin includes this; choose it instead of Admin to give an agent narrower access."
 msgstr "Boş durumdaki bu siteye bir site paketini içe aktararak ilk kurulumunun üzerine yazın. Yönetici yetkisi bunu da içerir; bir ajana daha dar erişim vermek için Yönetici yerine bunu seçin."
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:737
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:778
 msgid "Import accounts"
 msgstr ""
 
@@ -11298,7 +11345,7 @@ msgid "Import from storage"
 msgstr ""
 
 #: packages/admin/src/components/WordPressImport.tsx:746
-#: packages/admin/src/router.tsx:3750
+#: packages/admin/src/router.tsx:3787
 msgid "Import from WordPress"
 msgstr "WordPress'ten içe aktar"
 
@@ -11334,7 +11381,7 @@ msgstr "EmDash Exporter ile içe aktar"
 msgid "Imported"
 msgstr "İçe aktarıldı"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:647
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:688
 msgid "Imported {imported} accounts, {linked} already here"
 msgstr ""
 
@@ -11389,7 +11436,7 @@ msgstr "Yeniden kullanılabilir bloklar içe aktarılıyor..."
 msgid "Importing terms and bylines"
 msgstr "Terimler ve yazar bilgileri içe aktarılıyor"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:737
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:778
 msgid "Importing..."
 msgstr ""
 
@@ -11579,7 +11626,7 @@ msgstr "instagram"
 
 #: packages/admin/src/components/MarketplacePluginDetail.tsx:214
 #: packages/admin/src/components/plugin-store/DeploymentPluginStorePage.tsx:288
-#: packages/admin/src/components/plugin-store/SitePluginStorePage.tsx:93
+#: packages/admin/src/components/plugin-store/SitePluginStorePage.tsx:142
 #: packages/admin/src/components/RegistryPluginDetail.tsx:646
 msgid "Install"
 msgstr "Yükle"
@@ -11617,17 +11664,19 @@ msgstr "Eklenti kurulumu yapılamıyor."
 #: packages/admin/src/components/MarketplaceBrowse.tsx:263
 #: packages/admin/src/components/MarketplacePluginDetail.tsx:195
 #: packages/admin/src/components/plugin-store/DeploymentPluginStorePage.tsx:268
+#: packages/admin/src/components/plugin-store/SitePluginStorePage.tsx:130
 #: packages/admin/src/components/RegistryBrowse.tsx:234
 #: packages/admin/src/components/RegistryPluginDetail.tsx:631
+#: packages/admin/src/router.tsx:3648
 msgid "Installed"
 msgstr "Yüklendi"
 
 #. placeholder {0}: plugin.marketplaceVersion || plugin.version
-#: packages/admin/src/components/PluginManager.tsx:676
+#: packages/admin/src/components/PluginManager.tsx:687
 msgid "Installed from marketplace (v{0})"
 msgstr "Pazar yerinden yüklendi (v{0})"
 
-#: packages/admin/src/components/PluginManager.tsx:697
+#: packages/admin/src/components/PluginManager.tsx:708
 msgid "Installed:"
 msgstr "Kurulu:"
 
@@ -11665,36 +11714,36 @@ msgstr "Geçersiz bağlantı"
 msgid "Invalid port"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1371
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1456
 msgid "Invitation email preview"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1634
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1719
 msgid "Invitation link"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1500
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1585
 msgid "Invitation renewed until {until}"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1490
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1575
 msgid "Invitation renewed, but the email wasn't sent"
 msgstr ""
 
 #. placeholder {0}: result.email
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1483
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1568
 msgid "Invitation sent to {0}"
 msgstr ""
 
-#: packages/admin/src/routes/users.tsx:157
+#: packages/admin/src/routes/users.tsx:159
 msgid "Invitation sent to {email}"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:237
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:193
 msgid "Invitations"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1065
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1150
 msgid "Invitations sent"
 msgstr ""
 
@@ -11723,7 +11772,7 @@ msgstr "Davet doğrulanamadı"
 msgid "Invite your first team member"
 msgstr "İlk ekip üyenizi davet edin"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1273
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1358
 msgid "Invited"
 msgstr ""
 
@@ -11768,11 +11817,11 @@ msgstr ""
 msgid "It is stored by the authenticator or credential manager you selected in the secure system prompt."
 msgstr "Seçtiğiniz kimlik doğrulayıcı veya kimlik bilgisi yöneticisi, geçiş anahtarını güvenli sistem istemi üzerinden kaydeder."
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1484
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1569
 msgid "It now expires {until}."
 msgstr ""
 
-#: packages/admin/src/components/plugin-store/SitePluginStorePage.tsx:106
+#: packages/admin/src/components/plugin-store/SitePluginStorePage.tsx:77
 msgid "It stops running on {siteName}. Its stored data stays, so installing it again picks up where it left off."
 msgstr ""
 
@@ -11780,7 +11829,7 @@ msgstr ""
 msgid "It was started somewhere else, so its plan can no longer be changed. Its progress will appear here."
 msgstr "Başka bir yerden başlatıldığı için planı artık değiştirilemez. İlerlemesi burada görünecek."
 
-#: packages/admin/src/router.tsx:2763
+#: packages/admin/src/router.tsx:2767
 msgid "It’s shown read-only. An entry in Trash can be restored from there."
 msgstr ""
 
@@ -11882,12 +11931,12 @@ msgstr ""
 msgid "Joining…"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1624
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1709
 msgid "Joins"
 msgstr ""
 
 #. placeholder {0}: teamNames(invite.teamIds)
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1580
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1665
 msgid "Joins {0}"
 msgstr ""
 
@@ -12014,8 +12063,8 @@ msgstr "Yatay"
 
 #: packages/admin/src/components/auth/SignInLayout.tsx:23
 #: packages/admin/src/components/editor/CodeBlockNode.tsx:286
-#: packages/admin/src/components/Settings.tsx:205
-#: packages/admin/src/components/Settings.tsx:219
+#: packages/admin/src/components/Settings.tsx:206
+#: packages/admin/src/components/Settings.tsx:220
 msgid "Language"
 msgstr "Dil"
 
@@ -12042,7 +12091,7 @@ msgstr ""
 msgid "Last edited"
 msgstr "Son düzenleme"
 
-#: packages/admin/src/components/PluginManager.tsx:703
+#: packages/admin/src/components/PluginManager.tsx:714
 msgid "Last enabled:"
 msgstr "Son etkinleştirilen:"
 
@@ -12283,7 +12332,7 @@ msgid "Links from"
 msgstr "Bağlantı kaynağı"
 
 #. placeholder {0}: siteDomain.configuredUrl
-#: packages/admin/src/components/settings/GeneralSettings.tsx:383
+#: packages/admin/src/components/settings/GeneralSettings.tsx:390
 msgid "Links in emails and plugins use {0}, set by the deployment configuration."
 msgstr "E-postalardaki ve eklentilerdeki bağlantılar, dağıtım yapılandırmasında belirlenen {0} adresini kullanır."
 
@@ -12321,7 +12370,7 @@ msgstr "Liste görünümü"
 msgid "Listed"
 msgstr ""
 
-#: packages/admin/src/components/settings/GeneralSettings.tsx:117
+#: packages/admin/src/components/settings/GeneralSettings.tsx:123
 msgid "Live"
 msgstr ""
 
@@ -12345,8 +12394,8 @@ msgstr "Yayındaki sürüm"
 msgid "Live View"
 msgstr "Canlı Görünüm"
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:308
-#: packages/admin/src/components/settings/SeoSettings.tsx:312
+#: packages/admin/src/components/settings/SeoSettings.tsx:314
+#: packages/admin/src/components/settings/SeoSettings.tsx:318
 msgid "llms.txt"
 msgstr ""
 
@@ -12385,7 +12434,7 @@ msgstr "Önizlemeyi yükle"
 #: packages/admin/src/components/calendar/CalendarToolbar.tsx:113
 #: packages/admin/src/components/ContentEditor.tsx:3451
 #: packages/admin/src/components/dashboard/AllCompanies.tsx:228
-#: packages/admin/src/router.tsx:4509
+#: packages/admin/src/router.tsx:4593
 msgid "Loading"
 msgstr "Yükleniyor"
 
@@ -12414,8 +12463,8 @@ msgstr "Koleksiyonlar yükleniyor..."
 msgid "Loading comments..."
 msgstr "Yorumlar yükleniyor..."
 
-#: packages/admin/src/router.tsx:4511
-#: packages/admin/src/router.tsx:4523
+#: packages/admin/src/router.tsx:4595
+#: packages/admin/src/router.tsx:4607
 msgid "Loading configuration..."
 msgstr "Yapılandırma yükleniyor..."
 
@@ -12469,7 +12518,7 @@ msgstr ""
 msgid "Loading plugin panel"
 msgstr "Eklenti paneli yükleniyor"
 
-#: packages/admin/src/components/PluginManager.tsx:187
+#: packages/admin/src/components/PluginManager.tsx:192
 msgid "Loading plugins..."
 msgstr "Eklentiler yükleniyor..."
 
@@ -12477,7 +12526,7 @@ msgstr "Eklentiler yükleniyor..."
 msgid "Loading preview"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1357
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1442
 msgid "Loading preview..."
 msgstr ""
 
@@ -12501,9 +12550,9 @@ msgstr "Bölümler yükleniyor..."
 
 #: packages/admin/src/components/PluginSettings.tsx:121
 #: packages/admin/src/components/settings/CropPresetSettings.tsx:103
-#: packages/admin/src/components/settings/GeneralSettings.tsx:322
+#: packages/admin/src/components/settings/GeneralSettings.tsx:329
 #: packages/admin/src/components/settings/ReviewSettings.tsx:95
-#: packages/admin/src/components/settings/SeoSettings.tsx:139
+#: packages/admin/src/components/settings/SeoSettings.tsx:145
 #: packages/admin/src/components/settings/SocialSettings.tsx:100
 #: packages/admin/src/components/settings/UploadSettings.tsx:124
 msgid "Loading settings..."
@@ -12580,6 +12629,7 @@ msgstr "Widget'lar yükleniyor..."
 #: packages/admin/src/components/ThemeMarketplaceBrowse.tsx:170
 #: packages/admin/src/components/ThemeMarketplaceBrowse.tsx:244
 #: packages/admin/src/components/ThemeMarketplaceDetail.tsx:143
+#: packages/admin/src/components/users/SitePermissionsPanel.tsx:71
 #: packages/admin/src/components/users/UserList.tsx:165
 #: packages/admin/src/routes/bylines.tsx:491
 msgid "Loading..."
@@ -12635,7 +12685,7 @@ msgstr "En boy oranını kilitle"
 msgid "Locked because this field has stored values. Delete the values (or the field) to change this."
 msgstr "Bu alanda kayıtlı değerler olduğundan kilitlendi. Bunu değiştirmek için değerleri (veya alanı) silin."
 
-#: packages/admin/src/router.tsx:514
+#: packages/admin/src/router.tsx:518
 msgid "Log in"
 msgstr ""
 
@@ -12645,8 +12695,8 @@ msgstr "Oturumu kapat"
 
 #: packages/admin/src/components/MediaUsedIn.tsx:44
 #: packages/admin/src/components/multisite/SiteSettingsFields.tsx:58
-#: packages/admin/src/components/settings/GeneralSettings.tsx:444
-#: packages/admin/src/components/settings/GeneralSettings.tsx:451
+#: packages/admin/src/components/settings/GeneralSettings.tsx:455
+#: packages/admin/src/components/settings/GeneralSettings.tsx:462
 msgid "Logo"
 msgstr "Logo"
 
@@ -12715,7 +12765,8 @@ msgstr "Ana Kenar Çubuğu"
 msgid "Make primary"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:420
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:417
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:472
 #: packages/admin/src/components/Sidebar.tsx:471
 msgid "Manage"
 msgstr "Yönetim"
@@ -12738,11 +12789,11 @@ msgstr "Widget alanlarınızdaki içerik widget'larını yönetin"
 msgid "Manage every file"
 msgstr ""
 
-#: packages/admin/src/components/PluginManager.tsx:207
+#: packages/admin/src/components/PluginManager.tsx:213
 msgid "Manage installed plugins. Enable or disable plugins to control their functionality."
 msgstr "Yüklü eklentileri yönetin. İşlevlerini kontrol etmek için eklentileri etkinleştirin veya devre dışı bırakın."
 
-#: packages/admin/src/routes/users.tsx:65
+#: packages/admin/src/routes/users.tsx:66
 msgid "Manage members"
 msgstr ""
 
@@ -12762,8 +12813,8 @@ msgstr ""
 msgid "Manage sites"
 msgstr ""
 
-#: packages/admin/src/components/plugin-store/SitePluginStorePage.tsx:140
 #: packages/admin/src/components/plugin-store/SitePluginStorePage.tsx:175
+#: packages/admin/src/components/plugin-store/SitePluginStorePage.tsx:210
 msgid "Manage store"
 msgstr ""
 
@@ -12779,7 +12830,7 @@ msgstr "İçeriğinizde adı belirtilen kişi ve ekipleri yönetin."
 msgid "Manage URL redirects and view 404 errors."
 msgstr "URL yönlendirmelerini yönetin ve 404 hatalarını görüntüleyin."
 
-#: packages/admin/src/components/Settings.tsx:124
+#: packages/admin/src/components/Settings.tsx:125
 #: packages/admin/src/components/settings/SecuritySettings.tsx:111
 msgid "Manage your passkeys and authentication"
 msgstr "Geçiş anahtarlarınızı ve kimlik doğrulamanızı yönetin"
@@ -12836,15 +12887,15 @@ msgid "Markdown"
 msgstr "Markdown"
 
 #: packages/admin/src/components/MarketplaceBrowse.tsx:87
-#: packages/admin/src/components/PluginManager.tsx:476
+#: packages/admin/src/components/PluginManager.tsx:487
 msgid "Marketplace"
 msgstr "Pazar yeri"
 
-#: packages/admin/src/router.tsx:3738
+#: packages/admin/src/router.tsx:3775
 msgid "Marketplace browsing is no longer available."
 msgstr "Pazar yerinde gezinme artık kullanılamıyor."
 
-#: packages/admin/src/router.tsx:3711
+#: packages/admin/src/router.tsx:3748
 msgid "Marketplace browsing is no longer available. Manage installed plugins from Plugins."
 msgstr "Pazar yerinde gezinme artık kullanılamıyor. Yüklü eklentileri Eklentiler bölümünden yönetin."
 
@@ -12896,14 +12947,14 @@ msgstr "MDX"
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:187
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:277
 #: packages/admin/src/components/PortableTextEditor.tsx:512
-#: packages/admin/src/components/Settings.tsx:90
+#: packages/admin/src/components/Settings.tsx:91
 #: packages/admin/src/components/settings/transfer/labels.ts:17
 #: packages/admin/src/components/settings/transfer/labels.ts:84
 #: packages/admin/src/components/Sidebar.tsx:552
 #: packages/admin/src/components/WordPressImport.tsx:807
 #: packages/admin/src/components/WordPressImport.tsx:1214
 #: packages/admin/src/components/WordPressImport.tsx:1407
-#: packages/admin/src/router.tsx:2889
+#: packages/admin/src/router.tsx:2893
 msgid "Media"
 msgstr "Medya"
 
@@ -12977,17 +13028,17 @@ msgstr "Medya Okuma"
 msgid "Media results"
 msgstr "Medya sonuçları"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:601
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:642
 msgid "Media storage"
 msgstr ""
 
-#: packages/admin/src/router.tsx:3404
+#: packages/admin/src/router.tsx:3408
 msgid "Media Usage"
 msgstr ""
 
-#: packages/admin/src/components/Settings.tsx:95
+#: packages/admin/src/components/Settings.tsx:96
 #: packages/admin/src/components/settings/MediaUsageSettings.tsx:299
-#: packages/admin/src/router.tsx:3405
+#: packages/admin/src/router.tsx:3409
 msgid "Media usage tracking"
 msgstr "Medya kullanım takibi"
 
@@ -13023,8 +13074,8 @@ msgstr "Orta bölüm başlığı"
 msgid "Member"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:212
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:904
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:189
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:972
 #: packages/admin/src/components/multisite/OrganizationsPage.tsx:119
 #: packages/admin/src/components/multisite/TeamsSection.tsx:96
 #: packages/admin/src/components/multisite/TeamsSection.tsx:290
@@ -13034,6 +13085,10 @@ msgstr ""
 #. placeholder {0}: team.name
 #: packages/admin/src/components/multisite/TeamsSection.tsx:290
 msgid "Members of {0}"
+msgstr ""
+
+#: packages/admin/src/components/users/SitePermissionsPanel.tsx:106
+msgid "Membership, the organization role and removal are on the organization's page."
 msgstr ""
 
 #: packages/admin/src/components/tasks/ForMePage.tsx:433
@@ -13103,7 +13158,7 @@ msgstr "Menü yeniden adlandırıldı"
 #: packages/admin/src/components/settings/transfer/labels.ts:28
 #: packages/admin/src/components/Sidebar.tsx:573
 #: packages/admin/src/components/WordPressImport.tsx:1218
-#: packages/admin/src/router.tsx:3758
+#: packages/admin/src/router.tsx:3795
 msgid "Menus"
 msgstr "Menüler"
 
@@ -13120,7 +13175,7 @@ msgstr "Menüler Yönet"
 msgid "Merge selected cells"
 msgstr "Seçili hücreleri birleştir"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1090
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1175
 msgid "Message"
 msgstr ""
 
@@ -13130,11 +13185,11 @@ msgstr ""
 msgid "Meta Description"
 msgstr "Meta Açıklama"
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:258
+#: packages/admin/src/components/settings/SeoSettings.tsx:264
 msgid "Meta tag content for Bing Webmaster Tools verification"
 msgstr "Bing Web Yöneticisi Araçları doğrulaması için meta etiket içeriği"
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:249
+#: packages/admin/src/components/settings/SeoSettings.tsx:255
 msgid "Meta tag content for Google Search Console verification"
 msgstr "Google Arama Konsolu doğrulaması için meta etiket içeriği"
 
@@ -13341,7 +13396,7 @@ msgstr ""
 msgid "Move the focal point to choose what stays visible in cropped images."
 msgstr "Kırpılmış görsellerde neyin görünür kalacağını seçmek için odak noktasını taşıyın."
 
-#: packages/admin/src/components/Settings.tsx:182
+#: packages/admin/src/components/Settings.tsx:183
 msgid "Move this site to another EmDash installation, or import a site package"
 msgstr "Bu siteyi başka bir EmDash kurulumuna taşıyın veya bir site paketi içe aktarın"
 
@@ -13402,11 +13457,11 @@ msgstr ""
 msgid "Moved {name} to position {position} of {total}"
 msgstr ""
 
-#: packages/admin/src/router.tsx:881
+#: packages/admin/src/router.tsx:885
 msgid "Moved {total} items to draft"
 msgstr "{total} öğe taslağa taşındı"
 
-#: packages/admin/src/router.tsx:902
+#: packages/admin/src/router.tsx:906
 msgid "Moved {total} items to trash"
 msgstr "{total} öğe çöp kutusuna taşındı"
 
@@ -13518,10 +13573,10 @@ msgstr "Benim Harika Blogum"
 #: packages/admin/src/components/MenuList.tsx:220
 #: packages/admin/src/components/MenuList.tsx:223
 #: packages/admin/src/components/multisite/BrandKitPanel.tsx:109
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:308
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:561
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:702
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:829
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:305
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:602
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:743
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:932
 #: packages/admin/src/components/multisite/OrganizationsPage.tsx:102
 #: packages/admin/src/components/multisite/OrganizationsPage.tsx:239
 #: packages/admin/src/components/multisite/RolesSection.tsx:381
@@ -13595,7 +13650,7 @@ msgstr "Dikkat gerektiriyor"
 
 #: packages/admin/src/components/review/ReviewQueue.tsx:33
 #: packages/admin/src/components/Sidebar.tsx:513
-#: packages/admin/src/router.tsx:667
+#: packages/admin/src/router.tsx:671
 msgid "Needs my review"
 msgstr ""
 
@@ -13611,7 +13666,7 @@ msgstr "Asla"
 msgid "Never signed in"
 msgstr ""
 
-#: packages/admin/src/router.tsx:2235
+#: packages/admin/src/router.tsx:2239
 msgid "new"
 msgstr "yeni"
 
@@ -13646,11 +13701,11 @@ msgstr "Yeni yazar bilgisi alanı"
 msgid "New collection"
 msgstr "Yeni koleksiyon"
 
-#: packages/admin/src/router.tsx:1012
+#: packages/admin/src/router.tsx:1016
 msgid "New content"
 msgstr ""
 
-#: packages/admin/src/router.tsx:4049
+#: packages/admin/src/router.tsx:4133
 msgid "New content type"
 msgstr ""
 
@@ -13708,7 +13763,7 @@ msgstr "Yeni İlişki"
 msgid "New release"
 msgstr ""
 
-#: packages/admin/src/components/plugin-store/SitePluginStorePage.tsx:79
+#: packages/admin/src/components/plugin-store/SitePluginStorePage.tsx:125
 msgid "New release awaiting approval"
 msgstr ""
 
@@ -13826,6 +13881,10 @@ msgstr "{label} bulunamadı."
 #: packages/admin/src/components/Redirects.tsx:340
 msgid "No 404 errors recorded yet."
 msgstr "Henüz 404 hatası kaydedilmedi."
+
+#: packages/admin/src/components/users/SitePermissionsPanel.tsx:416
+msgid "No access granted on this site."
+msgstr ""
 
 #: packages/admin/src/components/dashboard/OpsWidgets.tsx:570
 msgid "No activity yet"
@@ -13963,6 +14022,10 @@ msgstr ""
 msgid "No custom fields yet"
 msgstr "Henüz özel alan yok"
 
+#: packages/admin/src/components/users/SitePermissionsPanel.tsx:262
+msgid "No custom roles here."
+msgstr ""
+
 #: packages/admin/src/components/multisite/RolesSection.tsx:186
 msgid "No custom roles yet."
 msgstr ""
@@ -13979,7 +14042,8 @@ msgstr "Henüz açıklama yok"
 msgid "No detailed description available."
 msgstr "Detaylı açıklama mevcut değil."
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:406
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:403
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:461
 #: packages/admin/src/components/multisite/SiteSwitcher.tsx:57
 msgid "No domain yet"
 msgstr ""
@@ -14109,7 +14173,7 @@ msgstr "Bu galeride henüz görsel yok."
 msgid "No installable releases"
 msgstr "Yüklenebilir sürüm yok"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1612
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1697
 msgid "No invitations match."
 msgstr ""
 
@@ -14179,7 +14243,7 @@ msgstr "Bu hesap için eşleşen geçiş anahtarı bulunamadı."
 msgid "No matching tags"
 msgstr "Eşleşen etiket yok"
 
-#: packages/admin/src/components/settings/GeneralSettings.tsx:622
+#: packages/admin/src/components/settings/GeneralSettings.tsx:640
 msgid "No matching timezones"
 msgstr "Eşleşen saat dilimi yok"
 
@@ -14197,7 +14261,7 @@ msgstr "Bu sağlayıcıda kullanılabilir medya yok."
 msgid "No media found"
 msgstr "Medya bulunamadı"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:910
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:995
 msgid "No members match."
 msgstr ""
 
@@ -14205,7 +14269,7 @@ msgstr ""
 msgid "No members yet"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:910
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:995
 msgid "No members yet."
 msgstr ""
 
@@ -14296,7 +14360,7 @@ msgstr "Kayıtlı geçiş anahtarı yok"
 msgid "No passkeys registered yet."
 msgstr "Henüz kayıtlı geçiş anahtarı yok."
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1612
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1697
 msgid "No pending invitations."
 msgstr ""
 
@@ -14304,7 +14368,7 @@ msgstr ""
 msgid "No pending requests"
 msgstr "Bekleyen istek yok"
 
-#: packages/admin/src/components/PluginManager.tsx:249
+#: packages/admin/src/components/PluginManager.tsx:258
 msgid "No plugins configured"
 msgstr "Hiçbir eklenti yapılandırılmadı"
 
@@ -14320,7 +14384,7 @@ msgstr ""
 msgid "No plugins have been published to this registry yet."
 msgstr "Bu katalogda henüz eklenti yayımlanmadı."
 
-#: packages/admin/src/components/plugin-store/SitePluginStorePage.tsx:194
+#: packages/admin/src/components/plugin-store/SitePluginStorePage.tsx:230
 msgid "No plugins listed yet"
 msgstr ""
 
@@ -14376,7 +14440,7 @@ msgid "No results for \"{debouncedQuery}\". Try a different search term."
 msgstr "\"{debouncedQuery}\" için sonuç bulunamadı. Farklı bir arama terimi deneyin."
 
 #: packages/admin/src/components/AdminCommandPalette.tsx:498
-#: packages/admin/src/components/Settings.tsx:229
+#: packages/admin/src/components/Settings.tsx:230
 msgid "No results found"
 msgstr "Sonuç bulunamadı"
 
@@ -14409,7 +14473,7 @@ msgstr ""
 msgid "No site uses this asset yet. The URL stays the same."
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:456
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:497
 msgid "No sites match."
 msgstr ""
 
@@ -14421,11 +14485,11 @@ msgstr ""
 msgid "No sites yet."
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:459
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:500
 msgid "No sites yet. A deployment Admin can add them."
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:458
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:499
 msgid "No sites yet. Add one to start publishing."
 msgstr ""
 
@@ -14543,7 +14607,7 @@ msgid "noreply@example.com"
 msgstr ""
 
 #. placeholder {0}: parsed.invalid.join(", ")
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1138
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1223
 msgid "Not an email address: {0}"
 msgstr ""
 
@@ -14595,13 +14659,13 @@ msgstr ""
 msgid "Not saved yet"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1268
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1353
 msgid "Not sent"
 msgstr ""
 
 #: packages/admin/src/components/ContentList.tsx:1714
 #: packages/admin/src/components/PluginSettings.tsx:330
-#: packages/admin/src/components/settings/GeneralSettings.tsx:389
+#: packages/admin/src/components/settings/GeneralSettings.tsx:400
 #: packages/admin/src/components/settings/LandingPageSetting.tsx:62
 msgid "Not set"
 msgstr "Ayarlanmamış"
@@ -14720,7 +14784,7 @@ msgstr "Sayı"
 msgid "Number of posts"
 msgstr "Gönderi sayısı"
 
-#: packages/admin/src/components/settings/GeneralSettings.tsx:578
+#: packages/admin/src/components/settings/GeneralSettings.tsx:592
 msgid "Number of posts to show per page on list views"
 msgstr "Liste görünümlerinde sayfa başına gösterilecek gönderi sayısı"
 
@@ -14796,7 +14860,7 @@ msgstr "Bir"
 msgid "One MIME type per line, such as image/png. End a line with a slash, such as video/, to allow every type in that group."
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1131
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1216
 msgid "One per line, or separated by commas."
 msgstr ""
 
@@ -14854,6 +14918,10 @@ msgstr ""
 msgid "Only the listed MIME types will be accepted for this field."
 msgstr "Bu alan için yalnızca listelenen MIME türleri kabul edilecektir."
 
+#: packages/admin/src/components/users/SitePermissionsPanel.tsx:92
+msgid "Only the organization's admins can change permissions."
+msgstr ""
+
 #: packages/admin/src/components/SignupPage.tsx:429
 msgid "Oops!"
 msgstr "Hata!"
@@ -14898,11 +14966,11 @@ msgstr "Yönetim panelinde aç"
 msgid "Open in editor"
 msgstr "Düzenleyicide aç"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1105
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1190
 msgid "Open in email app"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1102
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1187
 msgid "Open in Gmail"
 msgstr ""
 
@@ -14916,6 +14984,10 @@ msgstr ""
 #: packages/admin/src/components/editor/PluginBlockNode.tsx:346
 msgid "Open in new tab"
 msgstr "Yeni sekmede aç"
+
+#: packages/admin/src/components/users/SitePermissionsPanel.tsx:116
+msgid "Open organization members"
+msgstr ""
 
 #: packages/admin/src/components/EditorPreviewPane.tsx:408
 #: packages/admin/src/components/EditorPreviewPane.tsx:409
@@ -15007,11 +15079,11 @@ msgstr "Fareyle üzerine gelindiğinde isteğe bağlı araç ipucu"
 msgid "Optional. Leave empty for the whole collection."
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:582
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:623
 msgid "Optional. One per line; the first is the site's main address. Point each domain at this deployment."
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1150
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1235
 msgid "Optional. Someone invited joins these teams when they accept."
 msgstr ""
 
@@ -15071,7 +15143,7 @@ msgstr "Sayfa oluşturmak için sıralanabilir bloklar"
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:153
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:175
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:240
-#: packages/admin/src/router.tsx:3880
+#: packages/admin/src/router.tsx:3964
 msgid "Organization"
 msgstr ""
 
@@ -15079,9 +15151,14 @@ msgstr ""
 msgid "Organization created"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:770
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:782
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:813
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:826
 msgid "Organization role"
+msgstr ""
+
+#. placeholder {0}: getRoleLabel(member.role)
+#: packages/admin/src/components/users/SitePermissionsPanel.tsx:176
+msgid "Organization role ({0})"
 msgstr ""
 
 #: packages/admin/src/components/multisite/OrganizationsPage.tsx:74
@@ -15090,7 +15167,7 @@ msgstr ""
 #: packages/admin/src/components/multisite/PeoplePage.tsx:202
 #: packages/admin/src/components/multisite/SiteSwitcher.tsx:58
 #: packages/admin/src/components/Sidebar.tsx:646
-#: packages/admin/src/router.tsx:3807
+#: packages/admin/src/router.tsx:3844
 msgid "Organizations"
 msgstr ""
 
@@ -15181,7 +15258,7 @@ msgstr ""
 msgid "Ownership"
 msgstr "Mülkiyet"
 
-#: packages/admin/src/components/PluginManager.tsx:685
+#: packages/admin/src/components/PluginManager.tsx:696
 msgid "Package"
 msgstr "Paket"
 
@@ -15203,11 +15280,11 @@ msgstr ""
 msgid "Page {page} of {pageCount}"
 msgstr ""
 
-#: packages/admin/src/router.tsx:4406
+#: packages/admin/src/router.tsx:4490
 msgid "Page not found"
 msgstr ""
 
-#: packages/admin/src/router.tsx:4549
+#: packages/admin/src/router.tsx:4633
 msgid "Page Not Found"
 msgstr "Sayfa Bulunamadı"
 
@@ -15224,7 +15301,7 @@ msgstr "Sayfa boyutu"
 
 #: packages/admin/src/components/dashboard/CompanyInsights.tsx:141
 #: packages/admin/src/components/PagedDataTable.tsx:516
-#: packages/admin/src/components/PluginManager.tsx:507
+#: packages/admin/src/components/PluginManager.tsx:518
 #: packages/admin/src/components/tasks/ForMePage.tsx:107
 #: packages/admin/src/components/WordPressImport.tsx:1401
 msgid "Pages"
@@ -15253,7 +15330,7 @@ msgid "Parent"
 msgstr "Ebeveyn"
 
 #. placeholder {0}: org.name
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:690
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:731
 msgid "Part of {0}."
 msgstr ""
 
@@ -15331,7 +15408,7 @@ msgstr "Eski adreste oluşturulan geçiş anahtarları burada çalışmaz. E-pos
 msgid "Passkeys Not Available Here"
 msgstr "Geçiş Anahtarları Burada Kullanılamaz"
 
-#: packages/admin/src/components/settings/GeneralSettings.tsx:297
+#: packages/admin/src/components/settings/GeneralSettings.tsx:304
 msgid "Passkeys only work at the address where they were created."
 msgstr "Geçiş anahtarları yalnızca oluşturuldukları adreste çalışır."
 
@@ -15343,7 +15420,7 @@ msgstr "Geçiş anahtarları yalnızca oluşturuldukları adreste çalışır. B
 msgid "Passkeys only work at the address where they were created. After switching, keep signing in at the current address, or use an email sign-in link at the new one."
 msgstr "Geçiş anahtarları yalnızca oluşturuldukları adreste çalışır. Geçiş yaptıktan sonra mevcut adreste oturum açmaya devam edin veya yeni adreste e-postayla oturum açma bağlantısını kullanın."
 
-#: packages/admin/src/components/settings/GeneralSettings.tsx:405
+#: packages/admin/src/components/settings/GeneralSettings.tsx:416
 msgid "Passkeys only work at the address where they were created. Continue on {handoverHost} to sign in there without a passkey, then add one for that address."
 msgstr "Geçiş anahtarları yalnızca oluşturuldukları adreste çalışır. Geçiş anahtarı olmadan oturum açmak için {handoverHost} adresinde devam edin, ardından o adres için geçiş anahtarı ekleyin."
 
@@ -15423,13 +15500,13 @@ msgstr "Beklemede"
 msgid "Pending changes"
 msgstr "Bekleyen değişiklikler"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1603
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1688
 msgid "Pending invitations"
 msgstr ""
 
 #: packages/admin/src/components/multisite/PeoplePage.tsx:66
 #: packages/admin/src/components/Sidebar.tsx:652
-#: packages/admin/src/router.tsx:3869
+#: packages/admin/src/router.tsx:3939
 msgid "People"
 msgstr ""
 
@@ -15438,7 +15515,7 @@ msgstr ""
 msgid "People are editing this entry together"
 msgstr ""
 
-#: packages/admin/src/routes/users.tsx:55
+#: packages/admin/src/routes/users.tsx:56
 msgid "People are managed by the organization"
 msgstr ""
 
@@ -15480,7 +15557,7 @@ msgstr "İzinler"
 msgid "Person"
 msgstr ""
 
-#: packages/admin/src/components/Settings.tsx:188
+#: packages/admin/src/components/Settings.tsx:189
 msgid "Personal"
 msgstr ""
 
@@ -15568,7 +15645,7 @@ msgid "Please enter a valid URL"
 msgstr "Lütfen geçerli bir URL girin"
 
 #: packages/admin/src/components/WordPressImport.tsx:1251
-#: packages/admin/src/router.tsx:4352
+#: packages/admin/src/router.tsx:4436
 msgid "Plugin"
 msgstr "Eklenti"
 
@@ -15606,16 +15683,16 @@ msgid "Plugin details"
 msgstr "Eklenti ayrıntıları"
 
 #: packages/admin/src/components/RegistryPluginDetail.tsx:466
-#: packages/admin/src/router.tsx:3680
-#: packages/admin/src/router.tsx:3688
+#: packages/admin/src/router.tsx:3717
+#: packages/admin/src/router.tsx:3725
 msgid "Plugin Details"
 msgstr ""
 
-#: packages/admin/src/components/PluginManager.tsx:161
+#: packages/admin/src/components/PluginManager.tsx:165
 msgid "Plugin disabled"
 msgstr "Eklenti devre dışı bırakıldı"
 
-#: packages/admin/src/components/PluginManager.tsx:142
+#: packages/admin/src/components/PluginManager.tsx:146
 msgid "Plugin enabled"
 msgstr "Eklenti etkin"
 
@@ -15632,11 +15709,7 @@ msgstr "Eklenti hatası ({0})"
 msgid "Plugin installation requires explicit consent"
 msgstr "Eklenti yüklemek için açık onay gerekir"
 
-#: packages/admin/src/router.tsx:3672
-msgid "Plugin Marketplace"
-msgstr ""
-
-#: packages/admin/src/components/PluginManager.tsx:425
+#: packages/admin/src/components/PluginManager.tsx:436
 msgid "Plugin MCP access updated"
 msgstr "Eklenti MCP erişimi güncellendi"
 
@@ -15657,7 +15730,7 @@ msgstr "Eklenti bulunamadı"
 msgid "Plugin not found. The publisher or slug may be incorrect."
 msgstr "Eklenti bulunamadı. Yayıncı veya slug yanlış olabilir."
 
-#: packages/admin/src/components/PluginManager.tsx:576
+#: packages/admin/src/components/PluginManager.tsx:587
 msgid "Plugin pages"
 msgstr "Eklenti sayfaları"
 
@@ -15672,7 +15745,7 @@ msgid "Plugin Permissions"
 msgstr "Eklenti İzinleri"
 
 #: packages/admin/src/components/RegistryBrowse.tsx:104
-#: packages/admin/src/router.tsx:3629
+#: packages/admin/src/router.tsx:3666
 msgid "Plugin Registry"
 msgstr "Eklenti kataloğu"
 
@@ -15681,8 +15754,8 @@ msgstr "Eklenti kataloğu"
 msgid "Plugin registry configuration error"
 msgstr "Eklenti kataloğu yapılandırma hatası"
 
-#: packages/admin/src/router.tsx:3665
 #: packages/admin/src/router.tsx:3702
+#: packages/admin/src/router.tsx:3739
 msgid "Plugin registry is not configured."
 msgstr "Eklenti kataloğu yapılandırılmamış."
 
@@ -15692,15 +15765,13 @@ msgid "Plugin responded with {0}: {text}"
 msgstr "Eklenti {0} ile yanıt verdi: {text}"
 
 #: packages/admin/src/components/PluginSettings.tsx:39
-#: packages/admin/src/router.tsx:4335
+#: packages/admin/src/router.tsx:4419
 msgid "Plugin Settings"
 msgstr ""
 
 #: packages/admin/src/components/plugin-store/DeploymentPluginStorePage.tsx:347
-#: packages/admin/src/components/plugin-store/SitePluginStorePage.tsx:132
-#: packages/admin/src/components/Sidebar.tsx:668
-#: packages/admin/src/router.tsx:3847
-#: packages/admin/src/router.tsx:3858
+#: packages/admin/src/components/plugin-store/SitePluginStorePage.tsx:167
+#: packages/admin/src/router.tsx:3884
 msgid "Plugin store"
 msgstr ""
 
@@ -15710,7 +15781,7 @@ msgstr ""
 msgid "Plugin tools: {0}"
 msgstr "Eklenti araçları: {0}"
 
-#: packages/admin/src/components/PluginManager.tsx:414
+#: packages/admin/src/components/PluginManager.tsx:425
 msgid "Plugin uninstalled"
 msgstr "Eklenti kaldırıldı"
 
@@ -15719,7 +15790,7 @@ msgstr "Eklenti kaldırıldı"
 msgid "Plugin update requires re-consent"
 msgstr "Eklenti güncellemesi yeniden onay gerektiriyor"
 
-#: packages/admin/src/components/PluginManager.tsx:323
+#: packages/admin/src/components/PluginManager.tsx:334
 msgid "Plugin updated"
 msgstr "Eklenti güncellendi"
 
@@ -15729,12 +15800,16 @@ msgstr "Eklenti widget'ı hatası"
 
 #: packages/admin/src/components/AdminCommandPalette.tsx:240
 #: packages/admin/src/components/plugin-store/DeploymentPluginStorePage.tsx:373
-#: packages/admin/src/components/PluginManager.tsx:186
-#: packages/admin/src/components/PluginManager.tsx:195
-#: packages/admin/src/components/PluginManager.tsx:205
+#: packages/admin/src/components/plugin-store/SitePluginStorePage.tsx:167
+#: packages/admin/src/components/PluginManager.tsx:190
+#: packages/admin/src/components/PluginManager.tsx:200
+#: packages/admin/src/components/PluginManager.tsx:211
 #: packages/admin/src/components/Sidebar.tsx:473
 #: packages/admin/src/components/Sidebar.tsx:660
-#: packages/admin/src/router.tsx:3614
+#: packages/admin/src/router.tsx:3623
+#: packages/admin/src/router.tsx:3709
+#: packages/admin/src/router.tsx:3758
+#: packages/admin/src/router.tsx:3928
 msgid "Plugins"
 msgstr "Eklentiler"
 
@@ -15742,12 +15817,12 @@ msgstr "Eklentiler"
 msgid "Plugins found in the repositories' releases. Listed plugins appear in every site's plugin store."
 msgstr ""
 
-#: packages/admin/src/components/plugin-store/SitePluginStorePage.tsx:156
+#: packages/admin/src/components/plugin-store/SitePluginStorePage.tsx:191
 msgid "Plugins the deployment admin approved from your plugin repositories."
 msgstr ""
 
 #. placeholder {0}: data.site.name
-#: packages/admin/src/components/plugin-store/SitePluginStorePage.tsx:155
+#: packages/admin/src/components/plugin-store/SitePluginStorePage.tsx:190
 msgid "Plugins the deployment admin approved from your plugin repositories. Install one on {0}, or remove it; removing keeps its data."
 msgstr ""
 
@@ -15799,7 +15874,7 @@ msgstr "Gönderiler"
 msgid "Posts & Pages"
 msgstr "Gönderiler ve Sayfalar"
 
-#: packages/admin/src/components/settings/GeneralSettings.tsx:572
+#: packages/admin/src/components/settings/GeneralSettings.tsx:586
 msgid "Posts Per Page"
 msgstr "Sayfa Başına Gönderiler"
 
@@ -15860,7 +15935,7 @@ msgstr "İçeriği yayınlamadan önce önizleyin"
 msgid "Preview draft"
 msgstr "Taslağı önizleyin"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1180
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1265
 msgid "Preview email"
 msgstr ""
 
@@ -15873,7 +15948,7 @@ msgstr "{0} önizlemesi"
 msgid "Preview of this entry"
 msgstr ""
 
-#: packages/admin/src/router.tsx:1540
+#: packages/admin/src/router.tsx:1544
 msgid "Preview opens once your edits are saved"
 msgstr ""
 
@@ -15881,7 +15956,7 @@ msgstr ""
 msgid "Preview site"
 msgstr ""
 
-#: packages/admin/src/components/settings/GeneralSettings.tsx:589
+#: packages/admin/src/components/settings/GeneralSettings.tsx:605
 msgid "Preview unavailable for this format"
 msgstr "Bu biçim için önizleme kullanılamıyor"
 
@@ -16051,7 +16126,7 @@ msgstr "İçeriği yayınlayın, yayından kaldırın, zamanlayın ve zamanlamas
 #: packages/admin/src/components/review/EntryReviewBar.tsx:100
 #: packages/admin/src/components/revisions/RevisionList.tsx:271
 #: packages/admin/src/components/revisions/RevisionViewBar.tsx:177
-#: packages/admin/src/router.tsx:2093
+#: packages/admin/src/router.tsx:2097
 msgid "Published"
 msgstr "Yayınlandı"
 
@@ -16071,7 +16146,7 @@ msgstr "{0} yayınlandı"
 msgid "Published {liveSince}"
 msgstr "Yayınlandı: {liveSince}"
 
-#: packages/admin/src/router.tsx:858
+#: packages/admin/src/router.tsx:862
 msgid "Published {total} items"
 msgstr "{total} öğe yayınlandı"
 
@@ -16260,11 +16335,11 @@ msgid "Read your taxonomies and terms"
 msgstr "Sınıflandırmalarınızı ve terimlerini okuyun"
 
 #: packages/admin/src/components/EntryLockNotice.tsx:96
-#: packages/admin/src/router.tsx:2720
+#: packages/admin/src/router.tsx:2724
 msgid "Read-only"
 msgstr "Salt okunur"
 
-#: packages/admin/src/components/settings/GeneralSettings.tsx:569
+#: packages/admin/src/components/settings/GeneralSettings.tsx:582
 msgid "Reading"
 msgstr "Okuma"
 
@@ -16369,7 +16444,7 @@ msgstr "Giriş yapmaya yönlendiriliyorsunuz..."
 #: packages/admin/src/components/settings/transfer/labels.ts:33
 #: packages/admin/src/components/settings/transfer/labels.ts:90
 #: packages/admin/src/components/Sidebar.tsx:580
-#: packages/admin/src/router.tsx:3800
+#: packages/admin/src/router.tsx:3837
 msgid "Redirects"
 msgstr "Yönlendirmeler"
 
@@ -16395,7 +16470,7 @@ msgstr "Referans"
 msgid "Referenced collection"
 msgstr "Referans verilen koleksiyon"
 
-#: packages/admin/src/components/settings/GeneralSettings.tsx:522
+#: packages/admin/src/components/settings/GeneralSettings.tsx:534
 msgid "Referenced favicon unavailable."
 msgstr "Başvurulan site simgesi kullanılamıyor."
 
@@ -16445,10 +16520,10 @@ msgstr "Kayıt başarısız oldu"
 msgid "Registration was cancelled or timed out. Please try again."
 msgstr "Kayıt iptal edildi veya zaman aşımına uğradı. Lütfen tekrar deneyin."
 
-#: packages/admin/src/components/PluginManager.tsx:223
-#: packages/admin/src/components/PluginManager.tsx:477
-#: packages/admin/src/components/Sidebar.tsx:679
-#: packages/admin/src/router.tsx:3629
+#: packages/admin/src/components/PluginManager.tsx:229
+#: packages/admin/src/components/PluginManager.tsx:488
+#: packages/admin/src/components/Sidebar.tsx:669
+#: packages/admin/src/router.tsx:3666
 msgid "Registry"
 msgstr "Eklenti kataloğu"
 
@@ -16457,7 +16532,7 @@ msgstr "Eklenti kataloğu"
 #: packages/admin/src/components/RelationsPanel.tsx:65
 #: packages/admin/src/components/settings/transfer/labels.ts:14
 #: packages/admin/src/components/settings/transfer/labels.ts:77
-#: packages/admin/src/router.tsx:4085
+#: packages/admin/src/router.tsx:4169
 msgid "Relations"
 msgstr "İlişkiler"
 
@@ -16510,7 +16585,7 @@ msgstr ""
 #: packages/admin/src/components/releases/ReleasesPage.tsx:100
 #: packages/admin/src/components/releases/ReleasesPage.tsx:136
 #: packages/admin/src/components/Sidebar.tsx:504
-#: packages/admin/src/router.tsx:651
+#: packages/admin/src/router.tsx:655
 msgid "Releases"
 msgstr ""
 
@@ -16519,7 +16594,7 @@ msgid "Releases pages"
 msgstr ""
 
 #: packages/admin/src/components/co-editing/SyncStatus.tsx:109
-#: packages/admin/src/router.tsx:2750
+#: packages/admin/src/router.tsx:2754
 msgid "Reload"
 msgstr ""
 
@@ -16540,7 +16615,7 @@ msgstr ""
 msgid "Reloading preview"
 msgstr ""
 
-#: packages/admin/src/router.tsx:2741
+#: packages/admin/src/router.tsx:2745
 msgid "Reloading the admin"
 msgstr ""
 
@@ -16565,20 +16640,19 @@ msgstr "Kaldır"
 #: packages/admin/src/components/ImageFieldRenderer.tsx:925
 #: packages/admin/src/components/media/MediaBrowserItems.tsx:250
 #: packages/admin/src/components/multisite/AccessSection.tsx:277
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:934
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1019
 #: packages/admin/src/components/multisite/SiteSettingsFields.tsx:110
 #: packages/admin/src/components/plugin-store/DeploymentPluginStorePage.tsx:134
 #: packages/admin/src/components/plugin-store/DeploymentPluginStorePage.tsx:230
 #: packages/admin/src/components/plugin-store/DeploymentPluginStorePage.tsx:276
-#: packages/admin/src/components/plugin-store/SitePluginStorePage.tsx:84
-#: packages/admin/src/components/plugin-store/SitePluginStorePage.tsx:107
+#: packages/admin/src/components/plugin-store/SitePluginStorePage.tsx:78
 #: packages/admin/src/components/PortableTextEditor.tsx:5555
-#: packages/admin/src/components/settings/GeneralSettings.tsx:482
-#: packages/admin/src/components/settings/GeneralSettings.tsx:542
+#: packages/admin/src/components/settings/GeneralSettings.tsx:493
+#: packages/admin/src/components/settings/GeneralSettings.tsx:554
 #: packages/admin/src/components/settings/LandingPageSetting.tsx:97
 #: packages/admin/src/components/settings/PasskeyItem.tsx:162
 #: packages/admin/src/components/settings/PasskeyItem.tsx:184
-#: packages/admin/src/components/settings/SeoSettings.tsx:224
+#: packages/admin/src/components/settings/SeoSettings.tsx:230
 msgid "Remove"
 msgstr "Kaldır"
 
@@ -16611,10 +16685,14 @@ msgstr "{0} dosyasını seçimden kaldır"
 msgid "Remove {0} from the release"
 msgstr ""
 
-#. placeholder {0}: item.name
+#. placeholder {0}: relationLabels[item.relation] ?? item.relation
+#. placeholder {1}: describe(item.object)
+#: packages/admin/src/components/users/SitePermissionsPanel.tsx:436
+msgid "Remove {0} on {1}"
+msgstr ""
+
 #. placeholder {0}: removing ?? ""
 #: packages/admin/src/components/plugin-store/DeploymentPluginStorePage.tsx:228
-#: packages/admin/src/components/plugin-store/SitePluginStorePage.tsx:105
 msgid "Remove {0}?"
 msgstr ""
 
@@ -16634,7 +16712,7 @@ msgstr ""
 #: packages/admin/src/components/ContentEditor.tsx:5844
 #: packages/admin/src/components/ContentEditor.tsx:5910
 #: packages/admin/src/components/ImageFieldRenderer.tsx:912
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:884
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:916
 #: packages/admin/src/components/SeoImageField.tsx:206
 #: packages/admin/src/components/SeoImageField.tsx:207
 msgid "Remove {label}"
@@ -16647,6 +16725,10 @@ msgstr ""
 #: packages/admin/src/components/multisite/BrandKitPanel.tsx:136
 #: packages/admin/src/components/settings/CropPresetSettings.tsx:228
 msgid "Remove {name}"
+msgstr ""
+
+#: packages/admin/src/components/plugin-store/SitePluginStorePage.tsx:76
+msgid "Remove {name}?"
 msgstr ""
 
 #. placeholder {0}: describeSubject(grant.subject)
@@ -16682,6 +16764,10 @@ msgstr "Gönderiden kaldır"
 msgid "Remove from release"
 msgstr ""
 
+#: packages/admin/src/components/plugin-store/SitePluginStorePage.tsx:68
+msgid "Remove from this site"
+msgstr ""
+
 #: packages/admin/src/components/editor/ImageDetailPanel.tsx:597
 #: packages/admin/src/components/ImageFieldRenderer.tsx:494
 #: packages/admin/src/components/ImageFieldRenderer.tsx:548
@@ -16714,7 +16800,7 @@ msgstr ""
 msgid "Remove link"
 msgstr "Bağlantıyı kaldır"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:932
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1017
 msgid "Remove member?"
 msgstr ""
 
@@ -16848,16 +16934,16 @@ msgstr "Başlangıç içeriği kaldırılıyor"
 
 #: packages/admin/src/components/editor/ImageDetailPanel.tsx:360
 #: packages/admin/src/components/multisite/AccessSection.tsx:278
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:935
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1020
 #: packages/admin/src/components/plugin-store/DeploymentPluginStorePage.tsx:147
 #: packages/admin/src/components/plugin-store/DeploymentPluginStorePage.tsx:231
-#: packages/admin/src/components/plugin-store/SitePluginStorePage.tsx:108
+#: packages/admin/src/components/plugin-store/SitePluginStorePage.tsx:79
 #: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:441
 #: packages/admin/src/components/settings/PasskeyItem.tsx:185
 msgid "Removing..."
 msgstr "Kaldırılıyor..."
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:192
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:212
 #: packages/admin/src/components/settings/PasskeyItem.tsx:151
 msgid "Rename"
 msgstr "Yeniden adlandır"
@@ -16872,7 +16958,7 @@ msgstr "{0}'i yeniden adlandırın"
 msgid "Rename menu"
 msgstr "Menüyü yeniden adlandır"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:296
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:293
 msgid "Rename organization"
 msgstr ""
 
@@ -17128,7 +17214,7 @@ msgstr "E-postayı yeniden gönder"
 msgid "Resend in {resendCooldown}s"
 msgstr "{resendCooldown} saniye sonra yeniden gönder"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1531
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1616
 msgid "Resend invitation"
 msgstr ""
 
@@ -17222,6 +17308,11 @@ msgstr "Yayıncı tanıtıcısı çözümleniyor..."
 msgid "Resource"
 msgstr ""
 
+#: packages/admin/src/components/users/SitePermissionsPanel.tsx:410
+#: packages/admin/src/components/users/SitePermissionsPanel.tsx:418
+msgid "Resource access"
+msgstr ""
+
 #: packages/admin/src/components/editor/BlockMenu.tsx:209
 #: packages/admin/src/components/PortableTextEditor.tsx:5409
 msgid "Restart numbering"
@@ -17302,7 +17393,7 @@ msgid "Resubmit for review"
 msgstr ""
 
 #: packages/admin/src/components/BulkTagDialog.tsx:446
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1276
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1361
 msgid "Results"
 msgstr "Sonuçlar"
 
@@ -17330,7 +17421,7 @@ msgstr "Kullanımdan kaldırıldı"
 #: packages/admin/src/components/settings/SidebarsSettings.tsx:92
 #: packages/admin/src/components/ThemeMarketplaceBrowse.tsx:122
 #: packages/admin/src/lib/content-editor-panels.tsx:319
-#: packages/admin/src/router.tsx:4537
+#: packages/admin/src/router.tsx:4621
 #: packages/admin/src/routes/byline-schema.tsx:264
 #: packages/admin/src/routes/calendar.tsx:320
 msgid "Retry"
@@ -17403,7 +17494,7 @@ msgstr ""
 msgid "Reverted {0}"
 msgstr ""
 
-#: packages/admin/src/router.tsx:2143
+#: packages/admin/src/router.tsx:2147
 msgid "Reverted to published version"
 msgstr "Yayınlanan sürüme geri dönüldü"
 
@@ -17464,11 +17555,11 @@ msgstr ""
 msgid "Reviewing…"
 msgstr "Gözden geçiriliyor…"
 
-#: packages/admin/src/components/Settings.tsx:83
+#: packages/admin/src/components/Settings.tsx:84
 #: packages/admin/src/components/settings/ReviewSettings.tsx:84
 #: packages/admin/src/components/tasks/ForMePage.tsx:442
-#: packages/admin/src/router.tsx:3446
-#: packages/admin/src/router.tsx:3447
+#: packages/admin/src/router.tsx:3450
+#: packages/admin/src/router.tsx:3451
 msgid "Reviews"
 msgstr ""
 
@@ -17543,16 +17634,16 @@ msgstr "Sağ"
 msgid "Risk score: {0}/100"
 msgstr "Risk puanı: {0}/100"
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:263
-#: packages/admin/src/components/settings/SeoSettings.tsx:267
+#: packages/admin/src/components/settings/SeoSettings.tsx:269
+#: packages/admin/src/components/settings/SeoSettings.tsx:273
 msgid "robots.txt"
 msgstr "robots.txt"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:854
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1143
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1144
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1567
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1619
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:949
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1228
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1229
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1652
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1704
 #: packages/admin/src/components/multisite/RolesSection.tsx:373
 #: packages/admin/src/components/users/InviteUserModal.tsx:200
 #: packages/admin/src/components/users/InviteUserModal.tsx:203
@@ -17570,25 +17661,34 @@ msgstr "Rol {role}"
 msgid "Role holders"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:862
-msgid "Role of {label}"
+#. placeholder {0}: memberLabel(member)
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:883
+msgid "Role of {0}"
 msgstr ""
 
 #. placeholder {0}: site.name
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1430
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1515
 msgid "Role on {0}"
+msgstr ""
+
+#: packages/admin/src/components/users/SitePermissionsPanel.tsx:188
+msgid "Role on {siteName}"
 msgstr ""
 
 #: packages/admin/src/components/BylineCreditsEditor.tsx:763
 msgid "Role on this post (optional)"
 msgstr "Bu gönderideki rol (isteğe bağlı)"
 
+#: packages/admin/src/components/users/SitePermissionsPanel.tsx:184
+msgid "Role on this site"
+msgstr ""
+
 #. placeholder {0}: byline.displayName
 #: packages/admin/src/components/BylineCreditsEditor.tsx:515
 msgid "Role updated for {0}."
 msgstr "{0} için rol güncellendi."
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:226
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:191
 #: packages/admin/src/components/multisite/RolesSection.tsx:128
 #: packages/admin/src/components/RelationForm.tsx:361
 msgid "Roles"
@@ -17600,6 +17700,10 @@ msgstr ""
 
 #: packages/admin/src/components/multisite/RolesSection.tsx:198
 msgid "Roles pages"
+msgstr ""
+
+#: packages/admin/src/components/users/SitePermissionsPanel.tsx:259
+msgid "Roles the organization defines, added to their role on this site."
 msgstr ""
 
 #: packages/admin/src/components/revisions/RevisionRollbackDialog.tsx:128
@@ -17642,7 +17746,7 @@ msgstr "URL üzerinden erişilebilir"
 #. placeholder {0}: tool.route
 #. placeholder {1}: tool.permission
 #: packages/admin/src/components/CapabilityConsentDialog.tsx:305
-#: packages/admin/src/components/PluginManager.tsx:661
+#: packages/admin/src/components/PluginManager.tsx:672
 msgid "Route: {0} · Permission: {1}"
 msgstr "Yol: {0} · İzin: {1}"
 
@@ -17698,7 +17802,7 @@ msgstr "Rust"
 msgid "Same as current version"
 msgstr "Geçerli sürümle aynı"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:849
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:876
 msgid "Same everywhere"
 msgstr ""
 
@@ -17723,8 +17827,8 @@ msgstr "Örnek içerik"
 #: packages/admin/src/components/MenuEditor.tsx:571
 #: packages/admin/src/components/MenuEditor.tsx:897
 #: packages/admin/src/components/multisite/GroupAssetPanel.tsx:278
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:322
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:746
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:319
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:787
 #: packages/admin/src/components/multisite/RolesSection.tsx:506
 #: packages/admin/src/components/multisite/TeamsSection.tsx:237
 #: packages/admin/src/components/PortableTextEditor.tsx:1465
@@ -17870,8 +17974,8 @@ msgstr ""
 #: packages/admin/src/components/MenuEditor.tsx:571
 #: packages/admin/src/components/MenuEditor.tsx:897
 #: packages/admin/src/components/multisite/GroupBulkEditDialog.tsx:180
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:322
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:746
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:319
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:787
 #: packages/admin/src/components/multisite/RolesSection.tsx:506
 #: packages/admin/src/components/multisite/TeamsSection.tsx:237
 #: packages/admin/src/components/PluginSettings.tsx:154
@@ -17960,7 +18064,7 @@ msgstr "Zamanlama kaldırıldı"
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:190
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:298
 #: packages/admin/src/components/releases/release-display.tsx:11
-#: packages/admin/src/router.tsx:2191
+#: packages/admin/src/router.tsx:2195
 msgid "Scheduled"
 msgstr "Zamanlandı"
 
@@ -18075,8 +18179,8 @@ msgstr "SCSS"
 #: packages/admin/src/components/multisite/GroupLibraryPage.tsx:341
 #: packages/admin/src/components/multisite/OrganizationsPage.tsx:221
 #: packages/admin/src/components/multisite/PeoplePage.tsx:175
-#: packages/admin/src/components/Settings.tsx:228
-#: packages/admin/src/components/Settings.tsx:228
+#: packages/admin/src/components/Settings.tsx:229
+#: packages/admin/src/components/Settings.tsx:229
 #: packages/admin/src/components/Widgets.tsx:167
 msgid "Search"
 msgstr "Ara"
@@ -18143,20 +18247,20 @@ msgstr "Yorumları ara..."
 msgid "Search content..."
 msgstr "İçerik ara..."
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:172
+#: packages/admin/src/components/settings/SeoSettings.tsx:178
 msgid "Search Engine Optimization"
 msgstr "Arama Motoru Optimizasyonu"
 
-#: packages/admin/src/components/Settings.tsx:78
-#: packages/admin/src/components/settings/SeoSettings.tsx:129
+#: packages/admin/src/components/Settings.tsx:79
+#: packages/admin/src/components/settings/SeoSettings.tsx:135
 msgid "Search engine optimization and verification"
 msgstr "Arama motoru optimizasyonu ve doğrulama"
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:242
+#: packages/admin/src/components/settings/SeoSettings.tsx:248
 msgid "Search Engine Verification"
 msgstr ""
 
-#: packages/admin/src/components/settings/GeneralSettings.tsx:125
+#: packages/admin/src/components/settings/GeneralSettings.tsx:131
 msgid "Search engines can index this site. Switch back to staging to hide it again, for example during a relaunch."
 msgstr ""
 
@@ -18177,7 +18281,7 @@ msgstr "Klasörleri ara"
 msgid "Search for a language…"
 msgstr "Bir dil ara…"
 
-#: packages/admin/src/components/settings/GeneralSettings.tsx:602
+#: packages/admin/src/components/settings/GeneralSettings.tsx:620
 msgid "Search for an IANA timezone (e.g., Europe/London)"
 msgstr "IANA saat dilimi arayın (ör. Europe/London)"
 
@@ -18185,7 +18289,7 @@ msgstr "IANA saat dilimi arayın (ör. Europe/London)"
 msgid "Search form"
 msgstr "Arama formu"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1613
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1698
 msgid "Search invitations"
 msgstr ""
 
@@ -18194,7 +18298,7 @@ msgstr ""
 msgid "Search media"
 msgstr "Medya ara"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:913
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:998
 msgid "Search members"
 msgstr ""
 
@@ -18244,7 +18348,7 @@ msgstr "Yeniden kullanılabilir herkese açık profilleri arayın."
 msgid "Search sections..."
 msgstr "Bölümleri ara..."
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:463
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:504
 msgid "Search sites"
 msgstr ""
 
@@ -18268,7 +18372,7 @@ msgstr "Temaları ara"
 msgid "Search themes..."
 msgstr "Temaları arayın..."
 
-#: packages/admin/src/components/settings/GeneralSettings.tsx:613
+#: packages/admin/src/components/settings/GeneralSettings.tsx:631
 msgid "Search timezones…"
 msgstr "Saat dilimi ara…"
 
@@ -18299,6 +18403,7 @@ msgstr "Aranabilir"
 msgid "Searching…"
 msgstr "Aranıyor…"
 
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:227
 #: packages/admin/src/components/PortableTextEditor.tsx:2591
 msgid "Section"
 msgstr "Bölüm"
@@ -18332,7 +18437,7 @@ msgstr "Bölüm başlığı"
 #: packages/admin/src/components/settings/transfer/labels.ts:32
 #: packages/admin/src/components/settings/transfer/labels.ts:93
 #: packages/admin/src/components/Sidebar.tsx:594
-#: packages/admin/src/router.tsx:3889
+#: packages/admin/src/router.tsx:3973
 msgid "Sections"
 msgstr "Bölümler"
 
@@ -18345,10 +18450,10 @@ msgid "Secure your account"
 msgstr "Hesabınızı güvence altına alın"
 
 #: packages/admin/src/components/RegistryPluginDetail.tsx:918
-#: packages/admin/src/components/Settings.tsx:123
+#: packages/admin/src/components/Settings.tsx:124
 #: packages/admin/src/components/settings/EmailSettings.tsx:261
 #: packages/admin/src/components/settings/EmailSettings.tsx:350
-#: packages/admin/src/router.tsx:3458
+#: packages/admin/src/router.tsx:3462
 msgid "Security"
 msgstr "Güvenlik"
 
@@ -18387,10 +18492,10 @@ msgstr "Güvenlik hatası. Güvenli bir bağlantıda olduğunuzdan emin olun."
 
 #: packages/admin/src/components/AdminCommandPalette.tsx:272
 #: packages/admin/src/components/Header.tsx:173
-#: packages/admin/src/components/Settings.tsx:119
+#: packages/admin/src/components/Settings.tsx:120
 #: packages/admin/src/components/settings/SecuritySettings.tsx:110
 #: packages/admin/src/components/settings/SecuritySettings.tsx:132
-#: packages/admin/src/router.tsx:3457
+#: packages/admin/src/router.tsx:3461
 msgid "Security Settings"
 msgstr "Güvenlik Ayarları"
 
@@ -18403,7 +18508,7 @@ msgid "See where this file is used."
 msgstr "Bu dosyanın nerede kullanıldığını görün."
 
 #: packages/admin/src/components/MediaPickerModal.tsx:971
-#: packages/admin/src/components/Settings.tsx:222
+#: packages/admin/src/components/Settings.tsx:223
 msgid "Select"
 msgstr "Seç"
 
@@ -18500,7 +18605,7 @@ msgstr "İçerik seç"
 msgid "Select dark mode variant for {label}"
 msgstr "{label} için koyu mod varyantını seç"
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:338
+#: packages/admin/src/components/settings/SeoSettings.tsx:344
 msgid "Select default social image"
 msgstr "Varsayılan sosyal medya görselini seç"
 
@@ -18508,11 +18613,11 @@ msgstr "Varsayılan sosyal medya görselini seç"
 msgid "Select every asset on this page"
 msgstr ""
 
-#: packages/admin/src/components/settings/GeneralSettings.tsx:652
+#: packages/admin/src/components/settings/GeneralSettings.tsx:671
 msgid "Select favicon"
 msgstr "Site simgesini seç"
 
-#: packages/admin/src/components/settings/GeneralSettings.tsx:554
+#: packages/admin/src/components/settings/GeneralSettings.tsx:567
 msgid "Select Favicon"
 msgstr "Favicon Seç"
 
@@ -18534,15 +18639,15 @@ msgstr "Galeri görsellerini seçin"
 msgid "Select image"
 msgstr "Resim seç"
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:235
+#: packages/admin/src/components/settings/SeoSettings.tsx:241
 msgid "Select Image"
 msgstr "Resim Seç"
 
-#: packages/admin/src/components/settings/GeneralSettings.tsx:644
+#: packages/admin/src/components/settings/GeneralSettings.tsx:663
 msgid "Select logo"
 msgstr "Logo seç"
 
-#: packages/admin/src/components/settings/GeneralSettings.tsx:494
+#: packages/admin/src/components/settings/GeneralSettings.tsx:506
 msgid "Select Logo"
 msgstr "Logo Seç"
 
@@ -18626,10 +18731,10 @@ msgstr ""
 msgid "Selects the multi-site and audit scopes, for 30 days."
 msgstr ""
 
-#: packages/admin/src/components/Settings.tsx:130
+#: packages/admin/src/components/Settings.tsx:131
 #: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:219
 #: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:241
-#: packages/admin/src/router.tsx:3482
+#: packages/admin/src/router.tsx:3486
 msgid "Self-Signup Domains"
 msgstr "Kendi Kendine Kayıt Alan Adları"
 
@@ -18649,7 +18754,7 @@ msgstr ""
 msgid "Send email through your site"
 msgstr "Siteniz üzerinden e-posta gönderin"
 
-#: packages/admin/src/components/settings/GeneralSettings.tsx:671
+#: packages/admin/src/components/settings/GeneralSettings.tsx:690
 msgid "Send emails"
 msgstr "E-postaları gönder"
 
@@ -18661,7 +18766,7 @@ msgstr "Davet Gönder"
 msgid "Send magic link"
 msgstr "Sihirli bağlantı gönder"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1384
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1469
 msgid "Send me a test"
 msgstr ""
 
@@ -18677,7 +18782,7 @@ msgstr "Test Gönder"
 msgid "Send Test Email"
 msgstr "Test E-postası Gönder"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1065
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1150
 msgid "Send the invitation"
 msgstr ""
 
@@ -18694,11 +18799,11 @@ msgid "Sender name (optional)"
 msgstr ""
 
 #: packages/admin/src/components/LoginPage.tsx:153
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1384
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1531
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1469
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1616
 #: packages/admin/src/components/review/EntryReviewBar.tsx:262
 #: packages/admin/src/components/settings/EmailSettings.tsx:410
-#: packages/admin/src/components/settings/GeneralSettings.tsx:672
+#: packages/admin/src/components/settings/GeneralSettings.tsx:691
 #: packages/admin/src/components/SignupPage.tsx:109
 #: packages/admin/src/components/SignupPage.tsx:171
 #: packages/admin/src/components/users/InviteUserModal.tsx:234
@@ -18706,21 +18811,21 @@ msgstr ""
 msgid "Sending..."
 msgstr "Gönderiliyor..."
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1262
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1347
 msgid "Sent"
 msgstr ""
 
 #. placeholder {0}: progress.done
 #. placeholder {1}: progress.total
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1194
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1279
 msgid "Sent {0} of {1}. Waiting a minute to stay within the email limit..."
 msgstr ""
 
 #: packages/admin/src/components/ContentSettingsPanel.tsx:1319
 #: packages/admin/src/components/ContentTypeEditor.tsx:689
-#: packages/admin/src/components/Settings.tsx:77
+#: packages/admin/src/components/Settings.tsx:78
 #: packages/admin/src/lib/editor-sections.ts:37
-#: packages/admin/src/router.tsx:3605
+#: packages/admin/src/router.tsx:3609
 msgid "SEO"
 msgstr "SEO"
 
@@ -18730,12 +18835,12 @@ msgstr "SEO"
 msgid "SEO settings"
 msgstr "SEO ayarları"
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:128
-#: packages/admin/src/router.tsx:3604
+#: packages/admin/src/components/settings/SeoSettings.tsx:134
+#: packages/admin/src/router.tsx:3608
 msgid "SEO Settings"
 msgstr "SEO Ayarları"
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:83
+#: packages/admin/src/components/settings/SeoSettings.tsx:89
 msgid "SEO settings saved"
 msgstr "SEO ayarları kaydedildi"
 
@@ -18798,7 +18903,7 @@ msgstr "Yorumların hiçbir zaman otomatik olarak kapanmaması için 0 olarak ay
 msgid "Set to draft"
 msgstr "Taslağa dönüştür"
 
-#: packages/admin/src/components/settings/GeneralSettings.tsx:425
+#: packages/admin/src/components/settings/GeneralSettings.tsx:436
 msgid "Set up an email provider in Email settings to email users."
 msgstr "Kullanıcılara e-posta göndermek için E-posta ayarlarından bir e-posta sağlayıcısı yapılandırın."
 
@@ -18841,11 +18946,11 @@ msgstr "Kurulum..."
 #: packages/admin/src/components/ContentTypeEditor.tsx:485
 #: packages/admin/src/components/Header.tsx:181
 #: packages/admin/src/components/multisite/RolesSection.tsx:489
-#: packages/admin/src/components/PluginManager.tsx:565
+#: packages/admin/src/components/PluginManager.tsx:576
 #: packages/admin/src/components/Settings.tsx:56
-#: packages/admin/src/components/Sidebar.tsx:695
+#: packages/admin/src/components/Sidebar.tsx:685
 #: packages/admin/src/components/WordPressImport.tsx:1878
-#: packages/admin/src/router.tsx:3396
+#: packages/admin/src/router.tsx:3400
 msgid "Settings"
 msgstr "Ayarlar"
 
@@ -18858,11 +18963,11 @@ msgid "Settings Read"
 msgstr "Ayarları Oku"
 
 #: packages/admin/src/components/PluginSettings.tsx:69
-#: packages/admin/src/components/settings/GeneralSettings.tsx:206
+#: packages/admin/src/components/settings/GeneralSettings.tsx:213
 msgid "Settings saved successfully"
 msgstr "Ayarlar başarıyla kaydedildi"
 
-#: packages/admin/src/router.tsx:506
+#: packages/admin/src/router.tsx:510
 msgid "Setup"
 msgstr ""
 
@@ -18971,7 +19076,7 @@ msgid "Show the change to {0}"
 msgstr ""
 
 #. placeholder {0}: invite.email
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1609
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1694
 msgid "Show the invitation for {0}"
 msgstr ""
 
@@ -19021,9 +19126,9 @@ msgstr "Resmin üzerine gelindiğinde gösterilir."
 msgid "Shows a button for creating a new entry"
 msgstr "Yeni kayıt oluşturmak için bir düğme gösterir"
 
-#: packages/admin/src/components/Settings.tsx:192
+#: packages/admin/src/components/Settings.tsx:193
 #: packages/admin/src/components/settings/SidebarsSettings.tsx:80
-#: packages/admin/src/router.tsx:3554
+#: packages/admin/src/router.tsx:3558
 msgid "Sidebars"
 msgstr ""
 
@@ -19128,7 +19233,7 @@ msgstr ""
 msgid "Sign out everywhere?"
 msgstr ""
 
-#: packages/admin/src/router.tsx:546
+#: packages/admin/src/router.tsx:550
 msgid "Sign up"
 msgstr ""
 
@@ -19216,14 +19321,14 @@ msgstr "Tek satırlık metin girişi"
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:355
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:489
 #: packages/admin/src/components/multisite/ConnectedApplications.tsx:68
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:389
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:386
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:216
-#: packages/admin/src/components/Settings.tsx:61
+#: packages/admin/src/components/Settings.tsx:62
 #: packages/admin/src/components/SetupWizard.tsx:415
 msgid "Site"
 msgstr "Site"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:520
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:561
 msgid "Site added"
 msgstr ""
 
@@ -19242,7 +19347,7 @@ msgstr "Site Dışa Aktarımı"
 #: packages/admin/src/components/dashboard/OpsWidgets.tsx:417
 #: packages/admin/src/components/multisite/OrganizationsPage.tsx:165
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:358
-#: packages/admin/src/router.tsx:3818
+#: packages/admin/src/router.tsx:3855
 msgid "Site health"
 msgstr ""
 
@@ -19250,7 +19355,7 @@ msgstr ""
 msgid "Site identity"
 msgstr "Site kimliği"
 
-#: packages/admin/src/components/settings/GeneralSettings.tsx:357
+#: packages/admin/src/components/settings/GeneralSettings.tsx:364
 msgid "Site Identity"
 msgstr "Site Kimliği"
 
@@ -19258,8 +19363,8 @@ msgstr "Site Kimliği"
 msgid "site identity applied (title, tagline, logo)"
 msgstr "site kimliği uygulandı (başlık, slogan, logo)"
 
-#: packages/admin/src/components/Settings.tsx:66
-#: packages/admin/src/components/settings/GeneralSettings.tsx:312
+#: packages/admin/src/components/Settings.tsx:67
+#: packages/admin/src/components/settings/GeneralSettings.tsx:319
 msgid "Site identity, logo, favicon, and reading preferences"
 msgstr "Site kimliği, logo, favicon ve okuma tercihleri"
 
@@ -19271,7 +19376,7 @@ msgstr "Site İçe Aktarımı"
 msgid "Site Import Analysis"
 msgstr "Site İçe Aktarım Analizi"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:720
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:761
 msgid "Site is online"
 msgstr ""
 
@@ -19279,12 +19384,12 @@ msgstr ""
 msgid "Site Name"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:839
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:942
 msgid "Site roles"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:874
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1418
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:905
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1503
 msgid "Site roles of {label}"
 msgstr ""
 
@@ -19298,11 +19403,11 @@ msgstr "Site ayarları"
 msgid "Site Settings"
 msgstr "Site Ayarları"
 
-#: packages/admin/src/components/settings/GeneralSettings.tsx:112
+#: packages/admin/src/components/settings/GeneralSettings.tsx:118
 msgid "Site Status"
 msgstr ""
 
-#: packages/admin/src/components/settings/GeneralSettings.tsx:94
+#: packages/admin/src/components/settings/GeneralSettings.tsx:100
 msgid "Site switched to staging"
 msgstr ""
 
@@ -19310,7 +19415,7 @@ msgstr ""
 msgid "Site title"
 msgstr "Site başlığı"
 
-#: packages/admin/src/components/settings/GeneralSettings.tsx:360
+#: packages/admin/src/components/settings/GeneralSettings.tsx:367
 #: packages/admin/src/components/SetupWizard.tsx:144
 msgid "Site Title"
 msgstr "Site Başlığı"
@@ -19327,11 +19432,11 @@ msgstr "Site başlığı gerekli"
 msgid "Site Transfer"
 msgstr "Site Aktarımı"
 
-#: packages/admin/src/components/settings/GeneralSettings.tsx:377
+#: packages/admin/src/components/settings/GeneralSettings.tsx:384
 msgid "Site URL"
 msgstr "Site URL'si"
 
-#: packages/admin/src/components/settings/GeneralSettings.tsx:296
+#: packages/admin/src/components/settings/GeneralSettings.tsx:303
 msgid "Site URL set to {url}"
 msgstr "Site URL'si {url} olarak ayarlandı"
 
@@ -19340,8 +19445,8 @@ msgid "Sitemaps and absolute URLs in search and social metadata will use the new
 msgstr "Site haritaları ile arama ve sosyal medya meta verilerindeki mutlak URL'ler yeni alan adını kullanacak. E-postalardaki ve eklentilerdeki bağlantılar, dağıtım yapılandırmasında belirlenen {configuredUrl} adresini kullanmaya devam edecek."
 
 #: packages/admin/src/components/dashboard/AllCompanies.tsx:132
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:209
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:445
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:188
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:442
 #: packages/admin/src/components/multisite/OrganizationsPage.tsx:112
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:321
 msgid "Sites"
@@ -19382,7 +19487,7 @@ msgid "Skipped"
 msgstr "Atlandı"
 
 #. placeholder {0}: conflicts.join(", ")
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:650
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:691
 msgid "Skipped because another account uses the email: {0}"
 msgstr ""
 
@@ -19404,7 +19509,7 @@ msgstr ""
 #: packages/admin/src/components/FieldEditor.tsx:1675
 #: packages/admin/src/components/FieldEditor.tsx:1678
 #: packages/admin/src/components/FieldEditor.tsx:1681
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:571
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:612
 #: packages/admin/src/components/multisite/OrganizationsPage.tsx:105
 #: packages/admin/src/components/multisite/OrganizationsPage.tsx:249
 #: packages/admin/src/components/multisite/RolesSection.tsx:392
@@ -19468,9 +19573,9 @@ msgstr ""
 msgid "smtp.example.com"
 msgstr ""
 
-#: packages/admin/src/components/Settings.tsx:71
+#: packages/admin/src/components/Settings.tsx:72
 #: packages/admin/src/components/settings/SocialSettings.tsx:89
-#: packages/admin/src/router.tsx:3590
+#: packages/admin/src/router.tsx:3594
 msgid "Social Links"
 msgstr "Sosyal Bağlantılar"
 
@@ -19478,7 +19583,7 @@ msgstr "Sosyal Bağlantılar"
 msgid "Social links saved"
 msgstr "Sosyal bağlantılar kaydedildi"
 
-#: packages/admin/src/components/Settings.tsx:72
+#: packages/admin/src/components/Settings.tsx:73
 #: packages/admin/src/components/settings/SocialSettings.tsx:90
 msgid "Social media profile links"
 msgstr "Sosyal medya profil bağlantıları"
@@ -19487,7 +19592,7 @@ msgstr "Sosyal medya profil bağlantıları"
 msgid "Social Profiles"
 msgstr "Sosyal Profiller"
 
-#: packages/admin/src/router.tsx:3589
+#: packages/admin/src/router.tsx:3593
 msgid "Social Settings"
 msgstr ""
 
@@ -19516,7 +19621,7 @@ msgstr "Bazı içeriklerin yazarı olmayacak"
 msgid "Some decimal numbers will be rounded"
 msgstr "Bazı ondalık sayılar yuvarlanacak"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1072
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1157
 msgid "Some emails didn't go out. Send those people the invitation from your own email, or resend it later from Pending invitations."
 msgstr ""
 
@@ -19548,7 +19653,7 @@ msgstr ""
 #: packages/admin/src/components/review/ReviewQueue.tsx:66
 #: packages/admin/src/components/tasks/ForMePage.tsx:201
 #: packages/admin/src/components/tasks/ForMePage.tsx:250
-#: packages/admin/src/router.tsx:1350
+#: packages/admin/src/router.tsx:1354
 msgid "Someone"
 msgstr ""
 
@@ -19590,7 +19695,7 @@ msgstr ""
 #: packages/admin/src/components/editor/ImageDetailPanel.tsx:569
 #: packages/admin/src/components/editor/ImageDetailPanel.tsx:791
 #: packages/admin/src/components/MarketplacePluginDetail.tsx:236
-#: packages/admin/src/components/PluginManager.tsx:673
+#: packages/admin/src/components/PluginManager.tsx:684
 #: packages/admin/src/components/Redirects.tsx:824
 #: packages/admin/src/components/SectionEditor.tsx:298
 msgid "Source"
@@ -19639,7 +19744,7 @@ msgid "Stable identifier for your site, such as primary or footer."
 msgstr "Siteniz için primary veya footer gibi sabit bir tanımlayıcı."
 
 #: packages/admin/src/components/Header.tsx:96
-#: packages/admin/src/components/settings/GeneralSettings.tsx:117
+#: packages/admin/src/components/settings/GeneralSettings.tsx:123
 msgid "Staging"
 msgstr ""
 
@@ -19758,6 +19863,10 @@ msgstr "İçe aktarma durduruluyor"
 msgid "Storage not checked"
 msgstr ""
 
+#: packages/admin/src/router.tsx:3649
+msgid "Store"
+msgstr ""
+
 #: packages/admin/src/components/settings/BackupSettings.tsx:233
 msgid "Store a daily backup in your site's storage bucket. Old backups are removed automatically."
 msgstr "Sitenizin depolama alanında günlük bir yedek saklayın. Eski yedekler otomatik olarak kaldırılır."
@@ -19804,11 +19913,11 @@ msgstr "Alt alan slug'ları oluşturulduktan sonra değiştirilemez."
 msgid "Sub-Fields"
 msgstr "Alt Alanlar"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1085
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1170
 msgid "Subject"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1367
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1452
 msgid "Subject:"
 msgstr ""
 
@@ -19857,7 +19966,7 @@ msgstr ""
 msgid "Swift"
 msgstr "Swift"
 
-#: packages/admin/src/components/settings/GeneralSettings.tsx:136
+#: packages/admin/src/components/settings/GeneralSettings.tsx:143
 msgid "Switch back to staging"
 msgstr ""
 
@@ -19931,7 +20040,7 @@ msgstr "Tablolar listelerin veya alıntıların içine yapıştırılamaz. Tablo
 msgid "Tag"
 msgstr ""
 
-#: packages/admin/src/components/settings/GeneralSettings.tsx:368
+#: packages/admin/src/components/settings/GeneralSettings.tsx:375
 #: packages/admin/src/components/settings/transfer/ImportReview.tsx:375
 #: packages/admin/src/components/SetupWizard.tsx:155
 msgid "Tagline"
@@ -19947,6 +20056,11 @@ msgstr "Etiketler"
 #: packages/admin/src/components/WordPressImport.tsx:1864
 msgid "Tags ({0})"
 msgstr "Etiketler ({0})"
+
+#. placeholder {0}: role.name
+#: packages/admin/src/components/users/SitePermissionsPanel.tsx:282
+msgid "Take back {0}"
+msgstr ""
 
 #: packages/admin/src/components/EntryLockNotice.tsx:80
 #: packages/admin/src/components/EntryLockNotice.tsx:123
@@ -19991,7 +20105,7 @@ msgstr ""
 #: packages/admin/src/components/settings/transfer/labels.ts:13
 #: packages/admin/src/components/TaxonomySidebar.tsx:989
 #: packages/admin/src/lib/editor-sections.ts:36
-#: packages/admin/src/router.tsx:3778
+#: packages/admin/src/router.tsx:3815
 msgid "Taxonomies"
 msgstr "Sınıflandırmalar"
 
@@ -20046,9 +20160,9 @@ msgstr ""
 msgid "Team members"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:218
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1148
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1576
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:190
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1233
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1661
 #: packages/admin/src/components/multisite/TeamsSection.tsx:53
 msgid "Teams"
 msgstr ""
@@ -20065,7 +20179,7 @@ msgstr "Teknik doğrulama ayrıntıları"
 msgid "Tell the author what needs to change. Your note is posted as a comment on the entry and clears its approvals."
 msgstr ""
 
-#: packages/admin/src/components/settings/GeneralSettings.tsx:422
+#: packages/admin/src/components/settings/GeneralSettings.tsx:433
 msgid "Tell users where to sign in"
 msgstr "Kullanıcılara nerede oturum açacaklarını bildirin"
 
@@ -20111,7 +20225,7 @@ msgstr ""
 msgid "Terms"
 msgstr "Terimler"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1333
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1418
 #: packages/admin/src/components/settings/EmailSettings.tsx:99
 msgid "Test email sent to {to}"
 msgstr ""
@@ -20187,7 +20301,7 @@ msgstr "{1} içindeki {0} alanı (bağlandığı kayıtları seçer)"
 msgid "The admin shows a language switch and translations only for sites with more than one language."
 msgstr ""
 
-#: packages/admin/src/router.tsx:1283
+#: packages/admin/src/router.tsx:1287
 msgid "The admin was updated"
 msgstr ""
 
@@ -20268,7 +20382,7 @@ msgstr "Seçtiğiniz telefonun veya tabletin kimlik bilgisi yöneticisi geçiş 
 msgid "The cropped image could not be created."
 msgstr "Kırpılmış görsel oluşturulamadı."
 
-#: packages/admin/src/components/plugin-store/SitePluginStorePage.tsx:198
+#: packages/admin/src/components/plugin-store/SitePluginStorePage.tsx:234
 msgid "The deployment admin hasn't approved any plugins for the store yet."
 msgstr ""
 
@@ -20292,12 +20406,12 @@ msgstr ""
 msgid "The download stopped"
 msgstr "İndirme durdu"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1255
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1338
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1340
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1423
 msgid "The email provider refused it."
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1493
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1578
 msgid "The email provider refused it. Copy the link and send it yourself."
 msgstr ""
 
@@ -20436,7 +20550,7 @@ msgstr "Menü silindi."
 msgid "The menu is now called \"{0}\"."
 msgstr "Menünün yeni adı: \"{0}\"."
 
-#: packages/admin/src/components/settings/GeneralSettings.tsx:363
+#: packages/admin/src/components/settings/GeneralSettings.tsx:370
 msgid "The name of your site, used in the header and metadata"
 msgstr "Başlıkta ve meta verilerde kullanılan sitenizin adı"
 
@@ -20444,11 +20558,11 @@ msgstr "Başlıkta ve meta verilerde kullanılan sitenizin adı"
 msgid "The order controls how block types appear in the picker."
 msgstr "Sıralama, blok türlerinin seçicide nasıl görüneceğini belirler."
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1494
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1579
 msgid "The organization has reached its email limit. Try again later, or copy the link and send it yourself."
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1339
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1424
 msgid "The organization has reached its email limit. Try again later."
 msgstr ""
 
@@ -20528,7 +20642,7 @@ msgstr "Paketin içeriği bu siteye yazılır. İçe aktarma başladıktan sonra
 msgid "The package’s file index is not valid."
 msgstr "Paketin dosya dizini geçerli değil."
 
-#: packages/admin/src/router.tsx:4551
+#: packages/admin/src/router.tsx:4635
 msgid "The page you're looking for doesn't exist."
 msgstr "Aradığınız sayfa mevcut değil."
 
@@ -20569,7 +20683,7 @@ msgstr ""
 msgid "The primary hostname is the site's main address. Point each domain at this deployment."
 msgstr ""
 
-#: packages/admin/src/components/settings/GeneralSettings.tsx:379
+#: packages/admin/src/components/settings/GeneralSettings.tsx:386
 msgid "The public address of your site, used for links in emails and plugins, sitemaps, and absolute URLs in search and social metadata"
 msgstr "E-postalardaki ve eklentilerdeki bağlantılarda, site haritalarında, arama ve sosyal medya meta verilerindeki mutlak URL'lerde kullanılan, sitenizin herkese açık adresi"
 
@@ -20582,11 +20696,11 @@ msgstr "Yayıncı kimliği doğrulanamıyor."
 msgid "The range has more entries than the calendar can show."
 msgstr "Bu aralıkta takvimin gösterebileceğinden fazla kayıt var."
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:204
+#: packages/admin/src/components/settings/SeoSettings.tsx:210
 msgid "The referenced image is no longer available. Pick a new one or remove the reference."
 msgstr "Referans verilen görsel artık mevcut değil. Yeni bir tane seçin veya referansı kaldırın."
 
-#: packages/admin/src/components/settings/GeneralSettings.tsx:462
+#: packages/admin/src/components/settings/GeneralSettings.tsx:473
 msgid "The referenced logo is no longer available. Pick a new one or remove the reference."
 msgstr "Referans verilen logo artık mevcut değil. Yeni bir tane seçin veya referansı kaldırın."
 
@@ -20639,7 +20753,7 @@ msgstr "İmzalı yayıncı kayıtları ve paket geçerli. Derleme köken bilgisi
 msgid "The site as it was before is saved as {safetyBackup}."
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:548
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:589
 msgid "The site gets its own content and media, kept in the database and storage you choose. You can add its domain now or later."
 msgstr ""
 
@@ -20683,8 +20797,8 @@ msgstr ""
 msgid "The stored value doesn't match this field's type"
 msgstr "Saklanan değer bu alanın türüyle eşleşmiyor."
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1335
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1346
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1420
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1431
 msgid "The test email wasn't sent"
 msgstr ""
 
@@ -20748,6 +20862,9 @@ msgstr "Video Medya kitaplığında, ancak bu kayıt artık salt okunur."
 
 #: packages/admin/src/components/multisite/AccessSection.tsx:360
 #: packages/admin/src/components/multisite/AccessSection.tsx:433
+#: packages/admin/src/components/users/SitePermissionsPanel.tsx:392
+#: packages/admin/src/components/users/SitePermissionsPanel.tsx:398
+#: packages/admin/src/components/users/SitePermissionsPanel.tsx:456
 msgid "The whole site"
 msgstr ""
 
@@ -20763,7 +20880,7 @@ msgstr "Tema"
 msgid "Theme \"{id}\" not found"
 msgstr ""
 
-#: packages/admin/src/router.tsx:3729
+#: packages/admin/src/router.tsx:3766
 msgid "Theme Details"
 msgstr ""
 
@@ -20771,10 +20888,6 @@ msgstr ""
 #: packages/admin/src/components/SectionEditor.tsx:311
 msgid "Theme ID: {0}"
 msgstr "Tema Kimliği: {0}"
-
-#: packages/admin/src/router.tsx:3721
-msgid "Theme Marketplace"
-msgstr ""
 
 #: packages/admin/src/components/ThemeMarketplaceDetail.tsx:91
 msgid "Theme not found"
@@ -20812,7 +20925,7 @@ msgstr ""
 msgid "These may not be the latest comments."
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1599
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1684
 msgid "These people join when they first sign in with the invited email. Invitations expire after 7 days; resend one to renew it for 7 more days."
 msgstr ""
 
@@ -20820,7 +20933,7 @@ msgstr ""
 msgid "These tools remain disabled after installation until you explicitly enable agent access."
 msgstr "Bu araçlar, ajan erişimini açıkça etkinleştirene kadar yüklemeden sonra devre dışı kalır."
 
-#: packages/admin/src/router.tsx:1353
+#: packages/admin/src/router.tsx:1357
 msgid "They changed its publishing or schedule, or replaced its draft."
 msgstr ""
 
@@ -20945,7 +21058,7 @@ msgid "This entry changed somewhere else after you opened it."
 msgstr "Bu kayıt siz açtıktan sonra başka bir yerde değiştirildi."
 
 #: packages/admin/src/components/ContentEditor.tsx:2588
-#: packages/admin/src/router.tsx:1656
+#: packages/admin/src/router.tsx:1660
 msgid "This entry changed somewhere else. Save anyway, or reload to get the newer version."
 msgstr "Bu kayıt başka bir yerde değiştirildi. Yine de kaydedin veya yeni sürümü almak için yeniden yükleyin."
 
@@ -20953,11 +21066,11 @@ msgstr "Bu kayıt başka bir yerde değiştirildi. Yine de kaydedin veya yeni s�
 msgid "This entry does not use these fields yet. Add one to edit it."
 msgstr ""
 
-#: packages/admin/src/router.tsx:2707
+#: packages/admin/src/router.tsx:2711
 msgid "This entry doesn't exist or isn't published. Your role can only view published content."
 msgstr "Bu kayıt mevcut değil veya yayınlanmamış. Rolünüz yalnızca yayınlanmış içerikleri görüntülemeye izin veriyor."
 
-#: packages/admin/src/router.tsx:2708
+#: packages/admin/src/router.tsx:2712
 msgid "This entry doesn't exist or was deleted."
 msgstr "Bu kayıt mevcut değil veya silinmiş."
 
@@ -20985,7 +21098,7 @@ msgstr ""
 msgid "This entry was due {lateness} but hasn't published. Scheduled publishing may not be running."
 msgstr "Bu kaydın {lateness} yayınlanması gerekiyordu, ancak hâlâ yayınlanmadı. Zamanlanmış yayınlama çalışmıyor olabilir."
 
-#: packages/admin/src/router.tsx:2762
+#: packages/admin/src/router.tsx:2766
 msgid "This entry was moved to Trash or deleted"
 msgstr ""
 
@@ -21201,7 +21314,7 @@ msgstr "Bu eklenti henüz kullanılamıyor"
 msgid "This plugin requires no special permissions."
 msgstr "Bu eklenti özel izin gerektirmez."
 
-#: packages/admin/src/components/PluginManager.tsx:487
+#: packages/admin/src/components/PluginManager.tsx:498
 msgid "This publisher identity no longer resolves."
 msgstr "Bu yayıncı kimliği artık çözümlenemiyor."
 
@@ -21237,7 +21350,7 @@ msgstr "Bu işlem ilişkiyi, ilişki altında saklanan tüm bağlantıları ve i
 msgid "This removes the schedule and publishes immediately."
 msgstr "Bu işlem zamanlamayı kaldırır ve içeriği hemen yayınlar."
 
-#: packages/admin/src/components/settings/GeneralSettings.tsx:604
+#: packages/admin/src/components/settings/GeneralSettings.tsx:622
 msgid "This saved timezone isn't recognized. Choose a suggestion for reliable date display."
 msgstr "Kaydedilen bu saat dilimi tanınmıyor. Tarihlerin doğru gösterilmesi için önerilerden birini seçin."
 
@@ -21402,7 +21515,7 @@ msgstr "Bu, \"{0}\" dosyasını kalıcı olarak silecektir. Bu eylem geri alına
 msgid "This will permanently delete this comment. This action cannot be undone."
 msgstr "Bu işlem, bu yorumu kalıcı olarak silecektir. Bu eylem geri alınamaz."
 
-#: packages/admin/src/components/PluginManager.tsx:823
+#: packages/admin/src/components/PluginManager.tsx:836
 msgid "This will remove the plugin and its bundle from your site."
 msgstr "Bu, eklentiyi ve paketini sitenizden kaldıracaktır."
 
@@ -21431,7 +21544,7 @@ msgid "Times are in {zoneName}. Your browser uses {viewerZoneName}."
 msgstr "Saatler {zoneName} saat dilimindedir. Tarayıcınız {viewerZoneName} saat dilimini kullanıyor."
 
 #: packages/admin/src/components/PublishingDateTimeEditor.tsx:305
-#: packages/admin/src/components/settings/GeneralSettings.tsx:596
+#: packages/admin/src/components/settings/GeneralSettings.tsx:614
 msgid "Timezone"
 msgstr "Saat dilimi"
 
@@ -21449,7 +21562,7 @@ msgstr "Başlık"
 msgid "Title (Tooltip)"
 msgstr "Başlık (İpucu)"
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:175
+#: packages/admin/src/components/settings/SeoSettings.tsx:181
 msgid "Title Separator"
 msgstr "Başlık Ayırıcı"
 
@@ -21485,7 +21598,7 @@ msgstr "seçmek için"
 msgid "Today"
 msgstr "Bugün"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1252
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1337
 msgid "Today's email limit is reached. Resend the invitation tomorrow."
 msgstr ""
 
@@ -21546,11 +21659,11 @@ msgstr "TOML"
 msgid "Tomorrow"
 msgstr "Yarın"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1254
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1339
 msgid "Too many emails this minute. Resend the invitation in a minute."
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1511
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1596
 msgid "Too many emails this minute. Try again in a minute."
 msgstr ""
 
@@ -21566,7 +21679,7 @@ msgstr ""
 msgid "Track content history"
 msgstr "İçerik geçmişini takip edin"
 
-#: packages/admin/src/components/Settings.tsx:96
+#: packages/admin/src/components/Settings.tsx:97
 msgid "Track where media is used across your content"
 msgstr "İçeriğiniz genelinde medyanın nerelerde kullanıldığını izleyin"
 
@@ -21574,10 +21687,10 @@ msgstr "İçeriğiniz genelinde medyanın nerelerde kullanıldığını izleyin"
 msgid "Track where media is used across your content."
 msgstr "Medyanın içeriğinizde nerede kullanıldığını takip edin."
 
-#: packages/admin/src/components/Settings.tsx:181
+#: packages/admin/src/components/Settings.tsx:182
 #: packages/admin/src/components/settings/TransferSettings.tsx:47
 #: packages/admin/src/components/settings/TransferSettings.tsx:80
-#: packages/admin/src/router.tsx:3540
+#: packages/admin/src/router.tsx:3544
 msgid "Transfer"
 msgstr "Aktarım"
 
@@ -21606,7 +21719,7 @@ msgstr "Çeviri..."
 #: packages/admin/src/components/MenuEditor.tsx:211
 #: packages/admin/src/components/TaxonomyManager.tsx:1173
 #: packages/admin/src/components/TaxonomySidebar.tsx:870
-#: packages/admin/src/router.tsx:2234
+#: packages/admin/src/router.tsx:2238
 msgid "Translation created"
 msgstr "Çeviri oluşturuldu"
 
@@ -21680,7 +21793,7 @@ msgstr "Aramanızı veya filtrelerinizi ayarlamayı deneyin."
 #: packages/admin/src/components/settings/transfer/ExportSection.tsx:333
 #: packages/admin/src/components/settings/transfer/ImportReview.tsx:471
 #: packages/admin/src/components/settings/transfer/ImportSection.tsx:460
-#: packages/admin/src/routes/users.tsx:240
+#: packages/admin/src/routes/users.tsx:242
 msgid "Try again"
 msgstr "Tekrar deneyin"
 
@@ -21688,7 +21801,7 @@ msgstr "Tekrar deneyin"
 msgid "Try Again"
 msgstr "Tekrar deneyin"
 
-#: packages/admin/src/router.tsx:1541
+#: packages/admin/src/router.tsx:1545
 msgid "Try again in a moment."
 msgstr ""
 
@@ -21860,16 +21973,16 @@ msgid "Unfinished media uploads were left out"
 msgstr "Tamamlanmamış medya yüklemeleri dahil edilmedi"
 
 #: packages/admin/src/components/MarketplacePluginDetail.tsx:202
-#: packages/admin/src/components/PluginManager.tsx:725
-#: packages/admin/src/components/PluginManager.tsx:824
+#: packages/admin/src/components/PluginManager.tsx:738
+#: packages/admin/src/components/PluginManager.tsx:837
 msgid "Uninstall"
 msgstr "Kaldır"
 
-#: packages/admin/src/components/PluginManager.tsx:822
+#: packages/admin/src/components/PluginManager.tsx:835
 msgid "Uninstall {pluginName}?"
 msgstr "{pluginName} kaldırılsın mı?"
 
-#: packages/admin/src/components/PluginManager.tsx:825
+#: packages/admin/src/components/PluginManager.tsx:838
 msgid "Uninstalling..."
 msgstr "Kaldırılıyor..."
 
@@ -21883,7 +21996,7 @@ msgid "Unique identifier (ULID)"
 msgstr "Benzersiz tanımlayıcı (ULID)"
 
 #: packages/admin/src/components/dashboard/OpsWidgets.tsx:497
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1630
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1715
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:77
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:94
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:127
@@ -21973,7 +22086,7 @@ msgid "Unpublish {itemLabel}?"
 msgstr ""
 
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:37
-#: packages/admin/src/router.tsx:2118
+#: packages/admin/src/router.tsx:2122
 msgid "Unpublished"
 msgstr "Yayımlanmamış"
 
@@ -22023,7 +22136,7 @@ msgid "Unschedule"
 msgstr ""
 
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:39
-#: packages/admin/src/router.tsx:2203
+#: packages/admin/src/router.tsx:2207
 msgid "Unscheduled"
 msgstr "Zamanlanmamış"
 
@@ -22126,7 +22239,7 @@ msgid "Update this redirect rule."
 msgstr "Bu yönlendirme kuralını güncelleyin."
 
 #. placeholder {0}: updateInfo.latest
-#: packages/admin/src/components/PluginManager.tsx:557
+#: packages/admin/src/components/PluginManager.tsx:568
 msgid "Update to v{0}"
 msgstr "v{0}'e güncelleme"
 
@@ -22163,7 +22276,7 @@ msgid "Updating usage"
 msgstr "Kullanım bilgileri güncelleniyor"
 
 #: packages/admin/src/components/CapabilityConsentDialog.tsx:347
-#: packages/admin/src/components/PluginManager.tsx:557
+#: packages/admin/src/components/PluginManager.tsx:568
 #: packages/admin/src/components/SandboxedPluginPage.tsx:238
 #: packages/admin/src/components/SandboxedPluginPage.tsx:242
 #: packages/admin/src/components/SandboxedPluginWidget.tsx:129
@@ -22259,10 +22372,10 @@ msgstr "Yükleme tamamlanmadı"
 msgid "Upload or choose a video"
 msgstr "Video yükleyin veya seçin"
 
-#: packages/admin/src/components/Settings.tsx:103
+#: packages/admin/src/components/Settings.tsx:104
 #: packages/admin/src/components/settings/UploadSettings.tsx:113
-#: packages/admin/src/router.tsx:3418
-#: packages/admin/src/router.tsx:3419
+#: packages/admin/src/router.tsx:3422
+#: packages/admin/src/router.tsx:3423
 msgid "Upload rules"
 msgstr ""
 
@@ -22494,7 +22607,7 @@ msgstr "Oturum açmak için cihazınızın biyometrik kimlik doğrulamasını, g
 msgid "Use your registered passkey to sign in securely."
 msgstr "Güvenli oturum açmak için kayıtlı geçiş anahtarınızı kullanın."
 
-#: packages/admin/src/components/settings/SeoSettings.tsx:185
+#: packages/admin/src/components/settings/SeoSettings.tsx:191
 msgid "Used as the fallback Open Graph image when a page has none. Recommended size: 1200×630."
 msgstr "Sayfada görsel olmadığında yedek Open Graph görseli olarak kullanılır. Önerilen boyut: 1200×630."
 
@@ -22578,7 +22691,7 @@ msgstr ""
 #: packages/admin/src/components/AdminCommandPalette.tsx:232
 #: packages/admin/src/components/Sidebar.tsx:638
 #: packages/admin/src/components/users/UserList.tsx:69
-#: packages/admin/src/router.tsx:3911
+#: packages/admin/src/router.tsx:3995
 msgid "Users"
 msgstr "Kullanıcılar"
 
@@ -22600,7 +22713,7 @@ msgid "v{0}"
 msgstr "v{0}"
 
 #. placeholder {0}: updateInfo.latest
-#: packages/admin/src/components/PluginManager.tsx:480
+#: packages/admin/src/components/PluginManager.tsx:491
 msgid "v{0} available"
 msgstr "v{0} mevcut"
 
@@ -22723,13 +22836,18 @@ msgid "View"
 msgstr ""
 
 #. placeholder {0}: site.name
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:427
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:424
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:480
 msgid "View {0}"
 msgstr ""
 
-#: packages/admin/src/components/Settings.tsx:166
+#: packages/admin/src/components/Settings.tsx:167
 msgid "View email provider status and send test emails"
 msgstr "E-posta sağlayıcı durumunu görüntüleyin ve test e-postaları gönderin"
+
+#: packages/admin/src/components/plugin-store/SitePluginStorePage.tsx:132
+msgid "View in Installed"
+msgstr ""
 
 #: packages/admin/src/components/calendar/CalendarEntryPanel.tsx:510
 msgid "View live"
@@ -22779,11 +22897,11 @@ msgstr ""
 msgid "Viewing the version from {when} by {name}."
 msgstr "{name} tarafından kaydedilen {when} tarihli sürümü görüntülüyorsunuz."
 
-#: packages/admin/src/components/settings/GeneralSettings.tsx:119
+#: packages/admin/src/components/settings/GeneralSettings.tsx:125
 msgid "Visible to search engines"
 msgstr ""
 
-#: packages/admin/src/components/settings/GeneralSettings.tsx:124
+#: packages/admin/src/components/settings/GeneralSettings.tsx:130
 msgid "Visitors can open the site, but search engines are asked not to index it. Go live when it's ready to be found."
 msgstr ""
 
@@ -23142,13 +23260,13 @@ msgid "Widget updated"
 msgstr "Widget güncellendi"
 
 #: packages/admin/src/components/AdminCommandPalette.tsx:190
-#: packages/admin/src/components/PluginManager.tsx:513
+#: packages/admin/src/components/PluginManager.tsx:524
 #: packages/admin/src/components/settings/transfer/labels.ts:31
 #: packages/admin/src/components/settings/transfer/labels.ts:91
 #: packages/admin/src/components/Sidebar.tsx:587
 #: packages/admin/src/components/Widgets.tsx:456
 #: packages/admin/src/components/WordPressImport.tsx:1226
-#: packages/admin/src/router.tsx:3792
+#: packages/admin/src/router.tsx:3829
 msgid "Widgets"
 msgstr "Widget'lar"
 
@@ -23230,7 +23348,7 @@ msgstr "HTML yazın…"
 msgid "Write JavaScript…"
 msgstr "JavaScript yazın…"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1073
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1158
 msgid "Write the invitation once and send it to everyone from your own email. Each person signs in with Google using the address it was sent to."
 msgstr ""
 
@@ -23374,7 +23492,7 @@ msgstr "Bu siteyi aktarmak için Yönetici yetkisine ihtiyacınız var."
 msgid "You need admin permissions to view this page."
 msgstr ""
 
-#: packages/admin/src/router.tsx:3352
+#: packages/admin/src/router.tsx:3356
 msgid "You need Editor permissions to moderate comments."
 msgstr "Yorumları denetlemek için Editör izinlerine ihtiyacınız var."
 
@@ -23421,7 +23539,7 @@ msgid "You're all caught up"
 msgstr ""
 
 #. placeholder {0}: org.name
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1023
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1108
 msgid "You're invited to {0}'s website"
 msgstr ""
 
@@ -23435,7 +23553,7 @@ msgid "You’re offline"
 msgstr ""
 
 #. placeholder {0}: window.location.host
-#: packages/admin/src/components/settings/GeneralSettings.tsx:404
+#: packages/admin/src/components/settings/GeneralSettings.tsx:415
 msgid "You're signed in at {0}"
 msgstr "{0} adresinde oturum açtınız"
 
@@ -23545,11 +23663,11 @@ msgstr "Taslağınız {when} tarihli sürümle değiştirilecek. Mevcut taslağ�
 msgid "Your earlier edits weren’t kept"
 msgstr ""
 
-#: packages/admin/src/router.tsx:1284
+#: packages/admin/src/router.tsx:1288
 msgid "Your edits are still on this page. Reload it to edit with others."
 msgstr ""
 
-#: packages/admin/src/router.tsx:1505
+#: packages/admin/src/router.tsx:1509
 msgid "Your edits couldn’t be saved, so this didn’t run. Try again."
 msgstr ""
 
@@ -23573,7 +23691,7 @@ msgstr "Instagram kullanıcı adınız"
 msgid "Your last edits weren’t saved"
 msgstr ""
 
-#: packages/admin/src/router.tsx:1317
+#: packages/admin/src/router.tsx:1321
 msgid "Your latest edits couldn’t be saved"
 msgstr ""
 
@@ -23608,11 +23726,11 @@ msgstr ""
 msgid "Your Role"
 msgstr "Rolünüz"
 
-#: packages/admin/src/router.tsx:2728
+#: packages/admin/src/router.tsx:2732
 msgid "Your role can edit your own entries only while they are drafts."
 msgstr "Rolünüz yalnızca size ait taslak kayıtları düzenlemeye izin veriyor."
 
-#: packages/admin/src/router.tsx:2729
+#: packages/admin/src/router.tsx:2733
 msgid "Your role can't edit this entry."
 msgstr "Rolünüz bu kaydı düzenlemeye izin vermiyor."
 
@@ -23632,7 +23750,7 @@ msgstr ""
 msgid "Your site is currently at {currentUrl}."
 msgstr "Siteniz şu anda {currentUrl} adresinde."
 
-#: packages/admin/src/components/settings/GeneralSettings.tsx:94
+#: packages/admin/src/components/settings/GeneralSettings.tsx:100
 msgid "Your site is live"
 msgstr ""
 
@@ -23659,15 +23777,15 @@ msgstr "Twitter/X kullanıcı adınız (ör. @username)"
 msgid "Your unsaved changes will be lost."
 msgstr "Kaydedilmemiş değişiklikleriniz kaybolacak."
 
-#: packages/admin/src/router.tsx:1307
+#: packages/admin/src/router.tsx:1311
 msgid "Your unsaved edits are in a recovery revision"
 msgstr ""
 
-#: packages/admin/src/router.tsx:1292
+#: packages/admin/src/router.tsx:1296
 msgid "Your unsaved edits are in a recovery revision. Reload the page to edit with others."
 msgstr ""
 
-#: packages/admin/src/router.tsx:1296
+#: packages/admin/src/router.tsx:1300
 msgid "Your unsaved edits couldn’t be kept"
 msgstr ""
 

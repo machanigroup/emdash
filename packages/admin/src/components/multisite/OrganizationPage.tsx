@@ -138,7 +138,7 @@ function useOpenSite() {
 }
 
 export function OrganizationPage({ orgId }: { orgId: string }) {
-	const { t } = useLingui();
+	const { t, i18n } = useLingui();
 	const state = useListUrlState();
 	const queryKey = useOrgQueryKey(orgId);
 	const {
@@ -182,8 +182,28 @@ export function OrganizationPage({ orgId }: { orgId: string }) {
 			? requested
 			: "sites";
 
+	const showTab = (value: string) =>
+		state.set({ tab: value === "sites" ? null : value, q: null, page: null }, { push: true });
+	const tabOptions = [
+		{ value: "sites", name: t`Sites`, count: org.sites.length as number | undefined },
+		{ value: "members", name: t`Members`, count: org.members.length as number | undefined },
+		...(org.teams ? [{ value: "teams", name: t`Teams`, count: org.teams.length }] : []),
+		...(org.roles ? [{ value: "roles", name: t`Roles`, count: org.roles.length }] : []),
+		...(org.resourceAccess ? [{ value: "access", name: t`Access`, count: undefined }] : []),
+		...(showInvites ? [{ value: "invites", name: t`Invitations`, count: org.invites.length }] : []),
+	].map((option) => ({
+		...option,
+		text:
+			option.count === undefined ? option.name : `${option.name} (${i18n.number(option.count)})`,
+	}));
+	const tabItems = tabOptions.map((option) => ({
+		value: option.value,
+		label: <TabLabel name={option.name} count={option.count} />,
+	}));
+
 	return (
 		<SettingsFrame
+			width="full"
 			title={org.name}
 			description={t`A member's role here applies to every site in the organization, unless a site gives them a different role.`}
 			actions={
@@ -197,49 +217,26 @@ export function OrganizationPage({ orgId }: { orgId: string }) {
 			<div className="@container">
 				<Tabs
 					variant="underline"
-					className="mb-4"
+					className="mb-4 @max-md:hidden"
 					value={tab}
-					onValueChange={(value) =>
-						state.set(
-							{ tab: value === "sites" ? null : String(value), q: null, page: null },
-							{ push: true },
-						)
-					}
-					tabs={[
-						{ value: "sites", label: <TabLabel name={t`Sites`} count={org.sites.length} /> },
-						{
-							value: "members",
-							label: <TabLabel name={t`Members`} count={org.members.length} />,
-						},
-						...(org.teams
-							? [
-									{
-										value: "teams",
-										label: <TabLabel name={t`Teams`} count={org.teams.length} />,
-									},
-								]
-							: []),
-						...(org.roles
-							? [
-									{
-										value: "roles",
-										label: <TabLabel name={t`Roles`} count={org.roles.length} />,
-									},
-								]
-							: []),
-						...(org.resourceAccess
-							? [{ value: "access", label: <TabLabel name={t`Access`} /> }]
-							: []),
-						...(showInvites
-							? [
-									{
-										value: "invites",
-										label: <TabLabel name={t`Invitations`} count={org.invites.length} />,
-									},
-								]
-							: []),
-					]}
+					onValueChange={(value) => showTab(String(value))}
+					tabs={tabItems}
 				/>
+				<div className="mb-4 hidden @max-md:block">
+					<Select
+						aria-label={t`Section`}
+						value={tab}
+						onValueChange={(value) => value !== null && showTab(String(value))}
+						items={Object.fromEntries(tabOptions.map((option) => [option.value, option.text]))}
+						className="min-h-10 w-full"
+					>
+						{tabOptions.map((option) => (
+							<Select.Option key={option.value} value={option.value}>
+								{option.text}
+							</Select.Option>
+						))}
+					</Select>
+				</div>
 			</div>
 			{tab === "members" ? (
 				<MembersSection org={org} state={state} />
@@ -341,7 +338,7 @@ function TabLabel({ name, count }: { name: string; count?: number }) {
 	return (
 		<>
 			{name}
-			{count !== undefined && <span className="@max-sm:sr-only"> ({i18n.number(count)})</span>}
+			{count !== undefined && <span className="ms-1 @max-sm:sr-only">({i18n.number(count)})</span>}
 		</>
 	);
 }
@@ -446,6 +443,50 @@ function SitesSection({ org, state }: { org: OrganizationDetail; state: ListUrlS
 				columns={columns}
 				rows={rows}
 				rowKey={(site) => site.id}
+				card={(site) => (
+					<div className="grid min-w-0 gap-1.5">
+						<span className="flex min-w-0 items-center gap-2">
+							<span className="min-w-0 truncate font-medium text-kumo-default" title={site.name}>
+								{site.name}
+							</span>
+							{site.status === "disabled" && <Badge variant="neutral">{t`Disabled`}</Badge>}
+						</span>
+						<span
+							className="block min-w-0 truncate text-xs text-kumo-subtle"
+							title={site.hostnames.join(", ") || undefined}
+						>
+							{site.hostnames.length > 0 ? (
+								<bdi dir="ltr">{site.hostnames.join(", ")}</bdi>
+							) : (
+								t`No domain yet`
+							)}
+						</span>
+						{site.status === "active" && (
+							<span className="flex items-center gap-1 pt-1">
+								<Button
+									variant="secondary"
+									size="sm"
+									className="min-h-10"
+									onClick={() => switchToSite(site.id)}
+								>
+									{t`Manage`}
+								</Button>
+								{site.url && (
+									<Button
+										variant="ghost"
+										size="sm"
+										shape="square"
+										className="min-h-10 min-w-10"
+										aria-label={t`View ${site.name}`}
+										onClick={() => void openSite(site)}
+									>
+										<ArrowSquareOut className="size-4 rtl:-scale-x-100" />
+									</Button>
+								)}
+							</span>
+						)}
+					</div>
+				)}
 				preferencesKey="organization-sites"
 				onRowOpen={org.canManageSites ? setEditing : undefined}
 				openLabel={(site) => t`Edit ${site.name}`}
@@ -757,12 +798,14 @@ function RoleSelect({
 	onChange,
 	disabled,
 	allowOrgRole = false,
+	className,
 }: {
 	label: string;
 	value: string;
 	onChange: (value: string) => void;
 	disabled?: boolean;
 	allowOrgRole?: boolean;
+	className?: string;
 }) {
 	const { t } = useLingui();
 	const { roles } = useRolesConfig();
@@ -778,6 +821,7 @@ function RoleSelect({
 			onValueChange={(next) => next !== null && onChange(String(next))}
 			items={items}
 			disabled={disabled}
+			className={className}
 		>
 			{allowOrgRole && <Select.Option value={ORG_ROLE_VALUE}>{t`Organization role`}</Select.Option>}
 			{roles.map((role) => (
@@ -822,6 +866,65 @@ function MembersSection({ org, state }: { org: OrganizationDetail; state: ListUr
 		},
 	});
 
+	const siteRolesSummary = (member: OrganizationMember) =>
+		member.siteRoles.length > 0 ? (
+			plural(member.siteRoles.length, {
+				one: "Differs on # site",
+				other: "Differs on # sites",
+			})
+		) : (
+			<span className="text-kumo-subtle">{t`Same everywhere`}</span>
+		);
+
+	/** The member's role: a picker of one fixed width, so the actions column lines up. */
+	const roleSelect = (member: OrganizationMember, touch: boolean) =>
+		org.canManageMembers ? (
+			<RoleSelect
+				label={t`Role of ${memberLabel(member)}`}
+				value={String(member.role)}
+				disabled={roleMutation.isPending}
+				className={touch ? "min-h-10 w-40" : "w-36"}
+				onChange={(value) => roleMutation.mutate({ userId: member.userId, role: Number(value) })}
+			/>
+		) : (
+			<Badge variant="neutral">{getRoleLabel(member.role)}</Badge>
+		);
+
+	/** Site roles and Remove; `touch` sizes them for a finger on a phone card. */
+	const memberActions = (member: OrganizationMember, touch: boolean) => {
+		const label = memberLabel(member);
+		const target = touch ? "min-h-10 min-w-10" : undefined;
+		return (
+			<span className="inline-flex items-center gap-1">
+				{org.sites.length > 0 && (
+					<Button
+						variant="ghost"
+						size="sm"
+						shape="square"
+						className={target}
+						aria-label={t`Site roles of ${label}`}
+						onClick={() => setSiteRolesFor(member)}
+					>
+						<UserGear className="size-4" />
+					</Button>
+				)}
+				<Button
+					variant="ghost"
+					size="sm"
+					shape="square"
+					className={target}
+					aria-label={t`Remove ${label}`}
+					onClick={() => {
+						removeMutation.reset();
+						setRemoving(member);
+					}}
+				>
+					<Trash className="size-4 text-kumo-danger" />
+				</Button>
+			</span>
+		);
+	};
+
 	const query = state.get("q");
 	const filtered = org.members.filter((member) => matches(query, member.name, member.email));
 	const { rows, pagination } = useLoadedPages({ state, rows: filtered });
@@ -839,62 +942,27 @@ function MembersSection({ org, state }: { org: OrganizationDetail; state: ListUr
 			label: t`Site roles`,
 			width: "9rem",
 			hideable: true,
-			render: (member) =>
-				member.siteRoles.length > 0 ? (
-					plural(member.siteRoles.length, {
-						one: "Differs on # site",
-						other: "Differs on # sites",
-					})
-				) : (
-					<span className="text-kumo-subtle">{t`Same everywhere`}</span>
-				),
+			render: siteRolesSummary,
 		},
 		{
 			key: "role",
 			label: t`Role`,
-			width: org.canManageMembers ? "15rem" : "9rem",
+			width: org.canManageMembers ? "10.5rem" : "9rem",
 			title: (member) => getRoleLabel(member.role),
-			render: (member) => {
-				const label = memberLabel(member);
-				return org.canManageMembers ? (
-					<span className="inline-flex items-center gap-1">
-						<RoleSelect
-							label={t`Role of ${label}`}
-							value={String(member.role)}
-							disabled={roleMutation.isPending}
-							onChange={(value) =>
-								roleMutation.mutate({ userId: member.userId, role: Number(value) })
-							}
-						/>
-						{org.sites.length > 0 && (
-							<Button
-								variant="ghost"
-								size="sm"
-								shape="square"
-								aria-label={t`Site roles of ${label}`}
-								onClick={() => setSiteRolesFor(member)}
-							>
-								<UserGear className="size-4" />
-							</Button>
-						)}
-						<Button
-							variant="ghost"
-							size="sm"
-							shape="square"
-							aria-label={t`Remove ${label}`}
-							onClick={() => {
-								removeMutation.reset();
-								setRemoving(member);
-							}}
-						>
-							<Trash className="size-4 text-kumo-danger" />
-						</Button>
-					</span>
-				) : (
-					<Badge variant="neutral">{getRoleLabel(member.role)}</Badge>
-				);
-			},
+			render: (member) => roleSelect(member, false),
 		},
+		...(org.canManageMembers
+			? [
+					{
+						key: "actions",
+						label: t`Actions`,
+						width: "6rem",
+						align: "end" as const,
+						render: (member: OrganizationMember) => memberActions(member, false),
+						title: () => undefined,
+					},
+				]
+			: []),
 	];
 
 	return (
@@ -905,6 +973,23 @@ function MembersSection({ org, state }: { org: OrganizationDetail; state: ListUr
 				columns={columns}
 				rows={rows}
 				rowKey={(member) => member.userId}
+				card={(member) => (
+					<div className="grid min-w-0 gap-1.5">
+						<span className="block truncate font-medium text-kumo-default">
+							<bdi>{memberLabel(member)}</bdi>
+						</span>
+						{member.email && (
+							<span className="block truncate text-xs text-kumo-subtle">
+								<bdi dir="ltr">{member.email}</bdi>
+							</span>
+						)}
+						<span className="text-xs">{siteRolesSummary(member)}</span>
+						<div className="flex items-center justify-between gap-2 pt-1">
+							{roleSelect(member, true)}
+							{org.canManageMembers && memberActions(member, true)}
+						</div>
+					</div>
+				)}
 				preferencesKey="organization-members"
 				pagination={pagination}
 				empty={query ? t`No members match.` : t`No members yet.`}

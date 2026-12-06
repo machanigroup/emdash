@@ -61,12 +61,15 @@ test.describe("Registry cutover", () => {
 		await expect(page.getByRole("link", { name: "Themes", exact: true })).toHaveCount(0);
 	});
 
-	test("does not expose the legacy marketplace browse route", async ({ admin, page }) => {
+	test("redirects the legacy marketplace browse route to the Plugins page", async ({
+		admin,
+		page,
+	}) => {
 		await admin.goto("/plugins/marketplace");
 		await admin.waitForShell();
 
-		await expect(page.getByRole("heading", { name: "Page Not Found" })).toBeVisible();
-		await expect(page.getByText("Marketplace browsing is no longer available.")).toBeVisible();
+		await expect(page).toHaveURL(/\/plugins-manager\?tab=store$/);
+		await expect(page.getByRole("heading", { level: 1, name: "Plugins" })).toBeVisible();
 	});
 
 	test("shows marketplace migration guidance only on the admin dashboard", async ({

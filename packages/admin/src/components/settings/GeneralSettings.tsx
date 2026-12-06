@@ -41,7 +41,13 @@ import { MediaPickerModal } from "../MediaPickerModal";
 import { SaveButton } from "../SaveButton.js";
 import { ChangeDomainDialog } from "./ChangeDomainDialog.js";
 import { LandingPageSetting } from "./LandingPageSetting.js";
-import { SettingRow, SettingsFrame, SettingsSection } from "./SettingsLayout.js";
+import {
+	SETTINGS_GRID,
+	SETTINGS_GRID_WIDE,
+	SettingRow,
+	SettingsFrame,
+	SettingsSection,
+} from "./SettingsLayout.js";
 
 const ROLE_ADMIN = 50;
 
@@ -129,6 +135,7 @@ function SiteStatusSection() {
 						<Button
 							type="button"
 							variant={staging ? "primary" : "outline"}
+							size="sm"
 							className="shrink-0"
 							loading={stagingMutation.isPending}
 							onClick={() => stagingMutation.mutate(!staging)}
@@ -351,10 +358,10 @@ export function GeneralSettings() {
 				/>
 			}
 		>
-			<form id="general-settings-form" onSubmit={handleSubmit} className="grid gap-8">
+			<form id="general-settings-form" onSubmit={handleSubmit} className={SETTINGS_GRID}>
 				<SiteStatusSection />
 
-				<SettingsSection title={t`Site Identity`}>
+				<SettingsSection title={t`Site Identity`} className="@4xl:row-span-3">
 					<SettingRow>
 						<Input
 							label={t`Site Title`}
@@ -372,7 +379,7 @@ export function GeneralSettings() {
 						/>
 					</SettingRow>
 					<SettingRow>
-						<div className="grid gap-4 sm:grid-cols-2 sm:items-center">
+						<div className="grid gap-4 @2xl:grid-cols-2 @2xl:items-center">
 							<div className="grid gap-1">
 								<div className="text-base font-medium">{t`Site URL`}</div>
 								<p className="text-sm text-kumo-subtle">
@@ -384,10 +391,14 @@ export function GeneralSettings() {
 									</p>
 								)}
 							</div>
-							<div className="flex min-w-0 flex-wrap items-center gap-3 sm:justify-end">
-								<span className="min-w-0 break-all font-mono text-sm" dir="ltr" translate="no">
-									{formData.url || t`Not set`}
-								</span>
+							<div className="flex min-w-0 flex-wrap items-center gap-3 @2xl:justify-end">
+								{formData.url ? (
+									<span className="min-w-0 break-all font-mono text-sm" dir="ltr" translate="no">
+										{formData.url}
+									</span>
+								) : (
+									<span className="text-sm text-kumo-subtle">{t`Not set`}</span>
+								)}
 								<Button
 									type="button"
 									variant="outline"
@@ -440,7 +451,7 @@ export function GeneralSettings() {
 					</SettingRow>
 
 					<SettingRow>
-						<div className="grid gap-4 sm:grid-cols-2 sm:items-center">
+						<div className="grid gap-4 @2xl:grid-cols-2 @2xl:items-center">
 							<div className="text-base font-medium">{t`Logo`}</div>
 							<div className="min-w-0">
 								{formData.logo?.mediaId ? (
@@ -462,7 +473,7 @@ export function GeneralSettings() {
 												<span>{t`The referenced logo is no longer available. Pick a new one or remove the reference.`}</span>
 											</div>
 										)}
-										<div className="flex flex-wrap gap-3 sm:justify-end">
+										<div className="flex flex-wrap gap-3 @2xl:justify-end">
 											<Button
 												type="button"
 												variant="outline"
@@ -488,6 +499,7 @@ export function GeneralSettings() {
 										<Button
 											type="button"
 											variant="outline"
+											size="sm"
 											icon={<Upload />}
 											onClick={() => setLogoPickerOpen(true)}
 										>
@@ -500,7 +512,7 @@ export function GeneralSettings() {
 					</SettingRow>
 
 					<SettingRow>
-						<div className="grid gap-4 sm:grid-cols-2 sm:items-center">
+						<div className="grid gap-4 @2xl:grid-cols-2 @2xl:items-center">
 							<div className="text-base font-medium">{t`Favicon`}</div>
 							<div className="min-w-0">
 								{formData.favicon?.mediaId ? (
@@ -522,7 +534,7 @@ export function GeneralSettings() {
 												<span>{t`Referenced favicon unavailable.`}</span>
 											</div>
 										)}
-										<div className="flex flex-wrap gap-3 sm:justify-end">
+										<div className="flex flex-wrap gap-3 @2xl:justify-end">
 											<Button
 												type="button"
 												variant="outline"
@@ -548,6 +560,7 @@ export function GeneralSettings() {
 										<Button
 											type="button"
 											variant="outline"
+											size="sm"
 											icon={<Upload />}
 											onClick={() => setFaviconPickerOpen(true)}
 										>
@@ -568,64 +581,70 @@ export function GeneralSettings() {
 
 				<SettingsSection title={t`Reading`}>
 					<SettingRow>
-						<Input
-							label={t`Posts Per Page`}
-							type="number"
-							value={formData.postsPerPage ?? 10}
-							onChange={(e) => handleChange("postsPerPage", parseInt(e.target.value, 10))}
-							min={1}
-							max={100}
-							description={t`Number of posts to show per page on list views`}
-						/>
+						<div className="max-w-sm">
+							<Input
+								label={t`Posts Per Page`}
+								type="number"
+								value={formData.postsPerPage ?? 10}
+								onChange={(e) => handleChange("postsPerPage", parseInt(e.target.value, 10))}
+								min={1}
+								max={100}
+								description={t`Number of posts to show per page on list views`}
+							/>
+						</div>
 					</SettingRow>
 					<SettingRow>
-						<Input
-							dir="ltr"
-							label={t`Date Format`}
-							value={pattern}
-							onChange={(e) => handleChange("dateFormat", e.target.value)}
-							description={
-								preview === null
-									? t`Preview unavailable for this format`
-									: t`Example: ${pattern} → ${preview}`
-							}
-						/>
+						<div className="max-w-sm">
+							<Input
+								dir="ltr"
+								label={t`Date Format`}
+								value={pattern}
+								onChange={(e) => handleChange("dateFormat", e.target.value)}
+								description={
+									preview === null
+										? t`Preview unavailable for this format`
+										: t`Example: ${pattern} → ${preview}`
+								}
+							/>
+						</div>
 					</SettingRow>
 					<SettingRow>
-						<Autocomplete
-							label={t`Timezone`}
-							items={timezones}
-							value={timezone}
-							onValueChange={(value: string) => handleChange("timezone", value)}
-							description={
-								recognizedTimezone
-									? t`Search for an IANA timezone (e.g., Europe/London)`
-									: savedTimezoneUnchanged
-										? t`This saved timezone isn't recognized. Choose a suggestion for reliable date display.`
-										: t`Choose a recognized timezone for reliable date display.`
-							}
-							error={
-								showTimezoneError && !canSaveTimezone
-									? t`Enter a recognized timezone to save`
-									: undefined
-							}
-						>
-							<Autocomplete.InputGroup placeholder={t`Search timezones…`} />
-							<Autocomplete.Content>
-								<Autocomplete.List className="max-h-64 overflow-y-auto">
-									{(item: string) => (
-										<Autocomplete.Item key={item} value={item}>
-											{item}
-										</Autocomplete.Item>
-									)}
-								</Autocomplete.List>
-								<Autocomplete.Empty>{t`No matching timezones`}</Autocomplete.Empty>
-							</Autocomplete.Content>
-						</Autocomplete>
+						<div className="max-w-sm">
+							<Autocomplete
+								label={t`Timezone`}
+								items={timezones}
+								value={timezone}
+								onValueChange={(value: string) => handleChange("timezone", value)}
+								description={
+									recognizedTimezone
+										? t`Search for an IANA timezone (e.g., Europe/London)`
+										: savedTimezoneUnchanged
+											? t`This saved timezone isn't recognized. Choose a suggestion for reliable date display.`
+											: t`Choose a recognized timezone for reliable date display.`
+								}
+								error={
+									showTimezoneError && !canSaveTimezone
+										? t`Enter a recognized timezone to save`
+										: undefined
+								}
+							>
+								<Autocomplete.InputGroup placeholder={t`Search timezones…`} />
+								<Autocomplete.Content>
+									<Autocomplete.List className="max-h-64 overflow-y-auto">
+										{(item: string) => (
+											<Autocomplete.Item key={item} value={item}>
+												{item}
+											</Autocomplete.Item>
+										)}
+									</Autocomplete.List>
+									<Autocomplete.Empty>{t`No matching timezones`}</Autocomplete.Empty>
+								</Autocomplete.Content>
+							</Autocomplete>
+						</div>
 					</SettingRow>
 				</SettingsSection>
 
-				<div className="flex justify-end">
+				<div className={`flex justify-end ${SETTINGS_GRID_WIDE}`}>
 					<SaveButton
 						type="submit"
 						isDirty={isDirty}

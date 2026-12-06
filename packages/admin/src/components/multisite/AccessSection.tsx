@@ -30,14 +30,14 @@ const ENTRY_ID = /^[A-Za-z0-9][A-Za-z0-9_.-]{0,127}$/;
 
 type ResourceKind = "site" | "collection" | "entry";
 
-const RELATIONS: Record<ResourceKind, string[]> = {
+export const RELATIONS: Record<ResourceKind, string[]> = {
 	site: ["viewer", "editor", "approver", "admin"],
 	collection: ["viewer", "creator", "editor", "publisher", "deleter", "approver"],
 	entry: ["viewer", "editor", "publisher", "deleter", "approver"],
 };
 
 /** The sign-in-again dialog, worded for changing access. */
-function AccessReauthenticateDialog(props: {
+export function AccessReauthenticateDialog(props: {
 	open: boolean;
 	onClose: () => void;
 	onConfirmed: () => void;
@@ -53,7 +53,7 @@ function AccessReauthenticateDialog(props: {
 	);
 }
 
-function useRelationLabels(): Record<string, string> {
+export function useRelationLabels(): Record<string, string> {
 	const { t } = useLingui();
 	return {
 		viewer: t`Can view`,
@@ -70,7 +70,7 @@ function useRelationLabels(): Record<string, string> {
 	};
 }
 
-function splitRef(ref: string): { type: string; id: string; relation?: string } {
+export function splitRef(ref: string): { type: string; id: string; relation?: string } {
 	const colon = ref.indexOf(":");
 	const rest = ref.slice(colon + 1);
 	const hash = rest.indexOf("#");

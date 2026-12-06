@@ -5,7 +5,7 @@
 
 import { Badge, Banner, Button, Loader, useKumoToastManager } from "@cloudflare/kumo";
 import { useLingui } from "@lingui/react/macro";
-import { ArrowClockwise, GearSix } from "@phosphor-icons/react";
+import { ArrowClockwise, GearSix, Trash } from "@phosphor-icons/react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import * as React from "react";
 
@@ -28,6 +28,63 @@ import {
 	StorePluginHeading,
 } from "./StorePlugin.js";
 
+/**
+ * Removes a store plugin from a site after asking. It sits on the Plugins page's Installed tab, so
+ * the Store tab only installs.
+ */
+export function StoreRemoveButton({
+	siteId,
+	siteName,
+	slug,
+	name,
+}: {
+	siteId: string;
+	siteName: string;
+	slug: string;
+	name: string;
+}) {
+	const { t } = useLingui();
+	const queryClient = useQueryClient();
+	const toast = useKumoToastManager();
+	const [confirmRemove, setConfirmRemove] = React.useState(false);
+	const remove = useMutation({
+		mutationFn: () => removeStorePlugin(siteId, slug),
+		onSuccess: () => {
+			setConfirmRemove(false);
+			void queryClient.invalidateQueries({ queryKey: ["plugin-store"] });
+			void queryClient.invalidateQueries({ queryKey: ["plugins"] });
+			void queryClient.invalidateQueries({ queryKey: ["manifest"] });
+			toast.add({ title: t`${name} removed from ${siteName}` });
+		},
+	});
+	return (
+		<>
+			<Button
+				variant="ghost"
+				className="text-kumo-danger hover:text-kumo-danger"
+				icon={<Trash />}
+				onClick={() => setConfirmRemove(true)}
+			>
+				{t`Remove from this site`}
+			</Button>
+			<ConfirmDialog
+				open={confirmRemove}
+				onClose={() => {
+					setConfirmRemove(false);
+					remove.reset();
+				}}
+				title={t`Remove ${name}?`}
+				description={t`It stops running on ${siteName}. Its stored data stays, so installing it again picks up where it left off.`}
+				confirmLabel={t`Remove`}
+				pendingLabel={t`Removing...`}
+				isPending={remove.isPending}
+				error={remove.error}
+				onConfirm={() => remove.mutate()}
+			/>
+		</>
+	);
+}
+
 function StoreItemCard({
 	item,
 	siteId,
@@ -40,7 +97,6 @@ function StoreItemCard({
 	const { t } = useLingui();
 	const queryClient = useQueryClient();
 	const toast = useKumoToastManager();
-	const [confirmRemove, setConfirmRemove] = React.useState(false);
 
 	const install = useMutation({
 		mutationFn: () => installStorePlugin(siteId, item.slug),
@@ -58,16 +114,6 @@ function StoreItemCard({
 			});
 		},
 	});
-	const remove = useMutation({
-		mutationFn: () => removeStorePlugin(siteId, item.slug),
-		onSuccess: () => {
-			setConfirmRemove(false);
-			void queryClient.invalidateQueries({ queryKey: ["plugin-store"] });
-			void queryClient.invalidateQueries({ queryKey: ["plugins"] });
-			void queryClient.invalidateQueries({ queryKey: ["manifest"] });
-			toast.add({ title: t`${item.name} removed from ${siteName}` });
-		},
-	});
 
 	const canInstall = !item.error;
 
@@ -80,9 +126,12 @@ function StoreItemCard({
 				</StorePluginHeading>
 				<div className="flex shrink-0 flex-wrap items-center gap-2">
 					{item.installed ? (
-						<Button variant="secondary" onClick={() => setConfirmRemove(true)}>
-							{t`Remove`}
-						</Button>
+						<>
+							<Badge variant="success">{t`Installed`}</Badge>
+							<RouterLinkButton to="/plugins-manager" variant="secondary">
+								{t`View in Installed`}
+							</RouterLinkButton>
+						</>
 					) : (
 						<Button
 							variant="primary"
@@ -96,25 +145,11 @@ function StoreItemCard({
 				</div>
 			</div>
 			<StorePluginDetails item={item} />
-			<ConfirmDialog
-				open={confirmRemove}
-				onClose={() => {
-					setConfirmRemove(false);
-					remove.reset();
-				}}
-				title={t`Remove ${item.name}?`}
-				description={t`It stops running on ${siteName}. Its stored data stays, so installing it again picks up where it left off.`}
-				confirmLabel={t`Remove`}
-				pendingLabel={t`Removing...`}
-				isPending={remove.isPending}
-				error={remove.error}
-				onConfirm={() => remove.mutate()}
-			/>
 		</li>
 	);
 }
 
-export function SitePluginStorePage() {
+export function SitePluginStorePage({ tabs }: { tabs?: React.ReactNode } = {}) {
 	const { t } = useLingui();
 	const queryClient = useQueryClient();
 	const { data: manifest } = useQuery({ queryKey: ["manifest"], queryFn: fetchManifest });
@@ -129,7 +164,7 @@ export function SitePluginStorePage() {
 		onSuccess: () => queryClient.invalidateQueries({ queryKey: ["plugin-store"] }),
 	});
 
-	const title = t`Plugin store`;
+	const title = tabs ? t`Plugins` : t`Plugin store`;
 	if (manifest && !siteId) {
 		return (
 			<SettingsFrame
@@ -141,7 +176,7 @@ export function SitePluginStorePage() {
 					</RouterLinkButton>
 				}
 			>
-				{null}
+				{tabs ?? null}
 			</SettingsFrame>
 		);
 	}
@@ -179,6 +214,7 @@ export function SitePluginStorePage() {
 			}
 		>
 			<div className="grid gap-4">
+				{tabs}
 				{check.error && <Banner variant="error" description={getMutationError(check.error)} />}
 				{store.isLoading && (
 					<div className="flex justify-center py-12">

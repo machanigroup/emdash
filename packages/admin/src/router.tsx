@@ -4,7 +4,7 @@
  * Defines all admin routes and their components.
  */
 
-import { Banner, Button, Loader, useKumoToastManager } from "@cloudflare/kumo";
+import { Banner, Button, Loader, Tabs, useKumoToastManager } from "@cloudflare/kumo";
 import { msg, plural } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
 import type { QueryClient } from "@tanstack/react-query";
@@ -68,7 +68,10 @@ import { RequireDeploymentAdmin } from "./components/multisite/RequireDeployment
 import { SiteContext } from "./components/multisite/SiteContext";
 import { SiteHealthPage } from "./components/multisite/SiteHealthPage";
 import { DeploymentPluginStorePage } from "./components/plugin-store/DeploymentPluginStorePage";
-import { SitePluginStorePage } from "./components/plugin-store/SitePluginStorePage";
+import {
+	SitePluginStorePage,
+	StoreRemoveButton,
+} from "./components/plugin-store/SitePluginStorePage";
 import { PluginManager } from "./components/PluginManager";
 import { PluginSectionNav } from "./components/PluginSectionNav";
 import { PluginSettings } from "./components/PluginSettings";
@@ -187,6 +190,7 @@ import {
 	bulkCommentAction,
 	type CommentStatus,
 } from "./lib/api/comments";
+import { fetchSiteStore } from "./lib/api/plugin-store.js";
 import { saveRecoveryRevision, type RecoveryInput } from "./lib/api/rooms.js";
 import { runBulkAction } from "./lib/bulk";
 import { parseCalendarSearch } from "./lib/calendar";
@@ -3607,19 +3611,52 @@ const seoSettingsRoute = createRoute({
 });
 
 // Plugin manager route
+export function parsePluginsSearch(search: Record<string, unknown>): { tab?: "store" } {
+	return search.tab === "store" ? { tab: "store" } : {};
+}
+
 const pluginManagerRoute = createRoute({
 	getParentRoute: () => adminLayoutRoute,
 	path: "/plugins-manager",
 	component: PluginManagerPage,
+	validateSearch: parsePluginsSearch,
 	staticData: { pageTitle: msg`Plugins` },
 });
 
 function PluginManagerPage() {
+	const { t } = useLingui();
+	const navigate = useNavigate();
+	const { tab: requested } = useSearch({ from: "/_admin/plugins-manager" });
 	const { data: manifest } = useQuery({
 		queryKey: ["manifest"],
 		queryFn: fetchManifest,
 	});
-	return <PluginManager manifest={manifest} />;
+	// A multi-site admin installs plugins from the store, which sits beside the installed list.
+	if (!manifest?.multiSite) return <PluginManager manifest={manifest} />;
+	const tab = requested === "store" ? "store" : "installed";
+	const tabs = (
+		<Tabs
+			variant="underline"
+			value={tab}
+			onValueChange={(value) =>
+				void navigate({
+					to: "/plugins-manager",
+					search: value === "store" ? { tab: "store" } : {},
+				})
+			}
+			tabs={[
+				{ value: "installed", label: t`Installed` },
+				{ value: "store", label: t`Store` },
+			]}
+		/>
+	);
+	return tab === "store" ? (
+		<RequireAdmin>
+			<SitePluginStorePage tabs={tabs} />
+		</RequireAdmin>
+	) : (
+		<InstalledPluginsTab manifest={manifest} tabs={tabs} />
+	);
 }
 
 const registryBrowseRoute = createRoute({
@@ -3668,8 +3705,8 @@ function RegistryBrowsePage() {
 const marketplaceBrowseRoute = createRoute({
 	getParentRoute: () => adminLayoutRoute,
 	path: "/plugins/marketplace",
-	component: MarketplaceUnavailablePage,
-	staticData: { pageTitle: msg`Plugin Marketplace` },
+	component: () => <Navigate to="/plugins-manager" search={{ tab: "store" }} replace />,
+	staticData: { pageTitle: msg`Plugins` },
 });
 
 // Marketplace plugin detail route
@@ -3717,8 +3754,8 @@ function MarketplaceDetailPage() {
 const themeMarketplaceBrowseRoute = createRoute({
 	getParentRoute: () => adminLayoutRoute,
 	path: "/themes/marketplace",
-	component: MarketplaceUnavailablePage,
-	staticData: { pageTitle: msg`Theme Marketplace` },
+	component: () => <Navigate to="/plugins-manager" search={{ tab: "store" }} replace />,
+	staticData: { pageTitle: msg`Plugins` },
 });
 
 // Theme marketplace detail route
@@ -3847,15 +3884,48 @@ const deploymentPluginStoreRoute = createRoute({
 	staticData: { pageTitle: msg`Plugin store`, breadcrumb: { parent: "/organizations" } },
 });
 
+/** The Installed tab of a multi-site admin: plugins the site installed from the store can be removed here. */
+function InstalledPluginsTab({
+	manifest,
+	tabs,
+}: {
+	manifest: AdminManifest;
+	tabs: React.ReactNode;
+}) {
+	const siteId = manifest.multiSite?.siteId ?? null;
+	const store = useQuery({
+		queryKey: ["plugin-store", "site", siteId],
+		queryFn: () => fetchSiteStore(siteId!),
+		enabled: !!siteId,
+	});
+	const installed = new Map(
+		(store.data?.items ?? []).filter((item) => item.installed).map((item) => [item.slug, item]),
+	);
+	return (
+		<PluginManager
+			manifest={manifest}
+			tabs={tabs}
+			pluginActions={(pluginId) => {
+				const item = installed.get(pluginId);
+				return item && store.data ? (
+					<StoreRemoveButton
+						siteId={store.data.site.id}
+						siteName={store.data.site.name}
+						slug={item.slug}
+						name={item.name}
+					/>
+				) : null;
+			}}
+		/>
+	);
+}
+
+/** The store's old address: it is now the Store tab of the Plugins page. */
 const sitePluginStoreRoute = createRoute({
 	getParentRoute: () => adminLayoutRoute,
 	path: "/plugins/store",
-	component: () => (
-		<RequireAdmin>
-			<SitePluginStorePage />
-		</RequireAdmin>
-	),
-	staticData: { pageTitle: msg`Plugin store` },
+	component: () => <Navigate to="/plugins-manager" search={{ tab: "store" }} replace />,
+	staticData: { pageTitle: msg`Plugins` },
 });
 
 const peopleRoute = createRoute({
@@ -3869,9 +3939,23 @@ const peopleRoute = createRoute({
 	staticData: { pageTitle: msg`People` },
 });
 
+/** The organization page's tab, search and page live in the URL; links can open a tab. */
+function searchText(value: unknown): string | undefined {
+	return typeof value === "string" || typeof value === "number" ? String(value) : undefined;
+}
+
+export function parseOrganizationSearch(search: Record<string, unknown>): {
+	tab?: string;
+	q?: string;
+	page?: string;
+} {
+	return { tab: searchText(search.tab), q: searchText(search.q), page: searchText(search.page) };
+}
+
 const organizationRoute = createRoute({
 	getParentRoute: () => adminLayoutRoute,
 	path: "/organizations/$orgId",
+	validateSearch: parseOrganizationSearch,
 	component: function OrganizationRouteComponent() {
 		const { orgId } = organizationRoute.useParams();
 		return <OrganizationPage orgId={orgId} />;

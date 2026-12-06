@@ -4,3 +4,4 @@ export { useRolesConfig } from "./useRolesConfig.js";
 export { UserList, UserListSkeleton } from "./UserList";
 export { UserDetail } from "./UserDetail";
 export { InviteUserModal } from "./InviteUserModal";
+export { SitePermissionsPanel } from "./SitePermissionsPanel";

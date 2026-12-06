@@ -47,7 +47,9 @@ import { AdminPage, expect, test, type ServerInfo } from "../fixtures";
  *   LAYOUT_SUITE=full LAYOUT_SUITE_ROUTES=chunk:1/4 pnpm exec playwright test admin-layout-suite
  *
  * The routes come from packages/admin/src/router.tsx: a route added there without a way to open
- * it here fails "every admin route is covered".
+ * it here fails "every admin route is covered". The fixture is a single-site deployment, so the
+ * organization page opens a mocked organization, and MULTISITE_SCREENS adds the screens only a
+ * site of a multi-site deployment shows (a person's permissions panel, the plugin Store tab).
  */
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -78,6 +80,180 @@ const NEEDS_EXTERNAL_DATA: Record<string, string> = {
 	"/plugins/registry/$publisher/$slug": "a registry listing",
 	"/themes/marketplace/$themeId": "a theme marketplace listing",
 };
+
+/** The organization the suite answers itself when the fixture has none (it is a single-site deployment). */
+const MOCK_ORG_ID = "org-layout-suite";
+const MOCK_SITE_ID = "site-layout-suite";
+
+/**
+ * Screens of a multi-site admin that the single-site fixture can't show by itself. Each runs with
+ * the manifest answered as a site of a multi-site deployment and the organization APIs mocked
+ * (mockMultiSite), at the same sizes and checks as the router's paths. `route` is the router path
+ * the screen belongs to, for LAYOUT_SUITE_ROUTES and the list-or-dashboard rule.
+ */
+const MULTISITE_SCREENS: Array<{
+	name: string;
+	route: string;
+	url: string;
+	interact?: (page: Page) => Promise<void>;
+}> = [
+	{
+		name: "/organizations/$orgId?tab=members",
+		route: "/organizations/$orgId",
+		url: "/organizations/" + MOCK_ORG_ID + "?tab=members",
+	},
+	{
+		name: "/users with a person's permissions open",
+		route: "/users",
+		url: "/users",
+		interact: async (page) => {
+			await page.locator("main").getByRole("button", { name: "Dev Admin" }).first().click();
+			await page.getByRole("dialog").getByRole("combobox").first().waitFor();
+		},
+	},
+	{
+		name: "/plugins-manager?tab=store",
+		route: "/plugins-manager",
+		url: "/plugins-manager?tab=store",
+	},
+	{ name: "/settings (multi-site)", route: "/settings", url: "/settings" },
+];
+
+/** Long-named members, sites and grants for MOCK_ORG_ID, and a multi-site manifest when `asSite`. */
+async function mockMultiSite(page: Page, asSite: boolean) {
+	const json = (data: unknown) => ({
+		status: 200,
+		contentType: "application/json",
+		body: JSON.stringify({ data }),
+	});
+	const me = (await (
+		await page.request.get("/_emdash/api/auth/me")
+	)
+		.json()
+		.catch(() => ({}))) as any;
+	const self = me?.data ?? me;
+	const members = [
+		{
+			userId: self?.id ?? "u-self",
+			email: self?.email ?? null,
+			name: self?.name ?? null,
+			role: 50,
+			siteRoles: [],
+		},
+		...Array.from({ length: 30 }, (_, index) => ({
+			userId: "u-" + index,
+			email:
+				"member" +
+				index +
+				".venkataramanasubramanian@machanigroup-holdings-international.example.com",
+			name:
+				(index % 2 === 0 ? "Priya Venkataramana Subramanian " : "سارة عبد الرحمن الهاشمي ") + index,
+			role: [10, 20, 30, 40, 50][index % 5],
+			siteRoles: index % 3 === 0 ? [{ siteId: MOCK_SITE_ID, role: 40 }] : [],
+		})),
+	];
+	const org = {
+		id: MOCK_ORG_ID,
+		slug: "layout-suite",
+		name: "Machani Group Holdings and Diversified Industries International",
+		viewerRole: 50,
+		canManageMembers: true,
+		canManageSites: true,
+		contentLocales: null,
+		sites: [
+			{
+				id: MOCK_SITE_ID,
+				orgId: MOCK_ORG_ID,
+				slug: "layout",
+				name: "Acme Corporation International Holdings Website",
+				databaseRef: "default",
+				storageRef: null,
+				status: "active",
+				hostnames: ["www.acme-corporation-international-holdings-example.com"],
+				primaryHostname: "www.acme-corporation-international-holdings-example.com",
+				url: null,
+			},
+		],
+		members,
+		invites: [],
+		teams: [
+			{
+				id: "team-1",
+				orgId: MOCK_ORG_ID,
+				slug: "brand",
+				name: "Brand and communications",
+				memberIds: [],
+			},
+		],
+		roles: [
+			{
+				id: "role-1",
+				orgId: MOCK_ORG_ID,
+				slug: "careers-editor",
+				name: "Careers and announcements editor",
+				description: null,
+				grants: [{ collection: "posts", actions: ["view", "edit"] }],
+				media: "none",
+				settings: "none",
+				assignments: [
+					{
+						id: "as-1",
+						roleId: "role-1",
+						siteId: MOCK_SITE_ID,
+						userId: members[0]!.userId,
+						teamId: null,
+					},
+				],
+			},
+		],
+		inviteEmail: false,
+		resourceAccess: true,
+	};
+	await page.route(new RegExp("/_emdash/api/multisite/orgs/" + MOCK_ORG_ID + "$"), (route) =>
+		route.fulfill(json(org)),
+	);
+	await page.route(
+		new RegExp("/_emdash/api/multisite/orgs/" + MOCK_ORG_ID + "/collections$"),
+		(route) =>
+			route.fulfill(json({ items: [{ slug: "posts", label: "Posts", siteIds: [MOCK_SITE_ID] }] })),
+	);
+	await page.route(new RegExp("/_emdash/api/multisite/orgs/" + MOCK_ORG_ID + "/access"), (route) =>
+		route.fulfill(
+			json({
+				items: [
+					{
+						object: "collection:" + MOCK_SITE_ID + "/posts",
+						relation: "editor",
+						subject: "user:" + members[0]!.userId,
+						siteId: MOCK_SITE_ID,
+						createdBy: null,
+						createdAt: "2026-12-01T00:00:00.000Z",
+					},
+				],
+			}),
+		),
+	);
+	if (!asSite) return;
+	await page.route(
+		new RegExp("/_emdash/api/multisite/plugin-store/sites/" + MOCK_SITE_ID + "$"),
+		(route) =>
+			route.fulfill(
+				json({
+					site: { id: MOCK_SITE_ID, name: org.sites[0]!.name },
+					canManageStore: true,
+					tokenConfigured: true,
+					lastCheck: null,
+					items: [],
+				}),
+			),
+	);
+	await page.route(/\/_emdash\/api\/manifest$/, async (route) => {
+		const response = await route.fetch();
+		const body = (await response.json()) as any;
+		(body.data ?? body).multiSite = { siteId: MOCK_SITE_ID, orgId: MOCK_ORG_ID };
+		await route.fulfill({ response, body: JSON.stringify(body) });
+	});
+}
 
 /** Router paths that hold a whole list or dashboard: their own region scrolls, never the window. */
 const LIST_OR_DASHBOARD =
@@ -246,7 +422,7 @@ async function resolveParams(serverInfo: ServerInfo): Promise<Params> {
 		menu: SEED_MARK,
 		section: first(sections?.data?.items ?? sections?.data)?.slug,
 		contentType: "posts",
-		orgId: first(orgs?.data?.items ?? orgs?.data?.organizations ?? orgs?.data)?.id,
+		orgId: first(orgs?.data?.items ?? orgs?.data?.organizations ?? orgs?.data)?.id ?? MOCK_ORG_ID,
 		pluginId: withPage?.[0],
 		pluginPage: withPage?.[1]?.adminPages?.[0]?.path,
 		pluginSettingsId: withSettings?.[0] ?? withPage?.[0],
@@ -278,7 +454,13 @@ function urlFor(path: string, params: Params): { url: string } | { skip: string 
 }
 
 /** Opens a screen in the variant's direction and theme, signed in. */
-async function open(page: Page, url: string, variant: Variant, serverInfo: ServerInfo) {
+async function open(
+	page: Page,
+	url: string,
+	variant: Variant,
+	serverInfo: ServerInfo,
+	asSite = false,
+) {
 	const admin = new AdminPage(page);
 	// Signs in without waiting for the sidebar, which is a drawer on phones.
 	await page.goto("/_emdash/api/setup/dev-bypass?redirect=/_emdash/api/auth/me");
@@ -301,6 +483,7 @@ async function open(page: Page, url: string, variant: Variant, serverInfo: Serve
 	}, variant.theme);
 	await page.emulateMedia({ colorScheme: variant.theme });
 	await page.setViewportSize(variant.screen);
+	if (asSite || url.includes(MOCK_ORG_ID)) await mockMultiSite(page, asSite);
 	await page.goto("/_emdash/admin" + (url === "/" ? "" : url));
 	await admin.waitForHydration();
 	// Hydrated: the header's buttons answer (the sidebar is a drawer on phones, so it can't be the signal).
@@ -673,19 +856,69 @@ test.describe("admin layout suite", () => {
 			});
 		}
 	}
+
+	const screens = MULTISITE_SCREENS.filter(
+		(screen) => !CHUNK || paths.includes(screen.route),
+	).filter((screen) => !ONLY || ONLY.includes(screen.route));
+	for (const screen of screens) {
+		for (const variant of VARIANTS) {
+			const phone = variant.screen.width < 768;
+			const name =
+				screen.name +
+				" at " +
+				variant.screen.width +
+				"x" +
+				variant.screen.height +
+				" " +
+				variant.dir +
+				" " +
+				variant.theme;
+			test(name, async ({ browser, serverInfo }, testInfo) => {
+				test.setTimeout(60_000);
+				const context = await browser.newContext({
+					baseURL: serverInfo.baseUrl,
+					viewport: variant.screen,
+					isMobile: phone,
+					hasTouch: variant.screen.width < 1024,
+					colorScheme: variant.theme,
+				});
+				const page = await context.newPage();
+				try {
+					await check(
+						page,
+						screen.route,
+						{ url: screen.url, asSite: true, interact: screen.interact },
+						variant,
+						phone,
+						serverInfo,
+						testInfo,
+						name,
+					);
+				} finally {
+					await context.close();
+				}
+			});
+		}
+	}
 });
 
 async function check(
 	page: Page,
 	path: string,
-	target: { url: string },
+	target: { url: string; asSite?: boolean; interact?: (page: Page) => Promise<void> },
 	variant: Variant,
 	phone: boolean,
 	serverInfo: ServerInfo,
 	testInfo: TestInfo,
 	name: string,
 ) {
-	await open(page, target.url, variant, serverInfo);
+	await open(page, target.url, variant, serverInfo, target.asSite);
+	if (target.interact) {
+		await target.interact(page);
+		await page.evaluate(() =>
+			Promise.all(document.getAnimations().map((animation) => animation.finished.catch(() => {}))),
+		);
+	}
 	const problems = await measure(page, phone).catch(async () => {
 		await page.waitForLoadState("load");
 		return measure(page, phone);
