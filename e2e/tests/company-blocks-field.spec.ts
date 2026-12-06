@@ -109,6 +109,8 @@ test.describe("company blocks in a blocks field", () => {
 			await page.goto(`/_emdash/admin/content/${collection}/${id}?field=layout.intro.title`);
 			await admin.waitForShell();
 			await admin.waitForLoading();
+			// The fields are read-only while the entry's room joins, which takes longer on Cloudflare.
+			await admin.waitForEntryEditable();
 			await expect(
 				page.getByRole("button", { name: "Feature card", exact: true }).first(),
 			).toBeVisible();

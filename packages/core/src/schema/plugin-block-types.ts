@@ -15,7 +15,20 @@ export interface PluginBlockDeclarations {
 }
 
 const DEFAULT_SITE = "";
-const providers = new Map<string, () => readonly BlockType[]>();
+// The site runtime and the API handlers can load separate copies of this module
+// (workerd's dev module runner does), so they share the providers through globalThis.
+const PROVIDERS_KEY = Symbol.for("emdash:plugin-block-types@providers");
+const store = globalThis as Record<symbol, unknown>;
+const providers = sharedProviders();
+
+function sharedProviders(): Map<string, () => readonly BlockType[]> {
+	// eslint-disable-next-line typescript/no-unsafe-type-assertion -- private globalThis symbol slot
+	const existing = store[PROVIDERS_KEY] as Map<string, () => readonly BlockType[]> | undefined;
+	if (existing) return existing;
+	const created = new Map<string, () => readonly BlockType[]>();
+	store[PROVIDERS_KEY] = created;
+	return created;
+}
 
 /**
  * Sets where the block types of a site's enabled plugins come from. The site
