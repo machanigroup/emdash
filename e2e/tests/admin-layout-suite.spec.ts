@@ -170,7 +170,8 @@ type Check =
 	| "orphans"
 	| "cut-off placeholders"
 	| "alignment"
-	| "tap targets";
+	| "tap targets"
+	| "bidi";
 
 const LONG_TITLE =
 	"How the Machani Group moved forty-two company websites, their redirects and every custom field without losing a single comment";
@@ -391,6 +392,7 @@ function measure(page: Page, phone: boolean) {
 			"cut-off placeholders": [],
 			alignment: [],
 			"tap targets": [],
+			bidi: [],
 		};
 		const describe = (element: Element) => {
 			const label =
@@ -949,6 +951,64 @@ function measure(page: Page, phone: boolean) {
 				}
 			}
 		}
+		// Bidi truncation: a block cut off with an ellipsis keeps the start of its text, which says
+		// what it is. So its text doesn't mix Latin and Arabic runs unless one is isolated (a <bdi>, a
+		// dir attribute or unicode-bidi: isolate), and its direction follows its text (dir="auto"):
+		// an English value in a right-to-left row otherwise loses its first words, and an Arabic
+		// title in a left-to-right sentence its first words. Code and form fields are left out.
+		const latin = /[A-Za-z]/;
+		const arabic =
+			/[\u{0600}-\u{06FF}\u{0750}-\u{077F}\u{08A0}-\u{08FF}\u{FB50}-\u{FDFF}\u{FE70}-\u{FEFF}]/u;
+		const firstStrong =
+			/[A-Za-z\u{0600}-\u{06FF}\u{0750}-\u{077F}\u{08A0}-\u{08FF}\u{FB50}-\u{FDFF}\u{FE70}-\u{FEFF}]/u;
+		const isolates = (element: Element) =>
+			element.tagName === "BDI" ||
+			element.hasAttribute("dir") ||
+			/isolate|plaintext/.test(getComputedStyle(element).unicodeBidi);
+		const runs = new Map<Element, string>();
+		const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+		for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+			const text = node.textContent ?? "";
+			if (!latin.test(text) && !arabic.test(text)) continue;
+			let element = node.parentElement;
+			if (!element || element.closest("script, style, code, pre, kbd, textarea, svg")) continue;
+			if (!visible(element)) continue;
+			let isolated = false;
+			while (element && /^inline|^contents/.test(getComputedStyle(element).display)) {
+				if (isolates(element)) isolated = true;
+				element = element.parentElement;
+			}
+			if (!element || isolated) continue;
+			runs.set(element, (runs.get(element) ?? "") + text);
+		}
+		for (const [block, text] of runs) {
+			const style = getComputedStyle(block);
+			const ellipsis =
+				style.textOverflow === "ellipsis" ||
+				(style.getPropertyValue("-webkit-line-clamp") || "none") !== "none";
+			if (!ellipsis) continue;
+			const cut =
+				block.scrollWidth > block.clientWidth + 1 || block.scrollHeight > block.clientHeight + 1;
+			if (!cut) continue;
+			const first = text.match(firstStrong)?.[0] ?? "";
+			const textDirection = latin.test(first) ? "ltr" : "rtl";
+			if (latin.test(text) && arabic.test(text)) {
+				problems.bidi!.push(
+					describe(block).slice(0, 60) +
+						" is cut off and mixes Latin and Arabic without isolating either",
+				);
+			} else if (textDirection !== style.direction) {
+				problems.bidi!.push(
+					describe(block).slice(0, 60) +
+						" is " +
+						textDirection +
+						" text cut off in a " +
+						style.direction +
+						" box",
+				);
+			}
+		}
+
 		for (const key of Object.keys(problems))
 			problems[key] = [...new Set(problems[key])].slice(0, 25);
 		return problems;
@@ -1081,6 +1141,7 @@ async function check(
 		"cut-off placeholders": [],
 		alignment: [],
 		"tap targets": [],
+		bidi: [],
 	});
 }
 

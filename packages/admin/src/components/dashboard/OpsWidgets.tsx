@@ -520,11 +520,12 @@ export function SiteHealthCard({
 
 // --- Team activity ---
 
+/** Stands in for the entry's title in the translated sentence, so the title can be laid out on its own. */
+const TITLE_MARK = "\u{E000}";
+
 function useActivitySentence() {
 	const { t } = useLingui();
-	return (item: DashboardActivityItem) => {
-		const who = item.userName ?? (item.userId ? t`A former member` : t`EmDash`);
-		const what = item.title ?? (item.resourceType === "media" ? t`a file` : t`an entry`);
+	const template = (item: DashboardActivityItem, who: string, what: string) => {
 		switch (item.action) {
 			case "create":
 				return t`${who} created ${what}`;
@@ -546,6 +547,12 @@ function useActivitySentence() {
 			default:
 				return t`${who} edited ${what}`;
 		}
+	};
+	return (item: DashboardActivityItem) => {
+		const who = item.userName ?? (item.userId ? t`A former member` : t`EmDash`);
+		const what = item.title ?? (item.resourceType === "media" ? t`a file` : t`an entry`);
+		const [before = "", after = ""] = template(item, who, TITLE_MARK).split(TITLE_MARK);
+		return { text: before + what + after, before, what, after };
 	};
 }
 
@@ -573,11 +580,15 @@ export function TeamActivity({
 			) : (
 				<ul className="divide-y divide-kumo-line">
 					{items.map((item) => {
-						const text = sentence(item);
+						const { text, before, what, after } = sentence(item);
 						const body = (
 							<>
-								<span dir="auto" title={text} className="min-w-0 truncate">
-									{text}
+								<span title={text} className="flex min-w-0 whitespace-pre">
+									{before && <span className="shrink-0">{before}</span>}
+									<bdi dir="auto" className="min-w-0 truncate">
+										{what}
+									</bdi>
+									{after && <span className="shrink-0">{after}</span>}
 								</span>
 								<span className="shrink-0 text-sm text-kumo-subtle">
 									<When at={item.at} />
