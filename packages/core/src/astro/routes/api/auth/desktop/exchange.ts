@@ -1,5 +1,5 @@
 /**
- * POST /_emdash/api/auth/desktop/exchange  { code, state }
+ * POST /_emdash/api/auth/desktop/exchange  { code, state, code_verifier }
  *
  * Redeems a desktop handoff code in the desktop app's web view and signs that
  * web view in with the normal session cookie. Same-origin only: the Origin
@@ -34,17 +34,25 @@ const FAILED_MESSAGE = "That sign-in from the app didn't finish. Try again from 
 
 async function readBody(
 	request: Request,
-): Promise<{ code: unknown; state: unknown; form: boolean }> {
+): Promise<{ code: unknown; state: unknown; verifier: unknown; form: boolean }> {
 	const type = request.headers.get("content-type") ?? "";
 	if (type.includes("application/x-www-form-urlencoded") || type.includes("multipart/form-data")) {
 		const form = await request.formData().catch(() => null);
-		return { code: form?.get("code"), state: form?.get("state"), form: true };
+		return {
+			code: form?.get("code"),
+			state: form?.get("state"),
+			verifier: form?.get("code_verifier"),
+			form: true,
+		};
 	}
 	const body: unknown = await request.json().catch(() => null);
-	if (!body || typeof body !== "object") return { code: undefined, state: undefined, form: false };
+	if (!body || typeof body !== "object") {
+		return { code: undefined, state: undefined, verifier: undefined, form: false };
+	}
 	return {
 		code: "code" in body ? body.code : undefined,
 		state: "state" in body ? body.state : undefined,
+		verifier: "code_verifier" in body ? body.code_verifier : undefined,
 		form: false,
 	};
 }
@@ -101,7 +109,10 @@ export const POST: APIRoute = async ({ request, locals, session }) => {
 				resourceType: "user",
 				resourceId: result.userId,
 				details: { reason: result.reason },
-				status: result.reason === "state_mismatch" ? "denied" : "failure",
+				status:
+					result.reason === "state_mismatch" || result.reason === "verifier_mismatch"
+						? "denied"
+						: "failure",
 			})
 			.catch((error) => console.error("[desktop-handoff] audit failed:", error));
 		return fail(400, "INVALID_CODE", FAILED_MESSAGE);

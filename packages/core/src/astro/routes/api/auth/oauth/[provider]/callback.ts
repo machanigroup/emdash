@@ -337,6 +337,7 @@ export const GET: APIRoute = async ({ params, request, locals, session, cookies,
 				const handoffCode = await mintHandoffCode(emdash.db, {
 					userId: user.id,
 					state: pending.state,
+					challenge: pending.challenge,
 				});
 				await new AuditRepository(emdash.db)
 					.log({

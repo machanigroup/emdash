@@ -1,5 +1,6 @@
 /**
  * GET /_emdash/api/auth/desktop/start?redirect=<registered scheme>&state=<random>
+ *     &code_challenge=<S256 challenge>&code_challenge_method=S256
  *
  * Starts Google sign-in in the system browser for a desktop app. The
  * redirect must be one of the site's `desktopSignIn.redirects`. The callback
@@ -20,6 +21,7 @@ import {
 	encodePendingHandoff,
 	isAllowedDesktopRedirect,
 	isDesktopState,
+	isPkceChallenge,
 } from "#auth/desktop-handoff.js";
 import { checkRateLimit, getClientIp } from "#auth/rate-limit.js";
 import { getTrustedProxyHeaders } from "#auth/trusted-proxy.js";
@@ -50,9 +52,13 @@ export const GET: APIRoute = async ({ request, locals, cookies }) => {
 	if (!isDesktopState(state)) {
 		return apiError("INVALID_STATE", "Missing or malformed state", 400);
 	}
+	const challenge = url.searchParams.get("code_challenge");
+	if (url.searchParams.get("code_challenge_method") !== "S256" || !isPkceChallenge(challenge)) {
+		return apiError("INVALID_CHALLENGE", "Missing or malformed S256 code_challenge", 400);
+	}
 
 	const publicOrigin = getPublicOrigin(url, emdash.config);
-	cookies.set(DESKTOP_HANDOFF_COOKIE, encodePendingHandoff(redirect, state), {
+	cookies.set(DESKTOP_HANDOFF_COOKIE, encodePendingHandoff(redirect, state, challenge), {
 		path: DESKTOP_HANDOFF_COOKIE_PATH,
 		httpOnly: true,
 		sameSite: "lax",

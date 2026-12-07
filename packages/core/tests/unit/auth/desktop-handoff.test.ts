@@ -13,6 +13,7 @@ import {
 	handoffRedirectUrl,
 	isCustomSchemeRedirect,
 	mintHandoffCode,
+	pkceChallenge,
 	redeemHandoffCode,
 } from "../../../src/auth/desktop-handoff.js";
 import { OptionsRepository } from "../../../src/database/repositories/options.js";
@@ -22,6 +23,9 @@ import { setupTestDatabase, teardownTestDatabase } from "../../utils/test-db.js"
 const REDIRECT = "machanigroup-cms://auth";
 const CONFIG = { desktopSignIn: { redirects: [REDIRECT] } };
 const STATE = "app-state-0123456789abcdef";
+const VERIFIER = "dBjftJeZ4CVP-mJ0nlQZTimSrIsKuDLhEnxLYaljk4KAsP1WK3cn7RFwKFdwZfQ";
+const CHALLENGE = "lcILcCmjSxLwBJ30CL_RvnoUN5xvt3AtnB4FUdfru5c";
+const PKCE = `&code_challenge=${CHALLENGE}&code_challenge_method=S256`;
 const ORIGIN = "https://cms.example.com";
 const ENV = {
 	EMDASH_OAUTH_GOOGLE_CLIENT_ID: "client-id",
@@ -76,21 +80,25 @@ describe("desktop handoff codes", () => {
 	});
 
 	it("redeems a code once, for the user and state it was minted for", async () => {
-		const code = await mintHandoffCode(db, { userId, state: STATE });
+		const code = await mintHandoffCode(db, { userId, state: STATE, challenge: CHALLENGE });
 		expect(code).toMatch(/^[A-Za-z0-9_-]{43}$/);
 
-		await expect(redeemHandoffCode(db, { code, state: STATE })).resolves.toEqual({
+		await expect(
+			redeemHandoffCode(db, { code, verifier: VERIFIER, state: STATE }),
+		).resolves.toEqual({
 			ok: true,
 			userId,
 		});
-		await expect(redeemHandoffCode(db, { code, state: STATE })).resolves.toEqual({
+		await expect(
+			redeemHandoffCode(db, { code, verifier: VERIFIER, state: STATE }),
+		).resolves.toEqual({
 			ok: false,
 			reason: "invalid",
 		});
 	});
 
 	it("stores only hashes of the code and the state", async () => {
-		const code = await mintHandoffCode(db, { userId, state: STATE });
+		const code = await mintHandoffCode(db, { userId, state: STATE, challenge: CHALLENGE });
 		const rows = await db.selectFrom("auth_challenges").selectAll().execute();
 		expect(rows).toHaveLength(1);
 		expect(rows[0]!.type).toBe(DESKTOP_HANDOFF_TYPE);
@@ -100,12 +108,19 @@ describe("desktop handoff codes", () => {
 
 	it("expires after 60 seconds, and the expired code is gone", async () => {
 		const now = Date.now();
-		const code = await mintHandoffCode(db, { userId, state: STATE, now });
+		const code = await mintHandoffCode(db, { userId, state: STATE, challenge: CHALLENGE, now });
 
 		await expect(
-			redeemHandoffCode(db, { code, state: STATE, now: now + DESKTOP_HANDOFF_CODE_TTL_MS + 1 }),
+			redeemHandoffCode(db, {
+				code,
+				verifier: VERIFIER,
+				state: STATE,
+				now: now + DESKTOP_HANDOFF_CODE_TTL_MS + 1,
+			}),
 		).resolves.toEqual({ ok: false, reason: "expired", userId });
-		await expect(redeemHandoffCode(db, { code, state: STATE, now })).resolves.toMatchObject({
+		await expect(
+			redeemHandoffCode(db, { code, verifier: VERIFIER, state: STATE, now }),
+		).resolves.toMatchObject({
 			ok: false,
 			reason: "invalid",
 		});
@@ -113,25 +128,32 @@ describe("desktop handoff codes", () => {
 
 	it("is still valid just before it expires", async () => {
 		const now = Date.now();
-		const code = await mintHandoffCode(db, { userId, state: STATE, now });
+		const code = await mintHandoffCode(db, { userId, state: STATE, challenge: CHALLENGE, now });
 		await expect(
-			redeemHandoffCode(db, { code, state: STATE, now: now + DESKTOP_HANDOFF_CODE_TTL_MS - 1 }),
+			redeemHandoffCode(db, {
+				code,
+				verifier: VERIFIER,
+				state: STATE,
+				now: now + DESKTOP_HANDOFF_CODE_TTL_MS - 1,
+			}),
 		).resolves.toEqual({ ok: true, userId });
 	});
 
 	it("refuses another state and uses the code up", async () => {
-		const code = await mintHandoffCode(db, { userId, state: STATE });
+		const code = await mintHandoffCode(db, { userId, state: STATE, challenge: CHALLENGE });
 		await expect(
-			redeemHandoffCode(db, { code, state: "another-state-0123456789" }),
+			redeemHandoffCode(db, { code, verifier: VERIFIER, state: "another-state-0123456789" }),
 		).resolves.toEqual({ ok: false, reason: "state_mismatch", userId });
-		await expect(redeemHandoffCode(db, { code, state: STATE })).resolves.toMatchObject({
+		await expect(
+			redeemHandoffCode(db, { code, verifier: VERIFIER, state: STATE }),
+		).resolves.toMatchObject({
 			ok: false,
 			reason: "invalid",
 		});
 	});
 
 	it("refuses unknown and malformed codes and states", async () => {
-		await mintHandoffCode(db, { userId, state: STATE });
+		await mintHandoffCode(db, { userId, state: STATE, challenge: CHALLENGE });
 		for (const [code, state] of [
 			["A".repeat(43), STATE],
 			["short", STATE],
@@ -139,7 +161,9 @@ describe("desktop handoff codes", () => {
 			[{ $ne: null }, STATE],
 			["A".repeat(43), "x"],
 		] as const) {
-			await expect(redeemHandoffCode(db, { code, state })).resolves.toMatchObject({
+			await expect(
+				redeemHandoffCode(db, { code, verifier: VERIFIER, state }),
+			).resolves.toMatchObject({
 				ok: false,
 				reason: "invalid",
 			});
@@ -158,15 +182,55 @@ describe("desktop handoff codes", () => {
 				expires_at: new Date(Date.now() + 60_000).toISOString(),
 			})
 			.execute();
-		await expect(redeemHandoffCode(db, { code, state: STATE })).resolves.toMatchObject({
+		await expect(
+			redeemHandoffCode(db, { code, verifier: VERIFIER, state: STATE }),
+		).resolves.toMatchObject({
 			ok: false,
 		});
 	});
 
+	it("computes the S256 challenge as unpadded base64url SHA-256", async () => {
+		await expect(pkceChallenge(VERIFIER)).resolves.toBe(CHALLENGE);
+	});
+
+	it("refuses a wrong verifier and uses the code up", async () => {
+		const code = await mintHandoffCode(db, { userId, state: STATE, challenge: CHALLENGE });
+		await expect(
+			redeemHandoffCode(db, { code, state: STATE, verifier: "x".repeat(43) }),
+		).resolves.toEqual({ ok: false, reason: "verifier_mismatch", userId });
+		await expect(
+			redeemHandoffCode(db, { code, verifier: VERIFIER, state: STATE }),
+		).resolves.toMatchObject({ ok: false, reason: "invalid" });
+	});
+
+	it("refuses a missing or malformed verifier without looking the code up", async () => {
+		const code = await mintHandoffCode(db, { userId, state: STATE, challenge: CHALLENGE });
+		for (const verifier of [undefined, "", "short", "a".repeat(129), `${"a".repeat(42)}!`]) {
+			await expect(redeemHandoffCode(db, { code, state: STATE, verifier })).resolves.toEqual({
+				ok: false,
+				reason: "invalid",
+			});
+		}
+		await expect(
+			redeemHandoffCode(db, { code, verifier: VERIFIER, state: STATE }),
+		).resolves.toEqual({ ok: true, userId });
+	});
+
+	it("stores the challenge only as a hash", async () => {
+		await mintHandoffCode(db, { userId, state: STATE, challenge: CHALLENGE });
+		const row = await db.selectFrom("auth_challenges").selectAll().executeTakeFirstOrThrow();
+		expect(row.data).not.toContain(CHALLENGE);
+	});
+
 	it("removes expired codes when it mints a new one", async () => {
 		const now = Date.now();
-		await mintHandoffCode(db, { userId, state: STATE, now: now - 10 * 60_000 });
-		await mintHandoffCode(db, { userId, state: STATE, now });
+		await mintHandoffCode(db, {
+			userId,
+			state: STATE,
+			challenge: CHALLENGE,
+			now: now - 10 * 60_000,
+		});
+		await mintHandoffCode(db, { userId, state: STATE, challenge: CHALLENGE, now });
 		const rows = await db
 			.selectFrom("auth_challenges")
 			.select("challenge")
@@ -202,11 +266,15 @@ describe("desktop redirects", () => {
 	});
 
 	it("round-trips a pending sign-in only for a registered redirect", () => {
-		const value = encodePendingHandoff(REDIRECT, STATE);
-		expect(decodePendingHandoff(CONFIG, value)).toEqual({ redirect: REDIRECT, state: STATE });
+		const value = encodePendingHandoff(REDIRECT, STATE, CHALLENGE);
+		expect(decodePendingHandoff(CONFIG, value)).toEqual({
+			redirect: REDIRECT,
+			state: STATE,
+			challenge: CHALLENGE,
+		});
 		expect(decodePendingHandoff({}, value)).toBeNull();
 		expect(
-			decodePendingHandoff(CONFIG, encodePendingHandoff("other-app://auth", STATE)),
+			decodePendingHandoff(CONFIG, encodePendingHandoff("other-app://auth", STATE, CHALLENGE)),
 		).toBeNull();
 		expect(decodePendingHandoff(CONFIG, "garbage")).toBeNull();
 		expect(decodePendingHandoff(CONFIG, undefined)).toBeNull();
@@ -357,7 +425,7 @@ describe("desktop sign-in routes", () => {
 		const systemBrowser = browser();
 		const location = await signInInBrowser(
 			systemBrowser,
-			`redirect=${encodeURIComponent(REDIRECT)}&state=${STATE}`,
+			`redirect=${encodeURIComponent(REDIRECT)}&state=${STATE}${PKCE}`,
 		);
 
 		const handed = new URL(location);
@@ -370,6 +438,7 @@ describe("desktop sign-in routes", () => {
 		const response = await exchange(webView, {
 			code: handed.searchParams.get("code")!,
 			state: STATE,
+			code_verifier: VERIFIER,
 		});
 		expect(response.status).toBe(204);
 		expect(webView.context.session.set).toHaveBeenCalledWith("user", {
@@ -388,9 +457,16 @@ describe("desktop sign-in routes", () => {
 
 	it("refuses a code the second time", async () => {
 		const handed = new URL(
-			await signInInBrowser(browser(), `redirect=${encodeURIComponent(REDIRECT)}&state=${STATE}`),
+			await signInInBrowser(
+				browser(),
+				`redirect=${encodeURIComponent(REDIRECT)}&state=${STATE}${PKCE}`,
+			),
 		);
-		const body = { code: handed.searchParams.get("code")!, state: STATE };
+		const body = {
+			code: handed.searchParams.get("code")!,
+			state: STATE,
+			code_verifier: VERIFIER,
+		};
 		expect((await exchange(browser(), body)).status).toBe(204);
 
 		const again = browser();
@@ -401,9 +477,16 @@ describe("desktop sign-in routes", () => {
 
 	it("sends a form post to the admin, and a failed one to the sign-in page", async () => {
 		const handed = new URL(
-			await signInInBrowser(browser(), `redirect=${encodeURIComponent(REDIRECT)}&state=${STATE}`),
+			await signInInBrowser(
+				browser(),
+				`redirect=${encodeURIComponent(REDIRECT)}&state=${STATE}${PKCE}`,
+			),
 		);
-		const body = { code: handed.searchParams.get("code")!, state: STATE };
+		const body = {
+			code: handed.searchParams.get("code")!,
+			state: STATE,
+			code_verifier: VERIFIER,
+		};
 
 		const ok = await exchange(browser(), body, { form: true });
 		expect(ok.status).toBe(303);
@@ -416,9 +499,16 @@ describe("desktop sign-in routes", () => {
 
 	it("refuses an exchange from another origin or with no origin", async () => {
 		const handed = new URL(
-			await signInInBrowser(browser(), `redirect=${encodeURIComponent(REDIRECT)}&state=${STATE}`),
+			await signInInBrowser(
+				browser(),
+				`redirect=${encodeURIComponent(REDIRECT)}&state=${STATE}${PKCE}`,
+			),
 		);
-		const body = { code: handed.searchParams.get("code")!, state: STATE };
+		const body = {
+			code: handed.searchParams.get("code")!,
+			state: STATE,
+			code_verifier: VERIFIER,
+		};
 		expect((await exchange(browser(), body, { origin: "https://evil.example" })).status).toBe(403);
 		expect((await exchange(browser(), body, { origin: null })).status).toBe(403);
 		// Neither attempt used the code up.
@@ -427,11 +517,15 @@ describe("desktop sign-in routes", () => {
 
 	it("audits a refused exchange", async () => {
 		const handed = new URL(
-			await signInInBrowser(browser(), `redirect=${encodeURIComponent(REDIRECT)}&state=${STATE}`),
+			await signInInBrowser(
+				browser(),
+				`redirect=${encodeURIComponent(REDIRECT)}&state=${STATE}${PKCE}`,
+			),
 		);
 		const response = await exchange(browser(), {
 			code: handed.searchParams.get("code")!,
 			state: "attacker-state-0123456789",
+			code_verifier: VERIFIER,
 		});
 		expect(response.status).toBe(400);
 		const denied = await db
@@ -442,13 +536,73 @@ describe("desktop sign-in routes", () => {
 		expect(denied.map((row) => row.status)).toEqual(["denied"]);
 	});
 
+	it("refuses an exchange without the verifier, then accepts the right one", async () => {
+		const handed = new URL(
+			await signInInBrowser(
+				browser(),
+				`redirect=${encodeURIComponent(REDIRECT)}&state=${STATE}${PKCE}`,
+			),
+		);
+		const code = handed.searchParams.get("code")!;
+		const missing = browser();
+		expect((await exchange(missing, { code, state: STATE })).status).toBe(400);
+		expect(missing.context.session.set).not.toHaveBeenCalled();
+		expect(
+			(await exchange(browser(), { code, state: STATE, code_verifier: VERIFIER })).status,
+		).toBe(204);
+	});
+
+	it("refuses and audits a wrong verifier, which uses the code up", async () => {
+		const handed = new URL(
+			await signInInBrowser(
+				browser(),
+				`redirect=${encodeURIComponent(REDIRECT)}&state=${STATE}${PKCE}`,
+			),
+		);
+		const code = handed.searchParams.get("code")!;
+		const intercepted = browser();
+		const wrong = await exchange(intercepted, {
+			code,
+			state: STATE,
+			code_verifier: "attacker-verifier-".padEnd(43, "x"),
+		});
+		expect(wrong.status).toBe(400);
+		expect(intercepted.context.session.set).not.toHaveBeenCalled();
+		expect(
+			(await exchange(browser(), { code, state: STATE, code_verifier: VERIFIER })).status,
+		).toBe(400);
+		const rows = await db
+			.selectFrom("audit_logs")
+			.select(["status", "details"])
+			.where("action", "=", "desktop_sign_in")
+			.execute();
+		expect(rows[0]).toMatchObject({ status: "denied" });
+		expect(rows[0]!.details).toContain("verifier_mismatch");
+	});
+
+	it("requires an S256 code challenge to start", async () => {
+		const base = `redirect=${encodeURIComponent(REDIRECT)}&state=${STATE}`;
+		for (const extra of [
+			"",
+			`&code_challenge=${CHALLENGE}`,
+			`&code_challenge=${CHALLENGE}&code_challenge_method=plain`,
+			"&code_challenge=short&code_challenge_method=S256",
+		]) {
+			const response = await start(browser(), base + extra);
+			expect(response.status, extra).toBe(400);
+		}
+	});
+
 	it("allows only the registered redirect", async () => {
 		for (const bad of [
 			"https://evil.example/auth",
 			"other-app://auth",
 			"machanigroup-cms://auth/x",
 		]) {
-			const response = await start(browser(), `redirect=${encodeURIComponent(bad)}&state=${STATE}`);
+			const response = await start(
+				browser(),
+				`redirect=${encodeURIComponent(bad)}&state=${STATE}${PKCE}`,
+			);
 			expect(response.status, bad).toBe(400);
 		}
 	});
@@ -466,7 +620,7 @@ describe("desktop sign-in routes", () => {
 	it("is off until the site registers a redirect", async () => {
 		const response = await start(
 			browser(),
-			`redirect=${encodeURIComponent(REDIRECT)}&state=${STATE}`,
+			`redirect=${encodeURIComponent(REDIRECT)}&state=${STATE}${PKCE}`,
 			{},
 		);
 		expect(response.status).toBe(404);
@@ -474,7 +628,10 @@ describe("desktop sign-in routes", () => {
 
 	it("keeps the pending sign-in in an httpOnly cookie that only the auth routes see", async () => {
 		const b = browser();
-		const response = await start(b, `redirect=${encodeURIComponent(REDIRECT)}&state=${STATE}`);
+		const response = await start(
+			b,
+			`redirect=${encodeURIComponent(REDIRECT)}&state=${STATE}${PKCE}`,
+		);
 		expect(response.status).toBe(302);
 		expect(response.headers.get("Location")).toBe("/_emdash/api/auth/oauth/google?desktop=1");
 		expect(b.options.get(DESKTOP_HANDOFF_COOKIE)).toMatchObject({
@@ -486,7 +643,7 @@ describe("desktop sign-in routes", () => {
 	});
 
 	it("rate-limits starting a desktop sign-in", async () => {
-		const query = `redirect=${encodeURIComponent(REDIRECT)}&state=${STATE}`;
+		const query = `redirect=${encodeURIComponent(REDIRECT)}&state=${STATE}${PKCE}`;
 		const { desktopStart } = await loadRoutes();
 		const request = () =>
 			new Request(`${ORIGIN}/_emdash/api/auth/desktop/start?${query}`, {
@@ -508,7 +665,7 @@ describe("desktop sign-in routes", () => {
 
 	it("signs the browser in as usual when a normal sign-in follows an unfinished desktop one", async () => {
 		const b = browser();
-		await start(b, `redirect=${encodeURIComponent(REDIRECT)}&state=${STATE}`);
+		await start(b, `redirect=${encodeURIComponent(REDIRECT)}&state=${STATE}${PKCE}`);
 		expect(b.jar.has(DESKTOP_HANDOFF_COOKIE)).toBe(true);
 
 		const location = await signInInBrowser(b);

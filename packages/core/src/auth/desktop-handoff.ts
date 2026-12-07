@@ -6,19 +6,21 @@
  * the system browser signs in the browser, not the app. The handoff carries a
  * finished sign-in from the browser to the app:
  *
- * 1. The app opens `/_emdash/api/auth/desktop/start?redirect=<scheme>&state=<random>`
- *    in the system browser. The redirect must be one the site lists in
- *    `desktopSignIn.redirects`; the state is the app's own.
+ * 1. The app opens `/_emdash/api/auth/desktop/start?redirect=<scheme>&state=<random>
+ *    &code_challenge=<S256>&code_challenge_method=S256` in the system browser.
+ *    The redirect must be one the site lists in `desktopSignIn.redirects`;
+ *    the state and the PKCE verifier behind the challenge are the app's own.
  * 2. The normal OAuth sign-in runs in the browser. At the callback, instead of
  *    signing the browser in, the site mints a single-use handoff code bound to
  *    the user and the state, and sends the browser to `<redirect>?code=...&state=...`.
- * 3. The app checks the state, then posts the code and state from its web view
- *    to `/_emdash/api/auth/desktop/exchange` on the site's origin, which signs
- *    the web view in.
+ * 3. The app checks the state, then posts the code, the state and the PKCE
+ *    verifier from its web view to `/_emdash/api/auth/desktop/exchange` on the
+ *    site's origin, which signs the web view in. Another app that claims the
+ *    same scheme and catches the code can't redeem it without the verifier.
  *
  * Codes live in `auth_challenges` (type `desktop_handoff`) as SHA-256 hashes
- * with the state's hash, expire after 60 seconds, and are deleted by the first
- * exchange that presents them, whether it succeeds or not.
+ * with hashes of the state and the challenge, expire after 60 seconds, and are
+ * deleted by the first exchange that presents them, whether it succeeds or not.
  */
 
 import { secureCompare } from "@emdash-cms/auth";
@@ -46,6 +48,10 @@ export const DESKTOP_HANDOFF_PROVIDER = "google";
 
 const STATE_PATTERN = /^[A-Za-z0-9_-]{16,128}$/;
 const CODE_PATTERN = /^[A-Za-z0-9_-]{43}$/;
+/** RFC 7636: an S256 challenge is the unpadded base64url SHA-256 of the verifier. */
+const CHALLENGE_PATTERN = /^[A-Za-z0-9_-]{43}$/;
+/** RFC 7636 section 4.1: 43 to 128 unreserved characters. */
+const VERIFIER_PATTERN = /^[A-Za-z0-9._~-]{43,128}$/;
 const SCHEME_PATTERN = /^[a-z][a-z0-9+.-]*$/;
 const TRAILING_PADDING = /=+$/;
 
@@ -74,6 +80,22 @@ export interface DesktopSignInConfig {
 /** Whether `state` is shaped like a state a desktop app may send. */
 export function isDesktopState(state: unknown): state is string {
 	return typeof state === "string" && STATE_PATTERN.test(state);
+}
+
+/** Whether `challenge` is shaped like an S256 PKCE challenge. */
+export function isPkceChallenge(challenge: unknown): challenge is string {
+	return typeof challenge === "string" && CHALLENGE_PATTERN.test(challenge);
+}
+
+/** Whether `verifier` is shaped like a PKCE verifier. */
+export function isPkceVerifier(verifier: unknown): verifier is string {
+	return typeof verifier === "string" && VERIFIER_PATTERN.test(verifier);
+}
+
+/** The S256 challenge for `verifier`: unpadded base64url of its SHA-256. */
+export async function pkceChallenge(verifier: string): Promise<string> {
+	const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(verifier));
+	return toBase64Url(new Uint8Array(digest));
 }
 
 /** Whether `code` is shaped like a code this module mints. */
@@ -133,8 +155,8 @@ async function sha256Hex(value: string): Promise<string> {
 }
 
 /** The cookie value that carries a desktop sign-in from `desktop/start` to the callback. */
-export function encodePendingHandoff(redirect: string, state: string): string {
-	return `${toBase64Url(new TextEncoder().encode(redirect))}.${state}`;
+export function encodePendingHandoff(redirect: string, state: string, challenge: string): string {
+	return `${toBase64Url(new TextEncoder().encode(redirect))}.${state}.${challenge}`;
 }
 
 /**
@@ -144,16 +166,21 @@ export function encodePendingHandoff(redirect: string, state: string): string {
 export function decodePendingHandoff(
 	config: unknown,
 	value: string | undefined,
-): { redirect: string; state: string } | null {
+): { redirect: string; state: string; challenge: string } | null {
 	if (!value) return null;
-	const dot = value.indexOf(".");
-	if (dot <= 0) return null;
-	const redirect = fromBase64Url(value.slice(0, dot));
-	const state = value.slice(dot + 1);
-	if (!redirect || !isDesktopState(state) || !isAllowedDesktopRedirect(config, redirect)) {
+	const parts = value.split(".");
+	if (parts.length !== 3) return null;
+	const [encoded = "", state, challenge] = parts;
+	const redirect = fromBase64Url(encoded);
+	if (
+		!redirect ||
+		!isDesktopState(state) ||
+		!isPkceChallenge(challenge) ||
+		!isAllowedDesktopRedirect(config, redirect)
+	) {
 		return null;
 	}
-	return { redirect, state };
+	return { redirect, state, challenge };
 }
 
 /** `redirect` with the code and state added, for the browser to open the app. */
@@ -165,12 +192,12 @@ export function handoffRedirectUrl(redirect: string, code: string, state: string
 }
 
 /**
- * Mints a handoff code for `userId`, bound to the desktop app's `state`.
- * Only hashes are stored. Expired codes are removed on the way.
+ * Mints a handoff code for `userId`, bound to the desktop app's `state` and
+ * PKCE `challenge`. Only hashes are stored. Expired codes are removed on the way.
  */
 export async function mintHandoffCode(
 	db: Kysely<Database>,
-	input: { userId: string; state: string; now?: number },
+	input: { userId: string; state: string; challenge: string; now?: number },
 ): Promise<string> {
 	const now = input.now ?? Date.now();
 	const code = toBase64Url(crypto.getRandomValues(new Uint8Array(32)));
@@ -185,7 +212,10 @@ export async function mintHandoffCode(
 			challenge: await sha256Hex(code),
 			type: DESKTOP_HANDOFF_TYPE,
 			user_id: input.userId,
-			data: JSON.stringify({ state: await sha256Hex(input.state) }),
+			data: JSON.stringify({
+				state: await sha256Hex(input.state),
+				challenge: await sha256Hex(input.challenge),
+			}),
 			expires_at: new Date(now + DESKTOP_HANDOFF_CODE_TTL_MS).toISOString(),
 		})
 		.execute();
@@ -194,18 +224,27 @@ export async function mintHandoffCode(
 
 export type RedeemResult =
 	| { ok: true; userId: string }
-	| { ok: false; reason: "invalid" | "expired" | "state_mismatch"; userId?: string };
+	| {
+			ok: false;
+			reason: "invalid" | "expired" | "state_mismatch" | "verifier_mismatch";
+			userId?: string;
+	  };
 
 /**
- * Redeems a handoff code: deletes it, then checks its expiry and state. A code
- * is deleted by the first request that presents it, so it can never be used
- * twice, and a wrong state uses it up too.
+ * Redeems a handoff code: deletes it, then checks its expiry, state and PKCE
+ * verifier. A code is deleted by the first request that presents it, so it can
+ * never be used twice, and a wrong state or verifier uses it up too. A request
+ * without a well-formed verifier is refused before the code is looked up.
  */
 export async function redeemHandoffCode(
 	db: Kysely<Database>,
-	input: { code: unknown; state: unknown; now?: number },
+	input: { code: unknown; state: unknown; verifier: unknown; now?: number },
 ): Promise<RedeemResult> {
-	if (!isHandoffCode(input.code) || !isDesktopState(input.state)) {
+	if (
+		!isHandoffCode(input.code) ||
+		!isDesktopState(input.state) ||
+		!isPkceVerifier(input.verifier)
+	) {
 		return { ok: false, reason: "invalid" };
 	}
 	const hash = await sha256Hex(input.code);
@@ -232,18 +271,26 @@ export async function redeemHandoffCode(
 		return { ok: false, reason: "expired", userId };
 	}
 
-	let storedState: unknown;
+	let storedState: unknown = null;
+	let storedChallenge: unknown = null;
 	try {
 		const parsed: unknown = JSON.parse(row.data ?? "null");
-		storedState = parsed && typeof parsed === "object" && "state" in parsed ? parsed.state : null;
+		if (parsed && typeof parsed === "object") {
+			if ("state" in parsed) storedState = parsed.state;
+			if ("challenge" in parsed) storedChallenge = parsed.challenge;
+		}
 	} catch {
-		storedState = null;
+		// Unreadable data matches nothing below.
 	}
 	if (
 		typeof storedState !== "string" ||
 		!secureCompare(storedState, await sha256Hex(input.state))
 	) {
 		return { ok: false, reason: "state_mismatch", userId };
+	}
+	const presented = await sha256Hex(await pkceChallenge(input.verifier));
+	if (typeof storedChallenge !== "string" || !secureCompare(storedChallenge, presented)) {
+		return { ok: false, reason: "verifier_mismatch", userId };
 	}
 	return { ok: true, userId };
 }
