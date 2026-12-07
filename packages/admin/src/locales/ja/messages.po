@@ -555,7 +555,7 @@ msgid "{0, plural, one {# value} other {# values}}"
 msgstr ""
 
 #. placeholder {0}: blockType.versions.length
-#: packages/admin/src/components/BlockTypeList.tsx:72
+#: packages/admin/src/components/BlockTypeList.tsx:77
 msgid "{0, plural, one {# version} other {# versions}}"
 msgstr "{0, plural, other {#バージョン}}"
 
@@ -2081,7 +2081,7 @@ msgid "A slug cannot be generated from this label. Type one manually using lower
 msgstr "このラベルからスラッグを生成できません。半角英小文字・数字・アンダースコアを使って入力してください。"
 
 #: packages/admin/src/components/FieldEditor.tsx:491
-#: packages/admin/src/components/FieldEditor.tsx:1698
+#: packages/admin/src/components/FieldEditor.tsx:1701
 msgid "A slug cannot be generated from this label. Type one manually."
 msgstr "このラベルからスラッグを生成できません。手動で入力してください。"
 
@@ -2267,8 +2267,8 @@ msgstr "有効"
 
 #. placeholder {0}: blockType.currentVersion
 #. placeholder {0}: version.version
-#: packages/admin/src/components/BlockTypeList.tsx:81
-#: packages/admin/src/components/FieldEditor.tsx:1551
+#: packages/admin/src/components/BlockTypeList.tsx:86
+#: packages/admin/src/components/FieldEditor.tsx:1554
 msgid "Active v{0}"
 msgstr "有効なバージョン：v{0}"
 
@@ -2375,7 +2375,7 @@ msgid "Add at least one option."
 msgstr "選択肢を1つ以上追加してください。"
 
 #: packages/admin/src/components/FieldEditor.tsx:482
-#: packages/admin/src/components/FieldEditor.tsx:1636
+#: packages/admin/src/components/FieldEditor.tsx:1639
 msgid "Add at least one sub-field to define the repeater structure."
 msgstr "リピーター構造を定義するには、少なくとも1つのサブフィールドを追加してください。"
 
@@ -2454,7 +2454,7 @@ msgstr ""
 
 #: packages/admin/src/components/ContentTypeEditor.tsx:826
 #: packages/admin/src/components/FieldEditor.tsx:1023
-#: packages/admin/src/components/FieldEditor.tsx:1852
+#: packages/admin/src/components/FieldEditor.tsx:1855
 msgid "Add Field"
 msgstr "フィールドを追加"
 
@@ -2611,7 +2611,7 @@ msgstr ""
 msgid "Add sites and organizations, and change a site's name, hostnames, logo and status."
 msgstr ""
 
-#: packages/admin/src/components/FieldEditor.tsx:1623
+#: packages/admin/src/components/FieldEditor.tsx:1626
 msgid "Add Sub-Field"
 msgstr "サブフィールドを追加"
 
@@ -3693,7 +3693,7 @@ msgstr "戻る"
 #: packages/admin/src/components/auth/PasskeyRegistration.tsx:703
 #: packages/admin/src/components/auth/PasskeyRegistration.tsx:749
 #: packages/admin/src/components/BulkTagDialog.tsx:501
-#: packages/admin/src/components/FieldEditor.tsx:1840
+#: packages/admin/src/components/FieldEditor.tsx:1843
 #: packages/admin/src/components/MediaDetailPanel.tsx:1849
 #: packages/admin/src/components/WordPressImport.tsx:1599
 #: packages/admin/src/components/WordPressImport.tsx:2651
@@ -3854,7 +3854,7 @@ msgstr "太字"
 
 #: packages/admin/src/components/BylineFieldEditor.tsx:58
 #: packages/admin/src/components/FieldEditor.tsx:688
-#: packages/admin/src/components/FieldEditor.tsx:1717
+#: packages/admin/src/components/FieldEditor.tsx:1720
 msgid "Boolean"
 msgstr "ブール値（true / false）"
 
@@ -4095,7 +4095,7 @@ msgstr "EmDashに接続できません"
 #: packages/admin/src/components/editorial/MarginComments.tsx:648
 #: packages/admin/src/components/editorial/MarginComments.tsx:1087
 #: packages/admin/src/components/editorial/MarginComments.tsx:1088
-#: packages/admin/src/components/FieldEditor.tsx:1845
+#: packages/admin/src/components/FieldEditor.tsx:1848
 #: packages/admin/src/components/ImageCropDialog.tsx:239
 #: packages/admin/src/components/MediaDetailPanel.tsx:1891
 #: packages/admin/src/components/MediaFolderDialog.tsx:205
@@ -4866,11 +4866,6 @@ msgstr "次のリンクをクリックして、{siteName}にログインして�
 msgid "Click to copy"
 msgstr "クリックしてコピー"
 
-#. js-lingui-explicit-id
-#: packages/admin/src/locales/server.ts:134
-msgid "visualEditing.close"
-msgstr "閉じる"
-
 #: packages/admin/src/components/BulkTagDialog.tsx:275
 #: packages/admin/src/components/calendar/CalendarEntryPanel.tsx:328
 #: packages/admin/src/components/comments/CommentDetail.tsx:60
@@ -4897,6 +4892,11 @@ msgstr "閉じる"
 #: packages/admin/src/components/ToolbarFilters.tsx:70
 #: packages/admin/src/locales/KumoTranslationsProvider.tsx:13
 msgid "Close"
+msgstr "閉じる"
+
+#. js-lingui-explicit-id
+#: packages/admin/src/locales/server.ts:134
+msgid "visualEditing.close"
 msgstr "閉じる"
 
 #: packages/admin/src/components/BylineCreditsEditor.tsx:326
@@ -4998,7 +4998,7 @@ msgstr "コンテンツタイプ「{0}」はこのサイトで作成されまし
 msgid "Collection \"{collection}\" not found"
 msgstr "コンテンツタイプ「{collection}」が見つかりません"
 
-#: packages/admin/src/lib/api/schema.ts:359
+#: packages/admin/src/lib/api/schema.ts:361
 msgid "Collection \"{slug}\" not found"
 msgstr "コレクション「{slug}」が見つかりません"
 
@@ -6208,8 +6208,8 @@ msgstr "切り抜き範囲。矢印キーで移動できます。"
 msgid "Crop shape"
 msgstr ""
 
-#: packages/admin/src/components/FieldEditor.tsx:1924
 #: packages/admin/src/components/FieldEditor.tsx:1927
+#: packages/admin/src/components/FieldEditor.tsx:1930
 #: packages/admin/src/components/Settings.tsx:112
 #: packages/admin/src/components/settings/CropPresetSettings.tsx:92
 #: packages/admin/src/router.tsx:3436
@@ -6321,8 +6321,8 @@ msgstr ""
 msgid "Daily backups on"
 msgstr ""
 
-#: packages/admin/src/components/FieldEditor.tsx:1811
 #: packages/admin/src/components/FieldEditor.tsx:1814
+#: packages/admin/src/components/FieldEditor.tsx:1817
 #: packages/admin/src/components/ImageFieldRenderer.tsx:641
 msgid "Dark mode variant"
 msgstr "ダークモード用の画像"
@@ -6347,10 +6347,6 @@ msgstr ""
 msgid "Database answered in {0} ms"
 msgstr ""
 
-#: packages/admin/src/components/BlockTypeList.tsx:31
-msgid "Database-owned definitions available to blocks fields."
-msgstr "ブロックフィールドで使用できる、データベースで管理される定義です。"
-
 #: packages/admin/src/components/comments/CommentInbox.tsx:369
 #: packages/admin/src/components/ContentList.tsx:524
 #: packages/admin/src/components/ContentList.tsx:839
@@ -6358,7 +6354,7 @@ msgid "Date"
 msgstr "日付"
 
 #: packages/admin/src/components/FieldEditor.tsx:694
-#: packages/admin/src/components/FieldEditor.tsx:1718
+#: packages/admin/src/components/FieldEditor.tsx:1721
 msgid "Date & Time"
 msgstr "日時"
 
@@ -6440,6 +6436,10 @@ msgstr "コンテンツの構造を定義"
 #: packages/admin/src/components/ContentTypeEditor.tsx:491
 msgid "Defined in code"
 msgstr "コードで定義"
+
+#: packages/admin/src/components/BlockTypeList.tsx:31
+msgid "Definitions available to blocks fields. Types marked Plugin come from a plugin on this site and change only with its releases."
+msgstr ""
 
 #: packages/admin/src/components/BlocksField.tsx:1224
 #: packages/admin/src/components/BylineFormDialog.tsx:549
@@ -7807,7 +7807,7 @@ msgstr "エディターのサイドバーをリセットしました"
 msgid "Editor sidebar sections"
 msgstr "エディターのサイドバーのセクション"
 
-#: packages/admin/src/components/FieldEditor.tsx:1809
+#: packages/admin/src/components/FieldEditor.tsx:1812
 msgid "Editors can select a second image that the site shows in dark mode."
 msgstr "編集者は、サイトのダークモードで表示する別の画像を選択できます。"
 
@@ -8552,7 +8552,7 @@ msgstr "セキュリティ監査に不合格"
 msgid "Failed to abandon import"
 msgstr "インポートの中止に失敗しました"
 
-#: packages/admin/src/lib/api/schema.ts:329
+#: packages/admin/src/lib/api/schema.ts:331
 msgid "Failed to activate block type version"
 msgstr "ブロックタイプのバージョンの有効化に失敗しました"
 
@@ -8709,7 +8709,7 @@ msgstr "APIトークンの作成に失敗しました"
 msgid "Failed to create backup"
 msgstr "バックアップを作成できませんでした"
 
-#: packages/admin/src/lib/api/schema.ts:293
+#: packages/admin/src/lib/api/schema.ts:295
 msgid "Failed to create block type"
 msgstr "ブロックタイプの作成に失敗しました"
 
@@ -8725,7 +8725,7 @@ msgstr "執筆者情報の項目の作成に失敗しました"
 msgid "Failed to create byline translation"
 msgstr "執筆者の翻訳の作成に失敗しました"
 
-#: packages/admin/src/lib/api/schema.ts:381
+#: packages/admin/src/lib/api/schema.ts:383
 msgid "Failed to create collection"
 msgstr "コンテンツタイプの作成に失敗しました"
 
@@ -8733,7 +8733,7 @@ msgstr "コンテンツタイプの作成に失敗しました"
 msgid "Failed to create content"
 msgstr "コンテンツの作成に失敗しました"
 
-#: packages/admin/src/lib/api/schema.ts:442
+#: packages/admin/src/lib/api/schema.ts:444
 msgid "Failed to create field"
 msgstr "項目を作成できませんでした"
 
@@ -8839,7 +8839,7 @@ msgstr "執筆者の削除に失敗しました"
 msgid "Failed to delete byline field"
 msgstr "執筆者情報の項目の削除に失敗しました"
 
-#: packages/admin/src/lib/api/schema.ts:413
+#: packages/admin/src/lib/api/schema.ts:415
 msgid "Failed to delete collection"
 msgstr "コンテンツタイプの削除に失敗しました"
 
@@ -8851,7 +8851,7 @@ msgstr "コメントの削除に失敗しました"
 msgid "Failed to delete content"
 msgstr "コンテンツの削除に失敗しました"
 
-#: packages/admin/src/lib/api/schema.ts:483
+#: packages/admin/src/lib/api/schema.ts:485
 msgid "Failed to delete field"
 msgstr "項目を削除できませんでした"
 
@@ -9028,11 +9028,11 @@ msgstr "認証モードの取得に失敗しました"
 msgid "Failed to fetch backup settings"
 msgstr "バックアップ設定の取得に失敗しました"
 
-#: packages/admin/src/lib/api/schema.ts:280
+#: packages/admin/src/lib/api/schema.ts:282
 msgid "Failed to fetch block type"
 msgstr "ブロックタイプの取得に失敗しました"
 
-#: packages/admin/src/lib/api/schema.ts:271
+#: packages/admin/src/lib/api/schema.ts:273
 msgid "Failed to fetch block types"
 msgstr "ブロックタイプ一覧の取得に失敗しました"
 
@@ -9048,12 +9048,12 @@ msgstr "執筆者の翻訳の取得に失敗しました"
 msgid "Failed to fetch bylines"
 msgstr "執筆者一覧の取得に失敗しました"
 
-#: packages/admin/src/lib/api/schema.ts:361
-#: packages/admin/src/lib/api/schema.ts:365
+#: packages/admin/src/lib/api/schema.ts:363
+#: packages/admin/src/lib/api/schema.ts:367
 msgid "Failed to fetch collection"
 msgstr "コンテンツタイプの取得に失敗しました"
 
-#: packages/admin/src/lib/api/schema.ts:341
+#: packages/admin/src/lib/api/schema.ts:343
 msgid "Failed to fetch collections"
 msgstr "コンテンツタイプ一覧の取得に失敗しました"
 
@@ -9090,7 +9090,7 @@ msgstr "メール設定の取得に失敗しました"
 msgid "Failed to fetch entry terms"
 msgstr "コンテンツに設定された分類項目の取得に失敗しました"
 
-#: packages/admin/src/lib/api/schema.ts:423
+#: packages/admin/src/lib/api/schema.ts:425
 msgid "Failed to fetch fields"
 msgstr "フィールドの取得に失敗しました"
 
@@ -9134,7 +9134,7 @@ msgstr "メニューの翻訳の取得に失敗しました"
 msgid "Failed to fetch menus"
 msgstr "メニュー一覧の取得に失敗しました"
 
-#: packages/admin/src/lib/api/schema.ts:535
+#: packages/admin/src/lib/api/schema.ts:537
 msgid "Failed to fetch orphaned tables"
 msgstr "未登録テーブルの取得に失敗しました"
 
@@ -9671,7 +9671,7 @@ msgstr ""
 msgid "Failed to register {slug}"
 msgstr "{slug}の登録に失敗しました"
 
-#: packages/admin/src/lib/api/schema.ts:558
+#: packages/admin/src/lib/api/schema.ts:560
 msgid "Failed to register orphaned table"
 msgstr "未登録テーブルの登録に失敗しました"
 
@@ -9733,11 +9733,11 @@ msgstr "パスキーの名前を変更できませんでした"
 msgid "Failed to reorder byline fields"
 msgstr "執筆者情報の項目の並べ替えに失敗しました"
 
-#: packages/admin/src/lib/api/schema.ts:515
+#: packages/admin/src/lib/api/schema.ts:517
 msgid "Failed to reorder content types"
 msgstr "コンテンツタイプの並べ替えに失敗しました"
 
-#: packages/admin/src/lib/api/schema.ts:498
+#: packages/admin/src/lib/api/schema.ts:500
 #: packages/admin/src/routes/byline-schema.tsx:142
 msgid "Failed to reorder fields"
 msgstr "項目を並べ替えられませんでした"
@@ -10009,7 +10009,7 @@ msgstr "許可ドメインの更新に失敗しました"
 msgid "Failed to update backup settings"
 msgstr "バックアップ設定の更新に失敗しました"
 
-#: packages/admin/src/lib/api/schema.ts:309
+#: packages/admin/src/lib/api/schema.ts:311
 msgid "Failed to update block type"
 msgstr "ブロックタイプの更新に失敗しました"
 
@@ -10021,7 +10021,7 @@ msgstr "執筆者の更新に失敗しました"
 msgid "Failed to update byline field"
 msgstr "執筆者情報の項目の更新に失敗しました"
 
-#: packages/admin/src/lib/api/schema.ts:400
+#: packages/admin/src/lib/api/schema.ts:402
 msgid "Failed to update collection"
 msgstr "コンテンツタイプの更新に失敗しました"
 
@@ -10041,7 +10041,7 @@ msgstr "コンテンツの更新に失敗しました"
 msgid "Failed to update domain"
 msgstr "ドメインの設定を更新できませんでした"
 
-#: packages/admin/src/lib/api/schema.ts:465
+#: packages/admin/src/lib/api/schema.ts:467
 msgid "Failed to update field"
 msgstr "フィールドの更新に失敗しました"
 
@@ -10186,7 +10186,7 @@ msgstr "項目を作成しました"
 msgid "Field deleted"
 msgstr "項目を削除しました"
 
-#: packages/admin/src/components/FieldEditor.tsx:1663
+#: packages/admin/src/components/FieldEditor.tsx:1666
 msgid "Field label"
 msgstr "フィールドラベル"
 
@@ -10206,7 +10206,7 @@ msgstr "作成後にフィールドタイプを変更することはできませ
 msgid "Field updated"
 msgstr "項目を更新しました"
 
-#: packages/admin/src/components/FieldEditor.tsx:1694
+#: packages/admin/src/components/FieldEditor.tsx:1697
 msgid "field_slug"
 msgstr "field_slug"
 
@@ -11183,7 +11183,7 @@ msgstr "画像"
 
 #: packages/admin/src/components/editor/BlockMenu.tsx:45
 #: packages/admin/src/components/FieldEditor.tsx:718
-#: packages/admin/src/components/FieldEditor.tsx:1721
+#: packages/admin/src/components/FieldEditor.tsx:1724
 #: packages/admin/src/components/PortableTextEditor.tsx:2548
 #: packages/admin/src/components/revisions/RevisionDocument.tsx:302
 #: packages/admin/src/components/revisions/RevisionDocument.tsx:458
@@ -11699,7 +11699,7 @@ msgid "Installs from its release without a CMS release, and runs in the sandbox 
 msgstr ""
 
 #: packages/admin/src/components/FieldEditor.tsx:682
-#: packages/admin/src/components/FieldEditor.tsx:1716
+#: packages/admin/src/components/FieldEditor.tsx:1719
 msgid "Integer"
 msgstr "整数"
 
@@ -12035,7 +12035,7 @@ msgstr "Kotlin"
 
 #: packages/admin/src/components/BylineFieldEditor.tsx:341
 #: packages/admin/src/components/FieldEditor.tsx:1166
-#: packages/admin/src/components/FieldEditor.tsx:1649
+#: packages/admin/src/components/FieldEditor.tsx:1652
 #: packages/admin/src/components/MenuEditor.tsx:554
 #: packages/admin/src/components/MenuEditor.tsx:557
 #: packages/admin/src/components/MenuEditor.tsx:619
@@ -12735,7 +12735,7 @@ msgid "Long text"
 msgstr "長文テキスト"
 
 #: packages/admin/src/components/FieldEditor.tsx:670
-#: packages/admin/src/components/FieldEditor.tsx:1714
+#: packages/admin/src/components/FieldEditor.tsx:1717
 msgid "Long Text"
 msgstr "長文テキスト"
 
@@ -12920,7 +12920,7 @@ msgstr "マーケットプレイスの検索に失敗しました"
 msgid "Matched by email"
 msgstr "メールアドレスで照合済み"
 
-#: packages/admin/src/components/FieldEditor.tsx:1780
+#: packages/admin/src/components/FieldEditor.tsx:1783
 msgid "Max Items"
 msgstr "最大項目数"
 
@@ -12932,7 +12932,7 @@ msgstr "最大値"
 msgid "Maximum"
 msgstr "上限"
 
-#: packages/admin/src/components/FieldEditor.tsx:1580
+#: packages/admin/src/components/FieldEditor.tsx:1583
 msgid "Maximum blocks"
 msgstr "ブロック数の上限"
 
@@ -13220,7 +13220,7 @@ msgstr "移行ガイド"
 msgid "Migration key"
 msgstr "移行キー"
 
-#: packages/admin/src/components/FieldEditor.tsx:1770
+#: packages/admin/src/components/FieldEditor.tsx:1773
 msgid "Min Items"
 msgstr "最小項目数"
 
@@ -13228,7 +13228,7 @@ msgstr "最小項目数"
 msgid "Min Value"
 msgstr "最小値"
 
-#: packages/admin/src/components/FieldEditor.tsx:1569
+#: packages/admin/src/components/FieldEditor.tsx:1572
 msgid "Minimum blocks"
 msgstr "ブロック数の下限"
 
@@ -13361,7 +13361,7 @@ msgstr "「{title}」をゴミ箱に移動しますか？後で復元できま�
 #. placeholder {0}: blockType.label
 #. placeholder {0}: referenceRowLabel(row)
 #: packages/admin/src/components/ContentEditor.tsx:5232
-#: packages/admin/src/components/FieldEditor.tsx:1540
+#: packages/admin/src/components/FieldEditor.tsx:1543
 msgid "Move {0} down"
 msgstr "{0}を下へ移動"
 
@@ -13378,7 +13378,7 @@ msgstr "{0}を後ろへ移動"
 #. placeholder {0}: blockType.label
 #. placeholder {0}: referenceRowLabel(row)
 #: packages/admin/src/components/ContentEditor.tsx:5221
-#: packages/admin/src/components/FieldEditor.tsx:1521
+#: packages/admin/src/components/FieldEditor.tsx:1524
 msgid "Move {0} up"
 msgstr "{0}を上へ移動"
 
@@ -13829,7 +13829,7 @@ msgid "News"
 msgstr "ニュース"
 
 #: packages/admin/src/components/dashboard/CompanyInsights.tsx:159
-#: packages/admin/src/components/FieldEditor.tsx:1848
+#: packages/admin/src/components/FieldEditor.tsx:1851
 #: packages/admin/src/components/tasks/ForMePage.tsx:119
 #: packages/admin/src/components/ThemeMarketplaceDetail.tsx:315
 msgid "Next"
@@ -14202,7 +14202,7 @@ msgstr ""
 msgid "No items yet"
 msgstr "項目はまだありません"
 
-#: packages/admin/src/components/FieldEditor.tsx:1785
+#: packages/admin/src/components/FieldEditor.tsx:1788
 msgid "No limit"
 msgstr "制限なし"
 
@@ -14784,7 +14784,7 @@ msgid "Now · {time}"
 msgstr "現在 · {time}"
 
 #: packages/admin/src/components/FieldEditor.tsx:676
-#: packages/admin/src/components/FieldEditor.tsx:1715
+#: packages/admin/src/components/FieldEditor.tsx:1718
 msgid "Number"
 msgstr "数値"
 
@@ -15047,7 +15047,7 @@ msgid "Open WordPress Profile"
 msgstr "WordPressプロフィールを開く"
 
 #: packages/admin/src/components/FieldEditor.tsx:1308
-#: packages/admin/src/components/FieldEditor.tsx:1734
+#: packages/admin/src/components/FieldEditor.tsx:1737
 msgid ""
 "Option 1\n"
 "Option 2\n"
@@ -15104,7 +15104,7 @@ msgstr ""
 
 #: packages/admin/src/components/BylineFieldEditor.tsx:432
 #: packages/admin/src/components/FieldEditor.tsx:1305
-#: packages/admin/src/components/FieldEditor.tsx:1727
+#: packages/admin/src/components/FieldEditor.tsx:1730
 msgid "Options (one per line)"
 msgstr "選択肢（1行に1つ）"
 
@@ -15602,7 +15602,7 @@ msgstr "{label}を選択して移動を開始しました。"
 msgid "Picked up {name}, position {position} of {total}"
 msgstr "{name}をつかみました。全{total}件中{position}番目です"
 
-#: packages/admin/src/components/FieldEditor.tsx:1905
+#: packages/admin/src/components/FieldEditor.tsx:1908
 msgid "Picking entries this one links to lets editors drag them into an order. The other direction lists whatever points at the entry and cannot be reordered."
 msgstr "参照先のコンテンツを選択する場合は、ドラッグして並べ替えられます。逆方向はこのコンテンツを参照するものの一覧で、並べ替えはできません。"
 
@@ -15651,6 +15651,8 @@ msgstr "有効なメールアドレスを入力してください"
 msgid "Please enter a valid URL"
 msgstr "有効なURLを入力してください"
 
+#: packages/admin/src/components/BlockTypeList.tsx:67
+#: packages/admin/src/components/FieldEditor.tsx:1505
 #: packages/admin/src/components/WordPressImport.tsx:1266
 #: packages/admin/src/router.tsx:4436
 msgid "Plugin"
@@ -16117,11 +16119,6 @@ msgstr "今すぐ公開しますか？"
 msgid "Publish, unpublish, schedule, and unschedule content"
 msgstr "コンテンツの公開、非公開化、公開予約、予約取り消し"
 
-#. js-lingui-explicit-id
-#: packages/admin/src/locales/server.ts:91
-msgid "visualEditing.published"
-msgstr "公開済み"
-
 #: packages/admin/src/components/calendar/CalendarEntry.tsx:43
 #: packages/admin/src/components/calendar/CalendarEntryPanel.tsx:228
 #: packages/admin/src/components/calendar/CalendarReleases.tsx:54
@@ -16140,6 +16137,11 @@ msgstr "公開済み"
 #: packages/admin/src/components/revisions/RevisionViewBar.tsx:177
 #: packages/admin/src/router.tsx:2097
 msgid "Published"
+msgstr "公開済み"
+
+#. js-lingui-explicit-id
+#: packages/admin/src/locales/server.ts:91
+msgid "visualEditing.published"
 msgstr "公開済み"
 
 #. placeholder {0}: formatPublishingInstantWithZone(release.publishedAt, i18n.locale)
@@ -16824,7 +16826,7 @@ msgstr "パスキーを削除しますか？"
 msgid "Remove schedule"
 msgstr "予約を解除"
 
-#: packages/admin/src/components/FieldEditor.tsx:1760
+#: packages/admin/src/components/FieldEditor.tsx:1763
 msgid "Remove sub-field"
 msgstr "サブフィールドを削除"
 
@@ -17187,7 +17189,7 @@ msgstr "コンテンツを公開するにはスラッグを必須にする"
 #: packages/admin/src/components/BylineFieldEditor.tsx:406
 #: packages/admin/src/components/ContentTypeEditor.tsx:1002
 #: packages/admin/src/components/FieldEditor.tsx:1208
-#: packages/admin/src/components/FieldEditor.tsx:1742
+#: packages/admin/src/components/FieldEditor.tsx:1745
 #: packages/admin/src/routes/byline-schema.tsx:235
 msgid "Required"
 msgstr "必須"
@@ -17405,7 +17407,7 @@ msgid "Results"
 msgstr "結果"
 
 #: packages/admin/src/components/BlocksField.tsx:1394
-#: packages/admin/src/components/FieldEditor.tsx:1504
+#: packages/admin/src/components/FieldEditor.tsx:1507
 msgid "Retired"
 msgstr "使用終了"
 
@@ -17975,7 +17977,7 @@ msgstr "保存すると、サイトには表示されない下書きが作成さ
 #: packages/admin/src/components/BylineFormDialog.tsx:558
 #: packages/admin/src/components/ContentEditor.tsx:3783
 #: packages/admin/src/components/ContentEditor.tsx:3788
-#: packages/admin/src/components/FieldEditor.tsx:1852
+#: packages/admin/src/components/FieldEditor.tsx:1855
 #: packages/admin/src/components/MediaDetailPanel.tsx:1922
 #: packages/admin/src/components/MediaFolderDialog.tsx:207
 #: packages/admin/src/components/MenuEditor.tsx:575
@@ -18521,7 +18523,7 @@ msgstr "選択"
 
 #: packages/admin/src/components/BylineFieldEditor.tsx:59
 #: packages/admin/src/components/FieldEditor.tsx:700
-#: packages/admin/src/components/FieldEditor.tsx:1719
+#: packages/admin/src/components/FieldEditor.tsx:1722
 msgctxt "field type"
 msgid "Select"
 msgstr "セレクト"
@@ -19008,7 +19010,7 @@ msgid "Short text"
 msgstr "短いテキスト"
 
 #: packages/admin/src/components/FieldEditor.tsx:664
-#: packages/admin/src/components/FieldEditor.tsx:1713
+#: packages/admin/src/components/FieldEditor.tsx:1716
 msgid "Short Text"
 msgstr "短文テキスト"
 
@@ -19513,9 +19515,9 @@ msgstr ""
 #: packages/admin/src/components/FieldEditor.tsx:1179
 #: packages/admin/src/components/FieldEditor.tsx:1182
 #: packages/admin/src/components/FieldEditor.tsx:1185
-#: packages/admin/src/components/FieldEditor.tsx:1675
 #: packages/admin/src/components/FieldEditor.tsx:1678
 #: packages/admin/src/components/FieldEditor.tsx:1681
+#: packages/admin/src/components/FieldEditor.tsx:1684
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:618
 #: packages/admin/src/components/multisite/OrganizationsPage.tsx:105
 #: packages/admin/src/components/multisite/OrganizationsPage.tsx:249
@@ -19918,11 +19920,11 @@ msgstr "スタイル"
 msgid "Style changed:"
 msgstr "スタイルの変更："
 
-#: packages/admin/src/components/FieldEditor.tsx:1673
+#: packages/admin/src/components/FieldEditor.tsx:1676
 msgid "Sub-field slugs cannot be changed after creation."
 msgstr "サブフィールドのスラッグは作成後に変更できません。"
 
-#: packages/admin/src/components/FieldEditor.tsx:1597
+#: packages/admin/src/components/FieldEditor.tsx:1600
 msgid "Sub-Fields"
 msgstr "サブフィールド"
 
@@ -20754,7 +20756,7 @@ msgstr ""
 msgid "The server was updated while this ran. Reload the page and try again."
 msgstr "処理中にサーバーが更新されました。ページを再読み込みして、もう一度お試しください。"
 
-#: packages/admin/src/components/FieldEditor.tsx:1925
+#: packages/admin/src/components/FieldEditor.tsx:1928
 msgid "The shapes editors can crop this image to, with a preview of each. Leave all unticked to offer every shape."
 msgstr ""
 
@@ -21167,7 +21169,7 @@ msgstr ""
 msgid "This field is required"
 msgstr "この項目は必須です"
 
-#: packages/admin/src/components/FieldEditor.tsx:1875
+#: packages/admin/src/components/FieldEditor.tsx:1878
 msgid "This field lists entries that link to this one."
 msgstr "このフィールドには、このコンテンツを参照するコンテンツが一覧表示されます。"
 
@@ -21176,16 +21178,16 @@ msgstr "このフィールドには、このコンテンツを参照するコン
 msgid "This field picks"
 msgstr "このフィールドの選択対象"
 
-#: packages/admin/src/components/FieldEditor.tsx:1874
+#: packages/admin/src/components/FieldEditor.tsx:1877
 msgid "This field picks entries this one links to."
 msgstr "このフィールドで、このコンテンツの参照先を選択します。"
 
 #. placeholder {0}: relation.childLabel
-#: packages/admin/src/components/FieldEditor.tsx:1886
+#: packages/admin/src/components/FieldEditor.tsx:1889
 msgid "This field will show the <0>{0}</0> this {linkingSide} links to"
 msgstr "このフィールドには、この{linkingSide}が参照する<0>{0}</0>が表示されます"
 
-#: packages/admin/src/components/FieldEditor.tsx:1891
+#: packages/admin/src/components/FieldEditor.tsx:1894
 msgid "This field will show the <0>{linkingSide}</0> linking to this {linkedSide}"
 msgstr "このフィールドには、この{linkedSide}を参照する<0>{linkingSide}</0>が表示されます"
 
@@ -21912,7 +21914,7 @@ msgstr "一意である必要がある値が、2つのレコードで重複し�
 #: packages/admin/src/components/BylineFieldEditor.tsx:385
 #: packages/admin/src/components/BylineFieldEditor.tsx:388
 #: packages/admin/src/components/BylineFieldEditor.tsx:391
-#: packages/admin/src/components/FieldEditor.tsx:1705
+#: packages/admin/src/components/FieldEditor.tsx:1708
 #: packages/admin/src/components/MediaLibrary.tsx:1233
 #: packages/admin/src/routes/byline-schema.tsx:229
 #: packages/admin/src/routes/bylines.tsx:378
@@ -22224,7 +22226,7 @@ msgstr "変更の公開"
 msgid "Update available"
 msgstr ""
 
-#: packages/admin/src/components/FieldEditor.tsx:1852
+#: packages/admin/src/components/FieldEditor.tsx:1855
 msgid "Update Field"
 msgstr "フィールドを更新"
 
@@ -22472,7 +22474,7 @@ msgstr ""
 
 #: packages/admin/src/components/BylineFieldEditor.tsx:57
 #: packages/admin/src/components/FieldEditor.tsx:748
-#: packages/admin/src/components/FieldEditor.tsx:1720
+#: packages/admin/src/components/FieldEditor.tsx:1723
 #: packages/admin/src/components/JsonShapeField.tsx:1059
 #: packages/admin/src/components/MenuEditor.tsx:630
 #: packages/admin/src/components/MenuEditor.tsx:852
@@ -22729,7 +22731,7 @@ msgid "Users with email addresses from these domains can sign up without an invi
 msgstr "これらのドメインのメールアドレスを持つユーザーは、招待なしで登録できます。登録後、指定した権限が自動的に設定されます。"
 
 #. placeholder {0}: version.version
-#: packages/admin/src/components/FieldEditor.tsx:1552
+#: packages/admin/src/components/FieldEditor.tsx:1555
 msgid "v{0}"
 msgstr "v{0}"
 
@@ -22792,13 +22794,13 @@ msgstr "バージョン"
 #. placeholder {0}: release.version
 #. placeholder {0}: version.version
 #: packages/admin/src/components/BlocksField.tsx:1796
-#: packages/admin/src/components/BlockTypeList.tsx:89
+#: packages/admin/src/components/BlockTypeList.tsx:94
 #: packages/admin/src/components/RegistryPluginDetail.tsx:562
 msgid "Version {0}"
 msgstr "バージョン{0}"
 
 #. placeholder {0}: version.version
-#: packages/admin/src/components/BlockTypeList.tsx:88
+#: packages/admin/src/components/BlockTypeList.tsx:93
 msgid "Version {0} (active)"
 msgstr "バージョン{0}（有効）"
 
@@ -23104,7 +23106,7 @@ msgstr ""
 msgid "What needs to change"
 msgstr ""
 
-#: packages/admin/src/components/FieldEditor.tsx:1906
+#: packages/admin/src/components/FieldEditor.tsx:1909
 msgid "What the direction changes"
 msgstr "参照の方向による違い"
 

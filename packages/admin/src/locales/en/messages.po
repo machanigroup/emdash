@@ -555,7 +555,7 @@ msgid "{0, plural, one {# value} other {# values}}"
 msgstr "{0, plural, one {# value} other {# values}}"
 
 #. placeholder {0}: blockType.versions.length
-#: packages/admin/src/components/BlockTypeList.tsx:72
+#: packages/admin/src/components/BlockTypeList.tsx:77
 msgid "{0, plural, one {# version} other {# versions}}"
 msgstr "{0, plural, one {# version} other {# versions}}"
 
@@ -2081,7 +2081,7 @@ msgid "A slug cannot be generated from this label. Type one manually using lower
 msgstr "A slug cannot be generated from this label. Type one manually using lowercase letters, numbers, and underscores."
 
 #: packages/admin/src/components/FieldEditor.tsx:491
-#: packages/admin/src/components/FieldEditor.tsx:1698
+#: packages/admin/src/components/FieldEditor.tsx:1701
 msgid "A slug cannot be generated from this label. Type one manually."
 msgstr "A slug cannot be generated from this label. Type one manually."
 
@@ -2267,8 +2267,8 @@ msgstr "Active"
 
 #. placeholder {0}: blockType.currentVersion
 #. placeholder {0}: version.version
-#: packages/admin/src/components/BlockTypeList.tsx:81
-#: packages/admin/src/components/FieldEditor.tsx:1551
+#: packages/admin/src/components/BlockTypeList.tsx:86
+#: packages/admin/src/components/FieldEditor.tsx:1554
 msgid "Active v{0}"
 msgstr "Active v{0}"
 
@@ -2375,7 +2375,7 @@ msgid "Add at least one option."
 msgstr "Add at least one option."
 
 #: packages/admin/src/components/FieldEditor.tsx:482
-#: packages/admin/src/components/FieldEditor.tsx:1636
+#: packages/admin/src/components/FieldEditor.tsx:1639
 msgid "Add at least one sub-field to define the repeater structure."
 msgstr "Add at least one sub-field to define the repeater structure."
 
@@ -2454,7 +2454,7 @@ msgstr "Add entry"
 
 #: packages/admin/src/components/ContentTypeEditor.tsx:826
 #: packages/admin/src/components/FieldEditor.tsx:1023
-#: packages/admin/src/components/FieldEditor.tsx:1852
+#: packages/admin/src/components/FieldEditor.tsx:1855
 msgid "Add Field"
 msgstr "Add Field"
 
@@ -2611,7 +2611,7 @@ msgstr "Add site"
 msgid "Add sites and organizations, and change a site's name, hostnames, logo and status."
 msgstr "Add sites and organizations, and change a site's name, hostnames, logo and status."
 
-#: packages/admin/src/components/FieldEditor.tsx:1623
+#: packages/admin/src/components/FieldEditor.tsx:1626
 msgid "Add Sub-Field"
 msgstr "Add Sub-Field"
 
@@ -3693,7 +3693,7 @@ msgstr "Back"
 #: packages/admin/src/components/auth/PasskeyRegistration.tsx:703
 #: packages/admin/src/components/auth/PasskeyRegistration.tsx:749
 #: packages/admin/src/components/BulkTagDialog.tsx:501
-#: packages/admin/src/components/FieldEditor.tsx:1840
+#: packages/admin/src/components/FieldEditor.tsx:1843
 #: packages/admin/src/components/MediaDetailPanel.tsx:1849
 #: packages/admin/src/components/WordPressImport.tsx:1599
 #: packages/admin/src/components/WordPressImport.tsx:2651
@@ -3854,7 +3854,7 @@ msgstr "Bold"
 
 #: packages/admin/src/components/BylineFieldEditor.tsx:58
 #: packages/admin/src/components/FieldEditor.tsx:688
-#: packages/admin/src/components/FieldEditor.tsx:1717
+#: packages/admin/src/components/FieldEditor.tsx:1720
 msgid "Boolean"
 msgstr "Boolean"
 
@@ -4095,7 +4095,7 @@ msgstr "Can’t reach EmDash"
 #: packages/admin/src/components/editorial/MarginComments.tsx:648
 #: packages/admin/src/components/editorial/MarginComments.tsx:1087
 #: packages/admin/src/components/editorial/MarginComments.tsx:1088
-#: packages/admin/src/components/FieldEditor.tsx:1845
+#: packages/admin/src/components/FieldEditor.tsx:1848
 #: packages/admin/src/components/ImageCropDialog.tsx:239
 #: packages/admin/src/components/MediaDetailPanel.tsx:1891
 #: packages/admin/src/components/MediaFolderDialog.tsx:205
@@ -4866,11 +4866,6 @@ msgstr "Click this link to sign in to {siteName}:"
 msgid "Click to copy"
 msgstr "Click to copy"
 
-#. js-lingui-explicit-id
-#: packages/admin/src/locales/server.ts:134
-msgid "visualEditing.close"
-msgstr "Close"
-
 #: packages/admin/src/components/BulkTagDialog.tsx:275
 #: packages/admin/src/components/calendar/CalendarEntryPanel.tsx:328
 #: packages/admin/src/components/comments/CommentDetail.tsx:60
@@ -4897,6 +4892,11 @@ msgstr "Close"
 #: packages/admin/src/components/ToolbarFilters.tsx:70
 #: packages/admin/src/locales/KumoTranslationsProvider.tsx:13
 msgid "Close"
+msgstr "Close"
+
+#. js-lingui-explicit-id
+#: packages/admin/src/locales/server.ts:134
+msgid "visualEditing.close"
 msgstr "Close"
 
 #: packages/admin/src/components/BylineCreditsEditor.tsx:326
@@ -4998,7 +4998,7 @@ msgstr "Collection “{0}” was created on this site"
 msgid "Collection \"{collection}\" not found"
 msgstr "Collection \"{collection}\" not found"
 
-#: packages/admin/src/lib/api/schema.ts:359
+#: packages/admin/src/lib/api/schema.ts:361
 msgid "Collection \"{slug}\" not found"
 msgstr "Collection \"{slug}\" not found"
 
@@ -6208,8 +6208,8 @@ msgstr "Crop selection. Use the Arrow keys to move it."
 msgid "Crop shape"
 msgstr "Crop shape"
 
-#: packages/admin/src/components/FieldEditor.tsx:1924
 #: packages/admin/src/components/FieldEditor.tsx:1927
+#: packages/admin/src/components/FieldEditor.tsx:1930
 #: packages/admin/src/components/Settings.tsx:112
 #: packages/admin/src/components/settings/CropPresetSettings.tsx:92
 #: packages/admin/src/router.tsx:3436
@@ -6321,8 +6321,8 @@ msgstr "Daily backups off"
 msgid "Daily backups on"
 msgstr "Daily backups on"
 
-#: packages/admin/src/components/FieldEditor.tsx:1811
 #: packages/admin/src/components/FieldEditor.tsx:1814
+#: packages/admin/src/components/FieldEditor.tsx:1817
 #: packages/admin/src/components/ImageFieldRenderer.tsx:641
 msgid "Dark mode variant"
 msgstr "Dark mode variant"
@@ -6347,10 +6347,6 @@ msgstr "Database"
 msgid "Database answered in {0} ms"
 msgstr "Database answered in {0} ms"
 
-#: packages/admin/src/components/BlockTypeList.tsx:31
-msgid "Database-owned definitions available to blocks fields."
-msgstr "Database-owned definitions available to blocks fields."
-
 #: packages/admin/src/components/comments/CommentInbox.tsx:369
 #: packages/admin/src/components/ContentList.tsx:524
 #: packages/admin/src/components/ContentList.tsx:839
@@ -6358,7 +6354,7 @@ msgid "Date"
 msgstr "Date"
 
 #: packages/admin/src/components/FieldEditor.tsx:694
-#: packages/admin/src/components/FieldEditor.tsx:1718
+#: packages/admin/src/components/FieldEditor.tsx:1721
 msgid "Date & Time"
 msgstr "Date & Time"
 
@@ -6440,6 +6436,10 @@ msgstr "Define the structure of your content"
 #: packages/admin/src/components/ContentTypeEditor.tsx:491
 msgid "Defined in code"
 msgstr "Defined in code"
+
+#: packages/admin/src/components/BlockTypeList.tsx:31
+msgid "Definitions available to blocks fields. Types marked Plugin come from a plugin on this site and change only with its releases."
+msgstr "Definitions available to blocks fields. Types marked Plugin come from a plugin on this site and change only with its releases."
 
 #: packages/admin/src/components/BlocksField.tsx:1224
 #: packages/admin/src/components/BylineFormDialog.tsx:549
@@ -7807,7 +7807,7 @@ msgstr "Editor sidebar reset"
 msgid "Editor sidebar sections"
 msgstr "Editor sidebar sections"
 
-#: packages/admin/src/components/FieldEditor.tsx:1809
+#: packages/admin/src/components/FieldEditor.tsx:1812
 msgid "Editors can select a second image that the site shows in dark mode."
 msgstr "Editors can select a second image that the site shows in dark mode."
 
@@ -8552,7 +8552,7 @@ msgstr "Failed security audit"
 msgid "Failed to abandon import"
 msgstr "Failed to abandon import"
 
-#: packages/admin/src/lib/api/schema.ts:329
+#: packages/admin/src/lib/api/schema.ts:331
 msgid "Failed to activate block type version"
 msgstr "Failed to activate block type version"
 
@@ -8709,7 +8709,7 @@ msgstr "Failed to create API token"
 msgid "Failed to create backup"
 msgstr "Failed to create backup"
 
-#: packages/admin/src/lib/api/schema.ts:293
+#: packages/admin/src/lib/api/schema.ts:295
 msgid "Failed to create block type"
 msgstr "Failed to create block type"
 
@@ -8725,7 +8725,7 @@ msgstr "Failed to create byline field"
 msgid "Failed to create byline translation"
 msgstr "Failed to create byline translation"
 
-#: packages/admin/src/lib/api/schema.ts:381
+#: packages/admin/src/lib/api/schema.ts:383
 msgid "Failed to create collection"
 msgstr "Failed to create collection"
 
@@ -8733,7 +8733,7 @@ msgstr "Failed to create collection"
 msgid "Failed to create content"
 msgstr "Failed to create content"
 
-#: packages/admin/src/lib/api/schema.ts:442
+#: packages/admin/src/lib/api/schema.ts:444
 msgid "Failed to create field"
 msgstr "Failed to create field"
 
@@ -8839,7 +8839,7 @@ msgstr "Failed to delete byline"
 msgid "Failed to delete byline field"
 msgstr "Failed to delete byline field"
 
-#: packages/admin/src/lib/api/schema.ts:413
+#: packages/admin/src/lib/api/schema.ts:415
 msgid "Failed to delete collection"
 msgstr "Failed to delete collection"
 
@@ -8851,7 +8851,7 @@ msgstr "Failed to delete comment"
 msgid "Failed to delete content"
 msgstr "Failed to delete content"
 
-#: packages/admin/src/lib/api/schema.ts:483
+#: packages/admin/src/lib/api/schema.ts:485
 msgid "Failed to delete field"
 msgstr "Failed to delete field"
 
@@ -9028,11 +9028,11 @@ msgstr "Failed to fetch auth mode"
 msgid "Failed to fetch backup settings"
 msgstr "Failed to fetch backup settings"
 
-#: packages/admin/src/lib/api/schema.ts:280
+#: packages/admin/src/lib/api/schema.ts:282
 msgid "Failed to fetch block type"
 msgstr "Failed to fetch block type"
 
-#: packages/admin/src/lib/api/schema.ts:271
+#: packages/admin/src/lib/api/schema.ts:273
 msgid "Failed to fetch block types"
 msgstr "Failed to fetch block types"
 
@@ -9048,12 +9048,12 @@ msgstr "Failed to fetch byline translations"
 msgid "Failed to fetch bylines"
 msgstr "Failed to fetch bylines"
 
-#: packages/admin/src/lib/api/schema.ts:361
-#: packages/admin/src/lib/api/schema.ts:365
+#: packages/admin/src/lib/api/schema.ts:363
+#: packages/admin/src/lib/api/schema.ts:367
 msgid "Failed to fetch collection"
 msgstr "Failed to fetch collection"
 
-#: packages/admin/src/lib/api/schema.ts:341
+#: packages/admin/src/lib/api/schema.ts:343
 msgid "Failed to fetch collections"
 msgstr "Failed to fetch collections"
 
@@ -9090,7 +9090,7 @@ msgstr "Failed to fetch email settings"
 msgid "Failed to fetch entry terms"
 msgstr "Failed to fetch entry terms"
 
-#: packages/admin/src/lib/api/schema.ts:423
+#: packages/admin/src/lib/api/schema.ts:425
 msgid "Failed to fetch fields"
 msgstr "Failed to fetch fields"
 
@@ -9134,7 +9134,7 @@ msgstr "Failed to fetch menu translations"
 msgid "Failed to fetch menus"
 msgstr "Failed to fetch menus"
 
-#: packages/admin/src/lib/api/schema.ts:535
+#: packages/admin/src/lib/api/schema.ts:537
 msgid "Failed to fetch orphaned tables"
 msgstr "Failed to fetch orphaned tables"
 
@@ -9671,7 +9671,7 @@ msgstr "Failed to read the backup file"
 msgid "Failed to register {slug}"
 msgstr "Failed to register {slug}"
 
-#: packages/admin/src/lib/api/schema.ts:558
+#: packages/admin/src/lib/api/schema.ts:560
 msgid "Failed to register orphaned table"
 msgstr "Failed to register orphaned table"
 
@@ -9733,11 +9733,11 @@ msgstr "Failed to rename passkey"
 msgid "Failed to reorder byline fields"
 msgstr "Failed to reorder byline fields"
 
-#: packages/admin/src/lib/api/schema.ts:515
+#: packages/admin/src/lib/api/schema.ts:517
 msgid "Failed to reorder content types"
 msgstr "Failed to reorder content types"
 
-#: packages/admin/src/lib/api/schema.ts:498
+#: packages/admin/src/lib/api/schema.ts:500
 #: packages/admin/src/routes/byline-schema.tsx:142
 msgid "Failed to reorder fields"
 msgstr "Failed to reorder fields"
@@ -10009,7 +10009,7 @@ msgstr "Failed to update allowed domain"
 msgid "Failed to update backup settings"
 msgstr "Failed to update backup settings"
 
-#: packages/admin/src/lib/api/schema.ts:309
+#: packages/admin/src/lib/api/schema.ts:311
 msgid "Failed to update block type"
 msgstr "Failed to update block type"
 
@@ -10021,7 +10021,7 @@ msgstr "Failed to update byline"
 msgid "Failed to update byline field"
 msgstr "Failed to update byline field"
 
-#: packages/admin/src/lib/api/schema.ts:400
+#: packages/admin/src/lib/api/schema.ts:402
 msgid "Failed to update collection"
 msgstr "Failed to update collection"
 
@@ -10041,7 +10041,7 @@ msgstr "Failed to update content"
 msgid "Failed to update domain"
 msgstr "Failed to update domain"
 
-#: packages/admin/src/lib/api/schema.ts:465
+#: packages/admin/src/lib/api/schema.ts:467
 msgid "Failed to update field"
 msgstr "Failed to update field"
 
@@ -10186,7 +10186,7 @@ msgstr "Field created"
 msgid "Field deleted"
 msgstr "Field deleted"
 
-#: packages/admin/src/components/FieldEditor.tsx:1663
+#: packages/admin/src/components/FieldEditor.tsx:1666
 msgid "Field label"
 msgstr "Field label"
 
@@ -10206,7 +10206,7 @@ msgstr "Field type cannot be changed after creation."
 msgid "Field updated"
 msgstr "Field updated"
 
-#: packages/admin/src/components/FieldEditor.tsx:1694
+#: packages/admin/src/components/FieldEditor.tsx:1697
 msgid "field_slug"
 msgstr "field_slug"
 
@@ -11191,7 +11191,7 @@ msgstr "Image"
 
 #: packages/admin/src/components/editor/BlockMenu.tsx:45
 #: packages/admin/src/components/FieldEditor.tsx:718
-#: packages/admin/src/components/FieldEditor.tsx:1721
+#: packages/admin/src/components/FieldEditor.tsx:1724
 #: packages/admin/src/components/PortableTextEditor.tsx:2548
 #: packages/admin/src/components/revisions/RevisionDocument.tsx:302
 #: packages/admin/src/components/revisions/RevisionDocument.tsx:458
@@ -11707,7 +11707,7 @@ msgid "Installs from its release without a CMS release, and runs in the sandbox 
 msgstr "Installs from its release without a CMS release, and runs in the sandbox only on the sites that install it."
 
 #: packages/admin/src/components/FieldEditor.tsx:682
-#: packages/admin/src/components/FieldEditor.tsx:1716
+#: packages/admin/src/components/FieldEditor.tsx:1719
 msgid "Integer"
 msgstr "Integer"
 
@@ -12043,7 +12043,7 @@ msgstr "Kotlin"
 
 #: packages/admin/src/components/BylineFieldEditor.tsx:341
 #: packages/admin/src/components/FieldEditor.tsx:1166
-#: packages/admin/src/components/FieldEditor.tsx:1649
+#: packages/admin/src/components/FieldEditor.tsx:1652
 #: packages/admin/src/components/MenuEditor.tsx:554
 #: packages/admin/src/components/MenuEditor.tsx:557
 #: packages/admin/src/components/MenuEditor.tsx:619
@@ -12743,7 +12743,7 @@ msgid "Long text"
 msgstr "Long text"
 
 #: packages/admin/src/components/FieldEditor.tsx:670
-#: packages/admin/src/components/FieldEditor.tsx:1714
+#: packages/admin/src/components/FieldEditor.tsx:1717
 msgid "Long Text"
 msgstr "Long Text"
 
@@ -12928,7 +12928,7 @@ msgstr "Marketplace search failed"
 msgid "Matched by email"
 msgstr "Matched by email"
 
-#: packages/admin/src/components/FieldEditor.tsx:1780
+#: packages/admin/src/components/FieldEditor.tsx:1783
 msgid "Max Items"
 msgstr "Max Items"
 
@@ -12940,7 +12940,7 @@ msgstr "Max Value"
 msgid "Maximum"
 msgstr "Maximum"
 
-#: packages/admin/src/components/FieldEditor.tsx:1580
+#: packages/admin/src/components/FieldEditor.tsx:1583
 msgid "Maximum blocks"
 msgstr "Maximum blocks"
 
@@ -13228,7 +13228,7 @@ msgstr "Migration guide"
 msgid "Migration key"
 msgstr "Migration key"
 
-#: packages/admin/src/components/FieldEditor.tsx:1770
+#: packages/admin/src/components/FieldEditor.tsx:1773
 msgid "Min Items"
 msgstr "Min Items"
 
@@ -13236,7 +13236,7 @@ msgstr "Min Items"
 msgid "Min Value"
 msgstr "Min Value"
 
-#: packages/admin/src/components/FieldEditor.tsx:1569
+#: packages/admin/src/components/FieldEditor.tsx:1572
 msgid "Minimum blocks"
 msgstr "Minimum blocks"
 
@@ -13369,7 +13369,7 @@ msgstr "Move \"{title}\" to trash? You can restore it later."
 #. placeholder {0}: blockType.label
 #. placeholder {0}: referenceRowLabel(row)
 #: packages/admin/src/components/ContentEditor.tsx:5232
-#: packages/admin/src/components/FieldEditor.tsx:1540
+#: packages/admin/src/components/FieldEditor.tsx:1543
 msgid "Move {0} down"
 msgstr "Move {0} down"
 
@@ -13386,7 +13386,7 @@ msgstr "Move {0} later"
 #. placeholder {0}: blockType.label
 #. placeholder {0}: referenceRowLabel(row)
 #: packages/admin/src/components/ContentEditor.tsx:5221
-#: packages/admin/src/components/FieldEditor.tsx:1521
+#: packages/admin/src/components/FieldEditor.tsx:1524
 msgid "Move {0} up"
 msgstr "Move {0} up"
 
@@ -13837,7 +13837,7 @@ msgid "News"
 msgstr "News"
 
 #: packages/admin/src/components/dashboard/CompanyInsights.tsx:159
-#: packages/admin/src/components/FieldEditor.tsx:1848
+#: packages/admin/src/components/FieldEditor.tsx:1851
 #: packages/admin/src/components/tasks/ForMePage.tsx:119
 #: packages/admin/src/components/ThemeMarketplaceDetail.tsx:315
 msgid "Next"
@@ -14210,7 +14210,7 @@ msgstr "No IT dashboard tokens yet."
 msgid "No items yet"
 msgstr "No items yet"
 
-#: packages/admin/src/components/FieldEditor.tsx:1785
+#: packages/admin/src/components/FieldEditor.tsx:1788
 msgid "No limit"
 msgstr "No limit"
 
@@ -14792,7 +14792,7 @@ msgid "Now · {time}"
 msgstr "Now · {time}"
 
 #: packages/admin/src/components/FieldEditor.tsx:676
-#: packages/admin/src/components/FieldEditor.tsx:1715
+#: packages/admin/src/components/FieldEditor.tsx:1718
 msgid "Number"
 msgstr "Number"
 
@@ -15055,7 +15055,7 @@ msgid "Open WordPress Profile"
 msgstr "Open WordPress Profile"
 
 #: packages/admin/src/components/FieldEditor.tsx:1308
-#: packages/admin/src/components/FieldEditor.tsx:1734
+#: packages/admin/src/components/FieldEditor.tsx:1737
 msgid ""
 "Option 1\n"
 "Option 2\n"
@@ -15112,7 +15112,7 @@ msgstr "Optional. Who the role is for."
 
 #: packages/admin/src/components/BylineFieldEditor.tsx:432
 #: packages/admin/src/components/FieldEditor.tsx:1305
-#: packages/admin/src/components/FieldEditor.tsx:1727
+#: packages/admin/src/components/FieldEditor.tsx:1730
 msgid "Options (one per line)"
 msgstr "Options (one per line)"
 
@@ -15610,7 +15610,7 @@ msgstr "Picked up {label}."
 msgid "Picked up {name}, position {position} of {total}"
 msgstr "Picked up {name}, position {position} of {total}"
 
-#: packages/admin/src/components/FieldEditor.tsx:1905
+#: packages/admin/src/components/FieldEditor.tsx:1908
 msgid "Picking entries this one links to lets editors drag them into an order. The other direction lists whatever points at the entry and cannot be reordered."
 msgstr "Picking entries this one links to lets editors drag them into an order. The other direction lists whatever points at the entry and cannot be reordered."
 
@@ -15659,6 +15659,8 @@ msgstr "Please enter a valid email address"
 msgid "Please enter a valid URL"
 msgstr "Please enter a valid URL"
 
+#: packages/admin/src/components/BlockTypeList.tsx:67
+#: packages/admin/src/components/FieldEditor.tsx:1505
 #: packages/admin/src/components/WordPressImport.tsx:1266
 #: packages/admin/src/router.tsx:4436
 msgid "Plugin"
@@ -16125,11 +16127,6 @@ msgstr "Publish now?"
 msgid "Publish, unpublish, schedule, and unschedule content"
 msgstr "Publish, unpublish, schedule, and unschedule content"
 
-#. js-lingui-explicit-id
-#: packages/admin/src/locales/server.ts:91
-msgid "visualEditing.published"
-msgstr "Published"
-
 #: packages/admin/src/components/calendar/CalendarEntry.tsx:43
 #: packages/admin/src/components/calendar/CalendarEntryPanel.tsx:228
 #: packages/admin/src/components/calendar/CalendarReleases.tsx:54
@@ -16148,6 +16145,11 @@ msgstr "Published"
 #: packages/admin/src/components/revisions/RevisionViewBar.tsx:177
 #: packages/admin/src/router.tsx:2097
 msgid "Published"
+msgstr "Published"
+
+#. js-lingui-explicit-id
+#: packages/admin/src/locales/server.ts:91
+msgid "visualEditing.published"
 msgstr "Published"
 
 #. placeholder {0}: formatPublishingInstantWithZone(release.publishedAt, i18n.locale)
@@ -16832,7 +16834,7 @@ msgstr "Remove passkey?"
 msgid "Remove schedule"
 msgstr "Remove schedule"
 
-#: packages/admin/src/components/FieldEditor.tsx:1760
+#: packages/admin/src/components/FieldEditor.tsx:1763
 msgid "Remove sub-field"
 msgstr "Remove sub-field"
 
@@ -17195,7 +17197,7 @@ msgstr "Require a slug before content can be published"
 #: packages/admin/src/components/BylineFieldEditor.tsx:406
 #: packages/admin/src/components/ContentTypeEditor.tsx:1002
 #: packages/admin/src/components/FieldEditor.tsx:1208
-#: packages/admin/src/components/FieldEditor.tsx:1742
+#: packages/admin/src/components/FieldEditor.tsx:1745
 #: packages/admin/src/routes/byline-schema.tsx:235
 msgid "Required"
 msgstr "Required"
@@ -17413,7 +17415,7 @@ msgid "Results"
 msgstr "Results"
 
 #: packages/admin/src/components/BlocksField.tsx:1394
-#: packages/admin/src/components/FieldEditor.tsx:1504
+#: packages/admin/src/components/FieldEditor.tsx:1507
 msgid "Retired"
 msgstr "Retired"
 
@@ -17983,7 +17985,7 @@ msgstr "Saving creates a draft that stays off the site. You can publish it after
 #: packages/admin/src/components/BylineFormDialog.tsx:558
 #: packages/admin/src/components/ContentEditor.tsx:3783
 #: packages/admin/src/components/ContentEditor.tsx:3788
-#: packages/admin/src/components/FieldEditor.tsx:1852
+#: packages/admin/src/components/FieldEditor.tsx:1855
 #: packages/admin/src/components/MediaDetailPanel.tsx:1922
 #: packages/admin/src/components/MediaFolderDialog.tsx:207
 #: packages/admin/src/components/MenuEditor.tsx:575
@@ -18529,7 +18531,7 @@ msgstr "Select"
 
 #: packages/admin/src/components/BylineFieldEditor.tsx:59
 #: packages/admin/src/components/FieldEditor.tsx:700
-#: packages/admin/src/components/FieldEditor.tsx:1719
+#: packages/admin/src/components/FieldEditor.tsx:1722
 msgctxt "field type"
 msgid "Select"
 msgstr "Select"
@@ -19016,7 +19018,7 @@ msgid "Short text"
 msgstr "Short text"
 
 #: packages/admin/src/components/FieldEditor.tsx:664
-#: packages/admin/src/components/FieldEditor.tsx:1713
+#: packages/admin/src/components/FieldEditor.tsx:1716
 msgid "Short Text"
 msgstr "Short Text"
 
@@ -19521,9 +19523,9 @@ msgstr "Skipped because another account uses the email: {0}"
 #: packages/admin/src/components/FieldEditor.tsx:1179
 #: packages/admin/src/components/FieldEditor.tsx:1182
 #: packages/admin/src/components/FieldEditor.tsx:1185
-#: packages/admin/src/components/FieldEditor.tsx:1675
 #: packages/admin/src/components/FieldEditor.tsx:1678
 #: packages/admin/src/components/FieldEditor.tsx:1681
+#: packages/admin/src/components/FieldEditor.tsx:1684
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:618
 #: packages/admin/src/components/multisite/OrganizationsPage.tsx:105
 #: packages/admin/src/components/multisite/OrganizationsPage.tsx:249
@@ -19926,11 +19928,11 @@ msgstr "Style"
 msgid "Style changed:"
 msgstr "Style changed:"
 
-#: packages/admin/src/components/FieldEditor.tsx:1673
+#: packages/admin/src/components/FieldEditor.tsx:1676
 msgid "Sub-field slugs cannot be changed after creation."
 msgstr "Sub-field slugs cannot be changed after creation."
 
-#: packages/admin/src/components/FieldEditor.tsx:1597
+#: packages/admin/src/components/FieldEditor.tsx:1600
 msgid "Sub-Fields"
 msgstr "Sub-Fields"
 
@@ -20762,7 +20764,7 @@ msgstr "The server did not answer within {seconds} seconds."
 msgid "The server was updated while this ran. Reload the page and try again."
 msgstr "The server was updated while this ran. Reload the page and try again."
 
-#: packages/admin/src/components/FieldEditor.tsx:1925
+#: packages/admin/src/components/FieldEditor.tsx:1928
 msgid "The shapes editors can crop this image to, with a preview of each. Leave all unticked to offer every shape."
 msgstr "The shapes editors can crop this image to, with a preview of each. Leave all unticked to offer every shape."
 
@@ -21175,7 +21177,7 @@ msgstr "This field has no structure yet, so there is nothing to fill in. An admi
 msgid "This field is required"
 msgstr "This field is required"
 
-#: packages/admin/src/components/FieldEditor.tsx:1875
+#: packages/admin/src/components/FieldEditor.tsx:1878
 msgid "This field lists entries that link to this one."
 msgstr "This field lists entries that link to this one."
 
@@ -21184,16 +21186,16 @@ msgstr "This field lists entries that link to this one."
 msgid "This field picks"
 msgstr "This field picks"
 
-#: packages/admin/src/components/FieldEditor.tsx:1874
+#: packages/admin/src/components/FieldEditor.tsx:1877
 msgid "This field picks entries this one links to."
 msgstr "This field picks entries this one links to."
 
 #. placeholder {0}: relation.childLabel
-#: packages/admin/src/components/FieldEditor.tsx:1886
+#: packages/admin/src/components/FieldEditor.tsx:1889
 msgid "This field will show the <0>{0}</0> this {linkingSide} links to"
 msgstr "This field will show the <0>{0}</0> this {linkingSide} links to"
 
-#: packages/admin/src/components/FieldEditor.tsx:1891
+#: packages/admin/src/components/FieldEditor.tsx:1894
 msgid "This field will show the <0>{linkingSide}</0> linking to this {linkedSide}"
 msgstr "This field will show the <0>{linkingSide}</0> linking to this {linkedSide}"
 
@@ -21920,7 +21922,7 @@ msgstr "Two records have the same value where it must be unique"
 #: packages/admin/src/components/BylineFieldEditor.tsx:385
 #: packages/admin/src/components/BylineFieldEditor.tsx:388
 #: packages/admin/src/components/BylineFieldEditor.tsx:391
-#: packages/admin/src/components/FieldEditor.tsx:1705
+#: packages/admin/src/components/FieldEditor.tsx:1708
 #: packages/admin/src/components/MediaLibrary.tsx:1233
 #: packages/admin/src/routes/byline-schema.tsx:229
 #: packages/admin/src/routes/bylines.tsx:378
@@ -22232,7 +22234,7 @@ msgstr "Update"
 msgid "Update available"
 msgstr "Update available"
 
-#: packages/admin/src/components/FieldEditor.tsx:1852
+#: packages/admin/src/components/FieldEditor.tsx:1855
 msgid "Update Field"
 msgstr "Update Field"
 
@@ -22480,7 +22482,7 @@ msgstr "Uploads of a type without a limit here can be up to {deploymentLimit} MB
 
 #: packages/admin/src/components/BylineFieldEditor.tsx:57
 #: packages/admin/src/components/FieldEditor.tsx:748
-#: packages/admin/src/components/FieldEditor.tsx:1720
+#: packages/admin/src/components/FieldEditor.tsx:1723
 #: packages/admin/src/components/JsonShapeField.tsx:1059
 #: packages/admin/src/components/MenuEditor.tsx:630
 #: packages/admin/src/components/MenuEditor.tsx:852
@@ -22737,7 +22739,7 @@ msgid "Users with email addresses from these domains can sign up without an invi
 msgstr "Users with email addresses from these domains can sign up without an invite. They will be assigned the specified role automatically."
 
 #. placeholder {0}: version.version
-#: packages/admin/src/components/FieldEditor.tsx:1552
+#: packages/admin/src/components/FieldEditor.tsx:1555
 msgid "v{0}"
 msgstr "v{0}"
 
@@ -22800,13 +22802,13 @@ msgstr "Version"
 #. placeholder {0}: release.version
 #. placeholder {0}: version.version
 #: packages/admin/src/components/BlocksField.tsx:1796
-#: packages/admin/src/components/BlockTypeList.tsx:89
+#: packages/admin/src/components/BlockTypeList.tsx:94
 #: packages/admin/src/components/RegistryPluginDetail.tsx:562
 msgid "Version {0}"
 msgstr "Version {0}"
 
 #. placeholder {0}: version.version
-#: packages/admin/src/components/BlockTypeList.tsx:88
+#: packages/admin/src/components/BlockTypeList.tsx:93
 msgid "Version {0} (active)"
 msgstr "Version {0} (active)"
 
@@ -23112,7 +23114,7 @@ msgstr "What needs doing"
 msgid "What needs to change"
 msgstr "What needs to change"
 
-#: packages/admin/src/components/FieldEditor.tsx:1906
+#: packages/admin/src/components/FieldEditor.tsx:1909
 msgid "What the direction changes"
 msgstr "What the direction changes"
 
