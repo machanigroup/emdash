@@ -25,6 +25,8 @@ import type {
 } from "emdash";
 import { EmDashStorageError } from "emdash";
 
+import { invalidKeyPrefixMessage, isContainedKey, normalizeKeyPrefix } from "./key-prefix.js";
+
 /** Regex to remove trailing slashes from URLs */
 const TRAILING_SLASH_REGEX = /\/$/;
 
@@ -40,16 +42,42 @@ function servedRange(
 	return { offset, length: Math.min(length ?? size, size - offset) };
 }
 
+export interface R2StorageOptions {
+	/**
+	 * Folder in the bucket that holds this storage's objects, such as "my-site/".
+	 * Keys and public URLs stay relative to it.
+	 */
+	keyPrefix?: string;
+}
+
 /**
  * R2 Storage implementation using native bindings
  */
 export class R2Storage implements Storage {
 	private bucket: R2Bucket;
 	private publicUrl?: string;
+	private keyPrefix: string;
 
-	constructor(bucket: R2Bucket, publicUrl?: string) {
+	constructor(bucket: R2Bucket, publicUrl?: string, options: R2StorageOptions = {}) {
 		this.bucket = bucket;
 		this.publicUrl = publicUrl;
+		const keyPrefix = normalizeKeyPrefix(options.keyPrefix);
+		if (keyPrefix === undefined) {
+			throw new EmDashStorageError(
+				invalidKeyPrefixMessage(options.keyPrefix ?? ""),
+				"INVALID_CONFIG",
+			);
+		}
+		this.keyPrefix = keyPrefix;
+	}
+
+	/** The key of the object in the bucket */
+	private objectKey(key: string): string {
+		if (!this.keyPrefix) return key;
+		if (!isContainedKey(key)) {
+			throw new EmDashStorageError(`Invalid storage key: ${key}`, "INVALID_KEY");
+		}
+		return this.keyPrefix + key;
 	}
 
 	async upload(options: {
@@ -59,7 +87,7 @@ export class R2Storage implements Storage {
 		cacheControl?: string;
 	}): Promise<UploadResult> {
 		try {
-			const result = await this.bucket.put(options.key, options.body, {
+			const result = await this.bucket.put(this.objectKey(options.key), options.body, {
 				httpMetadata: {
 					contentType: options.contentType,
 					cacheControl: options.cacheControl,
@@ -84,8 +112,9 @@ export class R2Storage implements Storage {
 	async download(key: string, options: DownloadOptions = {}): Promise<DownloadResult> {
 		const { range } = options;
 		try {
-			const ranged = range ? await this.getRange(key, range) : undefined;
-			const object = ranged === undefined ? await this.bucket.get(key) : ranged;
+			const objectKey = this.objectKey(key);
+			const ranged = range ? await this.getRange(objectKey, range) : undefined;
+			const object = ranged === undefined ? await this.bucket.get(objectKey) : ranged;
 
 			if (!object) {
 				throw new EmDashStorageError(`File not found: ${key}`, "NOT_FOUND");
@@ -126,8 +155,9 @@ export class R2Storage implements Storage {
 
 	async delete(key: string): Promise<void> {
 		try {
-			await this.bucket.delete(key);
+			await this.bucket.delete(this.objectKey(key));
 		} catch (error) {
+			if (error instanceof EmDashStorageError) throw error;
 			// R2 delete is idempotent
 			throw new EmDashStorageError(`Failed to delete file: ${key}`, "DELETE_FAILED", error);
 		}
@@ -135,24 +165,26 @@ export class R2Storage implements Storage {
 
 	async exists(key: string): Promise<boolean> {
 		try {
-			const object = await this.bucket.head(key);
+			const object = await this.bucket.head(this.objectKey(key));
 			return object !== null;
 		} catch (error) {
+			if (error instanceof EmDashStorageError) throw error;
 			throw new EmDashStorageError(`Failed to check file existence: ${key}`, "HEAD_FAILED", error);
 		}
 	}
 
 	async list(options: ListOptions = {}): Promise<ListResult> {
 		try {
+			const prefix = this.keyPrefix ? this.keyPrefix + (options.prefix ?? "") : options.prefix;
 			const response = await this.bucket.list({
-				prefix: options.prefix,
+				prefix,
 				limit: options.limit,
 				cursor: options.cursor,
 			});
 
 			return {
 				files: response.objects.map((item) => ({
-					key: item.key,
+					key: item.key.slice(this.keyPrefix.length),
 					size: item.size,
 					lastModified: item.uploaded,
 					etag: item.etag,
@@ -195,6 +227,7 @@ export class R2Storage implements Storage {
 export function createStorage(config: Record<string, unknown>): Storage {
 	const binding = typeof config.binding === "string" ? config.binding : "";
 	const publicUrl = typeof config.publicUrl === "string" ? config.publicUrl : undefined;
+	const keyPrefix = typeof config.keyPrefix === "string" ? config.keyPrefix : undefined;
 
 	if (!binding) {
 		throw new EmDashStorageError(
@@ -223,5 +256,5 @@ export function createStorage(config: Record<string, unknown>): Storage {
 		);
 	}
 
-	return new R2Storage(bucket, publicUrl);
+	return new R2Storage(bucket, publicUrl, { keyPrefix });
 }

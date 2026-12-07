@@ -994,10 +994,11 @@ local({
 
 Cloudflare R2 binding. The following example uses an R2 binding with a public URL:
 
-| Option      | Type     | Description         |
-| ----------- | -------- | ------------------- |
-| `binding`   | `string` | R2 binding name     |
-| `publicUrl` | `string` | Optional public URL |
+| Option      | Type     | Description                                                                 |
+| ----------- | -------- | --------------------------------------------------------------------------- |
+| `binding`   | `string` | R2 binding name                                                             |
+| `publicUrl` | `string` | Optional public URL                                                         |
+| `keyPrefix` | `string` | Optional folder in the bucket for this storage's objects, such as `"my-site/"` |
 
 ```js
 r2({
