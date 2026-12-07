@@ -140,7 +140,7 @@ describe("Forms plugin screens fit the admin's main column", () => {
 
 	it.each(cases)("form editor at %ipx (%s)", async (width, dir) => {
 		const { screen, column } = await renderInColumn(width, dir, <FormsList />);
-		await screen.getByRole("button", { name: "Edit" }).first().click();
+		await screen.getByRole("button", { name: longName, exact: true }).click();
 		await expect.element(screen.getByRole("heading", { name: "Edit Form" })).toBeVisible();
 		expect(layoutOverflow(column)).toEqual(FITS);
 	});
