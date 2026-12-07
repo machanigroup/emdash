@@ -408,7 +408,9 @@ function FormsListPage() {
 						<tbody>
 							{forms.map((form) => (
 								<tr key={form.id} className="border-t border-kumo-line hover:bg-kumo-tint">
-									<td className={`${TD} min-w-0`}>
+									{/* w-full max-w-0: the name column takes the room that is left and never
+									    grows to fit the one-line slug, so the table stays inside its tray */}
+									<td className={`${TD} w-full max-w-0`}>
 										<button
 											type="button"
 											className="block rounded-sm text-start font-medium wrap-anywhere hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-kumo-brand"
