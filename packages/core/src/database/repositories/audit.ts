@@ -64,7 +64,9 @@ export type AuditAction =
 	| "api_token_create"
 	| "api_token_revoke"
 	| "passkey_add"
-	| "passkey_remove";
+	| "passkey_remove"
+	| "desktop_sign_in_code"
+	| "desktop_sign_in";
 
 export type AuditStatus = "success" | "failure" | "denied";
 

@@ -1591,6 +1591,17 @@ export function injectBuiltinAuthRoutes(injectRoute: InjectRoute): void {
 		entrypoint: resolveRoute("api/auth/handover.ts"),
 	});
 
+	// Desktop sign-in handoff
+	injectRoute({
+		pattern: "/_emdash/api/auth/desktop/start",
+		entrypoint: resolveRoute("api/auth/desktop/start.ts"),
+	});
+
+	injectRoute({
+		pattern: "/_emdash/api/auth/desktop/exchange",
+		entrypoint: resolveRoute("api/auth/desktop/exchange.ts"),
+	});
+
 	// OAuth routes
 	injectRoute({
 		pattern: "/_emdash/api/auth/oauth/[provider]",

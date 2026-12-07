@@ -15,6 +15,11 @@ import {
 } from "@emdash-cms/auth";
 
 import { getPublicOrigin } from "#api/public-url.js";
+import {
+	DESKTOP_HANDOFF_COOKIE,
+	DESKTOP_HANDOFF_COOKIE_PATH,
+	DESKTOP_HANDOFF_PROVIDER,
+} from "#auth/desktop-handoff.js";
 import { getOAuthEnv } from "#auth/oauth-env.js";
 import {
 	createOAuthStateStore,
@@ -163,6 +168,13 @@ export const GET: APIRoute = async ({ params, request, locals, cookies, redirect
 			baseUrl: `${publicOrigin}/_emdash`,
 			providers,
 		};
+
+		// A desktop sign-in (desktop/start) continues here with `desktop=1`. Any
+		// other sign-in forgets an unfinished desktop one, so the callback signs
+		// this browser in rather than handing the session to an app.
+		if (url.searchParams.get("desktop") !== "1" || provider !== DESKTOP_HANDOFF_PROVIDER) {
+			cookies.delete(DESKTOP_HANDOFF_COOKIE, { path: DESKTOP_HANDOFF_COOKIE_PATH });
+		}
 
 		const stateStore = createOAuthStateStore(emdash.db);
 

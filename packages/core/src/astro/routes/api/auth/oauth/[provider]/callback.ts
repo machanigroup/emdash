@@ -27,6 +27,14 @@ import {
 	finalizeSetup,
 	findClaimedFirstAdmin,
 } from "#api/setup-complete.js";
+import {
+	DESKTOP_HANDOFF_COOKIE,
+	DESKTOP_HANDOFF_COOKIE_PATH,
+	DESKTOP_HANDOFF_PROVIDER,
+	decodePendingHandoff,
+	handoffRedirectUrl,
+	mintHandoffCode,
+} from "#auth/desktop-handoff.js";
 import { getOAuthEnv } from "#auth/oauth-env.js";
 import {
 	createOAuthStateStore,
@@ -42,6 +50,7 @@ import {
 import { startUserSession } from "#auth/start-user-session.js";
 import { getTrustedProxyHeaders } from "#auth/trusted-proxy.js";
 import type { AuthProviderDescriptor } from "#auth/types.js";
+import { AuditRepository } from "#db/repositories/audit.js";
 import { OptionsRepository } from "#db/repositories/options.js";
 
 import { hasPendingOrgInvite } from "../../../../../../multisite/repository.js";
@@ -313,6 +322,43 @@ export const GET: APIRoute = async ({ params, request, locals, session, cookies,
 			await clearFirstAdminClaim(emdash.db, user.id);
 			await finalizeSetup(emdash.db);
 			console.log(`[oauth] Setup complete: created admin user via ${provider} (${user.email})`);
+		}
+
+		// A desktop sign-in (desktop/start): hand the sign-in to the app with a
+		// single-use code instead of signing this browser in.
+		const desktopCookie = cookies.get(DESKTOP_HANDOFF_COOKIE)?.value;
+		if (desktopCookie !== undefined) {
+			cookies.delete(DESKTOP_HANDOFF_COOKIE, { path: DESKTOP_HANDOFF_COOKIE_PATH });
+			const pending =
+				provider === DESKTOP_HANDOFF_PROVIDER
+					? decodePendingHandoff(emdash.config, desktopCookie)
+					: null;
+			if (pending) {
+				const handoffCode = await mintHandoffCode(emdash.db, {
+					userId: user.id,
+					state: pending.state,
+				});
+				await new AuditRepository(emdash.db)
+					.log({
+						actorId: user.id,
+						actorIp: ip ?? undefined,
+						actorToken: null,
+						action: "desktop_sign_in_code",
+						resourceType: "user",
+						resourceId: user.id,
+						details: { provider, redirect: pending.redirect },
+						status: "success",
+					})
+					.catch((auditError) => console.error("[desktop-handoff] audit failed:", auditError));
+				return new Response(null, {
+					status: 302,
+					headers: {
+						Location: handoffRedirectUrl(pending.redirect, handoffCode, pending.state),
+						"Cache-Control": "no-store",
+						"Referrer-Policy": "no-referrer",
+					},
+				});
+			}
 		}
 
 		await startUserSession(emdash.db, session, user.id, {

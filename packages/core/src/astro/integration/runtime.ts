@@ -9,6 +9,7 @@
 
 import type { ManifestHookEntry, ManifestRouteEntry } from "@emdash-cms/plugin-types";
 
+import type { DesktopSignInConfig } from "../../auth/desktop-handoff.js";
 import type { AuthDescriptor, AuthProviderDescriptor } from "../../auth/types.js";
 import type { RuntimeMigrationConfig } from "../../database/migrations/policy.js";
 import type { DatabaseDescriptor } from "../../db/adapters.js";
@@ -539,6 +540,17 @@ export interface EmDashConfig {
 	 * under Settings > Security, and admins can sign a person out everywhere.
 	 */
 	sessions?: SessionsConfig;
+
+	/**
+	 * Google sign-in for a desktop app that shows the admin in its own web
+	 * view. The app opens `/_emdash/api/auth/desktop/start` in the system
+	 * browser; after sign-in the browser hands a single-use, 60-second code to
+	 * one of `redirects` (custom-scheme addresses the app registered, such as
+	 * `"myapp://auth"`), and the app redeems it at
+	 * `/_emdash/api/auth/desktop/exchange` from its web view. Off unless
+	 * `redirects` lists at least one address.
+	 */
+	desktopSignIn?: DesktopSignInConfig;
 
 	/**
 	 * User middleware that wraps the complete EmDash request pipeline.
