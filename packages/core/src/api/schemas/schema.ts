@@ -1,3 +1,4 @@
+import { PORTABLE_TEXT_BLOCK_TYPE_PATTERN } from "@emdash-cms/plugin-types";
 import { z } from "zod";
 
 import { parseJsonShape } from "../../schema/json-shape.js";
@@ -8,6 +9,12 @@ import {
 } from "../../schema/types.js";
 import { compileUrlPattern } from "../../schema/url-pattern.js";
 import { slugPattern } from "./common.js";
+
+/** A database block type slug, or a plugin's namespaced `<company>.<block>` type. */
+const blockTypeSlug = z.union([
+	z.string().min(1).max(63).regex(slugPattern),
+	z.string().regex(PORTABLE_TEXT_BLOCK_TYPE_PATTERN),
+]);
 
 // ---------------------------------------------------------------------------
 // Schema (collections & fields): Input schemas
@@ -150,8 +157,8 @@ const fieldValidation = z
 			.regex(slugPattern, "Invalid relation slug format")
 			.optional(),
 		relationSide: z.enum(["parent", "child"]).optional(),
-		allowedTypes: z.array(z.string().min(1).max(63).regex(slugPattern)).optional(),
-		retiredTypes: z.array(z.string().min(1).max(63).regex(slugPattern)).optional(),
+		allowedTypes: z.array(blockTypeSlug).optional(),
+		retiredTypes: z.array(blockTypeSlug).optional(),
 		shape: z.record(z.string(), z.unknown()).optional(),
 	})
 	.superRefine((validation, ctx) => {

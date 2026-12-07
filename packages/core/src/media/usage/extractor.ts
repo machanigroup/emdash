@@ -275,6 +275,8 @@ function extractBlockOccurrences(
 			);
 		}
 		const type = types.get(block._type);
+		// A company block whose plugin is gone is kept as stored; it has no fields to read.
+		if (!type && block._type.includes(".")) continue;
 		const version = type?.versions.find((candidate) => candidate.version === block._version);
 		if (!type || !version || version.unsupportedTypes?.length) {
 			throw new MediaUsageBlockResolutionError(

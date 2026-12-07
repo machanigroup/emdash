@@ -3,8 +3,9 @@ import type { Kysely } from "kysely";
 import type { Database } from "../../database/types.js";
 import { matchesMimeAllowlist, parseAllowedMimeTypes } from "../../media/mime.js";
 import { requestCached } from "../../request-cache.js";
-import { BlockTypeRegistry } from "../../schema/block-type-registry.js";
 import type { BlockType } from "../../schema/block-types.js";
+import { resolveBlockTypes } from "../../schema/block-values.js";
+import { isPluginBlockTypeSlug } from "../../schema/plugin-block-types.js";
 import { chunks, SQL_BATCH_SIZE } from "../../utils/chunks.js";
 import type { ApiResult } from "../types.js";
 
@@ -71,6 +72,7 @@ function collectBlockTargets(
 			"_version" in block && typeof block._version === "number" ? block._version : undefined;
 		const key = "_key" in block && typeof block._key === "string" ? block._key : String(index);
 		const type = typeSlug ? types.get(typeSlug) : undefined;
+		if (!type && typeSlug && isPluginBlockTypeSlug(typeSlug)) continue;
 		const version = type?.versions.find((candidate) => candidate.version === versionNumber);
 		if (!type || !version || version.unsupportedTypes?.length) {
 			return {
@@ -111,7 +113,7 @@ async function loadMediaFieldsForCollection(
 
 	const out: FieldRow[] = [];
 	const allBlockTypes = rows.some((row) => row.type === "blocks")
-		? await new BlockTypeRegistry(db).listBlockTypes()
+		? [...(await resolveBlockTypes(db)).values()]
 		: [];
 	const blockTypeBySlug = new Map(allBlockTypes.map((type) => [type.slug, type]));
 	for (const row of rows) {

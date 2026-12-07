@@ -63,6 +63,37 @@ const deniedPlugin = {
 	adminPages: [{ path: "/denials", label: "Denied authority", icon: "shield" }],
 };
 
+// A company block, as a company's blocks plugin declares it (the Node fixture puts it on editor-extensions-test).
+const companyBlocksPlugin = {
+	id: "company-blocks-test",
+	version: "1.0.0",
+	format: "standard",
+	entrypoint: fileURLToPath(new URL("../fixtures/company-blocks-plugin.mjs", import.meta.url)),
+	capabilities: [],
+	allowedHosts: [],
+	storage: {},
+	hooks: [],
+	routes: [],
+	portableTextBlocks: [
+		{
+			type: "e2e.feature_card",
+			label: "Feature card",
+			fields: [
+				{ type: "text_input", action_id: "title", label: "Card title" },
+				{
+					type: "select",
+					action_id: "tone",
+					label: "Tone",
+					options: [
+						{ label: "Plain", value: "plain" },
+						{ label: "Accent", value: "accent" },
+					],
+				},
+			],
+		},
+	],
+};
+
 // Mirrors a server dependency introduced by Astro after the initial dependency scan.
 const lateManifestImport = {
 	name: "late-manifest-import",
@@ -84,7 +115,7 @@ export default defineConfig({
 			middleware: { outer: "./src/outer-middleware.ts" },
 			storage: r2({ binding: "MEDIA" }),
 			plugins: [colorPlugin()],
-			sandboxed: [{ ...registryTestPlugin, hooks: e2eHooks }, deniedPlugin],
+			sandboxed: [{ ...registryTestPlugin, hooks: e2eHooks }, deniedPlugin, companyBlocksPlugin],
 			marketplace: marketplaceUrl,
 			registry: registryUrl,
 			sandboxRunner: sandbox(),
