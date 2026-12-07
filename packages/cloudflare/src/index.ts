@@ -45,6 +45,7 @@ import type {
 
 import type { DurableObjectsConfig } from "./db/do-sql-types.js";
 import type { PreviewDOConfig } from "./db/do-types.js";
+import { invalidKeyPrefixMessage, normalizeKeyPrefix } from "./storage/key-prefix.js";
 
 const require = createRequire(import.meta.url);
 
@@ -216,6 +217,15 @@ export interface R2StorageConfig {
 	 * Public URL for accessing files (optional CDN)
 	 */
 	publicUrl?: string;
+	/**
+	 * Folder in the bucket for this storage's objects, so several sites can
+	 * share one bucket. With `keyPrefix: "my-site/"`, an upload with the key
+	 * `photo.jpg` is stored as `my-site/photo.jpg`. Keys in the media library
+	 * and URLs built from `publicUrl` stay without the prefix, so `publicUrl`
+	 * should point at the folder, such as `https://media.example.com/my-site`.
+	 * Default: none (the bucket root).
+	 */
+	keyPrefix?: string;
 }
 
 /**
@@ -517,13 +527,26 @@ export function playgroundDatabase(config: PreviewDOConfig): DatabaseDescriptor 
  * @example
  * ```ts
  * storage: r2({ binding: "MEDIA" })
+ *
+ * // Several sites in one bucket, each in its own folder
+ * storage: r2({ binding: "MEDIA", keyPrefix: "my-site/", publicUrl: "https://media.example.com/my-site" })
  * ```
  */
 export function r2(config: R2StorageConfig): StorageDescriptor {
 	return {
 		entrypoint: "@emdash-cms/cloudflare/storage/r2",
-		config: { binding: config.binding, publicUrl: config.publicUrl },
+		config: {
+			binding: config.binding,
+			publicUrl: config.publicUrl,
+			...(config.keyPrefix && { keyPrefix: r2KeyPrefix(config.keyPrefix) }),
+		},
 	};
+}
+
+function r2KeyPrefix(prefix: string): string {
+	const normalized = normalizeKeyPrefix(prefix);
+	if (normalized === undefined) throw new Error(invalidKeyPrefixMessage(prefix));
+	return normalized;
 }
 
 /**

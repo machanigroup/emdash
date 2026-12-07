@@ -78,6 +78,20 @@ storage: r2({
 });
 ```
 
+### Share one bucket between sites
+
+Set `keyPrefix` to keep each site's media in its own folder of one bucket. An upload with the key `photo.jpg` is stored as `my-site/photo.jpg`. The media library keys and the URLs built from `publicUrl` don't include the prefix, so point `publicUrl` at the folder:
+
+```js
+storage: r2({
+	binding: "MEDIA",
+	keyPrefix: "my-site/",
+	publicUrl: "https://media.example.com/my-site",
+});
+```
+
+The same option works in each `multiSite.storages` entry. The adapter lists and deletes only inside its folder, and refuses keys with `.` or `..` segments, a leading `/` or a `\` that a URL could resolve into another site's folder. Without `keyPrefix`, objects are stored at the bucket root as before. Setting it on a storage that already has objects at the root doesn't move them: copy them into the folder first.
+
 If the same bucket stores automatic JSON backups, a public bucket origin can expose objects under `backups/`. Use a private bucket and EmDash's media route, or restrict the public origin to media objects. See [Backups](/guides/backups/#use-json-backups-for-inspection).
 
 <Aside type="note">
