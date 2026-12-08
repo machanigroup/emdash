@@ -1523,7 +1523,7 @@ function SubmissionsPage() {
 										<th className={TH}>Preview</th>
 										<th className={`${TH} w-28 @max-xl:hidden`}>Status</th>
 										{canManage && (
-											<th className={`${TH} w-24`}>
+											<th className={`${TH} w-14`}>
 												<span className="sr-only">Actions</span>
 											</th>
 										)}
@@ -1611,32 +1611,43 @@ function SubmissionsPage() {
 													</Badge>
 												</td>
 												{canManage && (
-													<td className={`${TD} text-end`}>
-														<div className="flex items-center justify-end gap-1">
-															<Button
-																variant="ghost"
-																shape="square"
-																onClick={(e: React.MouseEvent) => {
-																	e.stopPropagation();
-																	void handleMarkRead(sub);
-																}}
-																aria-label="Toggle status"
-															>
-																<Eye className="h-4 w-4" />
-															</Button>
-															<Button
-																variant="ghost"
-																shape="square"
-																className="text-kumo-danger"
-																onClick={(e: React.MouseEvent) => {
-																	e.stopPropagation();
-																	void handleDelete(sub);
-																}}
-																aria-label="Delete"
-															>
-																<Trash className="h-4 w-4" />
-															</Button>
-														</div>
+													<td
+														className={`${TD} text-end`}
+														onClick={(e: React.MouseEvent) => e.stopPropagation()}
+													>
+														<DropdownMenu>
+															<DropdownMenu.Trigger
+																render={
+																	<Button
+																		type="button"
+																		variant="ghost"
+																		shape="square"
+																		icon={<DotsThree className="h-4 w-4" aria-hidden="true" />}
+																		aria-label="Submission actions"
+																	/>
+																}
+															/>
+															<DropdownMenu.Content align="end">
+																<DropdownMenu.Item
+																	icon={<Eye className="h-4 w-4" aria-hidden="true" />}
+																	onClick={() => void handleMarkRead(sub)}
+																>
+																	{sub.status === "new"
+																		? "Mark as read"
+																		: sub.status === "read"
+																			? "Archive"
+																			: "Mark as new"}
+																</DropdownMenu.Item>
+																<DropdownMenu.Separator />
+																<DropdownMenu.Item
+																	variant="danger"
+																	icon={<Trash className="h-4 w-4" aria-hidden="true" />}
+																	onClick={() => void handleDelete(sub)}
+																>
+																	Delete
+																</DropdownMenu.Item>
+															</DropdownMenu.Content>
+														</DropdownMenu>
 													</td>
 												)}
 											</tr>

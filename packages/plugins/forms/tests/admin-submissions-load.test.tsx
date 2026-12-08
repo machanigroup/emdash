@@ -31,6 +31,7 @@ vi.mock("@cloudflare/kumo", () => ({
 				{children}
 			</button>
 		),
+		Separator: () => <hr />,
 	}),
 	Input: () => null,
 	Loader: () => <div role="status" aria-label="Loading" />,
@@ -299,7 +300,8 @@ describe("Submissions permissions", () => {
 		await loadSubmissions({ items: [submission("s1", "Alice")], canManage: true });
 
 		expect(screen.getByRole("button", { name: "Export" })).toBeTruthy();
-		const formats = within(screen.getByRole("menu")).getAllByRole("menuitem");
+		const exportMenu = screen.getAllByRole("menu")[0]!;
+		const formats = within(exportMenu).getAllByRole("menuitem");
 		expect(formats.map((item) => item.textContent)).toEqual(["CSV", "JSON"]);
 		const status = screen.getByRole("combobox", { name: "Filter by status" }) as HTMLSelectElement;
 		expect(status.value).toBe("all");
@@ -314,8 +316,8 @@ describe("Submissions permissions", () => {
 
 		expect(screen.queryByText("CSV")).toBeNull();
 		expect(screen.queryByText("JSON")).toBeNull();
-		expect(screen.queryByRole("button", { name: "Toggle status" })).toBeNull();
-		expect(screen.queryByRole("button", { name: "Delete" })).toBeNull();
+		expect(screen.queryByRole("button", { name: "Submission actions" })).toBeNull();
+		expect(screen.queryByRole("menuitem", { name: "Delete" })).toBeNull();
 		expect(screen.queryByText("Actions")).toBeNull();
 		expect(row.querySelector("svg")).not.toBeNull();
 		expect(within(row).queryAllByRole("button")).toHaveLength(0);
@@ -328,8 +330,8 @@ describe("Submissions permissions", () => {
 
 		expect(screen.queryByText("CSV")).toBeNull();
 		expect(screen.queryByText("JSON")).toBeNull();
-		expect(screen.queryByRole("button", { name: "Toggle status" })).toBeNull();
-		expect(screen.queryByRole("button", { name: "Delete" })).toBeNull();
+		expect(screen.queryByRole("button", { name: "Submission actions" })).toBeNull();
+		expect(screen.queryByRole("menuitem", { name: "Delete" })).toBeNull();
 	});
 
 	it("does not expose controls while a new submissions list is loading", async () => {
@@ -339,8 +341,8 @@ describe("Submissions permissions", () => {
 
 		expect(screen.queryByText("CSV")).toBeNull();
 		expect(screen.queryByText("JSON")).toBeNull();
-		expect(screen.queryByRole("button", { name: "Toggle status" })).toBeNull();
-		expect(screen.queryByRole("button", { name: "Delete" })).toBeNull();
+		expect(screen.queryByRole("button", { name: "Submission actions" })).toBeNull();
+		expect(screen.queryByRole("menuitem", { name: "Delete" })).toBeNull();
 	});
 
 	it("does not expose controls when loading submissions fails", async () => {
@@ -351,8 +353,8 @@ describe("Submissions permissions", () => {
 		expect(screen.getByRole("alert")).toBeTruthy();
 		expect(screen.queryByText("CSV")).toBeNull();
 		expect(screen.queryByText("JSON")).toBeNull();
-		expect(screen.queryByRole("button", { name: "Toggle status" })).toBeNull();
-		expect(screen.queryByRole("button", { name: "Delete" })).toBeNull();
+		expect(screen.queryByRole("button", { name: "Submission actions" })).toBeNull();
+		expect(screen.queryByRole("menuitem", { name: "Delete" })).toBeNull();
 	});
 
 	it.each(["read-only", "failure"])(
@@ -373,8 +375,8 @@ describe("Submissions permissions", () => {
 			);
 			expect(screen.queryByText("CSV")).toBeNull();
 			expect(screen.queryByText("JSON")).toBeNull();
-			expect(screen.queryByRole("button", { name: "Toggle status" })).toBeNull();
-			expect(screen.queryByRole("button", { name: "Delete" })).toBeNull();
+			expect(screen.queryByRole("button", { name: "Submission actions" })).toBeNull();
+			expect(screen.queryByRole("menuitem", { name: "Delete" })).toBeNull();
 		},
 	);
 
@@ -387,13 +389,15 @@ describe("Submissions permissions", () => {
 
 		expect(screen.getByText("CSV")).toBeTruthy();
 		expect(screen.getByText("JSON")).toBeTruthy();
-		expect(screen.getByRole("button", { name: "Toggle status" })).toBeTruthy();
-		expect(screen.getByRole("button", { name: "Delete" })).toBeTruthy();
+		// One actions menu per row instead of bare eye and trash icons.
+		expect(within(row).getByRole("button", { name: "Submission actions" })).toBeTruthy();
+		expect(within(row).getByRole("menuitem", { name: "Delete" })).toBeTruthy();
+		expect(within(row).queryByRole("button", { name: "Delete" })).toBeNull();
 		expect(screen.getByText("Actions")).toBeTruthy();
 
 		fireEvent.click(within(row).getAllByRole("button")[0]!);
 		await settle(await nextRequest("submissions/update"), ok({}));
-		fireEvent.click(screen.getByRole("button", { name: "Toggle status" }));
+		fireEvent.click(within(row).getByRole("menuitem", { name: "Mark as read" }));
 		const update = await nextRequest("submissions/update");
 		expect(update.body.status).toBe("read");
 		await settle(update, ok({}));
