@@ -377,7 +377,7 @@ msgid "{0, plural, one {# matching tag} other {# matching tags}}"
 msgstr "{0, plural, one {# 個符合的標籤} other {# 個符合的標籤}}"
 
 #. placeholder {0}: mcpTools.length
-#: packages/admin/src/components/PluginManager.tsx:536
+#: packages/admin/src/components/PluginManager.tsx:539
 msgid "{0, plural, one {# MCP tool} other {# MCP tools}}"
 msgstr "{0, plural, one {# 個 MCP 工具} other {# 個 MCP 工具}}"
 
@@ -443,7 +443,7 @@ msgstr "{0, plural, one {要求 # 項權限} other {要求 # 項權限}}"
 
 #. placeholder {0}: plugin.capabilities.length
 #: packages/admin/src/components/MarketplaceBrowse.tsx:290
-#: packages/admin/src/components/PluginManager.tsx:550
+#: packages/admin/src/components/PluginManager.tsx:553
 msgid "{0, plural, one {# permission} other {# permissions}}"
 msgstr "{0, plural, one {# 項權限} other {# 項權限}}"
 
@@ -1575,7 +1575,7 @@ msgstr "{siteName} 現在位於 {siteHost}。今後請到那裡登入。"
 msgid "{siteZone} · Your time: {viewerZone}"
 msgstr "{siteZone} · 你的時間：{viewerZone}"
 
-#: packages/admin/src/components/PagedDataTable.tsx:531
+#: packages/admin/src/components/PagedDataTable.tsx:544
 msgid "{size} rows"
 msgstr ""
 
@@ -2829,7 +2829,7 @@ msgstr "明確呼叫這個外掛後，它可以將選取的未儲存編輯器內
 msgid "Agenda"
 msgstr "行程清單"
 
-#: packages/admin/src/components/PluginManager.tsx:647
+#: packages/admin/src/components/PluginManager.tsx:688
 msgid "Agent access"
 msgstr "Agent 存取權"
 
@@ -2977,7 +2977,7 @@ msgstr "所有類型"
 msgid "All uploads finished"
 msgstr "所有上傳都已完成"
 
-#: packages/admin/src/components/PluginManager.tsx:649
+#: packages/admin/src/components/PluginManager.tsx:690
 msgid "Allow MCP tokens with plugin-tool scope to invoke these routes."
 msgstr "允許具有 plugin-tool 權限範圍的 MCP 權杖呼叫這些路由。"
 
@@ -3024,7 +3024,7 @@ msgstr "已指派或重複"
 msgid "Already have an account?"
 msgstr "已經有帳號了嗎？"
 
-#: packages/admin/src/components/PluginManager.tsx:846
+#: packages/admin/src/components/PluginManager.tsx:887
 msgid "Also delete plugin storage data"
 msgstr "同時刪除外掛儲存資料"
 
@@ -3900,7 +3900,7 @@ msgstr "搜尋結果中的標題下方會顯示簡短摘要"
 msgid "Broken references were cleared"
 msgstr "已清除失效的參照"
 
-#: packages/admin/src/components/RegistryBrowse.tsx:106
+#: packages/admin/src/components/RegistryBrowse.tsx:114
 msgid "Browse and install plugins published to the decentralized registry."
 msgstr "瀏覽並安裝發佈至去中心化外掛庫的外掛。"
 
@@ -4190,7 +4190,7 @@ msgstr "無法刪除佈景主題區段"
 msgid "Canonical URL"
 msgstr "標準網址"
 
-#: packages/admin/src/components/PluginManager.tsx:623
+#: packages/admin/src/components/PluginManager.tsx:664
 msgid "Capabilities"
 msgstr "權限"
 
@@ -4960,8 +4960,8 @@ msgstr "程式碼區塊操作"
 msgid "Collapse all"
 msgstr "全部收合"
 
-#: packages/admin/src/components/PluginManager.tsx:606
-#: packages/admin/src/components/PluginManager.tsx:611
+#: packages/admin/src/components/PluginManager.tsx:619
+#: packages/admin/src/components/PluginManager.tsx:624
 msgid "Collapse details"
 msgstr "收合詳細資料"
 
@@ -5056,7 +5056,7 @@ msgstr "已重設欄寬"
 #: packages/admin/src/components/editor/GalleryDetailPanel.tsx:249
 #: packages/admin/src/components/editor/TableControls.tsx:26
 #: packages/admin/src/components/editor/TableControls.tsx:162
-#: packages/admin/src/components/PagedDataTable.tsx:465
+#: packages/admin/src/components/PagedDataTable.tsx:478
 msgid "Columns"
 msgstr "欄"
 
@@ -5201,7 +5201,7 @@ msgstr ""
 msgid "Comments with this status will appear here."
 msgstr "這個狀態的留言會顯示在這裡。"
 
-#: packages/admin/src/components/PagedDataTable.tsx:454
+#: packages/admin/src/components/PagedDataTable.tsx:467
 msgid "Compact"
 msgstr ""
 
@@ -6888,7 +6888,7 @@ msgid "Destination path"
 msgstr "目的地路徑"
 
 #: packages/admin/src/components/CapabilityConsentDialog.tsx:309
-#: packages/admin/src/components/PluginManager.tsx:668
+#: packages/admin/src/components/PluginManager.tsx:709
 msgid "Destructive"
 msgstr "破壞性操作"
 
@@ -6949,11 +6949,11 @@ msgstr "尺寸:"
 msgid "Disable"
 msgstr "停用"
 
-#: packages/admin/src/components/PluginManager.tsx:599
+#: packages/admin/src/components/PluginManager.tsx:612
 msgid "Disable plugin"
 msgstr "停用外掛"
 
-#: packages/admin/src/components/PluginManager.tsx:658
+#: packages/admin/src/components/PluginManager.tsx:699
 msgid "Disable plugin MCP tools"
 msgstr "停用外掛 MCP 工具"
 
@@ -6977,14 +6977,14 @@ msgstr "要停用使用者嗎？"
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:41
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:223
 #: packages/admin/src/components/plugin-store/DeploymentPluginStorePage.tsx:265
-#: packages/admin/src/components/PluginManager.tsx:486
+#: packages/admin/src/components/PluginManager.tsx:488
 #: packages/admin/src/components/Redirects.tsx:723
 #: packages/admin/src/components/users/UserDetail.tsx:205
 #: packages/admin/src/components/users/UserList.tsx:203
 msgid "Disabled"
 msgstr "已停用"
 
-#: packages/admin/src/components/PluginManager.tsx:720
+#: packages/admin/src/components/PluginManager.tsx:761
 msgid "Disabled:"
 msgstr "已停用:"
 
@@ -8009,11 +8009,11 @@ msgstr "啟用留言"
 msgid "Enable full-text search on this collection"
 msgstr "啟用此內容集合的全文搜尋"
 
-#: packages/admin/src/components/PluginManager.tsx:599
+#: packages/admin/src/components/PluginManager.tsx:612
 msgid "Enable plugin"
 msgstr "啟用外掛"
 
-#: packages/admin/src/components/PluginManager.tsx:659
+#: packages/admin/src/components/PluginManager.tsx:700
 msgid "Enable plugin MCP tools"
 msgstr "啟用外掛 MCP 工具"
 
@@ -8441,8 +8441,8 @@ msgstr "已存在"
 msgid "Expand all"
 msgstr "全部展開"
 
-#: packages/admin/src/components/PluginManager.tsx:606
-#: packages/admin/src/components/PluginManager.tsx:611
+#: packages/admin/src/components/PluginManager.tsx:619
+#: packages/admin/src/components/PluginManager.tsx:624
 msgid "Expand details"
 msgstr "展開詳細資料"
 
@@ -9482,7 +9482,7 @@ msgstr "無法載入外掛設定"
 msgid "Failed to load plugins: {0}"
 msgstr "無法載入外掛: {0}"
 
-#: packages/admin/src/components/RegistryBrowse.tsx:131
+#: packages/admin/src/components/RegistryBrowse.tsx:136
 msgid "Failed to load plugins. The registry aggregator may be unreachable."
 msgstr "無法載入外掛。外掛庫彙整器可能無法連線。"
 
@@ -10366,7 +10366,7 @@ msgstr "完成目前正在進行的編輯。"
 #: packages/admin/src/components/ListPaginationFooter.tsx:109
 #: packages/admin/src/components/MediaPickerModal.tsx:1727
 #: packages/admin/src/components/multisite/RolesSection.tsx:199
-#: packages/admin/src/components/PagedDataTable.tsx:535
+#: packages/admin/src/components/PagedDataTable.tsx:548
 msgid "First page"
 msgstr "第一頁"
 
@@ -11021,7 +11021,7 @@ msgstr ""
 msgid "Homepage"
 msgstr "首頁"
 
-#: packages/admin/src/components/PluginManager.tsx:530
+#: packages/admin/src/components/PluginManager.tsx:533
 msgid "Hooks"
 msgstr "Hooks"
 
@@ -11667,7 +11667,7 @@ msgstr "在您的 WordPress 網站安裝 EmDash Exporter 外掛，然後前往 [
 msgid "Installation"
 msgstr "安裝"
 
-#: packages/admin/src/components/RegistryBrowse.tsx:226
+#: packages/admin/src/components/RegistryBrowse.tsx:234
 msgid "Installation is unavailable."
 msgstr "無法安裝。"
 
@@ -11675,18 +11675,18 @@ msgstr "無法安裝。"
 #: packages/admin/src/components/MarketplacePluginDetail.tsx:195
 #: packages/admin/src/components/plugin-store/DeploymentPluginStorePage.tsx:268
 #: packages/admin/src/components/plugin-store/SitePluginStorePage.tsx:130
-#: packages/admin/src/components/RegistryBrowse.tsx:234
+#: packages/admin/src/components/RegistryBrowse.tsx:242
 #: packages/admin/src/components/RegistryPluginDetail.tsx:631
 #: packages/admin/src/router.tsx:3648
 msgid "Installed"
 msgstr "已安裝"
 
 #. placeholder {0}: plugin.marketplaceVersion || plugin.version
-#: packages/admin/src/components/PluginManager.tsx:687
+#: packages/admin/src/components/PluginManager.tsx:728
 msgid "Installed from marketplace (v{0})"
 msgstr "已從市集安裝 (v{0})"
 
-#: packages/admin/src/components/PluginManager.tsx:708
+#: packages/admin/src/components/PluginManager.tsx:749
 msgid "Installed:"
 msgstr "已安裝:"
 
@@ -12100,7 +12100,7 @@ msgstr ""
 msgid "Last edited"
 msgstr "上次編輯"
 
-#: packages/admin/src/components/PluginManager.tsx:714
+#: packages/admin/src/components/PluginManager.tsx:755
 msgid "Last enabled:"
 msgstr "上次啟用時間:"
 
@@ -12115,7 +12115,7 @@ msgstr "上次登入時間"
 #: packages/admin/src/components/ListPaginationFooter.tsx:112
 #: packages/admin/src/components/MediaPickerModal.tsx:1730
 #: packages/admin/src/components/multisite/RolesSection.tsx:202
-#: packages/admin/src/components/PagedDataTable.tsx:547
+#: packages/admin/src/components/PagedDataTable.tsx:560
 msgid "Last page"
 msgstr "最後一頁"
 
@@ -12415,7 +12415,7 @@ msgstr ""
 #: packages/admin/src/components/MediaUsedIn.tsx:248
 #: packages/admin/src/components/multisite/SiteSettingsFields.tsx:209
 #: packages/admin/src/components/Redirects.tsx:868
-#: packages/admin/src/components/RegistryBrowse.tsx:179
+#: packages/admin/src/components/RegistryBrowse.tsx:187
 #: packages/admin/src/components/settings/transfer/ApprovalsSection.tsx:134
 #: packages/admin/src/components/ThemeMarketplaceBrowse.tsx:170
 #: packages/admin/src/routes/bylines.tsx:510
@@ -12616,10 +12616,10 @@ msgstr "正在載入小工具…"
 #: packages/admin/src/components/multisite/SiteSettingsFields.tsx:173
 #: packages/admin/src/components/multisite/SiteSettingsFields.tsx:209
 #: packages/admin/src/components/PagedDataTable.tsx:231
-#: packages/admin/src/components/PagedDataTable.tsx:402
+#: packages/admin/src/components/PagedDataTable.tsx:415
 #: packages/admin/src/components/PortableTextEditor.tsx:1975
 #: packages/admin/src/components/Redirects.tsx:868
-#: packages/admin/src/components/RegistryBrowse.tsx:179
+#: packages/admin/src/components/RegistryBrowse.tsx:187
 #: packages/admin/src/components/releases/ReleasePanel.tsx:159
 #: packages/admin/src/components/releases/ReleasesPage.tsx:146
 #: packages/admin/src/components/review/ReviewQueue.tsx:41
@@ -12896,7 +12896,7 @@ msgid "Markdown"
 msgstr "Markdown"
 
 #: packages/admin/src/components/MarketplaceBrowse.tsx:87
-#: packages/admin/src/components/PluginManager.tsx:487
+#: packages/admin/src/components/PluginManager.tsx:489
 msgid "Marketplace"
 msgstr "市集"
 
@@ -13845,7 +13845,7 @@ msgstr "下個月"
 #: packages/admin/src/components/MediaPickerModal.tsx:1729
 #: packages/admin/src/components/multisite/GroupLibraryPage.tsx:520
 #: packages/admin/src/components/multisite/RolesSection.tsx:201
-#: packages/admin/src/components/PagedDataTable.tsx:545
+#: packages/admin/src/components/PagedDataTable.tsx:558
 msgid "Next page"
 msgstr "下一頁"
 
@@ -14389,7 +14389,7 @@ msgstr "找不到外掛"
 msgid "No plugins found yet. Add a repository and a token, then check for updates."
 msgstr ""
 
-#: packages/admin/src/components/RegistryBrowse.tsx:153
+#: packages/admin/src/components/RegistryBrowse.tsx:161
 msgid "No plugins have been published to this registry yet."
 msgstr "這個外掛庫中尚未發佈任何外掛。"
 
@@ -14397,7 +14397,7 @@ msgstr "這個外掛庫中尚未發佈任何外掛。"
 msgid "No plugins listed yet"
 msgstr ""
 
-#: packages/admin/src/components/RegistryBrowse.tsx:152
+#: packages/admin/src/components/RegistryBrowse.tsx:160
 msgid "No plugins match \"{debouncedQuery}\"."
 msgstr "找不到符合「{debouncedQuery}」的外掛。"
 
@@ -15265,7 +15265,7 @@ msgstr ""
 msgid "Ownership"
 msgstr "所有權"
 
-#: packages/admin/src/components/PluginManager.tsx:696
+#: packages/admin/src/components/PluginManager.tsx:737
 msgid "Package"
 msgstr "套件"
 
@@ -15307,8 +15307,8 @@ msgid "Page size"
 msgstr "每頁項目數"
 
 #: packages/admin/src/components/dashboard/CompanyInsights.tsx:141
-#: packages/admin/src/components/PagedDataTable.tsx:516
-#: packages/admin/src/components/PluginManager.tsx:518
+#: packages/admin/src/components/PagedDataTable.tsx:529
+#: packages/admin/src/components/PluginManager.tsx:521
 #: packages/admin/src/components/tasks/ForMePage.tsx:106
 #: packages/admin/src/components/WordPressImport.tsx:1416
 msgid "Pages"
@@ -15739,7 +15739,9 @@ msgstr "找不到外掛"
 msgid "Plugin not found. The publisher or slug may be incorrect."
 msgstr "找不到外掛。發行者或代稱可能不正確。"
 
-#: packages/admin/src/components/PluginManager.tsx:587
+#: packages/admin/src/components/PluginManager.tsx:596
+#: packages/admin/src/components/PluginManager.tsx:597
+#: packages/admin/src/components/PluginManager.tsx:655
 msgid "Plugin pages"
 msgstr "外掛頁面"
 
@@ -15753,7 +15755,7 @@ msgstr "無法使用外掛面板。"
 msgid "Plugin Permissions"
 msgstr "外掛權限"
 
-#: packages/admin/src/components/RegistryBrowse.tsx:104
+#: packages/admin/src/components/RegistryBrowse.tsx:112
 #: packages/admin/src/router.tsx:3666
 msgid "Plugin Registry"
 msgstr "外掛庫"
@@ -15985,7 +15987,7 @@ msgstr "上個月"
 #: packages/admin/src/components/MediaPickerModal.tsx:1728
 #: packages/admin/src/components/multisite/GroupLibraryPage.tsx:511
 #: packages/admin/src/components/multisite/RolesSection.tsx:200
-#: packages/admin/src/components/PagedDataTable.tsx:541
+#: packages/admin/src/components/PagedDataTable.tsx:554
 msgid "Previous page"
 msgstr "上一頁"
 
@@ -16119,11 +16121,6 @@ msgstr "要立即發佈嗎？"
 msgid "Publish, unpublish, schedule, and unschedule content"
 msgstr "發佈、取消發佈、排程及取消排程內容"
 
-#. js-lingui-explicit-id
-#: packages/admin/src/locales/server.ts:91
-msgid "visualEditing.published"
-msgstr "已發佈"
-
 #: packages/admin/src/components/calendar/CalendarEntry.tsx:43
 #: packages/admin/src/components/calendar/CalendarEntryPanel.tsx:228
 #: packages/admin/src/components/calendar/CalendarReleases.tsx:54
@@ -16142,6 +16139,11 @@ msgstr "已發佈"
 #: packages/admin/src/components/revisions/RevisionViewBar.tsx:177
 #: packages/admin/src/router.tsx:2097
 msgid "Published"
+msgstr "已發佈"
+
+#. js-lingui-explicit-id
+#: packages/admin/src/locales/server.ts:91
+msgid "visualEditing.published"
 msgstr "已發佈"
 
 #. placeholder {0}: formatPublishingInstantWithZone(release.publishedAt, i18n.locale)
@@ -16530,7 +16532,7 @@ msgid "Registration was cancelled or timed out. Please try again."
 msgstr "註冊已取消或逾時。請再試一次。"
 
 #: packages/admin/src/components/PluginManager.tsx:229
-#: packages/admin/src/components/PluginManager.tsx:488
+#: packages/admin/src/components/PluginManager.tsx:490
 #: packages/admin/src/components/Sidebar.tsx:669
 #: packages/admin/src/router.tsx:3666
 msgid "Registry"
@@ -17745,7 +17747,7 @@ msgstr ""
 msgid "Rolled back to the version from {0}"
 msgstr ""
 
-#: packages/admin/src/components/PagedDataTable.tsx:457
+#: packages/admin/src/components/PagedDataTable.tsx:470
 msgid "Roomy"
 msgstr ""
 
@@ -17756,7 +17758,7 @@ msgstr "可透過網址存取"
 #. placeholder {0}: tool.route
 #. placeholder {1}: tool.permission
 #: packages/admin/src/components/CapabilityConsentDialog.tsx:305
-#: packages/admin/src/components/PluginManager.tsx:672
+#: packages/admin/src/components/PluginManager.tsx:713
 msgid "Route: {0} · Permission: {1}"
 msgstr "路由: {0} · 權限: {1}"
 
@@ -17775,12 +17777,12 @@ msgstr "已在下方新增列"
 
 #: packages/admin/src/components/editor/TableControls.tsx:25
 #: packages/admin/src/components/editor/TableControls.tsx:162
-#: packages/admin/src/components/PagedDataTable.tsx:446
+#: packages/admin/src/components/PagedDataTable.tsx:459
 msgid "Rows"
 msgstr "列"
 
 #: packages/admin/src/components/multisite/GroupLibraryPage.tsx:496
-#: packages/admin/src/components/PagedDataTable.tsx:527
+#: packages/admin/src/components/PagedDataTable.tsx:540
 msgid "Rows per page"
 msgstr ""
 
@@ -18339,12 +18341,12 @@ msgid "Search people"
 msgstr ""
 
 #: packages/admin/src/components/MarketplaceBrowse.tsx:103
-#: packages/admin/src/components/RegistryBrowse.tsx:120
+#: packages/admin/src/components/RegistryBrowse.tsx:128
 msgid "Search plugins"
 msgstr "搜尋外掛"
 
 #: packages/admin/src/components/MarketplaceBrowse.tsx:99
-#: packages/admin/src/components/RegistryBrowse.tsx:116
+#: packages/admin/src/components/RegistryBrowse.tsx:124
 msgid "Search plugins..."
 msgstr "搜尋外掛…"
 
@@ -18955,7 +18957,9 @@ msgstr "正在設定…"
 #: packages/admin/src/components/ContentTypeEditor.tsx:512
 #: packages/admin/src/components/Header.tsx:181
 #: packages/admin/src/components/multisite/RolesSection.tsx:489
-#: packages/admin/src/components/PluginManager.tsx:576
+#: packages/admin/src/components/PluginManager.tsx:581
+#: packages/admin/src/components/PluginManager.tsx:582
+#: packages/admin/src/components/PluginManager.tsx:644
 #: packages/admin/src/components/Settings.tsx:56
 #: packages/admin/src/components/Sidebar.tsx:685
 #: packages/admin/src/components/WordPressImport.tsx:1893
@@ -19704,7 +19708,7 @@ msgstr "可排序項目"
 #: packages/admin/src/components/editor/ImageDetailPanel.tsx:569
 #: packages/admin/src/components/editor/ImageDetailPanel.tsx:791
 #: packages/admin/src/components/MarketplacePluginDetail.tsx:236
-#: packages/admin/src/components/PluginManager.tsx:684
+#: packages/admin/src/components/PluginManager.tsx:725
 #: packages/admin/src/components/Redirects.tsx:825
 #: packages/admin/src/components/SectionEditor.tsx:301
 msgid "Source"
@@ -20043,7 +20047,7 @@ msgstr "已插入表格"
 msgid "Table size"
 msgstr "表格大小"
 
-#: packages/admin/src/components/PagedDataTable.tsx:438
+#: packages/admin/src/components/PagedDataTable.tsx:451
 msgid "Table view"
 msgstr ""
 
@@ -20702,7 +20706,7 @@ msgstr ""
 msgid "The public address of your site, used for links in emails and plugins, sitemaps, and absolute URLs in search and social metadata"
 msgstr "網站的公開網址，用於電子郵件與外掛中的連結、網站地圖，以及搜尋和社群中繼資料中的絕對網址"
 
-#: packages/admin/src/components/RegistryBrowse.tsx:219
+#: packages/admin/src/components/RegistryBrowse.tsx:227
 #: packages/admin/src/components/RegistryPluginDetail.tsx:549
 msgid "The publisher identity cannot be verified."
 msgstr "無法驗證發佈者身分。"
@@ -21333,7 +21337,7 @@ msgstr "這個外掛尚未開放使用"
 msgid "This plugin requires no special permissions."
 msgstr "此外掛不需要特殊權限。"
 
-#: packages/admin/src/components/PluginManager.tsx:498
+#: packages/admin/src/components/PluginManager.tsx:500
 msgid "This publisher identity no longer resolves."
 msgstr "這個發佈者身分已無法解析。"
 
@@ -21534,7 +21538,7 @@ msgstr "這會永久刪除「{0}」。此動作無法復原。"
 msgid "This will permanently delete this comment. This action cannot be undone."
 msgstr "這會永久刪除這則留言。此動作無法復原。"
 
-#: packages/admin/src/components/PluginManager.tsx:836
+#: packages/admin/src/components/PluginManager.tsx:877
 msgid "This will remove the plugin and its bundle from your site."
 msgstr "這會從您的網站移除此外掛及其套件組合。"
 
@@ -21997,16 +22001,16 @@ msgid "Unfinished media uploads were left out"
 msgstr "未完成的媒體上傳未納入"
 
 #: packages/admin/src/components/MarketplacePluginDetail.tsx:202
-#: packages/admin/src/components/PluginManager.tsx:738
-#: packages/admin/src/components/PluginManager.tsx:837
+#: packages/admin/src/components/PluginManager.tsx:779
+#: packages/admin/src/components/PluginManager.tsx:878
 msgid "Uninstall"
 msgstr "解除安裝"
 
-#: packages/admin/src/components/PluginManager.tsx:835
+#: packages/admin/src/components/PluginManager.tsx:876
 msgid "Uninstall {pluginName}?"
 msgstr "要解除安裝 {pluginName} 嗎？"
 
-#: packages/admin/src/components/PluginManager.tsx:838
+#: packages/admin/src/components/PluginManager.tsx:879
 msgid "Uninstalling..."
 msgstr "正在解除安裝…"
 
@@ -22262,7 +22266,7 @@ msgid "Update this redirect rule."
 msgstr "更新此重新導向規則。"
 
 #. placeholder {0}: updateInfo.latest
-#: packages/admin/src/components/PluginManager.tsx:568
+#: packages/admin/src/components/PluginManager.tsx:572
 msgid "Update to v{0}"
 msgstr "更新至 v{0}"
 
@@ -22299,7 +22303,7 @@ msgid "Updating usage"
 msgstr "正在更新使用情況"
 
 #: packages/admin/src/components/CapabilityConsentDialog.tsx:347
-#: packages/admin/src/components/PluginManager.tsx:568
+#: packages/admin/src/components/PluginManager.tsx:572
 #: packages/admin/src/components/SandboxedPluginPage.tsx:238
 #: packages/admin/src/components/SandboxedPluginPage.tsx:242
 #: packages/admin/src/components/SandboxedPluginWidget.tsx:129
@@ -22736,7 +22740,7 @@ msgid "v{0}"
 msgstr "v{0}"
 
 #. placeholder {0}: updateInfo.latest
-#: packages/admin/src/components/PluginManager.tsx:491
+#: packages/admin/src/components/PluginManager.tsx:493
 msgid "v{0} available"
 msgstr "已有 v{0} 可用"
 
@@ -22854,7 +22858,7 @@ msgstr "影片上傳失敗，請再試一次。"
 #: packages/admin/src/components/multisite/GroupLibraryPage.tsx:315
 #: packages/admin/src/components/multisite/RolesSection.tsx:49
 #: packages/admin/src/components/multisite/RolesSection.tsx:351
-#: packages/admin/src/components/PagedDataTable.tsx:442
+#: packages/admin/src/components/PagedDataTable.tsx:455
 msgid "View"
 msgstr ""
 
@@ -23283,7 +23287,7 @@ msgid "Widget updated"
 msgstr "已更新小工具"
 
 #: packages/admin/src/components/AdminCommandPalette.tsx:190
-#: packages/admin/src/components/PluginManager.tsx:524
+#: packages/admin/src/components/PluginManager.tsx:527
 #: packages/admin/src/components/settings/transfer/labels.ts:31
 #: packages/admin/src/components/settings/transfer/labels.ts:91
 #: packages/admin/src/components/Sidebar.tsx:587
