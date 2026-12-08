@@ -16,9 +16,9 @@ import {
 
 import { getPublicOrigin } from "#api/public-url.js";
 import {
-	DESKTOP_HANDOFF_COOKIE,
-	DESKTOP_HANDOFF_COOKIE_PATH,
 	DESKTOP_HANDOFF_PROVIDER,
+	readDesktopRequest,
+	savePendingDesktop,
 } from "#auth/desktop-handoff.js";
 import { getOAuthEnv } from "#auth/oauth-env.js";
 import {
@@ -169,11 +169,21 @@ export const GET: APIRoute = async ({ params, request, locals, cookies, redirect
 			providers,
 		};
 
-		// A desktop sign-in (desktop/start) continues here with `desktop=1`. Any
-		// other sign-in forgets an unfinished desktop one, so the callback signs
-		// this browser in rather than handing the session to an app.
-		if (url.searchParams.get("desktop") !== "1" || provider !== DESKTOP_HANDOFF_PROVIDER) {
-			cookies.delete(DESKTOP_HANDOFF_COOKIE, { path: DESKTOP_HANDOFF_COOKIE_PATH });
+		// A desktop sign-in (desktop/start) continues here with `desktop=1` and
+		// the app's request, checked again. It is kept server-side with this
+		// flow's OAuth state, so only this flow's callback can hand it on.
+		let desktopRequest = null;
+		if (url.searchParams.get("desktop") === "1") {
+			const read =
+				provider === DESKTOP_HANDOFF_PROVIDER
+					? readDesktopRequest(emdash.config, url.searchParams)
+					: null;
+			if (!read?.ok) {
+				return redirect(
+					`${errorRedirectBase}?error=invalid_request&message=${encodeURIComponent("This desktop sign-in request is not valid. Start again from the app.")}`,
+				);
+			}
+			desktopRequest = read.request;
 		}
 
 		const stateStore = createOAuthStateStore(emdash.db);
@@ -186,8 +196,18 @@ export const GET: APIRoute = async ({ params, request, locals, cookies, redirect
 		const inviteToken = rawInvite && INVITE_TOKEN_REGEX.test(rawInvite) ? rawInvite : undefined;
 
 		const { url: authUrl, state } = await createAuthorizationUrl(config, provider, stateStore, {
-			inviteToken,
+			inviteToken: desktopRequest ? undefined : inviteToken,
 		});
+
+		let providerUrl = authUrl;
+		if (desktopRequest) {
+			await savePendingDesktop(emdash.db, state, desktopRequest);
+			// Always show Google's account chooser for an app sign-in, so it never
+			// completes silently for someone already signed in to Google.
+			const chooser = new URL(authUrl);
+			chooser.searchParams.set("prompt", "select_account");
+			providerUrl = chooser.toString();
+		}
 
 		// Lax, not Strict: the provider's redirect back is a cross-site navigation.
 		// `secure` follows the public origin because the request URL can be
@@ -202,7 +222,7 @@ export const GET: APIRoute = async ({ params, request, locals, cookies, redirect
 			maxAge: OAUTH_STATE_TTL_MS / 1000,
 		});
 
-		return redirect(authUrl);
+		return redirect(providerUrl);
 	} catch (error) {
 		console.error("OAuth initiation error:", error);
 		return redirect(

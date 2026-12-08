@@ -45,6 +45,9 @@ async function readBody(
 			form: true,
 		};
 	}
+	if (!type.startsWith("application/json")) {
+		return { code: undefined, state: undefined, verifier: undefined, form: false };
+	}
 	const body: unknown = await request.json().catch(() => null);
 	if (!body || typeof body !== "object") {
 		return { code: undefined, state: undefined, verifier: undefined, form: false };
@@ -124,6 +127,21 @@ export const POST: APIRoute = async ({ request, locals, session }) => {
 		.where("id", "=", result.userId)
 		.executeTakeFirst();
 	if (!user || user.disabled) {
+		await recordSignInFailure(emdash.db, { ip, endpoint: "desktop/exchange" }).catch((error) =>
+			console.error("[desktop-handoff] counting the failure failed:", error),
+		);
+		await audit
+			.log({
+				actorId: result.userId,
+				actorIp: ip ?? undefined,
+				actorToken: null,
+				action: "desktop_sign_in",
+				resourceType: "user",
+				resourceId: result.userId,
+				details: { reason: "account_disabled" },
+				status: "denied",
+			})
+			.catch((error) => console.error("[desktop-handoff] audit failed:", error));
 		return fail(403, "ACCOUNT_DISABLED", FAILED_MESSAGE);
 	}
 

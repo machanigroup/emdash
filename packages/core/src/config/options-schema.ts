@@ -11,7 +11,7 @@ import { z } from "zod";
 
 import { HEX_COLOR } from "../astro/admin-accent.js";
 import type { EmDashConfig } from "../astro/integration/runtime.js";
-import { isCustomSchemeRedirect } from "../auth/desktop-handoff.js";
+import { isPrivateUseRedirect } from "../auth/desktop-handoff.js";
 
 function isObject(value: unknown): value is Record<string, unknown> {
 	return typeof value === "object" && value !== null && !Array.isArray(value);
@@ -62,10 +62,11 @@ const configShape = {
 	trustedProxyHeaders: stringList,
 	desktopSignIn: z.object({
 		redirects: z.array(
-			z.string().refine(isCustomSchemeRedirect, {
-				error: 'Expected a custom-scheme address with no query, such as "myapp://auth"',
+			z.string().refine(isPrivateUseRedirect, {
+				error: 'Expected a private-use scheme address with no query, such as "myapp-cms://auth"',
 			}),
 		),
+		appName: z.string().optional(),
 	}),
 	sessions: z.object({
 		maxAgeSeconds: z.number({ error: "Expected a number of seconds" }).positive().optional(),

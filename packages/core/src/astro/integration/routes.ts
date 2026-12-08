@@ -1598,6 +1598,11 @@ export function injectBuiltinAuthRoutes(injectRoute: InjectRoute): void {
 	});
 
 	injectRoute({
+		pattern: "/_emdash/api/auth/desktop/confirm",
+		entrypoint: resolveRoute("api/auth/desktop/confirm.ts"),
+	});
+
+	injectRoute({
 		pattern: "/_emdash/api/auth/desktop/exchange",
 		entrypoint: resolveRoute("api/auth/desktop/exchange.ts"),
 	});

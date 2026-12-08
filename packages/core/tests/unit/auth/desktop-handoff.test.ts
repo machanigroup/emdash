@@ -1,20 +1,24 @@
 import { Role } from "@emdash-cms/auth";
 import { createKyselyAdapter, type AuthTables } from "@emdash-cms/auth/adapters/kysely";
 import type { Kysely } from "kysely";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 
 import {
+	DESKTOP_CONFIRM_TTL_MS,
 	DESKTOP_HANDOFF_CODE_TTL_MS,
-	DESKTOP_HANDOFF_COOKIE,
 	DESKTOP_HANDOFF_TYPE,
+	DESKTOP_PENDING_TYPE,
 	allowedDesktopRedirects,
-	decodePendingHandoff,
-	encodePendingHandoff,
+	createConfirmation,
 	handoffRedirectUrl,
-	isCustomSchemeRedirect,
+	hashChallenge,
+	isPrivateUseRedirect,
 	mintHandoffCode,
 	pkceChallenge,
 	redeemHandoffCode,
+	savePendingDesktop,
+	takeConfirmation,
+	takePendingDesktop,
 } from "../../../src/auth/desktop-handoff.js";
 import { OptionsRepository } from "../../../src/database/repositories/options.js";
 import type { Database } from "../../../src/database/types.js";
@@ -31,6 +35,11 @@ const ENV = {
 	EMDASH_OAUTH_GOOGLE_CLIENT_ID: "client-id",
 	EMDASH_OAUTH_GOOGLE_CLIENT_SECRET: "client-secret",
 };
+
+let CHALLENGE_HASH = "";
+beforeAll(async () => {
+	CHALLENGE_HASH = await hashChallenge(CHALLENGE);
+});
 
 function redirect(url: string): Response {
 	return new Response(null, { status: 302, headers: { Location: url } });
@@ -80,7 +89,7 @@ describe("desktop handoff codes", () => {
 	});
 
 	it("redeems a code once, for the user and state it was minted for", async () => {
-		const code = await mintHandoffCode(db, { userId, state: STATE, challenge: CHALLENGE });
+		const code = await mintHandoffCode(db, { userId, state: STATE, challengeHash: CHALLENGE_HASH });
 		expect(code).toMatch(/^[A-Za-z0-9_-]{43}$/);
 
 		await expect(
@@ -98,7 +107,7 @@ describe("desktop handoff codes", () => {
 	});
 
 	it("stores only hashes of the code and the state", async () => {
-		const code = await mintHandoffCode(db, { userId, state: STATE, challenge: CHALLENGE });
+		const code = await mintHandoffCode(db, { userId, state: STATE, challengeHash: CHALLENGE_HASH });
 		const rows = await db.selectFrom("auth_challenges").selectAll().execute();
 		expect(rows).toHaveLength(1);
 		expect(rows[0]!.type).toBe(DESKTOP_HANDOFF_TYPE);
@@ -108,7 +117,12 @@ describe("desktop handoff codes", () => {
 
 	it("expires after 60 seconds, and the expired code is gone", async () => {
 		const now = Date.now();
-		const code = await mintHandoffCode(db, { userId, state: STATE, challenge: CHALLENGE, now });
+		const code = await mintHandoffCode(db, {
+			userId,
+			state: STATE,
+			challengeHash: CHALLENGE_HASH,
+			now,
+		});
 
 		await expect(
 			redeemHandoffCode(db, {
@@ -128,7 +142,12 @@ describe("desktop handoff codes", () => {
 
 	it("is still valid just before it expires", async () => {
 		const now = Date.now();
-		const code = await mintHandoffCode(db, { userId, state: STATE, challenge: CHALLENGE, now });
+		const code = await mintHandoffCode(db, {
+			userId,
+			state: STATE,
+			challengeHash: CHALLENGE_HASH,
+			now,
+		});
 		await expect(
 			redeemHandoffCode(db, {
 				code,
@@ -140,7 +159,7 @@ describe("desktop handoff codes", () => {
 	});
 
 	it("refuses another state and uses the code up", async () => {
-		const code = await mintHandoffCode(db, { userId, state: STATE, challenge: CHALLENGE });
+		const code = await mintHandoffCode(db, { userId, state: STATE, challengeHash: CHALLENGE_HASH });
 		await expect(
 			redeemHandoffCode(db, { code, verifier: VERIFIER, state: "another-state-0123456789" }),
 		).resolves.toEqual({ ok: false, reason: "state_mismatch", userId });
@@ -153,7 +172,7 @@ describe("desktop handoff codes", () => {
 	});
 
 	it("refuses unknown and malformed codes and states", async () => {
-		await mintHandoffCode(db, { userId, state: STATE, challenge: CHALLENGE });
+		await mintHandoffCode(db, { userId, state: STATE, challengeHash: CHALLENGE_HASH });
 		for (const [code, state] of [
 			["A".repeat(43), STATE],
 			["short", STATE],
@@ -194,7 +213,7 @@ describe("desktop handoff codes", () => {
 	});
 
 	it("refuses a wrong verifier and uses the code up", async () => {
-		const code = await mintHandoffCode(db, { userId, state: STATE, challenge: CHALLENGE });
+		const code = await mintHandoffCode(db, { userId, state: STATE, challengeHash: CHALLENGE_HASH });
 		await expect(
 			redeemHandoffCode(db, { code, state: STATE, verifier: "x".repeat(43) }),
 		).resolves.toEqual({ ok: false, reason: "verifier_mismatch", userId });
@@ -204,7 +223,7 @@ describe("desktop handoff codes", () => {
 	});
 
 	it("refuses a missing or malformed verifier without looking the code up", async () => {
-		const code = await mintHandoffCode(db, { userId, state: STATE, challenge: CHALLENGE });
+		const code = await mintHandoffCode(db, { userId, state: STATE, challengeHash: CHALLENGE_HASH });
 		for (const verifier of [undefined, "", "short", "a".repeat(129), `${"a".repeat(42)}!`]) {
 			await expect(redeemHandoffCode(db, { code, state: STATE, verifier })).resolves.toEqual({
 				ok: false,
@@ -217,7 +236,7 @@ describe("desktop handoff codes", () => {
 	});
 
 	it("stores the challenge only as a hash", async () => {
-		await mintHandoffCode(db, { userId, state: STATE, challenge: CHALLENGE });
+		await mintHandoffCode(db, { userId, state: STATE, challengeHash: CHALLENGE_HASH });
 		const row = await db.selectFrom("auth_challenges").selectAll().executeTakeFirstOrThrow();
 		expect(row.data).not.toContain(CHALLENGE);
 	});
@@ -227,10 +246,10 @@ describe("desktop handoff codes", () => {
 		await mintHandoffCode(db, {
 			userId,
 			state: STATE,
-			challenge: CHALLENGE,
+			challengeHash: CHALLENGE_HASH,
 			now: now - 10 * 60_000,
 		});
-		await mintHandoffCode(db, { userId, state: STATE, challenge: CHALLENGE, now });
+		await mintHandoffCode(db, { userId, state: STATE, challengeHash: CHALLENGE_HASH, now });
 		const rows = await db
 			.selectFrom("auth_challenges")
 			.select("challenge")
@@ -241,43 +260,34 @@ describe("desktop handoff codes", () => {
 });
 
 describe("desktop redirects", () => {
-	it("accepts only custom schemes with no query or fragment", () => {
-		expect(isCustomSchemeRedirect(REDIRECT)).toBe(true);
+	it("accepts only private-use schemes with no query or fragment", () => {
+		expect(isPrivateUseRedirect(REDIRECT)).toBe(true);
+		expect(isPrivateUseRedirect("com.example.app:/auth")).toBe(true);
 		for (const bad of [
 			"https://evil.example/auth",
 			"http://localhost/auth",
 			"javascript:alert(1)",
 			"data:text/html,x",
 			"file:///etc/passwd",
+			"x-safari-https://evil.example",
+			"googlechrome://evil.example",
+			"myapp://auth",
 			"machanigroup-cms://auth?x=1",
 			"machanigroup-cms://auth#x",
 			"machanigroup-cms://user:pw@auth",
 			"not a url",
 		]) {
-			expect(isCustomSchemeRedirect(bad), bad).toBe(false);
+			expect(isPrivateUseRedirect(bad), bad).toBe(false);
 		}
 	});
 
-	it("reads the site's registered redirects and drops web addresses", () => {
+	it("reads the site's registered redirects and drops anything else", () => {
 		expect(allowedDesktopRedirects({})).toEqual([]);
 		expect(
-			allowedDesktopRedirects({ desktopSignIn: { redirects: [REDIRECT, "https://evil.example"] } }),
+			allowedDesktopRedirects({
+				desktopSignIn: { redirects: [REDIRECT, "https://evil.example", "googlechrome://x"] },
+			}),
 		).toEqual([REDIRECT]);
-	});
-
-	it("round-trips a pending sign-in only for a registered redirect", () => {
-		const value = encodePendingHandoff(REDIRECT, STATE, CHALLENGE);
-		expect(decodePendingHandoff(CONFIG, value)).toEqual({
-			redirect: REDIRECT,
-			state: STATE,
-			challenge: CHALLENGE,
-		});
-		expect(decodePendingHandoff({}, value)).toBeNull();
-		expect(
-			decodePendingHandoff(CONFIG, encodePendingHandoff("other-app://auth", STATE, CHALLENGE)),
-		).toBeNull();
-		expect(decodePendingHandoff(CONFIG, "garbage")).toBeNull();
-		expect(decodePendingHandoff(CONFIG, undefined)).toBeNull();
 	});
 
 	it("adds the code and state to the redirect", () => {
@@ -285,6 +295,76 @@ describe("desktop redirects", () => {
 		expect(url.protocol).toBe("machanigroup-cms:");
 		expect(url.searchParams.get("code")).toBe("C".repeat(43));
 		expect(url.searchParams.get("state")).toBe(STATE);
+	});
+});
+
+describe("pending desktop sign-ins and confirmations", () => {
+	let db: Kysely<Database>;
+	let userId: string;
+
+	beforeEach(async () => {
+		db = await setupTestDatabase();
+		const adapter = createKyselyAdapter(db as unknown as Kysely<AuthTables>);
+		userId = (
+			await adapter.createUser({
+				email: "editor@example.com",
+				role: Role.EDITOR,
+				emailVerified: true,
+			})
+		).id;
+	});
+
+	afterEach(async () => {
+		await teardownTestDatabase(db);
+	});
+
+	const request = { redirect: REDIRECT, state: STATE, challenge: CHALLENGE };
+
+	it("keeps a pending sign-in server-side, keyed by the OAuth state, and hands it out once", async () => {
+		await savePendingDesktop(db, "oauth-state-1", request);
+		const row = await db.selectFrom("auth_challenges").selectAll().executeTakeFirstOrThrow();
+		expect(row.type).toBe(DESKTOP_PENDING_TYPE);
+		expect(row.challenge).not.toContain("oauth-state-1");
+		expect(row.data).not.toContain(CHALLENGE);
+
+		await expect(takePendingDesktop(db, CONFIG, "other-oauth-state")).resolves.toBeNull();
+		await expect(takePendingDesktop(db, CONFIG, "oauth-state-1")).resolves.toEqual({
+			redirect: REDIRECT,
+			state: STATE,
+			challengeHash: CHALLENGE_HASH,
+		});
+		await expect(takePendingDesktop(db, CONFIG, "oauth-state-1")).resolves.toBeNull();
+	});
+
+	it("drops a pending sign-in whose redirect the site no longer allows", async () => {
+		await savePendingDesktop(db, "oauth-state-2", request);
+		await expect(takePendingDesktop(db, {}, "oauth-state-2")).resolves.toBeNull();
+	});
+
+	it("hands a confirmation out once, and not after it expires", async () => {
+		const now = Date.now();
+		const token = await createConfirmation(
+			db,
+			{ userId, redirect: REDIRECT, state: STATE, challengeHash: CHALLENGE_HASH },
+			now,
+		);
+		await expect(takeConfirmation(db, CONFIG, token, now)).resolves.toEqual({
+			userId,
+			redirect: REDIRECT,
+			state: STATE,
+			challengeHash: CHALLENGE_HASH,
+		});
+		await expect(takeConfirmation(db, CONFIG, token, now)).resolves.toBeNull();
+
+		const late = await createConfirmation(
+			db,
+			{ userId, redirect: REDIRECT, state: STATE, challengeHash: CHALLENGE_HASH },
+			now,
+		);
+		await expect(
+			takeConfirmation(db, CONFIG, late, now + DESKTOP_CONFIRM_TTL_MS + 1),
+		).resolves.toBeNull();
+		await expect(takeConfirmation(db, CONFIG, "garbage", now)).resolves.toBeNull();
 	});
 });
 
@@ -334,15 +414,18 @@ describe("desktop sign-in routes", () => {
 	async function loadRoutes() {
 		vi.resetModules();
 		vi.doMock("virtual:emdash/env", () => ({ env: ENV }));
-		const [desktopStart, desktopExchange, oauthStart, oauthCallback] = await Promise.all([
-			import("../../../src/astro/routes/api/auth/desktop/start.js"),
-			import("../../../src/astro/routes/api/auth/desktop/exchange.js"),
-			import("../../../src/astro/routes/api/auth/oauth/[provider].js"),
-			import("../../../src/astro/routes/api/auth/oauth/[provider]/callback.js"),
-		]);
+		const [desktopStart, desktopExchange, desktopConfirm, oauthStart, oauthCallback] =
+			await Promise.all([
+				import("../../../src/astro/routes/api/auth/desktop/start.js"),
+				import("../../../src/astro/routes/api/auth/desktop/exchange.js"),
+				import("../../../src/astro/routes/api/auth/desktop/confirm.js"),
+				import("../../../src/astro/routes/api/auth/oauth/[provider].js"),
+				import("../../../src/astro/routes/api/auth/oauth/[provider]/callback.js"),
+			]);
 		return {
 			desktopStart: desktopStart.GET,
 			exchange: desktopExchange.POST,
+			confirm: desktopConfirm.POST,
 			oauthStart: oauthStart.GET,
 			callback: oauthCallback.GET,
 		};
@@ -370,27 +453,66 @@ describe("desktop sign-in routes", () => {
 		);
 	}
 
-	/** Runs the whole browser side and returns where the callback sends the browser. */
-	async function signInInBrowser(b: Browser, startQuery?: string): Promise<string> {
+	/** The browser side up to the callback: the callback's response and Google's URL. */
+	async function toCallback(
+		b: Browser,
+		startQuery?: string,
+	): Promise<{ response: Response; googleUrl: URL }> {
 		const routes = await loadRoutes();
 		let oauthPath = "/_emdash/api/auth/oauth/google";
 		if (startQuery !== undefined) {
 			const started = await start(b, startQuery);
 			oauthPath = started.headers.get("Location") ?? "";
 		}
-		const oauthUrl = new URL(oauthPath, ORIGIN);
 		const toGoogle = await routes.oauthStart(
-			ctx(b, new Request(oauthUrl), { params: { provider: "google" } }),
+			ctx(b, new Request(new URL(oauthPath, ORIGIN)), { params: { provider: "google" } }),
 		);
-		const state = new URL(toGoogle.headers.get("Location") ?? "").searchParams.get("state");
-		const finished = await routes.callback(
+		const googleUrl = new URL(toGoogle.headers.get("Location") ?? "");
+		const state = googleUrl.searchParams.get("state");
+		const response = await routes.callback(
 			ctx(
 				b,
 				new Request(`${ORIGIN}/_emdash/api/auth/oauth/google/callback?code=g-code&state=${state}`),
 				{ params: { provider: "google" } },
 			),
 		);
-		return finished.headers.get("Location") ?? "";
+		return { response, googleUrl };
+	}
+
+	function confirmToken(html: string): string {
+		const match = /name="token" value="([^"]+)"/.exec(html);
+		if (!match) throw new Error("no confirmation token on the page");
+		return match[1]!;
+	}
+
+	async function confirm(
+		b: Browser,
+		token: string,
+		decision = "continue",
+		origin: string | null = ORIGIN,
+	): Promise<Response> {
+		const { confirm: post } = await loadRoutes();
+		const headers: Record<string, string> = { "Content-Type": "application/x-www-form-urlencoded" };
+		if (origin) headers.Origin = origin;
+		return post(
+			ctx(
+				b,
+				new Request(`${ORIGIN}/_emdash/api/auth/desktop/confirm`, {
+					method: "POST",
+					headers,
+					body: new URLSearchParams({ token, decision }).toString(),
+				}),
+			),
+		);
+	}
+
+	/** Runs the whole browser side, confirming, and returns where the browser is sent. */
+	async function signInInBrowser(b: Browser, startQuery?: string): Promise<string> {
+		const { response } = await toCallback(b, startQuery);
+		if (startQuery === undefined) return response.headers.get("Location") ?? "";
+		expect(response.status).toBe(200);
+		const confirmed = await confirm(b, confirmToken(await response.text()));
+		return confirmed.headers.get("Location") ?? "";
 	}
 
 	async function exchange(
@@ -432,7 +554,6 @@ describe("desktop sign-in routes", () => {
 		expect(`${handed.protocol}//${handed.host}`).toBe(REDIRECT);
 		expect(handed.searchParams.get("state")).toBe(STATE);
 		expect(systemBrowser.context.session.set).not.toHaveBeenCalled();
-		expect(systemBrowser.jar.has(DESKTOP_HANDOFF_COOKIE)).toBe(false);
 
 		const webView = browser();
 		const response = await exchange(webView, {
@@ -449,6 +570,7 @@ describe("desktop sign-in routes", () => {
 		const audit = await db.selectFrom("audit_logs").selectAll().execute();
 		expect(audit.map((row) => [row.action, row.status])).toEqual(
 			expect.arrayContaining([
+				["desktop_sign_in_confirm", "success"],
 				["desktop_sign_in_code", "success"],
 				["desktop_sign_in", "success"],
 			]),
@@ -626,20 +748,138 @@ describe("desktop sign-in routes", () => {
 		expect(response.status).toBe(404);
 	});
 
-	it("keeps the pending sign-in in an httpOnly cookie that only the auth routes see", async () => {
+	it("keeps the pending sign-in server-side, sets no desktop cookie, and always shows Google's account chooser", async () => {
 		const b = browser();
-		const response = await start(
+		const started = await start(
 			b,
 			`redirect=${encodeURIComponent(REDIRECT)}&state=${STATE}${PKCE}`,
 		);
-		expect(response.status).toBe(302);
-		expect(response.headers.get("Location")).toBe("/_emdash/api/auth/oauth/google?desktop=1");
-		expect(b.options.get(DESKTOP_HANDOFF_COOKIE)).toMatchObject({
-			httpOnly: true,
-			secure: true,
-			sameSite: "lax",
-			path: "/_emdash/api/auth/",
+		expect(started.status).toBe(302);
+		const oauthPath = started.headers.get("Location") ?? "";
+		expect(oauthPath.startsWith("/_emdash/api/auth/oauth/google?desktop=1&")).toBe(true);
+		expect([...b.jar.keys()]).toEqual([]);
+
+		const { googleUrl } = await toCallback(
+			browser(),
+			`redirect=${encodeURIComponent(REDIRECT)}&state=${STATE}${PKCE}`,
+		);
+		expect(googleUrl.searchParams.get("prompt")).toBe("select_account");
+	});
+
+	it("shows a confirmation page and mints nothing until the person continues", async () => {
+		const { response } = await toCallback(
+			browser(),
+			`redirect=${encodeURIComponent(REDIRECT)}&state=${STATE}${PKCE}`,
+		);
+		expect(response.status).toBe(200);
+		expect(response.headers.get("Content-Type")).toContain("text/html");
+		expect(response.headers.get("X-Frame-Options")).toBe("DENY");
+		const html = await response.text();
+		expect(html).toContain("editor@example.com");
+		const codes = await db
+			.selectFrom("auth_challenges")
+			.select("type")
+			.where("type", "=", DESKTOP_HANDOFF_TYPE)
+			.execute();
+		expect(codes).toEqual([]);
+	});
+
+	it("sends nothing to the app when the person cancels, and the token can't be reused", async () => {
+		const b = browser();
+		const { response } = await toCallback(
+			b,
+			`redirect=${encodeURIComponent(REDIRECT)}&state=${STATE}${PKCE}`,
+		);
+		const token = confirmToken(await response.text());
+		const cancelled = await confirm(b, token, "cancel");
+		expect(cancelled.status).toBe(200);
+		expect(cancelled.headers.get("Location")).toBeNull();
+		const again = await confirm(b, token);
+		expect(again.status).toBe(400);
+		expect(again.headers.get("Location")).toBeNull();
+	});
+
+	it("refuses a confirmation posted from another origin", async () => {
+		const b = browser();
+		const { response } = await toCallback(
+			b,
+			`redirect=${encodeURIComponent(REDIRECT)}&state=${STATE}${PKCE}`,
+		);
+		const token = confirmToken(await response.text());
+		expect((await confirm(b, token, "continue", "https://evil.example")).status).toBe(403);
+		expect((await confirm(b, token, "continue", null)).status).toBe(403);
+		// Neither attempt used the confirmation up.
+		const ok = await confirm(b, token);
+		expect(ok.status).toBe(303);
+		expect(ok.headers.get("Location")).toContain("machanigroup-cms://auth?");
+	});
+
+	it("refuses an OAuth start that claims a desktop sign-in with a bad request", async () => {
+		const { oauthStart } = await loadRoutes();
+		const response = await oauthStart(
+			ctx(
+				browser(),
+				new Request(
+					`${ORIGIN}/_emdash/api/auth/oauth/google?desktop=1&redirect=${encodeURIComponent("https://evil.example")}&state=${STATE}${PKCE}`,
+				),
+				{ params: { provider: "google" } },
+			),
+		);
+		expect(response.headers.get("Location")).toContain("error=invalid_request");
+		const pending = await db
+			.selectFrom("auth_challenges")
+			.select("type")
+			.where("type", "=", DESKTOP_PENDING_TYPE)
+			.execute();
+		expect(pending).toEqual([]);
+	});
+
+	it("refuses a JSON exchange that isn't sent as application/json", async () => {
+		const handed = new URL(
+			await signInInBrowser(
+				browser(),
+				`redirect=${encodeURIComponent(REDIRECT)}&state=${STATE}${PKCE}`,
+			),
+		);
+		const { exchange: post } = await loadRoutes();
+		const response = await post(
+			ctx(
+				browser(),
+				new Request(`${ORIGIN}/_emdash/api/auth/desktop/exchange`, {
+					method: "POST",
+					headers: { Origin: ORIGIN, "Content-Type": "text/plain" },
+					body: JSON.stringify({
+						code: handed.searchParams.get("code"),
+						state: STATE,
+						code_verifier: VERIFIER,
+					}),
+				}),
+			),
+		);
+		expect(response.status).toBe(400);
+	});
+
+	it("audits and counts an exchange for a disabled account", async () => {
+		const handed = new URL(
+			await signInInBrowser(
+				browser(),
+				`redirect=${encodeURIComponent(REDIRECT)}&state=${STATE}${PKCE}`,
+			),
+		);
+		await db.updateTable("users").set({ disabled: 1 }).where("id", "=", userId).execute();
+		const response = await exchange(browser(), {
+			code: handed.searchParams.get("code")!,
+			state: STATE,
+			code_verifier: VERIFIER,
 		});
+		expect(response.status).toBe(403);
+		const rows = await db
+			.selectFrom("audit_logs")
+			.select(["status", "details"])
+			.where("action", "=", "desktop_sign_in")
+			.execute();
+		expect(rows[0]).toMatchObject({ status: "denied" });
+		expect(rows[0]!.details).toContain("account_disabled");
 	});
 
 	it("rate-limits starting a desktop sign-in", async () => {
@@ -665,8 +905,7 @@ describe("desktop sign-in routes", () => {
 
 	it("signs the browser in as usual when a normal sign-in follows an unfinished desktop one", async () => {
 		const b = browser();
-		await start(b, `redirect=${encodeURIComponent(REDIRECT)}&state=${STATE}${PKCE}`);
-		expect(b.jar.has(DESKTOP_HANDOFF_COOKIE)).toBe(true);
+		await toCallback(browser(), `redirect=${encodeURIComponent(REDIRECT)}&state=${STATE}${PKCE}`);
 
 		const location = await signInInBrowser(b);
 		expect(location).toBe("/_emdash/admin");
