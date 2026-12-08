@@ -118,6 +118,8 @@ export default defineConfig({
 			sandboxed: [{ ...registryTestPlugin, hooks: e2eHooks }, deniedPlugin, companyBlocksPlugin],
 			marketplace: marketplaceUrl,
 			registry: registryUrl,
+			// No request to the public npm registry: a new emdash release would change the dashboard.
+			updateCheck: false,
 			sandboxRunner: sandbox(),
 			coEditing: true,
 		}),
