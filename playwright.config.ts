@@ -27,7 +27,7 @@ export default defineConfig({
 	globalTeardown: "./e2e/global-teardown.ts",
 
 	use: {
-		baseURL: "http://localhost:4444",
+		baseURL: `http://localhost:${process.env.PW_PORT ?? 4444}`,
 		trace: "on-first-retry",
 		screenshot: "only-on-failure",
 	},
