@@ -12,7 +12,8 @@ on:
 permissions:
   # actions:read is needed for listWorkflowRunArtifacts / downloadArtifact.
   # pull-requests:read is needed for pulls.get in the Resolve PR step.
-  # contents:read is a safety default; the push-back steps use the app token.
+  # contents:read is a safety default; the push-back steps use the app token,
+  # or the job token below when the App secrets are absent.
   actions: read
   contents: read
   pull-requests: read
@@ -25,6 +26,14 @@ jobs:
       github.event.workflow_run.event == 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    # Without the GitHub App secrets (as in a fork), the workflow token pushes
+    # same-repo PR branches instead. It can't push to a contributor's fork.
+    permissions:
+      actions: read
+      contents: write
+      pull-requests: write
+    env:
+      HAS_APP_TOKEN: ${{ secrets.APP_ID != '' && secrets.APP_PRIVATE_KEY != '' }}
     steps:
       - name: Download patch artifact
         id: download
@@ -123,7 +132,7 @@ jobs:
             core.setOutput('is_fork', isFork.toString());
 
       - name: Generate app token
-        if: steps.download.outputs.found == 'true'
+        if: steps.download.outputs.found == 'true' && env.HAS_APP_TOKEN == 'true'
         id: app-token
         uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 # v3.2.0
         with:
@@ -141,7 +150,7 @@ jobs:
         uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
         with:
           ref: ${{ steps.pr.outputs.sha }}
-          token: ${{ steps.app-token.outputs.token }}
+          token: ${{ steps.app-token.outputs.token || github.token }}
           # The same-repo push step below pushes the formatted commit back to
           # the PR branch using this credential.
           persist-credentials: true
@@ -149,7 +158,10 @@ jobs:
       # --- Fork PRs: checkout the fork at the measured SHA so we can push back ---
 
       - name: Checkout (fork)
-        if: steps.download.outputs.found == 'true' && steps.pr.outputs.is_fork == 'true'
+        if: |
+          steps.download.outputs.found == 'true'
+          && steps.pr.outputs.is_fork == 'true'
+          && env.HAS_APP_TOKEN == 'true'
         uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
         with:
           repository: ${{ steps.pr.outputs.full_name }}
@@ -164,7 +176,9 @@ jobs:
           allow-unsafe-pr-checkout: true
 
       - name: Apply patch
-        if: steps.download.outputs.found == 'true'
+        if: |
+          steps.download.outputs.found == 'true'
+          && (steps.pr.outputs.is_fork == 'false' || env.HAS_APP_TOKEN == 'true')
         id: apply
         run: |
           git apply "$RUNNER_TEMP/af-artifact/format.patch"
@@ -177,6 +191,7 @@ jobs:
           fi
 
       - name: Commit and push (same-repo)
+        id: push-same
         if: |
           steps.download.outputs.found == 'true'
           && steps.pr.outputs.is_fork == 'false'
@@ -196,11 +211,30 @@ jobs:
             echo "::error::Non-fast-forward push — the PR branch moved past the measured SHA $HEAD_SHA. The next PR event will re-run the format check." >&2
             exit 1
           fi
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+      # GitHub doesn't start workflows for pushes made with the workflow token,
+      # so the formatted head has no checks until the next push.
+      - name: Comment on workflow-token push
+        if: steps.push-same.outputs.sha != '' && env.HAS_APP_TOKEN != 'true'
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        env:
+          PR_NUMBER: ${{ steps.pr.outputs.number }}
+          FORMAT_SHA: ${{ steps.push-same.outputs.sha }}
+        with:
+          script: |
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: Number(process.env.PR_NUMBER),
+              body: `Pushed the formatting changes as ${process.env.FORMAT_SHA}. Checks don't start for this push, so pull it and push your next commit (or an empty one) to run them on the formatted head:\n\n\`\`\`\ngit pull && git commit --allow-empty -m "ci: run checks" && git push\n\`\`\``,
+            });
 
       - name: Commit and push (fork)
         if: |
           steps.download.outputs.found == 'true'
           && steps.pr.outputs.is_fork == 'true'
+          && env.HAS_APP_TOKEN == 'true'
           && steps.apply.outputs.no_diff == 'false'
         id: push-fork
         env:
