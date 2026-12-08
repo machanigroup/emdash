@@ -1,3 +1,4 @@
+import { LinkElementComponent } from "../elements/link.js";
 import { renderElement } from "../render-element.js";
 import type { ActionsBlock, BlockInteraction, LinkTargetResolver } from "../types.js";
 
@@ -11,10 +12,14 @@ export function ActionsBlockComponent({
 	resolveLinkTarget?: LinkTargetResolver;
 }) {
 	return (
-		<div className="flex flex-wrap gap-2">
+		<div className="flex flex-wrap items-center gap-2">
 			{block.elements.map((el, i) => (
 				<div key={"action_id" in el ? el.action_id : i}>
-					{renderElement(el, onAction, undefined, resolveLinkTarget)}
+					{el.type === "link" ? (
+						<LinkElementComponent element={el} resolveTarget={resolveLinkTarget} inActions />
+					) : (
+						renderElement(el, onAction, undefined, resolveLinkTarget)
+					)}
 				</div>
 			))}
 		</div>

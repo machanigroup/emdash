@@ -411,6 +411,38 @@ describe("BlockRenderer", () => {
 		expect(onAction).not.toHaveBeenCalled();
 	});
 
+	it("draws a link in an actions row as a ghost button, and keeps an inline link inline", () => {
+		renderBlocks(
+			[
+				{
+					type: "actions",
+					elements: [
+						{ type: "button", action_id: "run", label: "Run" },
+						{ type: "link", label: "Diagnostics", target: { kind: "plugin-page", path: "/d" } },
+						{
+							type: "link",
+							label: "Docs",
+							target: { kind: "plugin-page", path: "/docs" },
+							appearance: "inline",
+						},
+					],
+				},
+				{
+					type: "section",
+					text: "Read more",
+					accessory: { type: "link", label: "Guide", target: { kind: "plugin-page", path: "/g" } },
+				},
+			],
+			undefined,
+			(target) => (target.kind === "plugin-page" ? `/plugin${target.path}` : null),
+		);
+		expect(screen.getByRole("link", { name: "Diagnostics" }).getAttribute("data-variant")).toBe(
+			"ghost",
+		);
+		expect(screen.getByRole("link", { name: "Docs" }).hasAttribute("data-variant")).toBe(false);
+		expect(screen.getByRole("link", { name: "Guide" }).hasAttribute("data-variant")).toBe(false);
+	});
+
 	it("fails closed when the host does not resolve a link target", () => {
 		renderBlocks(
 			[
