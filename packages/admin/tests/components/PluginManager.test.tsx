@@ -495,7 +495,8 @@ describe("PluginManager", () => {
 
 			const controls = [
 				screen.getByRole("button", { name: "Update to v2.0.0" }),
-				screen.getByRole("link", { name: "Settings" }),
+				// The row's gear, and on phones the same link in the details.
+				screen.getByRole("link", { name: "Settings" }).first(),
 				screen.getByRole("switch", { name: "Disable plugin", exact: true }),
 				screen.getByRole("button", { name: "Uninstall" }),
 			];
