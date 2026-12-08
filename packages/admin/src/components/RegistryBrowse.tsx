@@ -16,6 +16,7 @@ import { useInfiniteQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import * as React from "react";
 
+import { raceTimeout, retryUnlessTimeout } from "../lib/api/query-timeout.js";
 import {
 	searchRegistryPackages,
 	resolveRegistryPackageStatus,
@@ -29,6 +30,7 @@ import {
 } from "../lib/registry-identity.js";
 import { cn } from "../lib/utils.js";
 import { ADMIN_NAV_ICONS } from "./admin-navigation-icons.js";
+import { LoadError } from "./LoadError.js";
 import { RegistryPluginIdentity, useRegistryPluginIdentity } from "./RegistryPluginIdentity.js";
 
 export interface RegistryBrowseProps {
@@ -59,6 +61,8 @@ export function RegistryBrowse({ config, installedRegistryUris = new Set() }: Re
 		isLoading,
 		isFetchedAfterMount,
 		error,
+		refetch,
+		isRefetching,
 		fetchNextPage,
 		hasNextPage,
 		isFetchingNextPage,
@@ -70,22 +74,25 @@ export function RegistryBrowse({ config, installedRegistryUris = new Set() }: Re
 			registryQueryPolicyKey(config),
 			debouncedQuery,
 		],
-		queryFn: async ({ pageParam }) => {
+		queryFn: async ({ pageParam, signal }) => {
 			const publicName = parseRegistryPublicName(debouncedQuery);
 			if (publicName) {
-				const result = await resolveRegistryPackageStatus(
-					config,
-					publicName.handle,
-					publicName.slug,
+				const result = await raceTimeout(
+					resolveRegistryPackageStatus(config, publicName.handle, publicName.slug),
+					signal,
 				);
 				return { packages: result.status === "passed" ? [result.value] : [] };
 			}
-			return searchRegistryPackages(config, {
-				q: debouncedQuery || undefined,
-				cursor: pageParam,
-				limit: 20,
-			});
+			return raceTimeout(
+				searchRegistryPackages(config, {
+					q: debouncedQuery || undefined,
+					cursor: pageParam,
+					limit: 20,
+				}),
+				signal,
+			);
 		},
+		retry: retryUnlessTimeout,
 		initialPageParam: undefined as string | undefined,
 		getNextPageParam: (lastPage) => lastPage.cursor,
 		refetchOnMount: "always",
@@ -95,7 +102,8 @@ export function RegistryBrowse({ config, installedRegistryUris = new Set() }: Re
 
 	const data = isFetchedAfterMount && !error ? cachedData : undefined;
 	const packages = data?.pages.flatMap((p) => p.packages);
-	const isSafetyRefreshPending = isLoading || !isFetchedAfterMount;
+	// An unreachable registry ends in the error below, never in a skeleton that stays.
+	const isSafetyRefreshPending = !error && (isLoading || !isFetchedAfterMount);
 
 	return (
 		<div className="space-y-6">
@@ -124,12 +132,12 @@ export function RegistryBrowse({ config, installedRegistryUris = new Set() }: Re
 
 			{/* Error */}
 			{error ? (
-				<div
-					className="rounded-md border border-kumo-error bg-kumo-error/10 p-4 text-kumo-error"
-					role="alert"
-				>
-					{t`Failed to load plugins. The registry aggregator may be unreachable.`}
-				</div>
+				<LoadError
+					title={t`Failed to load plugins. The registry aggregator may be unreachable.`}
+					error={error}
+					onRetry={() => void refetch()}
+					retrying={isRefetching}
+				/>
 			) : null}
 
 			{/* Loading skeleton */}

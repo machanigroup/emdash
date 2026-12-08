@@ -395,7 +395,8 @@ export interface StatsBlock extends BlockBase {
 export interface FormBlock extends BlockBase {
 	type: "form";
 	fields: FormField[];
-	submit: { label: string; action_id: string };
+	/** `style: "primary"` makes the submit button the page's main action. */
+	submit: { label: string; action_id: string; style?: "primary" | "secondary" };
 	/** `inline` lays the fields out in a wrapping row, as filters above a table. */
 	layout?: "stack" | "inline";
 	/**

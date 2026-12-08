@@ -456,7 +456,7 @@ function PluginCard({
 					registryIdentity?.status === "invalid" && "border-kumo-danger",
 				)}
 			>
-				<div className="flex flex-wrap items-center gap-4 p-4">
+				<div className="flex items-center gap-3 p-4 sm:gap-4">
 					{/* Plugin icon */}
 					{plugin.iconUrl ? (
 						<img
@@ -479,9 +479,11 @@ function PluginCard({
 					)}
 
 					{/* Plugin info */}
-					<div className="min-w-48 flex-1">
+					<div className="min-w-0 flex-1">
 						<div className="flex flex-wrap items-center gap-2">
-							<h3 className="font-semibold truncate">{plugin.name}</h3>
+							<h3 dir="auto" className="min-w-0 truncate font-semibold" title={plugin.name}>
+								{plugin.name}
+							</h3>
 							<span className="text-xs text-kumo-subtle">v{plugin.version}</span>
 							{!plugin.enabled && <Badge variant="secondary">{t`Disabled`}</Badge>}
 							{isMarketplace && <Badge variant="secondary">{t`Marketplace`}</Badge>}
@@ -503,6 +505,7 @@ function PluginCard({
 						{/* Description */}
 						{plugin.description && registryIdentity?.status !== "invalid" && (
 							<p
+								dir="auto"
 								className="mt-0.5 text-sm text-kumo-subtle line-clamp-1"
 								title={plugin.description}
 							>
@@ -556,8 +559,9 @@ function PluginCard({
 						</div>
 					</div>
 
-					{/* Actions */}
-					<div className="ms-auto flex items-center gap-2">
+					{/* Actions: the settings and pages links keep their slots, so every row's
+					    controls line up; on phones they move into the row's details. */}
+					<div className="flex shrink-0 items-center gap-2">
 						{canManage && hasUpdate && (
 							<Button
 								variant="outline"
@@ -569,26 +573,35 @@ function PluginCard({
 							</Button>
 						)}
 
-						{canManage && plugin.hasSettings && plugin.enabled && (
-							<RouterLinkButton
-								to="/plugins-manager/$pluginId/settings"
-								params={{ pluginId: plugin.id }}
-								aria-label={t`Settings`}
-								variant="ghost"
-								shape="square"
-								icon={<Gear />}
-							/>
-						)}
+						{canManage &&
+							(plugin.hasSettings && plugin.enabled ? (
+								<RouterLinkButton
+									to="/plugins-manager/$pluginId/settings"
+									params={{ pluginId: plugin.id }}
+									aria-label={t`Settings`}
+									title={t`Settings`}
+									variant="ghost"
+									shape="square"
+									icon={<Gear />}
+									className="max-sm:hidden"
+								/>
+							) : (
+								<EmptyActionSlot />
+							))}
 
-						{plugin.hasAdminPages && plugin.enabled && (
+						{plugin.hasAdminPages && plugin.enabled ? (
 							<RouterLinkButton
 								to="/plugins/$pluginId/$"
 								params={{ pluginId: plugin.id, _splat: "" }}
 								aria-label={t`Plugin pages`}
+								title={t`Plugin pages`}
 								variant="ghost"
 								shape="square"
 								icon={<FileText />}
+								className="max-sm:hidden"
 							/>
+						) : (
+							<EmptyActionSlot />
 						)}
 
 						{canManage && (
@@ -616,6 +629,34 @@ function PluginCard({
 				{/* Expanded details */}
 				{expanded && (
 					<div className="border-t px-4 py-3 space-y-3">
+						{/* On phones the row's links live here. */}
+						{((canManage && plugin.hasSettings && plugin.enabled) ||
+							(plugin.hasAdminPages && plugin.enabled)) && (
+							<div className="flex flex-wrap gap-2 sm:hidden">
+								{canManage && plugin.hasSettings && plugin.enabled && (
+									<RouterLinkButton
+										to="/plugins-manager/$pluginId/settings"
+										params={{ pluginId: plugin.id }}
+										variant="secondary"
+										size="sm"
+										icon={<Gear />}
+									>
+										{t`Settings`}
+									</RouterLinkButton>
+								)}
+								{plugin.hasAdminPages && plugin.enabled && (
+									<RouterLinkButton
+										to="/plugins/$pluginId/$"
+										params={{ pluginId: plugin.id, _splat: "" }}
+										variant="secondary"
+										size="sm"
+										icon={<FileText />}
+									>
+										{t`Plugin pages`}
+									</RouterLinkButton>
+								)}
+							</div>
+						)}
 						{/* Capabilities */}
 						{plugin.capabilities.length > 0 && (
 							<div>
@@ -850,3 +891,8 @@ export function UninstallConfirmDialog({
 }
 
 export default PluginManager;
+
+/** Holds an absent row action's place, so the controls after it line up across rows. */
+function EmptyActionSlot() {
+	return <span aria-hidden="true" className="size-9 shrink-0 max-sm:hidden" />;
+}

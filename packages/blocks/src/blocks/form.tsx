@@ -205,7 +205,11 @@ export function FormBlockComponent({
 			</Button>
 		) : null;
 	const submitButton = auto ? null : (
-		<Button type="button" onClick={handleClick}>
+		<Button
+			type="button"
+			variant={block.submit.style === "primary" ? "primary" : undefined}
+			onClick={handleClick}
+		>
 			{block.submit.label}
 		</Button>
 	);
@@ -319,7 +323,7 @@ export function FormBlockComponent({
 				aria-label={block.submit.label}
 				onKeyDown={handleKeyDown}
 				data-emdash-form-layout={inline ? "inline" : "stack"}
-				className={inline ? inlineGrid(Boolean(Sheet)) : "flex flex-col gap-4"}
+				className={inline ? inlineGrid(Boolean(Sheet)) : "flex max-w-2xl flex-col gap-4"}
 				style={
 					columns ? ({ "--emdash-filter-columns": columns } as React.CSSProperties) : undefined
 				}

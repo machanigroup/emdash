@@ -86,6 +86,22 @@ describe("audit-log admin responses", () => {
 		expect(table.rows).toEqual([]);
 	});
 
+	it("isolates a title from the sentence around it, so an Arabic title keeps its order", async () => {
+		const arabic = {
+			id: "entry-ar",
+			data: { ...firstEntry.data, metadata: { title: "الروابط والتعليقات 35" } },
+		} as unknown as AuditItem;
+		const response = await admin(
+			{ type: "page_load", page: "/history" },
+			createCtx(async () => ({ items: [arabic] })),
+		);
+		expectValid(response);
+		const table = response.blocks[2] as { rows: Array<{ change: string }> };
+		const fsi = String.fromCodePoint(0x2068);
+		const pdi = String.fromCodePoint(0x2069);
+		expect(table.rows[0]!.change).toBe(`EmDash created “${fsi}الروابط والتعليقات 35${pdi}”`);
+	});
+
 	it("says each change in words and pages forward and back", async () => {
 		const query = vi.fn(async ({ cursor }: QueryOptions) =>
 			cursor === "cursor-2"
