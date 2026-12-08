@@ -411,6 +411,38 @@ describe("BlockRenderer", () => {
 		expect(onAction).not.toHaveBeenCalled();
 	});
 
+	it("draws a link in an actions row as a ghost button, and keeps an inline link inline", () => {
+		renderBlocks(
+			[
+				{
+					type: "actions",
+					elements: [
+						{ type: "button", action_id: "run", label: "Run" },
+						{ type: "link", label: "Diagnostics", target: { kind: "plugin-page", path: "/d" } },
+						{
+							type: "link",
+							label: "Docs",
+							target: { kind: "plugin-page", path: "/docs" },
+							appearance: "inline",
+						},
+					],
+				},
+				{
+					type: "section",
+					text: "Read more",
+					accessory: { type: "link", label: "Guide", target: { kind: "plugin-page", path: "/g" } },
+				},
+			],
+			undefined,
+			(target) => (target.kind === "plugin-page" ? `/plugin${target.path}` : null),
+		);
+		expect(screen.getByRole("link", { name: "Diagnostics" }).getAttribute("data-variant")).toBe(
+			"ghost",
+		);
+		expect(screen.getByRole("link", { name: "Docs" }).hasAttribute("data-variant")).toBe(false);
+		expect(screen.getByRole("link", { name: "Guide" }).hasAttribute("data-variant")).toBe(false);
+	});
+
 	it("fails closed when the host does not resolve a link target", () => {
 		renderBlocks(
 			[
@@ -644,6 +676,23 @@ describe("BlockRenderer", () => {
 		]);
 		expect(screen.getByText("Title")).toBeTruthy();
 		expect(screen.getByText("Create")).toBeTruthy();
+	});
+
+	it("form submit is a primary button only when the form asks for it", () => {
+		renderBlocks([
+			{
+				type: "form",
+				fields: [{ type: "text_input", action_id: "url", label: "URL" }],
+				submit: { label: "Save settings", action_id: "save", style: "primary" },
+			},
+			{
+				type: "form",
+				fields: [{ type: "text_input", action_id: "name", label: "Name" }],
+				submit: { label: "Create", action_id: "create" },
+			},
+		]);
+		expect(screen.getByText("Save settings").getAttribute("data-variant")).toBe("primary");
+		expect(screen.getByText("Create").hasAttribute("data-variant")).toBe(false);
 	});
 
 	it("form onAction fires form_submit with collected values", () => {

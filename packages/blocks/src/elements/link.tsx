@@ -5,9 +5,12 @@ import type { LinkElement, LinkTargetResolver } from "../types.js";
 export function LinkElementComponent({
 	element,
 	resolveTarget,
+	inActions = false,
 }: {
 	element: LinkElement;
 	resolveTarget?: LinkTargetResolver;
+	/** In an actions row a link without an appearance is drawn as a ghost button, so it lines up with the buttons beside it. */
+	inActions?: boolean;
 }) {
 	if (element.disabledReason !== undefined) {
 		return (
@@ -24,13 +27,10 @@ export function LinkElementComponent({
 	if (!href) return null;
 
 	const external = element.target.kind === "external";
-	if (element.appearance === "primary" || element.appearance === "secondary") {
+	const appearance = element.appearance ?? (inActions ? "ghost" : "inline");
+	if (appearance !== "inline") {
 		return (
-			<LinkButton
-				href={href}
-				variant={element.appearance === "primary" ? "primary" : "secondary"}
-				external={external}
-			>
+			<LinkButton href={href} variant={appearance} external={external}>
 				{element.label}
 			</LinkButton>
 		);

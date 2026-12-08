@@ -384,6 +384,18 @@ describe("validateBlocks", () => {
 			expect(result.errors[0]!.path).toBe("blocks[0].submit.action_id");
 		});
 
+		it("form submit style is primary or secondary", () => {
+			const form = (style: unknown) =>
+				validateBlocks([
+					{ type: "form", fields: [], submit: { label: "Save", action_id: "save", style } },
+				]);
+			expect(form("primary").valid).toBe(true);
+			expect(form("secondary").valid).toBe(true);
+			const result = form("danger");
+			expect(result.valid).toBe(false);
+			expect(result.errors[0]!.path).toBe("blocks[0].submit.style");
+		});
+
 		it("actions with invalid elements", () => {
 			const result = validateBlocks([
 				{

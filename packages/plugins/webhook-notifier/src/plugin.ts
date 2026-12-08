@@ -849,7 +849,7 @@ async function buildSettingsPage(ctx: PluginContext, test?: TestOutcome) {
 							initial_value: includeData,
 						},
 					],
-					submit: { label: "Save Settings", action_id: "save_settings" },
+					submit: { label: "Save Settings", action_id: "save_settings", style: "primary" },
 				},
 				{ type: "section", text: "Payload preview" },
 				{ type: "context", text: "Each event is sent as a JSON body like this one." },
