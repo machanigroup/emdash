@@ -44,6 +44,30 @@ const cases = MAIN_COLUMN_WIDTHS.flatMap((width) =>
 );
 
 describe("PagedDataTable", () => {
+	it("cuts an English value off at its own end in a right-to-left table", async () => {
+		await page.viewport(1280, 800);
+		const screen = await render(
+			<div dir="rtl" style={{ width: 972 }}>
+				<PagedDataTable
+					label="Audit history"
+					columns={columns}
+					rows={entries.slice(0, 1)}
+					rowKey={(row) => row.id}
+					pagination={{ pageSize: 50, onPageSizeChange: () => {} }}
+				/>
+			</div>,
+		);
+		const cell = screen.getByRole("cell", { name: `${longTitle} 0` });
+		await expect.element(cell).toBeVisible();
+		const value = cell.element().querySelector("bdi")!;
+		const style = getComputedStyle(value);
+		expect(style.direction).toBe("ltr");
+		expect(style.textOverflow).toBe("ellipsis");
+		expect(value.scrollWidth).toBeGreaterThan(value.clientWidth);
+		// The value starts at the cell's start edge (the right in a right-to-left table).
+		expect(style.textAlign).toBe("right");
+	});
+
 	it.each(cases)("fits 50 rows in one screen at %ipx (%s)", async (width, dir) => {
 		await page.viewport(1280, 800);
 		const screen = await render(

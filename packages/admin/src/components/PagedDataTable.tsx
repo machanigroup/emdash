@@ -309,7 +309,20 @@ export function PagedDataTable<Row>({
 											)}
 										>
 											{shown.map((column, index) => {
-												const content = <bdi>{column.render(row)}</bdi>;
+												// Each value keeps its own direction and is cut off at its own end, so an English
+												// title in a right-to-left table loses its last words, not its first.
+												const content = (
+													<bdi
+														className={cn(
+															"block truncate",
+															column.align === "end"
+																? "text-right [[dir=rtl]_&]:text-left"
+																: "text-left [[dir=rtl]_&]:text-right",
+														)}
+													>
+														{column.render(row)}
+													</bdi>
+												);
 												const title = column.title?.(row) ?? cellText(column.render(row));
 												return (
 													<td

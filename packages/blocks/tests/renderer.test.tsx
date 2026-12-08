@@ -646,6 +646,23 @@ describe("BlockRenderer", () => {
 		expect(screen.getByText("Create")).toBeTruthy();
 	});
 
+	it("form submit is a primary button only when the form asks for it", () => {
+		renderBlocks([
+			{
+				type: "form",
+				fields: [{ type: "text_input", action_id: "url", label: "URL" }],
+				submit: { label: "Save settings", action_id: "save", style: "primary" },
+			},
+			{
+				type: "form",
+				fields: [{ type: "text_input", action_id: "name", label: "Name" }],
+				submit: { label: "Create", action_id: "create" },
+			},
+		]);
+		expect(screen.getByText("Save settings").getAttribute("data-variant")).toBe("primary");
+		expect(screen.getByText("Create").hasAttribute("data-variant")).toBe(false);
+	});
+
 	it("form onAction fires form_submit with collected values", () => {
 		const onAction = vi.fn();
 		renderBlocks(
