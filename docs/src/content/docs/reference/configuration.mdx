@@ -459,6 +459,24 @@ emdash({
 
 With a shared multi-site admin host, `"admins"` covers deployment Admins and the Admins of every organization.
 
+### `desktopSignIn`
+
+**Optional.** Lets a desktop app that shows the admin in its own web view sign people in with Google. The app opens `/_emdash/api/auth/desktop/start` in the system browser. After sign-in, the person confirms on a page in the browser, the browser hands a single-use, 60-second code to one of `redirects`, and the app redeems it at `/_emdash/api/auth/desktop/exchange` from its web view. Off unless `redirects` lists at least one address.
+
+```js
+emdash({
+	desktopSignIn: {
+		redirects: ["myapp-cms://auth"],
+		appName: "My CMS",
+	},
+});
+```
+
+| Option      | Type       | Default | Description                                                                                                                                       |
+| ----------- | ---------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `redirects` | `string[]` | none    | The private-use scheme addresses (RFC 8252 section 7.1) the app registered, such as `"myapp-cms://auth"`. Only an exact match receives a code; with none, the desktop routes answer 404. |
+| `appName`   | `string`   | none    | The app's name on the browser's confirmation page.                                                                                                 |
+
 ### `mcp`
 
 **Optional.** Enables the Model Context Protocol (MCP) endpoint at `/_emdash/api/mcp`. The endpoint is enabled by default and requires a bearer token, so enabling it does not grant anonymous access.
