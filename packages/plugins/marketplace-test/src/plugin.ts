@@ -386,11 +386,14 @@ const plugin: SandboxedPlugin = {
 				if (page === "/components") {
 					return {
 						blocks: [
-							{ type: "header", text: "Block Kit kitchen sink" },
+							{
+								type: "header",
+								text: "Block Kit kitchen sink",
+								accessory: { type: "button", label: "Refresh", action_id: "refresh" },
+							},
 							{
 								type: "section",
 								text: "Every supported admin-page block and form element is represented here.",
-								accessory: { type: "button", label: "Refresh", action_id: "refresh" },
 							},
 							{ type: "divider" },
 							{

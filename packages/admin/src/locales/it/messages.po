@@ -377,7 +377,7 @@ msgid "{0, plural, one {# matching tag} other {# matching tags}}"
 msgstr "{0, plural, one {# tag corrispondente} other {# tag corrispondenti}}"
 
 #. placeholder {0}: mcpTools.length
-#: packages/admin/src/components/PluginManager.tsx:536
+#: packages/admin/src/components/PluginManager.tsx:539
 msgid "{0, plural, one {# MCP tool} other {# MCP tools}}"
 msgstr "{0, plural, one {# strumento MCP} other {# strumenti MCP}}"
 
@@ -443,7 +443,7 @@ msgstr "{0, plural, one {# autorizzazione richiesta} other {# autorizzazioni ric
 
 #. placeholder {0}: plugin.capabilities.length
 #: packages/admin/src/components/MarketplaceBrowse.tsx:290
-#: packages/admin/src/components/PluginManager.tsx:550
+#: packages/admin/src/components/PluginManager.tsx:553
 msgid "{0, plural, one {# permission} other {# permissions}}"
 msgstr "{0, plural, one {# autorizzazione} other {# autorizzazioni}}"
 
@@ -1055,7 +1055,7 @@ msgstr "{dayLabel}, {timeLabel}"
 msgid "{earlierCount, plural, one {Show # earlier entry} other {Show # earlier entries}}"
 msgstr "{earlierCount, plural, one {Mostra # elemento precedente} other {Mostra # elementi precedenti}}"
 
-#: packages/admin/src/components/settings/GeneralSettings.tsx:249
+#: packages/admin/src/components/settings/GeneralSettings.tsx:250
 msgid "{failed, plural, one {# email could not be sent. Check the email provider.} other {# emails could not be sent. Check the email provider.}}"
 msgstr "{failed, plural, one {Impossibile inviare # email. Controlla il fornitore di servizi email.} other {Impossibile inviare # email. Controlla il fornitore di servizi email.}}"
 
@@ -1551,7 +1551,7 @@ msgstr ""
 msgid "{selectedCount, plural, one {Visitors won't see it until you publish it again.} other {Visitors won't see them until you publish them again.}}"
 msgstr ""
 
-#: packages/admin/src/components/settings/GeneralSettings.tsx:246
+#: packages/admin/src/components/settings/GeneralSettings.tsx:247
 msgid "{sent, plural, one {Emailed # user} other {Emailed # users}}"
 msgstr "{sent, plural, one {Email inviata a # utente} other {Email inviata a # utenti}}"
 
@@ -1575,7 +1575,7 @@ msgstr "Il sito {siteName} si trova su {siteHost}. D'ora in poi accedi da lì."
 msgid "{siteZone} · Your time: {viewerZone}"
 msgstr "{siteZone} · Il tuo fuso orario: {viewerZone}"
 
-#: packages/admin/src/components/PagedDataTable.tsx:531
+#: packages/admin/src/components/PagedDataTable.tsx:544
 msgid "{size} rows"
 msgstr ""
 
@@ -2060,7 +2060,7 @@ msgstr ""
 msgid "A role here replaces their organization role on {siteName} only."
 msgstr ""
 
-#: packages/admin/src/components/settings/GeneralSettings.tsx:378
+#: packages/admin/src/components/settings/GeneralSettings.tsx:379
 msgid "A short description of your site"
 msgstr "Una breve descrizione del tuo sito"
 
@@ -2829,7 +2829,7 @@ msgstr "Dopo che hai richiamato esplicitamente questo plugin, può inviare i con
 msgid "Agenda"
 msgstr "Agenda"
 
-#: packages/admin/src/components/PluginManager.tsx:647
+#: packages/admin/src/components/PluginManager.tsx:688
 msgid "Agent access"
 msgstr "Accesso degli agenti"
 
@@ -2977,7 +2977,7 @@ msgstr "Tutti i tipi"
 msgid "All uploads finished"
 msgstr "Tutti i caricamenti sono terminati"
 
-#: packages/admin/src/components/PluginManager.tsx:649
+#: packages/admin/src/components/PluginManager.tsx:690
 msgid "Allow MCP tokens with plugin-tool scope to invoke these routes."
 msgstr "Consenti ai token MCP con ambito plugin-tool di richiamare queste route."
 
@@ -3024,7 +3024,7 @@ msgstr "Già assegnato o duplicato"
 msgid "Already have an account?"
 msgstr "Hai già un account?"
 
-#: packages/admin/src/components/PluginManager.tsx:846
+#: packages/admin/src/components/PluginManager.tsx:887
 msgid "Also delete plugin storage data"
 msgstr "Elimina anche i dati archiviati dal plugin"
 
@@ -3124,11 +3124,11 @@ msgstr ""
 #: packages/admin/src/components/settings/CropPresetSettings.tsx:115
 #: packages/admin/src/components/settings/EmailSettings.tsx:89
 #: packages/admin/src/components/settings/EmailSettings.tsx:105
-#: packages/admin/src/components/settings/GeneralSettings.tsx:108
-#: packages/admin/src/components/settings/GeneralSettings.tsx:221
-#: packages/admin/src/components/settings/GeneralSettings.tsx:234
-#: packages/admin/src/components/settings/GeneralSettings.tsx:340
+#: packages/admin/src/components/settings/GeneralSettings.tsx:109
+#: packages/admin/src/components/settings/GeneralSettings.tsx:222
+#: packages/admin/src/components/settings/GeneralSettings.tsx:235
 #: packages/admin/src/components/settings/GeneralSettings.tsx:341
+#: packages/admin/src/components/settings/GeneralSettings.tsx:342
 #: packages/admin/src/components/settings/ItDashboardTokens.tsx:194
 #: packages/admin/src/components/settings/RestoreBackupSection.tsx:193
 #: packages/admin/src/components/settings/ReviewSettings.tsx:77
@@ -3900,7 +3900,7 @@ msgstr "Breve riepilogo mostrato sotto il titolo nei risultati di ricerca"
 msgid "Broken references were cleared"
 msgstr "I riferimenti non validi sono stati rimossi"
 
-#: packages/admin/src/components/RegistryBrowse.tsx:106
+#: packages/admin/src/components/RegistryBrowse.tsx:114
 msgid "Browse and install plugins published to the decentralized registry."
 msgstr "Esplora e installa plugin pubblicati nel registro decentralizzato."
 
@@ -4190,7 +4190,7 @@ msgstr "Impossibile eliminare le sezioni del tema"
 msgid "Canonical URL"
 msgstr "URL canonico"
 
-#: packages/admin/src/components/PluginManager.tsx:623
+#: packages/admin/src/components/PluginManager.tsx:664
 msgid "Capabilities"
 msgstr "Funzionalità"
 
@@ -4265,7 +4265,7 @@ msgid "Change deployment settings such as the invitation email."
 msgstr ""
 
 #: packages/admin/src/components/settings/ChangeDomainDialog.tsx:145
-#: packages/admin/src/components/settings/GeneralSettings.tsx:408
+#: packages/admin/src/components/settings/GeneralSettings.tsx:409
 msgid "Change domain"
 msgstr "Cambia dominio"
 
@@ -4273,7 +4273,7 @@ msgstr "Cambia dominio"
 msgid "Change entry"
 msgstr ""
 
-#: packages/admin/src/components/settings/GeneralSettings.tsx:545
+#: packages/admin/src/components/settings/GeneralSettings.tsx:536
 msgid "Change Favicon"
 msgstr "Cambia favicon"
 
@@ -4289,7 +4289,7 @@ msgstr "Modifica il modo in cui questo dettaglio viene compilato nei profili dei
 msgid "Change Image"
 msgstr "Cambia immagine"
 
-#: packages/admin/src/components/settings/GeneralSettings.tsx:484
+#: packages/admin/src/components/settings/GeneralSettings.tsx:475
 msgid "Change Logo"
 msgstr "Cambia logo"
 
@@ -4622,7 +4622,7 @@ msgstr "Scegli un'immagine {0} non vuota."
 msgid "Choose a preset"
 msgstr ""
 
-#: packages/admin/src/components/settings/GeneralSettings.tsx:623
+#: packages/admin/src/components/settings/GeneralSettings.tsx:614
 msgid "Choose a recognized timezone for reliable date display."
 msgstr "Scegli un fuso orario riconosciuto per visualizzare correttamente le date."
 
@@ -4960,8 +4960,8 @@ msgstr "Azioni del blocco di codice"
 msgid "Collapse all"
 msgstr "Comprimi tutto"
 
-#: packages/admin/src/components/PluginManager.tsx:606
-#: packages/admin/src/components/PluginManager.tsx:611
+#: packages/admin/src/components/PluginManager.tsx:619
+#: packages/admin/src/components/PluginManager.tsx:624
 msgid "Collapse details"
 msgstr "Comprimi dettagli"
 
@@ -5056,7 +5056,7 @@ msgstr "Larghezze delle colonne reimpostate"
 #: packages/admin/src/components/editor/GalleryDetailPanel.tsx:249
 #: packages/admin/src/components/editor/TableControls.tsx:26
 #: packages/admin/src/components/editor/TableControls.tsx:162
-#: packages/admin/src/components/PagedDataTable.tsx:465
+#: packages/admin/src/components/PagedDataTable.tsx:478
 msgid "Columns"
 msgstr "Colonne"
 
@@ -5201,7 +5201,7 @@ msgstr ""
 msgid "Comments with this status will appear here."
 msgstr "I commenti con questo stato appariranno qui."
 
-#: packages/admin/src/components/PagedDataTable.tsx:454
+#: packages/admin/src/components/PagedDataTable.tsx:467
 msgid "Compact"
 msgstr ""
 
@@ -5476,7 +5476,7 @@ msgstr "Continua importazione"
 msgid "Continue numbering"
 msgstr "Continua numerazione"
 
-#: packages/admin/src/components/settings/GeneralSettings.tsx:425
+#: packages/admin/src/components/settings/SignInHandoverBanner.tsx:40
 msgid "Continue on {handoverHost}"
 msgstr "Continua su {handoverHost}"
 
@@ -6370,7 +6370,7 @@ msgstr "Campo per la colonna Data"
 msgid "Date field to filter on"
 msgstr "Campo data su cui filtrare"
 
-#: packages/admin/src/components/settings/GeneralSettings.tsx:600
+#: packages/admin/src/components/settings/GeneralSettings.tsx:591
 msgid "Date Format"
 msgstr "Formato della data"
 
@@ -6888,7 +6888,7 @@ msgid "Destination path"
 msgstr "Percorso di destinazione"
 
 #: packages/admin/src/components/CapabilityConsentDialog.tsx:309
-#: packages/admin/src/components/PluginManager.tsx:668
+#: packages/admin/src/components/PluginManager.tsx:709
 msgid "Destructive"
 msgstr "Distruttivo"
 
@@ -6949,11 +6949,11 @@ msgstr "Dimensioni:"
 msgid "Disable"
 msgstr "Disattiva"
 
-#: packages/admin/src/components/PluginManager.tsx:599
+#: packages/admin/src/components/PluginManager.tsx:612
 msgid "Disable plugin"
 msgstr "Disattiva il plugin"
 
-#: packages/admin/src/components/PluginManager.tsx:658
+#: packages/admin/src/components/PluginManager.tsx:699
 msgid "Disable plugin MCP tools"
 msgstr "Disattiva gli strumenti MCP del plugin"
 
@@ -6977,14 +6977,14 @@ msgstr "Disattivare l'utente?"
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:41
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:223
 #: packages/admin/src/components/plugin-store/DeploymentPluginStorePage.tsx:265
-#: packages/admin/src/components/PluginManager.tsx:486
+#: packages/admin/src/components/PluginManager.tsx:488
 #: packages/admin/src/components/Redirects.tsx:723
 #: packages/admin/src/components/users/UserDetail.tsx:205
 #: packages/admin/src/components/users/UserList.tsx:203
 msgid "Disabled"
 msgstr "Disattivato"
 
-#: packages/admin/src/components/PluginManager.tsx:720
+#: packages/admin/src/components/PluginManager.tsx:761
 msgid "Disabled:"
 msgstr "Disattivato:"
 
@@ -7142,7 +7142,7 @@ msgstr "Dominio"
 msgid "Domain added successfully"
 msgstr "Dominio aggiunto"
 
-#: packages/admin/src/components/settings/GeneralSettings.tsx:303
+#: packages/admin/src/components/settings/GeneralSettings.tsx:304
 msgid "Domain changed to {url}"
 msgstr "Dominio modificato in {url}"
 
@@ -7838,11 +7838,11 @@ msgstr "Indirizzo email"
 msgid "Email addresses"
 msgstr ""
 
-#: packages/admin/src/components/settings/GeneralSettings.tsx:688
+#: packages/admin/src/components/settings/GeneralSettings.tsx:679
 msgid "Email all users?"
 msgstr "Inviare un'email a tutti gli utenti?"
 
-#: packages/admin/src/components/settings/GeneralSettings.tsx:437
+#: packages/admin/src/components/settings/GeneralSettings.tsx:428
 msgid "Email every other user a link to the sign-in page at {siteHost}."
 msgstr "Invia a ogni altro utente un'email con un link alla pagina di accesso su {siteHost}."
 
@@ -7881,7 +7881,7 @@ msgstr "Impostazioni email"
 msgid "Email settings saved"
 msgstr "Impostazioni email salvate"
 
-#: packages/admin/src/components/settings/GeneralSettings.tsx:447
+#: packages/admin/src/components/settings/GeneralSettings.tsx:438
 msgid "Email users"
 msgstr "Invia un'email agli utenti"
 
@@ -8009,11 +8009,11 @@ msgstr "Attiva i commenti"
 msgid "Enable full-text search on this collection"
 msgstr "Attiva la ricerca a testo completo su questa collezione"
 
-#: packages/admin/src/components/PluginManager.tsx:599
+#: packages/admin/src/components/PluginManager.tsx:612
 msgid "Enable plugin"
 msgstr "Attiva il plugin"
 
-#: packages/admin/src/components/PluginManager.tsx:659
+#: packages/admin/src/components/PluginManager.tsx:700
 msgid "Enable plugin MCP tools"
 msgstr "Attiva gli strumenti MCP del plugin"
 
@@ -8143,7 +8143,7 @@ msgstr "Inserisci un numero."
 msgid "Enter a path that starts with a single /."
 msgstr "Inserisci un percorso che inizi con una sola /."
 
-#: packages/admin/src/components/settings/GeneralSettings.tsx:627
+#: packages/admin/src/components/settings/GeneralSettings.tsx:618
 msgid "Enter a recognized timezone to save"
 msgstr "Inserisci un fuso orario riconosciuto per salvare"
 
@@ -8363,7 +8363,7 @@ msgstr ""
 msgid "Every imported record and media file was read back and matched the package. Keep this receipt as a record of the transfer."
 msgstr "Ogni record e file multimediale importato è stato riletto e corrisponde al pacchetto. Conserva questa ricevuta come documentazione del trasferimento."
 
-#: packages/admin/src/components/settings/GeneralSettings.tsx:689
+#: packages/admin/src/components/settings/GeneralSettings.tsx:680
 msgid "Every other user with an active account gets an email saying the site is now at {siteHost}, with a link to sign in there. Passkeys from another address don't work at {siteHost}, so users sign in with an email link and add a new passkey."
 msgstr "Ogni altro utente con un account attivo riceve un'email che indica che il sito si trova su {siteHost}, con un link per accedervi. Le passkey di un altro indirizzo non funzionano su {siteHost}: gli utenti devono quindi accedere tramite un link via email e aggiungere una nuova passkey."
 
@@ -8416,7 +8416,7 @@ msgstr ""
 msgid "Exact group name..."
 msgstr "Nome esatto del gruppo..."
 
-#: packages/admin/src/components/settings/GeneralSettings.tsx:606
+#: packages/admin/src/components/settings/GeneralSettings.tsx:597
 msgid "Example: {pattern} → {preview}"
 msgstr "Esempio: {pattern} → {preview}"
 
@@ -8441,8 +8441,8 @@ msgstr "Esiste"
 msgid "Expand all"
 msgstr "Espandi tutto"
 
-#: packages/admin/src/components/PluginManager.tsx:606
-#: packages/admin/src/components/PluginManager.tsx:611
+#: packages/admin/src/components/PluginManager.tsx:619
+#: packages/admin/src/components/PluginManager.tsx:624
 msgid "Expand details"
 msgstr "Espandi i dettagli"
 
@@ -8686,7 +8686,7 @@ msgstr "Impossibile proseguire l'importazione"
 msgid "Failed to create {0}"
 msgstr "Impossibile creare {0}"
 
-#: packages/admin/src/components/settings/GeneralSettings.tsx:233
+#: packages/admin/src/components/settings/GeneralSettings.tsx:234
 #: packages/admin/src/lib/api/settings.ts:115
 msgid "Failed to create a sign-in link"
 msgstr "Impossibile creare un link di accesso"
@@ -9482,7 +9482,7 @@ msgstr "Impossibile caricare le impostazioni del plugin"
 msgid "Failed to load plugins: {0}"
 msgstr "Impossibile caricare i plugin: {0}"
 
-#: packages/admin/src/components/RegistryBrowse.tsx:131
+#: packages/admin/src/components/RegistryBrowse.tsx:136
 msgid "Failed to load plugins. The registry aggregator may be unreachable."
 msgstr "Impossibile caricare i plugin. L'aggregatore del registro potrebbe non essere raggiungibile."
 
@@ -9843,8 +9843,8 @@ msgid "Failed to save review settings"
 msgstr ""
 
 #: packages/admin/src/components/PluginSettings.tsx:75
-#: packages/admin/src/components/settings/GeneralSettings.tsx:107
-#: packages/admin/src/components/settings/GeneralSettings.tsx:220
+#: packages/admin/src/components/settings/GeneralSettings.tsx:108
+#: packages/admin/src/components/settings/GeneralSettings.tsx:221
 #: packages/admin/src/components/settings/SeoSettings.tsx:93
 #: packages/admin/src/components/settings/SocialSettings.tsx:66
 msgid "Failed to save settings"
@@ -10156,8 +10156,8 @@ msgid "FAQ"
 msgstr "Domande frequenti"
 
 #: packages/admin/src/components/MediaUsedIn.tsx:45
-#: packages/admin/src/components/settings/GeneralSettings.tsx:516
-#: packages/admin/src/components/settings/GeneralSettings.tsx:523
+#: packages/admin/src/components/settings/GeneralSettings.tsx:507
+#: packages/admin/src/components/settings/GeneralSettings.tsx:514
 msgid "Favicon"
 msgstr "Favicon"
 
@@ -10366,7 +10366,7 @@ msgstr "Termina le modifiche in corso."
 #: packages/admin/src/components/ListPaginationFooter.tsx:109
 #: packages/admin/src/components/MediaPickerModal.tsx:1727
 #: packages/admin/src/components/multisite/RolesSection.tsx:199
-#: packages/admin/src/components/PagedDataTable.tsx:535
+#: packages/admin/src/components/PagedDataTable.tsx:548
 msgid "First page"
 msgstr "Prima pagina"
 
@@ -10589,7 +10589,7 @@ msgstr "Impostazioni della galleria"
 msgid "General"
 msgstr "Generale"
 
-#: packages/admin/src/components/settings/GeneralSettings.tsx:318
+#: packages/admin/src/components/settings/GeneralSettings.tsx:319
 #: packages/admin/src/router.tsx:3578
 msgid "General Settings"
 msgstr "Impostazioni generali"
@@ -10659,7 +10659,7 @@ msgstr "Go"
 msgid "Go back to editing first."
 msgstr "Torna prima alla modifica."
 
-#: packages/admin/src/components/settings/GeneralSettings.tsx:143
+#: packages/admin/src/components/settings/GeneralSettings.tsx:144
 msgid "Go live"
 msgstr "Consenti l'indicizzazione"
 
@@ -10923,7 +10923,7 @@ msgstr "Banner principale"
 msgid "hero, banner, cta"
 msgstr "hero, banner, cta"
 
-#: packages/admin/src/components/settings/GeneralSettings.tsx:125
+#: packages/admin/src/components/settings/GeneralSettings.tsx:126
 msgid "Hidden from search engines"
 msgstr "Nascosto ai motori di ricerca"
 
@@ -11021,7 +11021,7 @@ msgstr ""
 msgid "Homepage"
 msgstr "Pagina iniziale"
 
-#: packages/admin/src/components/PluginManager.tsx:530
+#: packages/admin/src/components/PluginManager.tsx:533
 msgid "Hooks"
 msgstr "Hook"
 
@@ -11667,7 +11667,7 @@ msgstr "Installa il plugin EmDash Exporter sul tuo sito WordPress e genera una c
 msgid "Installation"
 msgstr "Installazione"
 
-#: packages/admin/src/components/RegistryBrowse.tsx:226
+#: packages/admin/src/components/RegistryBrowse.tsx:234
 msgid "Installation is unavailable."
 msgstr "L'installazione non è disponibile."
 
@@ -11675,18 +11675,18 @@ msgstr "L'installazione non è disponibile."
 #: packages/admin/src/components/MarketplacePluginDetail.tsx:195
 #: packages/admin/src/components/plugin-store/DeploymentPluginStorePage.tsx:268
 #: packages/admin/src/components/plugin-store/SitePluginStorePage.tsx:130
-#: packages/admin/src/components/RegistryBrowse.tsx:234
+#: packages/admin/src/components/RegistryBrowse.tsx:242
 #: packages/admin/src/components/RegistryPluginDetail.tsx:631
 #: packages/admin/src/router.tsx:3648
 msgid "Installed"
 msgstr "Installato"
 
 #. placeholder {0}: plugin.marketplaceVersion || plugin.version
-#: packages/admin/src/components/PluginManager.tsx:687
+#: packages/admin/src/components/PluginManager.tsx:728
 msgid "Installed from marketplace (v{0})"
 msgstr "Installato dal marketplace (v{0})"
 
-#: packages/admin/src/components/PluginManager.tsx:708
+#: packages/admin/src/components/PluginManager.tsx:749
 msgid "Installed:"
 msgstr "Installato:"
 
@@ -12100,7 +12100,7 @@ msgstr ""
 msgid "Last edited"
 msgstr "Ultima modifica"
 
-#: packages/admin/src/components/PluginManager.tsx:714
+#: packages/admin/src/components/PluginManager.tsx:755
 msgid "Last enabled:"
 msgstr "Ultima attivazione:"
 
@@ -12115,7 +12115,7 @@ msgstr "Ultimo accesso"
 #: packages/admin/src/components/ListPaginationFooter.tsx:112
 #: packages/admin/src/components/MediaPickerModal.tsx:1730
 #: packages/admin/src/components/multisite/RolesSection.tsx:202
-#: packages/admin/src/components/PagedDataTable.tsx:547
+#: packages/admin/src/components/PagedDataTable.tsx:560
 msgid "Last page"
 msgstr "Ultima pagina"
 
@@ -12341,7 +12341,7 @@ msgid "Links from"
 msgstr "Link da"
 
 #. placeholder {0}: siteDomain.configuredUrl
-#: packages/admin/src/components/settings/GeneralSettings.tsx:390
+#: packages/admin/src/components/settings/GeneralSettings.tsx:391
 msgid "Links in emails and plugins use {0}, set by the deployment configuration."
 msgstr "I link nelle email e nei plugin usano {0}, impostato dalla configurazione di distribuzione."
 
@@ -12379,7 +12379,7 @@ msgstr "Vista elenco"
 msgid "Listed"
 msgstr ""
 
-#: packages/admin/src/components/settings/GeneralSettings.tsx:123
+#: packages/admin/src/components/settings/GeneralSettings.tsx:124
 msgid "Live"
 msgstr "Indicizzazione consentita"
 
@@ -12415,7 +12415,7 @@ msgstr ""
 #: packages/admin/src/components/MediaUsedIn.tsx:248
 #: packages/admin/src/components/multisite/SiteSettingsFields.tsx:209
 #: packages/admin/src/components/Redirects.tsx:868
-#: packages/admin/src/components/RegistryBrowse.tsx:179
+#: packages/admin/src/components/RegistryBrowse.tsx:187
 #: packages/admin/src/components/settings/transfer/ApprovalsSection.tsx:134
 #: packages/admin/src/components/ThemeMarketplaceBrowse.tsx:170
 #: packages/admin/src/routes/bylines.tsx:510
@@ -12559,7 +12559,7 @@ msgstr "Caricamento delle sezioni in corso..."
 
 #: packages/admin/src/components/PluginSettings.tsx:121
 #: packages/admin/src/components/settings/CropPresetSettings.tsx:103
-#: packages/admin/src/components/settings/GeneralSettings.tsx:329
+#: packages/admin/src/components/settings/GeneralSettings.tsx:330
 #: packages/admin/src/components/settings/ReviewSettings.tsx:95
 #: packages/admin/src/components/settings/SeoSettings.tsx:145
 #: packages/admin/src/components/settings/SocialSettings.tsx:100
@@ -12616,10 +12616,10 @@ msgstr "Caricamento dei widget in corso..."
 #: packages/admin/src/components/multisite/SiteSettingsFields.tsx:173
 #: packages/admin/src/components/multisite/SiteSettingsFields.tsx:209
 #: packages/admin/src/components/PagedDataTable.tsx:231
-#: packages/admin/src/components/PagedDataTable.tsx:402
+#: packages/admin/src/components/PagedDataTable.tsx:415
 #: packages/admin/src/components/PortableTextEditor.tsx:1975
 #: packages/admin/src/components/Redirects.tsx:868
-#: packages/admin/src/components/RegistryBrowse.tsx:179
+#: packages/admin/src/components/RegistryBrowse.tsx:187
 #: packages/admin/src/components/releases/ReleasePanel.tsx:159
 #: packages/admin/src/components/releases/ReleasesPage.tsx:146
 #: packages/admin/src/components/review/ReviewQueue.tsx:41
@@ -12704,8 +12704,8 @@ msgstr "Esci"
 
 #: packages/admin/src/components/MediaUsedIn.tsx:44
 #: packages/admin/src/components/multisite/SiteSettingsFields.tsx:58
-#: packages/admin/src/components/settings/GeneralSettings.tsx:455
-#: packages/admin/src/components/settings/GeneralSettings.tsx:462
+#: packages/admin/src/components/settings/GeneralSettings.tsx:446
+#: packages/admin/src/components/settings/GeneralSettings.tsx:453
 msgid "Logo"
 msgstr "Logo"
 
@@ -12896,7 +12896,7 @@ msgid "Markdown"
 msgstr "Markdown"
 
 #: packages/admin/src/components/MarketplaceBrowse.tsx:87
-#: packages/admin/src/components/PluginManager.tsx:487
+#: packages/admin/src/components/PluginManager.tsx:489
 msgid "Marketplace"
 msgstr "Marketplace"
 
@@ -13845,7 +13845,7 @@ msgstr "Mese successivo"
 #: packages/admin/src/components/MediaPickerModal.tsx:1729
 #: packages/admin/src/components/multisite/GroupLibraryPage.tsx:520
 #: packages/admin/src/components/multisite/RolesSection.tsx:201
-#: packages/admin/src/components/PagedDataTable.tsx:545
+#: packages/admin/src/components/PagedDataTable.tsx:558
 msgid "Next page"
 msgstr "Pagina successiva"
 
@@ -14252,7 +14252,7 @@ msgstr "Nessuna passkey corrispondente trovata per questo account."
 msgid "No matching tags"
 msgstr "Nessun tag corrispondente"
 
-#: packages/admin/src/components/settings/GeneralSettings.tsx:640
+#: packages/admin/src/components/settings/GeneralSettings.tsx:631
 msgid "No matching timezones"
 msgstr "Nessun fuso orario corrispondente"
 
@@ -14389,7 +14389,7 @@ msgstr "Nessun plugin trovato"
 msgid "No plugins found yet. Add a repository and a token, then check for updates."
 msgstr ""
 
-#: packages/admin/src/components/RegistryBrowse.tsx:153
+#: packages/admin/src/components/RegistryBrowse.tsx:161
 msgid "No plugins have been published to this registry yet."
 msgstr "Nessun plugin è stato ancora pubblicato in questo registro."
 
@@ -14397,7 +14397,7 @@ msgstr "Nessun plugin è stato ancora pubblicato in questo registro."
 msgid "No plugins listed yet"
 msgstr ""
 
-#: packages/admin/src/components/RegistryBrowse.tsx:152
+#: packages/admin/src/components/RegistryBrowse.tsx:160
 msgid "No plugins match \"{debouncedQuery}\"."
 msgstr "Nessun plugin corrisponde a «{debouncedQuery}»."
 
@@ -14673,7 +14673,7 @@ msgstr ""
 
 #: packages/admin/src/components/ContentList.tsx:1750
 #: packages/admin/src/components/PluginSettings.tsx:330
-#: packages/admin/src/components/settings/GeneralSettings.tsx:400
+#: packages/admin/src/components/settings/GeneralSettings.tsx:401
 #: packages/admin/src/components/settings/LandingPageSetting.tsx:62
 msgid "Not set"
 msgstr "Non impostato"
@@ -14792,7 +14792,7 @@ msgstr "Numero"
 msgid "Number of posts"
 msgstr "Numero di articoli"
 
-#: packages/admin/src/components/settings/GeneralSettings.tsx:592
+#: packages/admin/src/components/settings/GeneralSettings.tsx:583
 msgid "Number of posts to show per page on list views"
 msgstr "Numero di articoli da mostrare per pagina nelle viste elenco"
 
@@ -15265,7 +15265,7 @@ msgstr ""
 msgid "Ownership"
 msgstr "Proprietà"
 
-#: packages/admin/src/components/PluginManager.tsx:696
+#: packages/admin/src/components/PluginManager.tsx:737
 msgid "Package"
 msgstr "Pacchetto"
 
@@ -15307,8 +15307,8 @@ msgid "Page size"
 msgstr "Elementi per pagina"
 
 #: packages/admin/src/components/dashboard/CompanyInsights.tsx:141
-#: packages/admin/src/components/PagedDataTable.tsx:516
-#: packages/admin/src/components/PluginManager.tsx:518
+#: packages/admin/src/components/PagedDataTable.tsx:529
+#: packages/admin/src/components/PluginManager.tsx:521
 #: packages/admin/src/components/tasks/ForMePage.tsx:106
 #: packages/admin/src/components/WordPressImport.tsx:1416
 msgid "Pages"
@@ -15415,7 +15415,7 @@ msgstr "Le passkey del vecchio indirizzo non funzionano al nuovo indirizzo. Acce
 msgid "Passkeys Not Available Here"
 msgstr "Passkey non disponibili qui"
 
-#: packages/admin/src/components/settings/GeneralSettings.tsx:304
+#: packages/admin/src/components/settings/GeneralSettings.tsx:305
 msgid "Passkeys only work at the address where they were created."
 msgstr "Le passkey funzionano solo all'indirizzo in cui sono state create."
 
@@ -15427,7 +15427,7 @@ msgstr "Le passkey funzionano solo all'indirizzo in cui sono state create. Aggiu
 msgid "Passkeys only work at the address where they were created. After switching, keep signing in at the current address, or use an email sign-in link at the new one."
 msgstr "Le passkey funzionano solo all'indirizzo in cui sono state create. Dopo il cambio, continua ad accedere all'indirizzo attuale oppure usa un link di accesso via email al nuovo indirizzo."
 
-#: packages/admin/src/components/settings/GeneralSettings.tsx:416
+#: packages/admin/src/components/settings/SignInHandoverBanner.tsx:29
 msgid "Passkeys only work at the address where they were created. Continue on {handoverHost} to sign in there without a passkey, then add one for that address."
 msgstr "Le passkey funzionano solo all'indirizzo in cui sono state create. Continua su {handoverHost} per accedere senza passkey, poi aggiungine una per quell'indirizzo."
 
@@ -15739,7 +15739,9 @@ msgstr "Plugin non trovato"
 msgid "Plugin not found. The publisher or slug may be incorrect."
 msgstr "Plugin non trovato. Il nome dell'editore o lo slug potrebbero essere errati."
 
-#: packages/admin/src/components/PluginManager.tsx:587
+#: packages/admin/src/components/PluginManager.tsx:596
+#: packages/admin/src/components/PluginManager.tsx:597
+#: packages/admin/src/components/PluginManager.tsx:655
 msgid "Plugin pages"
 msgstr "Pagine dei plugin"
 
@@ -15753,7 +15755,7 @@ msgstr "Pannello del plugin non disponibile."
 msgid "Plugin Permissions"
 msgstr "Permessi del plugin"
 
-#: packages/admin/src/components/RegistryBrowse.tsx:104
+#: packages/admin/src/components/RegistryBrowse.tsx:112
 #: packages/admin/src/router.tsx:3666
 msgid "Plugin Registry"
 msgstr "Registro dei plugin"
@@ -15883,7 +15885,7 @@ msgstr "Articoli"
 msgid "Posts & Pages"
 msgstr "Articoli e pagine"
 
-#: packages/admin/src/components/settings/GeneralSettings.tsx:586
+#: packages/admin/src/components/settings/GeneralSettings.tsx:577
 msgid "Posts Per Page"
 msgstr "Articoli per pagina"
 
@@ -15965,7 +15967,7 @@ msgstr "Potrai aprire l'anteprima dopo il salvataggio delle modifiche"
 msgid "Preview site"
 msgstr ""
 
-#: packages/admin/src/components/settings/GeneralSettings.tsx:605
+#: packages/admin/src/components/settings/GeneralSettings.tsx:596
 msgid "Preview unavailable for this format"
 msgstr "Anteprima non disponibile per questo formato"
 
@@ -15985,7 +15987,7 @@ msgstr "Mese precedente"
 #: packages/admin/src/components/MediaPickerModal.tsx:1728
 #: packages/admin/src/components/multisite/GroupLibraryPage.tsx:511
 #: packages/admin/src/components/multisite/RolesSection.tsx:200
-#: packages/admin/src/components/PagedDataTable.tsx:541
+#: packages/admin/src/components/PagedDataTable.tsx:554
 msgid "Previous page"
 msgstr "Pagina precedente"
 
@@ -16348,7 +16350,7 @@ msgstr "Leggi le tue tassonomie e i tuoi termini"
 msgid "Read-only"
 msgstr "Sola lettura"
 
-#: packages/admin/src/components/settings/GeneralSettings.tsx:582
+#: packages/admin/src/components/settings/GeneralSettings.tsx:573
 msgid "Reading"
 msgstr "Lettura"
 
@@ -16479,7 +16481,7 @@ msgstr "Riferimento"
 msgid "Referenced collection"
 msgstr "Collezione di riferimento"
 
-#: packages/admin/src/components/settings/GeneralSettings.tsx:534
+#: packages/admin/src/components/settings/GeneralSettings.tsx:525
 msgid "Referenced favicon unavailable."
 msgstr "Favicon di riferimento non disponibile."
 
@@ -16530,7 +16532,7 @@ msgid "Registration was cancelled or timed out. Please try again."
 msgstr "La registrazione è stata annullata o è scaduta. Riprova."
 
 #: packages/admin/src/components/PluginManager.tsx:229
-#: packages/admin/src/components/PluginManager.tsx:488
+#: packages/admin/src/components/PluginManager.tsx:490
 #: packages/admin/src/components/Sidebar.tsx:669
 #: packages/admin/src/router.tsx:3666
 msgid "Registry"
@@ -16656,8 +16658,8 @@ msgstr "Rimuovi"
 #: packages/admin/src/components/plugin-store/DeploymentPluginStorePage.tsx:276
 #: packages/admin/src/components/plugin-store/SitePluginStorePage.tsx:78
 #: packages/admin/src/components/PortableTextEditor.tsx:5558
-#: packages/admin/src/components/settings/GeneralSettings.tsx:493
-#: packages/admin/src/components/settings/GeneralSettings.tsx:554
+#: packages/admin/src/components/settings/GeneralSettings.tsx:484
+#: packages/admin/src/components/settings/GeneralSettings.tsx:545
 #: packages/admin/src/components/settings/LandingPageSetting.tsx:97
 #: packages/admin/src/components/settings/PasskeyItem.tsx:162
 #: packages/admin/src/components/settings/PasskeyItem.tsx:184
@@ -17745,7 +17747,7 @@ msgstr ""
 msgid "Rolled back to the version from {0}"
 msgstr ""
 
-#: packages/admin/src/components/PagedDataTable.tsx:457
+#: packages/admin/src/components/PagedDataTable.tsx:470
 msgid "Roomy"
 msgstr ""
 
@@ -17756,7 +17758,7 @@ msgstr "Con URL pubblico"
 #. placeholder {0}: tool.route
 #. placeholder {1}: tool.permission
 #: packages/admin/src/components/CapabilityConsentDialog.tsx:305
-#: packages/admin/src/components/PluginManager.tsx:672
+#: packages/admin/src/components/PluginManager.tsx:713
 msgid "Route: {0} · Permission: {1}"
 msgstr "Route: {0} · Permesso: {1}"
 
@@ -17775,12 +17777,12 @@ msgstr "Riga aggiunta sotto"
 
 #: packages/admin/src/components/editor/TableControls.tsx:25
 #: packages/admin/src/components/editor/TableControls.tsx:162
-#: packages/admin/src/components/PagedDataTable.tsx:446
+#: packages/admin/src/components/PagedDataTable.tsx:459
 msgid "Rows"
 msgstr "Righe"
 
 #: packages/admin/src/components/multisite/GroupLibraryPage.tsx:496
-#: packages/admin/src/components/PagedDataTable.tsx:527
+#: packages/admin/src/components/PagedDataTable.tsx:540
 msgid "Rows per page"
 msgstr ""
 
@@ -18269,7 +18271,7 @@ msgstr "Ottimizzazione e verifica per i motori di ricerca"
 msgid "Search Engine Verification"
 msgstr "Verifica per i motori di ricerca"
 
-#: packages/admin/src/components/settings/GeneralSettings.tsx:131
+#: packages/admin/src/components/settings/GeneralSettings.tsx:132
 msgid "Search engines can index this site. Switch back to staging to hide it again, for example during a relaunch."
 msgstr "I motori di ricerca possono indicizzare questo sito. Torna alla modalità staging per nasconderlo di nuovo ai motori di ricerca, ad esempio durante un rilancio."
 
@@ -18290,7 +18292,7 @@ msgstr "Cerca cartelle"
 msgid "Search for a language…"
 msgstr "Cerca un linguaggio…"
 
-#: packages/admin/src/components/settings/GeneralSettings.tsx:620
+#: packages/admin/src/components/settings/GeneralSettings.tsx:611
 msgid "Search for an IANA timezone (e.g., Europe/London)"
 msgstr "Cerca un fuso orario IANA (ad es. Europe/London)"
 
@@ -18339,12 +18341,12 @@ msgid "Search people"
 msgstr ""
 
 #: packages/admin/src/components/MarketplaceBrowse.tsx:103
-#: packages/admin/src/components/RegistryBrowse.tsx:120
+#: packages/admin/src/components/RegistryBrowse.tsx:128
 msgid "Search plugins"
 msgstr "Cerca plugin"
 
 #: packages/admin/src/components/MarketplaceBrowse.tsx:99
-#: packages/admin/src/components/RegistryBrowse.tsx:116
+#: packages/admin/src/components/RegistryBrowse.tsx:124
 msgid "Search plugins..."
 msgstr "Cerca plugin..."
 
@@ -18381,7 +18383,7 @@ msgstr "Cerca temi"
 msgid "Search themes..."
 msgstr "Cerca temi..."
 
-#: packages/admin/src/components/settings/GeneralSettings.tsx:631
+#: packages/admin/src/components/settings/GeneralSettings.tsx:622
 msgid "Search timezones…"
 msgstr "Cerca fusi orari…"
 
@@ -18622,11 +18624,11 @@ msgstr "Seleziona l'immagine predefinita per i social"
 msgid "Select every asset on this page"
 msgstr ""
 
-#: packages/admin/src/components/settings/GeneralSettings.tsx:671
+#: packages/admin/src/components/settings/GeneralSettings.tsx:662
 msgid "Select favicon"
 msgstr "Seleziona favicon"
 
-#: packages/admin/src/components/settings/GeneralSettings.tsx:567
+#: packages/admin/src/components/settings/GeneralSettings.tsx:558
 msgid "Select Favicon"
 msgstr "Seleziona favicon"
 
@@ -18652,11 +18654,11 @@ msgstr "Seleziona immagine"
 msgid "Select Image"
 msgstr "Seleziona immagine"
 
-#: packages/admin/src/components/settings/GeneralSettings.tsx:663
+#: packages/admin/src/components/settings/GeneralSettings.tsx:654
 msgid "Select logo"
 msgstr "Seleziona logo"
 
-#: packages/admin/src/components/settings/GeneralSettings.tsx:506
+#: packages/admin/src/components/settings/GeneralSettings.tsx:497
 msgid "Select Logo"
 msgstr "Seleziona logo"
 
@@ -18763,7 +18765,7 @@ msgstr ""
 msgid "Send email through your site"
 msgstr "Invia email tramite il tuo sito"
 
-#: packages/admin/src/components/settings/GeneralSettings.tsx:690
+#: packages/admin/src/components/settings/GeneralSettings.tsx:681
 msgid "Send emails"
 msgstr "Invia email"
 
@@ -18812,7 +18814,7 @@ msgstr "Nome del mittente (facoltativo)"
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:1627
 #: packages/admin/src/components/review/EntryReviewBar.tsx:262
 #: packages/admin/src/components/settings/EmailSettings.tsx:410
-#: packages/admin/src/components/settings/GeneralSettings.tsx:691
+#: packages/admin/src/components/settings/GeneralSettings.tsx:682
 #: packages/admin/src/components/SignupPage.tsx:109
 #: packages/admin/src/components/SignupPage.tsx:171
 #: packages/admin/src/components/users/InviteUserModal.tsx:234
@@ -18912,7 +18914,7 @@ msgstr "Imposta a 0 per non chiudere mai i commenti automaticamente."
 msgid "Set to draft"
 msgstr "Imposta come bozza"
 
-#: packages/admin/src/components/settings/GeneralSettings.tsx:436
+#: packages/admin/src/components/settings/GeneralSettings.tsx:427
 msgid "Set up an email provider in Email settings to email users."
 msgstr "Configura un fornitore email nelle impostazioni email per inviare email agli utenti."
 
@@ -18955,7 +18957,9 @@ msgstr "Configurazione in corso..."
 #: packages/admin/src/components/ContentTypeEditor.tsx:512
 #: packages/admin/src/components/Header.tsx:181
 #: packages/admin/src/components/multisite/RolesSection.tsx:489
-#: packages/admin/src/components/PluginManager.tsx:576
+#: packages/admin/src/components/PluginManager.tsx:581
+#: packages/admin/src/components/PluginManager.tsx:582
+#: packages/admin/src/components/PluginManager.tsx:644
 #: packages/admin/src/components/Settings.tsx:56
 #: packages/admin/src/components/Sidebar.tsx:685
 #: packages/admin/src/components/WordPressImport.tsx:1893
@@ -18972,7 +18976,7 @@ msgid "Settings Read"
 msgstr "Lettura delle impostazioni"
 
 #: packages/admin/src/components/PluginSettings.tsx:69
-#: packages/admin/src/components/settings/GeneralSettings.tsx:213
+#: packages/admin/src/components/settings/GeneralSettings.tsx:214
 msgid "Settings saved successfully"
 msgstr "Impostazioni salvate correttamente"
 
@@ -19364,7 +19368,7 @@ msgstr ""
 msgid "Site identity"
 msgstr "Identità del sito"
 
-#: packages/admin/src/components/settings/GeneralSettings.tsx:364
+#: packages/admin/src/components/settings/GeneralSettings.tsx:365
 msgid "Site Identity"
 msgstr "Identità del sito"
 
@@ -19373,7 +19377,7 @@ msgid "site identity applied (title, tagline, logo)"
 msgstr "identità del sito applicata (titolo, motto, logo)"
 
 #: packages/admin/src/components/Settings.tsx:67
-#: packages/admin/src/components/settings/GeneralSettings.tsx:319
+#: packages/admin/src/components/settings/GeneralSettings.tsx:320
 msgid "Site identity, logo, favicon, and reading preferences"
 msgstr "Identità del sito, logo, favicon e preferenze di lettura"
 
@@ -19412,11 +19416,11 @@ msgstr "Impostazioni del sito"
 msgid "Site Settings"
 msgstr "Impostazioni del sito"
 
-#: packages/admin/src/components/settings/GeneralSettings.tsx:118
+#: packages/admin/src/components/settings/GeneralSettings.tsx:119
 msgid "Site Status"
 msgstr "Stato del sito"
 
-#: packages/admin/src/components/settings/GeneralSettings.tsx:100
+#: packages/admin/src/components/settings/GeneralSettings.tsx:101
 msgid "Site switched to staging"
 msgstr "Sito passato alla modalità staging"
 
@@ -19424,7 +19428,7 @@ msgstr "Sito passato alla modalità staging"
 msgid "Site title"
 msgstr "Titolo del sito"
 
-#: packages/admin/src/components/settings/GeneralSettings.tsx:367
+#: packages/admin/src/components/settings/GeneralSettings.tsx:368
 #: packages/admin/src/components/SetupWizard.tsx:144
 msgid "Site Title"
 msgstr "Titolo"
@@ -19441,11 +19445,11 @@ msgstr "Il titolo del sito è obbligatorio"
 msgid "Site Transfer"
 msgstr "Trasferimento del sito"
 
-#: packages/admin/src/components/settings/GeneralSettings.tsx:384
+#: packages/admin/src/components/settings/GeneralSettings.tsx:385
 msgid "Site URL"
 msgstr "URL del sito"
 
-#: packages/admin/src/components/settings/GeneralSettings.tsx:303
+#: packages/admin/src/components/settings/GeneralSettings.tsx:304
 msgid "Site URL set to {url}"
 msgstr "URL del sito impostato su {url}"
 
@@ -19704,7 +19708,7 @@ msgstr "riordinabile"
 #: packages/admin/src/components/editor/ImageDetailPanel.tsx:569
 #: packages/admin/src/components/editor/ImageDetailPanel.tsx:791
 #: packages/admin/src/components/MarketplacePluginDetail.tsx:236
-#: packages/admin/src/components/PluginManager.tsx:684
+#: packages/admin/src/components/PluginManager.tsx:725
 #: packages/admin/src/components/Redirects.tsx:825
 #: packages/admin/src/components/SectionEditor.tsx:301
 msgid "Source"
@@ -19753,7 +19757,7 @@ msgid "Stable identifier for your site, such as primary or footer."
 msgstr "Identificatore stabile per il tuo sito, come primary o footer."
 
 #: packages/admin/src/components/Header.tsx:96
-#: packages/admin/src/components/settings/GeneralSettings.tsx:123
+#: packages/admin/src/components/settings/GeneralSettings.tsx:124
 msgid "Staging"
 msgstr "Staging"
 
@@ -19981,7 +19985,7 @@ msgstr ""
 msgid "Swift"
 msgstr "Swift"
 
-#: packages/admin/src/components/settings/GeneralSettings.tsx:143
+#: packages/admin/src/components/settings/GeneralSettings.tsx:144
 msgid "Switch back to staging"
 msgstr "Torna alla modalità staging"
 
@@ -20043,7 +20047,7 @@ msgstr "Tabella inserita"
 msgid "Table size"
 msgstr "Dimensioni della tabella"
 
-#: packages/admin/src/components/PagedDataTable.tsx:438
+#: packages/admin/src/components/PagedDataTable.tsx:451
 msgid "Table view"
 msgstr ""
 
@@ -20055,7 +20059,7 @@ msgstr "Non puoi incollare tabelle all'interno di elenchi o citazioni. Incolla l
 msgid "Tag"
 msgstr ""
 
-#: packages/admin/src/components/settings/GeneralSettings.tsx:375
+#: packages/admin/src/components/settings/GeneralSettings.tsx:376
 #: packages/admin/src/components/settings/transfer/ImportReview.tsx:375
 #: packages/admin/src/components/SetupWizard.tsx:155
 msgid "Tagline"
@@ -20194,7 +20198,7 @@ msgstr "Dettagli della verifica tecnica"
 msgid "Tell the author what needs to change. Your note is posted as a comment on the entry and clears its approvals."
 msgstr ""
 
-#: packages/admin/src/components/settings/GeneralSettings.tsx:433
+#: packages/admin/src/components/settings/GeneralSettings.tsx:424
 msgid "Tell users where to sign in"
 msgstr "Indica agli utenti dove accedere"
 
@@ -20565,7 +20569,7 @@ msgstr "Il menu è stato eliminato."
 msgid "The menu is now called \"{0}\"."
 msgstr "Il menu si chiama ora \"{0}\"."
 
-#: packages/admin/src/components/settings/GeneralSettings.tsx:370
+#: packages/admin/src/components/settings/GeneralSettings.tsx:371
 msgid "The name of your site, used in the header and metadata"
 msgstr "Il nome del tuo sito, utilizzato nell'intestazione e nei metadati"
 
@@ -20698,11 +20702,11 @@ msgstr ""
 msgid "The primary hostname is the site's main address. Point each domain at this deployment."
 msgstr ""
 
-#: packages/admin/src/components/settings/GeneralSettings.tsx:386
+#: packages/admin/src/components/settings/GeneralSettings.tsx:387
 msgid "The public address of your site, used for links in emails and plugins, sitemaps, and absolute URLs in search and social metadata"
 msgstr "L'indirizzo pubblico del tuo sito, utilizzato per i link nelle email e nei plugin, le sitemap e gli URL assoluti nei metadati per la ricerca e i social"
 
-#: packages/admin/src/components/RegistryBrowse.tsx:219
+#: packages/admin/src/components/RegistryBrowse.tsx:227
 #: packages/admin/src/components/RegistryPluginDetail.tsx:549
 msgid "The publisher identity cannot be verified."
 msgstr "Impossibile verificare l'identità dell'editore."
@@ -20715,7 +20719,7 @@ msgstr "L'intervallo contiene più elementi di quanti il calendario possa mostra
 msgid "The referenced image is no longer available. Pick a new one or remove the reference."
 msgstr "L'immagine di riferimento non è più disponibile. Scegline un'altra o rimuovi il riferimento."
 
-#: packages/admin/src/components/settings/GeneralSettings.tsx:473
+#: packages/admin/src/components/settings/GeneralSettings.tsx:464
 msgid "The referenced logo is no longer available. Pick a new one or remove the reference."
 msgstr "Il logo di riferimento non è più disponibile. Scegline un altro o rimuovi il riferimento."
 
@@ -21333,7 +21337,7 @@ msgstr "Questo plugin non è ancora disponibile"
 msgid "This plugin requires no special permissions."
 msgstr "Questo plugin non richiede autorizzazioni speciali."
 
-#: packages/admin/src/components/PluginManager.tsx:498
+#: packages/admin/src/components/PluginManager.tsx:500
 msgid "This publisher identity no longer resolves."
 msgstr "Questa identità dell'editore non è più risolvibile."
 
@@ -21369,7 +21373,7 @@ msgstr "Questa operazione rimuove la relazione, tutti i collegamenti memorizzati
 msgid "This removes the schedule and publishes immediately."
 msgstr "Questa operazione rimuove la programmazione e pubblica immediatamente."
 
-#: packages/admin/src/components/settings/GeneralSettings.tsx:622
+#: packages/admin/src/components/settings/GeneralSettings.tsx:613
 msgid "This saved timezone isn't recognized. Choose a suggestion for reliable date display."
 msgstr "Questo fuso orario salvato non è riconosciuto. Seleziona un suggerimento per visualizzare le date correttamente."
 
@@ -21534,7 +21538,7 @@ msgstr "Questa operazione eliminerà definitivamente \"{0}\". L'operazione è ir
 msgid "This will permanently delete this comment. This action cannot be undone."
 msgstr "Questa operazione eliminerà definitivamente questo commento. L'operazione è irreversibile."
 
-#: packages/admin/src/components/PluginManager.tsx:836
+#: packages/admin/src/components/PluginManager.tsx:877
 msgid "This will remove the plugin and its bundle from your site."
 msgstr "Questa operazione rimuoverà il plugin e il relativo bundle dal tuo sito."
 
@@ -21563,7 +21567,7 @@ msgid "Times are in {zoneName}. Your browser uses {viewerZoneName}."
 msgstr "Gli orari sono nel fuso {zoneName}. Il tuo browser usa {viewerZoneName}."
 
 #: packages/admin/src/components/PublishingDateTimeEditor.tsx:305
-#: packages/admin/src/components/settings/GeneralSettings.tsx:614
+#: packages/admin/src/components/settings/GeneralSettings.tsx:605
 msgid "Timezone"
 msgstr "Fuso orario"
 
@@ -21997,16 +22001,16 @@ msgid "Unfinished media uploads were left out"
 msgstr "I caricamenti di media incompleti sono stati esclusi"
 
 #: packages/admin/src/components/MarketplacePluginDetail.tsx:202
-#: packages/admin/src/components/PluginManager.tsx:738
-#: packages/admin/src/components/PluginManager.tsx:837
+#: packages/admin/src/components/PluginManager.tsx:779
+#: packages/admin/src/components/PluginManager.tsx:878
 msgid "Uninstall"
 msgstr "Disinstalla"
 
-#: packages/admin/src/components/PluginManager.tsx:835
+#: packages/admin/src/components/PluginManager.tsx:876
 msgid "Uninstall {pluginName}?"
 msgstr "Disinstallare {pluginName}?"
 
-#: packages/admin/src/components/PluginManager.tsx:838
+#: packages/admin/src/components/PluginManager.tsx:879
 msgid "Uninstalling..."
 msgstr "Disinstallazione in corso..."
 
@@ -22262,7 +22266,7 @@ msgid "Update this redirect rule."
 msgstr "Aggiorna questa regola di reindirizzamento."
 
 #. placeholder {0}: updateInfo.latest
-#: packages/admin/src/components/PluginManager.tsx:568
+#: packages/admin/src/components/PluginManager.tsx:572
 msgid "Update to v{0}"
 msgstr "Aggiorna alla v{0}"
 
@@ -22299,7 +22303,7 @@ msgid "Updating usage"
 msgstr "Aggiornamento dell'utilizzo in corso"
 
 #: packages/admin/src/components/CapabilityConsentDialog.tsx:347
-#: packages/admin/src/components/PluginManager.tsx:568
+#: packages/admin/src/components/PluginManager.tsx:572
 #: packages/admin/src/components/SandboxedPluginPage.tsx:238
 #: packages/admin/src/components/SandboxedPluginPage.tsx:242
 #: packages/admin/src/components/SandboxedPluginWidget.tsx:129
@@ -22736,7 +22740,7 @@ msgid "v{0}"
 msgstr "v{0}"
 
 #. placeholder {0}: updateInfo.latest
-#: packages/admin/src/components/PluginManager.tsx:491
+#: packages/admin/src/components/PluginManager.tsx:493
 msgid "v{0} available"
 msgstr "v{0} disponibile"
 
@@ -22854,7 +22858,7 @@ msgstr "Caricamento del video non riuscito. Riprova."
 #: packages/admin/src/components/multisite/GroupLibraryPage.tsx:315
 #: packages/admin/src/components/multisite/RolesSection.tsx:49
 #: packages/admin/src/components/multisite/RolesSection.tsx:351
-#: packages/admin/src/components/PagedDataTable.tsx:442
+#: packages/admin/src/components/PagedDataTable.tsx:455
 msgid "View"
 msgstr ""
 
@@ -22920,11 +22924,11 @@ msgstr "In visualizzazione"
 msgid "Viewing the version from {when} by {name}."
 msgstr "Stai visualizzando la versione salvata da {name} ({when})."
 
-#: packages/admin/src/components/settings/GeneralSettings.tsx:125
+#: packages/admin/src/components/settings/GeneralSettings.tsx:126
 msgid "Visible to search engines"
 msgstr "Visibile ai motori di ricerca"
 
-#: packages/admin/src/components/settings/GeneralSettings.tsx:130
+#: packages/admin/src/components/settings/GeneralSettings.tsx:131
 msgid "Visitors can open the site, but search engines are asked not to index it. Go live when it's ready to be found."
 msgstr "I visitatori possono aprire il sito, ma ai motori di ricerca viene chiesto di non indicizzarlo. Consenti l'indicizzazione quando il sito sarà pronto per essere trovato."
 
@@ -23283,7 +23287,7 @@ msgid "Widget updated"
 msgstr "Widget aggiornato"
 
 #: packages/admin/src/components/AdminCommandPalette.tsx:190
-#: packages/admin/src/components/PluginManager.tsx:524
+#: packages/admin/src/components/PluginManager.tsx:527
 #: packages/admin/src/components/settings/transfer/labels.ts:31
 #: packages/admin/src/components/settings/transfer/labels.ts:91
 #: packages/admin/src/components/Sidebar.tsx:587
@@ -23576,7 +23580,7 @@ msgid "You’re offline"
 msgstr "Sei offline"
 
 #. placeholder {0}: window.location.host
-#: packages/admin/src/components/settings/GeneralSettings.tsx:415
+#: packages/admin/src/components/settings/SignInHandoverBanner.tsx:28
 msgid "You're signed in at {0}"
 msgstr "Hai effettuato l'accesso su {0}"
 
@@ -23773,7 +23777,7 @@ msgstr ""
 msgid "Your site is currently at {currentUrl}."
 msgstr "Il tuo sito si trova attualmente su {currentUrl}."
 
-#: packages/admin/src/components/settings/GeneralSettings.tsx:100
+#: packages/admin/src/components/settings/GeneralSettings.tsx:101
 msgid "Your site is live"
 msgstr "Il sito può essere indicizzato"
 

@@ -2,6 +2,7 @@ import { Toasty } from "@cloudflare/kumo";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import * as React from "react";
 import { describe, expect, it, vi } from "vitest";
+import { page } from "vitest/browser";
 
 import "../../dist/styles.css";
 import type { PluginInfo } from "../../src/lib/api";
@@ -10,8 +11,20 @@ import { render } from "../utils/render.tsx";
 
 vi.mock("@tanstack/react-router", async () => ({
 	...(await vi.importActual<object>("@tanstack/react-router")),
-	Link: ({ children, className }: { children: React.ReactNode; className?: string }) => (
-		<a className={className}>{children}</a>
+	Link: ({
+		children,
+		className,
+		title,
+		"aria-label": label,
+	}: {
+		children: React.ReactNode;
+		className?: string;
+		title?: string;
+		"aria-label"?: string;
+	}) => (
+		<a className={className} title={title} aria-label={label}>
+			{children}
+		</a>
 	),
 	useNavigate: () => vi.fn(),
 }));
@@ -57,6 +70,48 @@ vi.mock("../../src/lib/api/current-user.js", () => ({
 }));
 
 const { PluginManager } = await import("../../src/components/PluginManager");
+
+function renderManager(width: number) {
+	const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+	return render(
+		<QueryClientProvider client={queryClient}>
+			<Toasty>
+				<div data-testid="column" style={{ width }}>
+					<PluginManager />
+				</div>
+			</Toasty>
+		</QueryClientProvider>,
+	);
+}
+
+describe("PluginManager rows", () => {
+	it("line up their toggles whether or not a plugin has settings and pages", async () => {
+		await page.viewport(1280, 800);
+		const screen = await renderManager(972);
+		await expect.element(screen.getByText("Forms")).toBeVisible();
+		const [enabled, disabled] = screen.getByRole("switch").elements();
+		expect(enabled!.getBoundingClientRect().left).toBeCloseTo(
+			disabled!.getBoundingClientRect().left,
+			0,
+		);
+		const settings = screen.container.querySelector('[aria-label="Settings"]');
+		expect(settings?.getAttribute("title")).toBe("Settings");
+	});
+
+	it("keep the toggle on the title row on phones and move the links into the details", async () => {
+		await page.viewport(375, 667);
+		const screen = await renderManager(343);
+		await expect.element(screen.getByText("Audit Log")).toBeVisible();
+		const name = screen.getByRole("heading", { name: "Audit Log" }).element();
+		const toggle = screen.getByRole("switch").elements()[0]!;
+		const nameBox = name.getBoundingClientRect();
+		const toggleBox = toggle.getBoundingClientRect();
+		expect(toggleBox.top).toBeLessThan(nameBox.bottom + 40);
+		const settings = screen.container.querySelector('[aria-label="Settings"]')!;
+		expect(settings.checkVisibility()).toBe(false);
+		await page.viewport(1280, 800);
+	});
+});
 
 describe("PluginManager fits the admin's main column", () => {
 	it.each(

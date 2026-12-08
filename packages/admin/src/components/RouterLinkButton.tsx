@@ -37,6 +37,8 @@ export type RouterLinkButtonProps = Omit<LinkProps, "children"> &
 		className?: string;
 		children?: React.ReactNode;
 		onClick?: React.MouseEventHandler<HTMLAnchorElement>;
+		/** A tooltip; icon-only buttons repeat their label here. */
+		title?: string;
 	};
 
 export function RouterLinkButton({
