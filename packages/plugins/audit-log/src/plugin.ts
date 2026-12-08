@@ -193,12 +193,22 @@ function whoLabel(e: AuditEntry, names: Map<string, string>): string {
 	return e.userId ? (names.get(e.userId) ?? e.userId) : "EmDash";
 }
 
+/**
+ * Wraps a name or title in Unicode first-strong isolate marks, so an Arabic title in an English
+ * sentence (or the reverse) keeps its own direction and doesn't reorder the words, quotes and
+ * numbers around it.
+ */
+function isolate(text: string): string {
+	return `\u2068${text}\u2069`;
+}
+
 /** A change in one sentence, such as `Priya published "Old news"`. */
 function changeSentence(e: AuditEntry, names: Map<string, string>): string {
 	const title = typeof e.metadata?.title === "string" ? e.metadata.title : undefined;
-	const entry = title ? `“${title}”` : e.resourceType === "media" ? "a file" : "an entry";
+	const entry = title ? `“${isolate(title)}”` : e.resourceType === "media" ? "a file" : "an entry";
 	const template = SENTENCES[e.action] ?? `{who}: ${e.action} {entry}`;
-	let sentence = template.replace("{who}", whoLabel(e, names)).replace("{entry}", entry);
+	const who = e.userId ? isolate(whoLabel(e, names)) : whoLabel(e, names);
+	let sentence = template.replace("{who}", () => who).replace("{entry}", () => entry);
 	const restoredFrom = e.metadata?.revisionCreatedAt;
 	if (
 		(e.action === "restore_version" || e.action === "rollback") &&

@@ -317,13 +317,7 @@ const VARIANTS: Variant[] = FULL
  * some runs and not others, instead leaves its checks out of the assertion (and notes what they
  * Each names the issue that tracks it.
  */
-const KNOWN_FAILURES: Record<string, { checks: Check[]; only?: Device; why: string }> = {
-	"/": {
-		checks: ["overlap"],
-		only: "tablets",
-		why: "tablets: a Recent activity link overlaps the For me link and the Open tasks heading (machanigroup/cms#156)",
-	},
-};
+const KNOWN_FAILURES: Record<string, { checks: Check[]; only?: Device; why: string }> = {};
 
 type Device = "phones" | "tablets" | "desktops";
 
@@ -665,10 +659,37 @@ function measure(page: Page, phone: boolean) {
 		const interactive = [...document.querySelectorAll(INTERACTIVE)].filter(visible);
 		const headings = [...document.querySelectorAll("h1, h2, h3, h4, h5, h6")].filter(visible);
 
+		// The part of an element's box its clipping and scrolling ancestors leave visible: a row
+		// half scrolled out of a card's body only shows, and only overlaps, inside that body.
+		const shownRect = (element: Element) => {
+			const rect = element.getBoundingClientRect();
+			let left = rect.left;
+			let top = rect.top;
+			let right = rect.right;
+			let bottom = rect.bottom;
+			for (let box = element.parentElement; box; box = box.parentElement) {
+				const overflow = getComputedStyle(box);
+				if (!/hidden|clip|auto|scroll/.test(overflow.overflowX + overflow.overflowY)) continue;
+				const outer = box.getBoundingClientRect();
+				left = Math.max(left, outer.left);
+				top = Math.max(top, outer.top);
+				right = Math.min(right, outer.right);
+				bottom = Math.min(bottom, outer.bottom);
+			}
+			return {
+				left,
+				top,
+				right: Math.max(left, right),
+				bottom: Math.max(top, bottom),
+				width: Math.max(0, right - left),
+				height: Math.max(0, bottom - top),
+			};
+		};
+
 		// Overlap: two boxes that aren't nested, cover each other by more than 2px each way.
 		// Only boxes that show at their own centre: one scrolled under a sticky footer doesn't count.
 		const onTop = (element: Element) => {
-			const box = element.getBoundingClientRect();
+			const box = shownRect(element);
 			const hit = document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2);
 			return !!hit && (element.contains(hit) || hit.contains(element));
 		};
@@ -693,8 +714,8 @@ function measure(page: Page, phone: boolean) {
 				if (a.contains(b) || b.contains(a)) continue;
 				// Content scrolls under a sticky or fixed bar (a pagination footer) by design.
 				if (stuckOf(a) !== stuckOf(b)) continue;
-				const ra = a.getBoundingClientRect();
-				const rb = b.getBoundingClientRect();
+				const ra = shownRect(a);
+				const rb = shownRect(b);
 				const across = Math.min(ra.right, rb.right) - Math.max(ra.left, rb.left);
 				const down = Math.min(ra.bottom, rb.bottom) - Math.max(ra.top, rb.top);
 				if (across > 2 && down > 2) {

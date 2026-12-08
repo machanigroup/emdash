@@ -1619,6 +1619,16 @@ function validateBlock(
 						message: "Required field 'action_id' must be a string",
 					});
 				}
+				if (
+					value.submit.style !== undefined &&
+					value.submit.style !== "primary" &&
+					value.submit.style !== "secondary"
+				) {
+					errors.push({
+						path: `${path}.submit.style`,
+						message: 'Field \'style\' must be "primary" or "secondary"',
+					});
+				}
 			}
 			if (value.layout !== undefined && value.layout !== "stack" && value.layout !== "inline") {
 				errors.push({

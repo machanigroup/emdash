@@ -96,6 +96,28 @@ describe("RegistryBrowse listing safety", () => {
 		expect(screen.container.textContent).not.toContain(unsafe);
 	});
 
+	it("ends in an error with Try again, not a skeleton, when the registry doesn't answer", async () => {
+		mockSearchRegistryPackages.mockRejectedValue(new DOMException("Timed out", "TimeoutError"));
+		const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+		const screen = await render(
+			<QueryClientProvider client={queryClient}>
+				<RegistryBrowse config={CONFIG} />
+			</QueryClientProvider>,
+		);
+		const retry = screen.getByRole("button", { name: "Try again" });
+		await expect.element(retry).toBeVisible();
+		await expect
+			.element(screen.getByText("The server did not answer within 15 seconds."))
+			.toBeVisible();
+		expect(screen.container.querySelector(".animate-pulse")).toBeNull();
+
+		mockSearchRegistryPackages.mockResolvedValue({ packages: [] });
+		await retry.click();
+		await expect
+			.element(screen.getByText("No plugins have been published to this registry yet."))
+			.toBeInTheDocument();
+	});
+
 	it("keeps approved results visible during a background refresh", async () => {
 		const approved = "Approved browse result";
 		mockSearchRegistryPackages.mockResolvedValueOnce({ packages: [packageView(approved)] });

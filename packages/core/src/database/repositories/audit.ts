@@ -66,6 +66,7 @@ export type AuditAction =
 	| "passkey_add"
 	| "passkey_remove"
 	| "desktop_sign_in_code"
+	| "desktop_sign_in_confirm"
 	| "desktop_sign_in";
 
 export type AuditStatus = "success" | "failure" | "denied";
