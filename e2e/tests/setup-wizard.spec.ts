@@ -13,7 +13,7 @@
 import { test, expect } from "../fixtures";
 import { refreshServerPatAfterDevBypass } from "../fixtures/refresh-server-pat";
 
-const BASE_URL = "http://localhost:4444";
+const BASE_URL = `http://localhost:${process.env.PW_PORT ?? 4444}`;
 const ADMIN_DASHBOARD_PATTERN = /\/_emdash\/admin\/?$/;
 const PASSKEY_ACTION_REGEX = /^(Create passkey|Use another device|Use a security key)$/;
 
