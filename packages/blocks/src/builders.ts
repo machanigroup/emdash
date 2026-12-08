@@ -123,12 +123,16 @@ function stats(items: StatItem[], opts?: { blockId?: string }): StatsBlock {
 function form(opts: {
 	blockId?: string;
 	fields: FormField[];
-	submit: { label: string; actionId: string };
+	submit: { label: string; actionId: string; style?: "primary" | "secondary" };
 }): FormBlock {
 	return {
 		type: "form",
 		fields: opts.fields,
-		submit: { label: opts.submit.label, action_id: opts.submit.actionId },
+		submit: {
+			label: opts.submit.label,
+			action_id: opts.submit.actionId,
+			...(opts.submit.style !== undefined && { style: opts.submit.style }),
+		},
 		...(opts.blockId !== undefined && { block_id: opts.blockId }),
 	};
 }

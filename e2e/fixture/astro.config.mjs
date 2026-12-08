@@ -141,6 +141,8 @@ export default defineConfig({
 			],
 			marketplace: marketplaceUrl,
 			registry: registryUrl,
+			// No request to the public npm registry: a new emdash release would change the dashboard.
+			updateCheck: false,
 			sandboxRunner: "@emdash-cms/sandbox-workerd",
 			coEditing: true,
 			clickToEdit: true,
