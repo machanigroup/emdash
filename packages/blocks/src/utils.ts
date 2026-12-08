@@ -57,37 +57,27 @@ const WEEK = 7 * DAY;
 const MONTH = 30 * DAY;
 const YEAR = 365 * DAY;
 
-export function formatRelativeTime(iso: string): string {
-	const date = new Date(iso);
-	const now = Date.now();
-	const diff = Math.floor((now - date.getTime()) / 1000);
+/** The admin's language, from the document's `lang`; undefined outside a browser. */
+export function documentLocale(): string | undefined {
+	if (typeof document === "undefined") return undefined;
+	return document.documentElement.lang || undefined;
+}
 
-	if (diff < 0) {
-		return "just now";
-	}
-	if (diff < MINUTE) {
-		return "just now";
-	}
-	if (diff < HOUR) {
-		const mins = Math.floor(diff / MINUTE);
-		return mins === 1 ? "1 minute ago" : `${mins} minutes ago`;
-	}
-	if (diff < DAY) {
-		const hours = Math.floor(diff / HOUR);
-		return hours === 1 ? "1 hour ago" : `${hours} hours ago`;
-	}
-	if (diff < WEEK) {
-		const days = Math.floor(diff / DAY);
-		return days === 1 ? "1 day ago" : `${days} days ago`;
-	}
-	if (diff < MONTH) {
-		const weeks = Math.floor(diff / WEEK);
-		return weeks === 1 ? "1 week ago" : `${weeks} weeks ago`;
-	}
-	if (diff < YEAR) {
-		const months = Math.floor(diff / MONTH);
-		return months === 1 ? "1 month ago" : `${months} months ago`;
-	}
-	const years = Math.floor(diff / YEAR);
-	return years === 1 ? "1 year ago" : `${years} years ago`;
+/**
+ * How long ago `iso` was, in `locale` (the admin's language by default), such as
+ * "4 minutes ago" or "قبل ٤ دقائق".
+ */
+export function formatRelativeTime(iso: string, locale = documentLocale()): string {
+	const date = new Date(iso);
+	if (Number.isNaN(date.getTime())) return iso;
+	const diff = Math.floor((Date.now() - date.getTime()) / 1000);
+	const format = new Intl.RelativeTimeFormat(locale, { numeric: "auto" });
+
+	if (diff < MINUTE) return format.format(0, "second");
+	if (diff < HOUR) return format.format(-Math.floor(diff / MINUTE), "minute");
+	if (diff < DAY) return format.format(-Math.floor(diff / HOUR), "hour");
+	if (diff < WEEK) return format.format(-Math.floor(diff / DAY), "day");
+	if (diff < MONTH) return format.format(-Math.floor(diff / WEEK), "week");
+	if (diff < YEAR) return format.format(-Math.floor(diff / MONTH), "month");
+	return format.format(-Math.floor(diff / YEAR), "year");
 }

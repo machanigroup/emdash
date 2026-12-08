@@ -16,7 +16,7 @@ import {
 } from "@cloudflare/kumo";
 import { plural } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
-import { ArrowSquareOut, WarningCircle, Upload, X } from "@phosphor-icons/react";
+import { WarningCircle, Upload, X } from "@phosphor-icons/react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { format, type Locale } from "date-fns";
 import * as React from "react";
@@ -48,6 +48,7 @@ import {
 	SettingsFrame,
 	SettingsSection,
 } from "./SettingsLayout.js";
+import { SignInHandoverBanner } from "./SignInHandoverBanner.js";
 
 const ROLE_ADMIN = 50;
 
@@ -410,21 +411,11 @@ export function GeneralSettings() {
 							</div>
 						</div>
 						{handoverHost && (
-							<Banner
+							<SignInHandoverBanner
 								className="mt-4"
-								title={t`You're signed in at ${window.location.host}`}
-								description={t`Passkeys only work at the address where they were created. Continue on ${handoverHost} to sign in there without a passkey, then add one for that address.`}
-								action={
-									<Button
-										type="button"
-										size="sm"
-										icon={<ArrowSquareOut />}
-										loading={handoverMutation.isPending || handoverMutation.isSuccess}
-										onClick={() => handoverMutation.mutate()}
-									>
-										{t`Continue on ${handoverHost}`}
-									</Button>
-								}
+								handoverHost={handoverHost}
+								pending={handoverMutation.isPending || handoverMutation.isSuccess}
+								onContinue={() => handoverMutation.mutate()}
 							/>
 						)}
 						{siteHost && (
