@@ -144,6 +144,7 @@ const PUBLIC_API_PREFIXES = [
 	"/_emdash/api/auth/signup/",
 	"/_emdash/api/auth/magic-link/",
 	"/_emdash/api/auth/oauth/",
+	"/_emdash/api/auth/desktop/",
 	"/_emdash/api/oauth/device/token",
 	"/_emdash/api/oauth/device/code",
 	"/_emdash/api/oauth/token",
@@ -255,6 +256,7 @@ function isPublicEmDashRoute(pathname: string): boolean {
  */
 function isAlternativeSignInRoute(pathname: string): boolean {
 	if (pathname.startsWith("/_emdash/api/auth/oauth/")) return true;
+	if (pathname.startsWith("/_emdash/api/auth/desktop/")) return true;
 	if (_providerExactRoutes.has(stripTrailingSlash(pathname))) return true;
 	return _providerPrefixRoutes.some((p) => pathname.startsWith(p));
 }

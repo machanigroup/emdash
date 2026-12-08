@@ -27,6 +27,13 @@ import {
 	finalizeSetup,
 	findClaimedFirstAdmin,
 } from "#api/setup-complete.js";
+import { confirmationPage } from "#auth/desktop-handoff-page.js";
+import {
+	createConfirmation,
+	DESKTOP_HANDOFF_PROVIDER,
+	desktopAppName,
+	takePendingDesktop,
+} from "#auth/desktop-handoff.js";
 import { getOAuthEnv } from "#auth/oauth-env.js";
 import {
 	createOAuthStateStore,
@@ -42,6 +49,7 @@ import {
 import { startUserSession } from "#auth/start-user-session.js";
 import { getTrustedProxyHeaders } from "#auth/trusted-proxy.js";
 import type { AuthProviderDescriptor } from "#auth/types.js";
+import { AuditRepository } from "#db/repositories/audit.js";
 import { OptionsRepository } from "#db/repositories/options.js";
 
 import { hasPendingOrgInvite } from "../../../../../../multisite/repository.js";
@@ -313,6 +321,41 @@ export const GET: APIRoute = async ({ params, request, locals, session, cookies,
 			await clearFirstAdminClaim(emdash.db, user.id);
 			await finalizeSetup(emdash.db);
 			console.log(`[oauth] Setup complete: created admin user via ${provider} (${user.email})`);
+		}
+
+		// A desktop sign-in (desktop/start) was kept with this flow's OAuth state,
+		// which handleOAuthCallback has just verified and used up. Instead of
+		// signing this browser in, ask the person to confirm; only that page's
+		// POST (desktop/confirm) mints the code for the app.
+		const pending =
+			provider === DESKTOP_HANDOFF_PROVIDER
+				? await takePendingDesktop(emdash.db, emdash.config, state)
+				: null;
+		if (pending) {
+			const token = await createConfirmation(emdash.db, {
+				userId: user.id,
+				redirect: pending.redirect,
+				state: pending.state,
+				challengeHash: pending.challengeHash,
+			});
+			await new AuditRepository(emdash.db)
+				.log({
+					actorId: user.id,
+					actorIp: ip ?? undefined,
+					actorToken: null,
+					action: "desktop_sign_in_confirm",
+					resourceType: "user",
+					resourceId: user.id,
+					details: { provider, redirect: pending.redirect },
+					status: "success",
+				})
+				.catch((auditError) => console.error("[desktop-handoff] audit failed:", auditError));
+			return confirmationPage({
+				appName: desktopAppName(emdash.config),
+				email: user.email,
+				token,
+				redirectScheme: new URL(pending.redirect).protocol.slice(0, -1),
+			});
 		}
 
 		await startUserSession(emdash.db, session, user.id, {

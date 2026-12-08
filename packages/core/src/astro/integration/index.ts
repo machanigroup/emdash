@@ -213,6 +213,7 @@ export function buildSerializableConfig(resolvedConfig: EmDashConfig): Record<st
 		siteUrl: resolvedConfig.siteUrl,
 		trustedProxyHeaders: resolvedConfig.trustedProxyHeaders,
 		sessions: resolvedConfig.sessions,
+		desktopSignIn: resolvedConfig.desktopSignIn,
 		maxUploadSize: resolvedConfig.maxUploadSize,
 		imagePlaceholders: resolvedConfig.imagePlaceholders,
 		admin: resolvedConfig.admin,
