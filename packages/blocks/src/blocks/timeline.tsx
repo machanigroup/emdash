@@ -9,7 +9,7 @@ import type {
 	TimelineChange,
 	TimelineItem,
 } from "../types.js";
-import { cn } from "../utils.js";
+import { cn, documentLocale } from "../utils.js";
 
 const BADGE_VARIANTS = {
 	default: "secondary",
@@ -17,11 +17,6 @@ const BADGE_VARIANTS = {
 	warning: "warning",
 	danger: "error",
 } as const;
-
-function documentLocale(): string | undefined {
-	if (typeof document === "undefined") return undefined;
-	return document.documentElement.lang || undefined;
-}
 
 function dayKey(date: Date): string {
 	return `${date.getFullYear()}-${date.getMonth()}-${date.getDate()}`;
