@@ -21,7 +21,11 @@ function page(title: string, body: string, status: number, formAction: string): 
 			"Cache-Control": "no-store",
 			"Content-Security-Policy": `default-src 'none'; style-src 'unsafe-inline'; form-action ${formAction}; frame-ancestors 'none'; base-uri 'none'`,
 			"X-Frame-Options": "DENY",
-			"Referrer-Policy": "no-referrer",
+			// Not "no-referrer": the confirmation's form posts to /desktop/confirm, which requires the form's
+			// Origin header, and under no-referrer browsers send `Origin: null` even to the same origin, so
+			// Continue was refused with CSRF_REJECTED. "same-origin" keeps the Origin on that POST and still
+			// sends no referrer to any other site (the same reason as the OAuth consent page).
+			"Referrer-Policy": "same-origin",
 		},
 	});
 }
