@@ -1,6 +1,12 @@
 import { sql, type Kysely, type RawBuilder } from "kysely";
 
-import { isPostgres, tableExists } from "../../database/dialect-helpers.js";
+import {
+	isPostgres,
+	pgFunctionRef,
+	pgFunctionSchemaFilter,
+	pgTableSchemaFilter,
+	tableExists,
+} from "../../database/dialect-helpers.js";
 import type { Database } from "../../database/types.js";
 import { validateIdentifier } from "../../database/validate.js";
 
@@ -167,7 +173,7 @@ async function listOwnedCaptureTriggers(
 			FROM pg_trigger AS trigger
 			INNER JOIN pg_class AS relation ON relation.oid = trigger.tgrelid
 			INNER JOIN pg_namespace AS namespace ON namespace.oid = relation.relnamespace
-			WHERE namespace.nspname = current_schema()
+			WHERE namespace.nspname ${pgTableSchemaFilter(db, tableName)}
 				AND relation.relname = ${tableName}
 				AND NOT trigger.tgisinternal
 				AND left(trigger.tgname, 10) = ${OWNED_TRIGGER_PREFIX}
@@ -225,8 +231,8 @@ async function hasExactCaptureTriggers(
 			INNER JOIN pg_namespace AS namespace ON namespace.oid = relation.relnamespace
 			INNER JOIN pg_proc AS procedure ON procedure.oid = trigger.tgfoid
 			INNER JOIN pg_namespace AS function_namespace ON function_namespace.oid = procedure.pronamespace
-			WHERE namespace.nspname = current_schema()
-				AND function_namespace.nspname = current_schema()
+			WHERE namespace.nspname ${pgTableSchemaFilter(db, identifiers.tableName)}
+				AND function_namespace.nspname ${pgFunctionSchemaFilter(db)}
 				AND relation.relname = ${identifiers.tableName}
 				AND NOT trigger.tgisinternal
 				AND trigger.tgconstraint = 0
@@ -331,7 +337,7 @@ async function assertExpectedTriggerSet(
 
 async function installPostgresFunction(db: Kysely<Database>): Promise<void> {
 	await sql`
-		CREATE OR REPLACE FUNCTION ${sql.ref(POSTGRES_TRIGGER_FUNCTION)}()
+		CREATE OR REPLACE FUNCTION ${pgFunctionRef(db, POSTGRES_TRIGGER_FUNCTION)}()
 		RETURNS trigger
 		LANGUAGE plpgsql
 		AS $function$
@@ -437,7 +443,7 @@ async function postgresCreateTrigger(
 		CREATE TRIGGER ${sql.ref(triggerName)}
 		AFTER ${operationSql(operation)} ON ${sql.ref(tableName)}
 		FOR EACH ROW
-		EXECUTE FUNCTION ${sql.ref(POSTGRES_TRIGGER_FUNCTION)}(
+		EXECUTE FUNCTION ${pgFunctionRef(db, POSTGRES_TRIGGER_FUNCTION)}(
 			${sql.lit(identity.collectionId)},
 			${sql.lit(identity.collectionSlug)}
 		)

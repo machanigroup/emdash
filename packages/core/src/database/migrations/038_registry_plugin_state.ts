@@ -1,7 +1,7 @@
 import type { Kysely } from "kysely";
 import { sql } from "kysely";
 
-import { isSqlite } from "../dialect-helpers.js";
+import { isSqlite, pgTableSchemaFilter } from "../dialect-helpers.js";
 
 interface ColumnInfo {
 	name: string;
@@ -76,8 +76,8 @@ async function upSqlite(db: Kysely<unknown>): Promise<void> {
 }
 
 async function upPostgres(db: Kysely<unknown>): Promise<void> {
-	// Scope the column check to the connection's current schema.
-	// Without `table_schema = current_schema()`, a `_plugin_state` table
+	// Scope the column check to the connection's current schema, or the
+	// table's mapped schema with a schema map. Without `table_schema = current_schema()`, a `_plugin_state` table
 	// in another schema (per-tenant Postgres, shared Postgres clusters,
 	// per-test schemas) makes this query see columns from the wrong
 	// table and skip the ALTERs entirely, leaving the active schema's
@@ -85,7 +85,7 @@ async function upPostgres(db: Kysely<unknown>): Promise<void> {
 	const cols = await sql<{ column_name: string }>`
 		SELECT column_name FROM information_schema.columns
 		WHERE table_name = '_plugin_state'
-		  AND table_schema = current_schema()
+		  AND table_schema ${pgTableSchemaFilter(db, "_plugin_state")}
 	`.execute(db);
 	const colNames = new Set(cols.rows.map((c) => c.column_name));
 

@@ -31,6 +31,19 @@ export type {
 	ExecuteCollectionDeletionGuard,
 } from "./adapters.js";
 
+export {
+	resolvePostgresSchemaMap,
+	resolveTableSchema,
+	schemaMapSearchPath,
+	SCHEMA_GROUPS,
+	tableSchemaGroup,
+} from "../database/schema-map.js";
+export type {
+	PostgresSchemaMap,
+	PostgresSchemaMapOption,
+	SchemaGroup,
+} from "../database/schema-map.js";
+
 // Migration utilities (used by playground, preview, and custom deployment scripts)
 export {
 	runMigrations,

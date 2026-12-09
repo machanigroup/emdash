@@ -1,6 +1,11 @@
 import { sql, type Kysely, type RawBuilder } from "kysely";
 
-import { columnExists, isPostgres, tableExists } from "../dialect-helpers.js";
+import {
+	columnExists,
+	isPostgres,
+	pgMappedSchemasFilter,
+	tableExists,
+} from "../dialect-helpers.js";
 
 const ACTIVATION_KEY = "incremental_capture";
 const CONTENT_ADAPTER_ID = "content-media";
@@ -313,7 +318,7 @@ async function hasCaptureTriggers(db: Kysely<unknown>): Promise<boolean> {
 				FROM pg_trigger AS trigger
 				INNER JOIN pg_class AS relation ON relation.oid = trigger.tgrelid
 				INNER JOIN pg_namespace AS namespace ON namespace.oid = relation.relnamespace
-				WHERE namespace.nspname = current_schema()
+				WHERE namespace.nspname ${pgMappedSchemasFilter(db)}
 					AND NOT trigger.tgisinternal
 					AND left(trigger.tgname, 10) = 'emdash_mu_'
 			) AS present

@@ -22,8 +22,14 @@ import type {
 	MigrationStatus,
 } from "../../src/database/migrations/runner.js";
 import { FailFastPostgresDialect } from "../../src/database/pg-migration-lock.js";
+import {
+	type PostgresSchemaMap,
+	resolvePostgresSchemaMap,
+	SCHEMA_GROUPS,
+} from "../../src/database/schema-map.js";
 import type { Database as DatabaseSchema } from "../../src/database/types.js";
 import { openNodeSqliteDatabase } from "../../src/db/node-sqlite-compat.js";
+import { createDialect as createPostgresDialect } from "../../src/db/postgres.js";
 import { waitForDeferredTasks } from "../../src/deferred-tasks.js";
 import { resetRegisteredCollectionsCacheForTests } from "../../src/schema/collection-slugs-cache.js";
 import { SchemaRegistry } from "../../src/schema/registry.js";
@@ -476,6 +482,58 @@ export async function teardownTestPostgresDatabase(ctx: PgTestContext): Promise<
 	const client = await pool.connect();
 	try {
 		await client.query(`DROP SCHEMA IF EXISTS ${ctx.schemaName} CASCADE`);
+	} finally {
+		client.release();
+	}
+}
+
+export interface PgSchemaMapTestContext {
+	db: Kysely<DatabaseSchema>;
+	/** The resolved schema map: every group's schema is prefixed for isolation. */
+	map: PostgresSchemaMap;
+	/** Connection string of the worker database, for extra connections. */
+	connectionString: string;
+}
+
+/**
+ * Create a Postgres database handle with a schema map, isolated by giving every
+ * mapped schema a unique prefix. The connection sets its own search_path
+ * (the adapter's `searchPath: "connection"` option); the schemas themselves
+ * are created by the first migration run, as on a fresh install.
+ */
+export async function createTestPostgresSchemaMapDatabase(
+	options: { searchPath?: "role" | "connection" } = {},
+): Promise<PgSchemaMapTestContext> {
+	resetSchemaCachesForTests();
+	const connectionString = await getWorkerConnectionString();
+	const prefix = uniqueSchemaName();
+	const schemas = Object.fromEntries(SCHEMA_GROUPS.map((group) => [group, `${prefix}_${group}`]));
+	const map = resolvePostgresSchemaMap(schemas);
+	if (!map) throw new Error("Expected a schema map");
+	const db = new Kysely<DatabaseSchema>({
+		dialect: createPostgresDialect({
+			connectionString,
+			pool: { max: 5 },
+			schemas,
+			searchPath: options.searchPath ?? "connection",
+		}),
+	});
+	return { db, map, connectionString };
+}
+
+/** Drop every schema of a schema-map test database and close its pool. */
+export async function teardownTestPostgresSchemaMapDatabase(
+	ctx: PgSchemaMapTestContext,
+): Promise<void> {
+	await waitForDeferredTasks();
+	await ctx.db.destroy();
+	const pool = await getSharedPool();
+	const client = await pool.connect();
+	try {
+		for (const schema of new Set(Object.values(ctx.map))) {
+			assertSafeIdentifier(schema);
+			await client.query(`DROP SCHEMA IF EXISTS ${schema} CASCADE`);
+		}
 	} finally {
 		client.release();
 	}

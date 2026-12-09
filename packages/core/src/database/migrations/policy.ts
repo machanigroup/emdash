@@ -1,5 +1,7 @@
 import type { Kysely } from "kysely";
 
+import { assertSearchPathCoversSchemaMap } from "../pg-schema-map.js";
+import { getPostgresSchemaMap } from "../schema-map.js";
 import type { Database } from "../types.js";
 import {
 	getExactMigrationStatus,
@@ -85,6 +87,13 @@ export async function enforceRuntimeMigrationPolicy(
 	mode: RuntimeMigrationMode,
 	options: RuntimeMigrationPolicyOptions = {},
 ): Promise<void> {
+	// With a PostgreSQL schema map, fail at startup when the search_path cannot
+	// see every mapped schema. Auto mode checks inside runMigrations, which may
+	// also create missing schemas; the other modes change nothing.
+	const schemaMap = getPostgresSchemaMap(db);
+	if (schemaMap && mode !== "auto") {
+		await assertSearchPathCoversSchemaMap(db, schemaMap, { create: false });
+	}
 	if (mode === "manual") return;
 	if (mode === "auto") {
 		await runMigrations(db, {

@@ -283,6 +283,8 @@ database: postgres({
 | `pool.connectionTimeoutMillis` | `number`  | Maximum connection wait (pg default: 0, no timeout)  |
 | `pool.idleTimeoutMillis`       | `number`  | Idle-client lifetime (pg default: 10,000 ms)         |
 | `migrationConnectionStringEnv` | `string` | Migration connection-string variable name (default `DATABASE_URL`) |
+| `schemas`                      | `true \| object` | Spread tables over several schemas; see [Optional: split tables across schemas](#optional-split-tables-across-schemas) |
+| `searchPath`                   | `"role" \| "connection"` | Where the schema map's `search_path` comes from (default `"role"`) |
 
 Set `pool.connectionTimeoutMillis` to a nonzero value to bound how long a request waits when PostgreSQL is unreachable or no pooled connection becomes available. Set `pool.idleTimeoutMillis` to `0` to keep idle clients open until the pool closes. Omitting either option preserves the pg default.
 
@@ -312,7 +314,7 @@ GRANT USAGE, CREATE ON SCHEMA public TO emdash_app;
 
 These grants let the role create new objects. They do not change the owner of existing tables; use the [PostgreSQL ownership repair runbook](/deployment/core-migrations/#repair-mixed-postgresql-ownership) when an existing site has mixed owners.
 
-EmDash uses PostgreSQL's active `current_schema()`. It does not create a schema or set `search_path`, so verify the connection before deployment:
+Without the [`schemas` option](#optional-split-tables-across-schemas), EmDash uses PostgreSQL's active `current_schema()`. It does not create a schema or set `search_path`, so verify the connection before deployment:
 
 ```sql
 SELECT
@@ -336,6 +338,52 @@ ALTER ROLE emdash_app IN DATABASE app SET search_path = emdash;
 ```
 
 This does not move an existing installation from `public` or repair mixed ownership. Existing sites should keep their current schema and use the [PostgreSQL ownership repair runbook](/deployment/core-migrations/#repair-mixed-postgresql-ownership) instead.
+
+#### Optional: split tables across schemas
+
+The `schemas` option places EmDash's tables in several schemas by purpose instead of one. Without it, every table stays in the connection's current schema.
+
+| Schema    | Tables |
+| --------- | ------ |
+| `content` | Every `ec_*` collection table, `revisions`, `taxonomies`, `content_taxonomies`, `media`, `media_folders`, bylines, relations, content references, and sections |
+| `auth`    | `users`, `credentials`, `oauth_accounts`, `auth_tokens`, `auth_challenges`, `allowed_domains`, sessions, API and OAuth tokens, authorization and device codes, and rate limits |
+| `plugins` | `_plugin_indexes`, `_plugin_state`, `_plugin_storage`, and any future `_plugin_*` table |
+| `audit`   | `audit_logs` |
+| `orgs`    | Organizations, members, invites, and teams |
+| `access`  | Authorization tuples, custom roles, site role overrides, and brand admins |
+| `sites`   | Sites, site hosts, and site handoffs |
+| `store`   | Plugin store listings, repositories, and settings |
+| `media`   | The group media library and brand kit tokens |
+| `cms`     | `options`, every other `_emdash_*` table including the migration tables, any other future table, and EmDash's trigger functions |
+
+Pass `true` to name each schema after its group, or an object to rename some of them. Groups the object leaves out keep their own name:
+
+```js title="astro.config.mjs"
+database: postgres({
+	connectionString: process.env.DATABASE_URL,
+	schemas: true,
+	// or: schemas: { content: "site_content", cms: "emdash" },
+});
+```
+
+The `hyperdrive()` adapter accepts the same `schemas` option.
+
+Queries still use unqualified table names, so the role's `search_path` must list every mapped schema with the `cms` schema first. Set it on the role with an administrative connection before turning the option on:
+
+```sql
+ALTER ROLE emdash_app IN DATABASE app
+  SET search_path = cms, content, auth, plugins, audit, orgs, access, sites, store, media, public;
+```
+
+The role needs `USAGE` and `CREATE` on every mapped schema. Before running migrations, EmDash creates any mapped schema that does not exist yet and checks `current_schemas(false)`. When a schema is missing from the search path, or `cms` is not first, startup fails with an error naming the missing schemas and the `ALTER ROLE` statement to run. The check adds one query when a process or Worker isolate initializes its database.
+
+Hyperdrive and Neon's connection pooler should use the role setting. For a direct connection without a pooler, such as local development or tests, `searchPath: "connection"` sets the search path in each connection's startup options instead.
+
+On a fresh database, migrations create tables in the `cms` schema, and EmDash then moves each table into its mapped schema. New collection tables are created directly in the `content` schema. On a database that already has the mapped layout, nothing moves.
+
+EmDash does not convert an existing single-schema installation. If `_emdash_migrations` is visible in a schema other than `cms`, startup fails rather than migrating a second copy of the site. Move the tables into the mapped schemas first, or leave the option off.
+
+SQLite, libSQL, and D1 have no schemas. Their adapters ignore `schemas` and log a warning once.
 
 ### Connection pooling
 
@@ -439,6 +487,7 @@ wrangler hyperdrive create emdash-db \
 | `preferUncachedAfterWriteMs`   | `number` | `60000`\*                                                      | After a content publish, prefer `binding` for this many ms on anonymous public reads (match Hyperdrive `max_age`) |
 | `migrationConnectionStringEnv` | `string` | `CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_<BINDING>`      | Environment variable containing the direct PostgreSQL origin URL for `emdash migrate`                            |
 | `max`                          | `number` | `5`                                                            | Max size of the in-Worker connection pool to Hyperdrive                                                          |
+| `schemas`                      | `true \| object` | —                                                     | Spread tables over several schemas; see [Optional: split tables across schemas](#optional-split-tables-across-schemas) |
 
 \*Default `60000` applies only when `cachedBinding` is set; ignored otherwise.
 

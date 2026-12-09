@@ -21,8 +21,15 @@
  * wait deadline passes), without holding a transaction open.
  */
 
-import type { DialectAdapter, Kysely, MigrationLockOptions } from "kysely";
+import type { DialectAdapter, Kysely, MigrationLockOptions, PostgresDialectConfig } from "kysely";
 import { PostgresAdapter as KyselyPostgresAdapter, PostgresDialect, sql } from "kysely";
+
+import {
+	type PostgresSchemaMap,
+	type PostgresSchemaMapOption,
+	resolvePostgresSchemaMap,
+	type SchemaMappedAdapter,
+} from "./schema-map.js";
 
 /**
  * Sentinel message thrown when another migrator holds the migration lock.
@@ -58,9 +65,13 @@ const STALE_LOCK_SECONDS = 10 * 60;
  * the lock held. Outside a transaction, the lock is therefore a claim on the
  * row of Kysely's migration lock table, which every connection sees.
  */
-class PostgresAdapter extends KyselyPostgresAdapter {
+class PostgresAdapter extends KyselyPostgresAdapter implements SchemaMappedAdapter {
 	// eslint-disable-next-line typescript/no-explicit-any -- matches the DialectAdapter signature
 	readonly #held = new WeakMap<Kysely<any>, number>();
+
+	constructor(readonly emdashSchemaMap: PostgresSchemaMap | null) {
+		super();
+	}
 
 	// eslint-disable-next-line typescript/no-explicit-any -- matches the DialectAdapter signature
 	override async acquireMigrationLock(
@@ -123,7 +134,19 @@ class PostgresAdapter extends KyselyPostgresAdapter {
  * `PostgresDialect` and `instanceof` checks keep working.
  */
 export class FailFastPostgresDialect extends PostgresDialect {
+	readonly #schemaMap: PostgresSchemaMap | null;
+
+	/**
+	 * `schemas` is the adapters' optional schema map. Without it every table
+	 * stays in the connection's current schema.
+	 */
+	constructor(config: PostgresDialectConfig & { schemas?: PostgresSchemaMapOption }) {
+		const { schemas, ...dialectConfig } = config;
+		super(dialectConfig);
+		this.#schemaMap = resolvePostgresSchemaMap(schemas);
+	}
+
 	override createAdapter(): DialectAdapter {
-		return new PostgresAdapter();
+		return new PostgresAdapter(this.#schemaMap);
 	}
 }

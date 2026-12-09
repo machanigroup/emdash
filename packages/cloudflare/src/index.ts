@@ -42,6 +42,7 @@ import type {
 	ObjectCacheDescriptor,
 	StorageDescriptor,
 } from "emdash";
+import type { PostgresSchemaMapOption } from "emdash/db";
 
 import type { DurableObjectsConfig } from "./db/do-sql-types.js";
 import type { PreviewDOConfig } from "./db/do-types.js";
@@ -50,6 +51,17 @@ import { invalidKeyPrefixMessage, normalizeKeyPrefix } from "./storage/key-prefi
 const require = createRequire(import.meta.url);
 
 const ENVIRONMENT_VARIABLE_PATTERN = /^[A-Za-z_][A-Za-z0-9_]*$/;
+
+let warnedIgnoredSchemaMap = false;
+
+/** D1 has no schemas, so a `schemas` option is ignored. Warns once per process. */
+function warnIgnoredSchemaMap(config: object): void {
+	if (warnedIgnoredSchemaMap || !("schemas" in config) || config.schemas === undefined) return;
+	warnedIgnoredSchemaMap = true;
+	console.warn(
+		"[emdash] The `schemas` option only applies to PostgreSQL; the d1 adapter ignores it.",
+	);
+}
 
 /**
  * D1 configuration
@@ -193,6 +205,16 @@ export interface HyperdriveConfig {
 	migrationConnectionStringEnv?: string;
 
 	/**
+	 * Spread EmDash's tables over several PostgreSQL schemas (`content`,
+	 * `auth`, `cms`, `plugins`, `audit`, `orgs`, `access`, `sites`,
+	 * `store`, `media`). `true` names each schema after its group; an object
+	 * renames some of them. Omit it to keep every table in the connection's
+	 * current schema. The role's `search_path` must list every mapped schema,
+	 * the cms schema first; Hyperdrive uses the role setting.
+	 */
+	schemas?: PostgresSchemaMapOption;
+
+	/**
 	 * Maximum size of the in-Worker node-postgres connection pool.
 	 *
 	 * Hyperdrive maintains the real connection pool to your origin database,
@@ -320,6 +342,7 @@ export interface AccessConfig {
  * ```
  */
 export function d1(config: D1Config): DatabaseDescriptor {
+	warnIgnoredSchemaMap(config);
 	return {
 		entrypoint: "@emdash-cms/cloudflare/db/d1",
 		config,
@@ -422,11 +445,16 @@ export function hyperdrive(config: HyperdriveConfig = {}): DatabaseDescriptor {
 			...(config.preferUncachedAfterWriteMs !== undefined
 				? { preferUncachedAfterWriteMs: config.preferUncachedAfterWriteMs }
 				: {}),
+			...(config.schemas ? { schemas: config.schemas } : {}),
 		},
 		type: "postgres",
 		migrations: {
 			entrypoint: "@emdash-cms/cloudflare/internal/db/hyperdrive-migrations",
-			manifestConfig: { binding, connectionStringEnv },
+			manifestConfig: {
+				binding,
+				connectionStringEnv,
+				...(config.schemas ? { schemas: config.schemas } : {}),
+			},
 		},
 		// Each request gets a fresh pg connection that is closed afterwards —
 		// connections cannot be reused across Worker requests.

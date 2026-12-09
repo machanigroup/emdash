@@ -63,6 +63,7 @@
 import { env, waitUntil } from "cloudflare:workers";
 import { EmDashConfigurationError } from "emdash";
 import { kyselyLogOption } from "emdash/database/instrumentation";
+import type { PostgresSchemaMapOption } from "emdash/db";
 import { FailFastPostgresDialect } from "emdash/internal/database/pg-migration-lock";
 import { type Dialect, Kysely } from "kysely";
 // `pg` is provided by the consuming site (an optional peer of `emdash`); it is
@@ -91,6 +92,8 @@ interface HyperdriveConfig {
 	 * Set equal to your cached Hyperdrive config's `max_age`.
 	 */
 	preferUncachedAfterWriteMs?: number;
+	/** Optional PostgreSQL schema map; see the config-time type. */
+	schemas?: PostgresSchemaMapOption;
 }
 
 /** Hyperdrive default query-cache max_age when caching is enabled. */
@@ -142,7 +145,10 @@ export function createDialect(config: HyperdriveConfig): Dialect {
 	// the per-request pools. Fail-fast migration locking: when another isolate
 	// is already migrating, throw instead of parking this connection on
 	// Kysely's blocking `pg_advisory_xact_lock` (#1744).
-	return new FailFastPostgresDialect({ pool: createPool(binding.connectionString, 1) });
+	return new FailFastPostgresDialect({
+		pool: createPool(binding.connectionString, 1),
+		...(config.schemas ? { schemas: config.schemas } : {}),
+	});
 }
 
 /**
@@ -217,7 +223,10 @@ export function createRequestScopedDb(opts: RequestScopedDbOpts): RequestScopedD
 
 	const pool = createPool(binding.connectionString, opts.config.max ?? DEFAULT_MAX);
 	const db = new Kysely<any>({
-		dialect: new FailFastPostgresDialect({ pool }),
+		dialect: new FailFastPostgresDialect({
+			pool,
+			...(opts.config.schemas ? { schemas: opts.config.schemas } : {}),
+		}),
 		// Mirror the D1 adapter and the runtime singleton: route per-request
 		// queries through the instrumentation logger so db.* Server-Timing
 		// counters and EMDASH_QUERY_LOG capture Hyperdrive queries too. The

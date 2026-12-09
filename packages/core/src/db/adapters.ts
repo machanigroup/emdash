@@ -20,6 +20,8 @@
  * ```
  */
 
+import { type PostgresSchemaMapOption, resolvePostgresSchemaMap } from "../database/schema-map.js";
+
 /**
  * Dialect family identifier.
  * Used at runtime to select dialect-specific SQL fragments.
@@ -53,6 +55,20 @@ export type ExecuteCollectionDeletionGuard = (
 ) => Promise<CollectionDeletionGuardResult>;
 
 const ENVIRONMENT_VARIABLE_PATTERN = /^[A-Za-z_][A-Za-z0-9_]*$/;
+
+let warnedIgnoredSchemaMap = false;
+
+/**
+ * SQLite-family databases have no schemas, so a `schemas` option passed to
+ * one of their adapters is ignored. Warns once per process.
+ */
+export function warnIgnoredSchemaMap(config: object, adapter: string): void {
+	if (warnedIgnoredSchemaMap || !("schemas" in config) || config.schemas === undefined) return;
+	warnedIgnoredSchemaMap = true;
+	console.warn(
+		`[emdash] The \`schemas\` option only applies to PostgreSQL; the ${adapter} adapter ignores it.`,
+	);
+}
 
 function migrationEnvironmentVariable(
 	value: string | undefined,
@@ -146,6 +162,7 @@ export interface LibsqlConfig {
  * ```
  */
 export function sqlite(config: SqliteConfig): DatabaseDescriptor {
+	warnIgnoredSchemaMap(config, "sqlite");
 	return {
 		entrypoint: "emdash/db/sqlite",
 		config,
@@ -171,6 +188,7 @@ export function sqlite(config: SqliteConfig): DatabaseDescriptor {
  * ```
  */
 export function libsql(config: LibsqlConfig): DatabaseDescriptor {
+	warnIgnoredSchemaMap(config, "libsql");
 	const { migrationAuthTokenEnv, ...runtimeConfig } = config;
 	return {
 		entrypoint: "emdash/db/libsql",
@@ -210,6 +228,25 @@ export interface PostgresConfig {
 		idleTimeoutMillis?: number;
 	};
 	migrationConnectionStringEnv?: string;
+	/**
+	 * Spread EmDash's tables over several PostgreSQL schemas: `content`,
+	 * `auth`, `cms`, `plugins`, `audit`, `orgs`, `access`, `sites`,
+	 * `store` and `media`. `true` names each schema after its group; an
+	 * object renames some of them. Omit it to keep every table in the
+	 * connection's current schema.
+	 *
+	 * The role's `search_path` must list every mapped schema, the `cms`
+	 * schema first: `ALTER ROLE emdash SET search_path = cms, content, auth,
+	 * plugins, audit, orgs, access, sites, store, media, public`.
+	 */
+	schemas?: PostgresSchemaMapOption;
+	/**
+	 * Where the schema map's `search_path` comes from. `"role"` (the default)
+	 * relies on the role setting, which works through poolers such as Neon's.
+	 * `"connection"` sets it in each connection's startup options, for direct
+	 * connections in local development and tests. Ignored without `schemas`.
+	 */
+	searchPath?: "role" | "connection";
 }
 
 /**
@@ -223,6 +260,7 @@ export interface PostgresConfig {
  * ```
  */
 export function postgres(config: PostgresConfig): DatabaseDescriptor {
+	resolvePostgresSchemaMap(config.schemas);
 	const { migrationConnectionStringEnv, ...runtimeConfig } = config;
 	return {
 		entrypoint: "emdash/db/postgres",
@@ -236,6 +274,8 @@ export function postgres(config: PostgresConfig): DatabaseDescriptor {
 					"DATABASE_URL",
 					"migrationConnectionStringEnv",
 				),
+				...(config.schemas ? { schemas: config.schemas } : {}),
+				...(config.schemas && config.searchPath ? { searchPath: config.searchPath } : {}),
 			},
 		},
 	};

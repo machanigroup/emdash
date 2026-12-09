@@ -22,6 +22,7 @@ import type {
 import { PostgresAdapter, sql } from "kysely";
 
 import type { DatabaseDialectType } from "../db/adapters.js";
+import { getPostgresSchemaMap, schemaMapSchemas, tableSchemaCandidates } from "./schema-map.js";
 import type { Database } from "./types.js";
 import { validateIdentifier, validateJsonFieldName } from "./validate.js";
 
@@ -179,17 +180,73 @@ export function buildStatusCondition(
 }
 
 /**
+ * The right-hand side of a PostgreSQL catalog filter on a table's schema
+ * column. Without a schema map: `= current_schema()`. With one: the schema
+ * the map assigns to `tableName`, or the cms schema where a migration may
+ * have just created it.
+ */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any -- accepts any Kysely instance
+export function pgTableSchemaFilter(db: Kysely<any>, tableName: string): RawBuilder<unknown> {
+	const map = getPostgresSchemaMap(db);
+	if (!map) return sql`= current_schema()`;
+	return sql`= ANY(${tableSchemaCandidates(tableName, map)}::text[])`;
+}
+
+/**
+ * Like {@link pgTableSchemaFilter}, for a catalog query that is not about one
+ * table: every mapped schema, or `= current_schema()` without a map.
+ */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any -- accepts any Kysely instance
+export function pgMappedSchemasFilter(db: Kysely<any>): RawBuilder<unknown> {
+	const map = getPostgresSchemaMap(db);
+	if (!map) return sql`= current_schema()`;
+	return sql`= ANY(${schemaMapSchemas(map)}::text[])`;
+}
+
+/**
+ * The schema EmDash's own functions live in: the cms schema with a schema
+ * map, `current_schema()` without one, as the right-hand side of a filter.
+ */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any -- accepts any Kysely instance
+export function pgFunctionSchemaFilter(db: Kysely<any>): RawBuilder<unknown> {
+	const map = getPostgresSchemaMap(db);
+	if (!map) return sql`= current_schema()`;
+	return sql`= ${map.cms}`;
+}
+
+/**
+ * The name to create a content (`ec_*`) table under: schema-qualified with a
+ * schema map, so the table lands in the content schema; bare otherwise.
+ */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any -- accepts any Kysely instance
+export function contentTableDdlName(db: Kysely<any>, tableName: string): string {
+	const map = getPostgresSchemaMap(db);
+	return map ? `${map.content}.${tableName}` : tableName;
+}
+
+/**
+ * A function name for PostgreSQL DDL: qualified with the cms schema with a
+ * schema map, bare otherwise.
+ */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any -- accepts any Kysely instance
+export function pgFunctionRef(db: Kysely<any>, functionName: string): RawBuilder<unknown> {
+	const map = getPostgresSchemaMap(db);
+	return map ? sql.ref(`${map.cms}.${functionName}`) : sql.ref(functionName);
+}
+
+/**
  * Check if a table exists in the database.
  */
 // eslint-disable-next-line @typescript-eslint/no-explicit-any -- accepts any Kysely instance
 export async function tableExists(db: Kysely<any>, tableName: string): Promise<boolean> {
 	if (isPostgres(db)) {
-		// Scope to the active schema (matches indexExists/columnExists below).
-		// Hardcoding 'public' breaks non-public-schema Postgres deployments.
+		// Scope to the active schema, or the table's mapped schema (matches
+		// indexExists/columnExists below). Hardcoding 'public' breaks
+		// non-public-schema Postgres deployments.
 		const result = await sql<{ exists: boolean }>`
 			SELECT EXISTS(
 				SELECT 1 FROM information_schema.tables
-				WHERE table_schema = current_schema() AND table_name = ${tableName}
+				WHERE table_schema ${pgTableSchemaFilter(db, tableName)} AND table_name = ${tableName}
 			) as exists
 		`.execute(db);
 		return result.rows[0]?.exists === true;
@@ -208,6 +265,17 @@ export async function tableExists(db: Kysely<any>, tableName: string): Promise<b
 // eslint-disable-next-line @typescript-eslint/no-explicit-any -- accepts any Kysely instance
 export async function indexExists(db: Kysely<any>, indexName: string): Promise<boolean> {
 	if (isPostgres(db)) {
+		const map = getPostgresSchemaMap(db);
+		if (map) {
+			// An index lives in its table's schema.
+			const indexes = await sql<{ schemaname: string; tablename: string }>`
+				SELECT schemaname, tablename FROM pg_indexes
+				WHERE schemaname = ANY(${schemaMapSchemas(map)}::text[]) AND indexname = ${indexName}
+			`.execute(db);
+			return indexes.rows.some((row) =>
+				tableSchemaCandidates(row.tablename, map).includes(row.schemaname),
+			);
+		}
 		const result = await sql<{ exists: boolean }>`
 			SELECT EXISTS(
 				SELECT 1 FROM pg_indexes
@@ -237,7 +305,7 @@ export async function columnExists(
 		const result = await sql<{ exists: boolean }>`
 			SELECT EXISTS(
 				SELECT 1 FROM information_schema.columns
-				WHERE table_schema = current_schema()
+				WHERE table_schema ${pgTableSchemaFilter(db, tableName)}
 					AND table_name = ${tableName}
 					AND column_name = ${columnName}
 			) as exists
@@ -258,6 +326,18 @@ export async function columnExists(
 // eslint-disable-next-line @typescript-eslint/no-explicit-any -- accepts any Kysely instance
 export async function listTablesLike(db: Kysely<any>, pattern: string): Promise<string[]> {
 	if (isPostgres(db)) {
+		const map = getPostgresSchemaMap(db);
+		if (map) {
+			const mapped = await sql<{ table_schema: string; table_name: string }>`
+				SELECT table_schema, table_name FROM information_schema.tables
+				WHERE table_schema = ANY(${schemaMapSchemas(map)}::text[]) AND table_name LIKE ${pattern}
+				ORDER BY table_name
+			`.execute(db);
+			const names = mapped.rows
+				.filter((row) => tableSchemaCandidates(row.table_name, map).includes(row.table_schema))
+				.map((row) => row.table_name);
+			return [...new Set(names)];
+		}
 		// Scope to the connection's active schema rather than hardcoding
 		// 'public'. A Postgres deployment using a non-public schema (per-tenant
 		// or shared-cluster setups), or per-test schemas, otherwise sees tables
@@ -298,7 +378,7 @@ export async function listTableColumns(
 		}>`
 			SELECT column_name, data_type
 			FROM information_schema.columns
-			WHERE table_schema = current_schema() AND table_name = ${tableName}
+			WHERE table_schema ${pgTableSchemaFilter(db, tableName)} AND table_name = ${tableName}
 			ORDER BY ordinal_position
 		`.execute(db);
 		return result.rows.map((column) => ({

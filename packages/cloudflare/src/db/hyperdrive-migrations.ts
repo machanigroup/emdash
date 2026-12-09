@@ -1,3 +1,4 @@
+import type { PostgresSchemaMapOption } from "emdash/db";
 import { createMigrationExecutor as createPostgresMigrationExecutor } from "emdash/internal/db/postgres-migrations";
 import type { MigrationExecutor, MigrationExecutorFactoryContext } from "emdash/migrations";
 
@@ -6,6 +7,7 @@ const BINDING_PATTERN = /^[A-Za-z_$][A-Za-z0-9_$]*$/;
 export interface HyperdriveMigrationManifestConfig {
 	binding: string;
 	connectionStringEnv: string;
+	schemas?: PostgresSchemaMapOption;
 }
 
 export async function createMigrationExecutor(
@@ -20,7 +22,10 @@ export async function createMigrationExecutor(
 		throw new Error("The Hyperdrive migration binding is invalid.");
 	}
 	return createPostgresMigrationExecutor(
-		{ connectionStringEnv: manifestConfig.connectionStringEnv },
+		{
+			connectionStringEnv: manifestConfig.connectionStringEnv,
+			...(manifestConfig.schemas ? { schemas: manifestConfig.schemas } : {}),
+		},
 		context,
 	);
 }
