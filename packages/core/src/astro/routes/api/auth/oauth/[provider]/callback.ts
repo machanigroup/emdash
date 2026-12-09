@@ -27,11 +27,10 @@ import {
 	finalizeSetup,
 	findClaimedFirstAdmin,
 } from "#api/setup-complete.js";
-import { confirmationPage } from "#auth/desktop-handoff-page.js";
+import { confirmationPage, desktopPageBrand } from "#auth/desktop-handoff-page.js";
 import {
 	createConfirmation,
 	DESKTOP_HANDOFF_PROVIDER,
-	desktopAppName,
 	takePendingDesktop,
 } from "#auth/desktop-handoff.js";
 import { getOAuthEnv } from "#auth/oauth-env.js";
@@ -351,7 +350,7 @@ export const GET: APIRoute = async ({ params, request, locals, session, cookies,
 				})
 				.catch((auditError) => console.error("[desktop-handoff] audit failed:", auditError));
 			return confirmationPage({
-				appName: desktopAppName(emdash.config),
+				brand: desktopPageBrand(emdash.config),
 				email: user.email,
 				token,
 				redirectScheme: new URL(pending.redirect).protocol.slice(0, -1),

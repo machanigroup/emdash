@@ -506,13 +506,24 @@ describe("desktop sign-in routes", () => {
 		);
 	}
 
+	/** Where the page that answers Continue sends the browser: its meta refresh, the same as its Open link. */
+	async function openedUrl(response: Response): Promise<string> {
+		expect(response.status).toBe(200);
+		expect(response.headers.get("Referrer-Policy")).toBe("no-referrer");
+		const html = await response.text();
+		const refresh = /<meta http-equiv="refresh" content="0;url=([^"]+)">/.exec(html)?.[1];
+		const link = /<a class="btn primary" href="([^"]+)">/.exec(html)?.[1];
+		expect(refresh).toBeDefined();
+		expect(link).toBe(refresh);
+		return refresh!.replaceAll("&amp;", "&");
+	}
+
 	/** Runs the whole browser side, confirming, and returns where the browser is sent. */
 	async function signInInBrowser(b: Browser, startQuery?: string): Promise<string> {
 		const { response } = await toCallback(b, startQuery);
 		if (startQuery === undefined) return response.headers.get("Location") ?? "";
 		expect(response.status).toBe(200);
-		const confirmed = await confirm(b, confirmToken(await response.text()));
-		return confirmed.headers.get("Location") ?? "";
+		return openedUrl(await confirm(b, confirmToken(await response.text())));
 	}
 
 	async function exchange(
@@ -775,7 +786,7 @@ describe("desktop sign-in routes", () => {
 		expect(response.headers.get("Content-Type")).toContain("text/html");
 		expect(response.headers.get("X-Frame-Options")).toBe("DENY");
 		const html = await response.text();
-		expect(html).toContain("editor@example.com");
+		expect(html).toContain("editor@<wbr>example<wbr>.com");
 		const codes = await db
 			.selectFrom("auth_challenges")
 			.select("type")
@@ -810,8 +821,7 @@ describe("desktop sign-in routes", () => {
 		expect((await confirm(b, token, "continue", null)).status).toBe(403);
 		// Neither attempt used the confirmation up.
 		const ok = await confirm(b, token);
-		expect(ok.status).toBe(303);
-		expect(ok.headers.get("Location")).toContain("machanigroup-cms://auth?");
+		expect(await openedUrl(ok)).toContain("machanigroup-cms://auth?");
 	});
 
 	it("refuses an OAuth start that claims a desktop sign-in with a bad request", async () => {
