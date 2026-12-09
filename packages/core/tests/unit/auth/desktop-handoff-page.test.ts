@@ -24,12 +24,16 @@ describe("the desktop sign-in pages", () => {
 		});
 		const html = await res.text();
 		expect(html).toContain('<form method="post" action="/_emdash/api/auth/desktop/confirm">');
-		expect(res.headers.get("Content-Security-Policy")).toContain("form-action 'self' machanigroup-cms:");
+		expect(res.headers.get("Content-Security-Policy")).toContain(
+			"form-action 'self' machanigroup-cms:",
+		);
 		expect(res.headers.get("X-Frame-Options")).toBe("DENY");
 		expect(res.headers.get("Cache-Control")).toBe("no-store");
 	});
 
 	it("sends no referrer to other sites from an outcome page either", () => {
-		expect(messagePage("Done", "You can close this tab.", 200).headers.get("Referrer-Policy")).toBe("same-origin");
+		expect(messagePage("Done", "You can close this tab.", 200).headers.get("Referrer-Policy")).toBe(
+			"same-origin",
+		);
 	});
 });
