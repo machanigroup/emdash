@@ -62,7 +62,7 @@ let warnedIgnoredSchemaMap = false;
  * SQLite-family databases have no schemas, so a `schemas` option passed to
  * one of their adapters is ignored. Warns once per process.
  */
-export function warnIgnoredSchemaMap(config: object, adapter: string): void {
+function warnIgnoredSchemaMap(config: object, adapter: string): void {
 	if (warnedIgnoredSchemaMap || !("schemas" in config) || config.schemas === undefined) return;
 	warnedIgnoredSchemaMap = true;
 	console.warn(
