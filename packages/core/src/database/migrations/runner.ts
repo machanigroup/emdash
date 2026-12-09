@@ -7,6 +7,8 @@ import {
 	migrationLockHeldMessage,
 } from "../migration-lock.js";
 import { MIGRATION_LOCK_BUSY_MESSAGE } from "../pg-migration-lock.js";
+import { preparePostgresSchemaMap, relocateMappedTables } from "../pg-schema-map.js";
+import { getPostgresSchemaMap } from "../schema-map.js";
 import type { Database } from "../types.js";
 // Import migrations statically for bundling
 import * as m001 from "./001_initial.js";
@@ -355,7 +357,8 @@ export function createMigrator(db: Kysely<Database>, options?: MigrationOptions)
 		provider: new StaticMigrationProvider(),
 		migrationTableName: MIGRATION_TABLE,
 		migrationLockTableName: MIGRATION_LOCK_TABLE,
-		migrationTableSchema: options?.migrationTableSchema,
+		// With a PostgreSQL schema map, the bookkeeping tables live in the cms schema.
+		migrationTableSchema: options?.migrationTableSchema ?? getPostgresSchemaMap(db)?.cms,
 	});
 }
 
@@ -610,6 +613,10 @@ export async function runMigrations(
 	db: Kysely<Database>,
 	options?: MigrationOptions,
 ): Promise<{ applied: string[] }> {
+	// With a PostgreSQL schema map: fail early when the search_path cannot see
+	// every mapped schema, and finish any relocation an earlier run left undone.
+	await preparePostgresSchemaMap(db);
+
 	// Fast path: check if all migrations are already applied.
 	// A single cheap query vs the Migrator's full schema introspection, or
 	// none when the caller already read the count.
@@ -632,6 +639,7 @@ export async function runMigrations(
 	const { error, results } = await migrator.migrateToLatest();
 
 	const applied = results?.filter((r) => r.status === "Success").map((r) => r.migrationName) ?? [];
+	if (applied.length > 0 && !error) await relocateMappedTables(db);
 
 	if (error) {
 		// Walk error.cause to get the underlying driver message — Kysely

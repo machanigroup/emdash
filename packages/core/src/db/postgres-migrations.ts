@@ -1,3 +1,4 @@
+import type { PostgresSchemaMapOption } from "../database/schema-map.js";
 import { createDirectMigrationExecutor } from "../migrations/direct-executor.js";
 import type { MigrationExecutor, MigrationExecutorFactoryContext } from "../migrations/protocol.js";
 import { createMigrationTarget, requireMigrationEnvironment } from "../migrations/target.js";
@@ -5,6 +6,8 @@ import { createDialect } from "./postgres.js";
 
 export interface PostgresMigrationManifestConfig {
 	connectionStringEnv: string;
+	schemas?: PostgresSchemaMapOption;
+	searchPath?: "role" | "connection";
 }
 
 interface PostgresTargetIdentity {
@@ -54,6 +57,8 @@ export async function createMigrationExecutor(
 			createDialect({
 				connectionString,
 				pool: { min: 0, max: 1 },
+				...(manifestConfig.schemas ? { schemas: manifestConfig.schemas } : {}),
+				...(manifestConfig.searchPath ? { searchPath: manifestConfig.searchPath } : {}),
 			}),
 	});
 }

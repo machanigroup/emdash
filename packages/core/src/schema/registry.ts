@@ -13,6 +13,7 @@ import { refreshDevTypes } from "../astro/dev-typegen.js";
 import { deleteSharedCollectionRecords } from "../database/collection-cleanup.js";
 import {
 	columnExists,
+	contentTableDdlName,
 	currentTimestamp,
 	isPostgres,
 	listTablesLike,
@@ -1924,7 +1925,7 @@ export class SchemaRegistry {
 		const tableName = this.getTableName(slug);
 
 		let table: CreateTableBuilder<string, string> = conn.schema
-			.createTable(tableName)
+			.createTable(contentTableDdlName(conn, tableName))
 			.addColumn("id", "text", (col) => col.primaryKey())
 			.addColumn("slug", "text")
 			.addColumn("status", "text", (col) => col.defaultTo("draft"))

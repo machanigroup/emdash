@@ -9,6 +9,7 @@ import type { PostgresDialect } from "kysely";
 import { Pool } from "pg";
 
 import { FailFastPostgresDialect } from "../database/pg-migration-lock.js";
+import { resolvePostgresSchemaMap, schemaMapSearchPath } from "../database/schema-map.js";
 import type { PostgresConfig } from "./adapters.js";
 
 const URL_PATTERN = /[A-Za-z][A-Za-z0-9+.-]*:\/\/\S+/g;
@@ -35,6 +36,7 @@ function logPoolError(error: Error): void {
  * Create a PostgreSQL dialect from config
  */
 export function createDialect(config: PostgresConfig): PostgresDialect {
+	const schemaMap = resolvePostgresSchemaMap(config.schemas);
 	const pool = new Pool({
 		connectionString: config.connectionString,
 		host: config.host,
@@ -47,10 +49,13 @@ export function createDialect(config: PostgresConfig): PostgresDialect {
 		max: config.pool?.max ?? 10,
 		connectionTimeoutMillis: config.pool?.connectionTimeoutMillis,
 		idleTimeoutMillis: config.pool?.idleTimeoutMillis,
+		...(schemaMap && config.searchPath === "connection"
+			? { options: `-c search_path=${schemaMapSearchPath(schemaMap).replaceAll(" ", "")}` }
+			: {}),
 	});
 	pool.on("error", logPoolError);
 
 	// Fail-fast migration locking instead of Kysely's blocking advisory
 	// lock — see pg-migration-lock.ts (#1744).
-	return new FailFastPostgresDialect({ pool });
+	return new FailFastPostgresDialect(schemaMap ? { pool, schemas: schemaMap } : { pool });
 }

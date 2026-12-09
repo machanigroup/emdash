@@ -1,6 +1,8 @@
 import { type Kysely, sql } from "kysely";
 import { type Migration, type MigrationProvider, Migrator } from "kysely/migration";
 
+import { preparePostgresSchemaMap, relocateMappedTables } from "../database/pg-schema-map.js";
+import { getPostgresSchemaMap } from "../database/schema-map.js";
 import * as m001 from "./migrations/001_organizations.js";
 import * as m002 from "./migrations/002_site_handoffs.js";
 import * as m003 from "./migrations/003_site_locales.js";
@@ -61,20 +63,22 @@ async function allApplied(db: Kysely<ControlPlaneDatabase>): Promise<boolean> {
 export async function runControlPlaneMigrations(
 	db: Kysely<ControlPlaneDatabase>,
 ): Promise<{ applied: string[] }> {
+	await preparePostgresSchemaMap(db);
 	if (await allApplied(db)) return { applied: [] };
 	const migrator = new Migrator({
 		db,
 		provider: new ControlPlaneMigrationProvider(),
 		migrationTableName: CONTROL_PLANE_MIGRATION_TABLE,
 		migrationLockTableName: CONTROL_PLANE_MIGRATION_LOCK_TABLE,
+		migrationTableSchema: getPostgresSchemaMap(db)?.cms,
 	});
 	const { error, results } = await migrator.migrateToLatest();
+	const applied = (results ?? [])
+		.filter((result) => result.status === "Success")
+		.map((result) => result.migrationName);
 	if (error) {
 		throw new Error("Control-plane migration failed", { cause: error });
 	}
-	return {
-		applied: (results ?? [])
-			.filter((result) => result.status === "Success")
-			.map((result) => result.migrationName),
-	};
+	if (applied.length > 0) await relocateMappedTables(db);
+	return { applied };
 }
