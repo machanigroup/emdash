@@ -2,8 +2,8 @@
  * POST /_emdash/api/auth/desktop/confirm  (form: token, decision)
  *
  * The browser's answer to the desktop sign-in confirmation page that the
- * OAuth callback shows. "continue" mints the single-use handoff code and sends
- * the browser to the app's registered address; "cancel" drops the request.
+ * OAuth callback shows. "continue" mints the single-use handoff code and
+ * answers with a page that opens the app's registered address; "cancel" drops the request.
  * Same-origin form posts only. The browser itself is never signed in here.
  */
 
@@ -11,7 +11,7 @@ import type { APIRoute } from "astro";
 
 import { isSameOriginFormPost } from "#api/csrf.js";
 import { getPublicOrigin } from "#api/public-url.js";
-import { messagePage } from "#auth/desktop-handoff-page.js";
+import { desktopPageBrand, messagePage, openingAppPage } from "#auth/desktop-handoff-page.js";
 import { handoffRedirectUrl, mintHandoffCode, takeConfirmation } from "#auth/desktop-handoff.js";
 import { checkRateLimit, getClientIp } from "#auth/rate-limit.js";
 import { getTrustedProxyHeaders } from "#auth/trusted-proxy.js";
@@ -23,30 +23,33 @@ const EXPIRED = "This sign-in has expired or was already used. Start again from 
 
 export const POST: APIRoute = async ({ request, locals }) => {
 	const { emdash } = locals;
+	const brand = desktopPageBrand(emdash?.config);
+	const message = (title: string, text: string, status: number) =>
+		messagePage({ brand, title, message: text, status });
 	if (!emdash?.db) {
-		return messagePage("Sign-in unavailable", "The site is not ready. Try again later.", 500);
+		return message("Sign-in unavailable", "The site is not ready. Try again later.", 500);
 	}
 
 	const url = new URL(request.url);
 	if (!isSameOriginFormPost(request, url, getPublicOrigin(url, emdash.config))) {
-		return messagePage("Sign-in refused", "This request did not come from this site.", 403);
+		return message("Sign-in refused", "This request did not come from this site.", 403);
 	}
 	const type = request.headers.get("content-type") ?? "";
 	if (!type.startsWith("application/x-www-form-urlencoded")) {
-		return messagePage("Sign-in refused", "Unexpected request.", 415);
+		return message("Sign-in refused", "Unexpected request.", 415);
 	}
 
 	const ip = getClientIp(request, getTrustedProxyHeaders(emdash.config));
 	const rateLimit = await checkRateLimit(emdash.db, ip, "desktop/confirm", 10, 60);
 	if (!rateLimit.allowed) {
-		return messagePage("Too many attempts", "Try again in a minute.", 429);
+		return message("Too many attempts", "Try again in a minute.", 429);
 	}
 
 	const form = await request.formData().catch(() => null);
 	const decision = form?.get("decision");
 	const confirmation = await takeConfirmation(emdash.db, emdash.config, form?.get("token"));
 	if (!confirmation) {
-		return messagePage("Sign-in expired", EXPIRED, 400);
+		return message("Sign-in expired", EXPIRED, 400);
 	}
 
 	const audit = new AuditRepository(emdash.db);
@@ -66,11 +69,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
 
 	if (decision !== "continue") {
 		await log("denied", "cancelled");
-		return messagePage(
-			"Sign-in cancelled",
-			"Nothing was sent to the app. You can close this tab.",
-			200,
-		);
+		return message("Sign-in cancelled", `Nothing was sent to ${brand.appName}.`, 200);
 	}
 
 	const user = await emdash.db
@@ -80,7 +79,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
 		.executeTakeFirst();
 	if (!user || user.disabled) {
 		await log("denied", "account_disabled");
-		return messagePage("Sign-in refused", "This account can't sign in.", 403);
+		return message("Sign-in refused", "This account can't sign in.", 403);
 	}
 
 	const code = await mintHandoffCode(emdash.db, {
@@ -89,12 +88,8 @@ export const POST: APIRoute = async ({ request, locals }) => {
 		challengeHash: confirmation.challengeHash,
 	});
 	await log("success");
-	return new Response(null, {
-		status: 303,
-		headers: {
-			Location: handoffRedirectUrl(confirmation.redirect, code, confirmation.state),
-			"Cache-Control": "no-store",
-			"Referrer-Policy": "no-referrer",
-		},
+	return openingAppPage({
+		brand,
+		url: handoffRedirectUrl(confirmation.redirect, code, confirmation.state),
 	});
 };
