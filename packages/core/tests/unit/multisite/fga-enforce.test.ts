@@ -277,6 +277,69 @@ describe("grants match entries by their exact ID", () => {
 	});
 });
 
+describe("writing below an entry", () => {
+	const ENTRY_WRITES = [
+		["content/posts/01E/threads", "POST"],
+		["content/posts/01E/threads/t1", "PATCH"],
+		["content/posts/01E/threads/t1", "DELETE"],
+		["content/posts/01E/threads/anchors", "PATCH"],
+		["content/posts/01E/threads/t1/comments", "POST"],
+		["content/posts/01E/threads/t1/comments/c1", "PATCH"],
+		["content/posts/01E/threads/t1/comments/c1", "DELETE"],
+		["content/posts/01E/room", "POST"],
+		["content/posts/01E/revisions", "POST"],
+	] as const;
+
+	it("needs edit for comment threads, the co-editing room and recovery revisions", () => {
+		for (const [path, method] of ENTRY_WRITES) {
+			expect(resourceForRequest("s1", api(path), method), `${method} ${path}`).toMatchObject({
+				object: { type: "entry", id: "s1/posts/01E" },
+				request: "edit",
+			});
+		}
+	});
+
+	it("keeps reading them, and asking for a preview link, at view", () => {
+		for (const path of [
+			"content/posts/01E/threads",
+			"content/posts/01E/threads/mentionable",
+			"content/posts/01E/revisions",
+			"content/posts/01E/revisions/editors",
+			"content/posts/01E/compare",
+			"content/posts/01E/references/r/children",
+		]) {
+			expect(resourceForRequest("s1", api(path), "GET")?.request, path).toBe("view");
+		}
+		expect(resourceForRequest("s1", api("content/posts/01E/preview-url"), "POST")?.request).toBe(
+			"view",
+		);
+	});
+
+	it("doesn't let a view grant raise writes, while an edit grant does", async () => {
+		const viewer = [makeTuple("entry:s1/posts/01E", "viewer", "user:u1")];
+		const editor = [makeTuple("entry:s1/posts/01E", "editor", "user:u1")];
+		const access = (tuples: FgaTuple[]) => ({
+			siteId: "s1",
+			evaluator: () => evaluatorFor(tuples),
+			opensEntry: async () => true,
+		});
+		for (const [path, method] of ENTRY_WRITES) {
+			const target = () => resourceForRequest("s1", api(path), method);
+			expect(await tupleLevelFor(access(viewer), "u1", null, target), path).toBeNull();
+			expect(await tupleLevelFor(access(editor), "u1", null, target), path).toBe(Role.EDITOR);
+		}
+		const read = () => resourceForRequest("s1", api("content/posts/01E/threads"), "GET");
+		expect(await tupleLevelFor(access(viewer), "u1", null, read)).toBe(Role.CONTRIBUTOR);
+	});
+
+	it("leaves a role's own access to them unchanged", async () => {
+		const target = () => resourceForRequest("s1", api("content/posts/01E/threads"), "POST");
+		const none = { siteId: "s1", evaluator: () => evaluatorFor([]), opensEntry: async () => true };
+		const role = await tupleLevelFor(none, "u1", Role.CONTRIBUTOR, target);
+		expect(widenLevel(Role.CONTRIBUTOR, role)).toBe(Role.CONTRIBUTOR);
+	});
+});
+
 describe("creator and deleter", () => {
 	async function level(tuples: FgaTuple[], path: string, method: string) {
 		const target = resourceForRequest("s1", api(path), method);

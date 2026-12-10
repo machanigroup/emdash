@@ -349,6 +349,26 @@ describeEachDialect("multi-site resource access API", (dialect) => {
 		expect(await auditActions()).toEqual([]);
 	});
 
+	it("audits grants and revokes that fail unexpectedly", async () => {
+		const editor = grant(`collection:${life}/news`, "editor", `user:${ravi.id}`);
+		await sql`DROP TABLE _emdash_fga_tuples`.execute(controlPlane);
+		const error = console.error;
+		console.error = () => {};
+		try {
+			expect(await handleGrantAccess(ctx, priya, orgId, editor)).toMatchObject({
+				success: false,
+				error: { code: "MULTISITE_ERROR" },
+			});
+			expect(await handleRevokeAccess(ctx, priya, orgId, editor)).toMatchObject({
+				success: false,
+				error: { code: "MULTISITE_ERROR" },
+			});
+		} finally {
+			console.error = error;
+		}
+		expect(await auditActions("failure")).toEqual(["fga_tuple_write", "fga_tuple_delete"]);
+	});
+
 	it("answers prototype names as unknown relations, not errors", async () => {
 		for (const relation of ["constructor", "__proto__", "toString"]) {
 			const granted = await handleGrantAccess(

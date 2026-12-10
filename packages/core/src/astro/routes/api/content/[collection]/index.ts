@@ -13,6 +13,8 @@ import { apiError, apiSuccess, mapErrorStatus, unwrapResult } from "#api/error.j
 import { parseBody, parseQuery, isParseError } from "#api/parse.js";
 import { contentListQuery, contentCreateBody } from "#api/schemas.js";
 
+import { referenceChangeBeyondGrant } from "../../../../../multisite/fga/grant-limits.js";
+
 export const prerender = false;
 
 export const GET: APIRoute = async ({ params, url, locals }) => {
@@ -78,6 +80,24 @@ export const POST: APIRoute = async ({ params, request, locals }) => {
 		return apiError(
 			"FORBIDDEN",
 			"Writing publishedAt or createdAt requires content:publish_any permission",
+			403,
+		);
+	}
+
+	// Resource tuples that let the person create here don't let them link the
+	// new entry into other entries they can't edit.
+	const beyond = await referenceChangeBeyondGrant(
+		emdash.db,
+		locals.grantedAccess,
+		user!.id,
+		collection,
+		null,
+		body.references,
+	);
+	if (beyond) {
+		return apiError(
+			"FORBIDDEN",
+			"Your access doesn't allow changing links on entries you can't edit",
 			403,
 		);
 	}

@@ -26,6 +26,8 @@ import {
 } from "../../../src/auth/deployment-tokens.js";
 import { AuditRepository } from "../../../src/database/repositories/audit.js";
 import type { Database } from "../../../src/database/types.js";
+import { runControlPlaneMigrations } from "../../../src/multisite/migrations.js";
+import type { ControlPlaneDatabase } from "../../../src/multisite/types.js";
 import { runWithContext } from "../../../src/request-context.js";
 import { setupTestDatabase, teardownTestDatabase } from "../../utils/test-db.js";
 
@@ -330,6 +332,45 @@ describe("issuing IT dashboard tokens", () => {
 		return ((await response.json()) as { data: { token: string; info: { id: string } } }).data;
 	}
 
+	/** The organization the access routes act on, `org-1`. */
+	async function createOrg() {
+		const controlPlane = db.withTables<ControlPlaneDatabase>();
+		await runControlPlaneMigrations(controlPlane);
+		await controlPlane
+			.insertInto("_emdash_orgs")
+			.values({ id: "org-1", slug: "svasa", name: "Svasa" })
+			.execute();
+	}
+
+	function accessRequest(method: "POST" | "DELETE", locals: Record<string, unknown>) {
+		const request = new Request("http://localhost/_emdash/api/multisite/orgs/org-1/access", {
+			method,
+			headers: { "Content-Type": "application/json", "X-Real-IP": CLIENT_IP },
+			body: JSON.stringify({ object: "site:site-1", relation: "admin", subject: "user:u2" }),
+		});
+		return {
+			request,
+			url: new URL(request.url),
+			params: { orgId: "org-1" },
+			locals,
+			session,
+		} as never;
+	}
+
+	async function accessRefusals() {
+		const rows = await db
+			.selectFrom("audit_logs")
+			.select(["action", "status", "details"])
+			.where("action", "like", "fga_%")
+			.orderBy("timestamp")
+			.execute();
+		return rows.map((row) => ({
+			action: row.action,
+			status: row.status,
+			reason: (JSON.parse(String(row.details)) as { reason?: string }).reason,
+		}));
+	}
+
 	const body = (expiresAt?: string) => ({
 		name: "mgneb desktop",
 		scopes: IT_SCOPES,
@@ -394,6 +435,7 @@ describe("issuing IT dashboard tokens", () => {
 	});
 
 	it("needs a fresh sign-in, or a multisite:access token, to grant or revoke resource access", async () => {
+		await createOrg();
 		const access = (method: "POST" | "DELETE", locals: Record<string, unknown>) => {
 			const request = new Request("http://localhost/_emdash/api/multisite/orgs/org-1/access", {
 				method,
@@ -436,6 +478,7 @@ describe("issuing IT dashboard tokens", () => {
 	});
 
 	it("doesn't let an admin token stand in for multisite:access, and audits the refusal", async () => {
+		await createOrg();
 		const access = (method: "POST" | "DELETE", locals: Record<string, unknown>) => {
 			const request = new Request("http://localhost/_emdash/api/multisite/orgs/org-1/access", {
 				method,
@@ -475,6 +518,7 @@ describe("issuing IT dashboard tokens", () => {
 	});
 
 	it("audits a grant refused for a stale session", async () => {
+		await createOrg();
 		session = await signedIn("admin-1", "passkey", FRESH_SIGN_IN_MAX_AGE_MS + 60_000);
 		const request = new Request("http://localhost/_emdash/api/multisite/orgs/org-1/access", {
 			method: "POST",
@@ -495,6 +539,40 @@ describe("issuing IT dashboard tokens", () => {
 			.where("action", "like", "fga_%")
 			.execute();
 		expect(rows).toEqual([{ action: "fga_tuple_write", status: "failure" }]);
+	});
+
+	it("checks the organization permission before the sign-in's age", async () => {
+		await createOrg();
+		session = await signedIn("editor-1", "passkey", FRESH_SIGN_IN_MAX_AGE_MS + 60_000);
+		for (const [route, method] of [
+			[grantAccess, "POST"],
+			[revokeAccess, "DELETE"],
+		] as const) {
+			const response = await route(accessRequest(method, adminHost("editor-1", Role.EDITOR)));
+			expect(response.status).toBe(404);
+		}
+		const reasons = (await accessRefusals()).map((row) => row.reason);
+		expect(reasons).not.toContain("REAUTHENTICATION_REQUIRED");
+	});
+
+	it("audits a token without the multisite:access scope", async () => {
+		await createOrg();
+		const peopleToken = adminHost("admin-1", Role.ADMIN, {
+			tokenScopes: ["multisite:people"],
+			tokenId: "token-1",
+		});
+		for (const [route, method] of [
+			[grantAccess, "POST"],
+			[revokeAccess, "DELETE"],
+		] as const) {
+			const response = await route(accessRequest(method, peopleToken));
+			expect(response.status).toBe(403);
+			expect(await code(response)).toBe("INSUFFICIENT_SCOPE");
+		}
+		expect(await accessRefusals()).toEqual([
+			{ action: "fga_tuple_write", status: "failure", reason: "INSUFFICIENT_SCOPE" },
+			{ action: "fga_tuple_delete", status: "failure", reason: "INSUFFICIENT_SCOPE" },
+		]);
 	});
 
 	it.each(["passkey", "oauth", "magic_link"])("accepts a fresh sign-in with %s", async (method) => {
