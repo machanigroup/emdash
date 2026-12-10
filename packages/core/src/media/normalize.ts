@@ -36,6 +36,8 @@ export function normalizeLegacyExternalMediaValue(value: MediaValue): MediaValue
  * - Bare internal media URL → resolved via local provider's `get()`
  * - Bare local media ID → resolved via local provider's `get()`
  * - Object with `provider` + `id` → enriched with missing fields from provider
+ * - Object with a `src` but no `id`, unmarked or marked local → its `src` is
+ *   resolved like a bare string, so the only address the value has is never dropped
  */
 export async function normalizeMediaValue(
 	value: unknown,
@@ -56,6 +58,10 @@ export async function normalizeMediaValue(
 	if (!("id" in value) && !("src" in value)) return null;
 
 	const parsed = normalizeLegacyExternalMediaValue(recordToMediaValue(value));
+	if (!parsed.id && parsed.src !== undefined && (!parsed.provider || parsed.provider === "local")) {
+		if (parsed.src.trim() === "") return null;
+		return normalizeSrcOnlyValue({ ...parsed, src: parsed.src }, getProvider);
+	}
 	const provider = parsed.provider || "local";
 	const id = parsed.id;
 
@@ -101,6 +107,31 @@ export async function normalizeMediaValue(
 	if (!providerItem) return result;
 
 	return mergeProviderData(result, providerItem);
+}
+
+/**
+ * A value addressed only by `src` (seeded content, or a legacy string URL the
+ * admin upgraded to object form). Local media drops `src` and is found again by
+ * id, so the value only becomes local when its `src` resolves to a library item;
+ * otherwise it is kept as external media with its `src`.
+ */
+async function normalizeSrcOnlyValue(
+	value: MediaValue & { src: string },
+	getProvider: (id: string) => MediaProvider | undefined,
+): Promise<MediaValue> {
+	const resolved = await normalizeStringUrl(value.src, getProvider);
+	if (resolved?.provider !== "local" || !resolved.id) {
+		return { ...value, provider: "external", id: "" };
+	}
+	const focalPoint =
+		normalizeFocalPoint(value.focalX, value.focalY) ??
+		normalizeFocalPoint(resolved.focalX, resolved.focalY);
+	const { src: _src, ...rest } = value;
+	const normalized = await normalizeMediaValue(
+		{ ...rest, ...focalPoint, provider: "local", id: resolved.id },
+		getProvider,
+	);
+	return normalized ?? { ...value, provider: "external", id: "" };
 }
 
 async function normalizeStringUrl(
