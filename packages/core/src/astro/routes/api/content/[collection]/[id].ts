@@ -17,6 +17,11 @@ import { parseBody, isParseError } from "#api/parse.js";
 import { contentUpdateBody } from "#api/schemas.js";
 import { invalidateRouteCache } from "#cache/route-cache.js";
 
+import {
+	grantCovers,
+	referenceChangeBeyondGrant,
+} from "../../../../../multisite/fga/grant-limits.js";
+
 export const prerender = false;
 
 export const GET: APIRoute = async ({ params, url, locals }) => {
@@ -67,16 +72,21 @@ export const PUT: APIRoute = async ({ params, request, locals, cache }) => {
 	// revision and any schedule are cleared.
 	const { overrideLock, status, ...saveBody } = body;
 
+	// A request raised by a person's resource tuples covers editing this entry
+	// only: changing its status and changing other entries' links need their
+	// role or tuples to cover those too.
+	const granted = locals.grantedAccess;
 	let unpublishing = false;
-	if (status === "draft") {
+	if (status === "draft" || (granted && saveBody.publishedAt !== undefined)) {
 		const existing = await emdash.handleContentGet(collection, id, locale);
 		if (!existing.success) return unwrapResult(existing);
 		const existingItem = existing.data.item;
-		if (
-			existingItem.status !== "draft" ||
-			existingItem.liveRevisionId ||
-			existingItem.scheduledAt
-		) {
+		unpublishing =
+			status === "draft" &&
+			(existingItem.status !== "draft" ||
+				!!existingItem.liveRevisionId ||
+				!!existingItem.scheduledAt);
+		if (unpublishing) {
 			const denied = requireOwnerPerm(
 				user,
 				existingItem.authorId ?? "",
@@ -84,7 +94,29 @@ export const PUT: APIRoute = async ({ params, request, locals, cache }) => {
 				"content:publish_any",
 			);
 			if (denied) return denied;
-			unpublishing = true;
+		}
+		if (unpublishing || saveBody.publishedAt !== undefined) {
+			const entry = { collection, id: existingItem.id, authorId: existingItem.authorId ?? null };
+			if (!(await grantCovers(granted, user!.id, entry, "publish"))) {
+				return apiError("FORBIDDEN", "Your access doesn't allow changing this entry's status", 403);
+			}
+		}
+	}
+	if (granted && saveBody.references) {
+		const beyond = await referenceChangeBeyondGrant(
+			emdash.db,
+			granted,
+			user!.id,
+			collection,
+			id,
+			saveBody.references,
+		);
+		if (beyond) {
+			return apiError(
+				"FORBIDDEN",
+				"Your access doesn't allow changing links on entries you can't edit",
+				403,
+			);
 		}
 	}
 

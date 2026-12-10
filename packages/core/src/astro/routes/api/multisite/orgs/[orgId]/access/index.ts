@@ -7,8 +7,8 @@
  * 5 minutes (as creating an IT dashboard token does) or a token that holds
  * the `multisite:access` scope itself, which only an Admin can create, with
  * a fresh sign-in and an expiry. An `admin` token doesn't stand in for it, so
- * a stolen session or another token can't hand out access. Refused attempts
- * are audited.
+ * a stolen session or another token can't hand out access. The person's
+ * organization permission is checked first; refused attempts are audited.
  */
 
 import type { APIRoute } from "astro";
@@ -18,6 +18,7 @@ export const prerender = false;
 import { apiError, unwrapResult } from "#api/error.js";
 import {
 	auditAccessRefused,
+	checkAccessChange,
 	handleGrantAccess,
 	handleListAccess,
 	handleRevokeAccess,
@@ -34,11 +35,13 @@ interface AccessWrite {
 }
 
 /**
- * Null when the request may change access: a token that holds
- * `multisite:access` itself (not through `admin`), or a fresh session.
- * Otherwise the refusal, which is audited.
+ * Null when the request may change access: the person manages the
+ * organization's members, and the request comes with a token that holds
+ * `multisite:access` itself (not through `admin`) or a fresh session.
+ * Otherwise the refusal. The permission is checked first, so other refusals
+ * are only audited for people who may change the organization's access.
  */
-async function freshSignIn(
+async function refuseChange(
 	locals: App.Locals,
 	session: Parameters<typeof signedInRecently>[1],
 	multiSite: Exclude<ReturnType<typeof multiSiteRequest>, Response>,
@@ -46,6 +49,21 @@ async function freshSignIn(
 	action: "fga_tuple_write" | "fga_tuple_delete",
 	input: AccessWrite,
 ): Promise<Response | null> {
+	const denied = await checkAccessChange(multiSite.ctx, multiSite.actor, orgId, action, input);
+	if (multiSite.scopeRefusal) {
+		if (!denied) {
+			await auditAccessRefused(
+				multiSite.ctx,
+				multiSite.actor,
+				orgId,
+				action,
+				input,
+				"INSUFFICIENT_SCOPE",
+			);
+		}
+		return multiSite.scopeRefusal;
+	}
+	if (denied) return unwrapResult(denied);
 	let refusal: Response;
 	if (locals.tokenScopes) {
 		if (locals.tokenScopes.includes("multisite:access")) return null;
@@ -77,12 +95,15 @@ export const GET: APIRoute = async ({ params, url, request, locals }) => {
 };
 
 export const POST: APIRoute = async ({ params, request, locals, session }) => {
-	const multiSite = multiSiteRequest(locals, "multisite:access", request);
+	const multiSite = multiSiteRequest(locals, "multisite:access", request, {
+		keepScopeRefusal: true,
+	});
 	if (multiSite instanceof Response) return multiSite;
-	if (!params.orgId) return apiError("MISSING_PARAM", "Missing organization id", 400);
+	if (!params.orgId)
+		return multiSite.scopeRefusal ?? apiError("MISSING_PARAM", "Missing organization id", 400);
 	const body = await parseBody(request, accessTupleBody);
-	if (isParseError(body)) return body;
-	const stale = await freshSignIn(
+	if (isParseError(body)) return multiSite.scopeRefusal ?? body;
+	const refused = await refuseChange(
 		locals,
 		session,
 		multiSite,
@@ -90,17 +111,20 @@ export const POST: APIRoute = async ({ params, request, locals, session }) => {
 		"fga_tuple_write",
 		body,
 	);
-	if (stale) return stale;
+	if (refused) return refused;
 	return unwrapResult(await handleGrantAccess(multiSite.ctx, multiSite.actor, params.orgId, body));
 };
 
 export const DELETE: APIRoute = async ({ params, request, locals, session }) => {
-	const multiSite = multiSiteRequest(locals, "multisite:access", request);
+	const multiSite = multiSiteRequest(locals, "multisite:access", request, {
+		keepScopeRefusal: true,
+	});
 	if (multiSite instanceof Response) return multiSite;
-	if (!params.orgId) return apiError("MISSING_PARAM", "Missing organization id", 400);
+	if (!params.orgId)
+		return multiSite.scopeRefusal ?? apiError("MISSING_PARAM", "Missing organization id", 400);
 	const body = await parseBody(request, accessTupleBody);
-	if (isParseError(body)) return body;
-	const stale = await freshSignIn(
+	if (isParseError(body)) return multiSite.scopeRefusal ?? body;
+	const refused = await refuseChange(
 		locals,
 		session,
 		multiSite,
@@ -108,6 +132,6 @@ export const DELETE: APIRoute = async ({ params, request, locals, session }) => 
 		"fga_tuple_delete",
 		body,
 	);
-	if (stale) return stale;
+	if (refused) return refused;
 	return unwrapResult(await handleRevokeAccess(multiSite.ctx, multiSite.actor, params.orgId, body));
 };

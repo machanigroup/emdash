@@ -50,8 +50,14 @@ import {
 	verifySessionUser,
 } from "../../auth/user-sessions.js";
 import type { EmDashRuntime } from "../../emdash-runtime.js";
-import { levelForRequest } from "../../multisite/custom-access.js";
-import { resourceForRequest, tupleLevelFor, widenLevel } from "../../multisite/fga/enforce.js";
+import { levelForCollection, levelForRequest } from "../../multisite/custom-access.js";
+import {
+	type GrantedAccess,
+	grantedAccess,
+	resourceForRequest,
+	tupleLevelFor,
+	widenLevel,
+} from "../../multisite/fga/enforce.js";
 import { getRegistryConfigInput } from "../../registry/config.js";
 import { getRequestContext } from "../../request-context.js";
 import type { EmDashConfig } from "../integration/runtime.js";
@@ -70,6 +76,12 @@ declare global {
 			tokenId?: string;
 			/** Name of the API token the request authenticated with, for the audit log. */
 			tokenName?: string;
+			/**
+			 * Set when the person's resource tuples raised this request's level
+			 * above what their role gives, so routes can check the parts of the
+			 * request the tuples don't cover.
+			 */
+			grantedAccess?: GrantedAccess;
 			emdash?: EmDashHandlers;
 			/** Per-session playground database, set by the `@emdash-cms/cloudflare` playground middleware. */
 			__playgroundDb?: unknown;
@@ -495,6 +507,11 @@ async function narrowRequestRole(
 	const role = widenLevel(roleLevel, tupleLevel);
 	if (role === null) return apiError("FORBIDDEN", "Your role doesn't allow this", 403);
 	if (role !== user.role) context.locals.user = { ...user, role };
+	if (resourceAccess && tupleLevel !== null && role !== roleLevel) {
+		context.locals.grantedAccess = grantedAccess(resourceAccess, user.id, (collection, request) =>
+			custom ? levelForCollection(custom, collection, request) : user.role,
+		);
+	}
 	return null;
 }
 

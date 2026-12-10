@@ -130,7 +130,23 @@ export function resourceForRequest(
 	const entryId = first && !COLLECTION_ROUTES.has(first) ? first : null;
 	if (entryId && sub !== undefined && !ENTRY_ROUTES.has(sub)) return null;
 	if (!entryId && first && rest.length > 1) return null;
-	return resourceFor(siteId, collection, entryId, collectionRequest(rest, method.toUpperCase()));
+	const upper = method.toUpperCase();
+	return resourceFor(siteId, collection, entryId, entryRequest(rest, upper));
+}
+
+/**
+ * What a content request asks of the entry or collection a tuple is checked
+ * on. As for custom roles, except that writing below an entry (comment
+ * threads, the co-editing room, recovery revisions) needs edit rather than
+ * view: a view grant only lets its holder read. Asking for a preview link
+ * stays a read.
+ */
+function entryRequest(rest: string[], method: string): CollectionRequest {
+	const request = collectionRequest(rest, method);
+	const sub = rest[1];
+	const read = method === "GET" || method === "HEAD";
+	if (request === "view" && !read && sub !== undefined && sub !== "preview-url") return "edit";
+	return request;
 }
 
 /** The resource an MCP content tool acts on, or null for other tools. */
@@ -192,6 +208,40 @@ export interface ResourceAccess {
 	evaluator: () => FgaEvaluator;
 	/** Whether the identifier opens the entry with exactly that ID (see `opensEntryById`). */
 	opensEntry: (collection: string, identifier: string) => Promise<boolean>;
+}
+
+/**
+ * Kept for a request whose level a person's tuples raised, so the route can
+ * check the parts of the request that reach beyond the relation the tuples
+ * were checked for, such as changing the entry's status or links that change
+ * other entries. Routes keep their usual checks for everyone else.
+ */
+export interface GrantedAccess {
+	/** The level the person's role alone gives a request on a collection, or null. */
+	roleLevel: (collection: string, request: CollectionRequest) => RoleLevel | null;
+	/** Whether the person's tuples give the relation on the entry with exactly this ID. */
+	hasOnEntry: (collection: string, entryId: string, relation: string) => Promise<boolean>;
+}
+
+/** The granted access for a person on the site `access` evaluates. */
+export function grantedAccess(
+	access: ResourceAccess,
+	userId: string,
+	roleLevel: GrantedAccess["roleLevel"],
+): GrantedAccess {
+	return {
+		roleLevel,
+		async hasOnEntry(collection, entryId, relation) {
+			const resource = resourceFor(access.siteId, collection, entryId, "view");
+			if (!resource?.entry) return false;
+			try {
+				return await access.evaluator().check(userId, relation, resource.object);
+			} catch (error) {
+				console.error("[emdash:multisite] checking resource access failed:", error);
+				return false;
+			}
+		},
+	};
 }
 
 /**

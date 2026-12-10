@@ -139,8 +139,15 @@ export function multiSiteRequest(
 	},
 	scope: MultiSiteRouteScope,
 	request: Request,
-	options: { createStorage?: SiteStorageFactory } = {},
-): { ctx: MultiSiteHandlerContext; actor: MultiSiteActor } | Response {
+	options: {
+		createStorage?: SiteStorageFactory;
+		/**
+		 * Hand a token that lacks the scope the context too, with the refusal
+		 * as `scopeRefusal`, so the route can audit it before returning it.
+		 */
+		keepScopeRefusal?: boolean;
+	} = {},
+): { ctx: MultiSiteHandlerContext; actor: MultiSiteActor; scopeRefusal?: Response } | Response {
 	const multiSite = locals.emdashMultiSite;
 	if (!multiSite?.config.multiSite) {
 		return apiError("NOT_FOUND", "Multi-site management is only available on the admin host", 404);
@@ -155,7 +162,7 @@ export function multiSiteRequest(
 		);
 	}
 	const denied = requireScope(locals, scope);
-	if (denied) return denied;
+	if (denied && !options.keepScopeRefusal) return denied;
 	const { router } = multiSite;
 	return {
 		ctx: {
@@ -185,6 +192,7 @@ export function multiSiteRequest(
 				: {}),
 		},
 		actor: { id: user.id, role: user.role },
+		...(denied ? { scopeRefusal: denied } : {}),
 	};
 }
 

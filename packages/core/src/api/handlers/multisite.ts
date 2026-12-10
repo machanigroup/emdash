@@ -2164,6 +2164,29 @@ export async function auditAccessRefused(
 	});
 }
 
+/**
+ * Null when the actor may change the organization's resource access,
+ * otherwise the failure, which is audited as the grant and revoke handlers
+ * audit it. The access route checks this before any refusal of its own, so
+ * only people who manage the organization's members leave other entries.
+ */
+export async function checkAccessChange(
+	ctx: MultiSiteHandlerContext,
+	actor: MultiSiteActor,
+	orgId: string,
+	action: "fga_tuple_write" | "fga_tuple_delete",
+	input: { object: string; relation: string; subject: string },
+): Promise<Failure | null> {
+	let failure: Failure | null;
+	try {
+		failure = await checkOrgPermission(ctx, actor, orgId, "orgs:members");
+	} catch (error) {
+		failure = fromError(error, "Failed to check access");
+	}
+	if (failure) await auditRefused(ctx, actor, orgId, action, input, failure);
+	return failure;
+}
+
 /** Records a refused grant or revoke, so attempts show in the audit log. */
 async function auditRefused(
 	ctx: MultiSiteHandlerContext,
@@ -2332,7 +2355,9 @@ export async function handleGrantAccess(
 		}
 		return { success: true, data: { grant: toGrant(result.tuple), created: result.created } };
 	} catch (error) {
-		return fromError(error, "Failed to grant access");
+		const failure = fromError(error, "Failed to grant access");
+		await auditRefused(ctx, actor, orgId, "fga_tuple_write", input, failure);
+		return failure;
 	}
 }
 
@@ -2387,7 +2412,9 @@ export async function handleRevokeAccess(
 		});
 		return { success: true, data: { removed: removed !== null } };
 	} catch (error) {
-		return fromError(error, "Failed to revoke access");
+		const failure = fromError(error, "Failed to revoke access");
+		await auditRefused(ctx, actor, orgId, "fga_tuple_delete", input, failure);
+		return failure;
 	}
 }
 

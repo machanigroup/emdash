@@ -65,8 +65,15 @@ import {
 } from "../editorial/notifications.js";
 import { resolveConfiguredLocale } from "../i18n/config.js";
 import { isRouteCachedMedia, mediaCacheTag } from "../media/image-endpoint.js";
-import { levelForMcpTool } from "../multisite/custom-access.js";
-import { resourceForMcpTool, tupleLevelFor, widenLevel } from "../multisite/fga/enforce.js";
+import { levelForCollection, levelForMcpTool } from "../multisite/custom-access.js";
+import {
+	type GrantedAccess,
+	grantedAccess,
+	resourceForMcpTool,
+	tupleLevelFor,
+	widenLevel,
+} from "../multisite/fga/enforce.js";
+import { grantCovers } from "../multisite/fga/grant-limits.js";
 import type { RouteCallerInput } from "../plugins/routes.js";
 import { getRequestContext } from "../request-context.js";
 import { queueTaskNotifications } from "../tasks/notifications.js";
@@ -640,6 +647,8 @@ interface EmDashExtra {
 	tokenId?: string;
 	/** The route cache of the MCP request, used to invalidate the same tags the REST routes do. */
 	cache?: APIContext["cache"];
+	/** Set when the caller's resource tuples raised this call's level above their role's. */
+	grantedAccess?: GrantedAccess;
 }
 
 function isPublished(t: unknown): boolean {
@@ -1014,7 +1023,18 @@ async function narrowToCustomRole(name: string, callbackArgs: unknown[]): Promis
 	if (role === null) {
 		throw new EmDashAuthError("Your role doesn't allow this", "INSUFFICIENT_PERMISSIONS");
 	}
-	const narrowed: EmDashExtra = { ...payload, userRole: role, user: { ...payload.user, role } };
+	const granted =
+		resourceAccess && tupleLevel !== null && role !== roleLevel
+			? grantedAccess(resourceAccess, payload.userId, (collection, request) =>
+					custom ? levelForCollection(custom, collection, request) : payload.userRole,
+				)
+			: undefined;
+	const narrowed: EmDashExtra = {
+		...payload,
+		userRole: role,
+		user: { ...payload.user, role },
+		...(granted ? { grantedAccess: granted } : {}),
+	};
 	callbackArgs[callbackArgs.length - 1] = {
 		...extra,
 		authInfo: { ...extra.authInfo, extra: narrowed },
@@ -1587,6 +1607,16 @@ export function createMcpServer(
 
 			if (args.status !== undefined) {
 				requireOwnership(extra, ownerId, "content:publish_own", "content:publish_any");
+			}
+			// A call raised by the caller's resource tuples covers editing the entry only.
+			if (args.status !== undefined || args.publishedAt !== undefined) {
+				const entry = { collection: args.collection, id: resolvedId, authorId: ownerId || null };
+				if (!(await grantCovers(getExtra(extra).grantedAccess, userId, entry, "publish"))) {
+					throw new EmDashAuthError(
+						"Your access doesn't allow changing this entry's status",
+						"INSUFFICIENT_PERMISSIONS",
+					);
+				}
 			}
 
 			const locked = await refuseLockedEntry(extra, args.collection, resolvedId, args.overrideLock);
