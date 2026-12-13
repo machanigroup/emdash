@@ -7,8 +7,14 @@ import { chunks, SQL_BATCH_SIZE } from "../utils/chunks.js";
 
 const ulid = monotonicFactory();
 
-/** Kinds EmDash writes. Other features add their own, such as review requests or tasks. */
-export type NotificationKind = "mention" | "reply" | (string & {});
+/** Kinds EmDash writes. Other features add their own, such as tasks. */
+export type NotificationKind =
+	| "mention"
+	| "reply"
+	| "review_requested"
+	| "review_approved"
+	| "review_changes_requested"
+	| (string & {});
 
 export interface NotificationInput {
 	/** The person the notification is for. */

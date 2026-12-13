@@ -1,6 +1,5 @@
 ---
 "emdash": minor
-"@emdash-cms/plugin-audit-log": minor
 ---
 
 The `content:afterPublish`, `content:afterUnpublish`, `content:afterSchedule`, `content:afterUnschedule` and `content:afterRestore` hook events now include `actor` (`{ id, role }`) when a signed-in user or API token made the change. Scheduled publishing and other system changes leave it out, as before.

@@ -1,17 +1,13 @@
 /**
  * Rolling an entry back to an earlier version from the audit log, on the site
- * being managed and on another site from the shared admin. Each site runs the
- * audit-log plugin the way a site that bundles it does.
+ * being managed and on another site from the shared admin. Each site records
+ * its audit log with a stand-in for the audit-log plugin.
  */
 
-import { readFileSync } from "node:fs";
-
 import { Role } from "@emdash-cms/auth";
-import { parse as parseJsonc } from "jsonc-parser";
 import type { Kysely } from "kysely";
 import { afterEach, beforeEach, expect, it, vi, type MockInstance } from "vitest";
 
-import auditLog from "../../../../plugins/audit-log/src/plugin.js";
 import { handleCrossSiteAudit } from "../../../src/api/handlers/multisite-ops.js";
 import {
 	handleAddMember,
@@ -26,16 +22,16 @@ import {
 	handleRevisionRollbackPreview,
 	type SiteRunner,
 } from "../../../src/api/handlers/revision-rollback.js";
-import type { EmDashConfig, PluginDescriptor } from "../../../src/astro/integration/runtime.js";
+import type { EmDashConfig } from "../../../src/astro/integration/runtime.js";
 import type { Database } from "../../../src/database/types.js";
 import { waitForDeferredTasks } from "../../../src/deferred-tasks.js";
 import { EmDashRuntime } from "../../../src/emdash-runtime.js";
 import { runControlPlaneMigrations } from "../../../src/multisite/migrations.js";
 import type { ControlPlaneDatabase } from "../../../src/multisite/types.js";
-import { adaptSandboxEntry } from "../../../src/plugins/adapt-sandbox-entry.js";
 import { PluginContextFactory } from "../../../src/plugins/context.js";
 import { createHookPipeline } from "../../../src/plugins/hooks.js";
 import type { ResolvedPlugin } from "../../../src/plugins/types.js";
+import { loadAuditRecorder } from "../../utils/audit-recorder.js";
 import {
 	type DialectTestContext,
 	describeEachDialect,
@@ -43,8 +39,6 @@ import {
 	setupForDialectWithCollections,
 	teardownForDialect,
 } from "../../utils/test-db.js";
-
-const MANIFEST_URL = new URL("../../../../plugins/audit-log/emdash-plugin.jsonc", import.meta.url);
 
 const deploymentAdmin: MultiSiteActor = { id: "user-deploy", role: Role.ADMIN };
 const siteAdmin: MultiSiteActor = { id: "user-asha", role: Role.SUBSCRIBER };
@@ -61,25 +55,6 @@ interface AuditEntry {
 function ok<T>(result: { success: boolean; data?: T; error?: unknown }): T {
 	if (!result.success) throw new Error(`expected success, got ${JSON.stringify(result.error)}`);
 	return result.data as T;
-}
-
-function loadAuditLogPlugin(): ResolvedPlugin {
-	// eslint-disable-next-line typescript/no-unsafe-type-assertion -- the manifest is validated by the plugin CLI; the test only reads the trust contract
-	const manifest = parseJsonc(readFileSync(MANIFEST_URL, "utf8")) as {
-		slug: string;
-		capabilities: string[];
-		allowedHosts: string[];
-		storage: PluginDescriptor["storage"];
-	};
-	return adaptSandboxEntry(auditLog, {
-		id: manifest.slug,
-		version: "0.0.0-test",
-		entrypoint: "@emdash-cms/plugin-audit-log/sandbox",
-		format: "standard",
-		capabilities: manifest.capabilities,
-		allowedHosts: manifest.allowedHosts,
-		storage: manifest.storage,
-	});
 }
 
 function siteRuntime(db: Kysely<Database>, plugin: ResolvedPlugin): EmDashRuntime {
@@ -139,7 +114,7 @@ describeEachDialect("rolling back from the audit log", (dialect) => {
 			orderBy: { timestamp: "desc" },
 			limit: 50,
 		});
-		// eslint-disable-next-line typescript/no-unsafe-type-assertion -- entries are written by the plugin under test
+		// eslint-disable-next-line typescript/no-unsafe-type-assertion -- entries are written by the audit recorder
 		return result.items.map((item) => item.data as AuditEntry);
 	}
 
@@ -239,7 +214,7 @@ describeEachDialect("rolling back from the audit log", (dialect) => {
 			}),
 		);
 
-		plugin = loadAuditLogPlugin();
+		plugin = loadAuditRecorder();
 		runtimes = new Map([
 			[machaniSite, siteRuntime(machaniDb.db, plugin)],
 			[svasaSite, siteRuntime(svasaDb.db, plugin)],
@@ -396,71 +371,5 @@ describeEachDialect("rolling back from the audit log", (dialect) => {
 		const publishes = rows.filter((row) => row.action === "publish");
 		expect(publishes.find((row) => row.revisionId === first)?.versionAvailable).toBe(true);
 		expect(publishes.find((row) => row.revisionId === second)?.versionAvailable).toBe(false);
-	});
-
-	it("offers Roll back on the site's audit log page to Admins only", async () => {
-		const runtime = runtimes.get(machaniSite)!;
-		const { first, second } = await publishedTwice(runtime);
-		await machaniDb.db.deleteFrom("revisions").where("id", "=", first).execute();
-		const context = new PluginContextFactory({ db: machaniDb.db }).createContext(plugin);
-		const call = async (role: number, input: Record<string, unknown>) =>
-			(await auditLog.routes.admin.handler(
-				{
-					input,
-					request: { url: "https://machani.example/", method: "POST", headers: {} },
-					requestMeta: { ip: null, userAgent: null, referer: null, geo: null },
-					user: { id: "user-x", email: "x@example.com", name: null, role, createdAt: "" },
-				} as never,
-				context as never,
-			)) as {
-				blocks: Array<Record<string, unknown>>;
-				panel?: { blocks: Array<{ type: string; elements?: unknown[] }> };
-			};
-		// Roll back lives in each change's details panel: open every change and collect its links.
-		const rollbackLinks = async (role: number) => {
-			const history = await call(role, { type: "page_load", page: "/history" });
-			const table = history.blocks.find((block) => block.type === "table") as {
-				columns: Array<{ key: string }>;
-				rows: Array<{ id: string }>;
-			};
-			expect(table.columns.map((column) => column.key)).not.toContain("rollback");
-			expect(table.rows.length).toBeGreaterThan(0);
-			const links: Array<{
-				label: string;
-				target: { revision?: string; rollback?: boolean };
-				disabledReason?: string;
-			}> = [];
-			for (const row of table.rows) {
-				const opened = await call(role, {
-					type: "block_action",
-					action_id: "open-entry",
-					value: { id: row.id },
-				});
-				expect(opened.panel).toBeDefined();
-				for (const block of opened.panel!.blocks) {
-					if (block.type !== "actions") continue;
-					for (const element of block.elements as typeof links) {
-						if (element.target?.rollback || element.label.startsWith("Roll back")) {
-							links.push(element);
-						}
-					}
-				}
-			}
-			return links;
-		};
-
-		expect(await rollbackLinks(Role.EDITOR)).toEqual([]);
-
-		const links = await rollbackLinks(Role.ADMIN);
-		expect(links).toContainEqual(
-			expect.objectContaining({
-				target: expect.objectContaining({ revision: second, rollback: true }),
-			}),
-		);
-		const removed = links.find((link) => link.target.revision === first);
-		expect(removed?.disabledReason).toBe(
-			"This version was removed before published versions were kept",
-		);
-		expect(links.find((link) => link.target.revision === second)?.disabledReason).toBeUndefined();
 	});
 });

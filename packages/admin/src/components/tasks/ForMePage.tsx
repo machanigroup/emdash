@@ -5,7 +5,7 @@
 
 import { Banner, Button, Loader, Tabs } from "@cloudflare/kumo";
 import { useLingui } from "@lingui/react/macro";
-import { At, CheckCircle, FileText, SealCheck } from "@phosphor-icons/react";
+import { ArrowRight, At, CheckCircle, FileText, SealCheck } from "@phosphor-icons/react";
 import { useQuery } from "@tanstack/react-query";
 import { Link, useNavigate, useSearch } from "@tanstack/react-router";
 import * as React from "react";
@@ -119,6 +119,22 @@ function Pager({
 				{t`Next`}
 			</Button>
 		</nav>
+	);
+}
+
+/** The review tab's way to the full "Needs my review" page on this site. */
+function ReviewQueueLink() {
+	const { t } = useLingui();
+	return (
+		<div className="flex justify-end border-t border-kumo-line px-4 py-2">
+			<Link
+				to="/reviews"
+				className="inline-flex items-center gap-1 text-sm font-medium text-kumo-link hover:underline"
+			>
+				{t`Open Needs my review`}
+				<ArrowRight className="size-4 rtl:-scale-x-100" aria-hidden="true" />
+			</Link>
+		</div>
 	);
 }
 
@@ -546,10 +562,13 @@ export function ForMePage() {
 					)
 				) : tab === "reviews" ? (
 					reviews.length === 0 ? (
-						<EmptyState
-							icon={<SealCheck className="size-8 text-kumo-success" aria-hidden="true" />}
-							text={t`Nothing is waiting for your review.`}
-						/>
+						<>
+							<EmptyState
+								icon={<SealCheck className="size-8 text-kumo-success" aria-hidden="true" />}
+								text={t`Nothing is waiting for your review.`}
+							/>
+							{!acrossSites && <ReviewQueueLink />}
+						</>
 					) : (
 						<>
 							<ul className="divide-y divide-kumo-line">
@@ -562,6 +581,7 @@ export function ForMePage() {
 								))}
 							</ul>
 							<Pager {...lists.reviews} />
+							{!acrossSites && <ReviewQueueLink />}
 						</>
 					)
 				) : drafts.length === 0 ? (
