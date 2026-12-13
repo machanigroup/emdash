@@ -1,6 +1,5 @@
 ---
 "@emdash-cms/admin": minor
-"@emdash-cms/plugin-webhook-notifier": minor
 ---
 
 Shows which site a settings page changes, and whether the live site answered a publish webhook.

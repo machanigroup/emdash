@@ -2,7 +2,6 @@
 "emdash": minor
 "@emdash-cms/admin": minor
 "@emdash-cms/auth": minor
-"@emdash-cms/plugin-webhook-notifier": minor
 ---
 
 Adds content releases: a named group of entries whose pending changes are previewed, published, scheduled and reverted together. **Releases** in the admin lists a site's releases in a paged table with a side panel showing each entry, the fields it would change, its review status and anything that would stop it from publishing. Entries are added from the panel or with **Add to release** in the editor; an entry belongs to one open or scheduled release at a time, and publishing or scheduling it on its own is refused with `ENTRY_IN_RELEASE` (HTTP 409) while it does.
