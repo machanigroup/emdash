@@ -226,11 +226,12 @@ export function ReviewSettings() {
 													disabled={!enabled}
 													checked={named.includes(person.id)}
 													label={
-														<span className="text-sm">
-															{person.name?.trim() || person.email}{" "}
-															<span className="text-kumo-subtle">
-																({getRoleLabel(person.role)})
-															</span>
+														// Flex items, so each part's box is its line (an inline span holding
+														// Arabic text grows past the line with the fallback font's taller
+														// ascent and descent), and a long name wraps instead of running out.
+														<span className="flex min-w-0 flex-wrap items-baseline gap-x-1 text-sm">
+															<span>{person.name?.trim() || person.email}</span>
+															<span className="text-kumo-subtle">({getRoleLabel(person.role)})</span>
 														</span>
 													}
 													onCheckedChange={(checked) =>
