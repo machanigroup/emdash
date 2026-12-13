@@ -20,8 +20,8 @@ import {
 	Pencil,
 	WarningCircle,
 } from "@phosphor-icons/react";
-import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import type { InfiniteData, QueryClient } from "@tanstack/react-query";
+import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import type { QueryClient } from "@tanstack/react-query";
 import { useEffect, useId, useRef, useState } from "react";
 
 import { ApiResponseError } from "../lib/api/client.js";
@@ -36,7 +36,6 @@ import type {
 	CreateRedirectInput,
 	NotFoundSummary,
 	Redirect,
-	RedirectListResult,
 	UpdateRedirectInput,
 } from "../lib/api/redirects.js";
 import {
@@ -45,34 +44,29 @@ import {
 	useSingleFlight,
 	useTakenValue,
 } from "../lib/dialog-form.js";
+import { cursorQuery, useCursorPages, useListUrlState } from "../lib/list-url-state.js";
 import { cn, formatDate } from "../lib/utils.js";
-import { ADMIN_NAV_ICONS } from "./admin-navigation-icons.js";
 import { ArrowNext } from "./ArrowIcons.js";
 import { ConfirmDialog } from "./ConfirmDialog.js";
 import {
 	DataTable,
 	RowActionsMenu,
 	RowMeta,
-	RowTitleButton,
 	secondaryColumn,
 	tertiaryColumn,
 } from "./DataTable.js";
 import { DialogError, getMutationError } from "./DialogError.js";
 import { PageHeader } from "./PageHeader.js";
+import { PagedDataTable, type PagedColumn } from "./PagedDataTable.js";
 import { FILTER_CONTROL_CLASS, TableToolbarSearch } from "./TableToolbar.js";
 
 const REDIRECT_LIST_KEY = ["redirects", "list"] as const;
 
 /**
- * Refetches the redirects after a change, with each list back on its first page. The page
- * stays on screen while it reloads: an empty list would swap the table for the loading
- * message and drop keyboard focus.
+ * Refetches the redirects after a change. The current page stays on screen while it reloads,
+ * so keyboard focus stays where it was.
  */
 function refreshRedirects(queryClient: QueryClient) {
-	queryClient.setQueriesData<InfiniteData<RedirectListResult>>(
-		{ queryKey: REDIRECT_LIST_KEY },
-		(data) => data && { pages: data.pages.slice(0, 1), pageParams: data.pageParams.slice(0, 1) },
-	);
 	return queryClient.invalidateQueries({ queryKey: ["redirects"] });
 }
 
@@ -435,116 +429,6 @@ function literalSource(path: string): string {
 }
 
 // ---------------------------------------------------------------------------
-// Redirect row
-// ---------------------------------------------------------------------------
-
-function RedirectRow({
-	redirect,
-	inLoop,
-	onToggle,
-	onEdit,
-	onDelete,
-}: {
-	redirect: Redirect;
-	inLoop: boolean;
-	onToggle: (enabled: boolean) => void;
-	onEdit: () => void;
-	onDelete: () => void;
-}) {
-	const { t, i18n } = useLingui();
-	const code = <Badge variant="secondary">{redirect.type}</Badge>;
-
-	return (
-		// Fading the row would also fade its cells' background, letting the darker tray show through.
-		<tr className={cn(!redirect.enabled && "[&>td>*]:opacity-50")}>
-			<td className="text-sm">
-				<div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-					<RowTitleButton aria-label={t`Edit redirect ${redirect.source}`} onClick={onEdit}>
-						<code dir="ltr" className="wrap-anywhere">
-							{redirect.source}
-						</code>
-					</RowTitleButton>
-					{inLoop && (
-						<span title={t`Part of a redirect loop`} className="inline-flex">
-							<WarningCircle
-								size={16}
-								weight="fill"
-								className="text-kumo-warning"
-								role="img"
-								aria-label={t`Part of a redirect loop`}
-							/>
-						</span>
-					)}
-					{redirect.auto && <Badge variant="outline">{t`auto`}</Badge>}
-				</div>
-				{redirect.destination && (
-					<div className="mt-1 flex gap-1.5 text-xs text-kumo-subtle">
-						<ArrowNext className="mt-0.5 size-3 shrink-0" aria-hidden="true" />
-						{/* As a flex item, the LTR path would align its wrapped lines left on RTL pages. */}
-						<span className="min-w-0">
-							<code dir="ltr" className="wrap-anywhere">
-								{redirect.destination}
-							</code>
-						</span>
-					</div>
-				)}
-				{redirect.groupName ? (
-					<div className="mt-1 flex gap-1.5 text-xs text-kumo-subtle">
-						<FolderSimple className="mt-0.5 size-3 shrink-0" aria-hidden="true" />
-						<span className="min-w-0 wrap-anywhere">
-							<span className="sr-only">{t`Group`} </span>
-							<bdi>{redirect.groupName}</bdi>
-						</span>
-					</div>
-				) : (
-					<span className="sr-only">{t`No group`}</span>
-				)}
-				<RowMeta priority="tertiary">
-					{code}
-					<span className="tabular-nums">
-						{plural(redirect.hits, { one: "# hit", other: "# hits" })}
-					</span>
-				</RowMeta>
-			</td>
-			<td {...tertiaryColumn}>{code}</td>
-			<td className="text-end text-sm tabular-nums text-kumo-subtle" {...tertiaryColumn}>
-				<span>{i18n.number(redirect.hits)}</span>
-			</td>
-			<td>
-				<Switch
-					checked={redirect.enabled}
-					onCheckedChange={onToggle}
-					aria-label={
-						redirect.enabled
-							? t`Disable redirect ${redirect.source}`
-							: t`Enable redirect ${redirect.source}`
-					}
-				/>
-			</td>
-			<td className="text-end">
-				<RowActionsMenu label={t`Actions for redirect ${redirect.source}`}>
-					<DropdownMenu.Item
-						icon={<Pencil className="size-4" aria-hidden="true" />}
-						onClick={onEdit}
-					>
-						{t`Edit`}
-					</DropdownMenu.Item>
-					<DropdownMenu.Separator />
-					<DropdownMenu.Item
-						variant="danger"
-						icon={<Trash className="size-4" aria-hidden="true" />}
-						aria-label={t`Delete redirect ${redirect.source}`}
-						onClick={onDelete}
-					>
-						{t`Delete`}
-					</DropdownMenu.Item>
-				</RowActionsMenu>
-			</td>
-		</tr>
-	);
-}
-
-// ---------------------------------------------------------------------------
 // Main Redirects page
 // ---------------------------------------------------------------------------
 
@@ -558,28 +442,42 @@ interface RedirectFormTarget {
 	defaultSource?: string;
 }
 
+const FILTER_VALUES = new Set(["true", "false"]);
+
+/** A yes or no filter from the URL, or undefined when it isn't set. */
+function booleanFilter(value: string): boolean | undefined {
+	return FILTER_VALUES.has(value) ? value === "true" : undefined;
+}
+
 export function Redirects() {
-	const { t } = useLingui();
+	const { t, i18n } = useLingui();
 	const queryClient = useQueryClient();
 	const toastManager = useKumoToastManager();
-	const [tab, setTab] = useState<TabKey>("redirects");
-	const [search, setSearch] = useState("");
-	const [debouncedSearch, setDebouncedSearch] = useState("");
-	const [filterEnabled, setFilterEnabled] = useState<string>("all");
-	const [filterAuto, setFilterAuto] = useState<string>("all");
-	const [filterGroup, setFilterGroup] = useState("");
-	const [debouncedGroup, setDebouncedGroup] = useState("");
+	const state = useListUrlState();
+	const tab: TabKey = state.get("tab") === "404s" ? "404s" : "redirects";
+	const setTab = (next: TabKey) =>
+		state.set({ tab: next === "404s" ? next : null }, { push: true });
+	const submittedSearch = state.get("q");
+	const submittedGroup = state.get("group");
+	const filterEnabled = FILTER_VALUES.has(state.get("enabled")) ? state.get("enabled") : "all";
+	const filterAuto = FILTER_VALUES.has(state.get("auto")) ? state.get("auto") : "all";
+	const setQuery = state.set;
+	const [search, setSearch] = useState(submittedSearch);
+	const [filterGroup, setFilterGroup] = useState(submittedGroup);
 
-	// Debounce search input
+	// Typing waits a moment before it filters, and a page opened from a link shows its filters.
+	useEffect(() => setSearch(submittedSearch), [submittedSearch]);
+	useEffect(() => setFilterGroup(submittedGroup), [submittedGroup]);
 	useEffect(() => {
-		const timer = setTimeout(setDebouncedSearch, 300, search);
+		if (search === submittedSearch) return;
+		const timer = setTimeout(() => setQuery({ q: search, cursor: null }), 300);
 		return () => clearTimeout(timer);
-	}, [search]);
-
+	}, [search, submittedSearch, setQuery]);
 	useEffect(() => {
-		const timer = setTimeout(setDebouncedGroup, 300, filterGroup);
+		if (filterGroup === submittedGroup) return;
+		const timer = setTimeout(() => setQuery({ group: filterGroup, cursor: null }), 300);
 		return () => clearTimeout(timer);
-	}, [filterGroup]);
+	}, [filterGroup, submittedGroup, setQuery]);
 
 	// Dialog state. The form keeps what it shows while it closes.
 	const [form, setForm] = useState<RedirectFormTarget>({ visit: 0, open: false });
@@ -588,36 +486,42 @@ export function Redirects() {
 		setForm((current) => ({ ...target, visit: current.visit + 1, open: true }));
 
 	// Queries
-	const enabledFilter = filterEnabled === "all" ? undefined : filterEnabled === "true";
-	const autoFilter = filterAuto === "all" ? undefined : filterAuto === "true";
-	const groupFilter = debouncedGroup.trim() || undefined;
+	const enabledFilter = booleanFilter(filterEnabled);
+	const autoFilter = booleanFilter(filterAuto);
+	const groupFilter = submittedGroup.trim() || undefined;
 	const hasFilters =
-		!!debouncedSearch || enabledFilter !== undefined || autoFilter !== undefined || !!groupFilter;
+		!!submittedSearch || enabledFilter !== undefined || autoFilter !== undefined || !!groupFilter;
 
-	const redirectsQuery = useInfiniteQuery({
-		queryKey: [...REDIRECT_LIST_KEY, debouncedSearch, enabledFilter, autoFilter, groupFilter],
-		queryFn: ({ pageParam }) =>
+	const { cursor, limit } = cursorQuery(state);
+	const redirectsQuery = useQuery({
+		queryKey: [
+			...REDIRECT_LIST_KEY,
+			submittedSearch,
+			enabledFilter,
+			autoFilter,
+			groupFilter,
+			cursor,
+			limit,
+		],
+		queryFn: () =>
 			fetchRedirects({
-				search: debouncedSearch || undefined,
+				search: submittedSearch || undefined,
 				group: groupFilter,
 				enabled: enabledFilter,
 				auto: autoFilter,
-				cursor: pageParam,
-				limit: 100,
+				cursor,
+				limit,
 			}),
-		initialPageParam: undefined as string | undefined,
-		getNextPageParam: (lastPage) => lastPage.nextCursor,
+		placeholderData: keepPreviousData,
+		enabled: tab === "redirects",
 	});
-
-	// Cancelling a refetch in flight would keep the stale first page on screen, so a press during
-	// one waits for it, then loads the next page.
-	const loadMoreRedirects = async () => {
-		const refetching = redirectsQuery.isRefetching;
-		const result = await redirectsQuery.fetchNextPage({ cancelRefetch: false });
-		if (refetching && result.hasNextPage) {
-			await redirectsQuery.fetchNextPage({ cancelRefetch: false });
-		}
-	};
+	const redirects = redirectsQuery.data?.items ?? [];
+	const pagination = useCursorPages({
+		state,
+		listKey: `redirects|${submittedSearch}|${filterEnabled}|${filterAuto}|${groupFilter ?? ""}`,
+		nextCursor: redirectsQuery.data?.nextCursor,
+		shown: redirects.length,
+	});
 
 	const notFoundQuery = useQuery({
 		queryKey: ["redirects", "404-summary"],
@@ -649,10 +553,7 @@ export function Redirects() {
 	const toggleMutation = useMutation({
 		mutationFn: ({ id, enabled }: { id: string; enabled: boolean }) =>
 			updateRedirect(id, { enabled }),
-		onSuccess: () => {
-			void refreshRedirects(queryClient);
-		},
-		onError: () => {
+		onSettled: () => {
 			void refreshRedirects(queryClient);
 		},
 	});
@@ -676,11 +577,138 @@ export function Redirects() {
 		setTab("redirects");
 	}
 
-	const redirects = redirectsQuery.data?.pages.flatMap((page) => page.items) ?? [];
-	const loopRedirectIds = new Set(
-		redirectsQuery.data?.pages.flatMap((page) => page.loopRedirectIds ?? []) ?? [],
-	);
+	const loopRedirectIds = new Set(redirectsQuery.data?.loopRedirectIds ?? []);
 	const searchPlaceholder = t`Search source or destination...`;
+
+	const sourceCell = (redirect: Redirect) => (
+		<span className="flex min-w-0 items-center gap-1.5">
+			<code dir="ltr" className={cn("truncate", !redirect.enabled && "opacity-50")}>
+				{redirect.source}
+			</code>
+			{loopRedirectIds.has(redirect.id) && (
+				<WarningCircle
+					size={16}
+					weight="fill"
+					className="shrink-0 text-kumo-warning"
+					role="img"
+					aria-label={t`Part of a redirect loop`}
+				/>
+			)}
+			{redirect.auto && <Badge variant="outline">{t`auto`}</Badge>}
+		</span>
+	);
+	const actionsCell = (redirect: Redirect) => (
+		<span className="flex items-center justify-end gap-1">
+			<Switch
+				checked={redirect.enabled}
+				onCheckedChange={(enabled) => toggleMutation.mutate({ id: redirect.id, enabled })}
+				aria-label={
+					redirect.enabled
+						? t`Disable redirect ${redirect.source}`
+						: t`Enable redirect ${redirect.source}`
+				}
+			/>
+			<RowActionsMenu label={t`Actions for redirect ${redirect.source}`}>
+				<DropdownMenu.Item
+					icon={<Pencil className="size-4" aria-hidden="true" />}
+					onClick={() => openForm({ redirect })}
+				>
+					{t`Edit`}
+				</DropdownMenu.Item>
+				<DropdownMenu.Separator />
+				<DropdownMenu.Item
+					variant="danger"
+					icon={<Trash className="size-4" aria-hidden="true" />}
+					aria-label={t`Delete redirect ${redirect.source}`}
+					onClick={() => setDeleteId(redirect.id)}
+				>
+					{t`Delete`}
+				</DropdownMenu.Item>
+			</RowActionsMenu>
+		</span>
+	);
+
+	const columns: PagedColumn<Redirect>[] = [
+		{
+			key: "source",
+			label: t`Source`,
+			render: sourceCell,
+			title: (redirect) => redirect.source,
+		},
+		{
+			key: "destination",
+			label: t`Destination`,
+			render: (redirect) =>
+				redirect.destination ? (
+					<code dir="ltr" className={cn(!redirect.enabled && "opacity-50")}>
+						{redirect.destination}
+					</code>
+				) : null,
+			title: (redirect) => redirect.destination || undefined,
+		},
+		{
+			key: "group",
+			label: t`Group`,
+			width: "10rem",
+			hideable: true,
+			render: (redirect) => redirect.groupName ?? "",
+			title: (redirect) => redirect.groupName ?? undefined,
+		},
+		{
+			key: "code",
+			label: t`Code`,
+			width: "5rem",
+			hideable: true,
+			render: (redirect) => <Badge variant="secondary">{redirect.type}</Badge>,
+			title: (redirect) => String(redirect.type),
+		},
+		{
+			key: "hits",
+			label: t`Hits`,
+			width: "5.5rem",
+			align: "end",
+			hideable: true,
+			render: (redirect) => <span className="tabular-nums">{i18n.number(redirect.hits)}</span>,
+			title: (redirect) => i18n.number(redirect.hits),
+		},
+		{
+			key: "actions",
+			label: t`Status`,
+			width: "7rem",
+			align: "end",
+			render: actionsCell,
+			title: (redirect) => (redirect.enabled ? t`Enabled` : t`Disabled`),
+		},
+	];
+
+	const card = (redirect: Redirect) => (
+		<>
+			<span className="flex min-w-0 items-center justify-between gap-2">
+				<span className="min-w-0 font-medium text-kumo-default">{sourceCell(redirect)}</span>
+				{actionsCell(redirect)}
+			</span>
+			{redirect.destination && (
+				<span className="flex min-w-0 items-center gap-1.5 text-xs text-kumo-subtle">
+					<ArrowNext className="size-3 shrink-0" aria-hidden="true" />
+					<code dir="ltr" className="truncate">
+						{redirect.destination}
+					</code>
+				</span>
+			)}
+			<RowMeta>
+				<Badge variant="secondary">{redirect.type}</Badge>
+				<span className="tabular-nums">
+					{plural(redirect.hits, { one: "# hit", other: "# hits" })}
+				</span>
+				{redirect.groupName && (
+					<span className="flex min-w-0 items-center gap-1">
+						<FolderSimple className="size-3 shrink-0" aria-hidden="true" />
+						<bdi className="truncate">{redirect.groupName}</bdi>
+					</span>
+				)}
+			</RowMeta>
+		</>
+	);
 
 	return (
 		<div className="space-y-6">
@@ -696,44 +724,6 @@ export function Redirects() {
 						{t`New Redirect`}
 					</Button>
 				}
-				tools={
-					tab === "redirects" ? (
-						<>
-							<TableToolbarSearch
-								className="sm:min-w-72 sm:flex-1"
-								placeholder={searchPlaceholder}
-								aria-label={searchPlaceholder}
-								value={search}
-								onChange={(e: React.ChangeEvent<HTMLInputElement>) => setSearch(e.target.value)}
-							/>
-							<Input
-								className={cn(FILTER_CONTROL_CLASS, "sm:w-44")}
-								aria-label={t`Filter by group`}
-								placeholder={t`Exact group name...`}
-								value={filterGroup}
-								onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-									setFilterGroup(e.target.value)
-								}
-							/>
-							<div className="grid grid-cols-2 gap-2 sm:flex">
-								<Select
-									className={cn(FILTER_CONTROL_CLASS, "w-full sm:w-auto")}
-									value={filterEnabled}
-									onValueChange={(v) => setFilterEnabled(v ?? "all")}
-									items={{ all: t`All statuses`, true: t`Enabled`, false: t`Disabled` }}
-									aria-label={t`Filter by status`}
-								/>
-								<Select
-									className={cn(FILTER_CONTROL_CLASS, "w-full sm:w-auto")}
-									value={filterAuto}
-									onValueChange={(v) => setFilterAuto(v ?? "all")}
-									items={{ all: t`All types`, false: t`Manual`, true: t`Auto (slug change)` }}
-									aria-label={t`Filter by type`}
-								/>
-							</div>
-						</>
-					) : undefined
-				}
 				tabs={[
 					{
 						value: "redirects",
@@ -746,12 +736,6 @@ export function Redirects() {
 									aria-hidden="true"
 								/>
 								{t`Redirects`}
-								{redirectsQuery.data && (
-									<Badge variant="secondary">
-										{redirects.length}
-										{redirectsQuery.hasNextPage ? "+" : ""}
-									</Badge>
-								)}
 							</span>
 						),
 					},
@@ -800,80 +784,64 @@ export function Redirects() {
 						</div>
 					)}
 
-					{/* Redirect list */}
-					{redirectsQuery.isLoading ? (
-						<div className="py-12 text-center text-kumo-subtle">{t`Loading redirects...`}</div>
-					) : redirects.length === 0 ? (
-						<div className="py-10 text-center text-kumo-subtle">
-							<ADMIN_NAV_ICONS.redirects size={40} className="mx-auto mb-3 opacity-30" />
-							<p className="text-base font-medium">
-								{hasFilters ? t`No redirects match these filters` : t`No redirects yet`}
-							</p>
-							<p className="text-sm mt-1">
-								{hasFilters
-									? t`Try changing or clearing your filters.`
-									: t`Create redirect rules to manage URL changes.`}
-							</p>
-						</div>
-					) : (
-						<>
-							<DataTable>
-								<thead>
-									<tr>
-										<th scope="col">
-											<span className="flex flex-wrap items-center gap-x-1.5">
-												{t`Source`}
-												<span className="flex items-center gap-1.5">
-													<ArrowNext className="size-3.5" aria-hidden="true" />
-													{t`Destination`}
-												</span>
-												<span className="flex items-center gap-1.5">
-													<FolderSimple className="size-3.5" aria-hidden="true" />
-													{t`Group`}
-												</span>
-											</span>
-										</th>
-										<th scope="col" {...tertiaryColumn}>
-											{t`Code`}
-										</th>
-										<th scope="col" className="text-end" {...tertiaryColumn}>
-											{t`Hits`}
-										</th>
-										<th scope="col">{t`Status`}</th>
-										<th scope="col" className="w-0">
-											<span className="sr-only">{t`Actions`}</span>
-										</th>
-									</tr>
-								</thead>
-								<tbody>
-									{redirects.map((redirect) => (
-										<RedirectRow
-											key={redirect.id}
-											redirect={redirect}
-											inLoop={loopRedirectIds.has(redirect.id)}
-											onToggle={(enabled) => toggleMutation.mutate({ id: redirect.id, enabled })}
-											onEdit={() => openForm({ redirect })}
-											onDelete={() => setDeleteId(redirect.id)}
-										/>
-									))}
-								</tbody>
-							</DataTable>
-							{redirectsQuery.hasNextPage && (
-								<div className="flex justify-center">
-									<Button
-										variant="outline"
-										onClick={() => void loadMoreRedirects()}
-										disabled={redirectsQuery.isFetchingNextPage}
-									>
-										{redirectsQuery.isFetchingNextPage ? t`Loading...` : t`Load more`}
-									</Button>
-								</div>
-							)}
-						</>
-					)}
+					<PagedDataTable
+						fill
+						label={t`Redirects`}
+						columns={columns}
+						rows={redirects}
+						rowKey={(redirect) => redirect.id}
+						loading={redirectsQuery.isFetching}
+						preferencesKey="redirects"
+						onRowOpen={(redirect) => openForm({ redirect })}
+						openLabel={(redirect) => t`Edit redirect ${redirect.source}`}
+						card={card}
+						pagination={pagination}
+						empty={
+							hasFilters
+								? t`No redirects match these filters. Try changing or clearing your filters.`
+								: t`No redirects yet. Create redirect rules to manage URL changes.`
+						}
+						toolbar={
+							<>
+								<TableToolbarSearch
+									className="min-w-0 flex-1 sm:min-w-56"
+									placeholder={searchPlaceholder}
+									aria-label={searchPlaceholder}
+									value={search}
+									onChange={(e: React.ChangeEvent<HTMLInputElement>) => setSearch(e.target.value)}
+								/>
+								<Input
+									className={cn(FILTER_CONTROL_CLASS, "sm:w-44")}
+									aria-label={t`Filter by group`}
+									placeholder={t`Exact group name...`}
+									value={filterGroup}
+									onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
+										setFilterGroup(e.target.value)
+									}
+								/>
+								<Select
+									className={cn(FILTER_CONTROL_CLASS, "sm:w-auto")}
+									value={filterEnabled}
+									onValueChange={(v) =>
+										state.set({ enabled: v && v !== "all" ? v : null, cursor: null })
+									}
+									items={{ all: t`All statuses`, true: t`Enabled`, false: t`Disabled` }}
+									aria-label={t`Filter by status`}
+								/>
+								<Select
+									className={cn(FILTER_CONTROL_CLASS, "sm:w-auto")}
+									value={filterAuto}
+									onValueChange={(v) =>
+										state.set({ auto: v && v !== "all" ? v : null, cursor: null })
+									}
+									items={{ all: t`All types`, false: t`Manual`, true: t`Auto (slug change)` }}
+									aria-label={t`Filter by type`}
+								/>
+							</>
+						}
+					/>
 				</>
 			)}
-
 			{tab === "404s" && (
 				<NotFoundPanel
 					items={notFoundQuery.data ?? []}
