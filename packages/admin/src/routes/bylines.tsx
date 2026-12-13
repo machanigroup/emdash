@@ -1,36 +1,17 @@
-import {
-	Badge,
-	Button,
-	DropdownMenu,
-	LayerCard,
-	Loader,
-	Select,
-	Table,
-	Toast,
-} from "@cloudflare/kumo";
+import { Badge, Button, DropdownMenu, Select, Toast } from "@cloudflare/kumo";
 import { useLingui } from "@lingui/react/macro";
-import { DotsThree, IdentificationCard, Pencil, Plus, Trash } from "@phosphor-icons/react";
+import { DotsThree, Pencil, Plus, Trash } from "@phosphor-icons/react";
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useNavigate, useSearch } from "@tanstack/react-router";
 import * as React from "react";
 
 import { BylineFormDialog, type BylineFormValues } from "../components/BylineFormDialog.js";
 import { ConfirmDialog } from "../components/ConfirmDialog.js";
-import {
-	DataTable,
-	RowActionsMenu,
-	RowMeta,
-	RowTitleButton,
-	secondaryColumn,
-	tertiaryColumn,
-} from "../components/DataTable.js";
+import { RowActionsMenu } from "../components/DataTable.js";
 import { LocaleSwitcher, useI18nConfig } from "../components/LocaleSwitcher.js";
 import { BYLINE_SCHEMA_NAV_ITEM } from "../components/Sidebar.js";
-import {
-	FILTER_CONTROL_CLASS,
-	TableToolbar,
-	TableToolbarSearch,
-} from "../components/TableToolbar.js";
+import { PagedDataTable, type PagedColumn } from "../components/PagedDataTable.js";
+import { FILTER_CONTROL_CLASS, TableToolbarSearch } from "../components/TableToolbar.js";
 import { TranslationsPanel } from "../components/TranslationsPanel.js";
 import {
 	createByline,
@@ -44,50 +25,7 @@ import {
 import { fetchManifest } from "../lib/api/client.js";
 import { useCurrentUser } from "../lib/api/current-user.js";
 import { useDebouncedValue } from "../lib/hooks.js";
-
-const BYLINE_NAME_SEPARATOR = /\s+/;
-const BYLINE_INITIAL_SEGMENTER = new Intl.Segmenter(undefined, { granularity: "grapheme" });
-
-export interface LoadMoreSnapshot {
-	search: string;
-	guestFilter: "all" | "guest" | "linked";
-	locale: string | undefined;
-	cursor: string;
-}
-
-/**
- * True when the load-more snapshot still matches the current filter state.
- * Used to discard appends from requests whose filters have changed mid-flight.
- */
-export function loadMoreSnapshotMatches(
-	snapshot: LoadMoreSnapshot,
-	current: Omit<LoadMoreSnapshot, "cursor">,
-): boolean {
-	return (
-		snapshot.search === current.search &&
-		snapshot.guestFilter === current.guestFilter &&
-		snapshot.locale === current.locale
-	);
-}
-
-function BylineMonogram({ name }: { name: string }) {
-	const initials = name
-		.trim()
-		.split(BYLINE_NAME_SEPARATOR)
-		.slice(0, 2)
-		.map((part) => BYLINE_INITIAL_SEGMENTER.segment(part).containing(0)?.segment ?? "")
-		.join("")
-		.toLocaleUpperCase();
-
-	return (
-		<span
-			aria-hidden="true"
-			className="flex size-10 shrink-0 items-center justify-center rounded-full bg-kumo-tint text-sm font-semibold text-kumo-strong ring-1 ring-kumo-line"
-		>
-			{initials || <IdentificationCard className="size-5" />}
-		</span>
-	);
-}
+import { cursorQuery, useCursorPages, useListUrlState } from "../lib/list-url-state.js";
 
 function BylineTypeBadge({ byline }: { byline: BylineSummary }) {
 	const { t } = useLingui();
@@ -104,17 +42,27 @@ export function BylinesPage() {
 	const toastManager = Toast.useToastManager();
 	const navigate = useNavigate();
 	const { locale: routeLocale } = useSearch({ from: "/_admin/bylines" });
-	const [search, setSearch] = React.useState("");
-	// Debounce the search before it feeds the query key/fetch so typing stays
-	// responsive — the input stays bound to raw `search` while only the
-	// debounced value drives refetches.
+	const list = useListUrlState();
+	const setQuery = list.set;
+	const submittedSearch = list.get("q");
+	const typeParam = list.get("type");
+	const guestFilter: "all" | "guest" | "linked" =
+		typeParam === "guest" || typeParam === "linked" ? typeParam : "all";
+	const [search, setSearch] = React.useState(submittedSearch);
+	// The input stays bound to the raw `search`; the debounced value goes to the URL, which
+	// drives the fetch, so typing stays responsive and the search survives a reload.
 	const debouncedSearch = useDebouncedValue(search, 300);
-	const [guestFilter, setGuestFilter] = React.useState<"all" | "guest" | "linked">("all");
+	React.useEffect(() => setSearch(submittedSearch), [submittedSearch]);
+	React.useEffect(() => {
+		if (debouncedSearch !== submittedSearch) setQuery({ q: debouncedSearch, cursor: null });
+		// Only a settled change of the typed search updates the URL.
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [debouncedSearch]);
+	const setGuestFilter = (value: "all" | "guest" | "linked") =>
+		setQuery({ type: value === "all" ? null : value, cursor: null });
 	const [selectedId, setSelectedId] = React.useState<string | null>(null);
 	const [formOpen, setFormOpen] = React.useState(false);
 	const [deleteTarget, setDeleteTarget] = React.useState<BylineSummary | null>(null);
-	const [allItems, setAllItems] = React.useState<BylineSummary[]>([]);
-	const [nextCursor, setNextCursor] = React.useState<string | undefined>(undefined);
 
 	// Manifest powers the locale switcher: the configured locales + default
 	// locale come from the site's emdash config, exposed on the manifest.
@@ -144,62 +92,29 @@ export function BylinesPage() {
 		setSelectedId(null);
 	};
 
-	const { data, isLoading, error } = useQuery({
-		queryKey: ["bylines", debouncedSearch, guestFilter, activeLocale ?? null],
+	const { cursor, limit } = cursorQuery(list);
+	const { data, isFetching, error } = useQuery({
+		queryKey: ["bylines", submittedSearch, guestFilter, activeLocale ?? null, cursor, limit],
 		queryFn: () =>
 			fetchBylines({
-				search: debouncedSearch || undefined,
+				search: submittedSearch || undefined,
 				isGuest: guestFilter === "all" ? undefined : guestFilter === "guest",
 				locale: activeLocale,
-				limit: 50,
+				cursor,
+				limit,
 			}),
-		// Keep the previous results on screen while a new search/filter query
-		// loads. Without this, changing the query key drops `data` to
-		// `undefined`, the `isLoading && !data` gate re-engages, and the whole
-		// page collapses into the full-page loader on every settled keystroke —
-		// the focus-losing "reload" reported in #1220 that the debounce alone
-		// only reduced in frequency. Matches ContentEditor's search pattern.
+		// Keep the current page on screen while the next one or a new search loads, so the
+		// table keeps its size and the search field keeps focus.
 		placeholderData: keepPreviousData,
 	});
-
-	// Reset accumulated items when filters change
-	React.useEffect(() => {
-		if (data) {
-			setAllItems(data.items);
-			setNextCursor(data.nextCursor);
-		}
-	}, [data]);
-
-	// Snapshot filters at click-time and discard the response if the user
-	// changed any of them while the request was in flight — otherwise stale
-	// pages from a different filter set get appended to the visible list.
-	const loadMoreMutation = useMutation({
-		mutationFn: async (snapshot: LoadMoreSnapshot) => {
-			const result = await fetchBylines({
-				search: snapshot.search || undefined,
-				isGuest: snapshot.guestFilter === "all" ? undefined : snapshot.guestFilter === "guest",
-				locale: snapshot.locale,
-				limit: 50,
-				cursor: snapshot.cursor,
-			});
-			return { result, snapshot };
-		},
-		onSuccess: ({ result, snapshot }) => {
-			if (
-				!loadMoreSnapshotMatches(snapshot, {
-					search: debouncedSearch,
-					guestFilter,
-					locale: activeLocale,
-				})
-			) {
-				return;
-			}
-			setAllItems((prev) => [...prev, ...result.items]);
-			setNextCursor(result.nextCursor);
-		},
+	const items = data?.items ?? [];
+	const pagination = useCursorPages({
+		state: list,
+		listKey: `bylines|${submittedSearch}|${guestFilter}|${activeLocale ?? ""}`,
+		nextCursor: data?.nextCursor,
+		shown: items.length,
 	});
 
-	const items = allItems;
 	// The selected byline may be a sibling of the open byline reached via
 	// TranslationsPanel, which isn't in the list; the form dialog loads it.
 	const selected = items.find((item) => item.id === selectedId) ?? null;
@@ -257,14 +172,6 @@ export function BylinesPage() {
 		},
 	});
 
-	if (isLoading && !data) {
-		return (
-			<div className="flex items-center justify-center min-h-[30vh]">
-				<Loader />
-			</div>
-		);
-	}
-
 	if (error) {
 		return <div className="text-kumo-danger">{t`Failed to load bylines: ${error.message}`}</div>;
 	}
@@ -288,15 +195,79 @@ export function BylinesPage() {
 		selectedId
 			? updateByline(selectedId, values)
 			: createByline({ ...values, locale: activeLocale });
-	const handleBylineSaved = (saved: BylineSummary) => {
-		if (selectedId) {
-			setAllItems((prev) => prev.map((item) => (item.id === saved.id ? saved : item)));
-		}
+	const handleBylineSaved = (_saved: BylineSummary) => {
 		void queryClient.invalidateQueries({ queryKey: ["bylines"] });
 		setFormOpen(false);
 		setSelectedId(null);
 		toastManager.add({ title: selectedId ? t`Byline updated` : t`Byline created` });
 	};
+
+	const columns: PagedColumn<BylineSummary>[] = [
+		{
+			key: "name",
+			label: t`Byline`,
+			render: (item) => item.displayName,
+		},
+		{
+			key: "slug",
+			label: t`Slug`,
+			width: "12rem",
+			hideable: true,
+			render: (item) => <bdi dir="ltr">/{item.slug}</bdi>,
+			title: (item) => `/${item.slug}`,
+		},
+		{
+			key: "bio",
+			label: t`Bio`,
+			hideable: true,
+			hiddenByDefault: true,
+			render: (item) => item.bio ?? "",
+			title: (item) => item.bio ?? undefined,
+		},
+		{
+			key: "type",
+			label: t`Type`,
+			width: "8rem",
+			hideable: true,
+			render: (item) => <BylineTypeBadge byline={item} />,
+			title: (item) =>
+				item.isGuest ? t`Guest` : item.userId ? t`Linked user` : t`Unlinked`,
+		},
+		{
+			key: "website",
+			label: t`Website`,
+			width: "12rem",
+			hideable: true,
+			render: (item) => (item.websiteUrl ? <bdi dir="ltr">{item.websiteUrl}</bdi> : ""),
+			title: (item) => item.websiteUrl ?? undefined,
+		},
+		{
+			key: "actions",
+			label: t`Actions`,
+			width: "3.5rem",
+			align: "end",
+			render: (item) => (
+				<RowActionsMenu label={t`Actions for ${item.displayName}`}>
+					<DropdownMenu.Item
+						icon={<Pencil className="size-4" aria-hidden="true" />}
+						onClick={() => openEdit(item)}
+					>
+						{t`Edit`}
+					</DropdownMenu.Item>
+					<DropdownMenu.Separator />
+					<DropdownMenu.Item
+						variant="danger"
+						icon={<Trash className="size-4" aria-hidden="true" />}
+						aria-label={t`Delete byline ${item.displayName}`}
+						onClick={() => setDeleteTarget(item)}
+					>
+						{t`Delete byline`}
+					</DropdownMenu.Item>
+				</RowActionsMenu>
+			),
+			title: () => undefined,
+		},
+	];
 
 	return (
 		<div className="space-y-6">
@@ -347,170 +318,47 @@ export function BylinesPage() {
 				</div>
 			</header>
 
-			<TableToolbar>
-				<TableToolbarSearch
-					size="base"
-					placeholder={t`Search bylines`}
-					aria-label={t`Search bylines`}
-					value={search}
-					onChange={(event) => setSearch(event.target.value)}
-				/>
-				<Select
-					size="base"
-					aria-label={t`Filter byline type`}
-					value={guestFilter}
-					onValueChange={(value) => setGuestFilter((value as "all" | "guest" | "linked") ?? "all")}
-					items={{
-						all: t`All bylines`,
-						guest: t`Guest only`,
-						linked: t`Non-guest`,
-					}}
-					className={`${FILTER_CONTROL_CLASS} w-full sm:w-44`}
-				/>
-			</TableToolbar>
-
-			{items.length > 0 ? (
-				<DataTable>
-					<Table.Header>
-						<Table.Row>
-							<Table.Head>{t`Byline`}</Table.Head>
-							<Table.Head className="w-32" {...secondaryColumn}>
-								{t`Type`}
-							</Table.Head>
-							<Table.Head className="w-48" {...tertiaryColumn}>
-								{t`Website`}
-							</Table.Head>
-							<Table.Head className="w-0">
-								<span className="sr-only">{t`Actions`}</span>
-							</Table.Head>
-						</Table.Row>
-					</Table.Header>
-					<Table.Body>
-						{items.map((item) => (
-							<Table.Row key={item.id}>
-								<Table.Cell>
-									<div className="flex min-w-0 items-center gap-3">
-										<BylineMonogram name={item.displayName} />
-										<div className="min-w-0">
-											<RowTitleButton
-												dir="auto"
-												className="block"
-												aria-label={t`Edit ${item.displayName}`}
-												onClick={() => openEdit(item)}
-											>
-												{item.displayName}
-											</RowTitleButton>
-											<div className="text-xs text-kumo-subtle wrap-anywhere">
-												<bdi dir="ltr">/{item.slug}</bdi>
-											</div>
-											{item.bio && (
-												// A minmax(0, 1fr) track adds nothing to the cell's minimum width,
-												// so the truncated bio can't widen the column.
-												<div className="grid max-w-lg grid-cols-1">
-													<div
-														dir="auto"
-														className="w-fit max-w-full truncate text-sm text-kumo-subtle"
-													>
-														{item.bio}
-													</div>
-												</div>
-											)}
-											<RowMeta>
-												<BylineTypeBadge byline={item} />
-											</RowMeta>
-										</div>
-									</div>
-								</Table.Cell>
-								<Table.Cell {...secondaryColumn}>
-									<BylineTypeBadge byline={item} />
-								</Table.Cell>
-								<Table.Cell {...tertiaryColumn}>
-									{item.websiteUrl ? (
-										<bdi
-											dir="ltr"
-											className="block w-fit max-w-44 truncate text-sm text-kumo-subtle"
-											title={item.websiteUrl}
-										>
-											{item.websiteUrl}
-										</bdi>
-									) : (
-										<span className="text-kumo-subtle">—</span>
-									)}
-								</Table.Cell>
-								<Table.Cell className="text-end">
-									<RowActionsMenu label={t`Actions for ${item.displayName}`}>
-										<DropdownMenu.Item
-											icon={<Pencil className="size-4" aria-hidden="true" />}
-											onClick={() => openEdit(item)}
-										>
-											{t`Edit`}
-										</DropdownMenu.Item>
-										<DropdownMenu.Separator />
-										<DropdownMenu.Item
-											variant="danger"
-											icon={<Trash className="size-4" aria-hidden="true" />}
-											aria-label={t`Delete byline ${item.displayName}`}
-											onClick={() => setDeleteTarget(item)}
-										>
-											{t`Delete byline`}
-										</DropdownMenu.Item>
-									</RowActionsMenu>
-								</Table.Cell>
-							</Table.Row>
-						))}
-					</Table.Body>
-				</DataTable>
-			) : (
-				<LayerCard className="flex min-h-60 flex-col items-center justify-center gap-2 p-6 text-center">
-					<IdentificationCard
-						size={32}
-						className="text-kumo-subtle opacity-60"
-						aria-hidden="true"
-					/>
-					<h2 className="text-base font-medium">
-						{search || guestFilter !== "all" ? t`No matching bylines` : t`No bylines yet`}
-					</h2>
-					<p className="text-sm text-kumo-subtle">
-						{search || guestFilter !== "all"
-							? t`Try a different search or filter.`
-							: t`Create a profile for someone credited on your content.`}
-					</p>
-					<Button
-						variant="secondary"
-						size="sm"
-						className="mt-2"
-						onClick={
-							search || guestFilter !== "all"
-								? () => {
-										setSearch("");
-										setGuestFilter("all");
-									}
-								: openCreate
-						}
-					>
-						{search || guestFilter !== "all" ? t`Clear filters` : t`New byline`}
-					</Button>
-				</LayerCard>
-			)}
-
-			{nextCursor && (
-				<div className="flex justify-center">
-					<Button
-						variant="secondary"
-						onClick={() =>
-							loadMoreMutation.mutate({
-								search: debouncedSearch,
-								guestFilter,
-								locale: activeLocale,
-								cursor: nextCursor,
-							})
-						}
-						disabled={loadMoreMutation.isPending}
-					>
-						{loadMoreMutation.isPending ? t`Loading...` : t`Load more`}
-					</Button>
-				</div>
-			)}
+			<PagedDataTable
+				fill
+				label={t`Bylines`}
+				columns={columns}
+				rows={items}
+				rowKey={(item) => item.id}
+				loading={isFetching}
+				preferencesKey="bylines"
+				onRowOpen={openEdit}
+				openLabel={(item) => t`Edit ${item.displayName}`}
+				pagination={pagination}
+				empty={
+					submittedSearch || guestFilter !== "all"
+						? t`No matching bylines. Try a different search or filter.`
+						: t`No bylines yet. Create a profile for someone credited on your content.`
+				}
+				toolbar={
+					<>
+						<TableToolbarSearch
+							className="min-w-0 flex-1 sm:min-w-56"
+							placeholder={t`Search bylines`}
+							aria-label={t`Search bylines`}
+							value={search}
+							onChange={(event) => setSearch(event.target.value)}
+						/>
+						<Select
+							aria-label={t`Filter byline type`}
+							value={guestFilter}
+							onValueChange={(value) =>
+								setGuestFilter((value as "all" | "guest" | "linked" | null) ?? "all")
+							}
+							items={{
+								all: t`All bylines`,
+								guest: t`Guest only`,
+								linked: t`Non-guest`,
+							}}
+							className={`${FILTER_CONTROL_CLASS} w-full sm:w-44`}
+						/>
+					</>
+				}
+			/>
 
 			<BylineFormDialog
 				open={formOpen}

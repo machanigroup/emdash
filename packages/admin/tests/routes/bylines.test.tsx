@@ -213,7 +213,7 @@ describe("BylinesPage directory", () => {
 		fetchBylinesMock.mockResolvedValue({ items: [guestByline], nextCursor: undefined });
 	});
 
-	it("fits a byline with a long bio and slug in a phone-width table", async () => {
+	it("fits a byline with a long bio and slug in a phone-width card", async () => {
 		fetchBylinesMock.mockResolvedValue({
 			items: [
 				{
@@ -236,19 +236,17 @@ describe("BylinesPage directory", () => {
 
 		const actions = screen.getByRole("button", { name: "Actions for Guest Contributor" });
 		await expect.element(actions).toBeVisible();
-		const tray = screen.getByRole("table").element().parentElement!;
+		await expect.element(screen.getByRole("table")).not.toBeInTheDocument();
+		const tray = actions.element().closest("ul")!;
 		const trayBounds = tray.getBoundingClientRect();
 		const actionsBounds = actions.element().getBoundingClientRect();
-		const bylineCell = screen
-			.getByRole("button", { name: "Edit Guest Contributor" })
-			.element()
-			.closest("td")!;
+		const card = actions.element().closest("li")!;
 
 		expect(tray.scrollWidth).toBeLessThanOrEqual(tray.clientWidth);
 		expect(actionsBounds.left).toBeGreaterThanOrEqual(trayBounds.left);
 		expect(actionsBounds.right).toBeLessThanOrEqual(trayBounds.right);
 		await expect
-			.element(page.elementLocator(bylineCell).getByText("Guest", { exact: true }))
+			.element(page.elementLocator(card).getByText("Guest", { exact: true }))
 			.toBeVisible();
 	});
 
@@ -387,8 +385,9 @@ describe("BylinesPage directory", () => {
 			</QueryWrapper>,
 		);
 
-		await expect.element(screen.getByText("Guest Contributor")).toBeInTheDocument();
-		await expect.element(screen.getByText("A visiting writer")).toBeInTheDocument();
+		const table = screen.getByRole("table");
+		await expect.element(table.getByText("Guest Contributor")).toBeInTheDocument();
+		await expect.element(table.getByText("A visiting writer")).toBeInTheDocument();
 		await expect
 			.element(screen.getByRole("cell", { name: "Guest", exact: true }))
 			.toBeInTheDocument();
