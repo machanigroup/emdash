@@ -255,15 +255,18 @@ export function ContentPickerModal({
 						/>
 					</div>
 					{!locked && (
-						<Select
-							value={dropdownCollection}
-							onValueChange={(v) => {
-								setDropdownCollection(v ?? "");
-								setPicked({});
-							}}
-							items={Object.fromEntries(collections.map((col) => [col.slug, col.label]))}
-							aria-label={t`Collection`}
-						/>
+						<div className="min-w-0 max-w-1/2">
+							<Select
+								value={dropdownCollection}
+								onValueChange={(v) => {
+									setDropdownCollection(v ?? "");
+									setPicked({});
+								}}
+								items={Object.fromEntries(collections.map((col) => [col.slug, col.label]))}
+								aria-label={t`Collection`}
+								className="w-full min-w-0"
+							/>
+						</div>
 					)}
 				</div>
 
