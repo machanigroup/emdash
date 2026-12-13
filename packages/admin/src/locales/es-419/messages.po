@@ -800,7 +800,7 @@ msgstr ""
 
 #. placeholder {0}: item.approvals
 #. placeholder {1}: item.required
-#: packages/admin/src/components/tasks/ForMePage.tsx:269
+#: packages/admin/src/components/tasks/ForMePage.tsx:285
 msgid "{0} of {1} approvals"
 msgstr ""
 
@@ -1030,7 +1030,7 @@ msgstr ""
 msgid "{count, plural, one {Added # file to the library} other {Added # files to the library}}"
 msgstr ""
 
-#: packages/admin/src/components/notifications/NotificationsBell.tsx:172
+#: packages/admin/src/components/notifications/NotificationsBell.tsx:213
 msgid "{count, plural, one {Notifications, # unread} other {Notifications, # unread}}"
 msgstr ""
 
@@ -1275,12 +1275,12 @@ msgstr ""
 msgid "{more, plural, one {Show # more person} other {Show # more people}}"
 msgstr ""
 
-#: packages/admin/src/components/tasks/ForMePage.tsx:333
+#: packages/admin/src/components/tasks/ForMePage.tsx:349
 msgid "{more} more"
 msgstr ""
 
 #. placeholder {0}: group.site.name
-#: packages/admin/src/components/tasks/ForMePage.tsx:333
+#: packages/admin/src/components/tasks/ForMePage.tsx:349
 msgid "{more} more on {0}"
 msgstr ""
 
@@ -1407,7 +1407,7 @@ msgstr ""
 msgid "{others, plural, one {# other person} other {# other people}}"
 msgstr ""
 
-#: packages/admin/src/components/tasks/ForMePage.tsx:464
+#: packages/admin/src/components/tasks/ForMePage.tsx:480
 msgid "{overdue} overdue"
 msgstr ""
 
@@ -1671,6 +1671,22 @@ msgstr ""
 msgid "{when}, Published, {author}"
 msgstr ""
 
+#: packages/admin/src/components/notifications/NotificationsBell.tsx:70
+msgid "{who} approved {what}"
+msgstr ""
+
+#: packages/admin/src/components/notifications/NotificationsBell.tsx:64
+msgid "{who} approved {what} ({approvals} of {required} approvals)"
+msgstr ""
+
+#: packages/admin/src/components/notifications/NotificationsBell.tsx:77
+msgid "{who} asked for changes to {what}"
+msgstr ""
+
+#: packages/admin/src/components/notifications/NotificationsBell.tsx:54
+msgid "{who} asked you to review {what}"
+msgstr ""
+
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:58
 msgid "{who} cancelled the scheduled publishing of {entry}"
 msgstr ""
@@ -1704,15 +1720,15 @@ msgid "{who} edited {what}"
 msgstr ""
 
 #. placeholder {0}: item.subject
-#: packages/admin/src/components/tasks/ForMePage.tsx:206
+#: packages/admin/src/components/tasks/ForMePage.tsx:222
 msgid "{who} mentioned you on {0}"
 msgstr ""
 
-#: packages/admin/src/components/notifications/NotificationsBell.tsx:39
+#: packages/admin/src/components/notifications/NotificationsBell.tsx:40
 msgid "{who} mentioned you on {what}"
 msgstr ""
 
-#: packages/admin/src/components/notifications/NotificationsBell.tsx:52
+#: packages/admin/src/components/notifications/NotificationsBell.tsx:83
 msgid "{who} on {what}"
 msgstr ""
 
@@ -1724,7 +1740,7 @@ msgstr ""
 msgid "{who} published {what}"
 msgstr ""
 
-#: packages/admin/src/components/notifications/NotificationsBell.tsx:46
+#: packages/admin/src/components/notifications/NotificationsBell.tsx:47
 msgid "{who} replied on {what}"
 msgstr ""
 
@@ -3147,7 +3163,7 @@ msgstr ""
 #: packages/admin/src/components/settings/UploadSettings.tsx:106
 #: packages/admin/src/components/settings/UploadSettings.tsx:135
 #: packages/admin/src/components/settings/UploadSettings.tsx:136
-#: packages/admin/src/components/tasks/ForMePage.tsx:491
+#: packages/admin/src/components/tasks/ForMePage.tsx:507
 #: packages/admin/src/components/TaxonomySidebar.tsx:712
 #: packages/admin/src/components/TaxonomySidebar.tsx:875
 #: packages/admin/src/components/ThemeMarketplaceBrowse.tsx:114
@@ -7175,7 +7191,7 @@ msgstr ""
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:1544
 #: packages/admin/src/components/multisite/RolesSection.tsx:658
 #: packages/admin/src/components/multisite/TeamsSection.tsx:358
-#: packages/admin/src/components/tasks/ForMePage.tsx:460
+#: packages/admin/src/components/tasks/ForMePage.tsx:476
 #: packages/admin/src/components/ToolbarFilters.tsx:87
 #: packages/admin/src/components/users/InviteUserModal.tsx:225
 #: packages/admin/src/components/WordPressImport.tsx:2210
@@ -7288,7 +7304,7 @@ msgstr "borrador, publicado o archivado"
 
 #: packages/admin/src/components/ContentTypeEditor.tsx:111
 #: packages/admin/src/components/Dashboard.tsx:1177
-#: packages/admin/src/components/tasks/ForMePage.tsx:441
+#: packages/admin/src/components/tasks/ForMePage.tsx:457
 msgid "Drafts"
 msgstr "Borradores"
 
@@ -10501,8 +10517,8 @@ msgstr ""
 
 #: packages/admin/src/components/dashboard/TasksCard.tsx:37
 #: packages/admin/src/components/Sidebar.tsx:490
-#: packages/admin/src/components/tasks/ForMePage.tsx:396
-#: packages/admin/src/components/tasks/ForMePage.tsx:479
+#: packages/admin/src/components/tasks/ForMePage.tsx:412
+#: packages/admin/src/components/tasks/ForMePage.tsx:495
 #: packages/admin/src/router.tsx:663
 msgid "For me"
 msgstr ""
@@ -12633,7 +12649,7 @@ msgstr "Cargando widgets..."
 #: packages/admin/src/components/settings/SecuritySettings.tsx:121
 #: packages/admin/src/components/settings/SessionList.tsx:102
 #: packages/admin/src/components/settings/TransferSettings.tsx:58
-#: packages/admin/src/components/tasks/ForMePage.tsx:485
+#: packages/admin/src/components/tasks/ForMePage.tsx:501
 #: packages/admin/src/components/TaxonomyManager.tsx:1197
 #: packages/admin/src/components/ThemeMarketplaceBrowse.tsx:170
 #: packages/admin/src/components/ThemeMarketplaceBrowse.tsx:244
@@ -12650,7 +12666,7 @@ msgid "visualEditing.loading"
 msgstr ""
 
 #: packages/admin/src/components/BylineFilter.tsx:148
-#: packages/admin/src/components/notifications/NotificationsBell.tsx:211
+#: packages/admin/src/components/notifications/NotificationsBell.tsx:252
 #: packages/admin/src/components/settings/transfer/ApprovalsSection.tsx:134
 msgid "Loading…"
 msgstr ""
@@ -12879,7 +12895,7 @@ msgstr "Marcar {0} como Gone (410)"
 msgid "Mark {0} done"
 msgstr ""
 
-#: packages/admin/src/components/notifications/NotificationsBell.tsx:206
+#: packages/admin/src/components/notifications/NotificationsBell.tsx:247
 msgid "Mark all as read"
 msgstr ""
 
@@ -13101,12 +13117,12 @@ msgstr ""
 msgid "Membership, the organization role and removal are on the organization's page."
 msgstr ""
 
-#: packages/admin/src/components/tasks/ForMePage.tsx:423
+#: packages/admin/src/components/tasks/ForMePage.tsx:439
 msgid "Mentions"
 msgstr ""
 
-#: packages/admin/src/components/notifications/NotificationsBell.tsx:224
-msgid "Mentions and replies to your comment threads appear here."
+#: packages/admin/src/components/notifications/NotificationsBell.tsx:265
+msgid "Mentions, replies to your comment threads and reviews appear here."
 msgstr ""
 
 #: packages/admin/src/components/Widgets.tsx:119
@@ -13662,10 +13678,15 @@ msgstr ""
 msgid "Needs attention"
 msgstr ""
 
+#: packages/admin/src/components/notifications/NotificationsBell.tsx:298
 #: packages/admin/src/components/review/ReviewQueue.tsx:33
 #: packages/admin/src/components/Sidebar.tsx:513
 #: packages/admin/src/router.tsx:671
 msgid "Needs my review"
+msgstr ""
+
+#: packages/admin/src/components/notifications/NotificationsBell.tsx:298
+msgid "Needs my review ({reviewsWaiting})"
 msgstr ""
 
 #: packages/admin/src/components/dashboard/AllCompanies.tsx:153
@@ -14065,7 +14086,7 @@ msgstr ""
 msgid "No domains configured. Users must be invited individually."
 msgstr "No hay dominios configurados. Los usuarios deben ser invitados individualmente."
 
-#: packages/admin/src/components/tasks/ForMePage.tsx:500
+#: packages/admin/src/components/tasks/ForMePage.tsx:516
 msgid "No done tasks yet."
 msgstr ""
 
@@ -14336,7 +14357,7 @@ msgstr ""
 msgid "No open tasks"
 msgstr ""
 
-#: packages/admin/src/components/tasks/ForMePage.tsx:500
+#: packages/admin/src/components/tasks/ForMePage.tsx:516
 msgid "No open tasks for you."
 msgstr ""
 
@@ -14542,7 +14563,7 @@ msgstr ""
 msgid "No unpublished changes"
 msgstr ""
 
-#: packages/admin/src/components/tasks/ForMePage.tsx:527
+#: packages/admin/src/components/tasks/ForMePage.tsx:543
 msgid "No unread mentions."
 msgstr ""
 
@@ -14724,7 +14745,7 @@ msgid "Nothing is waiting for you. New reviews, mentions and failing checks show
 msgstr ""
 
 #: packages/admin/src/components/review/ReviewQueue.tsx:57
-#: packages/admin/src/components/tasks/ForMePage.tsx:551
+#: packages/admin/src/components/tasks/ForMePage.tsx:568
 msgid "Nothing is waiting for your review."
 msgstr ""
 
@@ -14769,12 +14790,12 @@ msgstr ""
 msgid "Nothing you change here will be saved."
 msgstr ""
 
-#: packages/admin/src/components/notifications/NotificationsBell.tsx:173
-#: packages/admin/src/components/notifications/NotificationsBell.tsx:198
+#: packages/admin/src/components/notifications/NotificationsBell.tsx:214
+#: packages/admin/src/components/notifications/NotificationsBell.tsx:239
 msgid "Notifications"
 msgstr ""
 
-#: packages/admin/src/components/notifications/NotificationsBell.tsx:214
+#: packages/admin/src/components/notifications/NotificationsBell.tsx:255
 msgid "Notifications couldn't be loaded."
 msgstr ""
 
@@ -14935,7 +14956,7 @@ msgstr "¡Ups!"
 
 #: packages/admin/src/components/MediaUsedIn.tsx:388
 #: packages/admin/src/components/releases/release-display.tsx:10
-#: packages/admin/src/components/tasks/ForMePage.tsx:459
+#: packages/admin/src/components/tasks/ForMePage.tsx:475
 msgid "Open"
 msgstr ""
 
@@ -14991,6 +15012,10 @@ msgstr ""
 #: packages/admin/src/components/editor/PluginBlockNode.tsx:346
 msgid "Open in new tab"
 msgstr "Abrir en nueva pestaña"
+
+#: packages/admin/src/components/tasks/ForMePage.tsx:134
+msgid "Open Needs my review"
+msgstr ""
 
 #: packages/admin/src/components/users/SitePermissionsPanel.tsx:116
 msgid "Open organization members"
@@ -17569,7 +17594,7 @@ msgstr ""
 
 #: packages/admin/src/components/Settings.tsx:84
 #: packages/admin/src/components/settings/ReviewSettings.tsx:84
-#: packages/admin/src/components/tasks/ForMePage.tsx:432
+#: packages/admin/src/components/tasks/ForMePage.tsx:448
 #: packages/admin/src/router.tsx:3450
 #: packages/admin/src/router.tsx:3451
 msgid "Reviews"
@@ -17956,7 +17981,7 @@ msgid "saved {0}"
 msgstr ""
 
 #. placeholder {0}: formatRelativeTime(item.updatedAt, i18n.locale)
-#: packages/admin/src/components/tasks/ForMePage.tsx:304
+#: packages/admin/src/components/tasks/ForMePage.tsx:320
 msgid "Saved {0}"
 msgstr ""
 
@@ -19059,7 +19084,7 @@ msgstr "Mostrar fecha"
 msgid "Show hierarchy"
 msgstr "Mostrar jerarquía"
 
-#: packages/admin/src/components/notifications/NotificationsBell.tsx:244
+#: packages/admin/src/components/notifications/NotificationsBell.tsx:285
 msgid "Show more"
 msgstr ""
 
@@ -19658,14 +19683,14 @@ msgstr ""
 msgid "Some references point to content that is not in the package"
 msgstr ""
 
-#: packages/admin/src/components/tasks/ForMePage.tsx:473
+#: packages/admin/src/components/tasks/ForMePage.tsx:489
 msgid "Some sites couldn't be read"
 msgstr ""
 
-#: packages/admin/src/components/notifications/NotificationsBell.tsx:26
+#: packages/admin/src/components/notifications/NotificationsBell.tsx:27
 #: packages/admin/src/components/review/ReviewQueue.tsx:66
-#: packages/admin/src/components/tasks/ForMePage.tsx:200
-#: packages/admin/src/components/tasks/ForMePage.tsx:249
+#: packages/admin/src/components/tasks/ForMePage.tsx:216
+#: packages/admin/src/components/tasks/ForMePage.tsx:265
 #: packages/admin/src/router.tsx:1354
 msgid "Someone"
 msgstr ""
@@ -19948,7 +19973,7 @@ msgstr ""
 msgid "Submit for review"
 msgstr ""
 
-#: packages/admin/src/components/tasks/ForMePage.tsx:267
+#: packages/admin/src/components/tasks/ForMePage.tsx:283
 msgid "Submitted by {who}"
 msgstr ""
 
@@ -20105,15 +20130,15 @@ msgid "Target locale"
 msgstr "Locale de destino"
 
 #: packages/admin/src/components/tasks/EntryTasksButton.tsx:40
-#: packages/admin/src/components/tasks/ForMePage.tsx:416
+#: packages/admin/src/components/tasks/ForMePage.tsx:432
 msgid "Tasks"
 msgstr ""
 
-#: packages/admin/src/components/tasks/ForMePage.tsx:399
+#: packages/admin/src/components/tasks/ForMePage.tsx:415
 msgid "Tasks assigned to you, mentions, reviews waiting for you, and your drafts, on every site you work on."
 msgstr ""
 
-#: packages/admin/src/components/tasks/ForMePage.tsx:400
+#: packages/admin/src/components/tasks/ForMePage.tsx:416
 msgid "Tasks assigned to you, mentions, reviews waiting for you, and your drafts."
 msgstr ""
 
@@ -21809,7 +21834,7 @@ msgstr "Intente ajustar su búsqueda o filtros."
 #: packages/admin/src/components/LoadError.tsx:39
 #: packages/admin/src/components/MediaUsedIn.tsx:247
 #: packages/admin/src/components/MediaUsedIn.tsx:277
-#: packages/admin/src/components/notifications/NotificationsBell.tsx:216
+#: packages/admin/src/components/notifications/NotificationsBell.tsx:257
 #: packages/admin/src/components/RevisionHistory.tsx:86
 #: packages/admin/src/components/settings/MediaUsageSettings.tsx:352
 #: packages/admin/src/components/settings/MediaUsageSettings.tsx:386
@@ -22128,7 +22153,7 @@ msgstr ""
 msgid "Unreachable"
 msgstr ""
 
-#: packages/admin/src/components/notifications/NotificationsBell.tsx:90
+#: packages/admin/src/components/notifications/NotificationsBell.tsx:121
 msgid "Unread"
 msgstr ""
 
@@ -23499,7 +23524,7 @@ msgstr "No tienes permiso para ver el calendario."
 msgid "You have full access to manage this site, including users, settings, and all content."
 msgstr "Tiene acceso completo para administrar este sitio, incluidos los usuarios, la configuración y todo el contenido."
 
-#: packages/admin/src/components/tasks/ForMePage.tsx:570
+#: packages/admin/src/components/tasks/ForMePage.tsx:590
 msgid "You have no drafts."
 msgstr ""
 
@@ -23561,7 +23586,7 @@ msgstr ""
 msgid "You'll work on"
 msgstr ""
 
-#: packages/admin/src/components/notifications/NotificationsBell.tsx:222
+#: packages/admin/src/components/notifications/NotificationsBell.tsx:263
 msgid "You're all caught up"
 msgstr ""
 
