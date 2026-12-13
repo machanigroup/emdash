@@ -13,111 +13,6 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
-#. js-lingui-explicit-id
-#: packages/plugins/forms/src/admin.tsx:696
-msgid "Autoresponder subject and body are required"
-msgstr "L'oggetto e il corpo della risposta automatica sono obbligatori"
-
-#. js-lingui-explicit-id
-#: packages/plugins/forms/src/admin.tsx:871
-msgid "Daily digest"
-msgstr "Riepilogo giornaliero"
-
-#. js-lingui-explicit-id
-#: packages/plugins/forms/src/admin.tsx:877
-msgid "Digest hour (UTC)"
-msgstr "Ora del riepilogo (UTC)"
-
-#. js-lingui-explicit-id
-#: packages/plugins/forms/src/admin.tsx:888
-msgid "Send a daily summary to the notification recipients instead of an email for each submission. Email must be configured."
-msgstr "Invia un riepilogo giornaliero ai destinatari delle notifiche anziché un'email per ogni invio. L'email deve essere configurata."
-
-#. js-lingui-explicit-id
-#: packages/plugins/forms/src/admin.tsx:894
-msgid "Send an autoresponder"
-msgstr "Invia una risposta automatica"
-
-#. js-lingui-explicit-id
-#: packages/plugins/forms/src/admin.tsx:899
-msgid "Send a reply to the first email field in the form. Email must be configured."
-msgstr "Invia una risposta all'indirizzo del primo campo email del modulo. L'email deve essere configurata."
-
-#. js-lingui-explicit-id
-#: packages/plugins/forms/src/admin.tsx:906
-msgid "Autoresponder subject"
-msgstr "Oggetto della risposta automatica"
-
-#. js-lingui-explicit-id
-#: packages/plugins/forms/src/admin.tsx:913
-msgid "Autoresponder body"
-msgstr "Corpo della risposta automatica"
-
-#. js-lingui-explicit-id
-#: packages/plugins/forms/src/admin.tsx:924
-msgid "Webhook URL (optional)"
-msgstr "URL del webhook (facoltativo)"
-
-#. js-lingui-explicit-id
-#: packages/plugins/forms/src/admin.tsx:984
-msgid "Always visible"
-msgstr "Sempre visibile"
-
-#. js-lingui-explicit-id
-#: packages/plugins/forms/src/admin.tsx:986
-msgid "Unnamed field"
-msgstr "Campo senza nome"
-
-#. js-lingui-explicit-id
-#: packages/plugins/forms/src/admin.tsx:1075
-msgid "Placeholder"
-msgstr "Testo segnaposto"
-
-#. js-lingui-explicit-id
-#: packages/plugins/forms/src/admin.tsx:1082
-msgid "Help text"
-msgstr "Testo di aiuto"
-
-#. js-lingui-explicit-id
-#: packages/plugins/forms/src/admin.tsx:1089
-msgid "Default value"
-msgstr "Valore predefinito"
-
-#. js-lingui-explicit-id
-#: packages/plugins/forms/src/admin.tsx:1102
-msgid "Show when field"
-msgstr "Mostra quando il campo"
-
-#. js-lingui-explicit-id
-#: packages/plugins/forms/src/admin.tsx:1127
-msgid "Condition operator"
-msgstr "Operatore della condizione"
-
-#. js-lingui-explicit-id
-#: packages/plugins/forms/src/admin.tsx:1132
-msgid "Equals"
-msgstr "È uguale a"
-
-#. js-lingui-explicit-id
-#: packages/plugins/forms/src/admin.tsx:1133
-msgid "Does not equal"
-msgstr "È diverso da"
-
-#. js-lingui-explicit-id
-#: packages/plugins/forms/src/admin.tsx:1134
-msgid "Is filled"
-msgstr "È compilato"
-
-#. js-lingui-explicit-id
-#: packages/plugins/forms/src/admin.tsx:1135
-msgid "Is empty"
-msgstr "È vuoto"
-
-#. js-lingui-explicit-id
-#: packages/plugins/forms/src/admin.tsx:1145
-msgid "Condition value"
-msgstr "Valore della condizione"
-
 #: packages/admin/src/components/LocaleSwitcher.tsx:62
 #: packages/admin/src/components/TranslationsPanel.tsx:81
 msgid " (default)"
@@ -1026,6 +921,10 @@ msgstr "{count, plural, one {# elemento} other {# elementi}}"
 msgid "{count, plural, one {# open task} other {# open tasks}}"
 msgstr ""
 
+#: packages/plugins/forms/src/admin.tsx:486
+msgid "{count, plural, one {# submission} other {# submissions}}"
+msgstr ""
+
 #: packages/admin/src/components/MediaStorageImportDialog.tsx:105
 msgid "{count, plural, one {Added # file to the library} other {Added # files to the library}}"
 msgstr ""
@@ -1037,6 +936,10 @@ msgstr ""
 #. js-lingui-explicit-id
 #: packages/admin/src/locales/server.ts:149
 msgid "visualEditing.showMoreReplies"
+msgstr ""
+
+#: packages/plugins/forms/src/admin.tsx:1614
+msgid "{count} total"
 msgstr ""
 
 #: packages/admin/src/components/WordPressImport.tsx:2225
@@ -2238,6 +2141,8 @@ msgstr ""
 #: packages/admin/src/components/TaxonomyManager.tsx:1329
 #: packages/admin/src/routes/byline-schema.tsx:238
 #: packages/admin/src/routes/bylines.tsx:384
+#: packages/plugins/forms/src/admin.tsx:454
+#: packages/plugins/forms/src/admin.tsx:1670
 msgid "Actions"
 msgstr "Azioni"
 
@@ -2256,6 +2161,10 @@ msgstr "Azioni per {0}"
 #. placeholder {0}: field.label
 #: packages/admin/src/components/ContentTypeEditor.tsx:1017
 msgid "Actions for {0} field"
+msgstr ""
+
+#: packages/plugins/forms/src/admin.tsx:528
+msgid "Actions for {name}"
 msgstr ""
 
 #: packages/admin/src/components/ContentList.tsx:1680
@@ -2278,6 +2187,8 @@ msgstr "Impossibile confermare l'attivazione. Mantieni sospese le modifiche e ag
 
 #: packages/admin/src/components/users/UserDetail.tsx:210
 #: packages/admin/src/components/users/UserList.tsx:241
+#: packages/plugins/forms/src/admin.tsx:481
+#: packages/plugins/forms/src/admin.tsx:507
 msgid "Active"
 msgstr "Attivo"
 
@@ -2471,6 +2382,7 @@ msgstr ""
 #: packages/admin/src/components/ContentTypeEditor.tsx:826
 #: packages/admin/src/components/FieldEditor.tsx:1023
 #: packages/admin/src/components/FieldEditor.tsx:1855
+#: packages/plugins/forms/src/admin.tsx:874
 msgid "Add Field"
 msgstr "Aggiungi campo"
 
@@ -2581,6 +2493,10 @@ msgstr ""
 #: packages/admin/src/components/PortableTextEditor.tsx:2483
 msgid "Add one or more link buttons"
 msgstr "Aggiungi uno o più pulsanti di collegamento"
+
+#: packages/plugins/forms/src/admin.tsx:1341
+msgid "Add option"
+msgstr ""
 
 #: packages/admin/src/components/settings/SecuritySettings.tsx:219
 msgid "Add Passkey"
@@ -2937,6 +2853,10 @@ msgstr "Tutti i commenti richiedono approvazione"
 msgid "All companies"
 msgstr ""
 
+#: packages/plugins/forms/src/admin.tsx:760
+msgid "All fields must have a label and name"
+msgstr ""
+
 #: packages/admin/src/components/dashboard/AllCompanies.tsx:121
 msgid "All healthy"
 msgstr ""
@@ -2980,6 +2900,7 @@ msgstr "Tutte le fonti"
 
 #: packages/admin/src/components/ContentList.tsx:1085
 #: packages/admin/src/components/Redirects.tsx:723
+#: packages/plugins/forms/src/admin.tsx:1548
 msgid "All statuses"
 msgstr "Tutti gli stati"
 
@@ -3099,6 +3020,10 @@ msgstr "In alternativa, puoi esportare da WordPress (Strumenti → Esporta) e ca
 
 #: packages/admin/src/components/settings/LayoutList.tsx:159
 msgid "Always shown"
+msgstr "Sempre visibile"
+
+#: packages/plugins/forms/src/admin.tsx:1090
+msgid "Always visible"
 msgstr "Sempre visibile"
 
 #: packages/admin/src/components/settings/transfer/ImportSection.tsx:324
@@ -3418,8 +3343,13 @@ msgstr "Approvazione…"
 msgid "Arbitrary JSON data"
 msgstr "Dati JSON arbitrari"
 
+#: packages/plugins/forms/src/admin.tsx:1791
+msgid "Archive"
+msgstr ""
+
 #: packages/admin/src/components/ContentList.tsx:1089
 #: packages/admin/src/components/ContentStatusBadge.tsx:65
+#: packages/plugins/forms/src/admin.tsx:634
 msgid "Archived"
 msgstr "Archiviato"
 
@@ -3526,6 +3456,10 @@ msgstr ""
 #: packages/admin/src/components/ContentEditor.tsx:5399
 msgid "At least {min}"
 msgstr "Almeno {min}"
+
+#: packages/plugins/forms/src/admin.tsx:755
+msgid "At least one field is required"
+msgstr ""
 
 #: packages/admin/src/components/ContentEditor.tsx:5396
 msgid "At most {max}"
@@ -3669,6 +3603,18 @@ msgstr "Backup automatici"
 msgid "Automatic backups need a storage backend (R2, S3, or local storage). Configure storage in your EmDash config to enable them."
 msgstr "I backup automatici richiedono un sistema di archiviazione (R2, S3 o archiviazione locale). Configura l'archiviazione nella configurazione di EmDash per abilitarli."
 
+#: packages/plugins/forms/src/admin.tsx:1017
+msgid "Autoresponder body"
+msgstr "Corpo della risposta automatica"
+
+#: packages/plugins/forms/src/admin.tsx:1010
+msgid "Autoresponder subject"
+msgstr "Oggetto della risposta automatica"
+
+#: packages/plugins/forms/src/admin.tsx:769
+msgid "Autoresponder subject and body are required"
+msgstr "L'oggetto e il corpo della risposta automatica sono obbligatori"
+
 #: packages/admin/src/router.tsx:2070
 msgid "Autosave failed"
 msgstr "Salvataggio automatico non riuscito"
@@ -3699,11 +3645,6 @@ msgstr "Widget disponibili"
 msgid "Avatar"
 msgstr "Avatar"
 
-#. js-lingui-explicit-id
-#: packages/admin/src/locales/server.ts:111
-msgid "visualEditing.back"
-msgstr "Indietro"
-
 #: packages/admin/src/components/auth/PasskeyRegistration.tsx:629
 #: packages/admin/src/components/auth/PasskeyRegistration.tsx:666
 #: packages/admin/src/components/auth/PasskeyRegistration.tsx:703
@@ -3713,7 +3654,13 @@ msgstr "Indietro"
 #: packages/admin/src/components/MediaDetailPanel.tsx:1849
 #: packages/admin/src/components/WordPressImport.tsx:1599
 #: packages/admin/src/components/WordPressImport.tsx:2651
+#: packages/plugins/forms/src/admin.tsx:840
 msgid "Back"
+msgstr "Indietro"
+
+#. js-lingui-explicit-id
+#: packages/admin/src/locales/server.ts:111
+msgid "visualEditing.back"
 msgstr "Indietro"
 
 #: packages/admin/src/components/ContentEditor.tsx:3113
@@ -4154,6 +4101,7 @@ msgstr "EmDash non è raggiungibile"
 #: packages/admin/src/components/Widgets.tsx:524
 #: packages/admin/src/components/WordPressImport.tsx:1999
 #: packages/admin/src/locales/KumoTranslationsProvider.tsx:14
+#: packages/plugins/forms/src/admin.tsx:1055
 msgid "Cancel"
 msgstr "Annulla"
 
@@ -4498,6 +4446,14 @@ msgstr "Controlla la connessione e riprova."
 #: packages/admin/src/components/SignupPage.tsx:427
 msgid "Check your email"
 msgstr "Controlla la tua email"
+
+#: packages/plugins/forms/src/admin.tsx:614
+msgid "Checkbox"
+msgstr ""
+
+#: packages/plugins/forms/src/admin.tsx:615
+msgid "Checkboxes"
+msgstr ""
 
 #: packages/admin/src/components/dashboard/AllCompanies.tsx:216
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:367
@@ -5259,6 +5215,14 @@ msgstr "Completa registrazione"
 msgid "Component"
 msgstr "Componente"
 
+#: packages/plugins/forms/src/admin.tsx:1241
+msgid "Condition operator"
+msgstr "Operatore della condizione"
+
+#: packages/plugins/forms/src/admin.tsx:1259
+msgid "Condition value"
+msgstr "Valore della condizione"
+
 #: packages/admin/src/components/FieldEditor.tsx:1023
 msgid "Configure Field"
 msgstr "Configura campo"
@@ -5292,6 +5256,10 @@ msgstr "Conferma con Face ID, Touch ID o il codice del dispositivo."
 #: packages/admin/src/components/auth/PasskeyRegistration.tsx:202
 msgid "Confirm with your fingerprint, face, or PIN."
 msgstr "Conferma con l'impronta digitale, il volto o il PIN."
+
+#: packages/plugins/forms/src/admin.tsx:907
+msgid "Confirmation Message"
+msgstr ""
 
 #: packages/admin/src/components/WordPressImport.tsx:754
 #: packages/admin/src/components/WordPressImport.tsx:771
@@ -5350,6 +5318,10 @@ msgstr "Connessione in corso..."
 #: packages/admin/src/components/RelationList.tsx:90
 msgid "Connects"
 msgstr "Collega"
+
+#: packages/plugins/forms/src/admin.tsx:859
+msgid "Contact Form"
+msgstr ""
 
 #: packages/admin/src/components/ContentSettingsPanel.tsx:503
 msgid "content"
@@ -5884,6 +5856,10 @@ msgstr "Impossibile verificare quanti valori fanno riferimento a \"{0}\". L'elim
 msgid "Count"
 msgstr "Conteggio"
 
+#: packages/plugins/forms/src/admin.tsx:1847
+msgid "Country: {country}"
+msgstr ""
+
 #: packages/admin/src/components/BylineCreditsEditor.tsx:426
 #: packages/admin/src/components/BylineFormDialog.tsx:558
 #: packages/admin/src/components/MediaFolderDialog.tsx:207
@@ -5926,6 +5902,10 @@ msgstr "Crea un tipo di blocco prima di aggiungere un campo di blocchi."
 msgid "Create a bullet list"
 msgstr "Crea un elenco puntato"
 
+#: packages/plugins/forms/src/admin.tsx:1536
+msgid "Create a form first, then submissions will appear here."
+msgstr ""
+
 #: packages/admin/src/components/dashboard/OpsWidgets.tsx:333
 msgid "Create a form in Forms and add it to a page to start collecting leads."
 msgstr ""
@@ -5959,6 +5939,10 @@ msgstr ""
 msgid "Create and add"
 msgstr "Crea e aggiungi"
 
+#: packages/plugins/forms/src/admin.tsx:404
+msgid "Create and manage forms"
+msgstr ""
+
 #: packages/admin/src/components/ContentTypeEditor.tsx:470
 msgid "Create Content Type"
 msgstr "Crea tipo di contenuto"
@@ -5970,6 +5954,11 @@ msgstr "Crea copia ritagliata"
 #: packages/admin/src/components/BylineFieldEditor.tsx:448
 msgid "Create field"
 msgstr "Crea campo"
+
+#: packages/plugins/forms/src/admin.tsx:431
+#: packages/plugins/forms/src/admin.tsx:1052
+msgid "Create Form"
+msgstr ""
 
 #: packages/admin/src/components/MenuList.tsx:186
 msgid "Create menu"
@@ -6092,6 +6081,10 @@ msgstr "Crea il tuo account"
 #: packages/admin/src/components/ContentTypeList.tsx:238
 msgid "Create your first content type"
 msgstr "Crea il tuo primo tipo di contenuto"
+
+#: packages/plugins/forms/src/admin.tsx:425
+msgid "Create your first form to start collecting submissions."
+msgstr ""
 
 #: packages/admin/src/components/MenuList.tsx:259
 msgid "Create your first navigation menu to get started"
@@ -6337,6 +6330,10 @@ msgstr ""
 msgid "Daily backups on"
 msgstr ""
 
+#: packages/plugins/forms/src/admin.tsx:971
+msgid "Daily digest"
+msgstr "Riepilogo giornaliero"
+
 #: packages/admin/src/components/FieldEditor.tsx:1814
 #: packages/admin/src/components/FieldEditor.tsx:1817
 #: packages/admin/src/components/ImageFieldRenderer.tsx:641
@@ -6366,6 +6363,8 @@ msgstr ""
 #: packages/admin/src/components/comments/CommentInbox.tsx:369
 #: packages/admin/src/components/ContentList.tsx:524
 #: packages/admin/src/components/ContentList.tsx:839
+#: packages/plugins/forms/src/admin.tsx:611
+#: packages/plugins/forms/src/admin.tsx:1661
 msgid "Date"
 msgstr "Data"
 
@@ -6433,6 +6432,10 @@ msgstr "Immagine social predefinita"
 msgid "Default Social Image"
 msgstr "Immagine social predefinita"
 
+#: packages/plugins/forms/src/admin.tsx:1203
+msgid "Default value"
+msgstr "Valore predefinito"
+
 #: packages/admin/src/components/TaxonomyManager.tsx:957
 msgid "Define a new taxonomy for classifying content"
 msgstr "Definisci una nuova tassonomia per classificare i contenuti"
@@ -6499,6 +6502,8 @@ msgstr ""
 #: packages/admin/src/components/Widgets.tsx:914
 #: packages/admin/src/routes/byline-schema.tsx:359
 #: packages/admin/src/routes/byline-schema.tsx:454
+#: packages/plugins/forms/src/admin.tsx:569
+#: packages/plugins/forms/src/admin.tsx:1800
 msgid "Delete"
 msgstr "Elimina"
 
@@ -6513,6 +6518,10 @@ msgstr "Eliminare \"{0}\"?"
 #: packages/admin/src/components/MediaFolderDialog.tsx:216
 msgid "Delete “{0}”?"
 msgstr "Eliminare “{0}”?"
+
+#: packages/plugins/forms/src/admin.tsx:350
+msgid "Delete \"{name}\" and all its submissions?"
+msgstr ""
 
 #. placeholder {0}: archive.name
 #. placeholder {0}: collection.label
@@ -6708,6 +6717,10 @@ msgstr ""
 
 #: packages/admin/src/components/multisite/GroupAssetPanel.tsx:374
 msgid "Delete this asset?"
+msgstr ""
+
+#: packages/plugins/forms/src/admin.tsx:1472
+msgid "Delete this submission?"
 msgstr ""
 
 #: packages/admin/src/components/editorial/MarginComments.tsx:986
@@ -6957,6 +6970,10 @@ msgstr "Differenze"
 msgid "Differences from the source site"
 msgstr "Differenze rispetto al sito di origine"
 
+#: packages/plugins/forms/src/admin.tsx:977
+msgid "Digest hour (UTC)"
+msgstr "Ora del riepilogo (UTC)"
+
 #: packages/admin/src/components/MediaDetailPanel.tsx:1367
 msgid "Dimensions:"
 msgstr "Dimensioni:"
@@ -7149,6 +7166,10 @@ msgstr "Documento"
 #: packages/admin/src/components/MediaPickerModal.tsx:445
 msgid "Documents"
 msgstr "Documenti"
+
+#: packages/plugins/forms/src/admin.tsx:1247
+msgid "Does not equal"
+msgstr "È diverso da"
 
 #: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:362
 msgid "Domain"
@@ -7388,6 +7409,10 @@ msgstr "Rilascia per aggiungere il widget"
 msgid "Drop your WordPress export file here"
 msgstr "Rilascia qui il file di esportazione di WordPress"
 
+#: packages/plugins/forms/src/admin.tsx:612
+msgid "Dropdown"
+msgstr ""
+
 #: packages/admin/src/components/settings/LayoutList.tsx:451
 msgid "Dropped {label} at position {position} of {count}."
 msgstr "Rilascio di {label} in posizione {position} di {count}."
@@ -7409,6 +7434,7 @@ msgstr ""
 #: packages/admin/src/components/ContentSettingsPanel.tsx:1501
 #: packages/admin/src/components/editor/BlockMenu.tsx:227
 #: packages/admin/src/components/RowMenuItems.tsx:68
+#: packages/plugins/forms/src/admin.tsx:561
 msgid "Duplicate"
 msgstr "Duplica"
 
@@ -7513,6 +7539,7 @@ msgstr "Prima versione salvata"
 #: packages/admin/src/components/TranslationsPanel.tsx:95
 #: packages/admin/src/routes/byline-schema.tsx:427
 #: packages/admin/src/routes/bylines.tsx:446
+#: packages/plugins/forms/src/admin.tsx:541
 msgid "Edit"
 msgstr "Modifica"
 
@@ -7620,6 +7647,10 @@ msgstr "Modifica la cartella"
 #: packages/admin/src/components/MediaLibrary.tsx:1547
 msgid "Edit folder {0}"
 msgstr "Modifica la cartella {0}"
+
+#: packages/plugins/forms/src/admin.tsx:827
+msgid "Edit Form"
+msgstr ""
 
 #: packages/admin/src/components/MediaDetailPanel.tsx:1193
 #: packages/admin/src/components/MediaDetailPanel.tsx:1233
@@ -7791,6 +7822,10 @@ msgstr "Le modifiche su questo sito sono sospese fino al termine dell'importazio
 msgid "visualEditing.sessionExpired"
 msgstr "La sessione di modifica è scaduta. Ricarica la pagina per continuare."
 
+#: packages/plugins/forms/src/admin.tsx:832
+msgid "Editing: {name}"
+msgstr ""
+
 #: packages/admin/src/components/multisite/RolesSection.tsx:84
 #: packages/admin/src/components/users/roleDefinitions.ts:36
 #: packages/admin/src/components/WelcomeModal.tsx:29
@@ -7841,6 +7876,7 @@ msgstr "em1.…"
 #: packages/admin/src/components/SignupPage.tsx:220
 #: packages/admin/src/components/users/UserDetail.tsx:158
 #: packages/admin/src/router.tsx:3524
+#: packages/plugins/forms/src/admin.tsx:606
 msgid "Email"
 msgstr "Email"
 
@@ -8002,6 +8038,7 @@ msgstr "EmDash analizzerà i contenuti esistenti per mostrare dove vengono usati
 #: packages/admin/src/components/block-field-notes.tsx:159
 #: packages/admin/src/components/revisions/RevisionDocument.tsx:437
 #: packages/admin/src/components/revisions/RevisionSegments.tsx:21
+#: packages/plugins/forms/src/admin.tsx:1731
 msgid "Empty"
 msgstr "Vuoto"
 
@@ -8331,6 +8368,10 @@ msgstr "elemento sul lato di destinazione del collegamento"
 msgid "entry on the linking side"
 msgstr "elemento sul lato di origine del collegamento"
 
+#: packages/plugins/forms/src/admin.tsx:1246
+msgid "Equals"
+msgstr "È uguale a"
+
 #: packages/admin/src/components/MenuEditor.tsx:223
 #: packages/admin/src/components/MenuEditor.tsx:358
 #: packages/admin/src/components/SetupWizard.tsx:609
@@ -8489,6 +8530,7 @@ msgid "Expiry"
 msgstr "Scadenza"
 
 #: packages/admin/src/components/settings/transfer/ExportSection.tsx:98
+#: packages/plugins/forms/src/admin.tsx:1568
 msgid "Export"
 msgstr "Esporta"
 
@@ -8871,6 +8913,10 @@ msgstr "Impossibile eliminare il contenuto"
 msgid "Failed to delete field"
 msgstr "Impossibile eliminare il campo"
 
+#: packages/plugins/forms/src/admin.tsx:361
+msgid "Failed to delete form"
+msgstr ""
+
 #: packages/admin/src/lib/api/media.ts:934
 msgid "Failed to delete from provider"
 msgstr "Impossibile eliminare dal fornitore del servizio"
@@ -8906,6 +8952,10 @@ msgstr "Impossibile eliminare la relazione"
 #: packages/admin/src/lib/api/sections.ts:110
 msgid "Failed to delete section"
 msgstr "Impossibile eliminare la sezione"
+
+#: packages/plugins/forms/src/admin.tsx:1476
+msgid "Failed to delete submission"
+msgstr ""
 
 #: packages/admin/src/lib/api/taxonomies.ts:176
 msgid "Failed to delete taxonomy"
@@ -8998,6 +9048,10 @@ msgstr "Impossibile duplicare"
 msgid "Failed to duplicate content"
 msgstr "Impossibile duplicare il contenuto"
 
+#: packages/plugins/forms/src/admin.tsx:341
+msgid "Failed to duplicate form"
+msgstr ""
+
 #: packages/admin/src/lib/api/editorial-threads.ts:166
 msgid "Failed to edit the comment"
 msgstr ""
@@ -9022,6 +9076,11 @@ msgstr "Impossibile attivare l'utente"
 #: packages/admin/src/components/WordPressImport.tsx:357
 msgid "Failed to execute import"
 msgstr "Impossibile eseguire l'importazione"
+
+#: packages/plugins/forms/src/admin.tsx:1490
+#: packages/plugins/forms/src/admin.tsx:1506
+msgid "Failed to export submissions"
+msgstr ""
 
 #: packages/admin/src/lib/api/redirects.ts:127
 msgid "Failed to fetch 404 summary"
@@ -9429,6 +9488,10 @@ msgstr "Impossibile caricare il manifest di esportazione"
 msgid "Failed to load exports"
 msgstr "Impossibile caricare le esportazioni"
 
+#: packages/plugins/forms/src/admin-errors.ts:14
+msgid "Failed to load forms"
+msgstr ""
+
 #: packages/admin/src/components/MediaPickerModal.tsx:755
 msgid "Failed to load image"
 msgstr "Impossibile caricare l'immagine"
@@ -9526,6 +9589,10 @@ msgstr ""
 
 #: packages/admin/src/lib/api/multisite.ts:213
 msgid "Failed to load sites"
+msgstr ""
+
+#: packages/plugins/forms/src/admin-errors.ts:18
+msgid "Failed to load submissions"
 msgstr ""
 
 #: packages/admin/src/lib/api/tasks.ts:80
@@ -9853,6 +9920,11 @@ msgstr ""
 msgid "Failed to save email settings"
 msgstr "Impossibile salvare le impostazioni email"
 
+#: packages/plugins/forms/src/admin.tsx:810
+#: packages/plugins/forms/src/admin.tsx:816
+msgid "Failed to save form"
+msgstr ""
+
 #: packages/admin/src/components/settings/ReviewSettings.tsx:76
 #: packages/admin/src/lib/api/review.ts:133
 msgid "Failed to save review settings"
@@ -10061,6 +10133,10 @@ msgstr "Impossibile aggiornare il dominio"
 msgid "Failed to update field"
 msgstr "Impossibile aggiornare il campo"
 
+#: packages/plugins/forms/src/admin.tsx:331
+msgid "Failed to update form"
+msgstr ""
+
 #: packages/admin/src/lib/api/media.ts:815
 msgid "Failed to update media"
 msgstr "Impossibile aggiornare i media"
@@ -10110,6 +10186,11 @@ msgstr ""
 #: packages/admin/src/router.tsx:3304
 msgid "Failed to update status"
 msgstr "Impossibile aggiornare lo stato"
+
+#: packages/plugins/forms/src/admin.tsx:1444
+#: packages/plugins/forms/src/admin.tsx:1460
+msgid "Failed to update submission"
+msgstr ""
 
 #: packages/admin/src/lib/api/taxonomies.ts:239
 msgid "Failed to update term"
@@ -10194,6 +10275,10 @@ msgstr "Funzionalità"
 msgid "Fetching content from the EmDash Exporter API."
 msgstr "Recupero dei contenuti dall'API di EmDash Exporter."
 
+#: packages/plugins/forms/src/admin.tsx:1124
+msgid "Field {number}"
+msgstr ""
+
 #: packages/admin/src/routes/byline-schema.tsx:102
 msgid "Field created"
 msgstr "Campo creato"
@@ -10229,6 +10314,7 @@ msgstr "field_slug"
 #: packages/admin/src/components/ContentTypeEditor.tsx:816
 #: packages/admin/src/components/RelationList.tsx:93
 #: packages/admin/src/components/settings/transfer/labels.ts:12
+#: packages/plugins/forms/src/admin.tsx:872
 msgid "Fields"
 msgstr "Campi"
 
@@ -10260,6 +10346,10 @@ msgstr ""
 
 #: packages/admin/src/components/settings/UploadSettings.tsx:186
 msgid "File types"
+msgstr ""
+
+#: packages/plugins/forms/src/admin.tsx:616
+msgid "File upload"
 msgstr ""
 
 #: packages/admin/src/components/MediaDetailPanel.tsx:1468
@@ -10341,6 +10431,7 @@ msgstr "Filtra per origine"
 
 #: packages/admin/src/components/ContentList.tsx:1127
 #: packages/admin/src/components/Redirects.tsx:724
+#: packages/plugins/forms/src/admin.tsx:1609
 msgid "Filter by status"
 msgstr "Filtra per stato"
 
@@ -10535,6 +10626,10 @@ msgstr "Formatta la selezione"
 msgid "Format:"
 msgstr "Formato:"
 
+#: packages/plugins/forms/src/admin.tsx:403
+msgid "Forms"
+msgstr ""
+
 #: packages/admin/src/components/ImageCropDialog.tsx:149
 #: packages/admin/src/components/MediaDetailPanel.tsx:551
 msgid "Freeform"
@@ -10577,6 +10672,7 @@ msgstr "Da URL"
 
 #: packages/admin/src/components/editor/ImageDetailPanel.tsx:280
 #: packages/admin/src/components/WordPressImport.tsx:1239
+#: packages/plugins/forms/src/admin.tsx:627
 msgid "Full"
 msgstr "Completo"
 
@@ -10830,6 +10926,10 @@ msgstr "Profilo ospite"
 msgid "Guest only"
 msgstr "Solo ospiti"
 
+#: packages/plugins/forms/src/admin.tsx:628
+msgid "Half"
+msgstr ""
+
 #: packages/admin/src/components/RegistryPluginIdentity.tsx:98
 msgid "Handle unavailable"
 msgstr "Handle non disponibile"
@@ -10927,6 +11027,10 @@ msgid ""
 "If you have any trouble, reply to this email."
 msgstr ""
 
+#: packages/plugins/forms/src/admin.tsx:1196
+msgid "Help text"
+msgstr "Testo di aiuto"
+
 #: packages/admin/src/components/settings/CropPresetSettings.tsx:176
 msgid "Hero"
 msgstr ""
@@ -10938,6 +11042,10 @@ msgstr "Banner principale"
 #: packages/admin/src/components/SectionEditor.tsx:293
 msgid "hero, banner, cta"
 msgstr "hero, banner, cta"
+
+#: packages/plugins/forms/src/admin.tsx:617
+msgid "Hidden"
+msgstr ""
 
 #: packages/admin/src/components/settings/GeneralSettings.tsx:126
 msgid "Hidden from search engines"
@@ -11036,6 +11144,10 @@ msgstr ""
 #: packages/admin/src/components/ThemeMarketplaceDetail.tsx:231
 msgid "Homepage"
 msgstr "Pagina iniziale"
+
+#: packages/plugins/forms/src/admin.tsx:622
+msgid "Honeypot"
+msgstr ""
 
 #: packages/admin/src/components/PluginManager.tsx:533
 msgid "Hooks"
@@ -11814,6 +11926,14 @@ msgstr "Richiama gli strumenti MCP del plugin {pluginId}"
 msgid "Invoke only this plugin's enabled MCP tools"
 msgstr "Richiama solo gli strumenti MCP abilitati di questo plugin"
 
+#: packages/plugins/forms/src/admin.tsx:1249
+msgid "Is empty"
+msgstr "È vuoto"
+
+#: packages/plugins/forms/src/admin.tsx:1248
+msgid "Is filled"
+msgstr "È compilato"
+
 #: packages/admin/src/components/editor/HtmlBlockNode.tsx:192
 msgid "Isolated frame"
 msgstr "Riquadro isolato"
@@ -12061,6 +12181,8 @@ msgstr "Kotlin"
 #: packages/admin/src/components/TaxonomyManager.tsx:962
 #: packages/admin/src/components/Widgets.tsx:501
 #: packages/admin/src/routes/byline-schema.tsx:224
+#: packages/plugins/forms/src/admin.tsx:1161
+#: packages/plugins/forms/src/admin.tsx:1311
 msgid "Label"
 msgstr "Etichetta"
 
@@ -12153,6 +12275,10 @@ msgstr ""
 #. placeholder {0}: formatRelativeTime(person.lastLoginAt, i18n.locale)
 #: packages/admin/src/components/multisite/PeoplePage.tsx:80
 msgid "Last signed in {0}"
+msgstr ""
+
+#: packages/plugins/forms/src/admin.tsx:451
+msgid "Last Submission"
 msgstr ""
 
 #: packages/admin/src/components/users/UserDetail.tsx:229
@@ -12747,6 +12873,7 @@ msgid "Logos and photography"
 msgstr ""
 
 #: packages/admin/src/components/BylineFieldEditor.tsx:56
+#: packages/plugins/forms/src/admin.tsx:607
 msgid "Long text"
 msgstr "Testo lungo"
 
@@ -12902,6 +13029,14 @@ msgstr ""
 #: packages/admin/src/components/Redirects.tsx:344
 msgid "Mark as Gone (410) — tells search engines it was permanently deleted"
 msgstr "Contrassegna come rimosso (410): comunica ai motori di ricerca che è stato eliminato definitivamente"
+
+#: packages/plugins/forms/src/admin.tsx:1792
+msgid "Mark as new"
+msgstr ""
+
+#: packages/plugins/forms/src/admin.tsx:1789
+msgid "Mark as read"
+msgstr ""
 
 #: packages/admin/src/components/comments/CommentInbox.tsx:598
 msgid "Mark as spam"
@@ -13411,6 +13546,7 @@ msgstr ""
 #: packages/admin/src/components/RowMenuItems.tsx:83
 #: packages/admin/src/components/TaxonomyManager.tsx:429
 #: packages/admin/src/routes/byline-schema.tsx:443
+#: packages/plugins/forms/src/admin.tsx:1143
 msgid "Move down"
 msgstr "Sposta in basso"
 
@@ -13466,6 +13602,7 @@ msgstr "Spostare nel cestino?"
 #: packages/admin/src/components/RowMenuItems.tsx:76
 #: packages/admin/src/components/TaxonomyManager.tsx:421
 #: packages/admin/src/routes/byline-schema.tsx:436
+#: packages/plugins/forms/src/admin.tsx:1133
 msgid "Move up"
 msgstr "Sposta in alto"
 
@@ -13621,11 +13758,18 @@ msgstr "Il mio fantastico blog"
 #: packages/admin/src/components/users/UserDetail.tsx:143
 #: packages/admin/src/components/users/UserDetail.tsx:150
 #: packages/admin/src/components/Widgets.tsx:491
+#: packages/plugins/forms/src/admin.tsx:440
+#: packages/plugins/forms/src/admin.tsx:856
+#: packages/plugins/forms/src/admin.tsx:1166
 msgid "Name"
 msgstr "Nome"
 
 #: packages/admin/src/components/multisite/GroupLibraryPage.tsx:282
 msgid "Name a storage for the Group library in multiSite.groupLibrary in the EmDash configuration to add files."
+msgstr ""
+
+#: packages/plugins/forms/src/admin.tsx:751
+msgid "Name and slug are required"
 msgstr ""
 
 #: packages/admin/src/components/multisite/PeoplePage.tsx:177
@@ -13694,6 +13838,8 @@ msgstr ""
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:257
 #: packages/admin/src/components/users/UserDetail.tsx:240
 #: packages/admin/src/components/users/UserList.tsx:198
+#: packages/plugins/forms/src/admin.tsx:494
+#: packages/plugins/forms/src/admin.tsx:517
 msgid "Never"
 msgstr "Mai"
 
@@ -13704,6 +13850,10 @@ msgstr ""
 #: packages/admin/src/router.tsx:2239
 msgid "new"
 msgstr "nuova"
+
+#: packages/plugins/forms/src/admin.tsx:632
+msgid "New"
+msgstr ""
 
 #: packages/admin/src/components/CapabilityConsentDialog.tsx:260
 msgid "NEW"
@@ -13764,6 +13914,11 @@ msgstr "Nuovo campo"
 #: packages/admin/src/components/MediaLibrary.tsx:875
 msgid "New folder"
 msgstr "Nuova cartella"
+
+#: packages/plugins/forms/src/admin.tsx:407
+#: packages/plugins/forms/src/admin.tsx:828
+msgid "New Form"
+msgstr ""
 
 #: packages/admin/src/components/dashboard/OpsWidgets.tsx:314
 msgid "New leads"
@@ -14157,6 +14312,10 @@ msgstr "Nessun campo"
 msgid "No fields match “{0}”"
 msgstr ""
 
+#: packages/plugins/forms/src/admin.tsx:880
+msgid "No fields yet. Click \"Add Field\" to get started."
+msgstr ""
+
 #: packages/admin/src/components/MediaUploadDialog.tsx:468
 msgid "No files added"
 msgstr "Nessun file aggiunto"
@@ -14165,7 +14324,13 @@ msgstr "Nessun file aggiunto"
 msgid "No folders found"
 msgstr "Nessuna cartella trovata"
 
+#: packages/plugins/forms/src/admin.tsx:1932
+msgid "No forms configured"
+msgstr ""
+
 #: packages/admin/src/components/dashboard/OpsWidgets.tsx:332
+#: packages/plugins/forms/src/admin.tsx:424
+#: packages/plugins/forms/src/admin.tsx:1535
 msgid "No forms yet"
 msgstr ""
 
@@ -14539,6 +14704,18 @@ msgstr ""
 msgid "No structure is defined for this field, so its form follows what it holds."
 msgstr ""
 
+#: packages/plugins/forms/src/admin.tsx:1640
+msgid "No submissions"
+msgstr ""
+
+#: packages/plugins/forms/src/admin.tsx:1643
+msgid "No submissions match the current filter."
+msgstr ""
+
+#: packages/plugins/forms/src/admin.tsx:1940
+msgid "No submissions yet"
+msgstr ""
+
 #: packages/admin/src/components/multisite/TeamsSection.tsx:127
 msgid "No teams yet."
 msgstr ""
@@ -14616,6 +14793,7 @@ msgstr "Non ospite"
 #: packages/admin/src/components/multisite/RolesSection.tsx:345
 #: packages/admin/src/components/multisite/RolesSection.tsx:350
 #: packages/admin/src/components/PortableTextEditor.tsx:4414
+#: packages/plugins/forms/src/admin.tsx:621
 msgid "None"
 msgstr "Nessuno"
 
@@ -14720,6 +14898,10 @@ msgstr ""
 msgid "Note"
 msgstr ""
 
+#: packages/plugins/forms/src/admin.tsx:1858
+msgid "Notes"
+msgstr ""
+
 #: packages/admin/src/components/calendar/CalendarAgenda.tsx:143
 msgid "Nothing else is scheduled this month."
 msgstr "Non ci sono altri elementi programmati questo mese."
@@ -14806,6 +14988,7 @@ msgstr "Adesso · {time}"
 
 #: packages/admin/src/components/FieldEditor.tsx:676
 #: packages/admin/src/components/FieldEditor.tsx:1718
+#: packages/plugins/forms/src/admin.tsx:608
 msgid "Number"
 msgstr "Numero"
 
@@ -15071,6 +15254,14 @@ msgstr "Apri le impostazioni di Windows"
 msgid "Open WordPress Profile"
 msgstr "Apri il profilo WordPress"
 
+#: packages/plugins/forms/src/admin.tsx:1312
+msgid "Option {number} label"
+msgstr ""
+
+#: packages/plugins/forms/src/admin.tsx:1323
+msgid "Option {number} value"
+msgstr ""
+
 #: packages/admin/src/components/FieldEditor.tsx:1308
 #: packages/admin/src/components/FieldEditor.tsx:1737
 msgid ""
@@ -15125,6 +15316,10 @@ msgstr ""
 
 #: packages/admin/src/components/multisite/RolesSection.tsx:406
 msgid "Optional. Who the role is for."
+msgstr ""
+
+#: packages/plugins/forms/src/admin.tsx:1304
+msgid "Options"
 msgstr ""
 
 #: packages/admin/src/components/BylineFieldEditor.tsx:432
@@ -15512,9 +15707,18 @@ msgstr "Modello per generare gli URL, ad esempio /blog/{0}. Segnaposto: {1}, {2}
 msgid "Pattern must include a {0} placeholder"
 msgstr "Il modello deve includere il segnaposto {0}"
 
+#: packages/plugins/forms/src/admin.tsx:554
+msgid "Pause"
+msgstr ""
+
 #: packages/admin/src/components/settings/MediaUsageSettings.tsx:591
 msgid "Pause other tools that update content."
 msgstr "Metti in pausa gli altri strumenti che aggiornano i contenuti."
+
+#: packages/plugins/forms/src/admin.tsx:482
+#: packages/plugins/forms/src/admin.tsx:508
+msgid "Paused"
+msgstr ""
 
 #: packages/admin/src/components/AllowedTypesEditor.tsx:94
 msgid "PDF"
@@ -15593,6 +15797,10 @@ msgstr ""
 msgid "Personal"
 msgstr "Personali"
 
+#: packages/plugins/forms/src/admin.tsx:609
+msgid "Phone"
+msgstr ""
+
 #: packages/admin/src/components/EditorPreviewPane.tsx:378
 #: packages/admin/src/components/EditorPreviewPane.tsx:379
 msgid "Phone width"
@@ -15637,6 +15845,10 @@ msgstr "Selezionando gli elementi a cui questo elemento rimanda, i redattori pos
 #: packages/admin/src/components/RelationList.tsx:214
 msgid "picks {0}"
 msgstr "seleziona {0}"
+
+#: packages/plugins/forms/src/admin.tsx:1189
+msgid "Placeholder"
+msgstr "Testo segnaposto"
 
 #: packages/admin/src/components/Widgets.tsx:170
 msgid "Placeholder text"
@@ -15956,6 +16168,7 @@ msgstr "Premi la barra spaziatrice per selezionare un'immagine. Usa i tasti frec
 #: packages/admin/src/components/MediaDetailPanel.tsx:1730
 #: packages/admin/src/components/MediaLibrary.tsx:1229
 #: packages/admin/src/components/multisite/GroupLibraryPage.tsx:430
+#: packages/plugins/forms/src/admin.tsx:1663
 msgid "Preview"
 msgstr "Anteprima"
 
@@ -16146,11 +16359,6 @@ msgstr "Pubblicare ora?"
 msgid "Publish, unpublish, schedule, and unschedule content"
 msgstr "Pubblica, ritira dalla pubblicazione, programma e annulla la programmazione dei contenuti"
 
-#. js-lingui-explicit-id
-#: packages/admin/src/locales/server.ts:91
-msgid "visualEditing.published"
-msgstr "Pubblicato"
-
 #: packages/admin/src/components/calendar/CalendarEntry.tsx:43
 #: packages/admin/src/components/calendar/CalendarEntryPanel.tsx:228
 #: packages/admin/src/components/calendar/CalendarReleases.tsx:54
@@ -16169,6 +16377,11 @@ msgstr "Pubblicato"
 #: packages/admin/src/components/revisions/RevisionViewBar.tsx:177
 #: packages/admin/src/router.tsx:2097
 msgid "Published"
+msgstr "Pubblicato"
+
+#. js-lingui-explicit-id
+#: packages/admin/src/locales/server.ts:91
+msgid "visualEditing.published"
 msgstr "Pubblicato"
 
 #. placeholder {0}: formatPublishingInstantWithZone(release.publishedAt, i18n.locale)
@@ -16278,6 +16491,10 @@ msgstr "La creazione rapida assegna alla relazione un nome basato su questo camp
 msgid "Quote"
 msgstr "Citazione"
 
+#: packages/plugins/forms/src/admin.tsx:613
+msgid "Radio buttons"
+msgstr ""
+
 #: packages/admin/src/components/WordPressImport.tsx:1246
 msgid "Raw meta"
 msgstr "Metadati grezzi"
@@ -16285,6 +16502,10 @@ msgstr "Metadati grezzi"
 #: packages/admin/src/components/dashboard/OpsWidgets.tsx:438
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:46
 msgid "Reachable"
+msgstr ""
+
+#: packages/plugins/forms/src/admin.tsx:633
+msgid "Read"
 msgstr ""
 
 #: packages/admin/src/lib/api/marketplace.ts:445
@@ -16470,6 +16691,10 @@ msgstr "Link di recupero inviato a {0}"
 #: packages/admin/src/components/Redirects.tsx:791
 msgid "Redirect loop detected"
 msgstr "Rilevato un ciclo di reindirizzamenti"
+
+#: packages/plugins/forms/src/admin.tsx:1036
+msgid "Redirect URL (optional)"
+msgstr ""
 
 #: packages/admin/src/components/DeviceAuthorizePage.tsx:273
 msgid "Redirecting to login..."
@@ -16659,11 +16884,6 @@ msgstr "Ricaricamento dell'interfaccia di amministrazione"
 msgid "Reloading the plan…"
 msgstr "Ricaricamento del piano in corso…"
 
-#. js-lingui-explicit-id
-#: packages/admin/src/locales/server.ts:109
-msgid "visualEditing.removeImage"
-msgstr "Rimuovi"
-
 #: packages/admin/src/components/BlockKitMediaPickerField.tsx:109
 #: packages/admin/src/components/ContentEditor.tsx:5845
 #: packages/admin/src/components/ContentEditor.tsx:5911
@@ -16689,7 +16909,13 @@ msgstr "Rimuovi"
 #: packages/admin/src/components/settings/PasskeyItem.tsx:162
 #: packages/admin/src/components/settings/PasskeyItem.tsx:184
 #: packages/admin/src/components/settings/SeoSettings.tsx:230
+#: packages/plugins/forms/src/admin.tsx:1152
 msgid "Remove"
+msgstr "Rimuovi"
+
+#. js-lingui-explicit-id
+#: packages/admin/src/locales/server.ts:109
+msgid "visualEditing.removeImage"
 msgstr "Rimuovi"
 
 #. placeholder {0}: admin.email
@@ -16838,6 +17064,10 @@ msgstr "Rimuovi link"
 
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:1028
 msgid "Remove member?"
+msgstr ""
+
+#: packages/plugins/forms/src/admin.tsx:1334
+msgid "Remove option"
 msgstr ""
 
 #: packages/admin/src/components/settings/PasskeyItem.tsx:163
@@ -17218,6 +17448,7 @@ msgstr "Richiedi uno slug prima della pubblicazione dei contenuti"
 #: packages/admin/src/components/FieldEditor.tsx:1208
 #: packages/admin/src/components/FieldEditor.tsx:1745
 #: packages/admin/src/routes/byline-schema.tsx:235
+#: packages/plugins/forms/src/admin.tsx:1210
 msgid "Required"
 msgstr "Obbligatorio"
 
@@ -17432,6 +17663,14 @@ msgstr ""
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:1372
 msgid "Results"
 msgstr "Risultati"
+
+#: packages/plugins/forms/src/admin.tsx:555
+msgid "Resume"
+msgstr ""
+
+#: packages/plugins/forms/src/admin.tsx:960
+msgid "Retention (days, 0 = forever)"
+msgstr ""
 
 #: packages/admin/src/components/BlocksField.tsx:1394
 #: packages/admin/src/components/FieldEditor.tsx:1507
@@ -17895,6 +18134,7 @@ msgid "Save changes"
 msgstr "Salva le modifiche"
 
 #: packages/admin/src/components/users/UserDetail.tsx:321
+#: packages/plugins/forms/src/admin.tsx:1051
 msgid "Save Changes"
 msgstr "Salva le modifiche"
 
@@ -18663,6 +18903,10 @@ msgstr "Seleziona favicon"
 msgid "Select file"
 msgstr "Seleziona file"
 
+#: packages/plugins/forms/src/admin.tsx:1600
+msgid "Select form"
+msgstr ""
+
 #: packages/admin/src/components/PortableTextEditor.tsx:3672
 msgid "Select gallery images"
 msgstr "Seleziona immagini per la galleria"
@@ -18774,9 +19018,21 @@ msgstr ""
 msgid "Self-Signup Domains"
 msgstr "Domini per la registrazione autonoma"
 
+#: packages/plugins/forms/src/admin.tsx:988
+msgid "Send a daily summary to the notification recipients instead of an email for each submission. Email must be configured."
+msgstr "Invia un riepilogo giornaliero ai destinatari delle notifiche anziché un'email per ogni invio. L'email deve essere configurata."
+
+#: packages/plugins/forms/src/admin.tsx:1001
+msgid "Send a reply to the first email field in the form. Email must be configured."
+msgstr "Invia una risposta all'indirizzo del primo campo email del modulo. L'email deve essere configurata."
+
 #: packages/admin/src/components/settings/EmailSettings.tsx:385
 msgid "Send a test email through the full pipeline to verify your email configuration."
 msgstr "Invia un'email di prova attraverso l'intero processo di invio per verificare la configurazione email."
+
+#: packages/plugins/forms/src/admin.tsx:996
+msgid "Send an autoresponder"
+msgstr "Invia una risposta automatica"
 
 #: packages/admin/src/components/users/InviteUserModal.tsx:148
 msgid "Send an invitation email to a new team member."
@@ -18989,6 +19245,7 @@ msgstr "Configurazione in corso..."
 #: packages/admin/src/components/Sidebar.tsx:685
 #: packages/admin/src/components/WordPressImport.tsx:1893
 #: packages/admin/src/router.tsx:3400
+#: packages/plugins/forms/src/admin.tsx:903
 msgid "Settings"
 msgstr "Impostazioni"
 
@@ -19132,6 +19389,10 @@ msgstr "Mostra miniature"
 #: packages/admin/src/components/settings/ItDashboardTokens.tsx:151
 msgid "Show token"
 msgstr "Mostra token"
+
+#: packages/plugins/forms/src/admin.tsx:1216
+msgid "Show when field"
+msgstr "Mostra quando il campo"
 
 #. placeholder {0}: list.items.length
 #. placeholder {1}: list.total
@@ -19563,6 +19824,8 @@ msgstr ""
 #: packages/admin/src/components/TaxonomyManager.tsx:748
 #: packages/admin/src/lib/content-editor-draft.ts:119
 #: packages/admin/src/routes/byline-schema.tsx:226
+#: packages/plugins/forms/src/admin.tsx:442
+#: packages/plugins/forms/src/admin.tsx:862
 msgid "Slug"
 msgstr "Slug"
 
@@ -19757,6 +20020,10 @@ msgstr "spam"
 msgid "Spam"
 msgstr "Spam"
 
+#: packages/plugins/forms/src/admin.tsx:923
+msgid "Spam Protection"
+msgstr ""
+
 #: packages/admin/src/components/editor/TableControls.tsx:28
 msgid "Split merged cell"
 msgstr "Dividi cella unita"
@@ -19788,6 +20055,14 @@ msgstr "Staging"
 
 #: packages/admin/src/components/dashboard/ContentInsights.tsx:232
 msgid "Stale"
+msgstr ""
+
+#: packages/plugins/forms/src/admin.tsx:1701
+msgid "Star"
+msgstr ""
+
+#: packages/plugins/forms/src/admin.tsx:1657
+msgid "Starred"
 msgstr ""
 
 #: packages/admin/src/components/settings/transfer/ImportSection.tsx:529
@@ -19873,6 +20148,8 @@ msgstr "Stato"
 #: packages/admin/src/components/settings/MediaUsageSettings.tsx:613
 #: packages/admin/src/components/settings/MediaUsageSettings.tsx:639
 #: packages/admin/src/components/users/UserList.tsx:116
+#: packages/plugins/forms/src/admin.tsx:445
+#: packages/plugins/forms/src/admin.tsx:1665
 msgid "Status"
 msgstr "Stato"
 
@@ -19965,8 +20242,28 @@ msgstr ""
 msgid "Subject:"
 msgstr ""
 
+#: packages/plugins/forms/src/admin.tsx:1965
+msgid "Submission"
+msgstr ""
+
+#: packages/plugins/forms/src/admin.tsx:1776
+msgid "Submission actions"
+msgstr ""
+
+#: packages/plugins/forms/src/admin.tsx:1820
+msgid "Submission Detail"
+msgstr ""
+
 #: packages/admin/src/components/dashboard/OpsWidgets.tsx:322
+#: packages/plugins/forms/src/admin.tsx:448
+#: packages/plugins/forms/src/admin.tsx:1521
+#: packages/plugins/forms/src/admin.tsx:1532
+#: packages/plugins/forms/src/admin.tsx:1557
 msgid "Submissions"
+msgstr ""
+
+#: packages/plugins/forms/src/admin.tsx:917
+msgid "Submit Button Label"
 msgstr ""
 
 #: packages/admin/src/components/review/EntryReviewBar.tsx:309
@@ -20284,6 +20581,7 @@ msgstr "test@example.com"
 
 #: packages/admin/src/components/BlocksField.tsx:2375
 #: packages/admin/src/components/PortableTextEditor.tsx:2502
+#: packages/plugins/forms/src/admin.tsx:605
 msgid "Text"
 msgstr "Testo"
 
@@ -21240,6 +21538,10 @@ msgstr "Questa cartella è vuota."
 msgid "this font"
 msgstr ""
 
+#: packages/plugins/forms/src/admin.tsx:1644
+msgid "This form hasn't received any submissions yet."
+msgstr ""
+
 #: packages/admin/src/components/MediaDetailPanel.tsx:1793
 msgid "This image could not be loaded for cropping."
 msgstr "Impossibile caricare questa immagine per ritagliarla."
@@ -21928,6 +22230,22 @@ msgstr "Attivazione di {label}"
 msgid "Turning on…"
 msgstr "Attivazione in corso…"
 
+#: packages/plugins/forms/src/admin.tsx:623
+msgid "Turnstile"
+msgstr ""
+
+#: packages/plugins/forms/src/admin.tsx:941
+msgid "Turnstile requires a site key and secret key. Neither is configured. Set them in the plugin settings."
+msgstr ""
+
+#: packages/plugins/forms/src/admin.tsx:952
+msgid "Turnstile requires a site key and secret key. Secret key is missing. Set them in the plugin settings."
+msgstr ""
+
+#: packages/plugins/forms/src/admin.tsx:947
+msgid "Turnstile requires a site key and secret key. Site key is missing. Set them in the plugin settings."
+msgstr ""
+
 #: packages/admin/src/components/settings/SocialSettings.tsx:140
 msgid "Twitter"
 msgstr "Twitter"
@@ -21947,6 +22265,7 @@ msgstr "Due record hanno lo stesso valore dove è richiesto un valore univoco"
 #: packages/admin/src/components/MediaLibrary.tsx:1233
 #: packages/admin/src/routes/byline-schema.tsx:229
 #: packages/admin/src/routes/bylines.tsx:378
+#: packages/plugins/forms/src/admin.tsx:1171
 msgid "Type"
 msgstr "Tipo"
 
@@ -22097,6 +22416,10 @@ msgstr "Sblocca proporzioni"
 msgid "Unnamed application"
 msgstr ""
 
+#: packages/plugins/forms/src/admin.tsx:1094
+msgid "Unnamed field"
+msgstr "Campo senza nome"
+
 #: packages/admin/src/components/settings/PasskeyItem.tsx:129
 #: packages/admin/src/components/users/UserDetail.tsx:264
 msgid "Unnamed passkey"
@@ -22191,6 +22514,10 @@ msgstr ""
 #: packages/admin/src/router.tsx:2207
 msgid "Unscheduled"
 msgstr "Non programmato"
+
+#: packages/plugins/forms/src/admin.tsx:1700
+msgid "Unstar"
+msgstr ""
 
 #: packages/admin/src/components/BlocksField.tsx:1395
 #: packages/admin/src/components/ContentTypeEditor.tsx:1001
@@ -22509,6 +22836,7 @@ msgstr ""
 #: packages/admin/src/components/MenuEditor.tsx:852
 #: packages/admin/src/components/PortableTextEditor.tsx:1447
 #: packages/admin/src/components/PortableTextEditor.tsx:2503
+#: packages/plugins/forms/src/admin.tsx:610
 msgid "URL"
 msgstr "URL"
 
@@ -22777,6 +23105,10 @@ msgstr "Verifica del pacchetto in corso"
 #: packages/admin/src/components/FieldEditor.tsx:1277
 msgid "Validation"
 msgstr "Validazione"
+
+#: packages/plugins/forms/src/admin.tsx:1322
+msgid "value"
+msgstr ""
 
 #: packages/admin/src/components/JsonShapeField.tsx:759
 msgid "Value"
@@ -23063,6 +23395,10 @@ msgstr ""
 msgid "Webhook failed (HTTP {httpStatus})"
 msgstr ""
 
+#: packages/plugins/forms/src/admin.tsx:1028
+msgid "Webhook URL (optional)"
+msgstr "URL del webhook (facoltativo)"
+
 #: packages/admin/src/components/settings/ApiTokenSettings.tsx:164
 msgid "Webhooks"
 msgstr ""
@@ -23325,6 +23661,7 @@ msgstr "Widget"
 #: packages/admin/src/components/editor/ImageDetailPanel.tsx:451
 #: packages/admin/src/components/editor/ImageDetailPanel.tsx:685
 #: packages/admin/src/components/settings/CropPresetSettings.tsx:185
+#: packages/plugins/forms/src/admin.tsx:1179
 msgid "Width"
 msgstr "Larghezza"
 
@@ -23512,9 +23849,21 @@ msgstr "Non hai l'autorizzazione per modificare questa risorsa."
 msgid "You don't have access to any sites yet"
 msgstr ""
 
+#: packages/plugins/forms/src/admin-errors.ts:31
+msgid "You don't have permission to do this."
+msgstr ""
+
 #: packages/admin/src/components/MediaLibrary.tsx:687
 msgid "You don’t have permission to move this file."
 msgstr "Non hai l'autorizzazione per spostare questo file."
+
+#: packages/plugins/forms/src/admin-errors.ts:23
+msgid "You don't have permission to view forms."
+msgstr ""
+
+#: packages/plugins/forms/src/admin-errors.ts:27
+msgid "You don't have permission to view submissions."
+msgstr ""
 
 #: packages/admin/src/routes/calendar.tsx:281
 msgid "You don't have permission to view the calendar."
