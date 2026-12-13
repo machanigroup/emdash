@@ -2,8 +2,6 @@
 "@emdash-cms/admin": patch
 "@emdash-cms/blocks": patch
 "@emdash-cms/plugin-forms": patch
-"@emdash-cms/plugin-webhook-notifier": patch
-"@emdash-cms/plugin-audit-log": patch
 ---
 
 Fits the multi-site, settings and plugin screens to every width without sideways scrolling, and styles plugin screens like the rest of the admin:

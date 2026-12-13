@@ -1,7 +1,7 @@
 import { Button, Popover } from "@cloudflare/kumo";
 import { plural } from "@lingui/core/macro";
 import { Trans, useLingui } from "@lingui/react/macro";
-import { Bell, Checks } from "@phosphor-icons/react";
+import { ArrowRight, Bell, Checks } from "@phosphor-icons/react";
 import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import * as React from "react";
@@ -14,6 +14,7 @@ import {
 	unreadNotificationsQueryKey,
 	type NotificationItem,
 } from "../../lib/api/notifications.js";
+import { fetchReviewQueue, REVIEW_QUEUE_QUERY_KEY } from "../../lib/api/review.js";
 import { cn, formatRelativeTime } from "../../lib/utils.js";
 import { UserAvatar } from "../UserAvatar.js";
 
@@ -45,6 +46,36 @@ function useNotificationText(item: NotificationItem): React.ReactNode {
 		return (
 			<Trans>
 				{who} replied on {what}
+			</Trans>
+		);
+	}
+	if (item.kind === "review_requested") {
+		return (
+			<Trans>
+				{who} asked you to review {what}
+			</Trans>
+		);
+	}
+	if (item.kind === "review_approved") {
+		const approvals = item.data?.approvals;
+		const required = item.data?.required;
+		if (typeof approvals === "number" && typeof required === "number") {
+			return (
+				<Trans>
+					{who} approved {what} ({approvals} of {required} approvals)
+				</Trans>
+			);
+		}
+		return (
+			<Trans>
+				{who} approved {what}
+			</Trans>
+		);
+	}
+	if (item.kind === "review_changes_requested") {
+		return (
+			<Trans>
+				{who} asked for changes to {what}
 			</Trans>
 		);
 	}
@@ -141,6 +172,16 @@ export function NotificationsBell() {
 		enabled: open,
 		refetchOnWindowFocus: false,
 	});
+	// Shares the sidebar's query: the link shows only on sites that review before publishing.
+	const reviewQueue = useQuery({
+		queryKey: REVIEW_QUEUE_QUERY_KEY,
+		queryFn: fetchReviewQueue,
+		staleTime: 60 * 1000,
+		retry: false,
+		enabled: open,
+	});
+	const reviewsWaiting =
+		reviewQueue.data && reviewQueue.data.required > 0 ? reviewQueue.data.items.length : null;
 
 	const markRead = useMutation({
 		mutationFn: markNotificationsRead,
@@ -221,7 +262,7 @@ export function NotificationsBell() {
 							<Bell className="size-6 text-kumo-subtle" aria-hidden="true" />
 							<p className="text-sm font-medium">{t`You're all caught up`}</p>
 							<p className="text-sm text-kumo-subtle">
-								{t`Mentions and replies to your comment threads appear here.`}
+								{t`Mentions, replies to your comment threads and reviews appear here.`}
 							</p>
 						</div>
 					) : (
@@ -246,6 +287,20 @@ export function NotificationsBell() {
 						</div>
 					)}
 				</div>
+				{reviewsWaiting !== null && (
+					<div className="border-t p-1">
+						<Link
+							to="/reviews"
+							onClick={() => setOpen(false)}
+							className="flex w-full items-center justify-between gap-2 rounded-md px-3 py-2 text-sm font-medium hover:bg-kumo-tint focus-visible:outline-2 focus-visible:outline-kumo-brand"
+						>
+							<span>
+								{reviewsWaiting > 0 ? t`Needs my review (${reviewsWaiting})` : t`Needs my review`}
+							</span>
+							<ArrowRight className="size-4 shrink-0 rtl:-scale-x-100" aria-hidden="true" />
+						</Link>
+					</div>
+				)}
 			</Popover.Content>
 		</Popover>
 	);
