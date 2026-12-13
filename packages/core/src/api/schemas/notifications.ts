@@ -8,6 +8,13 @@ export const notificationListQuery = cursorPaginationQuery.extend({
 	}),
 });
 
+export const multisiteNotificationsQuery = z.object({
+	limit: z.coerce.number().int().min(1).max(50).optional().default(20),
+	status: z.enum(["unread", "all"]).optional().default("all").meta({
+		description: "`unread` lists only notifications not yet marked read",
+	}),
+});
+
 export const notificationsReadBody = z
 	.union([
 		z.object({ ids: z.array(z.string().min(1).max(64)).min(1).max(100) }),
