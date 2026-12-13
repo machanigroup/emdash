@@ -3,7 +3,6 @@
 "@emdash-cms/admin": minor
 "@emdash-cms/blocks": minor
 "@emdash-cms/plugin-types": minor
-"@emdash-cms/plugin-audit-log": minor
 ---
 
 Adds a way to open and restore an earlier published version of an entry.

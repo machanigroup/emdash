@@ -800,7 +800,7 @@ msgstr ""
 
 #. placeholder {0}: item.approvals
 #. placeholder {1}: item.required
-#: packages/admin/src/components/tasks/ForMePage.tsx:269
+#: packages/admin/src/components/tasks/ForMePage.tsx:285
 msgid "{0} of {1} approvals"
 msgstr ""
 
@@ -1030,7 +1030,7 @@ msgstr ""
 msgid "{count, plural, one {Added # file to the library} other {Added # files to the library}}"
 msgstr ""
 
-#: packages/admin/src/components/notifications/NotificationsBell.tsx:172
+#: packages/admin/src/components/notifications/NotificationsBell.tsx:213
 msgid "{count, plural, one {Notifications, # unread} other {Notifications, # unread}}"
 msgstr ""
 
@@ -1275,12 +1275,12 @@ msgstr ""
 msgid "{more, plural, one {Show # more person} other {Show # more people}}"
 msgstr ""
 
-#: packages/admin/src/components/tasks/ForMePage.tsx:333
+#: packages/admin/src/components/tasks/ForMePage.tsx:349
 msgid "{more} more"
 msgstr ""
 
 #. placeholder {0}: group.site.name
-#: packages/admin/src/components/tasks/ForMePage.tsx:333
+#: packages/admin/src/components/tasks/ForMePage.tsx:349
 msgid "{more} more on {0}"
 msgstr ""
 
@@ -1407,7 +1407,7 @@ msgstr ""
 msgid "{others, plural, one {# other person} other {# other people}}"
 msgstr ""
 
-#: packages/admin/src/components/tasks/ForMePage.tsx:464
+#: packages/admin/src/components/tasks/ForMePage.tsx:480
 msgid "{overdue} overdue"
 msgstr ""
 
@@ -1671,6 +1671,22 @@ msgstr ""
 msgid "{when}, Published, {author}"
 msgstr ""
 
+#: packages/admin/src/components/notifications/NotificationsBell.tsx:70
+msgid "{who} approved {what}"
+msgstr ""
+
+#: packages/admin/src/components/notifications/NotificationsBell.tsx:64
+msgid "{who} approved {what} ({approvals} of {required} approvals)"
+msgstr ""
+
+#: packages/admin/src/components/notifications/NotificationsBell.tsx:77
+msgid "{who} asked for changes to {what}"
+msgstr ""
+
+#: packages/admin/src/components/notifications/NotificationsBell.tsx:54
+msgid "{who} asked you to review {what}"
+msgstr ""
+
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:58
 msgid "{who} cancelled the scheduled publishing of {entry}"
 msgstr ""
@@ -1704,15 +1720,15 @@ msgid "{who} edited {what}"
 msgstr ""
 
 #. placeholder {0}: item.subject
-#: packages/admin/src/components/tasks/ForMePage.tsx:206
+#: packages/admin/src/components/tasks/ForMePage.tsx:222
 msgid "{who} mentioned you on {0}"
 msgstr ""
 
-#: packages/admin/src/components/notifications/NotificationsBell.tsx:39
+#: packages/admin/src/components/notifications/NotificationsBell.tsx:40
 msgid "{who} mentioned you on {what}"
 msgstr ""
 
-#: packages/admin/src/components/notifications/NotificationsBell.tsx:52
+#: packages/admin/src/components/notifications/NotificationsBell.tsx:83
 msgid "{who} on {what}"
 msgstr ""
 
@@ -1724,7 +1740,7 @@ msgstr ""
 msgid "{who} published {what}"
 msgstr ""
 
-#: packages/admin/src/components/notifications/NotificationsBell.tsx:46
+#: packages/admin/src/components/notifications/NotificationsBell.tsx:47
 msgid "{who} replied on {what}"
 msgstr ""
 
@@ -2593,7 +2609,7 @@ msgstr "아래에 행 추가"
 msgid "Add scripts and styles to your site's pages"
 msgstr ""
 
-#: packages/admin/src/components/ContentPickerModal.tsx:394
+#: packages/admin/src/components/ContentPickerModal.tsx:397
 msgid "Add selected"
 msgstr "선택한 항목 추가"
 
@@ -3147,7 +3163,7 @@ msgstr ""
 #: packages/admin/src/components/settings/UploadSettings.tsx:106
 #: packages/admin/src/components/settings/UploadSettings.tsx:135
 #: packages/admin/src/components/settings/UploadSettings.tsx:136
-#: packages/admin/src/components/tasks/ForMePage.tsx:491
+#: packages/admin/src/components/tasks/ForMePage.tsx:507
 #: packages/admin/src/components/TaxonomySidebar.tsx:712
 #: packages/admin/src/components/TaxonomySidebar.tsx:875
 #: packages/admin/src/components/ThemeMarketplaceBrowse.tsx:114
@@ -4086,7 +4102,7 @@ msgstr ""
 #: packages/admin/src/components/BylineFormDialog.tsx:556
 #: packages/admin/src/components/CapabilityConsentDialog.tsx:343
 #: packages/admin/src/components/ConfirmDialog.tsx:163
-#: packages/admin/src/components/ContentPickerModal.tsx:390
+#: packages/admin/src/components/ContentPickerModal.tsx:393
 #: packages/admin/src/components/editor/ImageDetailPanel.tsx:608
 #: packages/admin/src/components/editor/ImageDetailPanel.tsx:827
 #: packages/admin/src/components/editor/PluginBlockNode.tsx:421
@@ -4970,7 +4986,7 @@ msgid "colleague@example.com"
 msgstr "colleague@example.com"
 
 #: packages/admin/src/components/calendar/CalendarFilters.tsx:70
-#: packages/admin/src/components/ContentPickerModal.tsx:265
+#: packages/admin/src/components/ContentPickerModal.tsx:266
 #: packages/admin/src/components/multisite/AccessSection.tsx:428
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:254
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:358
@@ -5754,7 +5770,7 @@ msgstr "저자 정보 필드를 불러오지 못했습니다."
 msgid "visualEditing.commentsLoadFailedReload"
 msgstr ""
 
-#: packages/admin/src/components/ContentPickerModal.tsx:280
+#: packages/admin/src/components/ContentPickerModal.tsx:283
 msgid "Couldn't load content."
 msgstr "콘텐츠를 불러오지 못했습니다."
 
@@ -7175,7 +7191,7 @@ msgstr "매핑하지 않음"
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:1544
 #: packages/admin/src/components/multisite/RolesSection.tsx:658
 #: packages/admin/src/components/multisite/TeamsSection.tsx:358
-#: packages/admin/src/components/tasks/ForMePage.tsx:460
+#: packages/admin/src/components/tasks/ForMePage.tsx:476
 #: packages/admin/src/components/ToolbarFilters.tsx:87
 #: packages/admin/src/components/users/InviteUserModal.tsx:225
 #: packages/admin/src/components/WordPressImport.tsx:2210
@@ -7288,7 +7304,7 @@ msgstr "초안, 게시 또는 보관"
 
 #: packages/admin/src/components/ContentTypeEditor.tsx:111
 #: packages/admin/src/components/Dashboard.tsx:1177
-#: packages/admin/src/components/tasks/ForMePage.tsx:441
+#: packages/admin/src/components/tasks/ForMePage.tsx:457
 msgid "Drafts"
 msgstr "초안"
 
@@ -10501,8 +10517,8 @@ msgstr ""
 
 #: packages/admin/src/components/dashboard/TasksCard.tsx:37
 #: packages/admin/src/components/Sidebar.tsx:490
-#: packages/admin/src/components/tasks/ForMePage.tsx:396
-#: packages/admin/src/components/tasks/ForMePage.tsx:479
+#: packages/admin/src/components/tasks/ForMePage.tsx:412
+#: packages/admin/src/components/tasks/ForMePage.tsx:495
 #: packages/admin/src/router.tsx:663
 msgid "For me"
 msgstr ""
@@ -12408,7 +12424,7 @@ msgstr "실시간 미리보기"
 msgid "llms.txt"
 msgstr ""
 
-#: packages/admin/src/components/ContentPickerModal.tsx:378
+#: packages/admin/src/components/ContentPickerModal.tsx:381
 #: packages/admin/src/components/MarketplaceBrowse.tsx:200
 #: packages/admin/src/components/MediaLibrary.tsx:1337
 #: packages/admin/src/components/MediaPickerModal.tsx:1692
@@ -12477,7 +12493,7 @@ msgstr "댓글 로드 중..."
 msgid "Loading configuration..."
 msgstr "설정을 불러오는 중..."
 
-#: packages/admin/src/components/ContentPickerModal.tsx:274
+#: packages/admin/src/components/ContentPickerModal.tsx:277
 msgid "Loading content..."
 msgstr "콘텐츠 로드 중..."
 
@@ -12601,7 +12617,7 @@ msgstr "위젯 로드 중..."
 #: packages/admin/src/components/ContentList.tsx:964
 #: packages/admin/src/components/ContentList.tsx:1003
 #: packages/admin/src/components/ContentList.tsx:1027
-#: packages/admin/src/components/ContentPickerModal.tsx:375
+#: packages/admin/src/components/ContentPickerModal.tsx:378
 #: packages/admin/src/components/MarketplaceBrowse.tsx:200
 #: packages/admin/src/components/MediaDetailPanel.tsx:618
 #: packages/admin/src/components/MediaDetailPanel.tsx:634
@@ -12633,7 +12649,7 @@ msgstr "위젯 로드 중..."
 #: packages/admin/src/components/settings/SecuritySettings.tsx:121
 #: packages/admin/src/components/settings/SessionList.tsx:102
 #: packages/admin/src/components/settings/TransferSettings.tsx:58
-#: packages/admin/src/components/tasks/ForMePage.tsx:485
+#: packages/admin/src/components/tasks/ForMePage.tsx:501
 #: packages/admin/src/components/TaxonomyManager.tsx:1197
 #: packages/admin/src/components/ThemeMarketplaceBrowse.tsx:170
 #: packages/admin/src/components/ThemeMarketplaceBrowse.tsx:244
@@ -12650,7 +12666,7 @@ msgid "visualEditing.loading"
 msgstr ""
 
 #: packages/admin/src/components/BylineFilter.tsx:148
-#: packages/admin/src/components/notifications/NotificationsBell.tsx:211
+#: packages/admin/src/components/notifications/NotificationsBell.tsx:252
 #: packages/admin/src/components/settings/transfer/ApprovalsSection.tsx:134
 msgid "Loading…"
 msgstr "로드 중…"
@@ -12879,7 +12895,7 @@ msgstr "{0}을(를) 삭제됨(Gone, 410)으로 표시"
 msgid "Mark {0} done"
 msgstr ""
 
-#: packages/admin/src/components/notifications/NotificationsBell.tsx:206
+#: packages/admin/src/components/notifications/NotificationsBell.tsx:247
 msgid "Mark all as read"
 msgstr ""
 
@@ -13101,12 +13117,12 @@ msgstr ""
 msgid "Membership, the organization role and removal are on the organization's page."
 msgstr ""
 
-#: packages/admin/src/components/tasks/ForMePage.tsx:423
+#: packages/admin/src/components/tasks/ForMePage.tsx:439
 msgid "Mentions"
 msgstr ""
 
-#: packages/admin/src/components/notifications/NotificationsBell.tsx:224
-msgid "Mentions and replies to your comment threads appear here."
+#: packages/admin/src/components/notifications/NotificationsBell.tsx:265
+msgid "Mentions, replies to your comment threads and reviews appear here."
 msgstr ""
 
 #: packages/admin/src/components/Widgets.tsx:119
@@ -13662,10 +13678,15 @@ msgstr ""
 msgid "Needs attention"
 msgstr "조치 필요"
 
+#: packages/admin/src/components/notifications/NotificationsBell.tsx:298
 #: packages/admin/src/components/review/ReviewQueue.tsx:33
 #: packages/admin/src/components/Sidebar.tsx:513
 #: packages/admin/src/router.tsx:671
 msgid "Needs my review"
+msgstr ""
+
+#: packages/admin/src/components/notifications/NotificationsBell.tsx:298
+msgid "Needs my review ({reviewsWaiting})"
 msgstr ""
 
 #: packages/admin/src/components/dashboard/AllCompanies.tsx:153
@@ -14011,11 +14032,11 @@ msgstr ""
 msgid "No content"
 msgstr "콘텐츠 없음"
 
-#: packages/admin/src/components/ContentPickerModal.tsx:290
+#: packages/admin/src/components/ContentPickerModal.tsx:293
 msgid "No content found"
 msgstr "콘텐츠를 찾을 수 없습니다."
 
-#: packages/admin/src/components/ContentPickerModal.tsx:296
+#: packages/admin/src/components/ContentPickerModal.tsx:299
 msgid "No content in this collection"
 msgstr "이 컬렉션에는 콘텐츠가 없습니다."
 
@@ -14065,7 +14086,7 @@ msgstr ""
 msgid "No domains configured. Users must be invited individually."
 msgstr "구성된 도메인이 없습니다. 사용자는 개별적으로 초대되어야 합니다."
 
-#: packages/admin/src/components/tasks/ForMePage.tsx:500
+#: packages/admin/src/components/tasks/ForMePage.tsx:516
 msgid "No done tasks yet."
 msgstr ""
 
@@ -14336,7 +14357,7 @@ msgstr ""
 msgid "No open tasks"
 msgstr ""
 
-#: packages/admin/src/components/tasks/ForMePage.tsx:500
+#: packages/admin/src/components/tasks/ForMePage.tsx:516
 msgid "No open tasks for you."
 msgstr ""
 
@@ -14542,7 +14563,7 @@ msgstr "추적된 참조를 찾을 수 없습니다"
 msgid "No unpublished changes"
 msgstr ""
 
-#: packages/admin/src/components/tasks/ForMePage.tsx:527
+#: packages/admin/src/components/tasks/ForMePage.tsx:543
 msgid "No unread mentions."
 msgstr ""
 
@@ -14724,7 +14745,7 @@ msgid "Nothing is waiting for you. New reviews, mentions and failing checks show
 msgstr ""
 
 #: packages/admin/src/components/review/ReviewQueue.tsx:57
-#: packages/admin/src/components/tasks/ForMePage.tsx:551
+#: packages/admin/src/components/tasks/ForMePage.tsx:568
 msgid "Nothing is waiting for your review."
 msgstr ""
 
@@ -14769,12 +14790,12 @@ msgstr ""
 msgid "Nothing you change here will be saved."
 msgstr ""
 
-#: packages/admin/src/components/notifications/NotificationsBell.tsx:173
-#: packages/admin/src/components/notifications/NotificationsBell.tsx:198
+#: packages/admin/src/components/notifications/NotificationsBell.tsx:214
+#: packages/admin/src/components/notifications/NotificationsBell.tsx:239
 msgid "Notifications"
 msgstr ""
 
-#: packages/admin/src/components/notifications/NotificationsBell.tsx:214
+#: packages/admin/src/components/notifications/NotificationsBell.tsx:255
 msgid "Notifications couldn't be loaded."
 msgstr ""
 
@@ -14935,7 +14956,7 @@ msgstr "오류가 발생했습니다!"
 
 #: packages/admin/src/components/MediaUsedIn.tsx:388
 #: packages/admin/src/components/releases/release-display.tsx:10
-#: packages/admin/src/components/tasks/ForMePage.tsx:459
+#: packages/admin/src/components/tasks/ForMePage.tsx:475
 msgid "Open"
 msgstr "열기"
 
@@ -14991,6 +15012,10 @@ msgstr ""
 #: packages/admin/src/components/editor/PluginBlockNode.tsx:346
 msgid "Open in new tab"
 msgstr "새 탭에서 열기"
+
+#: packages/admin/src/components/tasks/ForMePage.tsx:134
+msgid "Open Needs my review"
+msgstr ""
 
 #: packages/admin/src/components/users/SitePermissionsPanel.tsx:116
 msgid "Open organization members"
@@ -17415,7 +17440,7 @@ msgstr "사용 중단됨"
 
 #: packages/admin/src/components/BylineCreditsEditor.tsx:371
 #: packages/admin/src/components/ContentEditor.tsx:5259
-#: packages/admin/src/components/ContentPickerModal.tsx:282
+#: packages/admin/src/components/ContentPickerModal.tsx:285
 #: packages/admin/src/components/MarketplaceBrowse.tsx:143
 #: packages/admin/src/components/media/MediaBrowserItems.tsx:247
 #: packages/admin/src/components/MediaDetailPanel.tsx:1582
@@ -17569,7 +17594,7 @@ msgstr "검토 중…"
 
 #: packages/admin/src/components/Settings.tsx:84
 #: packages/admin/src/components/settings/ReviewSettings.tsx:84
-#: packages/admin/src/components/tasks/ForMePage.tsx:432
+#: packages/admin/src/components/tasks/ForMePage.tsx:448
 #: packages/admin/src/router.tsx:3450
 #: packages/admin/src/router.tsx:3451
 msgid "Reviews"
@@ -17956,7 +17981,7 @@ msgid "saved {0}"
 msgstr ""
 
 #. placeholder {0}: formatRelativeTime(item.updatedAt, i18n.locale)
-#: packages/admin/src/components/tasks/ForMePage.tsx:304
+#: packages/admin/src/components/tasks/ForMePage.tsx:320
 msgid "Saved {0}"
 msgstr ""
 
@@ -19059,7 +19084,7 @@ msgstr "날짜 표시"
 msgid "Show hierarchy"
 msgstr "계층 구조 표시"
 
-#: packages/admin/src/components/notifications/NotificationsBell.tsx:244
+#: packages/admin/src/components/notifications/NotificationsBell.tsx:285
 msgid "Show more"
 msgstr ""
 
@@ -19658,14 +19683,14 @@ msgstr "일부 미디어 링크를 파일과 연결하지 못했습니다"
 msgid "Some references point to content that is not in the package"
 msgstr "일부 참조가 패키지에 없는 콘텐츠를 가리킵니다"
 
-#: packages/admin/src/components/tasks/ForMePage.tsx:473
+#: packages/admin/src/components/tasks/ForMePage.tsx:489
 msgid "Some sites couldn't be read"
 msgstr ""
 
-#: packages/admin/src/components/notifications/NotificationsBell.tsx:26
+#: packages/admin/src/components/notifications/NotificationsBell.tsx:27
 #: packages/admin/src/components/review/ReviewQueue.tsx:66
-#: packages/admin/src/components/tasks/ForMePage.tsx:200
-#: packages/admin/src/components/tasks/ForMePage.tsx:249
+#: packages/admin/src/components/tasks/ForMePage.tsx:216
+#: packages/admin/src/components/tasks/ForMePage.tsx:265
 #: packages/admin/src/router.tsx:1354
 msgid "Someone"
 msgstr ""
@@ -19948,7 +19973,7 @@ msgstr ""
 msgid "Submit for review"
 msgstr ""
 
-#: packages/admin/src/components/tasks/ForMePage.tsx:267
+#: packages/admin/src/components/tasks/ForMePage.tsx:283
 msgid "Submitted by {who}"
 msgstr ""
 
@@ -20105,15 +20130,15 @@ msgid "Target locale"
 msgstr "번역 대상 언어"
 
 #: packages/admin/src/components/tasks/EntryTasksButton.tsx:40
-#: packages/admin/src/components/tasks/ForMePage.tsx:416
+#: packages/admin/src/components/tasks/ForMePage.tsx:432
 msgid "Tasks"
 msgstr ""
 
-#: packages/admin/src/components/tasks/ForMePage.tsx:399
+#: packages/admin/src/components/tasks/ForMePage.tsx:415
 msgid "Tasks assigned to you, mentions, reviews waiting for you, and your drafts, on every site you work on."
 msgstr ""
 
-#: packages/admin/src/components/tasks/ForMePage.tsx:400
+#: packages/admin/src/components/tasks/ForMePage.tsx:416
 msgid "Tasks assigned to you, mentions, reviews waiting for you, and your drafts."
 msgstr ""
 
@@ -21795,7 +21820,7 @@ msgstr "검색어나 컬렉션 필터를 바꿔 보세요."
 msgid "Try a different search or filter."
 msgstr "다른 검색어나 필터를 사용해 보세요."
 
-#: packages/admin/src/components/ContentPickerModal.tsx:291
+#: packages/admin/src/components/ContentPickerModal.tsx:294
 #: packages/admin/src/components/SectionPickerModal.tsx:103
 msgid "Try adjusting your search"
 msgstr "다른 검색어로 검색해 보세요"
@@ -21809,7 +21834,7 @@ msgstr "검색이나 필터를 조정해 보세요."
 #: packages/admin/src/components/LoadError.tsx:39
 #: packages/admin/src/components/MediaUsedIn.tsx:247
 #: packages/admin/src/components/MediaUsedIn.tsx:277
-#: packages/admin/src/components/notifications/NotificationsBell.tsx:216
+#: packages/admin/src/components/notifications/NotificationsBell.tsx:257
 #: packages/admin/src/components/RevisionHistory.tsx:86
 #: packages/admin/src/components/settings/MediaUsageSettings.tsx:352
 #: packages/admin/src/components/settings/MediaUsageSettings.tsx:386
@@ -22128,7 +22153,7 @@ msgstr ""
 msgid "Unreachable"
 msgstr ""
 
-#: packages/admin/src/components/notifications/NotificationsBell.tsx:90
+#: packages/admin/src/components/notifications/NotificationsBell.tsx:121
 msgid "Unread"
 msgstr ""
 
@@ -23499,7 +23524,7 @@ msgstr ""
 msgid "You have full access to manage this site, including users, settings, and all content."
 msgstr "사용자, 설정, 전체 콘텐츠를 포함한 사이트 전체를 관리할 수 있는 권한이 있습니다."
 
-#: packages/admin/src/components/tasks/ForMePage.tsx:570
+#: packages/admin/src/components/tasks/ForMePage.tsx:590
 msgid "You have no drafts."
 msgstr ""
 
@@ -23561,7 +23586,7 @@ msgstr "<0>{roleName}</0> 역할로 가입하게 됩니다"
 msgid "You'll work on"
 msgstr ""
 
-#: packages/admin/src/components/notifications/NotificationsBell.tsx:222
+#: packages/admin/src/components/notifications/NotificationsBell.tsx:263
 msgid "You're all caught up"
 msgstr ""
 

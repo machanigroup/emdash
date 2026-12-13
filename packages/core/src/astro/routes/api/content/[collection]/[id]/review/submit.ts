@@ -10,7 +10,10 @@ import { requirePerm } from "#api/authorize.js";
 import { apiError, unwrapResult } from "#api/error.js";
 import { handleReviewSubmit } from "#api/handlers/review.js";
 
-import { queueReviewNotifications } from "../../../../../../../review/notifications.js";
+import {
+	queueReviewNotifications,
+	reviewInbox,
+} from "../../../../../../../review/notifications.js";
 
 export const prerender = false;
 
@@ -27,7 +30,13 @@ export const POST: APIRoute = async ({ params, request, locals, url }) => {
 	});
 	if (event) {
 		queueReviewNotifications(
-			{ db: emdash.db, email: emdash.email, request, config: emdash.config },
+			{
+				db: emdash.db,
+				email: emdash.email,
+				request,
+				config: emdash.config,
+				inbox: reviewInbox(emdash.db),
+			},
 			event,
 		);
 	}

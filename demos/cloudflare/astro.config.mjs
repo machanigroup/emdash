@@ -12,7 +12,6 @@ import {
 } from "@emdash-cms/cloudflare";
 import { aiSearch } from "@emdash-cms/plugin-ai-search";
 import { formsPlugin } from "@emdash-cms/plugin-forms";
-import webhookNotifier from "@emdash-cms/plugin-webhook-notifier";
 import { defineConfig, fontProviders } from "astro/config";
 import emdash from "emdash/astro";
 
@@ -81,7 +80,7 @@ export default defineConfig({
 				}),
 			],
 			// Sandboxed plugins (run in isolated workers)
-			sandboxed: [webhookNotifier],
+			sandboxed: [],
 			// Sandbox runner for Cloudflare
 			sandboxRunner: sandbox(),
 			// Plugin marketplace
