@@ -14,7 +14,10 @@ import { handleReviewApprove } from "#api/handlers/review.js";
 import { isParseError, parseOptionalBody } from "#api/parse.js";
 import { reviewApproveBody } from "#api/schemas.js";
 
-import { queueReviewNotifications } from "../../../../../../../review/notifications.js";
+import {
+	queueReviewNotifications,
+	reviewInbox,
+} from "../../../../../../../review/notifications.js";
 
 export const prerender = false;
 
@@ -38,7 +41,13 @@ export const POST: APIRoute = async ({ params, request, locals, url }) => {
 	);
 	if (event) {
 		queueReviewNotifications(
-			{ db: emdash.db, email: emdash.email, request, config: emdash.config },
+			{
+				db: emdash.db,
+				email: emdash.email,
+				request,
+				config: emdash.config,
+				inbox: reviewInbox(emdash.db),
+			},
 			event,
 		);
 	}

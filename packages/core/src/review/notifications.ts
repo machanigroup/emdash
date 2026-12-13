@@ -8,6 +8,7 @@ import { ContentRepository } from "../database/repositories/content.js";
 import { ReviewRepository } from "../database/repositories/review.js";
 import type { Database } from "../database/types.js";
 import { entryTitle } from "../editorial/notifications.js";
+import { NotificationRepository } from "../notifications/repository.js";
 import type { EmailPipeline } from "../plugins/email.js";
 import type { EmailMessage } from "../plugins/types.js";
 import { chunks, SQL_BATCH_SIZE } from "../utils/chunks.js";
@@ -49,6 +50,11 @@ export interface ReviewInboxNotification {
 }
 
 export type ReviewInbox = (notifications: ReviewInboxNotification[]) => Promise<unknown>;
+
+/** Stores review notifications in the site's in-app inbox, on that site's database. */
+export function reviewInbox(db: Kysely<Database>): ReviewInbox {
+	return (notifications) => new NotificationRepository(db).create(notifications);
+}
 
 interface Recipient {
 	id: string;

@@ -34,6 +34,8 @@ vi.mock("@tanstack/react-router", async () => {
 const state = vi.hoisted(() => ({
 	unread: 2,
 	requests: [] as { url: string; body?: unknown }[],
+	items: null as unknown[] | null,
+	reviewsRequired: 0,
 }));
 
 const ITEMS = [
@@ -83,10 +85,20 @@ vi.mock("../../../src/lib/api/client", async () => {
 				state.unread = 0;
 				return Promise.resolve(json({ updated: 2, unreadCount: 0 }));
 			}
+			if (url.endsWith("/reviews")) {
+				return Promise.resolve(
+					json({
+						items: state.reviewsRequired > 0 ? [{ collection: "posts", entryId: "entry-9" }] : [],
+						required: state.reviewsRequired,
+					}),
+				);
+			}
 			if (url.includes("/notifications?")) {
 				return Promise.resolve(
 					json({
-						items: ITEMS.map((item) => (state.unread === 0 ? { ...item, readAt: "x" } : item)),
+						items: (state.items ?? ITEMS).map((item) =>
+							state.unread === 0 ? { ...item, readAt: "x" } : item,
+						),
 						unreadCount: state.unread,
 					}),
 				);
@@ -110,6 +122,8 @@ describe("NotificationsBell", () => {
 	beforeEach(() => {
 		state.unread = 2;
 		state.requests = [];
+		state.items = null;
+		state.reviewsRequired = 0;
 	});
 
 	it("shows the unread count and lists notifications with links that open the thread", async () => {
@@ -137,6 +151,99 @@ describe("NotificationsBell", () => {
 			}),
 		);
 		await expect.element(screen.getByRole("button", { name: "Notifications" })).toBeInTheDocument();
+	});
+
+	it("shows review notifications, linking to the entry and the send-back thread", async () => {
+		state.unread = 3;
+		state.reviewsRequired = 2;
+		const base = {
+			collection: "posts",
+			entryId: "entry-9",
+			commentId: null,
+			subject: "Quarterly results",
+			createdAt: new Date().toISOString(),
+			readAt: null,
+		};
+		state.items = [
+			{
+				...base,
+				id: "r-3",
+				kind: "review_changes_requested",
+				actor: { id: "user-ada", name: "Ada Lovelace", avatarUrl: null },
+				threadId: "thread-9",
+				excerpt: "Please check the revenue figures.",
+				data: {},
+			},
+			{
+				...base,
+				id: "r-2",
+				kind: "review_approved",
+				actor: { id: "user-lin", name: "Lin Chen", avatarUrl: null },
+				threadId: null,
+				excerpt: null,
+				data: { approvals: 1, required: 2 },
+			},
+			{
+				...base,
+				id: "r-1",
+				kind: "review_requested",
+				actor: { id: "user-wren", name: "Wren", avatarUrl: null },
+				threadId: null,
+				excerpt: null,
+				data: {},
+			},
+		];
+		const screen = await render(
+			<Wrapper>
+				<NotificationsBell />
+			</Wrapper>,
+		);
+		await screen.getByRole("button", { name: "Notifications, 3 unread" }).click();
+
+		const changes = page.getByRole("link", {
+			name: /Ada Lovelace asked for changes to Quarterly results/,
+		});
+		await expect.element(changes).toHaveAttribute("href", "/content/posts/entry-9?thread=thread-9");
+		await expect.element(changes).toHaveTextContent(/Please check the revenue figures\./);
+		await expect
+			.element(
+				page.getByRole("link", {
+					name: /Lin Chen approved Quarterly results \(1 of 2 approvals\)/,
+				}),
+			)
+			.toHaveAttribute("href", "/content/posts/entry-9");
+		const requested = page.getByRole("link", {
+			name: /Wren asked you to review Quarterly results/,
+		});
+		await expect.element(requested).toHaveAttribute("href", "/content/posts/entry-9");
+		await expect
+			.element(page.getByRole("link", { name: "Needs my review (1)" }))
+			.toHaveAttribute("href", "/reviews");
+
+		await requested.click();
+		await vi.waitFor(() =>
+			expect(
+				state.requests.find((request) => request.url.includes("/notifications/read"))?.body,
+			).toEqual({ ids: ["r-1"] }),
+		);
+	});
+
+	it("leaves out the review link on a site that doesn't review", async () => {
+		const screen = await render(
+			<Wrapper>
+				<NotificationsBell />
+			</Wrapper>,
+		);
+		await screen.getByRole("button", { name: "Notifications, 2 unread" }).click();
+		await expect
+			.element(page.getByRole("link", { name: /Ada Lovelace mentioned you/ }))
+			.toBeInTheDocument();
+		await vi.waitFor(() =>
+			expect(state.requests.some((request) => request.url.endsWith("/reviews"))).toBe(true),
+		);
+		await expect
+			.element(page.getByRole("link", { name: /Needs my review/ }))
+			.not.toBeInTheDocument();
 	});
 
 	it("marks every notification read", async () => {
