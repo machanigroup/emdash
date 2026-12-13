@@ -540,3 +540,43 @@ describe("forms list", () => {
 		await waitFor(() => expect(screen.getByRole("button", { name: "Back" })).toBeTruthy());
 	});
 });
+
+describe("forms list translations", () => {
+	const listed = { ...existing, submissionCount: 2, lastSubmissionAt: null };
+	const arabic = setupI18n({
+		locale: "ar",
+		messages: {
+			ar: {
+				"u+L9YJ": "نموذج جديد",
+				qqeAJM: "أبدًا",
+				YyLQAd:
+					"{count, plural, zero {لا توجد إرساليات} one {إرسالية واحدة} two {إرساليتان} few {# إرساليات} many {# إرسالية} other {# إرسالية}}",
+			},
+		},
+	});
+
+	async function showList(withI18n: typeof arabic | null) {
+		render(
+			withI18n ? (
+				<I18nProvider i18n={withI18n}>{React.createElement(page)}</I18nProvider>
+			) : (
+				React.createElement(page)
+			),
+		);
+		await waitFor(() => expect(requests[0]?.route).toBe("forms/list"));
+		await respond(0, { items: [listed] });
+	}
+
+	it("shows the host catalog's translations, including plural forms", async () => {
+		await showList(arabic);
+		await waitFor(() => expect(screen.getByRole("button", { name: "نموذج جديد" })).toBeTruthy());
+		expect(screen.getByText(/إرساليتان/)).toBeTruthy();
+		expect(screen.getAllByText("أبدًا").length).toBeGreaterThan(0);
+	});
+
+	it("falls back to English with filled-in counts when the host has no Lingui context", async () => {
+		await showList(null);
+		await waitFor(() => expect(screen.getByRole("button", { name: "New Form" })).toBeTruthy());
+		expect(screen.getByText(/2 submissions/)).toBeTruthy();
+	});
+});

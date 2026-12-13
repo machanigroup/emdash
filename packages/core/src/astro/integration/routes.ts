@@ -1415,6 +1415,7 @@ export function injectMultiSiteRoutes(injectRoute: InjectRoute): void {
 		["/_emdash/api/multisite/health", "api/multisite/health.ts"],
 		["/_emdash/api/multisite/audit", "api/multisite/audit.ts"],
 		["/_emdash/api/multisite/for-me", "api/multisite/for-me.ts"],
+		["/_emdash/api/multisite/notifications", "api/multisite/notifications.ts"],
 		["/_emdash/api/multisite/insights", "api/multisite/insights.ts"],
 		["/_emdash/api/multisite/plugin-store", "api/multisite/plugin-store/index.ts"],
 		["/_emdash/api/multisite/plugin-store/token", "api/multisite/plugin-store/token.ts"],
