@@ -1,6 +1,5 @@
 ---
 "@emdash-cms/admin": minor
-"@emdash-cms/plugin-audit-log": minor
 ---
 
 The dashboard always fits the screen, and Audit History reads well on phones.
