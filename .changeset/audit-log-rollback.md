@@ -3,7 +3,6 @@
 "@emdash-cms/auth": minor
 "@emdash-cms/admin": minor
 "@emdash-cms/blocks": minor
-"@emdash-cms/plugin-audit-log": minor
 ---
 
 Adds **Roll back to this version** to the audit history, so a site's Admins can put an earlier published version back live from the row that recorded it.

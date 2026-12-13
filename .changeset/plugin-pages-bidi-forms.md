@@ -1,8 +1,6 @@
 ---
 "@emdash-cms/blocks": minor
 "@emdash-cms/admin": patch
-"@emdash-cms/plugin-audit-log": patch
-"@emdash-cms/plugin-webhook-notifier": patch
 ---
 
 Adds `submit.style` to Block Kit `form` blocks: `"primary"` makes the submit button the page's main action. Stacked forms are now at most 42rem wide, so their fields share one column width on wide screens.

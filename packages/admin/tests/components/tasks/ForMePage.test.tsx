@@ -9,6 +9,7 @@ const state = vi.hoisted(() => ({
 	search: {} as Record<string, unknown>,
 	requests: [] as { url: string; method: string; body?: unknown }[],
 	navigate: [] as unknown[],
+	forMe: null as unknown,
 }));
 
 vi.mock("@tanstack/react-router", async () => {
@@ -140,7 +141,7 @@ vi.mock("../../../src/lib/api/client", async () => {
 				});
 			}
 			if (url.includes("/for-me")) {
-				return json(site([task("t-3", "Rewrite intro", null, false)]));
+				return json(state.forMe ?? site([task("t-3", "Rewrite intro", null, false)]));
 			}
 			if (url.includes("/tasks/")) return json({ task: task("t-3", "Rewrite intro", null, false) });
 			return json({});
@@ -156,6 +157,35 @@ describe("ForMePage", () => {
 		state.search = {};
 		state.requests = [];
 		state.navigate = [];
+		state.forMe = null;
+	});
+
+	it("links the Reviews tab to the Needs my review page", async () => {
+		state.search = { tab: "reviews" };
+		state.forMe = site([], {
+			reviews: {
+				items: [
+					{
+						collection: "posts",
+						entryId: "e-4",
+						locale: null,
+						title: "Quarterly results",
+						submittedBy: person("user-wren", "Wren"),
+						submittedAt: "2026-12-04T00:00:00.000Z",
+						approvals: 1,
+						required: 2,
+					},
+				],
+				total: 1,
+			},
+		});
+		const screen = await render(<ForMePage />);
+		await expect
+			.element(screen.getByRole("link", { name: /Quarterly results/ }))
+			.toHaveAttribute("href", "/content/posts/e-4");
+		await expect
+			.element(screen.getByRole("link", { name: "Open Needs my review" }))
+			.toHaveAttribute("href", "/reviews");
 	});
 
 	it("lists tasks from every site the person works on, overdue first, and opens other sites by switching to them", async () => {
