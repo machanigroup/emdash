@@ -85,6 +85,7 @@ async function renderNotFoundTab(item: NotFoundSummary = missingPage) {
 
 describe("Redirects", () => {
 	beforeEach(() => {
+		window.history.replaceState(null, "", "/");
 		vi.clearAllMocks();
 		vi.mocked(fetch404Summary).mockResolvedValue([]);
 		vi.mocked(updateRedirect).mockResolvedValue(makeRedirect(1));
@@ -205,8 +206,12 @@ describe("Redirects", () => {
 		await expect
 			.element(row("/source-1").getByRole("switch", { name: "Disable redirect" }))
 			.toBeChecked();
-		expect(screen.getByRole("img", { name: "Part of a redirect loop" }).elements()).toHaveLength(1);
-		expect(screen.getByText("auto", { exact: true }).elements()).toHaveLength(1);
+		// Phone cards repeat each row and are hidden at this width, so count what is shown.
+		const shown = (elements: Element[]) => elements.filter((element) => element.checkVisibility());
+		expect(
+			shown(screen.getByRole("img", { name: "Part of a redirect loop" }).elements()),
+		).toHaveLength(1);
+		expect(shown(screen.getByText("auto", { exact: true }).elements())).toHaveLength(1);
 	});
 
 	it("opens a new redirect for a 404 path", async () => {
@@ -448,7 +453,7 @@ describe("Redirects", () => {
 
 	it("starts each opening of the form from the redirect it opens with", async () => {
 		const screen = await render(<Redirects />);
-		await expect.element(screen.getByText("/source-1", { exact: true })).toBeInTheDocument();
+		await expect.element(screen.getByText("/source-1", { exact: true }).first()).toBeInTheDocument();
 
 		await screen.getByRole("button", { name: "Edit redirect /source-1", exact: true }).click();
 		const edit = screen.getByRole("dialog", { name: "Edit Redirect" });
