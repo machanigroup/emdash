@@ -244,14 +244,21 @@ const PLACEHOLDER_PATTERN = /\{(\w+)\}/g;
 /** A message that is either already text (from the server) or a Lingui descriptor to translate. */
 type ErrorText = MessageDescriptor | string;
 
+/** A placeholder's value as text; anything other than a string, number or boolean fills in as empty. */
+function fillValue(value: unknown): string {
+	return typeof value === "string" || typeof value === "number" || typeof value === "boolean"
+		? String(value)
+		: "";
+}
+
 /** English fallback for hosts without a Lingui context: fills placeholders and uses the "other" plural form. */
 function formatFallback({ message, values }: MessageDescriptor): string {
 	const vars = values ?? {};
 	return (message ?? "")
 		.replace(PLURAL_OTHER_PATTERN, (_match, name: string, other: string) =>
-			other.replace("#", String(vars[name] ?? "")),
+			other.replace("#", fillValue(vars[name])),
 		)
-		.replace(PLACEHOLDER_PATTERN, (_match, name: string) => String(vars[name] ?? ""));
+		.replace(PLACEHOLDER_PATTERN, (_match, name: string) => fillValue(vars[name]));
 }
 
 /**
