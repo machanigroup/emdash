@@ -64,7 +64,8 @@ import { DetailsPanel } from "../DetailsPanel.js";
 import { DialogError, getMutationError } from "../DialogError.js";
 import { PagedDataTable, type PagedColumn } from "../PagedDataTable.js";
 import { SettingsFrame } from "../settings/SettingsLayout.js";
-import { FILTER_CONTROL_CLASS, FILTER_CONTROL_SIZE } from "../TableToolbar.js";
+import { FILTER_CONTROL_CLASS, FILTER_CONTROL_SIZE, TableToolbarSearch } from "../TableToolbar.js";
+import { RoleBadge, RoleBadgeMenu } from "../users/RoleBadge.js";
 import { useRolesConfig } from "../users/useRolesConfig.js";
 import { AccessSection } from "./AccessSection.js";
 import {
@@ -153,7 +154,7 @@ export function OrganizationPage({ orgId }: { orgId: string }) {
 		queryFn: () => fetchOrganization(orgId),
 	});
 	const [renaming, setRenaming] = React.useState(false);
-	useBreadcrumbLabel(org?.name ?? (isLoading ? undefined : t`Organization`));
+	useBreadcrumbLabel(org?.name ?? (isLoading ? undefined : t`Company`));
 
 	if (isLoading) {
 		return (
@@ -167,7 +168,7 @@ export function OrganizationPage({ orgId }: { orgId: string }) {
 		return (
 			<Banner
 				variant="error"
-				title={t`Failed to load organization`}
+				title={t`Failed to load company`}
 				description={error instanceof Error ? error.message : undefined}
 				role="alert"
 			/>
@@ -192,7 +193,7 @@ export function OrganizationPage({ orgId }: { orgId: string }) {
 		{ value: "members", name: t`Members`, count: org.members.length as number | undefined },
 		...(org.teams ? [{ value: "teams", name: t`Teams`, count: org.teams.length }] : []),
 		...(org.roles ? [{ value: "roles", name: t`Roles`, count: org.roles.length }] : []),
-		...(org.resourceAccess ? [{ value: "access", name: t`Access`, count: undefined }] : []),
+		...(org.resourceAccess ? [{ value: "access", name: t`Extra access`, count: undefined }] : []),
 		...(showInvites ? [{ value: "invites", name: t`Invitations`, count: org.invites.length }] : []),
 	].map((option) => ({
 		...option,
@@ -208,7 +209,7 @@ export function OrganizationPage({ orgId }: { orgId: string }) {
 		<SettingsFrame
 			width="full"
 			title={org.name}
-			description={t`A member's role here applies to every site in the organization, unless a site gives them a different role.`}
+			description={t`A member's role here applies to every site in the company, unless a site gives them a different role.`}
 			actions={
 				org.canManageMembers ? (
 					<Button variant="secondary" icon={<Pencil />} onClick={() => setRenaming(true)}>
@@ -293,7 +294,7 @@ function RenameDialog({
 			onOpenChange={(next) => !next && !mutation.isPending && onClose()}
 		>
 			<LayerDialog.Content>
-				<LayerDialog.Title>{t`Rename organization`}</LayerDialog.Title>
+				<LayerDialog.Title>{t`Rename company`}</LayerDialog.Title>
 				<LayerDialog.Body>
 					<form
 						id={formId}
@@ -358,15 +359,16 @@ function TableToolbar({
 }) {
 	return (
 		<>
-			<Input
-				size={FILTER_CONTROL_SIZE}
-				className={`${FILTER_CONTROL_CLASS} min-w-0 flex-1`}
-				type="search"
-				aria-label={label}
-				placeholder={label}
-				value={state.get("q")}
-				onChange={(event) => state.set({ q: event.target.value, page: null })}
-			/>
+			<div role="search" className="flex min-w-40 flex-1 sm:max-w-80">
+				<TableToolbarSearch
+					className="w-full sm:w-full"
+					aria-label={label}
+					placeholder={label}
+					value={state.get("q")}
+					onChange={(event) => state.set({ q: event.target.value, page: null })}
+				/>
+			</div>
+			<div className="flex-1" />
 			{action}
 		</>
 	);
@@ -500,7 +502,7 @@ function SitesSection({ org, state }: { org: OrganizationDetail; state: ListUrlS
 						? t`No sites match.`
 						: org.canManageSites
 							? t`No sites yet. Add one to start publishing.`
-							: t`No sites yet. A deployment Admin can add them.`
+							: t`No sites yet. A Group admin can add them.`
 				}
 				toolbar={
 					<TableToolbar
@@ -819,9 +821,9 @@ function RoleSelect({
 	className?: string;
 }) {
 	const { t } = useLingui();
-	const { roles } = useRolesConfig();
+	const { roles } = useRolesConfig(allowOrgRole ? "site" : "company");
 	const items = Object.fromEntries([
-		...(allowOrgRole ? [[ORG_ROLE_VALUE, t`Organization role`]] : []),
+		...(allowOrgRole ? [[ORG_ROLE_VALUE, t`Company role`]] : []),
 		...(allowNoAccess ? [[NO_ACCESS_VALUE, t`No access`]] : []),
 		...roles.map((role) => [String(role.value), role.label]),
 	]);
@@ -835,7 +837,7 @@ function RoleSelect({
 			disabled={disabled}
 			className={className}
 		>
-			{allowOrgRole && <Select.Option value={ORG_ROLE_VALUE}>{t`Organization role`}</Select.Option>}
+			{allowOrgRole && <Select.Option value={ORG_ROLE_VALUE}>{t`Company role`}</Select.Option>}
 			{allowNoAccess && <Select.Option value={NO_ACCESS_VALUE}>{t`No access`}</Select.Option>}
 			{roles.map((role) => (
 				<Select.Option key={role.value} value={String(role.value)}>
@@ -852,7 +854,7 @@ function memberLabel(member: OrganizationMember) {
 
 function MembersSection({ org, state }: { org: OrganizationDetail; state: ListUrlState }) {
 	const { t } = useLingui();
-	const { getRoleLabel } = useRolesConfig();
+	const { getRoleLabel } = useRolesConfig("company");
 	const queryClient = useQueryClient();
 	const toastManager = useKumoToastManager();
 	const [adding, setAdding] = React.useState(false);
@@ -889,18 +891,18 @@ function MembersSection({ org, state }: { org: OrganizationDetail; state: ListUr
 			<span className="text-kumo-subtle">{t`Same everywhere`}</span>
 		);
 
-	/** The member's role: a picker of one fixed width, so the actions column lines up. */
-	const roleSelect = (member: OrganizationMember, touch: boolean) =>
+	/** The member's role, changed from the badge's menu. */
+	const roleSelect = (member: OrganizationMember, _touch: boolean) =>
 		org.canManageMembers ? (
-			<RoleSelect
+			<RoleBadgeMenu
+				scope="company"
 				label={t`Role of ${memberLabel(member)}`}
-				value={String(member.role)}
+				role={member.role}
 				disabled={roleMutation.isPending}
-				className={touch ? "min-h-10 w-40" : "w-36"}
-				onChange={(value) => roleMutation.mutate({ userId: member.userId, role: Number(value) })}
+				onChange={(role) => roleMutation.mutate({ userId: member.userId, role })}
 			/>
 		) : (
-			<Badge variant="neutral">{getRoleLabel(member.role)}</Badge>
+			<RoleBadge scope="company" role={member.role} />
 		);
 
 	/** Site roles and Remove; `touch` sizes them for a finger on a phone card. */
@@ -1439,7 +1441,7 @@ export function InviteEmailPreviewPanel({
 							description:
 								emailDelivery === "failed"
 									? t`The email provider refused it.`
-									: t`The organization has reached its email limit. Try again later.`,
+									: t`The company has reached its email limit. Try again later.`,
 							variant: "warning",
 							timeout: 6000,
 						},
@@ -1520,7 +1522,7 @@ function SiteRolesDialog({
 			<LayerDialog.Content>
 				<LayerDialog.Title>{t`Site roles of ${label}`}</LayerDialog.Title>
 				<LayerDialog.Description>
-					{t`Give ${label} a different role on a site, or keep their organization role.`}
+					{t`Give ${label} a different role on a site, or keep their company role.`}
 				</LayerDialog.Description>
 				<LayerDialog.Body>
 					<div className="grid gap-3">
@@ -1563,7 +1565,7 @@ function InvitesSection({ org, state }: { org: OrganizationDetail; state: ListUr
 			ids.flatMap((id) => org.teams?.find((team) => team.id === id)?.name ?? []),
 		);
 	const expiryDate = new Intl.DateTimeFormat(i18n.locale, { dateStyle: "medium" });
-	const { getRoleLabel } = useRolesConfig();
+	const { getRoleLabel } = useRolesConfig("company");
 	const queryClient = useQueryClient();
 	const toastManager = useKumoToastManager();
 	const [links, setLinks] = React.useState<Record<string, string>>({});
@@ -1595,7 +1597,7 @@ function InvitesSection({ org, state }: { org: OrganizationDetail; state: ListUr
 					description:
 						result.emailDelivery === "failed"
 							? t`The email provider refused it. Copy the link and send it yourself.`
-							: t`The organization has reached its email limit. Try again later, or copy the link and send it yourself.`,
+							: t`The company has reached its email limit. Try again later, or copy the link and send it yourself.`,
 					variant: "warning",
 					timeout: 6000,
 				});
@@ -1670,7 +1672,8 @@ function InvitesSection({ org, state }: { org: OrganizationDetail; state: ListUr
 			key: "role",
 			label: t`Role`,
 			width: "7rem",
-			render: (invite) => getRoleLabel(invite.role),
+			render: (invite) => <RoleBadge scope="company" role={invite.role} />,
+			title: (invite) => getRoleLabel(invite.role),
 			hideable: true,
 		},
 		...(org.teams && org.teams.length > 0

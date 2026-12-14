@@ -86,7 +86,7 @@ describe.each(THEMES)("Block Kit filter toolbar, %s", (theme) => {
 		}
 
 		// Nothing scrolls sideways.
-		const section = form.closest("section")!;
+		const section = form.closest(".\\@container")!;
 		expect(section.scrollWidth).toBeLessThanOrEqual(section.clientWidth);
 		expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(window.innerWidth);
 	});

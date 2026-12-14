@@ -1,7 +1,7 @@
 /**
  * Tokens for the IT dashboard (mgneb desktop) on the admin host of a
  * multi-site deployment. They hold the deployment scopes, live with the
- * control plane, expire within 90 days, and only Deployment Admins see this.
+ * control plane, expire within 90 days, and only Group admins see this.
  */
 
 import { Banner, Button, Input, Select, Tooltip } from "@cloudflare/kumo";
@@ -77,7 +77,7 @@ export function ItDashboardTokens({ scopeLabel }: ItDashboardTokensProps) {
 		},
 	});
 
-	// Not a Deployment Admin, or the deployment can't list them: nothing to show.
+	// Not a Group admin, or the deployment can't list them: nothing to show.
 	if (tokens.isLoading || tokens.isError || tokens.data === null || tokens.data === undefined) {
 		return null;
 	}
@@ -98,7 +98,7 @@ export function ItDashboardTokens({ scopeLabel }: ItDashboardTokensProps) {
 	return (
 		<SettingsSection
 			title={t`IT dashboard tokens`}
-			description={t`Tokens for mgneb desktop to manage sites, people, teams, plugins and settings, and read the audit history. Only Deployment Admins can create them, and they expire within 90 days.`}
+			description={t`Tokens for mgneb desktop to manage sites, people, teams, plugins and settings, and read the audit history. Only Group admins can create them, and they expire within 90 days.`}
 			actions={
 				creating ? (
 					<Button variant="ghost" size="sm" onClick={() => setCreating(false)}>

@@ -227,7 +227,7 @@ export async function fetchOrganizations(options: { signal?: AbortSignal } = {})
 	canMonitor?: boolean;
 }> {
 	const response = await apiFetch(`${BASE}/orgs`, { signal: options.signal });
-	return parseApiResponse(response, i18n._(msg`Failed to load organizations`));
+	return parseApiResponse(response, i18n._(msg`Failed to load companies`));
 }
 
 /** One page of organizations in slug order, for the Organizations list. */
@@ -245,7 +245,7 @@ export async function fetchOrganizationsPage(input: {
 	if (input.cursor) params.set("cursor", input.cursor);
 	if (input.search) params.set("search", input.search);
 	const response = await apiFetch(`${BASE}/orgs?${params}`);
-	return parseApiResponse(response, i18n._(msg`Failed to load organizations`));
+	return parseApiResponse(response, i18n._(msg`Failed to load companies`));
 }
 
 export async function createOrganization(input: {
@@ -253,12 +253,12 @@ export async function createOrganization(input: {
 	name: string;
 }): Promise<{ id: string }> {
 	const response = await apiFetch(`${BASE}/orgs`, json("POST", input));
-	return parseApiResponse(response, i18n._(msg`Failed to create organization`));
+	return parseApiResponse(response, i18n._(msg`Failed to create company`));
 }
 
 export async function fetchOrganization(orgId: string): Promise<OrganizationDetail> {
 	const response = await apiFetch(`${BASE}/orgs/${encodeURIComponent(orgId)}`);
-	return parseApiResponse(response, i18n._(msg`Failed to load organization`));
+	return parseApiResponse(response, i18n._(msg`Failed to load company`));
 }
 
 export async function renameOrganization(orgId: string, name: string): Promise<void> {
@@ -266,7 +266,7 @@ export async function renameOrganization(orgId: string, name: string): Promise<v
 		`${BASE}/orgs/${encodeURIComponent(orgId)}`,
 		json("PATCH", { name }),
 	);
-	await parseApiResponse(response, i18n._(msg`Failed to rename organization`));
+	await parseApiResponse(response, i18n._(msg`Failed to rename company`));
 }
 
 export async function fetchSiteRefs(): Promise<{ databases: string[]; storages: string[] }> {

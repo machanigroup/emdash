@@ -56,8 +56,8 @@ function OrganizationManagedNotice({ orgId }: { orgId: string | null }) {
 	return (
 		<Banner
 			variant="secondary"
-			title={t`People are managed by the organization`}
-			description={t`Everyone in this site's organization can work on it with their organization role. Open a person to change their permissions on this site. Add or remove people on the organization's page.`}
+			title={t`People are managed by the company`}
+			description={t`Everyone in this site's company can work on it with their company role. Open a person to change their permissions on this site. Add or remove people on the company's page.`}
 			action={
 				orgId ? (
 					<RouterLinkButton

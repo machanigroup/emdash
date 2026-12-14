@@ -3840,7 +3840,7 @@ const organizationsRoute = createRoute({
 	getParentRoute: () => adminLayoutRoute,
 	path: "/organizations",
 	component: OrganizationsPage,
-	staticData: { pageTitle: msg`Organizations` },
+	staticData: { pageTitle: msg`Companies` },
 });
 
 const siteHealthRoute = createRoute({
@@ -3976,7 +3976,7 @@ const organizationRoute = createRoute({
 		return <OrganizationPage orgId={orgId} />;
 	},
 	staticData: {
-		pageTitle: msg`Organization`,
+		pageTitle: msg`Company`,
 		breadcrumb: { parent: "/organizations", dynamic: true },
 	},
 });

@@ -7,7 +7,7 @@ import { retryUnlessTimeout, timeoutSignal } from "../../lib/api/query-timeout.j
 import { LoadError } from "../LoadError.js";
 import { AccessDenied, AccessLoading } from "../RequireAdmin.js";
 
-/** Renders its children only for Deployment Admins, who can monitor every site. */
+/** Renders its children only for Group admins, who can monitor every site. */
 export function RequireDeploymentAdmin({ children }: { children: React.ReactNode }) {
 	const { t } = useLingui();
 	const { data, isLoading, error, refetch, isFetching } = useQuery({
@@ -28,7 +28,7 @@ export function RequireDeploymentAdmin({ children }: { children: React.ReactNode
 		);
 	}
 	if (!data?.canMonitor) {
-		return <AccessDenied description={t`Only Deployment Admins can view this page.`} />;
+		return <AccessDenied description={t`Only Group admins can view this page.`} />;
 	}
 	return <>{children}</>;
 }
