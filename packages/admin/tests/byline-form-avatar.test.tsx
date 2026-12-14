@@ -176,7 +176,7 @@ describe("BylinesPage — avatar field (#1250)", () => {
 			</TestWrapper>,
 		);
 
-		await screen.getByRole("button", { name: "Edit Jane Doe" }).click();
+		await screen.getByRole("table").getByRole("button", { name: "Edit Jane Doe" }).click();
 
 		await expect.element(screen.getByText("Avatar")).toBeInTheDocument();
 		// The field resolves the stored id into a media item for display.
@@ -198,7 +198,7 @@ describe("BylinesPage — avatar field (#1250)", () => {
 			</TestWrapper>,
 		);
 
-		await screen.getByRole("button", { name: "Edit Jane Doe" }).click();
+		await screen.getByRole("table").getByRole("button", { name: "Edit Jane Doe" }).click();
 		screen.getByRole("button", { name: "Save" }).element().focus();
 		await userEvent.keyboard("{Enter}");
 		await new Promise((resolve) => setTimeout(resolve, 50));

@@ -157,7 +157,7 @@ describe("BylinesPage — editing while the byline loads", () => {
 			</TestWrapper>,
 		);
 
-		await screen.getByRole("button", { name: "Edit Jane Doe" }).click();
+		await screen.getByRole("table").getByRole("button", { name: "Edit Jane Doe" }).click();
 		await userEvent.fill(screen.getByLabelText("Display name"), "Jane Q. Doe");
 		await userEvent.fill(screen.getByLabelText("Job title"), "Editor");
 
@@ -192,7 +192,7 @@ describe("BylinesPage — editing while the byline loads", () => {
 			</TestWrapper>,
 		);
 
-		await screen.getByRole("button", { name: "Edit Jane Doe" }).click();
+		await screen.getByRole("table").getByRole("button", { name: "Edit Jane Doe" }).click();
 		await userEvent.fill(screen.getByLabelText("Display name"), "Jane Q. Doe");
 		remote.resolve({ ...byline, bio: "Bio updated elsewhere", websiteUrl: "https://jane.example" });
 
@@ -222,7 +222,7 @@ describe("BylinesPage — editing while the byline loads", () => {
 			</TestWrapper>,
 		);
 
-		await screen.getByRole("button", { name: "Edit Jane Doe" }).click();
+		await screen.getByRole("table").getByRole("button", { name: "Edit Jane Doe" }).click();
 		remote.resolve({ ...byline, customFields: { job_title: "Columnist" } });
 
 		await expect.element(screen.getByLabelText("Job title")).toHaveValue("Columnist");
@@ -252,7 +252,7 @@ describe("BylinesPage — editing while the byline loads", () => {
 			</TestWrapper>,
 		);
 
-		await screen.getByRole("button", { name: "Edit Jane Doe" }).click();
+		await screen.getByRole("table").getByRole("button", { name: "Edit Jane Doe" }).click();
 		await expect.element(screen.getByText("Update the profile for Jane Doe.")).toBeInTheDocument();
 		await userEvent.fill(screen.getByLabelText("Display name"), "Jane Q. Doe");
 		await userEvent.fill(screen.getByLabelText("Job title"), "Editor");
@@ -261,7 +261,7 @@ describe("BylinesPage — editing while the byline loads", () => {
 			.element(screen.getByRole("dialog", { name: "Edit byline" }))
 			.not.toBeInTheDocument();
 
-		await screen.getByRole("button", { name: "Edit Jane Q. Doe" }).click();
+		await screen.getByRole("table").getByRole("button", { name: "Edit Jane Q. Doe" }).click();
 
 		await expect.element(screen.getByLabelText("Display name")).toHaveValue("Jane Q. Doe");
 		await expect.element(screen.getByLabelText("Job title")).toHaveValue("Editor");
@@ -290,7 +290,7 @@ describe("BylinesPage — editing while the byline loads", () => {
 			</TestWrapper>,
 		);
 
-		await screen.getByRole("button", { name: "Edit Jane Doe" }).click();
+		await screen.getByRole("table").getByRole("button", { name: "Edit Jane Doe" }).click();
 		const dialog = screen.getByRole("dialog", { name: "Edit byline" });
 		await dialog.getByRole("button", { name: "Edit", exact: true }).click();
 

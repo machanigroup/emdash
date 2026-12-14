@@ -195,7 +195,15 @@ export function BylinesPage() {
 		selectedId
 			? updateByline(selectedId, values)
 			: createByline({ ...values, locale: activeLocale });
-	const handleBylineSaved = (_saved: BylineSummary) => {
+	const handleBylineSaved = (saved: BylineSummary) => {
+		if (selectedId) {
+			// Show the saved values straight away, before the list refetch returns.
+			queryClient.setQueriesData<{ items: BylineSummary[] }>({ queryKey: ["bylines"] }, (old) =>
+				old?.items
+					? { ...old, items: old.items.map((item) => (item.id === saved.id ? saved : item)) }
+					: old,
+			);
+		}
 		void queryClient.invalidateQueries({ queryKey: ["bylines"] });
 		setFormOpen(false);
 		setSelectedId(null);
