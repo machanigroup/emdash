@@ -276,6 +276,7 @@ export default defineConfig({
 						{ label: "Field Types", slug: "reference/field-types" },
 						{ label: "Hook Reference", slug: "reference/hooks" },
 						{ label: "REST API", slug: "reference/rest-api" },
+						{ label: "Multi-site invitations API", slug: "reference/multisite-invitations-api" },
 						{ label: "MCP Server", slug: "reference/mcp-server" },
 					],
 				},

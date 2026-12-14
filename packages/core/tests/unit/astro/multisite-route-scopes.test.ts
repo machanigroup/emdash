@@ -39,6 +39,13 @@ const ROUTE_SCOPES: Record<string, Record<string, string>> = {
 	"group-media/overview.ts": { GET: "admin" },
 	"health.ts": { GET: "multisite:read" },
 	"insights.ts": { GET: "admin" },
+	"invitations/[email]/index.ts": {
+		GET: "multisite:people",
+		PUT: "multisite:people",
+		DELETE: "multisite:people",
+	},
+	"invitations/[email]/resend.ts": { POST: "multisite:people" },
+	"invitations/index.ts": { GET: "multisite:people" },
 	"media-sources.ts": { GET: "admin" },
 	"notifications.ts": { GET: "admin" },
 	"orgs/[orgId]/access/check.ts": { GET: "multisite:read" },
