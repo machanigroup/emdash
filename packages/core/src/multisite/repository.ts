@@ -13,6 +13,7 @@ import {
 	type AppliedInviteAccess,
 } from "./invite-access.js";
 import { parseSiteLocales } from "./locales.js";
+import { NO_ACCESS, type SiteRoleLevel, toSiteRoleLevel } from "./role-catalogue.js";
 import { removeFromOrgTeams } from "./teams.js";
 import type { ControlPlaneDatabase, Organization, Site } from "./types.js";
 
@@ -47,7 +48,8 @@ export async function createOrganization(
 
 /**
  * Registers a site and its hostnames in one transaction. The first hostname is
- * the site's primary hostname.
+ * the site's primary hostname. Members and pending invitations limited to
+ * the sites a Site admin gave them get no access to it.
  */
 export async function createSite(
 	db: Kysely<ControlPlaneDatabase>,
@@ -83,6 +85,38 @@ export async function createSite(
 				status: site.status,
 			})
 			.execute();
+		const limited = await trx
+			.selectFrom("_emdash_org_members")
+			.select("user_id")
+			.where("org_id", "=", site.orgId)
+			.where("site_limited", "=", 1)
+			.where("role", "<", Role.ADMIN)
+			.execute();
+		if (limited.length > 0) {
+			await trx
+				.insertInto("_emdash_site_role_overrides")
+				.values(limited.map((row) => ({ site_id: site.id, user_id: row.user_id, role: NO_ACCESS })))
+				.execute();
+		}
+		const pending = await trx
+			.selectFrom("_emdash_org_invites")
+			.select("email")
+			.where("org_id", "=", site.orgId)
+			.where("site_limited", "=", 1)
+			.execute();
+		if (pending.length > 0) {
+			await trx
+				.insertInto("_emdash_org_invite_sites")
+				.values(
+					pending.map((row) => ({
+						org_id: site.orgId,
+						email: row.email,
+						site_id: site.id,
+						role: NO_ACCESS,
+					})),
+				)
+				.execute();
+		}
 		if (hostnames.length === 0) return;
 		await trx
 			.insertInto("_emdash_site_hosts")
@@ -98,16 +132,26 @@ export async function createSite(
 	return site;
 }
 
+/**
+ * Adds a member or changes their role. `siteLimited` applies only to a new
+ * member: one a Site admin added, whom sites created later don't include.
+ */
 export async function setOrgMember(
 	db: Kysely<ControlPlaneDatabase>,
 	orgId: string,
 	userId: string,
 	role: number,
+	options: { siteLimited?: boolean } = {},
 ): Promise<void> {
 	const level = requireRole(role);
 	await db
 		.insertInto("_emdash_org_members")
-		.values({ org_id: orgId, user_id: userId, role: level })
+		.values({
+			org_id: orgId,
+			user_id: userId,
+			role: level,
+			site_limited: options.siteLimited ? 1 : 0,
+		})
 		.onConflict((oc) => oc.columns(["org_id", "user_id"]).doUpdateSet({ role: level }))
 		.execute();
 }
@@ -157,7 +201,7 @@ export async function setSiteRoleOverride(
 	userId: string,
 	role: number,
 ): Promise<void> {
-	const level = requireRole(role);
+	const level = role === NO_ACCESS ? NO_ACCESS : requireRole(role);
 	const member = await db
 		.selectFrom("_emdash_sites as s")
 		.innerJoin("_emdash_org_members as m", (join) =>
@@ -243,15 +287,19 @@ export async function listSitesForUser(
 		.orderBy("org.slug")
 		.orderBy("s.slug")
 		.execute();
-	return rows.map((row) => ({
-		id: row.id,
-		slug: row.slug,
-		name: row.name,
-		orgId: row.org_id,
-		orgSlug: row.org_slug,
-		orgName: row.org_name,
-		role: toRoleLevel(row.override_role ?? row.org_role),
-	}));
+	return rows
+		.filter((row) => row.override_role !== NO_ACCESS || row.org_role >= Role.ADMIN)
+		.map((row) => ({
+			id: row.id,
+			slug: row.slug,
+			name: row.name,
+			orgId: row.org_id,
+			orgSlug: row.org_slug,
+			orgName: row.org_name,
+			role: toRoleLevel(
+				row.override_role === NO_ACCESS ? row.org_role : (row.override_role ?? row.org_role),
+			),
+		}));
 }
 
 /**
@@ -270,6 +318,8 @@ export async function inviteToOrg(
 		role: number;
 		invitedBy: string | null;
 		teamIds?: readonly string[];
+		/** A Site admin's invitation, limited to the sites it names. Left out, a renewal keeps it. */
+		siteLimited?: boolean;
 		now?: number;
 	},
 ): Promise<{ expiresAt: string }> {
@@ -289,6 +339,7 @@ export async function inviteToOrg(
 				invited_by: input.invitedBy,
 				created_at: createdAt,
 				expires_at: expiresAt,
+				site_limited: input.siteLimited ? 1 : 0,
 			})
 			.onConflict((oc) =>
 				oc.columns(["org_id", "email"]).doUpdateSet({
@@ -296,6 +347,7 @@ export async function inviteToOrg(
 					invited_by: input.invitedBy,
 					created_at: createdAt,
 					expires_at: expiresAt,
+					...(input.siteLimited === undefined ? {} : { site_limited: input.siteLimited ? 1 : 0 }),
 				}),
 			)
 			.execute();
@@ -395,7 +447,7 @@ export async function acceptOrgInvites(
 	const normalized = email.trim().toLowerCase();
 	const invites = await db
 		.selectFrom("_emdash_org_invites")
-		.select(["org_id", "role", "invited_by"])
+		.select(["org_id", "role", "invited_by", "site_limited"])
 		.where("email", "=", normalized)
 		.where(unexpired(options.now ?? Date.now()))
 		.execute();
@@ -430,7 +482,12 @@ export async function acceptOrgInvites(
 			// oxlint-disable-next-line no-await-in-loop -- a handful of invitations, inside one transaction
 			await trx
 				.insertInto("_emdash_org_members")
-				.values({ org_id: invite.org_id, user_id: userId, role: invite.role })
+				.values({
+					org_id: invite.org_id,
+					user_id: userId,
+					role: invite.role,
+					site_limited: invite.site_limited,
+				})
 				.onConflict((oc) => oc.columns(["org_id", "user_id"]).doNothing())
 				.execute();
 		}
@@ -728,7 +785,8 @@ export interface OrgMember {
 	userId: string;
 	role: RoleLevel;
 	/** Per-site roles that replace `role` on those sites. */
-	siteRoles: Array<{ siteId: string; role: RoleLevel }>;
+	/** Sites with a different role, or {@link NO_ACCESS}. */
+	siteRoles: Array<{ siteId: string; role: SiteRoleLevel }>;
 }
 
 export async function listOrgMembers(
@@ -754,7 +812,7 @@ export async function listOrgMembers(
 		role: toRoleLevel(member.role),
 		siteRoles: overrides
 			.filter((override) => override.user_id === member.user_id)
-			.map((override) => ({ siteId: override.site_id, role: toRoleLevel(override.role) })),
+			.map((override) => ({ siteId: override.site_id, role: toSiteRoleLevel(override.role) })),
 	}));
 }
 

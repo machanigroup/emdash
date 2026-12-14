@@ -221,7 +221,9 @@ export function PeoplePage() {
 												<RoleBadge scope="company" role={org.role} />
 												{org.siteRoles.map((siteRole) => (
 													<span key={siteRole.siteId} className="block text-xs text-kumo-subtle">
-														{t`${siteRole.siteName}: ${t(getRoleConfig(siteRole.role).label)}`}
+														{siteRole.role === 0
+															? t`${siteRole.siteName}: No access`
+															: t`${siteRole.siteName}: ${t(getRoleConfig(siteRole.role).label)}`}
 													</span>
 												))}
 											</li>

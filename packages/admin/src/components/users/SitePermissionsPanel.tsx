@@ -174,8 +174,10 @@ function SiteRoleSection({
 		onSuccess: invalidate,
 	});
 	const orgRoleLabel = t`Company role (${getRoleLabel(member.role)})`;
+	const canTakeAway = member.role < 50;
 	const items = Object.fromEntries([
 		[ORG_ROLE, orgRoleLabel],
+		...(canTakeAway ? [["0", t`No access`]] : []),
 		...roles.map((role) => [String(role.value), role.label]),
 	]);
 
@@ -197,6 +199,7 @@ function SiteRoleSection({
 				className="min-h-10 w-full"
 			>
 				<Select.Option value={ORG_ROLE}>{orgRoleLabel}</Select.Option>
+				{canTakeAway && <Select.Option value="0">{t`No access`}</Select.Option>}
 				{roles.map((role) => (
 					<Select.Option key={role.value} value={String(role.value)}>
 						{role.label}

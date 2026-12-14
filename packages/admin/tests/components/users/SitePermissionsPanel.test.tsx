@@ -162,6 +162,26 @@ describe("SitePermissionsPanel", () => {
 		await vi.waitFor(() => expect(api.setSiteRole).toHaveBeenLastCalledWith("site-a", "u-1", null));
 	});
 
+	it("takes this site away with No access", async () => {
+		const screen = await openPanel();
+		await screen.getByRole("combobox", { name: "Role on Svasa Homes" }).click();
+		await choose("No access");
+		await vi.waitFor(() => expect(api.setSiteRole).toHaveBeenCalledWith("site-a", "u-1", 0));
+	});
+
+	it("doesn't offer No access for a Company admin", async () => {
+		const screen = await openPanel(
+			organization({
+				members: [
+					{ userId: "u-1", email: "priya@example.com", name: longName, role: 50, siteRoles: [] },
+				],
+			}),
+		);
+		await screen.getByRole("combobox", { name: "Role on Svasa Homes" }).click();
+		await expect.element(page.getByRole("option", { name: "Editor", exact: true })).toBeVisible();
+		expect(page.getByRole("option", { name: "No access", exact: true }).query()).toBeNull();
+	});
+
 	it("gives a custom role on this site", async () => {
 		const screen = await openPanel();
 		await expect.element(screen.getByText("No custom roles here.")).toBeVisible();

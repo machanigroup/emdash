@@ -21,9 +21,13 @@ import { inviteToOrg, ORG_INVITE_TTL_MS, orgRoleFor } from "../../multisite/repo
 import {
 	companyRoleKey,
 	type GrantableRoleKey,
+	NO_ACCESS,
 	roleLevelFor,
 	siteRoleKey,
+	type SiteRoleLevel,
+	toSiteRoleLevel,
 } from "../../multisite/role-catalogue.js";
+import { resolveEffectiveRole } from "../../multisite/roles.js";
 import { emailInDomains } from "../../multisite/sign-in.js";
 import type { ApiResult } from "../types.js";
 import {
@@ -53,10 +57,13 @@ import {
 
 export type InvitationState = "pending" | "member" | "expired";
 
+/** A site role: a role, or `no_access` for none on that site. */
+export type InvitationSiteRole = GrantableRoleKey | "no_access";
+
 export interface InvitationSiteInput {
 	siteId: string;
-	/** A different role on this site, or null for the company role. */
-	role: GrantableRoleKey | null;
+	/** A different role on this site, `no_access`, or null for the company role. */
+	role: InvitationSiteRole | null;
 }
 
 export interface InvitationInput {
@@ -78,7 +85,7 @@ export interface InvitationInput {
 
 export interface InvitationSite {
 	siteId: string;
-	role: GrantableRoleKey;
+	role: InvitationSiteRole;
 }
 
 export interface InvitationChanges {
@@ -174,7 +181,7 @@ async function memberSnapshot(
 		userId,
 		role,
 		sites: byKey(
-			sites.map((row) => ({ siteId: row.site_id, role: toRoleLevel(row.role) })),
+			sites.map((row) => ({ siteId: row.site_id, role: toSiteRoleLevel(row.role) })),
 			(site) => site.siteId,
 		),
 		grants: byKey(
@@ -248,12 +255,20 @@ async function toInvitation(orgId: string, email: string, snap: Snapshot): Promi
 		userId: snap.userId,
 		role: companyRoleKey(snap.role),
 		emdashRole: snap.role,
-		sites: snap.sites.map((site) => ({ siteId: site.siteId, role: siteRoleKey(site.role) })),
+		sites: snap.sites.map((site) => ({ siteId: site.siteId, role: siteKey(site.role) })),
 		grants: snap.grants,
 		teamIds: snap.teamIds,
 		expiresAt: snap.expiresAt,
 		etag: await etagOf(snap),
 	};
+}
+
+function siteKey(role: SiteRoleLevel): InvitationSiteRole {
+	return role === NO_ACCESS ? "no_access" : siteRoleKey(role);
+}
+
+function siteLevel(role: InvitationSiteRole): SiteRoleLevel {
+	return role === "no_access" ? NO_ACCESS : roleLevelFor(role);
 }
 
 const sameJson = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
@@ -283,6 +298,9 @@ async function inputProblem(
 	}
 	if (input.sites?.some((site) => site.role === "company_admin")) {
 		return fail("VALIDATION_ERROR", "Company admin is a company role, not a site role", 400);
+	}
+	if (input.role === "company_admin" && input.sites?.some((site) => site.role === "no_access")) {
+		return fail("VALIDATION_ERROR", "A Company admin has access to every site of the company", 400);
 	}
 	const siteIds = [...new Set(input.sites?.map((site) => site.siteId) ?? [])];
 	if (siteIds.length > 0) {
@@ -327,6 +345,139 @@ async function inputProblem(
 	return null;
 }
 
+/** The active sites of the company the actor runs as Site admin without being a Company admin. */
+async function siteAdminSitesOf(
+	ctx: MultiSiteHandlerContext,
+	actor: MultiSiteActor,
+	orgId: string,
+): Promise<string[]> {
+	const orgRole = await orgRoleFor(ctx.controlPlane, orgId, actor.id);
+	if (orgRole === null || orgRole >= Role.ADMIN) return [];
+	const sites = await ctx.controlPlane
+		.selectFrom("_emdash_sites")
+		.select("id")
+		.where("org_id", "=", orgId)
+		.where("status", "=", "active")
+		.orderBy("id")
+		.execute();
+	const own: string[] = [];
+	for (const site of sites) {
+		// oxlint-disable-next-line no-await-in-loop -- a company has a handful of sites
+		const role = await resolveEffectiveRole(ctx.controlPlane, site.id, actor.id);
+		if (role !== null && role >= Role.ADMIN) own.push(site.id);
+	}
+	return own;
+}
+
+const SITE_ADMIN_ONLY = "A Site admin can give access only to the sites they run";
+
+/**
+ * Null when a Site admin may make this change: a new or pending invitation
+ * (not an existing member), no Company admin role and no teams, and access
+ * only to the sites they run. Every other site of the company is set to no
+ * access for them by {@link withOtherSitesClosed}.
+ */
+async function siteAdminProblem(
+	ctx: MultiSiteHandlerContext,
+	orgId: string,
+	input: InvitationInput,
+	ownSites: readonly string[],
+	current: Snapshot | null,
+): Promise<Failure | null> {
+	const own = new Set(ownSites);
+	if (current?.state === "member") {
+		return fail(
+			"FORBIDDEN",
+			"A Site admin can't change an existing member. Ask a Company admin.",
+			403,
+		);
+	}
+	if (current) {
+		const allSites = await ctx.controlPlane
+			.selectFrom("_emdash_sites")
+			.select("id")
+			.where("org_id", "=", orgId)
+			.execute();
+		const closed = new Set(
+			current.sites.filter((site) => site.role === NO_ACCESS).map((site) => site.siteId),
+		);
+		if (allSites.some((site) => !own.has(site.id) && !closed.has(site.id))) {
+			return fail("FORBIDDEN", SITE_ADMIN_ONLY, 403);
+		}
+	}
+	if (input.role === "company_admin" || (input.teamIds?.length ?? 0) > 0) {
+		return fail("FORBIDDEN", SITE_ADMIN_ONLY, 403);
+	}
+	if (input.grantsMode === "replace" && current?.grants.length) {
+		return fail("FORBIDDEN", SITE_ADMIN_ONLY, 403);
+	}
+	const sites = input.sites ?? [];
+	if (sites.some((site) => !own.has(site.siteId) && site.role !== "no_access")) {
+		return fail("FORBIDDEN", SITE_ADMIN_ONLY, 403);
+	}
+	for (const grant of input.grants ?? []) {
+		const object = parseObject(grant.object);
+		// oxlint-disable-next-line no-await-in-loop -- at most 50 grants
+		const scope = object ? await objectScope(ctx.controlPlane, object) : null;
+		if (!scope?.siteId || !own.has(scope.siteId)) return fail("FORBIDDEN", SITE_ADMIN_ONLY, 403);
+	}
+	return null;
+}
+
+/** The request's sites, with every company site the Site admin doesn't run set to no access. */
+async function withOtherSitesClosed(
+	ctx: MultiSiteHandlerContext,
+	orgId: string,
+	input: InvitationInput,
+	ownSites: readonly string[],
+): Promise<InvitationSiteInput[]> {
+	const own = new Set(ownSites);
+	const listed = (input.sites ?? []).filter((site) => own.has(site.siteId));
+	const others = await ctx.controlPlane
+		.selectFrom("_emdash_sites")
+		.select("id")
+		.where("org_id", "=", orgId)
+		.execute();
+	return [
+		...listed,
+		...others
+			.filter((site) => !own.has(site.id))
+			.map((site) => ({ siteId: site.id, role: "no_access" as const })),
+	];
+}
+
+/**
+ * Keeps the "limited to these sites" mark in step with who last set the
+ * person's access: a Site admin's invitation keeps it, and a company-level
+ * change clears it (for a member, only when it sets their sites), so sites
+ * the company adds later follow the company role again.
+ */
+async function markSiteLimited(
+	ctx: MultiSiteHandlerContext,
+	orgId: string,
+	email: string,
+	current: Snapshot,
+	bySiteAdmin: boolean,
+	input: InvitationInput,
+): Promise<void> {
+	if (current.state === "member") {
+		if (bySiteAdmin || !input.sites || !current.userId) return;
+		await ctx.controlPlane
+			.updateTable("_emdash_org_members")
+			.set({ site_limited: 0 })
+			.where("org_id", "=", orgId)
+			.where("user_id", "=", current.userId)
+			.execute();
+		return;
+	}
+	await ctx.controlPlane
+		.updateTable("_emdash_org_invites")
+		.set({ site_limited: bySiteAdmin ? 1 : 0 })
+		.where("org_id", "=", orgId)
+		.where("email", "=", email)
+		.execute();
+}
+
 function isFailure<T>(result: ApiResult<T>): result is Failure {
 	return !result.success;
 }
@@ -342,7 +493,7 @@ function desiredFrom(input: InvitationInput, current: Snapshot | null): Desired 
 	const sites = input.sites
 		? byKey(
 				input.sites.flatMap((site) =>
-					site.role === null ? [] : [{ siteId: site.siteId, role: roleLevelFor(site.role) }],
+					site.role === null ? [] : [{ siteId: site.siteId, role: siteLevel(site.role) }],
 				),
 				(site) => site.siteId,
 			)
@@ -466,24 +617,39 @@ export interface UpsertInvitationResult {
  * company and the lowercased email. Sending the same request again changes
  * nothing and sends no email. With `ifMatch`, refuses when the access
  * changed since it was read.
+ *
+ * A Site admin who isn't a Company admin may invite people to the sites they
+ * run: the invitation then gives no access to the company's other sites.
  */
 export async function handleUpsertInvitation(
 	ctx: MultiSiteHandlerContext,
-	actor: MultiSiteActor,
+	caller: MultiSiteActor,
 	emailInput: string,
-	input: InvitationInput,
+	request: InvitationInput,
 	options: { ifMatch?: string | null } = {},
 ): Promise<ApiResult<UpsertInvitationResult>> {
+	let actor = caller;
+	let input = request;
 	try {
 		const email = normalizeEmail(emailInput);
 		const orgId = input.orgId;
-		const refused =
-			(await checkOrgPermission(ctx, actor, orgId, "orgs:members")) ??
-			domainProblem(ctx, email) ??
-			(await inputProblem(ctx, input));
+		const denied = await checkOrgPermission(ctx, actor, orgId, "orgs:members");
+		const refused = domainProblem(ctx, email) ?? (await inputProblem(ctx, input));
+		let current = denied ? null : await snapshot(ctx, orgId, email);
+		let siteAdminSites: string[] | null = null;
+		if (denied) {
+			const ownSites = await siteAdminSitesOf(ctx, actor, orgId);
+			if (ownSites.length === 0) return denied;
+			if (refused) return refused;
+			current = await snapshot(ctx, orgId, email);
+			const outside = await siteAdminProblem(ctx, orgId, input, ownSites, current);
+			if (outside) return outside;
+			siteAdminSites = ownSites;
+			input = { ...input, sites: await withOtherSitesClosed(ctx, orgId, input, ownSites) };
+			actor = { ...actor, siteAdminDelegation: { orgId } };
+		}
 		if (refused) return refused;
 
-		const current = await snapshot(ctx, orgId, email);
 		if (options.ifMatch && (!current || (await etagOf(current)) !== options.ifMatch)) {
 			return fail("ETAG_MISMATCH", "The access changed since it was read. Read it again.", 409);
 		}
@@ -499,6 +665,7 @@ export async function handleUpsertInvitation(
 				role: desired.role,
 				teamIds: desired.teamIds,
 				notify: notify !== "never",
+				siteLimited: siteAdminSites !== null,
 			});
 			if (isFailure(added)) return added;
 			if (added.data.status === "invited") {
@@ -597,11 +764,13 @@ export async function handleUpsertInvitation(
 			}
 		}
 
+		if (current) await markSiteLimited(ctx, orgId, email, current, siteAdminSites !== null, input);
 		const after = await snapshot(ctx, orgId, email);
 		if (!after) return fail("MULTISITE_ERROR", "The invitation couldn't be read back", 500);
 		const created = !current;
 		if (created || anyChange(changed) || emailDelivery !== "not_sent") {
 			await auditSummary(ctx, actor, "invitation_upsert", orgId, email, input.source, {
+				...(siteAdminSites ? { asSiteAdminOf: siteAdminSites } : {}),
 				created,
 				changed,
 				before: compact(current),

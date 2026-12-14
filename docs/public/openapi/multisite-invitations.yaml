@@ -50,8 +50,9 @@ components:
         role:
           oneOf:
             - $ref: "#/components/schemas/RoleKey"
+            - const: no_access
             - type: "null"
-          description: null means the company role.
+          description: null means the company role; no_access means none on this site.
     Grant:
       type: object
       required: [object, relation]
@@ -112,7 +113,10 @@ components:
             type: object
             properties:
               siteId: { type: string }
-              role: { $ref: "#/components/schemas/RoleKey" }
+              role:
+                oneOf:
+                  - $ref: "#/components/schemas/RoleKey"
+                  - const: no_access
         grants: { type: array, items: { $ref: "#/components/schemas/Grant" } }
         teamIds: { type: array, items: { type: string } }
         expiresAt: { type: [string, "null"], format: date-time }
