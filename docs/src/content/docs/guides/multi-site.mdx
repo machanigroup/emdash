@@ -216,6 +216,7 @@ The IT team's desktop app manages the deployment through the `/_emdash/api/multi
 
 - Only Deployment Admins can create these tokens, and only while signed in. A request made with any API token can't create, list or revoke them.
 - Creating one needs a sign-in from the last 5 minutes, with a passkey, the sign-in provider or a magic link. If yours is older, the admin asks you to confirm it's you with whichever of these the deployment offers. A passkey confirms in place; a provider brings you back to the dashboard, and you then create the token within 5 minutes.
+- The **Console** button makes a token for the IT team's Console: `multisite:read`, `multisite:people` and `multisite:access`, enough for the [invitations API](/reference/multisite-invitations-api/) and nothing else.
 - Each token expires within 90 days, 30 by default.
 - A token stops working on its next request when its holder is no longer a Deployment Admin, is disabled, or revokes it.
 - Creating and revoking a token are recorded in the audit log (`api_token_create`, `api_token_revoke`) with who did it, their IP address, and the token's id, name, scopes and expiry. Changes made with a token are recorded with the token's id and name, and the IP address.

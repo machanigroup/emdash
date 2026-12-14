@@ -9,7 +9,7 @@ The routes live under `/_emdash/api` on the shared admin host only. The whole co
 
 ## Authentication
 
-Use an [IT dashboard token](/guides/multi-site/#it-dashboard-tokens) that holds `multisite:people`. A signed-in admin session also works.
+Use an [IT dashboard token](/guides/multi-site/#it-dashboard-tokens) that holds `multisite:people`. The **Console** button under **Settings, API tokens, IT dashboard tokens** makes one with `multisite:read`, `multisite:people` and `multisite:access`, for 30 days. A signed-in admin session also works.
 
 - `multisite:people` reads and changes invitations. `multisite:access` is also needed when a request sends `grants`, or `grantsMode: "replace"`.
 - OAuth tokens are refused with `403 OAUTH_TOKEN_NOT_ALLOWED`.
