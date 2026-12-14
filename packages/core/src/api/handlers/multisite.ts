@@ -179,9 +179,9 @@ export interface MultiSiteActor {
 	role: RoleLevel;
 }
 
-type Failure = Extract<ApiResult<never>, { success: false }>;
+export type Failure = Extract<ApiResult<never>, { success: false }>;
 
-function fail(
+export function fail(
 	code: string,
 	message: string,
 	status?: number,
@@ -202,7 +202,7 @@ function isDeploymentAdmin(actor: MultiSiteActor): boolean {
  * Records a membership or invitation change in the control plane's audit log.
  * A failed write is logged and doesn't undo the change.
  */
-async function audit(
+export async function audit(
 	ctx: MultiSiteHandlerContext,
 	actor: MultiSiteActor,
 	entry: Omit<CreateAuditLogInput, "actorId" | "actorIp" | "status">,
@@ -220,7 +220,7 @@ async function audit(
 	}
 }
 
-function fromError(error: unknown, fallback: string): Failure {
+export function fromError(error: unknown, fallback: string): Failure {
 	if (error instanceof MultiSiteError) {
 		switch (error.code) {
 			case "NOT_FOUND":
@@ -243,7 +243,7 @@ function fromError(error: unknown, fallback: string): Failure {
 }
 
 /** Null when `actor` may use `permission` in the organization, otherwise the failure to return. */
-async function checkOrgPermission(
+export async function checkOrgPermission(
 	ctx: MultiSiteHandlerContext,
 	actor: MultiSiteActor,
 	orgId: string,
@@ -795,7 +795,7 @@ async function countInviteEmail(ctx: MultiSiteHandlerContext, orgId: string): Pr
  * seconds and tries again, so a long list goes out in batches instead of
  * stopping partway.
  */
-async function emailThrottled(
+export async function emailThrottled(
 	ctx: MultiSiteHandlerContext,
 	orgId: string,
 ): Promise<Failure | null> {
@@ -868,7 +868,7 @@ async function writeInviteEmail(
  * in the audit log. Returns undefined when no email provider is active. The
  * message and its link are never logged.
  */
-async function deliverInviteEmail(
+export async function deliverInviteEmail(
 	ctx: MultiSiteHandlerContext,
 	actor: MultiSiteActor,
 	org: { id: string; name: string },
@@ -904,7 +904,7 @@ async function deliverInviteEmail(
 }
 
 /** Where an email's button goes for someone who signs in without an invitation link. */
-function adminLink(ctx: MultiSiteHandlerContext): string {
+export function adminLink(ctx: MultiSiteHandlerContext): string {
 	if (ctx.mail) return ctx.mail.brand.homeUrl;
 	return ctx.config.adminUrl
 		? `${ctx.config.adminUrl.replace(TRAILING_SLASH, "")}/_emdash/admin`
@@ -929,7 +929,7 @@ export async function handleAddMember(
 	ctx: MultiSiteHandlerContext,
 	actor: MultiSiteActor,
 	orgId: string,
-	input: { email: string; role: number; teamIds?: string[] },
+	input: { email: string; role: number; teamIds?: string[]; notify?: boolean },
 ): Promise<ApiResult<AddMemberResult>> {
 	try {
 		const denied = await checkOrgPermission(ctx, actor, orgId, "orgs:members");
@@ -962,13 +962,16 @@ export async function handleAddMember(
 				details: { email, role, expiresAt, ...teamDetails },
 			});
 			const inviteUrl = ctx.inviteAccount ? await ctx.inviteAccount(email, actor.id) : null;
-			const emailDelivery = await deliverInviteEmail(ctx, actor, org, {
-				to: email,
-				url: inviteUrl ?? adminLink(ctx),
-				role,
-				kind: "invite",
-				expiresAt,
-			});
+			const emailDelivery =
+				input.notify === false
+					? undefined
+					: await deliverInviteEmail(ctx, actor, org, {
+							to: email,
+							url: inviteUrl ?? adminLink(ctx),
+							role,
+							kind: "invite",
+							expiresAt,
+						});
 			return {
 				success: true,
 				data: {
@@ -1000,13 +1003,16 @@ export async function handleAddMember(
 				});
 			}
 		}
-		const emailDelivery = await deliverInviteEmail(ctx, actor, org, {
-			to: email,
-			url: adminLink(ctx),
-			role,
-			kind: "added",
-			expiresAt: null,
-		});
+		const emailDelivery =
+			input.notify === false
+				? undefined
+				: await deliverInviteEmail(ctx, actor, org, {
+						to: email,
+						url: adminLink(ctx),
+						role,
+						kind: "added",
+						expiresAt: null,
+					});
 		return {
 			success: true,
 			data: { status: "added", ...(emailDelivery ? { emailDelivery } : {}) },
@@ -2067,7 +2073,7 @@ function isGrantFailure(value: FgaTuple | Failure): value is Failure {
  * Grants written then would take effect, unreviewed, the moment it's turned
  * on. Revoking only narrows access, so it works while it's off.
  */
-function resourceAccessOff(ctx: MultiSiteHandlerContext): Failure | null {
+export function resourceAccessOff(ctx: MultiSiteHandlerContext): Failure | null {
 	if (ctx.deployment.multiSite?.resourceAccess === true) return null;
 	return fail(
 		"RESOURCE_ACCESS_OFF",

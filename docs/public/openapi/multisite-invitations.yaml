@@ -1,0 +1,279 @@
+openapi: 3.1.0
+info:
+  title: EmDash multi-site invitations
+  version: 1.0.0
+  description: >-
+    One person's access to one company, set in a single repeat-safe call.
+    Only on the shared admin host of a multi-site deployment.
+servers:
+  - url: https://admin.example.com/_emdash/api
+security:
+  - deploymentToken: []
+components:
+  securitySchemes:
+    deploymentToken:
+      type: http
+      scheme: bearer
+      description: >-
+        An IT dashboard token (ec_pat_...), at most 90 days, made by a Group admin.
+        Scopes multisite:read and multisite:people, plus multisite:access when
+        grants are sent. OAuth tokens are refused. A signed-in admin session also works.
+  parameters:
+    Email:
+      name: email
+      in: path
+      required: true
+      description: The address, URL-encoded. Compared trimmed and lowercased.
+      schema: { type: string, format: email }
+    OrgId:
+      name: orgId
+      in: query
+      required: true
+      schema: { type: string }
+  headers:
+    RetryAfter:
+      description: Seconds to wait before trying again.
+      schema: { type: integer }
+  schemas:
+    RoleKey:
+      type: string
+      enum: [viewer, contributor, author, editor, site_admin, company_admin]
+      description: >-
+        viewer=Subscriber (10), contributor=Contributor (20), author=Author (30),
+        editor=Editor (40), site_admin=Admin (50) on one site, company_admin=Admin (50)
+        as the company role. Group admin is never given here.
+    SiteAccess:
+      type: object
+      required: [siteId, role]
+      properties:
+        siteId: { type: string }
+        role:
+          oneOf:
+            - $ref: "#/components/schemas/RoleKey"
+            - type: "null"
+          description: null means the company role.
+    Grant:
+      type: object
+      required: [object, relation]
+      properties:
+        object: { type: string, example: "collection:01J8SITE/posts" }
+        relation:
+          type: string
+          description: A relation the resource's type defines, such as viewer, editor or publisher.
+          example: editor
+    InvitationInput:
+      type: object
+      required: [orgId, role]
+      properties:
+        orgId: { type: string }
+        role:
+          $ref: "#/components/schemas/RoleKey"
+          description: The company role. site_admin is refused here; give it per site.
+        sites:
+          type: array
+          maxItems: 50
+          items: { $ref: "#/components/schemas/SiteAccess" }
+          description: Every site with a different role. Omitted, unchanged; sites left out follow the company role.
+        grants:
+          type: array
+          maxItems: 50
+          items: { $ref: "#/components/schemas/Grant" }
+          description: Extra access. Omitted, unchanged. Needs multisite:access and multiSite.resourceAccess.
+        grantsMode: { type: string, enum: [merge, replace], default: merge }
+        teamIds:
+          type: array
+          maxItems: 50
+          items: { type: string }
+          description: The company's teams the person is in. Omitted, unchanged.
+        notify:
+          type: string
+          enum: [on_change, always, never]
+          default: on_change
+          description: on_change emails a pending invitation when it is created or changed. Members are emailed only with always.
+        source:
+          type: object
+          properties:
+            app: { const: console }
+            workspaceUserId: { type: string }
+    Invitation:
+      type: object
+      required:
+        [email, orgId, state, userId, role, emdashRole, sites, grants, teamIds, expiresAt, etag]
+      properties:
+        email: { type: string }
+        orgId: { type: string }
+        state: { type: string, enum: [pending, member, expired] }
+        userId: { type: [string, "null"] }
+        role: { $ref: "#/components/schemas/RoleKey" }
+        emdashRole: { type: integer, enum: [10, 20, 30, 40, 50] }
+        sites:
+          type: array
+          items:
+            type: object
+            properties:
+              siteId: { type: string }
+              role: { $ref: "#/components/schemas/RoleKey" }
+        grants: { type: array, items: { $ref: "#/components/schemas/Grant" } }
+        teamIds: { type: array, items: { type: string } }
+        expiresAt: { type: [string, "null"], format: date-time }
+        emailDelivery: { type: string, enum: [sent, daily_limit, rate_limited, failed, not_sent] }
+        inviteUrl: { type: string, description: Only when no email went out. Never log it. }
+        changed:
+          type: object
+          properties:
+            role: { type: boolean }
+            sites: { type: boolean }
+            grants: { type: boolean }
+            teams: { type: boolean }
+        etag: { type: string }
+    InvitationSummary:
+      type: object
+      properties:
+        email: { type: string }
+        orgId: { type: string }
+        state: { type: string, enum: [pending, member, expired] }
+        userId: { type: [string, "null"] }
+        role: { $ref: "#/components/schemas/RoleKey" }
+        emdashRole: { type: integer }
+        expiresAt: { type: [string, "null"], format: date-time }
+    Error:
+      type: object
+      properties:
+        error:
+          type: object
+          properties:
+            code: { type: string }
+            message: { type: string }
+            details: { type: object }
+  responses:
+    Error:
+      {
+        description: Error,
+        content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } },
+      }
+    RateLimited:
+      description: RATE_LIMITED, with details.scope (minute or hour) and details.retryAfter
+      headers: { Retry-After: { $ref: "#/components/headers/RetryAfter" } }
+      content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } }
+paths:
+  /multisite/roles:
+    get:
+      summary: The plain role catalogue
+      description: Scope multisite:read.
+      responses:
+        "200":
+          {
+            description: "{ data: { items: [{ key, name, description, emdashRole, emdashRoleName, scopes, grantable }] } }",
+          }
+  /multisite/invitations:
+    get:
+      summary: Invitations and memberships across the companies the caller manages
+      description: Scope multisite:people. 120 reads a minute per token.
+      parameters:
+        - {
+            name: state,
+            in: query,
+            schema: { type: string, enum: [pending, member, expired, all], default: pending },
+          }
+        - { name: orgId, in: query, schema: { type: string } }
+        - { name: q, in: query, description: Part of an email, schema: { type: string } }
+        - { name: cursor, in: query, schema: { type: string } }
+        - {
+            name: limit,
+            in: query,
+            schema: { type: integer, minimum: 1, maximum: 100, default: 50 },
+          }
+      responses:
+        "200": { description: "{ data: { items: InvitationSummary[], nextCursor? } }" }
+        "400": { $ref: "#/components/responses/Error" }
+        "429": { $ref: "#/components/responses/RateLimited" }
+  /multisite/invitations/{email}:
+    parameters:
+      - $ref: "#/components/parameters/Email"
+    get:
+      summary: One person's access to one company
+      parameters: [{ $ref: "#/components/parameters/OrgId" }]
+      responses:
+        "200":
+          {
+            description: "{ data: Invitation }, with an ETag header",
+            content: { application/json: { schema: { $ref: "#/components/schemas/Invitation" } } },
+          }
+        "404": { $ref: "#/components/responses/Error" }
+    put:
+      summary: Create or update, repeat-safe by company and email
+      description: >-
+        Scope multisite:people, plus multisite:access with grants. 60 writes a minute
+        and 600 an hour per token, besides the invitation email limits (30 a minute and
+        500 a day per company, 1,500 a day for the deployment). Reuses the member,
+        invitation, site role, team and grant handlers, so the last-admin guard and their
+        audit entries apply; each call also writes one invitation_upsert audit entry.
+      parameters:
+        - {
+            name: Idempotency-Key,
+            in: header,
+            description: Answers kept 24 hours,
+            schema: { type: string, maxLength: 100 },
+          }
+        - { name: If-Match, in: header, description: The etag last read, schema: { type: string } }
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: "#/components/schemas/InvitationInput" } } }
+      responses:
+        "200":
+          {
+            description: Updated or unchanged,
+            content: { application/json: { schema: { $ref: "#/components/schemas/Invitation" } } },
+          }
+        "201":
+          {
+            description: Created,
+            content: { application/json: { schema: { $ref: "#/components/schemas/Invitation" } } },
+          }
+        "400": { description: VALIDATION_ERROR, $ref: "#/components/responses/Error" }
+        "401": { description: NOT_AUTHENTICATED, $ref: "#/components/responses/Error" }
+        "403":
+          {
+            description: INSUFFICIENT_SCOPE,
+            FORBIDDEN or OAUTH_TOKEN_NOT_ALLOWED,
+            $ref: "#/components/responses/Error",
+          }
+        "404":
+          {
+            description: NOT_FOUND,
+            SITE_NOT_IN_ORG,
+            TEAM_NOT_IN_ORG or RESOURCE_NOT_IN_ORG,
+            $ref: "#/components/responses/Error",
+          }
+        "409": { description: ETAG_MISMATCH, LAST_ORG_ADMIN, $ref: "#/components/responses/Error" }
+        "422":
+          {
+            description: DOMAIN_NOT_ALLOWED,
+            RESOURCE_ACCESS_OFF or IDEMPOTENCY_KEY_REUSED,
+            $ref: "#/components/responses/Error",
+          }
+        "429": { $ref: "#/components/responses/RateLimited" }
+    delete:
+      summary: Revoke a pending invitation; with removeAccess=true, also remove a member
+      parameters:
+        - $ref: "#/components/parameters/OrgId"
+        - { name: removeAccess, in: query, schema: { type: boolean, default: false } }
+        - { name: source, in: query, schema: { type: string, enum: [console] } }
+      responses:
+        "200": { description: "{ data: { email, orgId, state: revoked | removed } }" }
+        "404": { $ref: "#/components/responses/Error" }
+        "409": { description: IS_MEMBER or LAST_ORG_ADMIN, $ref: "#/components/responses/Error" }
+        "429": { $ref: "#/components/responses/RateLimited" }
+  /multisite/invitations/{email}/resend:
+    parameters:
+      - $ref: "#/components/parameters/Email"
+    post:
+      summary: Renew for 7 days and email again
+      parameters:
+        - $ref: "#/components/parameters/OrgId"
+        - { name: Idempotency-Key, in: header, schema: { type: string, maxLength: 100 } }
+      responses:
+        "200": { description: "{ data: Invitation }" }
+        "404": { $ref: "#/components/responses/Error" }
+        "409": { description: IS_MEMBER, $ref: "#/components/responses/Error" }
+        "429": { $ref: "#/components/responses/RateLimited" }

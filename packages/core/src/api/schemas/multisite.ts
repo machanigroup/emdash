@@ -119,6 +119,47 @@ export const inviteEmailTestBody = z.object({ role });
 
 export const siteRoleBody = z.object({ role });
 
+const invitationRoleKey = z.enum([
+	"viewer",
+	"contributor",
+	"author",
+	"editor",
+	"site_admin",
+	"company_admin",
+]);
+
+export const invitationBody = z.object({
+	orgId: z.string().min(1).max(100),
+	role: invitationRoleKey,
+	sites: z
+		.array(z.object({ siteId: z.string().min(1).max(100), role: invitationRoleKey.nullable() }))
+		.max(50)
+		.optional(),
+	grants: z
+		.array(
+			z.object({
+				object: z.string().min(1).max(300),
+				relation: z.string().refine((relation) => RELATION_NAMES.has(relation), "Unknown relation"),
+			}),
+		)
+		.max(50)
+		.optional(),
+	grantsMode: z.enum(["merge", "replace"]).default("merge"),
+	teamIds: z.array(teamId).max(50).optional(),
+	notify: z.enum(["on_change", "always", "never"]).default("on_change"),
+	source: z
+		.object({ app: z.literal("console"), workspaceUserId: z.string().min(1).max(200).optional() })
+		.optional(),
+});
+
+export const invitationListQuery = z.object({
+	state: z.enum(["pending", "member", "expired", "all"]).default("pending"),
+	orgId: z.string().min(1).max(100).optional(),
+	q: z.string().trim().max(200).optional(),
+	cursor: z.string().max(500).optional(),
+	limit: z.coerce.number().int().min(1).max(100).default(50),
+});
+
 const auditBound = z.iso
 	.datetime({ offset: true, message: "must be an ISO 8601 datetime" })
 	.transform((value) => new Date(value).toISOString());
