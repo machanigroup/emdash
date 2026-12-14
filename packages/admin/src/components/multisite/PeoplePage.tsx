@@ -5,10 +5,9 @@
  * of the organizations they administer.
  */
 
-import { Badge, Button, Input, useKumoToastManager } from "@cloudflare/kumo";
+import { Badge, Button, useKumoToastManager } from "@cloudflare/kumo";
 import { plural } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
-import { MagnifyingGlass } from "@phosphor-icons/react";
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import * as React from "react";
@@ -20,7 +19,7 @@ import { formatRelativeTime } from "../../lib/utils.js";
 import { ConfirmDialog } from "../ConfirmDialog.js";
 import { DetailsPanel } from "../DetailsPanel.js";
 import { LoadError } from "../LoadError.js";
-import { PagedDataTable, type PagedColumn } from "../PagedDataTable.js";
+import { PagedDataTable, PagedTableSearch, type PagedColumn } from "../PagedDataTable.js";
 import { SettingsFrame } from "../settings/SettingsLayout.js";
 import { useRolesConfig } from "../users/useRolesConfig.js";
 
@@ -37,10 +36,8 @@ export function PeoplePage() {
 	const toastManager = useKumoToastManager();
 	const state = useListUrlState();
 	const submitted = state.get("q");
-	const [search, setSearch] = React.useState(submitted);
 	const [signingOut, setSigningOut] = React.useState<PersonSummary | null>(null);
 	const openId = state.get("person");
-	React.useEffect(() => setSearch(submitted), [submitted]);
 
 	const { cursor, limit } = cursorQuery(state);
 	const query = useQuery({
@@ -162,26 +159,12 @@ export function PeoplePage() {
 					empty={t`No one matches.`}
 					pagination={pagination}
 					toolbar={
-						<form
-							role="search"
-							className="flex min-w-0 flex-1 items-center gap-2"
-							onSubmit={(event) => {
-								event.preventDefault();
-								state.set({ q: search.trim(), cursor: null });
-							}}
-						>
-							<Input
-								size="sm"
-								className="min-w-0 flex-1"
-								aria-label={t`Search people`}
-								placeholder={t`Name or email`}
-								value={search}
-								onChange={(event) => setSearch(event.target.value)}
-							/>
-							<Button type="submit" size="sm" variant="secondary" icon={<MagnifyingGlass />}>
-								{t`Search`}
-							</Button>
-						</form>
+						<PagedTableSearch
+							value={submitted}
+							onSearch={(q) => state.set({ q, cursor: null })}
+							aria-label={t`Search people`}
+							placeholder={t`Name or email`}
+						/>
 					}
 				/>
 			)}

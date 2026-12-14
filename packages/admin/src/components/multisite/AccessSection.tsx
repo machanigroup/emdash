@@ -252,7 +252,7 @@ export function AccessSection({ org }: { org: OrganizationDetail }) {
 								</Select.Option>
 							))}
 						</Select>
-						<Button size="sm" icon={<Plus />} onClick={() => setGranting(true)}>
+						<Button icon={<Plus />} onClick={() => setGranting(true)}>
 							{t`Grant access`}
 						</Button>
 					</div>

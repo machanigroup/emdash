@@ -77,7 +77,6 @@ describe("OrganizationsPage", () => {
 			}),
 		);
 		await userEvent.fill(screen.getByLabelText("Search organizations"), "ac");
-		await screen.getByRole("button", { name: "Search" }).click();
 		await vi.waitFor(() =>
 			expect(api.fetchOrganizationsPage).toHaveBeenLastCalledWith({
 				cursor: undefined,
