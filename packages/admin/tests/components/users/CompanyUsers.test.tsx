@@ -122,7 +122,7 @@ async function open(org = organization()) {
 }
 
 /** Picks an option of an open select or menu with a DOM click. */
-async function choose(name: string | RegExp, role: "option" | "menuitem" = "option") {
+async function choose(name: string | RegExp, role: "option" | "menuitemradio" = "option") {
 	const option = page.getByRole(role, { name });
 	await expect.element(option.first()).toBeVisible();
 	(option.first().element() as HTMLElement).click();
@@ -156,11 +156,13 @@ describe("CompanyUsers", () => {
 
 	it("changes a role from the badge", async () => {
 		const screen = await open();
-		await screen
-			.getByRole("button", { name: "Role of Kavya Iyer: Author. Change role" })
-			.first()
-			.click();
-		await choose(/^Editor/, "menuitem");
+		const badge = screen.getByRole("button", { name: "Role of Kavya Iyer" });
+		await expect.element(badge.last()).toBeInTheDocument();
+		const visible = badge
+			.elements()
+			.find((element) => element.getBoundingClientRect().width > 0) as HTMLElement;
+		await userEvent.click(visible);
+		await choose(/^Editor/, "menuitemradio");
 		await vi.waitFor(() => expect(api.updateMemberRole).toHaveBeenCalledWith("org-1", "u-1", 40));
 	});
 

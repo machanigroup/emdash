@@ -86,14 +86,19 @@ export function RoleBadgeMenu({
 		<DropdownMenu>
 			<DropdownMenu.Trigger
 				disabled={disabled}
-				aria-label={label}
-				className="inline-flex cursor-pointer items-center rounded-full outline-none focus-visible:ring-2 focus-visible:ring-kumo-brand disabled:cursor-default disabled:opacity-60"
-			>
-				<Badge variant={ROLE_VARIANTS[config.color] ?? "neutral"} className="text-xs">
-					{t(config.label)}
-					<CaretDown aria-hidden="true" size={10} weight="bold" />
-				</Badge>
-			</DropdownMenu.Trigger>
+				render={
+					<button
+						type="button"
+						aria-label={label}
+						className="inline-flex cursor-pointer items-center rounded-full outline-none focus-visible:ring-2 focus-visible:ring-kumo-brand disabled:cursor-default disabled:opacity-60 pointer-coarse:min-h-10"
+					>
+						<Badge variant={ROLE_VARIANTS[config.color] ?? "neutral"} className="text-xs">
+							{t(config.label)}
+							<CaretDown aria-hidden="true" size={10} weight="bold" />
+						</Badge>
+					</button>
+				}
+			/>
 			<DropdownMenu.Content align="start">
 				<DropdownMenu.RadioGroup
 					value={String(role)}

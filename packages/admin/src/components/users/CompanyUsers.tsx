@@ -19,7 +19,7 @@ import {
 	useKumoToastManager,
 } from "@cloudflare/kumo";
 import { useLingui } from "@lingui/react/macro";
-import { CaretDown, Copy, UserPlus } from "@phosphor-icons/react";
+import { Copy, UserPlus } from "@phosphor-icons/react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import * as React from "react";
 
@@ -70,6 +70,7 @@ import {
 	TableToolbarSearch,
 } from "../TableToolbar.js";
 import { UserAvatar } from "../UserAvatar.js";
+import { RoleBadge, RoleBadgeMenu } from "./RoleBadge.js";
 
 const SITE_ADMIN = 50;
 const NO_ACCESS = 0;
@@ -90,24 +91,6 @@ const SITE_ROLE_KEYS: InvitationRoleKey[] = [
 ];
 
 type Tab = "people" | "invitations" | "teams" | "roles";
-
-/** The same colours as the native role badges, by role level. */
-function badgeVariant(level: number) {
-	if (level >= SITE_ADMIN) return "red" as const;
-	if (level >= 40) return "purple" as const;
-	if (level >= 30) return "green" as const;
-	if (level >= 20) return "blue" as const;
-	return "neutral" as const;
-}
-
-/** A role with its plain name, such as Company admin or Site admin. */
-function RoleBadge({ role, label }: { role: number; label: string }) {
-	return (
-		<Badge variant={badgeVariant(role)} className="text-xs">
-			{label}
-		</Badge>
-	);
-}
 
 function useCatalogue() {
 	return useQuery({
@@ -410,16 +393,11 @@ function PeopleTab({ org, siteId }: { org: OrganizationDetail; siteId: string | 
 							const extra = grantsFor(member.userId).length;
 							const badge = (
 								<RoleBadgeMenu
-									label={names.company(member.role)}
 									role={member.role}
+									scope="company"
+									label={t`Role of ${memberName(member)}`}
 									disabled={!org.canManageMembers || changeRole.isPending}
-									choices={COMPANY_ROLE_KEYS.map((key) => ({
-										value: names.levelOf(key),
-										label: names.company(names.levelOf(key)),
-										description: names.byKey.get(key)?.description ?? "",
-									}))}
 									onChange={(role) => changeRole.mutate({ userId: member.userId, role })}
-									name={memberName(member)}
 								/>
 							);
 							return (
@@ -512,57 +490,6 @@ function PeopleTab({ org, siteId }: { org: OrganizationDetail; siteId: string | 
 				onConfirm={() => removing && remove.mutate(removing.userId)}
 			/>
 		</div>
-	);
-}
-
-/** A role badge that opens a menu of roles, each with what it allows. */
-function RoleBadgeMenu({
-	label,
-	role,
-	choices,
-	disabled,
-	onChange,
-	name,
-}: {
-	label: string;
-	role: number;
-	choices: Array<{ value: number; label: string; description: string }>;
-	disabled?: boolean;
-	onChange: (role: number) => void;
-	name: string;
-}) {
-	const { t } = useLingui();
-	if (disabled) return <RoleBadge role={role} label={label} />;
-	return (
-		<DropdownMenu>
-			<DropdownMenu.Trigger
-				render={
-					<button
-						type="button"
-						className="inline-flex min-h-6 items-center gap-0.5 rounded-full pointer-coarse:min-h-10"
-						aria-label={t`Role of ${name}: ${label}. Change role`}
-					>
-						<RoleBadge role={role} label={label} />
-						<CaretDown aria-hidden="true" size={12} className="text-kumo-subtle" />
-					</button>
-				}
-			/>
-			<DropdownMenu.Content align="start">
-				{choices.map((choice) => (
-					<DropdownMenu.Item key={choice.value} onClick={() => onChange(choice.value)}>
-						<div className="grid max-w-72 gap-0.5 py-0.5">
-							<span className="font-medium">
-								{choice.label}
-								{choice.value === role && <span className="sr-only">{t` (current)`}</span>}
-							</span>
-							{choice.description && (
-								<span className="text-xs text-kumo-subtle">{choice.description}</span>
-							)}
-						</div>
-					</DropdownMenu.Item>
-				))}
-			</DropdownMenu.Content>
-		</DropdownMenu>
 	);
 }
 
@@ -811,7 +738,6 @@ function AccessPanel({
 
 function InvitationsTab({ org }: { org: OrganizationDetail }) {
 	const { t, i18n } = useLingui();
-	const names = useRoleNames();
 	const invalidate = useInvalidate();
 	const toastManager = useKumoToastManager();
 	const cancel = useMutation({
@@ -858,11 +784,11 @@ function InvitationsTab({ org }: { org: OrganizationDetail }) {
 								<td className="wrap-anywhere">
 									<bdi dir="ltr">{invite.email}</bdi>
 									<RowMeta>
-										<RoleBadge role={invite.role} label={names.company(invite.role)} />
+										<RoleBadge role={invite.role} scope="company" />
 									</RowMeta>
 								</td>
 								<td {...secondaryColumn}>
-									<RoleBadge role={invite.role} label={names.company(invite.role)} />
+									<RoleBadge role={invite.role} scope="company" />
 								</td>
 								<td className="whitespace-nowrap text-kumo-subtle" {...tertiaryColumn}>
 									{invite.expired
