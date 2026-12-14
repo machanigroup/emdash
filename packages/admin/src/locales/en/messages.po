@@ -378,7 +378,7 @@ msgid "{0, plural, one {# relation this content type takes part in} other {# rel
 msgstr "{0, plural, one {# relation this content type takes part in} other {# relations this content type takes part in}}"
 
 #. placeholder {0}: named.length
-#: packages/admin/src/components/settings/ReviewSettings.tsx:219
+#: packages/admin/src/components/settings/ReviewSettings.tsx:238
 msgid "{0, plural, one {# reviewer} other {# reviewers}}"
 msgstr "{0, plural, one {# reviewer} other {# reviewers}}"
 
@@ -884,7 +884,7 @@ msgstr "{completedCount} of {0} complete"
 msgid "{completedCount} of {0} uploads complete"
 msgstr "{completedCount} of {0} uploads complete"
 
-#: packages/admin/src/components/settings/ReviewSettings.tsx:127
+#: packages/admin/src/components/settings/ReviewSettings.tsx:132
 msgid "{count, plural, one {# approval} other {# approvals}}"
 msgstr "{count, plural, one {# approval} other {# approvals}}"
 
@@ -3072,9 +3072,9 @@ msgstr "an entry"
 #: packages/admin/src/components/settings/GeneralSettings.tsx:342
 #: packages/admin/src/components/settings/ItDashboardTokens.tsx:194
 #: packages/admin/src/components/settings/RestoreBackupSection.tsx:193
-#: packages/admin/src/components/settings/ReviewSettings.tsx:77
-#: packages/admin/src/components/settings/ReviewSettings.tsx:106
-#: packages/admin/src/components/settings/ReviewSettings.tsx:107
+#: packages/admin/src/components/settings/ReviewSettings.tsx:82
+#: packages/admin/src/components/settings/ReviewSettings.tsx:111
+#: packages/admin/src/components/settings/ReviewSettings.tsx:112
 #: packages/admin/src/components/settings/SecuritySettings.tsx:63
 #: packages/admin/src/components/settings/SecuritySettings.tsx:83
 #: packages/admin/src/components/settings/SecuritySettings.tsx:146
@@ -3274,11 +3274,11 @@ msgstr "Apply link"
 msgid "Approval requests"
 msgstr "Approval requests"
 
-#: packages/admin/src/components/settings/ReviewSettings.tsx:151
+#: packages/admin/src/components/settings/ReviewSettings.tsx:156
 msgid "Approvals"
 msgstr "Approvals"
 
-#: packages/admin/src/components/settings/ReviewSettings.tsx:152
+#: packages/admin/src/components/settings/ReviewSettings.tsx:157
 msgid "Approvals count for the draft that was reviewed. Any edit after an approval means the draft needs approving again."
 msgstr "Approvals count for the draft that was reviewed. Any edit after an approval means the draft needs approving again."
 
@@ -3286,7 +3286,7 @@ msgstr "Approvals count for the draft that was reviewed. Any edit after an appro
 msgid "Approvals needed before publishing, and who can approve"
 msgstr "Approvals needed before publishing, and who can approve"
 
-#: packages/admin/src/components/settings/ReviewSettings.tsx:156
+#: packages/admin/src/components/settings/ReviewSettings.tsx:161
 msgid "Approvals needed to publish"
 msgstr "Approvals needed to publish"
 
@@ -6393,7 +6393,7 @@ msgstr "Date Format"
 msgid "Date range"
 msgstr "Date range"
 
-#: packages/admin/src/components/settings/ReviewSettings.tsx:85
+#: packages/admin/src/components/settings/ReviewSettings.tsx:90
 msgid "Decide how many people must approve an entry before it can be published or scheduled on this site."
 msgstr "Decide how many people must approve an entry before it can be published or scheduled on this site."
 
@@ -9925,7 +9925,7 @@ msgstr "Failed to save email settings"
 msgid "Failed to save form"
 msgstr "Failed to save form"
 
-#: packages/admin/src/components/settings/ReviewSettings.tsx:76
+#: packages/admin/src/components/settings/ReviewSettings.tsx:81
 #: packages/admin/src/lib/api/review.ts:133
 msgid "Failed to save review settings"
 msgstr "Failed to save review settings"
@@ -12364,7 +12364,7 @@ msgstr "Leave without saving?"
 msgid "Left"
 msgstr "Left"
 
-#: packages/admin/src/components/settings/ReviewSettings.tsx:165
+#: packages/admin/src/components/settings/ReviewSettings.tsx:170
 msgid "Let people approve their own work"
 msgstr "Let people approve their own work"
 
@@ -12710,7 +12710,7 @@ msgstr "Loading sections..."
 #: packages/admin/src/components/PluginSettings.tsx:121
 #: packages/admin/src/components/settings/CropPresetSettings.tsx:103
 #: packages/admin/src/components/settings/GeneralSettings.tsx:330
-#: packages/admin/src/components/settings/ReviewSettings.tsx:95
+#: packages/admin/src/components/settings/ReviewSettings.tsx:100
 #: packages/admin/src/components/settings/SeoSettings.tsx:145
 #: packages/admin/src/components/settings/SocialSettings.tsx:100
 #: packages/admin/src/components/settings/UploadSettings.tsx:124
@@ -13792,7 +13792,7 @@ msgstr "Name or slug"
 msgid "Name the field and choose what it accepts."
 msgstr "Name the field and choose what it accepts."
 
-#: packages/admin/src/components/settings/ReviewSettings.tsx:201
+#: packages/admin/src/components/settings/ReviewSettings.tsx:206
 msgid "Name the reviewers of a collection to let only them approve its entries. Leave a collection empty to use the roles above."
 msgstr "Name the reviewers of a collection to let only them approve its entries. Leave a collection empty to use the roles above."
 
@@ -13800,7 +13800,7 @@ msgstr "Name the reviewers of a collection to let only them approve its entries.
 msgid "Name your section, then add its content in the editor."
 msgstr "Name your section, then add its content in the editor."
 
-#: packages/admin/src/components/settings/ReviewSettings.tsx:200
+#: packages/admin/src/components/settings/ReviewSettings.tsx:205
 msgid "Named reviewers"
 msgstr "Named reviewers"
 
@@ -14175,7 +14175,7 @@ msgstr "No changes match these filters."
 msgid "No collections configured"
 msgstr "No collections configured"
 
-#: packages/admin/src/components/settings/ReviewSettings.tsx:205
+#: packages/admin/src/components/settings/ReviewSettings.tsx:210
 msgid "No collections yet."
 msgstr "No collections yet."
 
@@ -14814,7 +14814,7 @@ msgstr "None (top level)"
 msgid "None sent"
 msgstr "None sent"
 
-#: packages/admin/src/components/settings/ReviewSettings.tsx:126
+#: packages/admin/src/components/settings/ReviewSettings.tsx:131
 msgid "None: publish without review"
 msgstr "None: publish without review"
 
@@ -15775,7 +15775,7 @@ msgstr "People shown publicly on this post."
 msgid "People to mention"
 msgstr "People to mention"
 
-#: packages/admin/src/components/settings/ReviewSettings.tsx:178
+#: packages/admin/src/components/settings/ReviewSettings.tsx:183
 msgid "People with these roles can approve entries in any collection that doesn't name its own reviewers."
 msgstr "People with these roles can approve entries in any collection that doesn't name its own reviewers."
 
@@ -16367,11 +16367,6 @@ msgstr "Publish now?"
 msgid "Publish, unpublish, schedule, and unschedule content"
 msgstr "Publish, unpublish, schedule, and unschedule content"
 
-#. js-lingui-explicit-id
-#: packages/admin/src/locales/server.ts:91
-msgid "visualEditing.published"
-msgstr "Published"
-
 #: packages/admin/src/components/calendar/CalendarEntry.tsx:43
 #: packages/admin/src/components/calendar/CalendarEntryPanel.tsx:228
 #: packages/admin/src/components/calendar/CalendarReleases.tsx:54
@@ -16390,6 +16385,11 @@ msgstr "Published"
 #: packages/admin/src/components/revisions/RevisionViewBar.tsx:177
 #: packages/admin/src/router.tsx:2097
 msgid "Published"
+msgstr "Published"
+
+#. js-lingui-explicit-id
+#: packages/admin/src/locales/server.ts:91
+msgid "visualEditing.published"
 msgstr "Published"
 
 #. placeholder {0}: formatPublishingInstantWithZone(release.publishedAt, i18n.locale)
@@ -17811,7 +17811,7 @@ msgstr "Review posts"
 msgid "Review proposed changes"
 msgstr "Review proposed changes"
 
-#: packages/admin/src/components/settings/ReviewSettings.tsx:72
+#: packages/admin/src/components/settings/ReviewSettings.tsx:77
 msgid "Review settings saved"
 msgstr "Review settings saved"
 
@@ -17840,7 +17840,7 @@ msgid "Reviewing…"
 msgstr "Reviewing…"
 
 #: packages/admin/src/components/Settings.tsx:84
-#: packages/admin/src/components/settings/ReviewSettings.tsx:84
+#: packages/admin/src/components/settings/ReviewSettings.tsx:89
 #: packages/admin/src/components/tasks/ForMePage.tsx:448
 #: packages/admin/src/router.tsx:3450
 #: packages/admin/src/router.tsx:3451
@@ -17978,7 +17978,7 @@ msgstr "Role updated for {0}."
 msgid "Roles"
 msgstr "Roles"
 
-#: packages/admin/src/components/settings/ReviewSettings.tsx:218
+#: packages/admin/src/components/settings/ReviewSettings.tsx:237
 msgid "Roles above"
 msgstr "Roles above"
 
@@ -23510,7 +23510,7 @@ msgstr "What’s tracked"
 msgid "When"
 msgstr "When"
 
-#: packages/admin/src/components/settings/ReviewSettings.tsx:171
+#: packages/admin/src/components/settings/ReviewSettings.tsx:176
 msgid "When off, the entry's author and whoever submitted it can't approve it."
 msgstr "When off, the entry's author and whoever submitted it can't approve it."
 
@@ -23566,7 +23566,7 @@ msgstr "While you edit, Show the site beside the editor previews your draft on t
 msgid "Who"
 msgstr "Who"
 
-#: packages/admin/src/components/settings/ReviewSettings.tsx:177
+#: packages/admin/src/components/settings/ReviewSettings.tsx:182
 msgid "Who can approve"
 msgstr "Who can approve"
 
