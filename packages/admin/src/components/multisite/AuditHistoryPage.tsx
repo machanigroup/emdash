@@ -22,6 +22,7 @@ import { retryUnlessTimeout, timeoutSignal } from "../../lib/api/query-timeout.j
 import type { RollbackTarget } from "../../lib/api/rollback.js";
 import { cursorQuery, useCursorPages, useListUrlState } from "../../lib/list-url-state.js";
 import { cn, formatDate } from "../../lib/utils.js";
+import { DateRangeFilter } from "../ContentList.js";
 import { DetailsPanel } from "../DetailsPanel.js";
 import { LoadError } from "../LoadError.js";
 import { PagedDataTable, type CursorPagination, type PagedColumn } from "../PagedDataTable.js";
@@ -512,6 +513,7 @@ export function AuditHistoryPage() {
 			{filter(t`Action`, action, actionItems, (next) => setFilter({ action: next }))}
 			<FilterField label={t`Collection`} className="@md:w-36">
 				<form
+					className="w-full"
 					onSubmit={(event) => {
 						event.preventDefault();
 						setFilter({ collection: collectionDraft.trim() || null });
@@ -519,6 +521,7 @@ export function AuditHistoryPage() {
 				>
 					<Input
 						size={FILTER_CONTROL_SIZE}
+						className="w-full min-w-0"
 						dir="ltr"
 						aria-label={t`Collection`}
 						placeholder={t`Collection`}
@@ -528,24 +531,10 @@ export function AuditHistoryPage() {
 					/>
 				</form>
 			</FilterField>
-			<FilterField label={t`From`} className="@md:w-36">
-				<Input
-					size={FILTER_CONTROL_SIZE}
-					type="date"
-					aria-label={t`From`}
-					value={from}
-					onChange={(event) => setFilter({ from: event.target.value || null })}
-				/>
-			</FilterField>
-			<FilterField label={t`To`} className="@md:w-36">
-				<Input
-					size={FILTER_CONTROL_SIZE}
-					type="date"
-					aria-label={t`To`}
-					value={to}
-					onChange={(event) => setFilter({ to: event.target.value || null })}
-				/>
-			</FilterField>
+			<DateRangeFilter
+				value={{ from, to }}
+				onChange={(range) => setFilter({ from: range.from || null, to: range.to || null })}
+			/>
 		</ToolbarFilters>
 	);
 
