@@ -154,14 +154,14 @@ describe("AccessSection", () => {
 
 	it("grants a person access to one entry", async () => {
 		const { screen } = await renderInShell(1280, 800);
-		await userEvent.click(screen.getByRole("button", { name: "Grant access" }));
-		const dialog = screen.getByRole("dialog", { name: "Grant access" });
+		await userEvent.click(screen.getByRole("button", { name: "Give extra access" }));
+		const dialog = screen.getByRole("dialog", { name: "Give extra access" });
 		await userEvent.click(dialog.getByRole("combobox", { name: "Who" }));
 		await userEvent.click(screen.getByRole("option", { name: "Ravi" }));
 		await userEvent.click(dialog.getByRole("combobox", { name: "Collection" }));
 		await userEvent.click(screen.getByRole("option", { name: "Posts" }));
 		await userEvent.fill(dialog.getByRole("textbox", { name: "Entry ID" }), "01JABC");
-		await userEvent.click(dialog.getByRole("button", { name: "Grant access" }));
+		await userEvent.click(dialog.getByRole("button", { name: "Give extra access" }));
 		await vi.waitFor(() =>
 			expect(api.grantAccess).toHaveBeenCalledWith("org-1", {
 				object: "entry:site-life/posts/01JABC",
@@ -189,16 +189,14 @@ describe("AccessSection", () => {
 	it("asks for a fresh sign-in when granting needs one", async () => {
 		api.grantAccess.mockRejectedValue(signInAgain());
 		const { screen } = await renderInShell(1280, 800);
-		await userEvent.click(screen.getByRole("button", { name: "Grant access" }));
-		const dialog = screen.getByRole("dialog", { name: "Grant access" });
+		await userEvent.click(screen.getByRole("button", { name: "Give extra access" }));
+		const dialog = screen.getByRole("dialog", { name: "Give extra access" });
 		await userEvent.click(dialog.getByRole("combobox", { name: "Who" }));
 		await userEvent.click(screen.getByRole("option", { name: "Ravi" }));
-		await userEvent.click(dialog.getByRole("button", { name: "Grant access" }));
+		await userEvent.click(dialog.getByRole("button", { name: "Give extra access" }));
 		await expect.element(screen.getByRole("dialog", { name: "Confirm it's you" })).toBeVisible();
 		await expect
-			.element(
-				screen.getByText("Changing resource access needs a sign-in from the last 5 minutes."),
-			)
+			.element(screen.getByText("Changing extra access needs a sign-in from the last 5 minutes."))
 			.toBeVisible();
 	});
 

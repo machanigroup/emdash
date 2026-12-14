@@ -1,6 +1,6 @@
 /**
  * Who changed what on every site of a multi-site deployment, from each site's
- * audit log, for Deployment Admins.
+ * audit log, for Group admins.
  */
 
 import { Button, Input, LinkButton, Select } from "@cloudflare/kumo";
@@ -22,6 +22,7 @@ import { retryUnlessTimeout, timeoutSignal } from "../../lib/api/query-timeout.j
 import type { RollbackTarget } from "../../lib/api/rollback.js";
 import { cursorQuery, useCursorPages, useListUrlState } from "../../lib/list-url-state.js";
 import { cn, formatDate } from "../../lib/utils.js";
+import { DateRangeFilter } from "../ContentList.js";
 import { DetailsPanel } from "../DetailsPanel.js";
 import { LoadError } from "../LoadError.js";
 import { PagedDataTable, type CursorPagination, type PagedColumn } from "../PagedDataTable.js";
@@ -62,7 +63,24 @@ const ACTION_SENTENCES: Record<string, Sentence> = {
 	rollback: (who, entry) => msg`${who} rolled ${entry} back to an earlier version`,
 	"media:upload": (who, entry) => msg`${who} uploaded ${entry}`,
 	"media:delete": (who, entry) => msg`${who} deleted the file ${entry}`,
+	org_member_add: (who) => msg`${who} added a member to a company`,
+	org_member_remove: (who) => msg`${who} removed a member from a company`,
+	org_member_role: (who) => msg`${who} changed a member's company role`,
+	fga_tuple_write: (who) => msg`${who} gave extra access`,
+	fga_tuple_delete: (who) => msg`${who} took back extra access`,
 };
+
+/**
+ * The key an action is described under: content actions may come with a `content:` prefix.
+ */
+function actionKey(action: string): string {
+	return action.startsWith("content:") ? action.slice("content:".length) : action;
+}
+
+/** An action without a description of its own, in words: "org_member_add" reads "org member add". */
+function readableAction(action: string): string {
+	return action.replace(/[:_]+/g, " ").trim();
+}
 
 /** The start of a local calendar day as an ISO datetime, or undefined for an empty input. */
 export function dayStart(value: string): string | undefined {
@@ -135,7 +153,7 @@ function RollbackCell({
 function useActionLabel() {
 	const { t, i18n } = useLingui();
 	return (entry: AuditEntry) => {
-		const label = ACTION_LABELS[entry.action];
+		const label = ACTION_LABELS[actionKey(entry.action)];
 		if (entry.action === "restore_version" && entry.restoredFrom) {
 			return t`Restored version from ${formatDate(entry.restoredFrom, i18n.locale, {
 				dateStyle: "medium",
@@ -148,7 +166,7 @@ function useActionLabel() {
 				timeStyle: "short",
 			})}`;
 		}
-		return label ? t(label) : entry.action;
+		return label ? t(label) : readableAction(entry.action);
 	};
 }
 
@@ -178,9 +196,9 @@ export function useActionSentence() {
 				? t`${name} rolled ${subject} back to the version from ${date}`
 				: t`${name} restored the version of ${subject} from ${date}`;
 		}
-		const sentence = ACTION_SENTENCES[entry.action];
+		const sentence = ACTION_SENTENCES[actionKey(entry.action)];
 		if (sentence) return t(sentence(name, subject));
-		const action = entry.action;
+		const action = readableAction(entry.action);
 		return t`${name}: ${action} ${subject}`;
 	};
 }
@@ -441,7 +459,7 @@ export function AuditHistoryPage() {
 	}, [items]);
 
 	const orgItems = {
-		[ANY]: t`All organizations`,
+		[ANY]: t`All companies`,
 		...Object.fromEntries((orgsQuery.data?.items ?? []).map((org) => [org.id, org.name])),
 	};
 	const siteItems = {
@@ -489,12 +507,13 @@ export function AuditHistoryPage() {
 				})
 			}
 		>
-			{filter(t`Organization`, orgId, orgItems, (next) => setFilter({ org: next, site: null }))}
+			{filter(t`Company`, orgId, orgItems, (next) => setFilter({ org: next, site: null }))}
 			{filter(t`Site`, siteId, siteItems, (next) => setFilter({ site: next }))}
 			{filter(t`User`, userId, userItems, (next) => setFilter({ user: next }))}
 			{filter(t`Action`, action, actionItems, (next) => setFilter({ action: next }))}
 			<FilterField label={t`Collection`} className="@md:w-36">
 				<form
+					className="w-full"
 					onSubmit={(event) => {
 						event.preventDefault();
 						setFilter({ collection: collectionDraft.trim() || null });
@@ -502,6 +521,7 @@ export function AuditHistoryPage() {
 				>
 					<Input
 						size={FILTER_CONTROL_SIZE}
+						className="w-full min-w-0"
 						dir="ltr"
 						aria-label={t`Collection`}
 						placeholder={t`Collection`}
@@ -511,24 +531,10 @@ export function AuditHistoryPage() {
 					/>
 				</form>
 			</FilterField>
-			<FilterField label={t`From`} className="@md:w-36">
-				<Input
-					size={FILTER_CONTROL_SIZE}
-					type="date"
-					aria-label={t`From`}
-					value={from}
-					onChange={(event) => setFilter({ from: event.target.value || null })}
-				/>
-			</FilterField>
-			<FilterField label={t`To`} className="@md:w-36">
-				<Input
-					size={FILTER_CONTROL_SIZE}
-					type="date"
-					aria-label={t`To`}
-					value={to}
-					onChange={(event) => setFilter({ to: event.target.value || null })}
-				/>
-			</FilterField>
+			<DateRangeFilter
+				value={{ from, to }}
+				onChange={(range) => setFilter({ from: range.from || null, to: range.to || null })}
+			/>
 		</ToolbarFilters>
 	);
 

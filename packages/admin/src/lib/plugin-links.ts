@@ -7,7 +7,7 @@ import {
 
 const ADMIN_PATH_PATTERN = /^\/[a-z0-9][a-z0-9/_-]*$/i;
 
-/** Admin screens only Deployment Admins can open. */
+/** Admin screens only Group admins can open. */
 const DEPLOYMENT_ADMIN_PATHS = ["/organizations/audit", "/organizations/health"];
 
 export function isDeploymentAdminPath(path: string): boolean {

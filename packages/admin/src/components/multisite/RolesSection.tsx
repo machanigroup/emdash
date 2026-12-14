@@ -583,7 +583,7 @@ function RoleHoldersDialog({
 			<LayerDialog.Content>
 				<LayerDialog.Title>{role ? t`Holders of ${role.name}` : t`Holders`}</LayerDialog.Title>
 				<LayerDialog.Description>
-					{t`A role given on one site comes before the person's built-in role there. Organization Admins keep full access.`}
+					{t`A role given on one site comes before the person's built-in role there. Company Admins keep full access.`}
 				</LayerDialog.Description>
 				<LayerDialog.Body>
 					<div className="grid gap-4">

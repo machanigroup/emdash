@@ -95,6 +95,7 @@ import {
 	type SiteDetail,
 	updateSite,
 } from "../../multisite/repository.js";
+import { NO_ACCESS, type SiteRoleLevel, toSiteRoleLevel } from "../../multisite/role-catalogue.js";
 import {
 	addTeamMember,
 	createTeam,
@@ -177,11 +178,17 @@ export type InviteEmailDelivery = "sent" | "daily_limit" | "rate_limited" | "fai
 export interface MultiSiteActor {
 	id: string;
 	role: RoleLevel;
+	/**
+	 * Set only by the invitations API for a Site admin, after it checked the
+	 * change stays inside the sites they run: lets that one call manage
+	 * members (`orgs:members`) of this one organization.
+	 */
+	siteAdminDelegation?: { orgId: string };
 }
 
-type Failure = Extract<ApiResult<never>, { success: false }>;
+export type Failure = Extract<ApiResult<never>, { success: false }>;
 
-function fail(
+export function fail(
 	code: string,
 	message: string,
 	status?: number,
@@ -202,7 +209,7 @@ function isDeploymentAdmin(actor: MultiSiteActor): boolean {
  * Records a membership or invitation change in the control plane's audit log.
  * A failed write is logged and doesn't undo the change.
  */
-async function audit(
+export async function audit(
 	ctx: MultiSiteHandlerContext,
 	actor: MultiSiteActor,
 	entry: Omit<CreateAuditLogInput, "actorId" | "actorIp" | "status">,
@@ -220,7 +227,7 @@ async function audit(
 	}
 }
 
-function fromError(error: unknown, fallback: string): Failure {
+export function fromError(error: unknown, fallback: string): Failure {
 	if (error instanceof MultiSiteError) {
 		switch (error.code) {
 			case "NOT_FOUND":
@@ -243,7 +250,7 @@ function fromError(error: unknown, fallback: string): Failure {
 }
 
 /** Null when `actor` may use `permission` in the organization, otherwise the failure to return. */
-async function checkOrgPermission(
+export async function checkOrgPermission(
 	ctx: MultiSiteHandlerContext,
 	actor: MultiSiteActor,
 	orgId: string,
@@ -252,6 +259,7 @@ async function checkOrgPermission(
 	const org = await getOrganization(ctx.controlPlane, orgId);
 	if (!org) return fail("NOT_FOUND", "Organization not found");
 	if (isDeploymentAdmin(actor)) return null;
+	if (permission === "orgs:members" && actor.siteAdminDelegation?.orgId === orgId) return null;
 	const role = await orgRoleFor(ctx.controlPlane, orgId, actor.id);
 	if (role === null) return fail("NOT_FOUND", "Organization not found");
 	if (!hasPermission({ role }, permission)) return fail("FORBIDDEN", "Insufficient permissions");
@@ -487,8 +495,11 @@ export interface OrgDetail {
 		userId: string;
 		email: string | null;
 		name: string | null;
+		avatarUrl: string | null;
+		/** When they last signed in, or null if never. */
+		lastLoginAt: string | null;
 		role: RoleLevel;
-		siteRoles: Array<{ siteId: string; role: RoleLevel }>;
+		siteRoles: Array<{ siteId: string; role: SiteRoleLevel }>;
 	}>;
 	invites: OrgInvite[];
 	/** The organization's teams, ordered by name. */
@@ -527,7 +538,7 @@ export async function handleGetOrg(
 			members.length > 0
 				? await ctx.accounts
 						.selectFrom("users")
-						.select(["id", "email", "name"])
+						.select(["id", "email", "name", "avatar_url", "last_login_at"])
 						.where(
 							"id",
 							"in",
@@ -566,6 +577,8 @@ export async function handleGetOrg(
 					...member,
 					email: byId.get(member.userId)?.email ?? null,
 					name: byId.get(member.userId)?.name ?? null,
+					avatarUrl: byId.get(member.userId)?.avatar_url ?? null,
+					lastLoginAt: byId.get(member.userId)?.last_login_at ?? null,
 				})),
 				invites,
 				teams,
@@ -795,7 +808,7 @@ async function countInviteEmail(ctx: MultiSiteHandlerContext, orgId: string): Pr
  * seconds and tries again, so a long list goes out in batches instead of
  * stopping partway.
  */
-async function emailThrottled(
+export async function emailThrottled(
 	ctx: MultiSiteHandlerContext,
 	orgId: string,
 ): Promise<Failure | null> {
@@ -868,7 +881,7 @@ async function writeInviteEmail(
  * in the audit log. Returns undefined when no email provider is active. The
  * message and its link are never logged.
  */
-async function deliverInviteEmail(
+export async function deliverInviteEmail(
 	ctx: MultiSiteHandlerContext,
 	actor: MultiSiteActor,
 	org: { id: string; name: string },
@@ -904,7 +917,7 @@ async function deliverInviteEmail(
 }
 
 /** Where an email's button goes for someone who signs in without an invitation link. */
-function adminLink(ctx: MultiSiteHandlerContext): string {
+export function adminLink(ctx: MultiSiteHandlerContext): string {
 	if (ctx.mail) return ctx.mail.brand.homeUrl;
 	return ctx.config.adminUrl
 		? `${ctx.config.adminUrl.replace(TRAILING_SLASH, "")}/_emdash/admin`
@@ -929,7 +942,14 @@ export async function handleAddMember(
 	ctx: MultiSiteHandlerContext,
 	actor: MultiSiteActor,
 	orgId: string,
-	input: { email: string; role: number; teamIds?: string[] },
+	input: {
+		email: string;
+		role: number;
+		teamIds?: string[];
+		notify?: boolean;
+		/** A Site admin's invitation: sites created later give the person no access. */
+		siteLimited?: boolean;
+	},
 ): Promise<ApiResult<AddMemberResult>> {
 	try {
 		const denied = await checkOrgPermission(ctx, actor, orgId, "orgs:members");
@@ -954,6 +974,7 @@ export async function handleAddMember(
 				role,
 				invitedBy: actor.id,
 				teamIds,
+				siteLimited: input.siteLimited === true,
 			});
 			await audit(ctx, actor, {
 				action: "org_invite_create",
@@ -962,13 +983,16 @@ export async function handleAddMember(
 				details: { email, role, expiresAt, ...teamDetails },
 			});
 			const inviteUrl = ctx.inviteAccount ? await ctx.inviteAccount(email, actor.id) : null;
-			const emailDelivery = await deliverInviteEmail(ctx, actor, org, {
-				to: email,
-				url: inviteUrl ?? adminLink(ctx),
-				role,
-				kind: "invite",
-				expiresAt,
-			});
+			const emailDelivery =
+				input.notify === false
+					? undefined
+					: await deliverInviteEmail(ctx, actor, org, {
+							to: email,
+							url: inviteUrl ?? adminLink(ctx),
+							role,
+							kind: "invite",
+							expiresAt,
+						});
 			return {
 				success: true,
 				data: {
@@ -981,7 +1005,9 @@ export async function handleAddMember(
 		if ((await orgRoleFor(ctx.controlPlane, orgId, account.id)) !== null) {
 			return fail("ALREADY_MEMBER", "This person is already a member", 409);
 		}
-		await setOrgMember(ctx.controlPlane, orgId, account.id, role);
+		await setOrgMember(ctx.controlPlane, orgId, account.id, role, {
+			siteLimited: input.siteLimited === true,
+		});
 		await audit(ctx, actor, {
 			action: "org_member_add",
 			resourceType: "organization",
@@ -1000,13 +1026,16 @@ export async function handleAddMember(
 				});
 			}
 		}
-		const emailDelivery = await deliverInviteEmail(ctx, actor, org, {
-			to: email,
-			url: adminLink(ctx),
-			role,
-			kind: "added",
-			expiresAt: null,
-		});
+		const emailDelivery =
+			input.notify === false
+				? undefined
+				: await deliverInviteEmail(ctx, actor, org, {
+						to: email,
+						url: adminLink(ctx),
+						role,
+						kind: "added",
+						expiresAt: null,
+					});
 		return {
 			success: true,
 			data: { status: "added", ...(emailDelivery ? { emailDelivery } : {}) },
@@ -1285,6 +1314,16 @@ export async function handleSetSiteRole(
 		if (!site) return fail("NOT_FOUND", "Site not found");
 		const denied = await checkOrgPermission(ctx, actor, site.orgId, "orgs:members");
 		if (denied) return denied;
+		if (role === NO_ACCESS) {
+			const orgRole = await orgRoleFor(ctx.controlPlane, site.orgId, userId);
+			if (orgRole !== null && orgRole >= Role.ADMIN) {
+				return fail(
+					"VALIDATION_ERROR",
+					"A Company admin has access to every site of the company",
+					400,
+				);
+			}
+		}
 		if (role === null) await clearSiteRoleOverride(ctx.controlPlane, siteId, userId);
 		else await setSiteRoleOverride(ctx.controlPlane, siteId, userId, role);
 		return { success: true, data: { userId } };
@@ -1349,7 +1388,7 @@ export interface PersonOrganization {
 	orgName: string;
 	role: RoleLevel;
 	/** Sites of the organization where the person has a different role. */
-	siteRoles: Array<{ siteId: string; siteName: string; role: RoleLevel }>;
+	siteRoles: Array<{ siteId: string; siteName: string; role: SiteRoleLevel }>;
 }
 
 export interface PersonSummary {
@@ -1509,7 +1548,7 @@ export async function handleListPeople(
 						.map((override) => ({
 							siteId: override.site_id,
 							siteName: override.site_name,
-							role: toRoleLevel(override.role),
+							role: toSiteRoleLevel(override.role),
 						})),
 				})),
 		}));
@@ -2067,7 +2106,7 @@ function isGrantFailure(value: FgaTuple | Failure): value is Failure {
  * Grants written then would take effect, unreviewed, the moment it's turned
  * on. Revoking only narrows access, so it works while it's off.
  */
-function resourceAccessOff(ctx: MultiSiteHandlerContext): Failure | null {
+export function resourceAccessOff(ctx: MultiSiteHandlerContext): Failure | null {
 	if (ctx.deployment.multiSite?.resourceAccess === true) return null;
 	return fail(
 		"RESOURCE_ACCESS_OFF",

@@ -5,3 +5,4 @@ export { UserList, UserListSkeleton } from "./UserList";
 export { UserDetail } from "./UserDetail";
 export { InviteUserModal } from "./InviteUserModal";
 export { SitePermissionsPanel } from "./SitePermissionsPanel";
+export { CompanyUsers, InvitePeopleDialog } from "./CompanyUsers.js";
