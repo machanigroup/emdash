@@ -1,5 +1,5 @@
 /**
- * The health of every site in a multi-site deployment, for Deployment Admins.
+ * The health of every site in a multi-site deployment, for Group admins.
  */
 
 import { Badge, Banner, Button, Loader } from "@cloudflare/kumo";

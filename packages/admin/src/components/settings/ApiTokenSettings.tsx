@@ -127,7 +127,7 @@ export const API_TOKEN_SCOPE_VALUES: {
 	{
 		scope: API_TOKEN_SCOPES.MultisiteRead,
 		label: msg`Read sites, people and teams`,
-		description: msg`Read sites, organizations, people, teams, roles, plugins and health. Deployment Admins only.`,
+		description: msg`Read sites, organizations, people, teams, roles, plugins and health. Group admins only.`,
 	},
 	{
 		scope: API_TOKEN_SCOPES.MultisiteSites,

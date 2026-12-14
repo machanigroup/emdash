@@ -1,9 +1,9 @@
 /**
  * Organizations of a multi-site deployment that the user belongs to, or every
- * organization for a deployment Admin.
+ * organization for a Group admin.
  */
 
-import { Badge, Banner, Button, Input, LayerDialog, useKumoToastManager } from "@cloudflare/kumo";
+import { Banner, Button, Input, LayerDialog, useKumoToastManager } from "@cloudflare/kumo";
 import { useLingui } from "@lingui/react/macro";
 import { ClockCounterClockwise, Heartbeat, ImagesSquare, Plus } from "@phosphor-icons/react";
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -21,6 +21,7 @@ import { DialogError, getMutationError } from "../DialogError.js";
 import { PagedDataTable, PagedTableSearch, type PagedColumn } from "../PagedDataTable.js";
 import { RouterLinkButton } from "../RouterLinkButton.js";
 import { SettingsFrame } from "../settings/SettingsLayout.js";
+import { RoleBadge } from "../users/RoleBadge.js";
 import { useRolesConfig } from "../users/useRolesConfig.js";
 import { slugFromName } from "./slug.js";
 
@@ -28,7 +29,7 @@ export function OrganizationsPage() {
 	const { t, i18n } = useLingui();
 	const { data: manifest } = useQuery({ queryKey: ["manifest"], queryFn: fetchManifest });
 	const groupLibrary = manifest?.multiSite?.groupLibrary === true;
-	const { getRoleLabel } = useRolesConfig();
+	const { getRoleLabel } = useRolesConfig("company");
 	const state = useListUrlState();
 	const submitted = state.get("q");
 	const queryClient = useQueryClient();
@@ -118,8 +119,7 @@ export function OrganizationsPage() {
 			key: "role",
 			label: t`Your role`,
 			width: "9rem",
-			render: (org) =>
-				org.role !== null ? <Badge variant="neutral">{getRoleLabel(org.role)}</Badge> : null,
+			render: (org) => (org.role !== null ? <RoleBadge scope="company" role={org.role} /> : null),
 			title: (org) => (org.role !== null ? getRoleLabel(org.role) : undefined),
 			hideable: true,
 		},
@@ -209,7 +209,7 @@ export function OrganizationsPage() {
 				<LayerDialog.Content>
 					<LayerDialog.Title>{t`New organization`}</LayerDialog.Title>
 					<LayerDialog.Description>
-						{t`You become the organization's Admin. Deployment Admins can then add its sites.`}
+						{t`You become the company's Company admin. Group admins can then add its sites.`}
 					</LayerDialog.Description>
 					<LayerDialog.Body>
 						<form id={formId} noValidate onSubmit={handleCreate} className="grid gap-4">

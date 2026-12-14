@@ -1,6 +1,6 @@
 /**
  * Who changed what on every site of a multi-site deployment, from each site's
- * audit log, for Deployment Admins.
+ * audit log, for Group admins.
  */
 
 import { Button, Input, LinkButton, Select } from "@cloudflare/kumo";

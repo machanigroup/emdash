@@ -1,5 +1,5 @@
 /**
- * One card per company of a multi-site deployment, for Deployment Admins.
+ * One card per company of a multi-site deployment, for Group admins.
  */
 
 import { Badge, Banner } from "@cloudflare/kumo";

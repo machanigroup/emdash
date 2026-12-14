@@ -1,5 +1,5 @@
 /**
- * The people, besides Deployment Admins, who add to, edit and delete from the
+ * The people, besides Group admins, who add to, edit and delete from the
  * Group library.
  */
 
@@ -57,7 +57,7 @@ export function BrandAdminsDialog({
 			<LayerDialog.Content size="sm">
 				<LayerDialog.Title>{t`Brand admins`}</LayerDialog.Title>
 				<LayerDialog.Description>
-					{t`Brand admins add, edit, replace and delete Group library media and brand kits. Deployment Admins always can.`}
+					{t`Brand admins add, edit, replace and delete Group library media and brand kits. Group admins always can.`}
 				</LayerDialog.Description>
 				<LayerDialog.Body>
 					<div className="grid gap-4">
