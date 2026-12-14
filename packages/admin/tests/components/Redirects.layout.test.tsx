@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { page } from "vitest/browser";
 
 import "../../dist/styles.css";
-import type { Redirect } from "../../src/lib/api/redirects.js";
+import type { NotFoundSummary, Redirect } from "../../src/lib/api/redirects.js";
 import { FITS, layoutOverflow, MAIN_COLUMN_WIDTHS } from "../utils/layout";
 import { render } from "../utils/render.js";
 
@@ -53,8 +53,32 @@ const cases = MAIN_COLUMN_WIDTHS.flatMap((width) =>
 );
 
 afterEach(async () => {
+	vi.mocked(fetch404Summary).mockResolvedValue([]);
 	await page.viewport(1280, 800);
 });
+
+const lastSeen = "2026-10-29T10:00:00.000Z";
+const lastSeenText = new Intl.DateTimeFormat("en").format(new Date(lastSeen));
+const hitsText = (count: number) => `${count.toLocaleString("en")} ${count === 1 ? "hit" : "hits"}`;
+
+/** The element showing a text: the table and the cards are both in the page, and the width shows one. */
+function shownText(container: Element, text: string) {
+	const element = [...container.querySelectorAll("*")].find(
+		(candidate) =>
+			candidate.childElementCount === 0 &&
+			candidate.textContent?.trim() === text &&
+			candidate.getClientRects().length > 0,
+	);
+	if (!element) throw new Error(`${text} isn't shown`);
+	return element;
+}
+
+function expectInside(element: Element, box: DOMRect) {
+	const bounds = element.getBoundingClientRect();
+	expect(bounds.width).toBeGreaterThan(0);
+	expect(bounds.left).toBeGreaterThanOrEqual(box.left);
+	expect(bounds.right).toBeLessThanOrEqual(box.right);
+}
 
 describe("Redirects layout", () => {
 	it.each(cases)("fits a %ipx column in %s without sideways scrolling", async (width, dir) => {
@@ -124,4 +148,68 @@ describe("Redirects layout", () => {
 		expect(opacity(shown(fifty[6]!.source))).toBeCloseTo(0.5);
 		expect(opacity(shown(fifty[0]!.destination))).toBe(1);
 	});
+});
+
+describe("Redirects at phone width", () => {
+	it.each(["ltr", "rtl"] as const)(
+		"shows each redirect's source, destination, code, hits and group in a 360px column in %s",
+		async (dir) => {
+			const screen = await render(
+				<Toasty>
+					<div data-testid="column" dir={dir} style={{ width: 360 }}>
+						<Redirects />
+					</div>
+				</Toasty>,
+			);
+			await expect.element(screen.getByText(fifty[0]!.source).first()).toBeInTheDocument();
+			const column = screen.getByTestId("column").element();
+			const box = column.getBoundingClientRect();
+			for (const item of fifty.slice(0, 3)) {
+				const texts = [item.source, item.destination, String(item.type), hitsText(item.hits)];
+				if (item.groupName) texts.push(item.groupName);
+				for (const text of texts) expectInside(shownText(column, text), box);
+			}
+			expect(layoutOverflow(column)).toEqual(FITS);
+		},
+	);
+
+	it.each(["ltr", "rtl"] as const)(
+		"shows each 404's path, hits, last visit and actions in a 360px column in %s",
+		async (dir) => {
+			const notFound: NotFoundSummary[] = [
+				{ path: `${longPath}-missing`, count: 12_345, lastSeen, topReferrer: null },
+				{ path: `/${"x".repeat(90)}`, count: 3, lastSeen, topReferrer: null },
+				{ path: "/team", count: 1, lastSeen, topReferrer: null },
+			];
+			vi.mocked(fetch404Summary).mockResolvedValue(notFound);
+			const screen = await render(
+				<Toasty>
+					<div data-testid="column" dir={dir} style={{ width: 360 }}>
+						<Redirects />
+					</div>
+				</Toasty>,
+			);
+			await screen.getByRole("tab", { name: "404 Errors" }).click();
+			await expect.element(screen.getByText("/team", { exact: true })).toBeVisible();
+			const column = screen.getByTestId("column").element();
+			const box = column.getBoundingClientRect();
+			for (const item of notFound) {
+				const path = shownText(column, item.path);
+				expectInside(path, box);
+				const cell = path.closest("td")!;
+				for (const text of [hitsText(item.count), lastSeenText]) {
+					expectInside(shownText(cell, text), box);
+				}
+				for (const name of [
+					`Create redirect for ${item.path}`,
+					`Mark ${item.path} as Gone (410)`,
+				]) {
+					const action = screen.getByRole("button", { name, exact: true });
+					await expect.element(action).toBeVisible();
+					expectInside(action.element(), box);
+				}
+			}
+			expect(layoutOverflow(column)).toEqual(FITS);
+		},
+	);
 });
