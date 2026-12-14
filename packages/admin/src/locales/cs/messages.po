@@ -1761,7 +1761,7 @@ msgstr ""
 msgid "1 post updated"
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:44
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:51
 msgid "1 year"
 msgstr "1 rok"
 
@@ -1797,7 +1797,7 @@ msgstr "3. Přejděte dolů k části „Hesla aplikací“"
 msgid "3. Select \"All content\""
 msgstr "3. Vyberte „Veškerý obsah“"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:42
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:49
 msgid "30 days"
 msgstr "30 dní"
 
@@ -1849,11 +1849,11 @@ msgstr "5. Zkopírujte vygenerované heslo"
 msgid "5. Upload the file here"
 msgstr "5. Nahrajte soubor sem"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:41
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:48
 msgid "7 days"
 msgstr "7 dní"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:43
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:50
 msgid "90 days"
 msgstr "90 dní"
 
@@ -2132,6 +2132,8 @@ msgstr ""
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:1685
 #: packages/admin/src/components/Redirects.tsx:356
 #: packages/admin/src/components/RelationList.tsx:99
+#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:286
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:367
 #: packages/admin/src/components/TaxonomyManager.tsx:1329
 #: packages/admin/src/routes/byline-schema.tsx:238
 #: packages/admin/src/routes/bylines.tsx:252
@@ -2356,8 +2358,8 @@ msgstr "Přidat vlastní odkaz"
 msgid "Add dark mode variant"
 msgstr ""
 
-#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:287
-#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:384
+#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:369
+#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:413
 msgid "Add Domain"
 msgstr "Přidat doménu"
 
@@ -2533,7 +2535,7 @@ msgstr "Přidat SEO metadata (titulek, popis, obrázek) a zahrnout do mapy webu"
 msgid "Add site"
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:135
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:142
 msgid "Add sites and organizations, and change a site's name, hostnames, logo and status."
 msgstr ""
 
@@ -2677,7 +2679,7 @@ msgstr ""
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:664
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:1320
 #: packages/admin/src/components/multisite/TeamsSection.tsx:364
-#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:384
+#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:413
 msgid "Adding..."
 msgstr "Přidávání..."
 
@@ -2706,7 +2708,7 @@ msgid "admin"
 msgstr "admin"
 
 #: packages/admin/src/components/multisite/AccessSection.tsx:65
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:174
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:181
 #: packages/admin/src/components/users/roleDefinitions.ts:42
 msgid "Admin"
 msgstr "Správce"
@@ -2917,7 +2919,7 @@ msgid "Allow multiple references"
 msgstr ""
 
 #: packages/admin/src/components/Settings.tsx:132
-#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:220
+#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:302
 msgid "Allow users from specific domains to sign up"
 msgstr "Povolit registraci uživatelům z určitých domén"
 
@@ -2930,7 +2932,8 @@ msgstr "Umožnit návštěvníkům komentovat obsah této kolekce"
 msgid "Allowed block types"
 msgstr ""
 
-#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:265
+#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:347
+#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:376
 #: packages/admin/src/router.tsx:3493
 msgid "Allowed Domains"
 msgstr "Povolené domény"
@@ -3046,11 +3049,11 @@ msgstr ""
 #: packages/admin/src/components/review/EntryReviewBar.tsx:148
 #: packages/admin/src/components/review/ReviewQueue.tsx:46
 #: packages/admin/src/components/review/ReviewQueue.tsx:47
-#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:161
-#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:191
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:309
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:310
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:616
+#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:180
+#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:210
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:414
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:415
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:656
 #: packages/admin/src/components/settings/BackupSettings.tsx:105
 #: packages/admin/src/components/settings/BackupSettings.tsx:125
 #: packages/admin/src/components/settings/BackupSettings.tsx:168
@@ -3226,8 +3229,9 @@ msgstr ""
 
 #: packages/admin/src/components/Settings.tsx:150
 #: packages/admin/src/components/Settings.tsx:154
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:287
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:433
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:392
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:537
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:539
 #: packages/admin/src/router.tsx:3507
 msgid "API Tokens"
 msgstr "API tokeny"
@@ -3481,7 +3485,7 @@ msgstr "Audio"
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:277
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:539
 #: packages/admin/src/components/multisite/OrganizationsPage.tsx:172
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:169
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:176
 #: packages/admin/src/router.tsx:3874
 msgid "Audit history"
 msgstr ""
@@ -4084,9 +4088,9 @@ msgstr ""
 #: packages/admin/src/components/releases/ReleaseFormDialog.tsx:146
 #: packages/admin/src/components/SectionPickerModal.tsx:131
 #: packages/admin/src/components/Sections.tsx:300
-#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:277
-#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:420
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:326
+#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:359
+#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:449
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:431
 #: packages/admin/src/components/settings/ChangeDomainDialog.tsx:216
 #: packages/admin/src/components/settings/ItDashboardTokens.tsx:102
 #: packages/admin/src/components/settings/SecuritySettings.tsx:194
@@ -4221,7 +4225,7 @@ msgstr "Změnit"
 msgid "Change <0>{0}</0> from <1>{1}</1> to <2>{2}</2>? They will lose access to higher-level features."
 msgstr "Změnit <0>{0}</0> z <1>{1}</1> na <2>{2}</2>? Ztratí přístup k pokročilejším funkcím."
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:160
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:167
 msgid "Change deployment settings such as the invitation email."
 msgstr ""
 
@@ -4254,7 +4258,7 @@ msgstr "Změnit obrázek"
 msgid "Change Logo"
 msgstr "Změnit logo"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:140
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:147
 msgid "Change members and their roles, invitations and custom roles, and sign people out."
 msgstr ""
 
@@ -5228,7 +5232,7 @@ msgstr "Nastavit pole"
 msgid "Configure the email provider, view pipeline status, and send test emails"
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:533
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:573
 #: packages/admin/src/components/settings/ItDashboardTokens.tsx:297
 msgid "Confirm"
 msgstr "Potvrdit"
@@ -5373,7 +5377,7 @@ msgstr ""
 msgid "Content languages"
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:59
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:66
 msgid "Content Read"
 msgstr "Čtení obsahu"
 
@@ -5437,7 +5441,7 @@ msgstr "Obsah využívající toto médium může zobrazovat nefunkční odkaz."
 msgid "Content was skipped because it already exists"
 msgstr "Obsah byl přeskočen, protože už existuje"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:64
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:71
 msgid "Content Write"
 msgstr "Zápis obsahu"
 
@@ -5513,7 +5517,7 @@ msgstr "Přispěvatel"
 msgid "Copied"
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:400
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:505
 #: packages/admin/src/components/settings/ItDashboardTokens.tsx:172
 #: packages/admin/src/components/users/InviteUserModal.tsx:169
 msgid "Copied to clipboard"
@@ -5561,7 +5565,7 @@ msgstr ""
 msgid "Copy slug"
 msgstr "Kopírovat slug"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:350
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:455
 msgid "Copy this token now — it won't be shown again."
 msgstr "Zkopírujte token nyní — znovu se nezobrazí."
 
@@ -5569,8 +5573,8 @@ msgstr "Zkopírujte token nyní — znovu se nezobrazí."
 msgid "Copy this token now. It won't be shown again. Paste it into mgneb desktop. It is stored in your Keychain, never on disk."
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:384
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:391
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:489
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:496
 #: packages/admin/src/components/settings/ItDashboardTokens.tsx:157
 #: packages/admin/src/components/settings/ItDashboardTokens.tsx:164
 msgid "Copy token"
@@ -5966,7 +5970,7 @@ msgstr "Vytvořit nabídku"
 msgid "Create new {singularLower}"
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:321
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:426
 msgid "Create New Token"
 msgstr "Vytvořit nový token"
 
@@ -5987,9 +5991,9 @@ msgid "Create passkey"
 msgstr ""
 
 #: packages/admin/src/components/Settings.tsx:155
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:288
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:322
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:426
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:393
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:427
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:531
 msgid "Create personal access tokens for programmatic API access"
 msgstr "Vytvořte osobní přístupové tokeny pro programový přístup k API"
 
@@ -6053,8 +6057,8 @@ msgstr ""
 msgid "Create team"
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:330
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:691
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:435
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:731
 #: packages/admin/src/components/settings/ItDashboardTokens.tsx:225
 msgid "Create Token"
 msgstr "Vytvořit token"
@@ -6087,7 +6091,7 @@ msgstr "Vytvořte první položku"
 msgid "Create your first reusable content section to get started."
 msgstr "Začněte vytvořením první opakovaně použitelné sekce obsahu."
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:150
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:157
 msgid "Create, change and delete teams and their members."
 msgstr ""
 
@@ -6096,15 +6100,15 @@ msgstr ""
 msgid "Create, update, and delete content"
 msgstr "Vytvářet, upravovat a mazat obsah"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:95
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:102
 msgid "Create, update, and delete navigation menus"
 msgstr "Vytvářet, upravovat a mazat navigační nabídky"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:90
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:97
 msgid "Create, update, and delete taxonomy terms"
 msgstr "Vytvářet, upravovat a mazat položky taxonomie"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:65
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:72
 msgid "Create, update, delete content"
 msgstr "Vytvářet, upravovat, mazat obsah"
 
@@ -6112,7 +6116,8 @@ msgstr "Vytvářet, upravovat, mazat obsah"
 #: packages/admin/src/components/ContentSettingsPanel.tsx:1142
 #: packages/admin/src/components/ContentTypeEditor.tsx:694
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:34
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:461
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:336
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:382
 #: packages/admin/src/components/settings/ItDashboardTokens.tsx:244
 #: packages/admin/src/components/users/UserDetail.tsx:223
 msgid "Created"
@@ -6162,7 +6167,7 @@ msgstr "Vytváření oříznuté kopie..."
 #: packages/admin/src/components/Redirects.tsx:305
 #: packages/admin/src/components/RelationFormPanel.tsx:148
 #: packages/admin/src/components/Sections.tsx:306
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:691
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:731
 #: packages/admin/src/components/settings/ItDashboardTokens.tsx:225
 #: packages/admin/src/components/TaxonomyManager.tsx:1023
 #: packages/admin/src/components/Widgets.tsx:530
@@ -6403,12 +6408,13 @@ msgctxt "button style"
 msgid "Default"
 msgstr ""
 
-#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:371
-#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:404
+#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:282
+#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:400
+#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:433
 msgid "Default Role"
 msgstr "Výchozí role"
 
-#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:317
+#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:296
 msgid "Default role:"
 msgstr "Výchozí role:"
 
@@ -6521,7 +6527,7 @@ msgstr ""
 #: packages/admin/src/components/RelationList.tsx:236
 #: packages/admin/src/components/RelationsPanel.tsx:212
 #: packages/admin/src/components/Sections.tsx:540
-#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:343
+#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:271
 #: packages/admin/src/components/settings/BackupSettings.tsx:342
 #: packages/admin/src/components/TaxonomyManager.tsx:445
 #: packages/admin/src/components/Widgets.tsx:888
@@ -6839,7 +6845,7 @@ msgstr "Odmítnout"
 msgid "Deployment Admin"
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:159
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:166
 msgid "Deployment settings"
 msgstr ""
 
@@ -7075,7 +7081,7 @@ msgstr ""
 #: packages/admin/src/components/editor/ImageUploadExtension.ts:117
 #: packages/admin/src/components/editorial/MarginComments.tsx:543
 #: packages/admin/src/components/EditorPreviewPane.tsx:495
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:359
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:464
 #: packages/admin/src/components/settings/ItDashboardTokens.tsx:133
 msgid "Dismiss"
 msgstr "Zavřít"
@@ -7161,11 +7167,12 @@ msgstr "Dokumenty"
 msgid "Does not equal"
 msgstr ""
 
-#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:362
+#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:279
+#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:391
 msgid "Domain"
 msgstr "Doména"
 
-#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:103
+#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:122
 msgid "Domain added successfully"
 msgstr "Doména byla přidána"
 
@@ -7173,11 +7180,11 @@ msgstr "Doména byla přidána"
 msgid "Domain changed to {url}"
 msgstr ""
 
-#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:127
+#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:146
 msgid "Domain removed"
 msgstr "Doména odebrána"
 
-#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:118
+#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:137
 msgid "Domain updated"
 msgstr "Doména aktualizována"
 
@@ -7223,7 +7230,7 @@ msgstr "Stáhnout {0}"
 msgid "Download a complete backup of your site: all content (including drafts and trash), collections, taxonomies, menus, widgets, media metadata, and site settings. User accounts and secrets are never included."
 msgstr "Stáhněte si kompletní zálohu webu: veškerý obsah (včetně konceptů a koše), kolekce, taxonomie, nabídky, widgety, metadata médií a nastavení webu. Uživatelské účty ani tajné údaje nejsou součástí zálohy."
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:115
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:122
 msgid "Download a copy of the entire site, including drafts, media, settings, and author emails. Admin includes this; choose it instead of Admin to give an agent narrower access."
 msgstr ""
 
@@ -7460,7 +7467,7 @@ msgstr "např. application/zip nebo .pdf"
 msgid "e.g. import, blog"
 msgstr "např. import, blog"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:624
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:664
 msgid "e.g., CI/CD Pipeline"
 msgstr "např. CI/CD Pipeline"
 
@@ -7546,7 +7553,7 @@ msgstr "Upravit"
 #: packages/admin/src/components/RelationList.tsx:183
 #: packages/admin/src/components/RelationsPanel.tsx:203
 #: packages/admin/src/components/Sections.tsx:512
-#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:331
+#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:258
 #: packages/admin/src/components/TaxonomyManager.tsx:386
 #: packages/admin/src/components/TaxonomyManager.tsx:715
 #: packages/admin/src/routes/byline-schema.tsx:405
@@ -7620,7 +7627,7 @@ msgstr ""
 msgid "Edit dark mode asset"
 msgstr ""
 
-#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:397
+#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:426
 msgid "Edit Domain"
 msgstr "Upravit doménu"
 
@@ -8077,6 +8084,7 @@ msgstr "Zapnout sledování pro indexaci stávajícího obsahu a udržování ak
 #: packages/admin/src/components/Redirects.tsx:295
 #: packages/admin/src/components/Redirects.tsx:681
 #: packages/admin/src/components/Redirects.tsx:831
+#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:278
 msgid "Enabled"
 msgstr "Povoleno"
 
@@ -8112,11 +8120,11 @@ msgstr ""
 msgid "Enter a domain such as example.com, without a path or port"
 msgstr ""
 
-#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:59
+#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:64
 msgid "Enter a domain such as example.com."
 msgstr ""
 
-#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:58
+#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:63
 msgid "Enter a domain."
 msgstr ""
 
@@ -8469,7 +8477,7 @@ msgstr ""
 msgid "Example: {pattern} → {preview}"
 msgstr ""
 
-#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:363
+#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:392
 #: packages/admin/src/components/settings/ChangeDomainDialog.tsx:163
 msgid "example.com"
 msgstr ""
@@ -8514,8 +8522,9 @@ msgstr ""
 msgid "Expires {expires}"
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:468
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:677
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:343
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:386
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:717
 #: packages/admin/src/components/settings/ItDashboardTokens.tsx:212
 #: packages/admin/src/components/settings/ItDashboardTokens.tsx:249
 msgid "Expiry"
@@ -8606,7 +8615,7 @@ msgstr ""
 msgid "Failed to activate block type version"
 msgstr ""
 
-#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:159
+#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:178
 msgid "Failed to add domain"
 msgstr "Nepodařilo se přidat doménu"
 
@@ -9418,8 +9427,8 @@ msgstr ""
 msgid "Failed to load admin"
 msgstr "Nepodařilo se načíst administraci"
 
-#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:254
-#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:255
+#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:336
+#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:337
 msgid "Failed to load allowed domains"
 msgstr "Nepodařilo se načíst povolené domény"
 
@@ -10117,7 +10126,7 @@ msgstr ""
 msgid "Failed to update content"
 msgstr ""
 
-#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:189
+#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:208
 msgid "Failed to update domain"
 msgstr "Nepodařilo se aktualizovat doménu"
 
@@ -10672,7 +10681,7 @@ msgstr "Plná velikost"
 msgid "Full access"
 msgstr "Plný přístup"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:175
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:182
 msgid "Full admin access"
 msgstr "Plný přístup správce"
 
@@ -10722,7 +10731,7 @@ msgstr ""
 msgid "Give a role"
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:145
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:152
 msgid "Give and take back access to sites, collections and entries. Not part of the IT dashboard preset."
 msgstr ""
 
@@ -10835,7 +10844,7 @@ msgstr "Ověření pro Google"
 msgid "Grant access"
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:144
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:151
 msgid "Grant resource access"
 msgstr ""
 
@@ -11082,8 +11091,8 @@ msgstr ""
 msgid "Hide the site beside the editor"
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:371
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:378
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:476
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:483
 #: packages/admin/src/components/settings/ItDashboardTokens.tsx:144
 #: packages/admin/src/components/settings/ItDashboardTokens.tsx:151
 msgid "Hide token"
@@ -11427,7 +11436,7 @@ msgstr "Importovat {0}"
 msgid "Import a site package"
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:125
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:132
 msgid "Import a site package into this site while it is empty, overwriting its initial setup. Admin includes this; choose it instead of Admin to give an agent narrower access."
 msgstr ""
 
@@ -11767,11 +11776,11 @@ msgstr "Nainstalovat"
 msgid "Install {0} on {1}"
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:154
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:161
 msgid "Install and remove plugins"
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:155
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:162
 msgid "Install and remove plugins from the plugin store on a site."
 msgstr ""
 
@@ -11906,7 +11915,7 @@ msgstr "Pozvěte prvního člena týmu"
 msgid "Invited"
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:110
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:117
 msgid "Invoke MCP tools from all enabled plugins"
 msgstr "Volat MCP nástroje ze všech povolených pluginů"
 
@@ -11914,7 +11923,7 @@ msgstr "Volat MCP nástroje ze všech povolených pluginů"
 msgid "Invoke MCP tools from the {pluginId} plugin"
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:668
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:708
 msgid "Invoke only this plugin's enabled MCP tools"
 msgstr "Volat pouze povolené MCP nástroje tohoto pluginu"
 
@@ -11938,7 +11947,7 @@ msgstr ""
 msgid "It can't be deleted while a site uses it."
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:632
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:672
 #: packages/admin/src/components/settings/ItDashboardTokens.tsx:114
 msgid "IT dashboard (mgneb desktop)"
 msgstr ""
@@ -12281,7 +12290,7 @@ msgstr "Poslední aktualizace"
 msgid "Last updated (default)"
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:476
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:355
 #: packages/admin/src/components/settings/ItDashboardTokens.tsx:254
 #: packages/admin/src/components/settings/PasskeyItem.tsx:136
 msgid "Last used"
@@ -12749,8 +12758,8 @@ msgstr "Načítání widgetů..."
 #: packages/admin/src/components/review/ReviewQueue.tsx:41
 #: packages/admin/src/components/revisions/RevisionRollbackDialog.tsx:138
 #: packages/admin/src/components/SandboxedPluginPage.tsx:185
-#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:230
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:298
+#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:312
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:403
 #: packages/admin/src/components/settings/BackupSettings.tsx:156
 #: packages/admin/src/components/settings/EmailSettings.tsx:192
 #: packages/admin/src/components/settings/LandingPageSetting.tsx:72
@@ -12938,11 +12947,11 @@ msgstr "Spravovat navigační nabídky webu"
 msgid "Manage organizations"
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:139
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:146
 msgid "Manage people and roles"
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:134
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:141
 msgid "Manage sites"
 msgstr ""
 
@@ -12951,7 +12960,7 @@ msgstr ""
 msgid "Manage store"
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:149
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:156
 msgid "Manage teams"
 msgstr ""
 
@@ -13162,7 +13171,7 @@ msgstr ""
 msgid "Media pagination"
 msgstr "Stránkování médií"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:69
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:76
 msgid "Media Read"
 msgstr "Čtení médií"
 
@@ -13204,7 +13213,7 @@ msgstr "Sledování využití médií se nastavuje"
 msgid "Media usage tracking needs attention"
 msgstr "Sledování využití médií vyžaduje pozornost"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:74
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:81
 msgid "Media Write"
 msgstr "Zápis médií"
 
@@ -13309,7 +13318,7 @@ msgstr "Nabídky"
 msgid "Menus ({0})"
 msgstr "Nabídky ({0})"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:94
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:101
 msgid "Menus Manage"
 msgstr "Správa nabídek"
 
@@ -13339,7 +13348,7 @@ msgstr "Obsah meta tagu pro ověření v Google Search Console"
 msgid "Meta titles, descriptions, and social images"
 msgstr "Meta názvy, popisy a obrázky pro sociální sítě"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:587
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:627
 #: packages/admin/src/components/settings/ItDashboardTokens.tsx:109
 msgid "mgneb desktop"
 msgstr ""
@@ -13405,7 +13414,7 @@ msgstr "Moderování"
 msgid "Moderation Signals"
 msgstr "Signály moderování"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:85
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:92
 msgid "Modify collection schemas"
 msgstr "Upravovat schémata kolekcí"
 
@@ -13730,6 +13739,7 @@ msgstr "Můj skvělý blog"
 #: packages/admin/src/components/multisite/RolesSection.tsx:381
 #: packages/admin/src/components/multisite/TeamsSection.tsx:212
 #: packages/admin/src/components/releases/ReleaseFormDialog.tsx:104
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:332
 #: packages/admin/src/components/settings/CropPresetSettings.tsx:175
 #: packages/admin/src/components/TaxonomyManager.tsx:726
 #: packages/admin/src/components/TaxonomyManager.tsx:977
@@ -13817,6 +13827,8 @@ msgstr ""
 #: packages/admin/src/components/dashboard/AllCompanies.tsx:153
 #: packages/admin/src/components/multisite/PeoplePage.tsx:127
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:257
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:350
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:362
 #: packages/admin/src/components/users/UserDetail.tsx:240
 #: packages/admin/src/components/users/UserList.tsx:198
 #: packages/plugins/forms/src/admin.tsx:501
@@ -14059,7 +14071,7 @@ msgstr ""
 msgid "No alt text"
 msgstr "Bez alternativního textu"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:505
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:546
 msgid "No API tokens yet. Create one to get started."
 msgstr "Zatím žádné API tokeny. Začněte vytvořením prvního."
 
@@ -14216,7 +14228,7 @@ msgstr ""
 msgid "No domain yet. The site can't be visited until it has one."
 msgstr ""
 
-#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:353
+#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:383
 msgid "No domains configured. Users must be invited individually."
 msgstr "Nejsou nastaveny žádné domény. Uživatele je nutné zvát jednotlivě."
 
@@ -14273,7 +14285,7 @@ msgstr ""
 msgid "No exact match on this site"
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:40
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:47
 msgid "No expiry"
 msgstr "Bez omezení platnosti"
 
@@ -15939,7 +15951,7 @@ msgid "Plugin MCP access updated"
 msgstr "Přístup pluginu k MCP aktualizován"
 
 #: packages/admin/src/components/DeviceAuthorizePage.tsx:497
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:109
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:116
 msgid "Plugin MCP Tools"
 msgstr "MCP nástroje pluginů"
 
@@ -16003,8 +16015,8 @@ msgid "Plugin store"
 msgstr ""
 
 #. placeholder {0}: plugin.name
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:663
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:666
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:703
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:706
 msgid "Plugin tools: {0}"
 msgstr "Nástroje pluginu: {0}"
 
@@ -16491,7 +16503,7 @@ msgstr ""
 msgid "Read and change email your site sends"
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:170
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:177
 msgid "Read and export the audit history of every site."
 msgstr ""
 
@@ -16499,7 +16511,7 @@ msgstr ""
 msgid "Read and restore trashed content"
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:165
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:172
 msgid "Read and retry webhook deliveries and change endpoints."
 msgstr ""
 
@@ -16507,7 +16519,7 @@ msgstr ""
 msgid "Read collection and field definitions"
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:80
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:87
 msgid "Read collection schemas"
 msgstr "Číst schémata kolekcí"
 
@@ -16515,7 +16527,7 @@ msgstr "Číst schémata kolekcí"
 msgid "Read comment bodies, author email addresses, pseudonymous IP hashes, user agents, and moderation metadata"
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:60
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:67
 msgid "Read content entries"
 msgstr "Číst položky obsahu"
 
@@ -16523,7 +16535,7 @@ msgstr "Číst položky obsahu"
 msgid "Read media file contents"
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:70
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:77
 msgid "Read media files"
 msgstr "Číst soubory médií"
 
@@ -16543,15 +16555,15 @@ msgstr ""
 msgid "Read selected unsaved editor content after you explicitly invoke the plugin"
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:100
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:107
 msgid "Read site settings"
 msgstr "Číst nastavení webu"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:130
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:137
 msgid "Read sites, organizations, people, teams, roles, plugins and health. Deployment Admins only."
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:129
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:136
 msgid "Read sites, people and teams"
 msgstr ""
 
@@ -16989,11 +17001,11 @@ msgstr ""
 msgid "Remove dark mode variant"
 msgstr ""
 
-#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:440
+#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:469
 msgid "Remove Domain"
 msgstr "Odebrat doménu"
 
-#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:438
+#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:467
 msgid "Remove Domain?"
 msgstr "Odebrat doménu?"
 
@@ -17183,7 +17195,7 @@ msgstr ""
 #: packages/admin/src/components/plugin-store/DeploymentPluginStorePage.tsx:147
 #: packages/admin/src/components/plugin-store/DeploymentPluginStorePage.tsx:231
 #: packages/admin/src/components/plugin-store/SitePluginStorePage.tsx:79
-#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:441
+#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:470
 #: packages/admin/src/components/settings/PasskeyItem.tsx:185
 msgid "Removing..."
 msgstr "Odebírání…"
@@ -17835,16 +17847,15 @@ msgstr ""
 msgid "Revisions"
 msgstr "Revize"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:282
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:285
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:497
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:309
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:312
 #: packages/admin/src/components/settings/ItDashboardTokens.tsx:271
 #: packages/admin/src/components/settings/ItDashboardTokens.tsx:296
 msgid "Revoke token"
 msgstr "Odvolat token"
 
 #. placeholder {0}: token.name
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:495
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:326
 #: packages/admin/src/components/settings/ItDashboardTokens.tsx:269
 msgid "Revoke token {0}"
 msgstr ""
@@ -17854,12 +17865,12 @@ msgstr ""
 msgid "Revoke token: {0}"
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:531
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:571
 #: packages/admin/src/components/settings/ItDashboardTokens.tsx:295
 msgid "Revoke?"
 msgstr "Odvolat?"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:534
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:574
 #: packages/admin/src/components/settings/ItDashboardTokens.tsx:298
 msgid "Revoking..."
 msgstr "Odvolávání..."
@@ -18090,7 +18101,7 @@ msgstr ""
 #: packages/admin/src/components/Redirects.tsx:307
 #: packages/admin/src/components/releases/ReleaseFormDialog.tsx:148
 #: packages/admin/src/components/SaveButton.tsx:51
-#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:426
+#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:455
 #: packages/admin/src/components/tasks/TaskDialog.tsx:141
 #: packages/admin/src/components/Widgets.tsx:1069
 msgid "Save"
@@ -18239,7 +18250,7 @@ msgstr ""
 #: packages/admin/src/components/RelationFormPanel.tsx:151
 #: packages/admin/src/components/releases/ReleaseFormDialog.tsx:148
 #: packages/admin/src/components/SaveButton.tsx:52
-#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:426
+#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:455
 #: packages/admin/src/components/settings/EmailSettings.tsx:325
 #: packages/admin/src/components/tasks/TaskDialog.tsx:141
 #: packages/admin/src/components/TaxonomyManager.tsx:827
@@ -18379,16 +18390,16 @@ msgstr "Změny schématu"
 msgid "Schema preparation failed"
 msgstr "Příprava schématu selhala"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:79
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:86
 msgid "Schema Read"
 msgstr "Čtení schématu"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:84
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:91
 msgid "Schema Write"
 msgstr "Zápis schématu"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:454
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:641
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:333
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:681
 #: packages/admin/src/components/settings/ItDashboardTokens.tsx:206
 msgid "Scopes"
 msgstr "Rozsahy"
@@ -18985,13 +18996,13 @@ msgstr ""
 msgid "Selection actions"
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:635
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:675
 msgid "Selects the multi-site and audit scopes, for 30 days."
 msgstr ""
 
 #: packages/admin/src/components/Settings.tsx:131
-#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:219
-#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:241
+#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:301
+#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:323
 #: packages/admin/src/router.tsx:3494
 msgid "Self-Signup Domains"
 msgstr "Domény pro samoregistraci"
@@ -19227,11 +19238,11 @@ msgstr "Nastavování..."
 msgid "Settings"
 msgstr "Nastavení"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:104
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:111
 msgid "Settings Manage"
 msgstr "Nastavení – správa"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:99
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:106
 msgid "Settings Read"
 msgstr "Nastavení – čtení"
 
@@ -19361,8 +19372,8 @@ msgstr ""
 msgid "Show thumbnails"
 msgstr "Zobrazit náhledy"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:371
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:378
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:476
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:483
 #: packages/admin/src/components/settings/ItDashboardTokens.tsx:144
 #: packages/admin/src/components/settings/ItDashboardTokens.tsx:151
 msgid "Show token"
@@ -19617,7 +19628,7 @@ msgstr ""
 msgid "Site didn't answer ({status})"
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:114
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:121
 msgid "Site Export"
 msgstr ""
 
@@ -19645,11 +19656,11 @@ msgstr "identita webu použita (název, podtitulek, logo)"
 msgid "Site identity, logo, favicon, and reading preferences"
 msgstr "Identita webu, logo, ikona webu a nastavení zobrazování obsahu"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:124
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:131
 msgid "Site Import"
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:119
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:126
 msgid "Site Import Analysis"
 msgstr ""
 
@@ -20429,7 +20440,7 @@ msgstr ""
 msgid "Taxonomies"
 msgstr "Taxonomie"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:89
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:96
 msgid "Taxonomies Manage"
 msgstr "Taxonomie – správa"
 
@@ -21366,7 +21377,7 @@ msgstr ""
 msgid "This doesn't look like a valid migration key. Generate a new one in the plugin and paste the full string starting with \"em1.\"."
 msgstr "Toto nevypadá jako platný migrační klíč. Vygenerujte nový v pluginu a vložte celý řetězec začínající „em1.“."
 
-#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:134
+#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:153
 msgid "This domain is already in the list. Enter a different one."
 msgstr ""
 
@@ -21954,12 +21965,12 @@ msgstr ""
 
 #. placeholder {0}: created.info.name
 #. placeholder {0}: newToken.info.name
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:347
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:452
 #: packages/admin/src/components/settings/ItDashboardTokens.tsx:126
 msgid "Token created: {0}"
 msgstr "Token vytvořen: {0}"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:621
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:661
 #: packages/admin/src/components/settings/ItDashboardTokens.tsx:200
 msgid "Token Name"
 msgstr "Název tokenu"
@@ -22563,11 +22574,11 @@ msgid "Update scheduled"
 msgstr ""
 
 #. placeholder {0}: editingDomain?.domain
-#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:399
+#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:428
 msgid "Update settings for {0}"
 msgstr "Aktualizovat nastavení pro {0}"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:105
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:112
 msgid "Update site settings"
 msgstr "Aktualizovat nastavení webu"
 
@@ -22669,7 +22680,7 @@ msgstr "Nahrát soubor exportu"
 msgid "Upload an image to get started"
 msgstr "Začněte nahráním obrázku"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:75
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:82
 msgid "Upload and delete media"
 msgstr "Nahrávat a mazat média"
 
@@ -22734,7 +22745,7 @@ msgstr ""
 msgid "Upload rules saved"
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:120
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:127
 msgid "Upload site packages and check whether they can be imported. Admin includes this; choose it instead of Admin to give an agent narrower access."
 msgstr ""
 
@@ -23011,7 +23022,7 @@ msgid "User"
 msgstr "Uživatel"
 
 #. placeholder {0}: manifest?.authMode
-#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:242
+#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:324
 msgid "User access is managed by an external provider ({0}). Self-signup domain settings are not available when using external authentication."
 msgstr "Přístup uživatelů spravuje externí poskytovatel ({0}). Při použití externího ověřování nejsou nastavení domén pro samoregistraci dostupná."
 
@@ -23051,11 +23062,11 @@ msgstr "Uživatelé"
 msgid "Users are not transferred. Choose the user on this site who should own each author’s content. Content of authors you don’t map will have no author."
 msgstr ""
 
-#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:48
+#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:50
 msgid "Users from <0>{domain}</0> will no longer be able to sign up without an invite. Existing users are not affected."
 msgstr ""
 
-#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:266
+#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:348
 msgid "Users with email addresses from these domains can sign up without an invite. They will be assigned the specified role automatically."
 msgstr "Uživatelé s e-mailovými adresami z těchto domén se mohou registrovat bez pozvánky. Automaticky jim bude přiřazena zvolená role."
 
@@ -23371,7 +23382,7 @@ msgstr ""
 msgid "Webhook URL (optional)"
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:164
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:171
 msgid "Webhooks"
 msgstr ""
 

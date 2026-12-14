@@ -38,8 +38,10 @@ import {
 	useSingleFlight,
 	useTakenValue,
 } from "../../lib/dialog-form.js";
+import { useListUrlState, useLoadedPages } from "../../lib/list-url-state.js";
 import { ConfirmDialog } from "../ConfirmDialog.js";
 import { DialogError, getMutationError } from "../DialogError.js";
+import { PagedDataTable, type PagedColumn } from "../PagedDataTable.js";
 import { SettingRow, SettingsFrame, SettingsSection } from "./SettingsLayout.js";
 import { useAllowedDomainsRolesConfig } from "./useAllowedDomainsRolesConfig.js";
 
@@ -52,12 +54,24 @@ export function DomainRemovalMessage({ domain }: { domain: string }) {
 	);
 }
 
+/** The table brings its own frame, so the section adds none around it. */
+const TABLE_SECTION = "divide-y-0 overflow-visible rounded-none border-0 bg-transparent";
+
 const DOMAIN_PATTERN = /^[a-zA-Z0-9][a-zA-Z0-9-]*(\.[a-zA-Z0-9-]+)+$/;
 
 function domainProblem(domain: string): MessageDescriptor | undefined {
 	if (!domain) return msg`Enter a domain.`;
 	if (!DOMAIN_PATTERN.test(domain)) return msg`Enter a domain such as example.com.`;
 	return undefined;
+}
+
+/** A domain's name, kept left to right in right-to-left layouts. */
+function domainName(domain: AllowedDomain) {
+	return (
+		<span className="truncate font-medium">
+			<bdi dir="ltr">{domain.domain}</bdi>
+		</span>
+	);
 }
 
 export function AllowedDomainsSettings() {
@@ -89,6 +103,11 @@ export function AllowedDomainsSettings() {
 		queryKey: ["allowed-domains"],
 		queryFn: fetchAllowedDomains,
 		enabled: !isExternalAuth && !manifestLoading,
+	});
+	const listState = useListUrlState();
+	const { rows: domainRows, pagination: domainPagination } = useLoadedPages({
+		state: listState,
+		rows: domains ?? [],
 	});
 
 	const createMutation = useMutation({
@@ -216,6 +235,69 @@ export function AllowedDomainsSettings() {
 		if (deletingDomain) deleteMutation.mutate(deletingDomain);
 	};
 
+	const domainSwitch = (domain: AllowedDomain) => (
+		<Switch
+			checked={domain.enabled}
+			onCheckedChange={() => handleToggleEnabled(domain)}
+			disabled={updateMutation.isPending}
+			aria-label={domain.domain}
+		/>
+	);
+	const domainActions = (domain: AllowedDomain) => (
+		<span className="inline-flex items-center gap-1">
+			<Button
+				variant="ghost"
+				shape="square"
+				size="sm"
+				onClick={() => {
+					updateMutation.reset();
+					setEditRole(domain.defaultRole);
+					setEditingDomain(domain);
+				}}
+				disabled={updateMutation.isPending}
+				aria-label={t`Edit ${domain.domain}`}
+			>
+				<Pencil className="h-4 w-4" />
+			</Button>
+			<Button
+				variant="ghost"
+				shape="square"
+				size="sm"
+				onClick={() => {
+					deleteMutation.reset();
+					setDeletingDomain(domain.domain);
+				}}
+				disabled={deleteMutation.isPending}
+				aria-label={t`Delete ${domain.domain}`}
+			>
+				<Trash className="h-4 w-4 text-kumo-danger" />
+			</Button>
+		</span>
+	);
+	const domainColumns: PagedColumn<AllowedDomain>[] = [
+		{ key: "enabled", label: t`Enabled`, width: "5.5rem", render: domainSwitch },
+		{ key: "domain", label: t`Domain`, render: domainName, title: (domain) => domain.domain },
+		{
+			key: "role",
+			label: t`Default Role`,
+			width: "10rem",
+			render: (domain) => getRoleLabel(domain.defaultRole),
+		},
+		{ key: "actions", label: t`Actions`, width: "6rem", align: "end", render: domainActions },
+	];
+	const domainCard = (domain: AllowedDomain) => (
+		<>
+			<span className="flex min-w-0 items-center gap-3">
+				{domainSwitch(domain)}
+				<span className="min-w-0 flex-1 truncate">{domainName(domain)}</span>
+				{domainActions(domain)}
+			</span>
+			<span className="min-w-0 truncate text-xs text-kumo-subtle">
+				{t`Default role:`} {getRoleLabel(domain.defaultRole)}
+			</span>
+		</>
+	);
+
 	const title = t`Self-Signup Domains`;
 	const description = t`Allow users from specific domains to sign up`;
 
@@ -288,73 +370,20 @@ export function AllowedDomainsSettings() {
 						</Button>
 					)
 				}
-				contentClassName={
-					domains && domains.length > 0 ? undefined : "border-2 border-dashed border-kumo-subtle/60"
-				}
+				contentClassName={TABLE_SECTION}
 			>
-				{domains && domains.length > 0 ? (
-					domains.map((domain) => (
-						<SettingRow
-							key={domain.domain}
-							className={domain.enabled ? undefined : "bg-kumo-tint/50"}
-						>
-							<div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-								<div className="flex min-w-0 items-start gap-3">
-									<Switch
-										checked={domain.enabled}
-										onCheckedChange={() => handleToggleEnabled(domain)}
-										disabled={updateMutation.isPending}
-										aria-labelledby={`allowed-domain-${domain.domain}`}
-									/>
-									<div className="min-w-0">
-										<div
-											id={`allowed-domain-${domain.domain}`}
-											className="break-words text-sm font-medium"
-										>
-											<bdi dir="ltr">{domain.domain}</bdi>
-										</div>
-										<div className="text-sm leading-5 text-kumo-subtle">
-											{t`Default role:`} {getRoleLabel(domain.defaultRole)}
-										</div>
-									</div>
-								</div>
-								<div className="flex shrink-0 self-end items-center gap-1 sm:self-center">
-									<Button
-										variant="ghost"
-										shape="square"
-										onClick={() => {
-											updateMutation.reset();
-											setEditRole(domain.defaultRole);
-											setEditingDomain(domain);
-										}}
-										disabled={updateMutation.isPending}
-										aria-label={t`Edit ${domain.domain}`}
-									>
-										<Pencil className="h-4 w-4" />
-									</Button>
-									<Button
-										variant="ghost"
-										shape="square"
-										onClick={() => {
-											deleteMutation.reset();
-											setDeletingDomain(domain.domain);
-										}}
-										disabled={deleteMutation.isPending}
-										aria-label={t`Delete ${domain.domain}`}
-									>
-										<Trash className="h-4 w-4 text-kumo-danger" />
-									</Button>
-								</div>
-							</div>
-						</SettingRow>
-					))
-				) : (
-					<SettingRow className="py-8 text-center text-sm text-kumo-subtle">
-						{t`No domains configured. Users must be invited individually.`}
-					</SettingRow>
-				)}
+				<PagedDataTable
+					label={t`Allowed Domains`}
+					columns={domainColumns}
+					rows={domainRows}
+					rowKey={(domain) => domain.domain}
+					card={domainCard}
+					pagination={domainPagination}
+					preferencesKey="allowed-domains"
+					empty={t`No domains configured. Users must be invited individually.`}
+				/>
 				{isAddingDomain && (
-					<SettingRow>
+					<SettingRow className="mt-3 rounded-xl border border-kumo-line bg-kumo-base">
 						<form noValidate onSubmit={handleAddDomain} className="grid gap-4">
 							<div className="grid items-start gap-4 sm:grid-cols-2">
 								<Input
