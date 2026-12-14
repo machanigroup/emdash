@@ -90,6 +90,8 @@ A Site admin who isn't a Company admin may call `PUT` for the sites they run, wi
 - can't make anyone a Company admin, add teams, or give extra access outside their sites;
 - can't change someone who is already a member, or an invitation that gives access to another site. Those need a Company admin.
 
+Sites the company adds later give such a person no access either, while the invitation is pending and after it becomes a membership. A Company admin lifts that limit by setting the invitation again, or by setting a member's `sites`; people invited at company level follow their company role on new sites, as before.
+
 The summary audit entry names the sites as `asSiteAdminOf`.
 
 ## Other routes

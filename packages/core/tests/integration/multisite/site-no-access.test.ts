@@ -186,6 +186,49 @@ describeEachDialect("no access on one site, and Site admins inviting", (dialect)
 		expect(JSON.parse(String(summary.details))).toMatchObject({ asSiteAdminOf: [siteA] });
 	});
 
+	it("gives someone a Site admin invited no access to sites added later", async () => {
+		ok(await handleSetSiteRole(ctx, admin, siteA, ravi.id, Role.ADMIN));
+		const base = { orgId, role: "author" as const, notify: "never" as const };
+		ok(
+			await handleUpsertInvitation(ctx, ravi, "kavya@example.com", {
+				...base,
+				sites: [{ siteId: siteA, role: null }],
+			}),
+		);
+		ok(await handleUpsertInvitation(ctx, admin, "omar@example.com", base));
+		ok(await handleUpsertInvitation(ctx, ravi, "lena@example.com", base));
+
+		const addSite = async (slug: string) =>
+			ok(
+				await handleCreateSite(ctx, admin, orgId, {
+					slug,
+					name: slug,
+					databaseRef: "brand-a",
+					hostnames: [`${slug}.example`],
+				}),
+			).id;
+		// Added while the invitations are pending, and after they're accepted.
+		const siteD = await addSite("site-d");
+		await acceptOrgInvites(cp, "user-kavya", "kavya@example.com");
+		await acceptOrgInvites(cp, "user-omar", "omar@example.com");
+		const siteE = await addSite("site-e");
+
+		for (const site of [siteD, siteE]) {
+			expect(await resolveEffectiveRole(cp, site, "user-kavya")).toBeNull();
+			expect(await resolveEffectiveRole(cp, site, "user-omar")).toBe(Role.AUTHOR);
+			expect(await resolveEffectiveRole(cp, site, ravi.id)).toBe(Role.AUTHOR);
+			expect(await resolveEffectiveRole(cp, site, priya.id)).toBe(Role.ADMIN);
+		}
+		expect(await resolveEffectiveRole(cp, siteA, "user-kavya")).toBe(Role.AUTHOR);
+
+		// A company-level change to a pending invitation lifts the limit.
+		ok(await handleUpsertInvitation(ctx, admin, "lena@example.com", base));
+		await acceptOrgInvites(cp, "user-lena", "lena@example.com");
+		const siteF = await addSite("site-f");
+		expect(await resolveEffectiveRole(cp, siteF, "user-lena")).toBe(Role.AUTHOR);
+		expect(await resolveEffectiveRole(cp, siteF, "user-kavya")).toBeNull();
+	});
+
 	it("refuses a Site admin anything outside their sites", async () => {
 		ok(await handleSetSiteRole(ctx, admin, siteA, ravi.id, Role.ADMIN));
 		const base = { orgId, role: "author" as const, notify: "never" as const };

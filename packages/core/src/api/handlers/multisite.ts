@@ -937,7 +937,14 @@ export async function handleAddMember(
 	ctx: MultiSiteHandlerContext,
 	actor: MultiSiteActor,
 	orgId: string,
-	input: { email: string; role: number; teamIds?: string[]; notify?: boolean },
+	input: {
+		email: string;
+		role: number;
+		teamIds?: string[];
+		notify?: boolean;
+		/** A Site admin's invitation: sites created later give the person no access. */
+		siteLimited?: boolean;
+	},
 ): Promise<ApiResult<AddMemberResult>> {
 	try {
 		const denied = await checkOrgPermission(ctx, actor, orgId, "orgs:members");
@@ -962,6 +969,7 @@ export async function handleAddMember(
 				role,
 				invitedBy: actor.id,
 				teamIds,
+				siteLimited: input.siteLimited === true,
 			});
 			await audit(ctx, actor, {
 				action: "org_invite_create",
@@ -992,7 +1000,9 @@ export async function handleAddMember(
 		if ((await orgRoleFor(ctx.controlPlane, orgId, account.id)) !== null) {
 			return fail("ALREADY_MEMBER", "This person is already a member", 409);
 		}
-		await setOrgMember(ctx.controlPlane, orgId, account.id, role);
+		await setOrgMember(ctx.controlPlane, orgId, account.id, role, {
+			siteLimited: input.siteLimited === true,
+		});
 		await audit(ctx, actor, {
 			action: "org_member_add",
 			resourceType: "organization",
