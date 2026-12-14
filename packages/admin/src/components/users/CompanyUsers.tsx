@@ -539,7 +539,7 @@ function RoleBadgeMenu({
 				render={
 					<button
 						type="button"
-						className="inline-flex min-h-6 items-center gap-0.5 rounded-full"
+						className="inline-flex min-h-6 items-center gap-0.5 rounded-full pointer-coarse:min-h-10"
 						aria-label={t`Role of ${name}: ${label}. Change role`}
 					>
 						<RoleBadge role={role} label={label} />
@@ -576,10 +576,12 @@ function PanelSection({
 	children: React.ReactNode;
 }) {
 	return (
-		<section className="grid gap-3 border-b border-kumo-line pb-5 last:border-b-0">
+		<section className="grid min-w-0 gap-3 border-b border-kumo-line pb-5 last:border-b-0">
 			<div>
 				<h3 className="text-sm font-semibold">{title}</h3>
-				{description && <p className="mt-0.5 text-sm text-kumo-subtle">{description}</p>}
+				{description && (
+					<p className="mt-0.5 text-sm text-pretty wrap-anywhere text-kumo-subtle">{description}</p>
+				)}
 			</div>
 			{children}
 		</section>
@@ -642,8 +644,8 @@ function AccessPanel({
 
 	return (
 		<DetailsPanel title={memberName(member)} onClose={onClose}>
-			<div className="grid gap-5">
-				<p className="text-sm text-kumo-subtle">
+			<div className="grid min-w-0 grid-cols-1 gap-5">
+				<p className="text-sm wrap-anywhere text-kumo-subtle">
 					{member.email && <bdi dir="ltr">{member.email}</bdi>}
 					{member.email && " · "}
 					{org.name}
@@ -652,7 +654,7 @@ function AccessPanel({
 					title={t`Role`}
 					description={t`Applies to every ${org.name} site unless a site says otherwise.`}
 				>
-					<div role="radiogroup" aria-label={t`Role`} className="grid gap-2">
+					<div role="radiogroup" aria-label={t`Role`} className="grid min-w-0 grid-cols-1 gap-2">
 						{COMPANY_ROLE_KEYS.map((key) => {
 							const level = names.levelOf(key);
 							const checked = member.role === level;
@@ -671,9 +673,9 @@ function AccessPanel({
 										disabled={!canManage || role.isPending}
 										onChange={() => role.mutate(level)}
 									/>
-									<span className="grid gap-0.5">
+									<span className="grid min-w-0 gap-0.5">
 										<span className="text-sm font-medium">{names.company(level)}</span>
-										<span className="text-xs text-kumo-subtle">
+										<span className="text-xs text-pretty wrap-anywhere text-kumo-subtle">
 											{names.byKey.get(key)?.description}
 										</span>
 									</span>
@@ -696,8 +698,10 @@ function AccessPanel({
 								...(isCompanyAdmin ? [] : [[String(NO_ACCESS), t`No access`]]),
 							]);
 							return (
-								<div key={site.id} className="flex flex-wrap items-center justify-between gap-2">
-									<span className="min-w-0 truncate text-sm">{site.name}</span>
+								<div key={site.id} className="grid min-w-0 gap-1">
+									<span className="min-w-0 text-sm wrap-anywhere" aria-hidden="true">
+										{site.name}
+									</span>
 									<Select
 										aria-label={t`Role on ${site.name}`}
 										value={value}
@@ -710,7 +714,7 @@ function AccessPanel({
 											})
 										}
 										items={items}
-										className="min-h-10 w-56 max-w-full"
+										className="min-h-10 w-full"
 									>
 										{Object.entries(items).map(([itemValue, label]) => (
 											<Select.Option key={itemValue} value={itemValue}>
@@ -789,8 +793,12 @@ function AccessPanel({
 				)}
 				<DialogError message={error} />
 				{canManage && (
-					<div className="flex items-center justify-between gap-3">
-						<Button variant="ghost" className="text-kumo-danger" onClick={onRemove}>
+					<div className="flex flex-wrap items-center justify-between gap-3">
+						<Button
+							variant="ghost"
+							className="h-auto min-h-10 max-w-full whitespace-normal text-start wrap-anywhere text-kumo-danger"
+							onClick={onRemove}
+						>
 							{t`Remove from ${org.name}`}
 						</Button>
 						<span className="text-xs text-kumo-subtle">{t`Saved as you change it`}</span>
