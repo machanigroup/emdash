@@ -446,6 +446,38 @@ async function withOtherSitesClosed(
 	];
 }
 
+/**
+ * Keeps the "limited to these sites" mark in step with who last set the
+ * person's access: a Site admin's invitation keeps it, and a company-level
+ * change clears it (for a member, only when it sets their sites), so sites
+ * the company adds later follow the company role again.
+ */
+async function markSiteLimited(
+	ctx: MultiSiteHandlerContext,
+	orgId: string,
+	email: string,
+	current: Snapshot,
+	bySiteAdmin: boolean,
+	input: InvitationInput,
+): Promise<void> {
+	if (current.state === "member") {
+		if (bySiteAdmin || !input.sites || !current.userId) return;
+		await ctx.controlPlane
+			.updateTable("_emdash_org_members")
+			.set({ site_limited: 0 })
+			.where("org_id", "=", orgId)
+			.where("user_id", "=", current.userId)
+			.execute();
+		return;
+	}
+	await ctx.controlPlane
+		.updateTable("_emdash_org_invites")
+		.set({ site_limited: bySiteAdmin ? 1 : 0 })
+		.where("org_id", "=", orgId)
+		.where("email", "=", email)
+		.execute();
+}
+
 function isFailure<T>(result: ApiResult<T>): result is Failure {
 	return !result.success;
 }
@@ -633,6 +665,7 @@ export async function handleUpsertInvitation(
 				role: desired.role,
 				teamIds: desired.teamIds,
 				notify: notify !== "never",
+				siteLimited: siteAdminSites !== null,
 			});
 			if (isFailure(added)) return added;
 			if (added.data.status === "invited") {
@@ -731,6 +764,7 @@ export async function handleUpsertInvitation(
 			}
 		}
 
+		if (current) await markSiteLimited(ctx, orgId, email, current, siteAdminSites !== null, input);
 		const after = await snapshot(ctx, orgId, email);
 		if (!after) return fail("MULTISITE_ERROR", "The invitation couldn't be read back", 500);
 		const created = !current;

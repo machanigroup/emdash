@@ -48,7 +48,8 @@ export async function createOrganization(
 
 /**
  * Registers a site and its hostnames in one transaction. The first hostname is
- * the site's primary hostname.
+ * the site's primary hostname. Members and pending invitations limited to
+ * the sites a Site admin gave them get no access to it.
  */
 export async function createSite(
 	db: Kysely<ControlPlaneDatabase>,
@@ -84,6 +85,38 @@ export async function createSite(
 				status: site.status,
 			})
 			.execute();
+		const limited = await trx
+			.selectFrom("_emdash_org_members")
+			.select("user_id")
+			.where("org_id", "=", site.orgId)
+			.where("site_limited", "=", 1)
+			.where("role", "<", Role.ADMIN)
+			.execute();
+		if (limited.length > 0) {
+			await trx
+				.insertInto("_emdash_site_role_overrides")
+				.values(limited.map((row) => ({ site_id: site.id, user_id: row.user_id, role: NO_ACCESS })))
+				.execute();
+		}
+		const pending = await trx
+			.selectFrom("_emdash_org_invites")
+			.select("email")
+			.where("org_id", "=", site.orgId)
+			.where("site_limited", "=", 1)
+			.execute();
+		if (pending.length > 0) {
+			await trx
+				.insertInto("_emdash_org_invite_sites")
+				.values(
+					pending.map((row) => ({
+						org_id: site.orgId,
+						email: row.email,
+						site_id: site.id,
+						role: NO_ACCESS,
+					})),
+				)
+				.execute();
+		}
 		if (hostnames.length === 0) return;
 		await trx
 			.insertInto("_emdash_site_hosts")
@@ -99,16 +132,26 @@ export async function createSite(
 	return site;
 }
 
+/**
+ * Adds a member or changes their role. `siteLimited` applies only to a new
+ * member: one a Site admin added, whom sites created later don't include.
+ */
 export async function setOrgMember(
 	db: Kysely<ControlPlaneDatabase>,
 	orgId: string,
 	userId: string,
 	role: number,
+	options: { siteLimited?: boolean } = {},
 ): Promise<void> {
 	const level = requireRole(role);
 	await db
 		.insertInto("_emdash_org_members")
-		.values({ org_id: orgId, user_id: userId, role: level })
+		.values({
+			org_id: orgId,
+			user_id: userId,
+			role: level,
+			site_limited: options.siteLimited ? 1 : 0,
+		})
 		.onConflict((oc) => oc.columns(["org_id", "user_id"]).doUpdateSet({ role: level }))
 		.execute();
 }
@@ -275,6 +318,8 @@ export async function inviteToOrg(
 		role: number;
 		invitedBy: string | null;
 		teamIds?: readonly string[];
+		/** A Site admin's invitation, limited to the sites it names. Left out, a renewal keeps it. */
+		siteLimited?: boolean;
 		now?: number;
 	},
 ): Promise<{ expiresAt: string }> {
@@ -294,6 +339,7 @@ export async function inviteToOrg(
 				invited_by: input.invitedBy,
 				created_at: createdAt,
 				expires_at: expiresAt,
+				site_limited: input.siteLimited ? 1 : 0,
 			})
 			.onConflict((oc) =>
 				oc.columns(["org_id", "email"]).doUpdateSet({
@@ -301,6 +347,7 @@ export async function inviteToOrg(
 					invited_by: input.invitedBy,
 					created_at: createdAt,
 					expires_at: expiresAt,
+					...(input.siteLimited === undefined ? {} : { site_limited: input.siteLimited ? 1 : 0 }),
 				}),
 			)
 			.execute();
@@ -400,7 +447,7 @@ export async function acceptOrgInvites(
 	const normalized = email.trim().toLowerCase();
 	const invites = await db
 		.selectFrom("_emdash_org_invites")
-		.select(["org_id", "role", "invited_by"])
+		.select(["org_id", "role", "invited_by", "site_limited"])
 		.where("email", "=", normalized)
 		.where(unexpired(options.now ?? Date.now()))
 		.execute();
@@ -435,7 +482,12 @@ export async function acceptOrgInvites(
 			// oxlint-disable-next-line no-await-in-loop -- a handful of invitations, inside one transaction
 			await trx
 				.insertInto("_emdash_org_members")
-				.values({ org_id: invite.org_id, user_id: userId, role: invite.role })
+				.values({
+					org_id: invite.org_id,
+					user_id: userId,
+					role: invite.role,
+					site_limited: invite.site_limited,
+				})
 				.onConflict((oc) => oc.columns(["org_id", "user_id"]).doNothing())
 				.execute();
 		}
