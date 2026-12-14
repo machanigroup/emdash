@@ -28,7 +28,7 @@ describe.each(THEMES)("Block Kit filter toolbar on a phone, %s", (theme) => {
 		// The button counts the filters set in the sheet.
 		expect(filter.textContent).toContain("1");
 		// The first rows of the table are on the first screen.
-		const firstRow = form.closest("section")!.querySelector("li")!;
+		const firstRow = document.querySelector("section li")!;
 		expect(box(firstRow).bottom).toBeLessThan(667);
 		// Nothing scrolls sideways.
 		expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(window.innerWidth);
@@ -52,12 +52,10 @@ describe.each(THEMES)("Block Kit filter toolbar on a phone, %s", (theme) => {
 	});
 });
 
-describe("Paged table View menu", () => {
-	it("replaces the unlabelled density and column buttons with one labelled menu", async () => {
+describe("Paged table controls", () => {
+	it("offers no density switch and no column menu when no column can be hidden", async () => {
 		const { view } = await renderToolbar(1280, "light");
-		const viewButton = view.getByRole("button", { name: "Table view" }).element();
-		expect(viewButton.textContent).toContain("View");
-		expect(view.getByRole("button", { name: "Columns" }).query()).toBeNull();
+		expect(view.getByRole("button", { name: /table view|columns/i }).query()).toBeNull();
 		expect(view.getByRole("button", { name: /roomier|compact rows/i }).query()).toBeNull();
 	});
 });

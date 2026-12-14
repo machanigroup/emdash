@@ -26,6 +26,7 @@ import { DetailsPanel } from "../DetailsPanel.js";
 import { LoadError } from "../LoadError.js";
 import { PagedDataTable, type CursorPagination, type PagedColumn } from "../PagedDataTable.js";
 import { RevisionRollbackDialog } from "../revisions/RevisionRollbackDialog.js";
+import { FILTER_CONTROL_SIZE } from "../TableToolbar.js";
 import { ToolbarFilters } from "../ToolbarFilters.js";
 
 const ANY = "__any";
@@ -460,7 +461,7 @@ export function AuditHistoryPage() {
 	) => (
 		<FilterField label={label} className="@md:w-40">
 			<Select
-				size="sm"
+				size={FILTER_CONTROL_SIZE}
 				className="w-full min-w-0"
 				aria-label={label}
 				value={value}
@@ -500,7 +501,7 @@ export function AuditHistoryPage() {
 					}}
 				>
 					<Input
-						size="sm"
+						size={FILTER_CONTROL_SIZE}
 						dir="ltr"
 						aria-label={t`Collection`}
 						placeholder={t`Collection`}
@@ -512,7 +513,7 @@ export function AuditHistoryPage() {
 			</FilterField>
 			<FilterField label={t`From`} className="@md:w-36">
 				<Input
-					size="sm"
+					size={FILTER_CONTROL_SIZE}
 					type="date"
 					aria-label={t`From`}
 					value={from}
@@ -521,7 +522,7 @@ export function AuditHistoryPage() {
 			</FilterField>
 			<FilterField label={t`To`} className="@md:w-36">
 				<Input
-					size="sm"
+					size={FILTER_CONTROL_SIZE}
 					type="date"
 					aria-label={t`To`}
 					value={to}

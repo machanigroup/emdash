@@ -64,7 +64,7 @@ import { DetailsPanel } from "../DetailsPanel.js";
 import { DialogError, getMutationError } from "../DialogError.js";
 import { PagedDataTable, type PagedColumn } from "../PagedDataTable.js";
 import { SettingsFrame } from "../settings/SettingsLayout.js";
-import { FILTER_CONTROL_CLASS, FILTER_CONTROL_SIZE } from "../TableToolbar.js";
+import { FILTER_CONTROL_CLASS, FILTER_CONTROL_SIZE, TableToolbarSearch } from "../TableToolbar.js";
 import { useRolesConfig } from "../users/useRolesConfig.js";
 import { AccessSection } from "./AccessSection.js";
 import {
@@ -356,15 +356,16 @@ function TableToolbar({
 }) {
 	return (
 		<>
-			<Input
-				size={FILTER_CONTROL_SIZE}
-				className={`${FILTER_CONTROL_CLASS} min-w-0 flex-1`}
-				type="search"
-				aria-label={label}
-				placeholder={label}
-				value={state.get("q")}
-				onChange={(event) => state.set({ q: event.target.value, page: null })}
-			/>
+			<div role="search" className="flex min-w-40 flex-1 sm:max-w-80">
+				<TableToolbarSearch
+					className="w-full sm:w-full"
+					aria-label={label}
+					placeholder={label}
+					value={state.get("q")}
+					onChange={(event) => state.set({ q: event.target.value, page: null })}
+				/>
+			</div>
+			<div className="flex-1" />
 			{action}
 		</>
 	);

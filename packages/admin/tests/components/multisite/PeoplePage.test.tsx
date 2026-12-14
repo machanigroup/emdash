@@ -96,7 +96,6 @@ describe("PeoplePage", () => {
 			</Toasty>,
 		);
 		await userEvent.fill(screen.getByLabelText("Search people"), "ravi");
-		await screen.getByRole("button", { name: "Search" }).click();
 		await vi.waitFor(() =>
 			expect(api.fetchPeople).toHaveBeenLastCalledWith(
 				{ cursor: undefined, limit: 50, search: "ravi" },
