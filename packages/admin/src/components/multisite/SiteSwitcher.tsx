@@ -55,7 +55,7 @@ export function SiteSwitcher({ currentSiteId, logoUrl, brandName }: SiteSwitcher
 	const current = sites?.find((site) => site.id === currentSiteId);
 	const label = current?.name ?? t`Choose a site`;
 	const noDomain = t`No domain yet`;
-	const subtitle = current ? (siteDomain(current) ?? noDomain) : (brandName ?? t`Organizations`);
+	const subtitle = current ? (siteDomain(current) ?? noDomain) : (brandName ?? t`Companies`);
 	const groups = sites ? groupByOrganization(sites) : [];
 
 	return (
@@ -145,7 +145,7 @@ export function SiteSwitcher({ currentSiteId, logoUrl, brandName }: SiteSwitcher
 							icon={<Buildings className="size-4" aria-hidden="true" />}
 							onClick={() => void navigate({ to: "/organizations" })}
 						>
-							{t`Manage organizations`}
+							{t`Manage companies`}
 						</DropdownMenu.Item>
 					</>
 				)}

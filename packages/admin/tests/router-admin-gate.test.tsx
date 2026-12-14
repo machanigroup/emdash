@@ -255,7 +255,7 @@ describe("deployment pages show Access denied to everyone but Deployment Admins"
 
 			await expect.element(screen.getByText("Access denied")).toBeInTheDocument();
 			await expect
-				.element(screen.getByText("Only Deployment Admins can view this page."))
+				.element(screen.getByText("Only Group admins can view this page."))
 				.toBeInTheDocument();
 			await expect.element(screen.getByText(marker)).not.toBeInTheDocument();
 		},

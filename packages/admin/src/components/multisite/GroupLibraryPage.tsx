@@ -93,7 +93,7 @@ export function GroupLibraryPage() {
 			<PageFrame title={title} description={description}>
 				<Banner
 					variant="default"
-					title={t`Only Deployment Admins and brand admins manage the Group library`}
+					title={t`Only Group admins and brand admins manage the Group library`}
 					description={t`You can still use its media: choose Group library in the media picker of any image field.`}
 				/>
 			</PageFrame>

@@ -197,7 +197,7 @@ describe("GroupLibraryPage", () => {
 		});
 		const screen = await renderPage();
 		await expect
-			.element(screen.getByText("Only Deployment Admins and brand admins manage the Group library"))
+			.element(screen.getByText("Only Group admins and brand admins manage the Group library"))
 			.toBeVisible();
 		expect(screen.getByRole("button", { name: "Add files" }).query()).toBeNull();
 	});
