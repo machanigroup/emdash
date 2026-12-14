@@ -56,8 +56,8 @@ import {
 	tertiaryColumn,
 } from "./DataTable.js";
 import { DialogError, getMutationError } from "./DialogError.js";
-import { PageHeader } from "./PageHeader.js";
 import { PagedDataTable, type PagedColumn } from "./PagedDataTable.js";
+import { PageHeader } from "./PageHeader.js";
 import { FILTER_CONTROL_CLASS, TableToolbarSearch } from "./TableToolbar.js";
 
 const REDIRECT_LIST_KEY = ["redirects", "list"] as const;
@@ -470,12 +470,12 @@ export function Redirects() {
 	useEffect(() => setFilterGroup(submittedGroup), [submittedGroup]);
 	useEffect(() => {
 		if (search === submittedSearch) return;
-		const timer = setTimeout(() => setQuery({ q: search, cursor: null }), 300);
+		const timer = setTimeout(setQuery, 300, { q: search, cursor: null });
 		return () => clearTimeout(timer);
 	}, [search, submittedSearch, setQuery]);
 	useEffect(() => {
 		if (filterGroup === submittedGroup) return;
-		const timer = setTimeout(() => setQuery({ group: filterGroup, cursor: null }), 300);
+		const timer = setTimeout(setQuery, 300, { group: filterGroup, cursor: null });
 		return () => clearTimeout(timer);
 	}, [filterGroup, submittedGroup, setQuery]);
 
@@ -688,7 +688,12 @@ export function Redirects() {
 				{actionsCell(redirect)}
 			</span>
 			{redirect.destination && (
-				<span className="flex min-w-0 items-center gap-1.5 text-xs text-kumo-subtle">
+				<span
+					className={cn(
+						"flex min-w-0 items-center gap-1.5 text-xs text-kumo-subtle",
+						!redirect.enabled && "opacity-50",
+					)}
+				>
 					<ArrowNext className="size-3 shrink-0" aria-hidden="true" />
 					<code dir="ltr" className="truncate">
 						{redirect.destination}

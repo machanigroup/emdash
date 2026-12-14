@@ -244,8 +244,8 @@ msgstr "{0, plural, one {#件のフォルダーを読み込みました} other {
 
 #. placeholder {0}: item.count
 #. placeholder {0}: redirect.hits
-#: packages/admin/src/components/Redirects.tsx:382
-#: packages/admin/src/components/Redirects.tsx:505
+#: packages/admin/src/components/Redirects.tsx:376
+#: packages/admin/src/components/Redirects.tsx:706
 msgid "{0, plural, one {# hit} other {# hits}}"
 msgstr "{0, plural, other {#回のアクセス}}"
 
@@ -358,7 +358,7 @@ msgid "{0, plural, one {# post} other {# posts}}"
 msgstr "{0, plural, one {#件の投稿} other {#件の投稿}}"
 
 #. placeholder {0}: loopRedirectIds.size
-#: packages/admin/src/components/Redirects.tsx:793
+#: packages/admin/src/components/Redirects.tsx:782
 msgid "{0, plural, one {# redirect is part of a loop.} other {# redirects are part of a loop.}}"
 msgstr "{0, plural, one {#件のリダイレクトがループしています。} other {#件のリダイレクトがループしています。}}"
 
@@ -1478,7 +1478,7 @@ msgstr "{siteName}は{siteHost}に移転しました。今後はこちらから�
 msgid "{siteZone} · Your time: {viewerZone}"
 msgstr "{siteZone} · あなたのタイムゾーン：{viewerZone}"
 
-#: packages/admin/src/components/PagedDataTable.tsx:544
+#: packages/admin/src/components/PagedDataTable.tsx:552
 msgid "{size} rows"
 msgstr ""
 
@@ -1696,11 +1696,11 @@ msgstr "{areaName}内の{widgetType}"
 msgid "{words, plural, one {# word} other {# words}}"
 msgstr "{words, plural, one {#語} other {#語}}"
 
-#: packages/admin/src/components/Redirects.tsx:266
+#: packages/admin/src/components/Redirects.tsx:260
 msgid "/new-page or /articles/[slug]"
 msgstr "/new-page または /articles/[slug]"
 
-#: packages/admin/src/components/Redirects.tsx:254
+#: packages/admin/src/components/Redirects.tsx:248
 msgid "/old-page or /blog/[slug]"
 msgstr "/old-page または /blog/[slug]"
 
@@ -1806,19 +1806,19 @@ msgstr "3. 「すべてのコンテンツ」を選択"
 msgid "30 days"
 msgstr "30日"
 
-#: packages/admin/src/components/Redirects.tsx:284
+#: packages/admin/src/components/Redirects.tsx:278
 msgid "301 Permanent"
 msgstr "301 恒久的"
 
-#: packages/admin/src/components/Redirects.tsx:285
+#: packages/admin/src/components/Redirects.tsx:279
 msgid "302 Temporary"
 msgstr "302 一時的"
 
-#: packages/admin/src/components/Redirects.tsx:286
+#: packages/admin/src/components/Redirects.tsx:280
 msgid "307 Temporary (Strict)"
 msgstr "307 一時的（厳密）"
 
-#: packages/admin/src/components/Redirects.tsx:287
+#: packages/admin/src/components/Redirects.tsx:281
 msgid "308 Permanent (Strict)"
 msgstr "308 恒久的（厳密）"
 
@@ -1834,15 +1834,15 @@ msgstr "4. 「エクスポートファイルをダウンロード」をクリッ
 msgid "4. Enter \"EmDash\" and click \"Add New\""
 msgstr "4. 「EmDash」と入力し「新規追加」をクリック"
 
-#: packages/admin/src/components/Redirects.tsx:768
+#: packages/admin/src/components/Redirects.tsx:757
 msgid "404 Errors"
 msgstr "404エラー"
 
-#: packages/admin/src/components/Redirects.tsx:288
+#: packages/admin/src/components/Redirects.tsx:282
 msgid "410 Content Deleted (Gone)"
 msgstr "410 削除済み（Gone）"
 
-#: packages/admin/src/components/Redirects.tsx:289
+#: packages/admin/src/components/Redirects.tsx:283
 msgid "451 Unavailable for legal reasons"
 msgstr "451 法的理由により利用不可"
 
@@ -2135,8 +2135,7 @@ msgstr ""
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:410
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:964
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:1685
-#: packages/admin/src/components/Redirects.tsx:362
-#: packages/admin/src/components/Redirects.tsx:844
+#: packages/admin/src/components/Redirects.tsx:356
 #: packages/admin/src/components/RelationList.tsx:99
 #: packages/admin/src/components/TaxonomyManager.tsx:1329
 #: packages/admin/src/routes/byline-schema.tsx:238
@@ -2177,7 +2176,7 @@ msgid "Actions for comment by {author}"
 msgstr "{author}のコメントの操作"
 
 #. placeholder {0}: redirect.source
-#: packages/admin/src/components/Redirects.tsx:525
+#: packages/admin/src/components/Redirects.tsx:611
 msgid "Actions for redirect {0}"
 msgstr "リダイレクト「{0}」の操作"
 
@@ -2899,14 +2898,14 @@ msgid "All sources"
 msgstr "すべてのソース"
 
 #: packages/admin/src/components/ContentList.tsx:1085
-#: packages/admin/src/components/Redirects.tsx:723
+#: packages/admin/src/components/Redirects.tsx:833
 #: packages/plugins/forms/src/admin.tsx:1555
 msgid "All statuses"
 msgstr "すべてのステータス"
 
 #: packages/admin/src/components/MediaLibrary.tsx:973
 #: packages/admin/src/components/MediaPickerModal.tsx:440
-#: packages/admin/src/components/Redirects.tsx:730
+#: packages/admin/src/components/Redirects.tsx:842
 msgid "All types"
 msgstr "すべての種類"
 
@@ -3161,7 +3160,7 @@ msgstr "別のインポートがすでにこのパッケージを使用してい
 msgid "Another menu already uses this name. Enter a different one."
 msgstr "この名前は別のメニューが使用しています。別の名前を入力してください。"
 
-#: packages/admin/src/components/Redirects.tsx:185
+#: packages/admin/src/components/Redirects.tsx:179
 msgid "Another redirect already uses this source path. Enter a different one."
 msgstr "この転送元パスは別のリダイレクトが使用しています。別のパスを入力してください。"
 
@@ -3569,11 +3568,11 @@ msgstr "投稿者"
 msgid "Authors will be assigned to users on this site"
 msgstr "投稿者をこのサイトのユーザーに割り当てます"
 
-#: packages/admin/src/components/Redirects.tsx:478
+#: packages/admin/src/components/Redirects.tsx:597
 msgid "auto"
 msgstr "自動"
 
-#: packages/admin/src/components/Redirects.tsx:730
+#: packages/admin/src/components/Redirects.tsx:842
 msgid "Auto (slug change)"
 msgstr "自動（スラッグ変更）"
 
@@ -4082,7 +4081,7 @@ msgstr "EmDashに接続できません"
 #: packages/admin/src/components/PortableTextEditor.tsx:4795
 #: packages/admin/src/components/PortableTextEditor.tsx:5546
 #: packages/admin/src/components/PublishingDateTimeEditor.tsx:386
-#: packages/admin/src/components/Redirects.tsx:306
+#: packages/admin/src/components/Redirects.tsx:300
 #: packages/admin/src/components/RelationDialog.tsx:72
 #: packages/admin/src/components/releases/ReleaseFormDialog.tsx:146
 #: packages/admin/src/components/SectionPickerModal.tsx:131
@@ -4914,7 +4913,7 @@ msgstr "Cloudflareのボット対策がチャレンジページを返したた�
 
 #: packages/admin/src/components/ContentTypeList.tsx:415
 #: packages/admin/src/components/editor/IframeBlockNode.tsx:41
-#: packages/admin/src/components/Redirects.tsx:837
+#: packages/admin/src/components/Redirects.tsx:659
 msgid "Code"
 msgstr "コード"
 
@@ -5028,7 +5027,7 @@ msgstr "列幅をリセットしました"
 #: packages/admin/src/components/editor/GalleryDetailPanel.tsx:249
 #: packages/admin/src/components/editor/TableControls.tsx:26
 #: packages/admin/src/components/editor/TableControls.tsx:162
-#: packages/admin/src/components/PagedDataTable.tsx:478
+#: packages/admin/src/components/PagedDataTable.tsx:486
 msgid "Columns"
 msgstr "列"
 
@@ -5173,7 +5172,7 @@ msgstr "このコンテンツのコメント：未解決{count}件"
 msgid "Comments with this status will appear here."
 msgstr "このステータスのコメントがここに表示されます。"
 
-#: packages/admin/src/components/PagedDataTable.tsx:467
+#: packages/admin/src/components/PagedDataTable.tsx:475
 msgid "Compact"
 msgstr ""
 
@@ -5865,7 +5864,7 @@ msgstr ""
 #: packages/admin/src/components/MediaFolderDialog.tsx:207
 #: packages/admin/src/components/MenuList.tsx:244
 #: packages/admin/src/components/multisite/RolesSection.tsx:50
-#: packages/admin/src/components/Redirects.tsx:314
+#: packages/admin/src/components/Redirects.tsx:308
 #: packages/admin/src/components/TaxonomyManager.tsx:827
 #: packages/admin/src/components/Widgets.tsx:530
 msgid "Create"
@@ -6001,17 +6000,13 @@ msgid "Create personal access tokens for programmatic API access"
 msgstr "プログラムからのAPIアクセスに使用するパーソナルアクセストークン"
 
 #. placeholder {0}: item.path
-#: packages/admin/src/components/Redirects.tsx:400
+#: packages/admin/src/components/Redirects.tsx:394
 msgid "Create redirect for {0}"
 msgstr "{0}のリダイレクトを作成"
 
-#: packages/admin/src/components/Redirects.tsx:399
+#: packages/admin/src/components/Redirects.tsx:393
 msgid "Create redirect for this path"
 msgstr "このパスのリダイレクトを作成"
-
-#: packages/admin/src/components/Redirects.tsx:815
-msgid "Create redirect rules to manage URL changes."
-msgstr "URLを変更した際の転送ルールを作成できます。"
 
 #: packages/admin/src/components/FieldEditor.tsx:1104
 msgid "Create relation"
@@ -6170,7 +6165,7 @@ msgstr "切り抜いたコピーを作成中…"
 
 #: packages/admin/src/components/MenuList.tsx:244
 #: packages/admin/src/components/multisite/OrganizationsPage.tsx:267
-#: packages/admin/src/components/Redirects.tsx:311
+#: packages/admin/src/components/Redirects.tsx:305
 #: packages/admin/src/components/RelationFormPanel.tsx:148
 #: packages/admin/src/components/Sections.tsx:306
 #: packages/admin/src/components/settings/ApiTokenSettings.tsx:691
@@ -6485,8 +6480,8 @@ msgstr ""
 #: packages/admin/src/components/multisite/RolesSection.tsx:53
 #: packages/admin/src/components/multisite/RolesSection.tsx:224
 #: packages/admin/src/components/multisite/TeamsSection.tsx:139
-#: packages/admin/src/components/Redirects.tsx:539
-#: packages/admin/src/components/Redirects.tsx:903
+#: packages/admin/src/components/Redirects.tsx:625
+#: packages/admin/src/components/Redirects.tsx:876
 #: packages/admin/src/components/RelationDeleteDialog.tsx:40
 #: packages/admin/src/components/RelationList.tsx:239
 #: packages/admin/src/components/releases/ReleasePanel.tsx:301
@@ -6663,11 +6658,11 @@ msgid "Delete Permanently?"
 msgstr "完全に削除しますか？"
 
 #. placeholder {0}: redirect.source
-#: packages/admin/src/components/Redirects.tsx:536
+#: packages/admin/src/components/Redirects.tsx:622
 msgid "Delete redirect {0}"
 msgstr "リダイレクト{0}を削除"
 
-#: packages/admin/src/components/Redirects.tsx:901
+#: packages/admin/src/components/Redirects.tsx:874
 msgid "Delete Redirect?"
 msgstr "リダイレクトを削除しますか？"
 
@@ -6791,7 +6786,7 @@ msgstr "「{0}」を削除すると、すべての執筆者から{1, plural, one
 #: packages/admin/src/components/multisite/GroupAssetPanel.tsx:377
 #: packages/admin/src/components/multisite/RolesSection.tsx:225
 #: packages/admin/src/components/multisite/TeamsSection.tsx:140
-#: packages/admin/src/components/Redirects.tsx:904
+#: packages/admin/src/components/Redirects.tsx:877
 #: packages/admin/src/components/RelationDeleteDialog.tsx:41
 #: packages/admin/src/components/releases/ReleasePanel.tsx:422
 #: packages/admin/src/components/Sections.tsx:425
@@ -6908,11 +6903,11 @@ msgstr "説明（任意）"
 msgid "Desktop width"
 msgstr ""
 
-#: packages/admin/src/components/Redirects.tsx:828
+#: packages/admin/src/components/Redirects.tsx:640
 msgid "Destination"
 msgstr "転送先"
 
-#: packages/admin/src/components/Redirects.tsx:265
+#: packages/admin/src/components/Redirects.tsx:259
 msgid "Destination path"
 msgstr "転送先パス"
 
@@ -6991,7 +6986,7 @@ msgid "Disable plugin MCP tools"
 msgstr "プラグインのMCPツールを無効化"
 
 #. placeholder {0}: redirect.source
-#: packages/admin/src/components/Redirects.tsx:519
+#: packages/admin/src/components/Redirects.tsx:607
 msgid "Disable redirect {0}"
 msgstr "リダイレクト「{0}」を無効化"
 
@@ -7011,7 +7006,8 @@ msgstr "ユーザーを無効化しますか？"
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:223
 #: packages/admin/src/components/plugin-store/DeploymentPluginStorePage.tsx:265
 #: packages/admin/src/components/PluginManager.tsx:488
-#: packages/admin/src/components/Redirects.tsx:723
+#: packages/admin/src/components/Redirects.tsx:680
+#: packages/admin/src/components/Redirects.tsx:833
 #: packages/admin/src/components/users/UserDetail.tsx:205
 #: packages/admin/src/components/users/UserList.tsx:203
 msgid "Disabled"
@@ -7466,7 +7462,7 @@ msgstr ""
 msgid "e.g. application/zip or .pdf"
 msgstr "例：application/zip または .pdf"
 
-#: packages/admin/src/components/Redirects.tsx:295
+#: packages/admin/src/components/Redirects.tsx:289
 msgid "e.g. import, blog"
 msgstr "例：import、blog"
 
@@ -7529,7 +7525,7 @@ msgstr "保存されている最も古い版"
 #: packages/admin/src/components/MenuCard.tsx:59
 #: packages/admin/src/components/MenuEditor.tsx:790
 #: packages/admin/src/components/multisite/RolesSection.tsx:51
-#: packages/admin/src/components/Redirects.tsx:530
+#: packages/admin/src/components/Redirects.tsx:616
 #: packages/admin/src/components/RelationList.tsx:230
 #: packages/admin/src/components/releases/ReleasePanel.tsx:277
 #: packages/admin/src/components/Sections.tsx:514
@@ -7699,12 +7695,12 @@ msgstr "メニュー項目を編集"
 msgid "visualEditing.editMode"
 msgstr "編集モード"
 
-#: packages/admin/src/components/Redirects.tsx:243
+#: packages/admin/src/components/Redirects.tsx:237
 msgid "Edit Redirect"
 msgstr "リダイレクトを編集"
 
 #. placeholder {0}: redirect.source
-#: packages/admin/src/components/Redirects.tsx:462
+#: packages/admin/src/components/Redirects.tsx:801
 msgid "Edit redirect {0}"
 msgstr "リダイレクト{0}を編集"
 
@@ -8071,7 +8067,7 @@ msgid "Enable plugin MCP tools"
 msgstr "プラグインのMCPツールを有効化"
 
 #. placeholder {0}: redirect.source
-#: packages/admin/src/components/Redirects.tsx:520
+#: packages/admin/src/components/Redirects.tsx:608
 msgid "Enable redirect {0}"
 msgstr "リダイレクト「{0}」を有効化"
 
@@ -8083,8 +8079,9 @@ msgstr "使用状況の記録を有効にする"
 msgid "Enable tracking to index existing content and keep references up to date."
 msgstr "有効にすると、既存コンテンツ内でのメディアの使用状況を確認し、その後も自動的に最新の状態に保ちます。"
 
-#: packages/admin/src/components/Redirects.tsx:301
-#: packages/admin/src/components/Redirects.tsx:723
+#: packages/admin/src/components/Redirects.tsx:295
+#: packages/admin/src/components/Redirects.tsx:680
+#: packages/admin/src/components/Redirects.tsx:833
 msgid "Enabled"
 msgstr "有効"
 
@@ -8100,11 +8097,11 @@ msgstr "{formatted}以下の値を入力してください"
 msgid "Enter {formatted} or more"
 msgstr "{formatted}以上の値を入力してください"
 
-#: packages/admin/src/components/Redirects.tsx:115
+#: packages/admin/src/components/Redirects.tsx:109
 msgid "Enter a destination different from the source."
 msgstr "転送元とは異なる転送先を入力してください。"
 
-#: packages/admin/src/components/Redirects.tsx:111
+#: packages/admin/src/components/Redirects.tsx:105
 msgid "Enter a destination path."
 msgstr "転送先パスを入力してください。"
 
@@ -8192,7 +8189,7 @@ msgid "Enter a number."
 msgstr "数値を入力してください。"
 
 #: packages/admin/src/components/MenuEditor.tsx:141
-#: packages/admin/src/components/Redirects.tsx:88
+#: packages/admin/src/components/Redirects.tsx:82
 msgid "Enter a path that starts with a single /."
 msgstr "「/」1つで始まるパスを入力してください。"
 
@@ -8209,7 +8206,7 @@ msgstr "保存するには有効なタイムゾーンを入力してください
 msgid "Enter a slug."
 msgstr "スラッグを入力してください。"
 
-#: packages/admin/src/components/Redirects.tsx:106
+#: packages/admin/src/components/Redirects.tsx:100
 msgid "Enter a source path."
 msgstr "転送元パスを入力してください。"
 
@@ -8469,7 +8466,7 @@ msgstr "すべての項目が標準の順序で再び表示されます。"
 msgid "Everything published was updated recently."
 msgstr ""
 
-#: packages/admin/src/components/Redirects.tsx:712
+#: packages/admin/src/components/Redirects.tsx:821
 msgid "Exact group name..."
 msgstr "グループ名を完全一致で指定..."
 
@@ -10417,7 +10414,7 @@ msgstr "コンテンツタイプで絞り込む"
 msgid "Filter by date range: {rangeLabel}"
 msgstr "期間で絞り込む：{rangeLabel}"
 
-#: packages/admin/src/components/Redirects.tsx:711
+#: packages/admin/src/components/Redirects.tsx:820
 msgid "Filter by group"
 msgstr "グループで絞り込む"
 
@@ -10430,14 +10427,14 @@ msgid "Filter by source"
 msgstr "ソースで絞り込む"
 
 #: packages/admin/src/components/ContentList.tsx:1127
-#: packages/admin/src/components/Redirects.tsx:724
+#: packages/admin/src/components/Redirects.tsx:834
 #: packages/plugins/forms/src/admin.tsx:1616
 msgid "Filter by status"
 msgstr "ステータスで絞り込む"
 
 #: packages/admin/src/components/MediaLibrary.tsx:980
 #: packages/admin/src/components/MediaPickerModal.tsx:1432
-#: packages/admin/src/components/Redirects.tsx:731
+#: packages/admin/src/components/Redirects.tsx:843
 msgid "Filter by type"
 msgstr "種類で絞り込む"
 
@@ -10473,7 +10470,7 @@ msgstr "現在の編集をすべて完了してください。"
 #: packages/admin/src/components/ListPaginationFooter.tsx:109
 #: packages/admin/src/components/MediaPickerModal.tsx:1727
 #: packages/admin/src/components/multisite/RolesSection.tsx:199
-#: packages/admin/src/components/PagedDataTable.tsx:548
+#: packages/admin/src/components/PagedDataTable.tsx:556
 msgid "First page"
 msgstr "最初のページ"
 
@@ -10514,7 +10511,7 @@ msgstr "予約を変更する前に、入力内容の誤りを直してくださ
 msgid "Fix the {block} block to resume saving."
 msgstr "保存を再開するには、{block}ブロックを修正してください。"
 
-#: packages/admin/src/components/Redirects.tsx:94
+#: packages/admin/src/components/Redirects.tsx:88
 msgid "Fix the percent-encoding in the path."
 msgstr "パスのパーセントエンコーディングを修正してください。"
 
@@ -10866,12 +10863,11 @@ msgid "Grid view"
 msgstr "グリッド表示"
 
 #: packages/admin/src/components/ContentTypeEditor.tsx:610
-#: packages/admin/src/components/Redirects.tsx:495
-#: packages/admin/src/components/Redirects.tsx:832
+#: packages/admin/src/components/Redirects.tsx:651
 msgid "Group"
 msgstr "グループ"
 
-#: packages/admin/src/components/Redirects.tsx:294
+#: packages/admin/src/components/Redirects.tsx:288
 msgid "Group (optional)"
 msgstr "グループ（任意）"
 
@@ -11110,8 +11106,8 @@ msgstr "ツールバーを隠す"
 msgid "Hierarchical (like categories, with parent/child relationships)"
 msgstr "階層構造を使用する（カテゴリーのように親子関係を設定できます）"
 
-#: packages/admin/src/components/Redirects.tsx:356
-#: packages/admin/src/components/Redirects.tsx:840
+#: packages/admin/src/components/Redirects.tsx:350
+#: packages/admin/src/components/Redirects.tsx:667
 msgid "Hits"
 msgstr "アクセス数"
 
@@ -12253,7 +12249,7 @@ msgstr "最終ログイン日時"
 #: packages/admin/src/components/ListPaginationFooter.tsx:112
 #: packages/admin/src/components/MediaPickerModal.tsx:1730
 #: packages/admin/src/components/multisite/RolesSection.tsx:202
-#: packages/admin/src/components/PagedDataTable.tsx:560
+#: packages/admin/src/components/PagedDataTable.tsx:568
 msgid "Last page"
 msgstr "最後のページ"
 
@@ -12264,7 +12260,7 @@ msgstr "最後のページ"
 msgid "Last publish"
 msgstr ""
 
-#: packages/admin/src/components/Redirects.tsx:359
+#: packages/admin/src/components/Redirects.tsx:353
 msgid "Last seen"
 msgstr "最終アクセス"
 
@@ -12556,7 +12552,6 @@ msgstr ""
 #: packages/admin/src/components/MediaPickerModal.tsx:1692
 #: packages/admin/src/components/MediaUsedIn.tsx:248
 #: packages/admin/src/components/multisite/SiteSettingsFields.tsx:209
-#: packages/admin/src/components/Redirects.tsx:868
 #: packages/admin/src/components/RegistryBrowse.tsx:187
 #: packages/admin/src/components/settings/transfer/ApprovalsSection.tsx:134
 #: packages/admin/src/components/ThemeMarketplaceBrowse.tsx:170
@@ -12681,10 +12676,6 @@ msgstr ""
 msgid "Loading preview..."
 msgstr ""
 
-#: packages/admin/src/components/Redirects.tsx:805
-msgid "Loading redirects..."
-msgstr "リダイレクトを読み込み中…"
-
 #: packages/admin/src/components/ContentEditor.tsx:5265
 msgid "Loading references..."
 msgstr "参照を読み込み中…"
@@ -12757,10 +12748,9 @@ msgstr "ウィジェットを読み込み中…"
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:160
 #: packages/admin/src/components/multisite/SiteSettingsFields.tsx:173
 #: packages/admin/src/components/multisite/SiteSettingsFields.tsx:209
-#: packages/admin/src/components/PagedDataTable.tsx:231
-#: packages/admin/src/components/PagedDataTable.tsx:415
+#: packages/admin/src/components/PagedDataTable.tsx:236
+#: packages/admin/src/components/PagedDataTable.tsx:423
 #: packages/admin/src/components/PortableTextEditor.tsx:1975
-#: packages/admin/src/components/Redirects.tsx:868
 #: packages/admin/src/components/RegistryBrowse.tsx:187
 #: packages/admin/src/components/releases/ReleasePanel.tsx:159
 #: packages/admin/src/components/releases/ReleasesPage.tsx:146
@@ -12978,7 +12968,7 @@ msgstr ""
 msgid "Manage the people and teams credited on your content."
 msgstr "コンテンツに執筆者として表示する個人やチームを管理します。"
 
-#: packages/admin/src/components/Redirects.tsx:689
+#: packages/admin/src/components/Redirects.tsx:722
 msgid "Manage URL redirects and view 404 errors."
 msgstr "URLリダイレクトの管理と404エラーの確認"
 
@@ -12999,7 +12989,7 @@ msgstr "外部メディアサービスで管理"
 msgid "Managed by your identity provider. Change the name there."
 msgstr "IDプロバイダーが管理しています。名前はそちらで変更してください。"
 
-#: packages/admin/src/components/Redirects.tsx:730
+#: packages/admin/src/components/Redirects.tsx:842
 msgid "Manual"
 msgstr "手動"
 
@@ -13013,7 +13003,7 @@ msgid "Map WordPress user {0} to EmDash user"
 msgstr "WordPressユーザー{0}をEmDashユーザーに割り当て"
 
 #. placeholder {0}: item.path
-#: packages/admin/src/components/Redirects.tsx:409
+#: packages/admin/src/components/Redirects.tsx:403
 msgid "Mark {0} as Gone (410)"
 msgstr "{0}を完全削除として扱う（410）"
 
@@ -13026,7 +13016,7 @@ msgstr ""
 msgid "Mark all as read"
 msgstr ""
 
-#: packages/admin/src/components/Redirects.tsx:344
+#: packages/admin/src/components/Redirects.tsx:338
 msgid "Mark as Gone (410) — tells search engines it was permanently deleted"
 msgstr "完全削除として扱う（410）：削除済みであることを検索エンジンに通知します"
 
@@ -13937,8 +13927,8 @@ msgstr "新しいプラグインはレジストリで探せます。移行中も
 msgid "New public routes"
 msgstr "新しい公開ルート"
 
-#: packages/admin/src/components/Redirects.tsx:243
-#: packages/admin/src/components/Redirects.tsx:696
+#: packages/admin/src/components/Redirects.tsx:237
+#: packages/admin/src/components/Redirects.tsx:729
 msgid "New Redirect"
 msgstr "リダイレクト設定を追加"
 
@@ -14021,7 +14011,7 @@ msgstr "翌月"
 #: packages/admin/src/components/MediaPickerModal.tsx:1729
 #: packages/admin/src/components/multisite/GroupLibraryPage.tsx:520
 #: packages/admin/src/components/multisite/RolesSection.tsx:201
-#: packages/admin/src/components/PagedDataTable.tsx:558
+#: packages/admin/src/components/PagedDataTable.tsx:566
 msgid "Next page"
 msgstr "次のページ"
 
@@ -14063,7 +14053,7 @@ msgstr "まだ{0}がありません。作成しましょう。"
 msgid "No {label} found."
 msgstr "{label}が見つかりません。"
 
-#: packages/admin/src/components/Redirects.tsx:340
+#: packages/admin/src/components/Redirects.tsx:334
 msgid "No 404 errors recorded yet."
 msgstr "404エラーはまだ記録されていません。"
 
@@ -14334,10 +14324,6 @@ msgstr ""
 msgid "No forms yet"
 msgstr ""
 
-#: packages/admin/src/components/Redirects.tsx:500
-msgid "No group"
-msgstr "グループなし"
-
 #: packages/admin/src/components/multisite/GroupLibraryPage.tsx:281
 msgid "No Group library storage"
 msgstr ""
@@ -14595,13 +14581,13 @@ msgstr "利用可能な公開URLがありません"
 msgid "No recent activity"
 msgstr "最近の更新はありません"
 
-#: packages/admin/src/components/Redirects.tsx:810
-msgid "No redirects match these filters"
-msgstr "条件に一致するリダイレクトはありません"
+#: packages/admin/src/components/Redirects.tsx:806
+msgid "No redirects match these filters. Try changing or clearing your filters."
+msgstr ""
 
-#: packages/admin/src/components/Redirects.tsx:810
-msgid "No redirects yet"
-msgstr "リダイレクトはまだありません"
+#: packages/admin/src/components/Redirects.tsx:807
+msgid "No redirects yet. Create redirect rules to manage URL changes."
+msgstr ""
 
 #: packages/admin/src/components/ContentEditor.tsx:5175
 msgid "No references selected."
@@ -14960,7 +14946,7 @@ msgstr ""
 msgid "Nothing to preview yet."
 msgstr "プレビューする内容はまだありません。"
 
-#: packages/admin/src/components/PagedDataTable.tsx:235
+#: packages/admin/src/components/PagedDataTable.tsx:240
 msgid "Nothing to show"
 msgstr ""
 
@@ -15527,7 +15513,7 @@ msgid "Page size"
 msgstr "1ページあたりの表示件数"
 
 #: packages/admin/src/components/dashboard/CompanyInsights.tsx:141
-#: packages/admin/src/components/PagedDataTable.tsx:529
+#: packages/admin/src/components/PagedDataTable.tsx:537
 #: packages/admin/src/components/PluginManager.tsx:521
 #: packages/admin/src/components/tasks/ForMePage.tsx:106
 #: packages/admin/src/components/WordPressImport.tsx:1416
@@ -15561,8 +15547,7 @@ msgstr "親"
 msgid "Part of {0}."
 msgstr ""
 
-#: packages/admin/src/components/Redirects.tsx:468
-#: packages/admin/src/components/Redirects.tsx:474
+#: packages/admin/src/components/Redirects.tsx:594
 msgid "Part of a redirect loop"
 msgstr "リダイレクトループの一部"
 
@@ -15680,7 +15665,7 @@ msgstr "埋め込むコンテンツのアドレスを貼り付けます。"
 msgid "Paste your migration key"
 msgstr "移行キーを貼り付け"
 
-#: packages/admin/src/components/Redirects.tsx:354
+#: packages/admin/src/components/Redirects.tsx:348
 msgid "Path"
 msgstr "パス"
 
@@ -16225,7 +16210,7 @@ msgstr "前月"
 #: packages/admin/src/components/MediaPickerModal.tsx:1728
 #: packages/admin/src/components/multisite/GroupLibraryPage.tsx:511
 #: packages/admin/src/components/multisite/RolesSection.tsx:200
-#: packages/admin/src/components/PagedDataTable.tsx:554
+#: packages/admin/src/components/PagedDataTable.tsx:562
 msgid "Previous page"
 msgstr "前のページ"
 
@@ -16359,11 +16344,6 @@ msgstr "今すぐ公開しますか？"
 msgid "Publish, unpublish, schedule, and unschedule content"
 msgstr "コンテンツの公開、非公開化、公開予約、予約取り消し"
 
-#. js-lingui-explicit-id
-#: packages/admin/src/locales/server.ts:91
-msgid "visualEditing.published"
-msgstr "公開済み"
-
 #: packages/admin/src/components/calendar/CalendarEntry.tsx:43
 #: packages/admin/src/components/calendar/CalendarEntryPanel.tsx:228
 #: packages/admin/src/components/calendar/CalendarReleases.tsx:54
@@ -16382,6 +16362,11 @@ msgstr "公開済み"
 #: packages/admin/src/components/revisions/RevisionViewBar.tsx:177
 #: packages/admin/src/router.tsx:2097
 msgid "Published"
+msgstr "公開済み"
+
+#. js-lingui-explicit-id
+#: packages/admin/src/locales/server.ts:91
+msgid "visualEditing.published"
 msgstr "公開済み"
 
 #. placeholder {0}: formatPublishingInstantWithZone(release.publishedAt, i18n.locale)
@@ -16688,7 +16673,7 @@ msgstr "親のないレコードを除外しました"
 msgid "Recovery link sent to {0}"
 msgstr "アカウント復旧用リンクを{0}に送信しました"
 
-#: packages/admin/src/components/Redirects.tsx:791
+#: packages/admin/src/components/Redirects.tsx:780
 msgid "Redirect loop detected"
 msgstr "リダイレクトループが検出されました"
 
@@ -16700,8 +16685,9 @@ msgstr ""
 msgid "Redirecting to login..."
 msgstr "ログインにリダイレクト中…"
 
-#: packages/admin/src/components/Redirects.tsx:688
-#: packages/admin/src/components/Redirects.tsx:748
+#: packages/admin/src/components/Redirects.tsx:721
+#: packages/admin/src/components/Redirects.tsx:743
+#: packages/admin/src/components/Redirects.tsx:794
 #: packages/admin/src/components/settings/transfer/labels.ts:33
 #: packages/admin/src/components/settings/transfer/labels.ts:90
 #: packages/admin/src/components/Sidebar.tsx:580
@@ -17091,7 +17077,7 @@ msgstr "サブフィールドを削除"
 msgid "Remove tags"
 msgstr ""
 
-#: packages/admin/src/components/Redirects.tsx:96
+#: packages/admin/src/components/Redirects.tsx:90
 msgid "Remove the .. segments from the path."
 msgstr "パスから「..」のセグメントを削除してください。"
 
@@ -18011,7 +17997,7 @@ msgstr ""
 msgid "Rolled back to the version from {0}"
 msgstr ""
 
-#: packages/admin/src/components/PagedDataTable.tsx:470
+#: packages/admin/src/components/PagedDataTable.tsx:478
 msgid "Roomy"
 msgstr ""
 
@@ -18041,12 +18027,12 @@ msgstr "下に行を追加しました"
 
 #: packages/admin/src/components/editor/TableControls.tsx:25
 #: packages/admin/src/components/editor/TableControls.tsx:162
-#: packages/admin/src/components/PagedDataTable.tsx:459
+#: packages/admin/src/components/PagedDataTable.tsx:467
 msgid "Rows"
 msgstr "行"
 
 #: packages/admin/src/components/multisite/GroupLibraryPage.tsx:496
-#: packages/admin/src/components/PagedDataTable.tsx:540
+#: packages/admin/src/components/PagedDataTable.tsx:548
 msgid "Rows per page"
 msgstr ""
 
@@ -18108,7 +18094,7 @@ msgstr "サンプルコンテンツ"
 #: packages/admin/src/components/multisite/RolesSection.tsx:506
 #: packages/admin/src/components/multisite/TeamsSection.tsx:237
 #: packages/admin/src/components/PortableTextEditor.tsx:1465
-#: packages/admin/src/components/Redirects.tsx:313
+#: packages/admin/src/components/Redirects.tsx:307
 #: packages/admin/src/components/releases/ReleaseFormDialog.tsx:148
 #: packages/admin/src/components/SaveButton.tsx:51
 #: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:426
@@ -18256,7 +18242,7 @@ msgstr "保存すると、サイトには表示されない下書きが作成さ
 #: packages/admin/src/components/multisite/TeamsSection.tsx:237
 #: packages/admin/src/components/PluginSettings.tsx:154
 #: packages/admin/src/components/PluginSettings.tsx:197
-#: packages/admin/src/components/Redirects.tsx:310
+#: packages/admin/src/components/Redirects.tsx:304
 #: packages/admin/src/components/RelationFormPanel.tsx:151
 #: packages/admin/src/components/releases/ReleaseFormDialog.tsx:148
 #: packages/admin/src/components/SaveButton.tsx:52
@@ -18628,7 +18614,7 @@ msgstr "セクションを検索…"
 msgid "Search sites"
 msgstr ""
 
-#: packages/admin/src/components/Redirects.tsx:683
+#: packages/admin/src/components/Redirects.tsx:581
 msgid "Search source or destination..."
 msgstr "転送元または転送先を検索…"
 
@@ -19997,12 +19983,12 @@ msgstr "並べ替え可能"
 #: packages/admin/src/components/editor/ImageDetailPanel.tsx:791
 #: packages/admin/src/components/MarketplacePluginDetail.tsx:236
 #: packages/admin/src/components/PluginManager.tsx:725
-#: packages/admin/src/components/Redirects.tsx:825
+#: packages/admin/src/components/Redirects.tsx:634
 #: packages/admin/src/components/SectionEditor.tsx:301
 msgid "Source"
 msgstr "ソース"
 
-#: packages/admin/src/components/Redirects.tsx:253
+#: packages/admin/src/components/Redirects.tsx:247
 msgid "Source path"
 msgstr "転送元パス"
 
@@ -20142,7 +20128,7 @@ msgstr "状態"
 #: packages/admin/src/components/ContentList.tsx:823
 #: packages/admin/src/components/ContentTypeEditor.tsx:157
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:220
-#: packages/admin/src/components/Redirects.tsx:842
+#: packages/admin/src/components/Redirects.tsx:676
 #: packages/admin/src/components/releases/ReleasesPage.tsx:167
 #: packages/admin/src/components/settings/MediaUsageSettings.tsx:382
 #: packages/admin/src/components/settings/MediaUsageSettings.tsx:613
@@ -20153,7 +20139,7 @@ msgstr "状態"
 msgid "Status"
 msgstr "ステータス"
 
-#: packages/admin/src/components/Redirects.tsx:279
+#: packages/admin/src/components/Redirects.tsx:273
 msgid "Status code"
 msgstr "ステータスコード"
 
@@ -20369,7 +20355,7 @@ msgstr "テーブルを挿入しました"
 msgid "Table size"
 msgstr "テーブルのサイズ"
 
-#: packages/admin/src/components/PagedDataTable.tsx:451
+#: packages/admin/src/components/PagedDataTable.tsx:459
 msgid "Table view"
 msgstr ""
 
@@ -21676,11 +21662,11 @@ msgstr "この公開者のハンドルの解決結果が、公開者のIDと一�
 msgid "This range has more than {maxEntries} entries"
 msgstr "この期間には{maxEntries}件を超えるコンテンツがあります"
 
-#: packages/admin/src/components/Redirects.tsx:902
+#: packages/admin/src/components/Redirects.tsx:875
 msgid "This redirect rule will be permanently removed."
 msgstr "このリダイレクトルールは完全に削除されます。"
 
-#: packages/admin/src/components/Redirects.tsx:643
+#: packages/admin/src/components/Redirects.tsx:547
 msgid "This redirect was already deleted."
 msgstr "このリダイレクトはすでに削除されています。"
 
@@ -22182,10 +22168,6 @@ msgstr "別のファイル名で検索するか、検索条件とフィルター
 msgid "Try Another URL"
 msgstr "別のURLを試す"
 
-#: packages/admin/src/components/Redirects.tsx:814
-msgid "Try changing or clearing your filters."
-msgstr "フィルターを変更するか、解除してください。"
-
 #: packages/admin/src/components/ThemeMarketplaceBrowse.tsx:244
 #: packages/admin/src/components/ThemeMarketplaceDetail.tsx:143
 msgid "Try with my data"
@@ -22613,7 +22595,7 @@ msgstr "最新の修正を適用するには、プロジェクトのemdashパッ
 msgid "Update the profile for {0}."
 msgstr "{0}のプロフィールを更新します。"
 
-#: packages/admin/src/components/Redirects.tsx:246
+#: packages/admin/src/components/Redirects.tsx:240
 msgid "Update this redirect rule."
 msgstr "このリダイレクトルールを更新します。"
 
@@ -22898,7 +22880,7 @@ msgstr "使用状況が最新でない可能性があります。"
 msgid "Use"
 msgstr ""
 
-#: packages/admin/src/components/Redirects.tsx:247
+#: packages/admin/src/components/Redirects.tsx:241
 msgid "Use [param] or [...rest] in paths for pattern matching."
 msgstr "パスのパターンには[param]や[...rest]を使用できます。"
 
@@ -23215,7 +23197,7 @@ msgstr "動画をアップロードできませんでした。もう一度お試
 #: packages/admin/src/components/multisite/GroupLibraryPage.tsx:315
 #: packages/admin/src/components/multisite/RolesSection.tsx:49
 #: packages/admin/src/components/multisite/RolesSection.tsx:351
-#: packages/admin/src/components/PagedDataTable.tsx:455
+#: packages/admin/src/components/PagedDataTable.tsx:463
 msgid "View"
 msgstr ""
 
@@ -23289,7 +23271,7 @@ msgstr "検索エンジンに公開"
 msgid "Visitors can open the site, but search engines are asked not to index it. Go live when it's ready to be found."
 msgstr "訪問者はサイトにアクセスできますが、検索エンジンにはインデックスされないように求めます。検索結果に表示する準備ができたら、サイトを公開してください。"
 
-#: packages/admin/src/components/Redirects.tsx:797
+#: packages/admin/src/components/Redirects.tsx:786
 msgid "Visitors hitting these paths will see an error."
 msgstr "これらのパスにアクセスするとエラーが表示されます。"
 
