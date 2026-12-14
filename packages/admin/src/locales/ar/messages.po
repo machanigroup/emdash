@@ -32,7 +32,7 @@ msgid ", "
 msgstr "، "
 
 #. placeholder {0}: entry.title
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:168
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:185
 msgid "“{0}”"
 msgstr "«{0}»"
 
@@ -563,9 +563,9 @@ msgstr "{0, plural, one {مستخدم} other {المستخدمون}}"
 
 #. placeholder {0}: entry.siteName
 #. placeholder {1}: entry.orgName
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:227
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:271
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:357
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:244
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:288
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:374
 msgid "{0} · {1}"
 msgstr "{0} · {1}"
 
@@ -672,7 +672,7 @@ msgstr "سيتم استيراد {0} عنصر"
 #. placeholder {0}: describeSubject(revoking.subject)
 #. placeholder {1}: relationLabels[revoking.relation] ?? revoking.relation
 #. placeholder {2}: describeResource(revoking.object)
-#: packages/admin/src/components/multisite/AccessSection.tsx:274
+#: packages/admin/src/components/multisite/AccessSection.tsx:275
 msgid "{0} loses \"{1}\" on {2} from their next request. Their role stays."
 msgstr "يفقد {0} \"{1}\" في {2} بدءًا من طلبه التالي. يبقى دوره كما هو."
 
@@ -859,7 +859,7 @@ msgstr "{collectionLabel} · أرسله {submitter} · {submittedAt}"
 msgid "{collectionLabel} pagination"
 msgstr "ترقيم صفحات {collectionLabel}"
 
-#: packages/admin/src/components/multisite/AccessSection.tsx:137
+#: packages/admin/src/components/multisite/AccessSection.tsx:138
 msgid "{collectionName} on {siteName}"
 msgstr "{collectionName} في {siteName}"
 
@@ -1236,8 +1236,8 @@ msgstr "{name} مطلوب."
 
 #. placeholder {0}: org.data.name
 #: packages/admin/src/components/users/SitePermissionsPanel.tsx:85
-msgid "{name} isn't a member of {0}. Add them on the organization's page."
-msgstr "{name} ليس عضوًا في {0}. أضفه من صفحة المؤسسة."
+msgid "{name} isn't a member of {0}. Add them on the company's page."
+msgstr ""
 
 #: packages/admin/src/lib/content-validation-errors.ts:71
 msgid "{name} links to an entry that does not exist or is in the trash."
@@ -1259,11 +1259,11 @@ msgstr "يجب ألا يزيد {name} عن {bound}."
 msgid "{name} removed from {siteName}"
 msgstr "أُزيل {name} من {siteName}"
 
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:179
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:196
 msgid "{name} restored the version of {subject} from {date}"
 msgstr "استعاد {name} نسخة {subject} المؤرخة {date}"
 
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:178
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:195
 msgid "{name} rolled {subject} back to the version from {date}"
 msgstr "أعاد {name} {subject} إلى النسخة المؤرخة {date}"
 
@@ -1271,7 +1271,7 @@ msgstr "أعاد {name} {subject} إلى النسخة المؤرخة {date}"
 msgid "{name} was not moved"
 msgstr "لم يُنقل {name}"
 
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:184
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:201
 msgid "{name}: {action} {subject}"
 msgstr "{name}: {action} {subject}"
 
@@ -1567,6 +1567,10 @@ msgstr ""
 msgid "{when}, Published, {author}"
 msgstr ""
 
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:65
+msgid "{who} added a member to a company"
+msgstr ""
+
 #: packages/admin/src/components/notifications/NotificationsBell.tsx:70
 msgid "{who} approved {what}"
 msgstr ""
@@ -1586,6 +1590,10 @@ msgstr ""
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:59
 msgid "{who} cancelled the scheduled publishing of {entry}"
 msgstr "ألغى {who} النشر المجدول لـ {entry}"
+
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:67
+msgid "{who} changed a member's company role"
+msgstr ""
 
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:53
 msgid "{who} created {entry}"
@@ -1615,6 +1623,10 @@ msgstr "عدّل {who} {entry}"
 msgid "{who} edited {what}"
 msgstr "عدّل {who} {what}"
 
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:68
+msgid "{who} gave extra access"
+msgstr ""
+
 #. placeholder {0}: item.subject
 #: packages/admin/src/components/tasks/ForMePage.tsx:222
 msgid "{who} mentioned you on {0}"
@@ -1635,6 +1647,10 @@ msgstr "نشر {who} {entry}"
 #: packages/admin/src/components/dashboard/OpsWidgets.tsx:533
 msgid "{who} published {what}"
 msgstr "نشر {who} {what}"
+
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:66
+msgid "{who} removed a member from a company"
+msgstr ""
 
 #: packages/admin/src/components/notifications/NotificationsBell.tsx:47
 msgid "{who} replied on {what}"
@@ -1663,6 +1679,10 @@ msgstr "جدول {who} نشر {entry} لاحقًا"
 #: packages/admin/src/components/dashboard/OpsWidgets.tsx:537
 msgid "{who} scheduled {what}"
 msgstr "جدول {who} {what}"
+
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:69
+msgid "{who} took back extra access"
+msgstr ""
 
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:57
 msgid "{who} unpublished {entry}"
@@ -1868,7 +1888,7 @@ msgid "A field that lists its own file types can accept only the types that are 
 msgstr "الحقل الذي يحدد أنواع ملفاته لا يقبل إلا الأنواع المسموح بها هنا أيضًا."
 
 #: packages/admin/src/components/dashboard/OpsWidgets.tsx:553
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:170
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:187
 msgid "a file"
 msgstr "ملفًا"
 
@@ -1918,8 +1938,8 @@ msgid "A media file is missing from the package"
 msgstr "ملف وسائط مفقود من الحزمة"
 
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:210
-msgid "A member's role here applies to every site in the organization, unless a site gives them a different role."
-msgstr "ينطبق دور العضو هنا على كل موقع في المؤسسة، ما لم يمنحه موقع دورًا مختلفًا."
+msgid "A member's role here applies to every site in the company, unless a site gives them a different role."
+msgstr ""
 
 #: packages/admin/src/components/TaxonomyManager.tsx:126
 #: packages/admin/src/components/TaxonomyManager.tsx:918
@@ -1965,11 +1985,11 @@ msgid "A release groups changes to several entries so they can be previewed and 
 msgstr ""
 
 #: packages/admin/src/components/multisite/RolesSection.tsx:586
-msgid "A role given on one site comes before the person's built-in role there. Organization Admins keep full access."
-msgstr "يتقدّم الدور الممنوح في موقع ما على الدور المدمج للشخص فيه. يحتفظ مسؤولو المؤسسة بصلاحية الوصول الكاملة."
+msgid "A role given on one site comes before the person's built-in role there. Company Admins keep full access."
+msgstr ""
 
 #: packages/admin/src/components/users/SitePermissionsPanel.tsx:185
-msgid "A role here replaces their organization role on {siteName} only."
+msgid "A role here replaces their company role on {siteName} only."
 msgstr ""
 
 #: packages/admin/src/components/settings/GeneralSettings.tsx:379
@@ -2061,15 +2081,14 @@ msgstr ""
 msgid "Accept Invite"
 msgstr "قبول الدعوة"
 
-#: packages/admin/src/components/multisite/AccessSection.tsx:164
-#: packages/admin/src/components/multisite/AccessSection.tsx:215
-#: packages/admin/src/components/multisite/AccessSection.tsx:451
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:194
+#: packages/admin/src/components/multisite/AccessSection.tsx:165
+#: packages/admin/src/components/multisite/AccessSection.tsx:216
+#: packages/admin/src/components/multisite/AccessSection.tsx:452
 #: packages/admin/src/components/users/SitePermissionsPanel.tsx:464
 msgid "Access"
 msgstr "الوصول"
 
-#: packages/admin/src/components/multisite/AccessSection.tsx:387
+#: packages/admin/src/components/multisite/AccessSection.tsx:388
 msgid "Access adds to a member's role on the resource and everything inside it. It never takes access away."
 msgstr "يُضيف الوصول إلى دور العضو على المورد وكل ما بداخله، ولا يسحب أي صلاحية وصول أبدًا."
 
@@ -2113,9 +2132,9 @@ msgstr "معلومات الحساب"
 msgid "ACF Fields"
 msgstr "حقول ACF"
 
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:247
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:347
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:495
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:264
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:364
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:512
 msgid "Action"
 msgstr "الإجراء"
 
@@ -2124,7 +2143,7 @@ msgstr "الإجراء"
 #: packages/admin/src/components/ContentList.tsx:851
 #: packages/admin/src/components/ContentList.tsx:994
 #: packages/admin/src/components/ContentTypeList.tsx:227
-#: packages/admin/src/components/multisite/AccessSection.tsx:183
+#: packages/admin/src/components/multisite/AccessSection.tsx:184
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:412
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:966
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:1688
@@ -2533,7 +2552,7 @@ msgid "Add site"
 msgstr "إضافة موقع"
 
 #: packages/admin/src/components/settings/ApiTokenSettings.tsx:135
-msgid "Add sites and organizations, and change a site's name, hostnames, logo and status."
+msgid "Add sites and companies, and change a site's name, hostnames, logo and status."
 msgstr ""
 
 #: packages/admin/src/components/FieldEditor.tsx:1626
@@ -2704,17 +2723,17 @@ msgstr ""
 msgid "admin"
 msgstr "مسؤول"
 
-#: packages/admin/src/components/multisite/AccessSection.tsx:65
+#: packages/admin/src/components/multisite/AccessSection.tsx:66
 #: packages/admin/src/components/settings/ApiTokenSettings.tsx:174
 msgid "Admin"
 msgstr "مسؤول"
 
-#: packages/admin/src/components/Sidebar.tsx:472
+#: packages/admin/src/components/Sidebar.tsx:478
 msgctxt "navigation group"
 msgid "Admin"
 msgstr "المسؤول"
 
-#: packages/admin/src/components/Sidebar.tsx:849
+#: packages/admin/src/components/Sidebar.tsx:889
 msgid "Admin navigation"
 msgstr "تنقل لوحة الإدارة"
 
@@ -2842,6 +2861,7 @@ msgstr "جميع التعليقات تستلزم الموافقة"
 
 #: packages/admin/src/components/Dashboard.tsx:188
 #: packages/admin/src/components/dashboard/AllCompanies.tsx:234
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:461
 msgid "All companies"
 msgstr "كل الشركات"
 
@@ -2867,10 +2887,6 @@ msgstr "جميع المَحليات"
 msgid "All of {0}"
 msgstr "كل {0}"
 
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:444
-msgid "All organizations"
-msgstr "كل المؤسسات"
-
 #: packages/admin/src/components/releases/ReleasesPage.tsx:91
 msgid "All releases"
 msgstr "كل الإصدارات"
@@ -2880,9 +2896,9 @@ msgstr "كل الإصدارات"
 msgid "All roles"
 msgstr "جميع الأدوار"
 
-#: packages/admin/src/components/multisite/AccessSection.tsx:207
-#: packages/admin/src/components/multisite/AccessSection.tsx:248
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:448
+#: packages/admin/src/components/multisite/AccessSection.tsx:208
+#: packages/admin/src/components/multisite/AccessSection.tsx:249
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:465
 msgid "All sites"
 msgstr "كل المواقع"
 
@@ -3031,7 +3047,7 @@ msgid "An encrypted digital key you unlock using your fingerprint, face, PIN, or
 msgstr "مفتاح رقمي مشفّر تفتحه باستخدام بصمة إصبعك أو وجهك أو رمز PIN أو كلمة مرور جهازك."
 
 #: packages/admin/src/components/dashboard/OpsWidgets.tsx:553
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:171
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:188
 msgid "an entry"
 msgstr "إدخالًا"
 
@@ -3048,7 +3064,7 @@ msgstr "إدخالًا"
 #: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:191
 #: packages/admin/src/components/settings/ApiTokenSettings.tsx:309
 #: packages/admin/src/components/settings/ApiTokenSettings.tsx:310
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:616
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:617
 #: packages/admin/src/components/settings/BackupSettings.tsx:105
 #: packages/admin/src/components/settings/BackupSettings.tsx:125
 #: packages/admin/src/components/settings/BackupSettings.tsx:168
@@ -3185,7 +3201,7 @@ msgstr ""
 msgid "Another widget area already uses this name. Enter a different one."
 msgstr ""
 
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:453
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:470
 msgid "Any action"
 msgstr "أي إجراء"
 
@@ -3210,7 +3226,7 @@ msgstr "أي وسم"
 msgid "Any use"
 msgstr "أي استخدام"
 
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:451
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:468
 msgid "Anyone"
 msgstr "أي شخص"
 
@@ -3225,7 +3241,7 @@ msgstr "سيُفقد كل ما يُكتب في الحقول المتغيرة أ�
 #: packages/admin/src/components/Settings.tsx:150
 #: packages/admin/src/components/Settings.tsx:154
 #: packages/admin/src/components/settings/ApiTokenSettings.tsx:287
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:433
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:434
 #: packages/admin/src/router.tsx:3499
 msgid "API Tokens"
 msgstr "رموز API"
@@ -3242,7 +3258,7 @@ msgstr "كلمة مرور التطبيق"
 msgid "Applications"
 msgstr "التطبيقات"
 
-#: packages/admin/src/components/settings/SidebarsSettings.tsx:127
+#: packages/admin/src/components/settings/SidebarsSettings.tsx:129
 msgid "Applies to every collection. Sections a collection doesn't use are skipped."
 msgstr ""
 
@@ -3374,7 +3390,7 @@ msgid "As an administrator, you can invite other users from the Users section."
 msgstr "كمسؤول، يمكنك دعوة مستخدمين آخرين من منطقة \"المستخدمين\"."
 
 #: packages/admin/src/components/WelcomeModal.tsx:64
-msgid "As an administrator, you can invite people under Organizations, then Members."
+msgid "As an administrator, you can invite people under Companies, then Members."
 msgstr ""
 
 #: packages/admin/src/components/releases/release-display.tsx:45
@@ -3476,10 +3492,10 @@ msgstr "الإسناد"
 msgid "Audio"
 msgstr "صوت"
 
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:278
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:540
-#: packages/admin/src/components/multisite/OrganizationsPage.tsx:164
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:295
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:557
 #: packages/admin/src/components/settings/ApiTokenSettings.tsx:169
+#: packages/admin/src/components/Sidebar.tsx:661
 #: packages/admin/src/router.tsx:3866
 msgid "Audit history"
 msgstr "سجل التدقيق"
@@ -3945,7 +3961,7 @@ msgstr "حقول الكاتب"
 msgid "Byline schema"
 msgstr "مخطط الكاتب"
 
-#: packages/admin/src/components/Sidebar.tsx:635
+#: packages/admin/src/components/Sidebar.tsx:675
 #: packages/admin/src/router.tsx:4028
 msgid "Byline Schema"
 msgstr "مخطط الكاتب"
@@ -3959,7 +3975,7 @@ msgstr "حُدّث الكاتب"
 #: packages/admin/src/components/ContentSettingsPanel.tsx:1233
 #: packages/admin/src/components/settings/transfer/labels.ts:19
 #: packages/admin/src/components/settings/transfer/labels.ts:79
-#: packages/admin/src/components/Sidebar.tsx:601
+#: packages/admin/src/components/Sidebar.tsx:608
 #: packages/admin/src/lib/editor-sections.ts:34
 #: packages/admin/src/router.tsx:4017
 #: packages/admin/src/routes/bylines.tsx:305
@@ -3981,17 +3997,17 @@ msgstr "C++"
 #: packages/admin/src/components/AdminCommandPalette.tsx:143
 #: packages/admin/src/components/ContentTypeEditor.tsx:613
 #: packages/admin/src/components/dashboard/OpsWidgets.tsx:258
-#: packages/admin/src/components/Sidebar.tsx:497
+#: packages/admin/src/components/Sidebar.tsx:504
 #: packages/admin/src/router.tsx:647
 #: packages/admin/src/routes/calendar.tsx:290
 msgid "Calendar"
 msgstr "التقويم"
 
-#: packages/admin/src/components/multisite/AccessSection.tsx:64
+#: packages/admin/src/components/multisite/AccessSection.tsx:65
 msgid "Can approve"
 msgstr "يمكنه الموافقة"
 
-#: packages/admin/src/components/multisite/AccessSection.tsx:60
+#: packages/admin/src/components/multisite/AccessSection.tsx:61
 msgid "Can create"
 msgstr "يمكنه الإنشاء"
 
@@ -3999,11 +4015,11 @@ msgstr "يمكنه الإنشاء"
 msgid "Can create content"
 msgstr "يمكنه إنشاء المحتوى"
 
-#: packages/admin/src/components/multisite/AccessSection.tsx:62
+#: packages/admin/src/components/multisite/AccessSection.tsx:63
 msgid "Can delete"
 msgstr "يمكنه الحذف"
 
-#: packages/admin/src/components/multisite/AccessSection.tsx:61
+#: packages/admin/src/components/multisite/AccessSection.tsx:62
 msgid "Can edit"
 msgstr "يمكنه التعديل"
 
@@ -4011,7 +4027,7 @@ msgstr "يمكنه التعديل"
 msgid "Can manage all content"
 msgstr "يمكنه إدارة جميع المحتوى"
 
-#: packages/admin/src/components/multisite/AccessSection.tsx:63
+#: packages/admin/src/components/multisite/AccessSection.tsx:64
 msgid "Can publish"
 msgstr "يمكنه النشر"
 
@@ -4019,11 +4035,11 @@ msgstr "يمكنه النشر"
 msgid "Can publish own content"
 msgstr "يمكنه نشر محتواه الخاص"
 
-#: packages/admin/src/components/multisite/AccessSection.tsx:67
+#: packages/admin/src/components/multisite/AccessSection.tsx:68
 msgid "Can upload"
 msgstr "يمكنه الرفع"
 
-#: packages/admin/src/components/multisite/AccessSection.tsx:59
+#: packages/admin/src/components/multisite/AccessSection.tsx:60
 msgid "Can view"
 msgstr "يمكنه العرض"
 
@@ -4059,13 +4075,13 @@ msgstr ""
 #: packages/admin/src/components/MenuEditor.tsx:668
 #: packages/admin/src/components/MenuEditor.tsx:899
 #: packages/admin/src/components/MenuList.tsx:238
-#: packages/admin/src/components/multisite/AccessSection.tsx:469
+#: packages/admin/src/components/multisite/AccessSection.tsx:470
 #: packages/admin/src/components/multisite/GroupBulkEditDialog.tsx:178
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:315
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:664
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:793
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:1315
-#: packages/admin/src/components/multisite/OrganizationsPage.tsx:239
+#: packages/admin/src/components/multisite/OrganizationsPage.tsx:221
 #: packages/admin/src/components/multisite/RolesSection.tsx:504
 #: packages/admin/src/components/multisite/SiteSettingsFields.tsx:216
 #: packages/admin/src/components/multisite/TeamsSection.tsx:235
@@ -4081,7 +4097,7 @@ msgstr ""
 #: packages/admin/src/components/Sections.tsx:300
 #: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:277
 #: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:420
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:326
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:336
 #: packages/admin/src/components/settings/ChangeDomainDialog.tsx:216
 #: packages/admin/src/components/settings/ItDashboardTokens.tsx:102
 #: packages/admin/src/components/settings/SecuritySettings.tsx:194
@@ -4379,9 +4395,9 @@ msgstr "حُفظت التغييرات، لكن الصفحات المخزنة م�
 msgid "Changes: {0}"
 msgstr ""
 
-#: packages/admin/src/components/multisite/AccessSection.tsx:49
-msgid "Changing resource access needs a sign-in from the last 5 minutes."
-msgstr "يتطلب تغيير الوصول إلى المورد تسجيل دخول خلال آخر 5 دقائق."
+#: packages/admin/src/components/multisite/AccessSection.tsx:50
+msgid "Changing extra access needs a sign-in from the last 5 minutes."
+msgstr ""
 
 #: packages/admin/src/components/settings/SeoSettings.tsx:185
 msgid "Character between page title and site name (e.g., \"My Post | My Site\")"
@@ -4554,7 +4570,7 @@ msgstr "اختر نطاقًا زمنيًا"
 msgid "Choose a file from the library or upload a new one."
 msgstr "اختر ملفًا من المكتبة أو ارفع ملفًا جديدًا."
 
-#: packages/admin/src/components/Sidebar.tsx:534
+#: packages/admin/src/components/Sidebar.tsx:541
 msgid "Choose a landing page"
 msgstr "اختر صفحة البداية"
 
@@ -4567,8 +4583,8 @@ msgstr "اختيار شعار"
 msgid "Choose a member"
 msgstr "اختيار عضو"
 
-#: packages/admin/src/components/multisite/AccessSection.tsx:375
-#: packages/admin/src/components/multisite/AccessSection.tsx:405
+#: packages/admin/src/components/multisite/AccessSection.tsx:376
+#: packages/admin/src/components/multisite/AccessSection.tsx:406
 msgid "Choose a member or a team"
 msgstr "اختيار عضو أو فريق"
 
@@ -4709,7 +4725,7 @@ msgstr ""
 msgid "Choose what the role can do in each collection. Every action includes viewing the collection. Changes apply on each holder's next request."
 msgstr "اختر ما يمكن للدور فعله في كل مجموعة. يشمل كل إجراء عرض المجموعة. تسري التغييرات عند الطلب التالي لكل من يحمل الدور."
 
-#: packages/admin/src/components/settings/SidebarsSettings.tsx:81
+#: packages/admin/src/components/settings/SidebarsSettings.tsx:83
 msgid "Choose what your sidebars show and in what order. Only you see your layout, and it follows you to any browser."
 msgstr ""
 
@@ -4935,12 +4951,12 @@ msgstr "colleague@example.com"
 
 #: packages/admin/src/components/calendar/CalendarFilters.tsx:70
 #: packages/admin/src/components/ContentPickerModal.tsx:266
-#: packages/admin/src/components/multisite/AccessSection.tsx:428
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:255
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:359
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:496
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:506
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:507
+#: packages/admin/src/components/multisite/AccessSection.tsx:429
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:272
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:376
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:513
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:523
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:524
 #: packages/admin/src/components/multisite/RolesSection.tsx:429
 #: packages/admin/src/components/users/SitePermissionsPanel.tsx:450
 msgid "Collection"
@@ -5124,7 +5140,7 @@ msgstr ""
 #: packages/admin/src/components/editorial/MarginComments.tsx:479
 #: packages/admin/src/components/settings/transfer/labels.ts:34
 #: packages/admin/src/components/settings/transfer/labels.ts:88
-#: packages/admin/src/components/Sidebar.tsx:565
+#: packages/admin/src/components/Sidebar.tsx:572
 #: packages/admin/src/router.tsx:3230
 msgid "Comments"
 msgstr "التعليقات"
@@ -5165,8 +5181,18 @@ msgstr ""
 msgid "Comments with this status will appear here."
 msgstr "ستظهر هنا التعليقات ذات هذه الحالة."
 
+#: packages/admin/src/components/multisite/OrganizationsPage.tsx:67
 #: packages/admin/src/components/multisite/PeoplePage.tsx:124
+#: packages/admin/src/components/multisite/PeoplePage.tsx:206
+#: packages/admin/src/components/multisite/PeoplePage.tsx:208
+#: packages/admin/src/components/multisite/SiteSwitcher.tsx:58
+#: packages/admin/src/components/Sidebar.tsx:638
+#: packages/admin/src/router.tsx:3844
 msgid "Companies"
+msgstr ""
+
+#: packages/admin/src/components/multisite/OrganizationsPage.tsx:68
+msgid "Companies group sites and the people who work on them. A member's role in a company applies to all of its sites."
 msgstr ""
 
 #: packages/admin/src/components/multisite/GroupAssetPanel.tsx:251
@@ -5177,6 +5203,14 @@ msgstr "الشركات التي يمكنها استخدامه"
 msgid "Companies that may use them"
 msgstr "الشركات التي يمكنها استخدامها"
 
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:509
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:155
+#: packages/admin/src/components/multisite/SiteHealthPage.tsx:176
+#: packages/admin/src/components/multisite/SiteHealthPage.tsx:241
+#: packages/admin/src/router.tsx:3964
+msgid "Company"
+msgstr ""
+
 #: packages/admin/src/components/users/roleDefinitions.ts:74
 msgid "Company admin"
 msgstr ""
@@ -5185,9 +5219,18 @@ msgstr ""
 msgid "Company and site"
 msgstr "الشركة والموقع"
 
+#: packages/admin/src/components/multisite/OrganizationsPage.tsx:62
+msgid "Company created"
+msgstr ""
+
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:821
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:834
 msgid "Company role"
+msgstr ""
+
+#. placeholder {0}: getRoleLabel(member.role)
+#: packages/admin/src/components/users/SitePermissionsPanel.tsx:176
+msgid "Company role ({0})"
 msgstr ""
 
 #: packages/admin/src/components/dashboard/CompanyInsights.tsx:60
@@ -5232,7 +5275,7 @@ msgstr "تهيئة الحقل"
 msgid "Configure the email provider, view pipeline status, and send test emails"
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:533
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:534
 #: packages/admin/src/components/settings/ItDashboardTokens.tsx:297
 msgid "Confirm"
 msgstr "تأكيد"
@@ -5334,7 +5377,7 @@ msgstr "المحتوى"
 #: packages/admin/src/components/Dashboard.tsx:1142
 #: packages/admin/src/components/Dashboard.tsx:1145
 #: packages/admin/src/components/SectionEditor.tsx:197
-#: packages/admin/src/components/Sidebar.tsx:470
+#: packages/admin/src/components/Sidebar.tsx:476
 #: packages/admin/src/components/Widgets.tsx:985
 #: packages/admin/src/router.tsx:682
 msgid "Content"
@@ -5424,7 +5467,7 @@ msgstr "أنواع المحتوى"
 
 #: packages/admin/src/components/AdminCommandPalette.tsx:206
 #: packages/admin/src/components/ContentTypeList.tsx:148
-#: packages/admin/src/components/Sidebar.tsx:631
+#: packages/admin/src/components/Sidebar.tsx:671
 #: packages/admin/src/router.tsx:4036
 msgid "Content Types"
 msgstr "أنواع المحتوى"
@@ -5517,7 +5560,7 @@ msgstr "مساهم"
 msgid "Copied"
 msgstr "تم النسخ"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:400
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:406
 #: packages/admin/src/components/settings/ItDashboardTokens.tsx:172
 #: packages/admin/src/components/users/InviteUserModal.tsx:169
 msgid "Copied to clipboard"
@@ -5565,7 +5608,7 @@ msgstr "نسخ الإيصال"
 msgid "Copy slug"
 msgstr "نسخ جزء الرابط"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:350
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:356
 msgid "Copy this token now — it won't be shown again."
 msgstr "قم بنسخ هذا الرمز الآن — لن يظهر لاحقًا"
 
@@ -5573,8 +5616,8 @@ msgstr "قم بنسخ هذا الرمز الآن — لن يظهر لاحقًا"
 msgid "Copy this token now. It won't be shown again. Paste it into mgneb desktop. It is stored in your Keychain, never on disk."
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:384
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:391
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:390
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:397
 #: packages/admin/src/components/settings/ItDashboardTokens.tsx:157
 #: packages/admin/src/components/settings/ItDashboardTokens.tsx:164
 msgid "Copy token"
@@ -5783,7 +5826,7 @@ msgstr "تعذّر تحميل الاستخدامات."
 msgid "Couldn't load versions"
 msgstr ""
 
-#: packages/admin/src/components/settings/SidebarsSettings.tsx:88
+#: packages/admin/src/components/settings/SidebarsSettings.tsx:90
 msgid "Couldn't load your sidebars"
 msgstr "تعذّر تحميل الأشرطة الجانبية"
 
@@ -5903,6 +5946,10 @@ msgstr "أنشئ نوع كتلة قبل إضافة حقل كتل."
 msgid "Create a bullet list"
 msgstr "إنشاء قائمة نقطية"
 
+#: packages/admin/src/components/dashboard/AllCompanies.tsx:236
+msgid "Create a company in Companies to manage its sites from here."
+msgstr ""
+
 #: packages/plugins/forms/src/admin.tsx:1543
 msgid "Create a form first, then submissions will appear here."
 msgstr "أنشئ نموذجًا أولًا، وستظهر الإرساليات هنا."
@@ -5932,10 +5979,6 @@ msgstr "أنشئ ملفًا شخصيًا لشخص يُنسب إليه محتوا
 msgid "Create an account"
 msgstr "إنشاء حساب"
 
-#: packages/admin/src/components/dashboard/AllCompanies.tsx:236
-msgid "Create an organization in Organizations to manage its sites from here."
-msgstr ""
-
 #: packages/admin/src/components/BylineCreditsEditor.tsx:628
 msgid "Create and add"
 msgstr "إنشاء وإضافة"
@@ -5943,6 +5986,10 @@ msgstr "إنشاء وإضافة"
 #: packages/plugins/forms/src/admin.tsx:411
 msgid "Create and manage forms"
 msgstr "إنشاء النماذج وإدارتها"
+
+#: packages/admin/src/components/multisite/OrganizationsPage.tsx:227
+msgid "Create company"
+msgstr ""
 
 #: packages/admin/src/components/ContentTypeEditor.tsx:470
 msgid "Create Content Type"
@@ -5974,7 +6021,7 @@ msgstr "إنشاء قائمة"
 msgid "Create new {singularLower}"
 msgstr "إنشاء {singularLower} جديد"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:321
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:332
 msgid "Create New Token"
 msgstr "إنشاء رمز جديد"
 
@@ -5986,18 +6033,12 @@ msgstr "أنشئ واحدة في WordPress: المستخدمون → الملف 
 msgid "Create one to let entries here link to entries in another content type."
 msgstr "أنشئ علاقة للسماح للإدخالات هنا بالارتباط بإدخالات في نوع محتوى آخر."
 
-#: packages/admin/src/components/multisite/OrganizationsPage.tsx:245
-msgid "Create organization"
-msgstr "إنشاء مؤسسة"
-
 #: packages/admin/src/components/auth/PasskeyRegistration.tsx:742
 msgid "Create passkey"
 msgstr "إنشاء مفتاح مرور"
 
 #: packages/admin/src/components/Settings.tsx:155
 #: packages/admin/src/components/settings/ApiTokenSettings.tsx:288
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:322
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:426
 msgid "Create personal access tokens for programmatic API access"
 msgstr "إنشاء رمز وصول شخصي للوصول إلى API برمجيًا"
 
@@ -6065,8 +6106,8 @@ msgstr "إنشاء مصطلحات التصنيف وتغيير تصنيفات ا�
 msgid "Create team"
 msgstr "إنشاء فريق"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:330
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:691
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:324
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:692
 #: packages/admin/src/components/settings/ItDashboardTokens.tsx:225
 msgid "Create Token"
 msgstr "إنشاء رمز"
@@ -6124,7 +6165,7 @@ msgstr "إنشاء، تحديث، حذف المحتوى"
 #: packages/admin/src/components/ContentSettingsPanel.tsx:1142
 #: packages/admin/src/components/ContentTypeEditor.tsx:694
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:35
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:461
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:462
 #: packages/admin/src/components/settings/ItDashboardTokens.tsx:244
 #: packages/admin/src/components/users/UserDetail.tsx:223
 msgid "Created"
@@ -6170,11 +6211,11 @@ msgid "Creating cropped copy..."
 msgstr "جارٍ إنشاء نسخة مقصوصة..."
 
 #: packages/admin/src/components/MenuList.tsx:244
-#: packages/admin/src/components/multisite/OrganizationsPage.tsx:245
+#: packages/admin/src/components/multisite/OrganizationsPage.tsx:227
 #: packages/admin/src/components/Redirects.tsx:311
 #: packages/admin/src/components/RelationFormPanel.tsx:148
 #: packages/admin/src/components/Sections.tsx:306
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:691
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:692
 #: packages/admin/src/components/settings/ItDashboardTokens.tsx:225
 #: packages/admin/src/components/TaxonomyManager.tsx:1023
 #: packages/admin/src/components/Widgets.tsx:530
@@ -6313,7 +6354,7 @@ msgid "Custom Taxonomies"
 msgstr "تصنيفات مخصصة"
 
 #: packages/admin/src/components/ContentEditor.tsx:3750
-#: packages/admin/src/components/Sidebar.tsx:912
+#: packages/admin/src/components/Sidebar.tsx:952
 msgid "Customize sidebar"
 msgstr "تخصيص الشريط الجانبي"
 
@@ -6345,7 +6386,7 @@ msgstr "نسخة الوضع الداكن"
 #: packages/admin/src/components/ContentTypeList.tsx:417
 #: packages/admin/src/components/dashboard/DashboardGreeting.tsx:49
 #: packages/admin/src/components/Shell.tsx:95
-#: packages/admin/src/components/Sidebar.tsx:487
+#: packages/admin/src/components/Sidebar.tsx:494
 #: packages/admin/src/router.tsx:623
 msgid "Dashboard"
 msgstr "لوحة المعلومات"
@@ -7081,7 +7122,7 @@ msgstr "جارٍ قطع الاتصال..."
 #: packages/admin/src/components/editor/ImageUploadExtension.ts:117
 #: packages/admin/src/components/editorial/MarginComments.tsx:543
 #: packages/admin/src/components/EditorPreviewPane.tsx:495
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:359
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:365
 #: packages/admin/src/components/settings/ItDashboardTokens.tsx:133
 msgid "Dismiss"
 msgstr "إخفاء"
@@ -7254,7 +7295,7 @@ msgstr "تنزيل النسخة الاحتياطية"
 msgid "Download backups and schedule automatic backups to storage"
 msgstr "تنزيل النسخ الاحتياطية وجدولة النسخ الاحتياطي التلقائي إلى التخزين"
 
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:552
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:569
 msgid "Download CSV"
 msgstr "تنزيل CSV"
 
@@ -7466,7 +7507,7 @@ msgstr "مثال: application/zip أو .pdf"
 msgid "e.g. import, blog"
 msgstr "مثال: استيراد، مدونة"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:624
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:625
 msgid "e.g., CI/CD Pipeline"
 msgstr "على سبيل المثال، خط CI/CD"
 
@@ -7842,15 +7883,15 @@ msgstr ""
 msgid "Editor blocks"
 msgstr ""
 
-#: packages/admin/src/components/settings/SidebarsSettings.tsx:110
+#: packages/admin/src/components/settings/SidebarsSettings.tsx:112
 msgid "Editor sidebar"
 msgstr "الشريط الجانبي للمحرر"
 
-#: packages/admin/src/components/settings/SidebarsSettings.tsx:64
+#: packages/admin/src/components/settings/SidebarsSettings.tsx:66
 msgid "Editor sidebar reset"
 msgstr ""
 
-#: packages/admin/src/components/settings/SidebarsSettings.tsx:148
+#: packages/admin/src/components/settings/SidebarsSettings.tsx:150
 msgid "Editor sidebar sections"
 msgstr ""
 
@@ -7968,8 +8009,8 @@ msgid "Embeds"
 msgstr "المضمنات"
 
 #: packages/admin/src/components/dashboard/OpsWidgets.tsx:552
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:158
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:354
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:175
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:371
 msgid "EmDash"
 msgstr "EmDash"
 
@@ -8347,12 +8388,12 @@ msgid "Entry {0} in {collectionName}"
 msgstr "الإدخال {0} في {collectionName}"
 
 #. placeholder {0}: entry ?? ""
-#: packages/admin/src/components/multisite/AccessSection.tsx:139
+#: packages/admin/src/components/multisite/AccessSection.tsx:140
 msgid "Entry {0} in {collectionName} on {siteName}"
 msgstr "الإدخال {0} في {collectionName} على {siteName}"
 
-#: packages/admin/src/components/multisite/AccessSection.tsx:443
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:361
+#: packages/admin/src/components/multisite/AccessSection.tsx:444
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:378
 msgid "Entry ID"
 msgstr "ID الإدخال"
 
@@ -8400,7 +8441,7 @@ msgstr "esc"
 msgid "Esc"
 msgstr "Esc"
 
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:543
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:560
 msgid "Every change on every site, newest first. Select a change to see its details. Sites without the Audit Log plugin have no entries."
 msgstr "كل تغيير على كل موقع، الأحدث أولًا. اختر تغييرًا لعرض تفاصيله. المواقع التي لا تحتوي على إضافة سجل التدقيق ليس لها إدخالات."
 
@@ -8450,14 +8491,14 @@ msgid "Everyone in {0} is in this team."
 msgstr "جميع أعضاء {0} موجودون في هذا الفريق."
 
 #: packages/admin/src/routes/users.tsx:57
-msgid "Everyone in this site's organization can work on it with their organization role. Open a person to change their permissions on this site. Add or remove people on the organization's page."
-msgstr "يمكن لجميع أعضاء مؤسسة هذا الموقع العمل عليه بدورهم في المؤسسة. افتح شخصًا لتغيير صلاحياته على هذا الموقع. أضف الأشخاص أو أزلهم من صفحة المؤسسة."
+msgid "Everyone in this site's company can work on it with their company role. Open a person to change their permissions on this site. Add or remove people on the company's page."
+msgstr ""
 
 #: packages/admin/src/components/multisite/PeoplePage.tsx:73
-msgid "Everyone who can sign in to this admin, the organizations they belong to, and their roles."
-msgstr "كل من يمكنه تسجيل الدخول إلى لوحة الإدارة هذه، والمؤسسات التي ينتمون إليها، وأدوارهم."
+msgid "Everyone who can sign in to this admin, the companies they belong to, and their roles."
+msgstr ""
 
-#: packages/admin/src/components/settings/SidebarsSettings.tsx:65
+#: packages/admin/src/components/settings/SidebarsSettings.tsx:67
 msgid "Everything is shown again, in the default order."
 msgstr "يُعرض كل شيء مجددًا بالترتيب الافتراضي."
 
@@ -8518,8 +8559,8 @@ msgstr "تنتهي الصلاحية"
 msgid "Expires {expires}"
 msgstr "تنتهي الصلاحية {expires}"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:468
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:677
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:469
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:678
 #: packages/admin/src/components/settings/ItDashboardTokens.tsx:212
 #: packages/admin/src/components/settings/ItDashboardTokens.tsx:249
 msgid "Expiry"
@@ -8569,6 +8610,12 @@ msgstr "جارٍ التصدير: {stage}"
 #: packages/admin/src/components/settings/SessionList.tsx:23
 msgid "External provider"
 msgstr "مزوّد خارجي"
+
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:194
+#: packages/admin/src/components/users/SitePermissionsPanel.tsx:410
+#: packages/admin/src/components/users/SitePermissionsPanel.tsx:418
+msgid "Extra access"
+msgstr ""
 
 #: packages/admin/src/components/editor/codeBlockLanguages.ts:35
 msgid "F#"
@@ -8783,6 +8830,10 @@ msgstr "فشل إنشاء ترجمة الكاتب"
 msgid "Failed to create collection"
 msgstr "فشل إنشاء المجموعة"
 
+#: packages/admin/src/lib/api/multisite.ts:251
+msgid "Failed to create company"
+msgstr ""
+
 #: packages/admin/src/lib/api/content.ts:315
 msgid "Failed to create content"
 msgstr "فشل إنشاء المحتوى"
@@ -8806,10 +8857,6 @@ msgstr "فشل إنشاء عنصر القائمة"
 #: packages/admin/src/lib/api/menus.ts:270
 msgid "Failed to create menu translation"
 msgstr "فشل إنشاء ترجمة القائمة"
-
-#: packages/admin/src/lib/api/multisite.ts:251
-msgid "Failed to create organization"
-msgstr "فشل إنشاء المؤسسة"
 
 #: packages/admin/src/lib/api/redirects.ts:89
 msgid "Failed to create redirect"
@@ -9431,7 +9478,7 @@ msgstr "فشل في تحميل النطاقات المسموح بها"
 msgid "Failed to load approval requests"
 msgstr "فشل تحميل طلبات الموافقة"
 
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:558
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:575
 #: packages/admin/src/lib/api/multisite-ops.ts:96
 msgid "Failed to load audit history"
 msgstr "فشل تحميل سجل التدقيق"
@@ -9452,6 +9499,18 @@ msgstr "فشل تحميل المجموعات"
 #: packages/admin/src/lib/api/editorial-threads.ts:95
 msgid "Failed to load comments"
 msgstr "فشل تحميل التعليقات"
+
+#: packages/admin/src/components/multisite/OrganizationsPage.tsx:75
+#: packages/admin/src/lib/api/multisite.ts:225
+#: packages/admin/src/lib/api/multisite.ts:243
+msgid "Failed to load companies"
+msgstr ""
+
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:169
+#: packages/admin/src/components/users/SitePermissionsPanel.tsx:76
+#: packages/admin/src/lib/api/multisite.ts:256
+msgid "Failed to load company"
+msgstr ""
 
 #: packages/admin/src/lib/api/multisite.ts:597
 msgid "Failed to load connected applications"
@@ -9517,18 +9576,6 @@ msgstr "تعذّر تحميل الوسائط."
 #: packages/admin/src/lib/api/notifications.ts:54
 msgid "Failed to load notifications"
 msgstr "فشل تحميل الإشعارات"
-
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:169
-#: packages/admin/src/components/users/SitePermissionsPanel.tsx:76
-#: packages/admin/src/lib/api/multisite.ts:256
-msgid "Failed to load organization"
-msgstr "فشل تحميل المؤسسة"
-
-#: packages/admin/src/components/multisite/OrganizationsPage.tsx:75
-#: packages/admin/src/lib/api/multisite.ts:225
-#: packages/admin/src/lib/api/multisite.ts:243
-msgid "Failed to load organizations"
-msgstr "فشل تحميل المؤسسات"
 
 #: packages/admin/src/lib/api/shared-media.ts:58
 msgid "Failed to load other sites' media libraries"
@@ -9795,13 +9842,13 @@ msgstr "فشلت إزالة عضو الفريق"
 msgid "Failed to remove the token"
 msgstr ""
 
+#: packages/admin/src/lib/api/multisite.ts:264
+msgid "Failed to rename company"
+msgstr ""
+
 #: packages/admin/src/lib/api/media.ts:331
 msgid "Failed to rename media folder"
 msgstr "فشلت إعادة تسمية مجلد الوسائط"
-
-#: packages/admin/src/lib/api/multisite.ts:264
-msgid "Failed to rename organization"
-msgstr "فشلت إعادة تسمية المؤسسة"
 
 #: packages/admin/src/components/settings/SecuritySettings.tsx:62
 #: packages/admin/src/lib/api/users.ts:253
@@ -10603,7 +10650,7 @@ msgid "For example, Royalty-free, Getty Images"
 msgstr "على سبيل المثال: خالٍ من حقوق الملكية، Getty Images"
 
 #: packages/admin/src/components/dashboard/TasksCard.tsx:37
-#: packages/admin/src/components/Sidebar.tsx:490
+#: packages/admin/src/components/Sidebar.tsx:497
 #: packages/admin/src/components/tasks/ForMePage.tsx:412
 #: packages/admin/src/components/tasks/ForMePage.tsx:495
 #: packages/admin/src/router.tsx:663
@@ -10631,8 +10678,8 @@ msgstr "النماذج"
 msgid "Freeform"
 msgstr "حر"
 
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:514
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:518
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:531
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:535
 msgid "From"
 msgstr "من"
 
@@ -10727,8 +10774,8 @@ msgid "GitHub access"
 msgstr ""
 
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:1518
-msgid "Give {label} a different role on a site, or keep their organization role."
-msgstr "امنح {label} دورًا مختلفًا في موقع ما، أو أبقِ على دوره في المؤسسة."
+msgid "Give {label} a different role on a site, or keep their company role."
+msgstr ""
 
 #: packages/admin/src/components/users/SitePermissionsPanel.tsx:296
 msgid "Give a role"
@@ -10740,6 +10787,14 @@ msgstr ""
 
 #: packages/admin/src/components/settings/CropPresetSettings.tsx:160
 msgid "Give each shape a name editors recognize and its width-to-height ratio, such as 16 and 9. An image field can offer only some of them."
+msgstr ""
+
+#: packages/admin/src/components/multisite/AccessSection.tsx:257
+#: packages/admin/src/components/multisite/AccessSection.tsx:386
+#: packages/admin/src/components/multisite/AccessSection.tsx:472
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:144
+#: packages/admin/src/components/users/SitePermissionsPanel.tsx:484
+msgid "Give extra access"
 msgstr ""
 
 #: packages/admin/src/components/multisite/RolesSection.tsx:664
@@ -10840,22 +10895,11 @@ msgstr "صباح الخير، {name}"
 msgid "Google Verification"
 msgstr "تحقق Google"
 
-#: packages/admin/src/components/multisite/AccessSection.tsx:256
-#: packages/admin/src/components/multisite/AccessSection.tsx:385
-#: packages/admin/src/components/multisite/AccessSection.tsx:471
-#: packages/admin/src/components/users/SitePermissionsPanel.tsx:484
-msgid "Grant access"
-msgstr "منح الوصول"
-
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:144
-msgid "Grant resource access"
-msgstr ""
-
-#: packages/admin/src/components/multisite/AccessSection.tsx:176
+#: packages/admin/src/components/multisite/AccessSection.tsx:177
 msgid "Granted"
 msgstr "ممنوح"
 
-#: packages/admin/src/components/multisite/AccessSection.tsx:471
+#: packages/admin/src/components/multisite/AccessSection.tsx:472
 #: packages/admin/src/components/users/SitePermissionsPanel.tsx:484
 msgid "Granting..."
 msgstr "جارٍ المنح..."
@@ -10874,6 +10918,11 @@ msgstr "عرض شبكي"
 #: packages/admin/src/components/Redirects.tsx:832
 msgid "Group"
 msgstr "المجموعة"
+
+#: packages/admin/src/components/Sidebar.tsx:479
+msgctxt "navigation group"
+msgid "Group"
+msgstr ""
 
 #: packages/admin/src/components/Redirects.tsx:294
 msgid "Group (optional)"
@@ -11099,8 +11148,8 @@ msgstr ""
 msgid "Hide the site beside the editor"
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:371
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:378
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:377
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:384
 #: packages/admin/src/components/settings/ItDashboardTokens.tsx:144
 #: packages/admin/src/components/settings/ItDashboardTokens.tsx:151
 msgid "Hide token"
@@ -11428,7 +11477,7 @@ msgstr ""
 #: packages/admin/src/components/AdminCommandPalette.tsx:248
 #: packages/admin/src/components/MediaLibrary.tsx:862
 #: packages/admin/src/components/settings/transfer/ImportSection.tsx:210
-#: packages/admin/src/components/Sidebar.tsx:678
+#: packages/admin/src/components/Sidebar.tsx:703
 #: packages/admin/src/components/WordPressImport.tsx:749
 #: packages/admin/src/components/WordPressImport.tsx:751
 #: packages/admin/src/components/WordPressImport.tsx:808
@@ -11754,7 +11803,7 @@ msgstr "إدراج جدول"
 msgid "Insert video"
 msgstr ""
 
-#: packages/admin/src/components/multisite/AccessSection.tsx:69
+#: packages/admin/src/components/multisite/AccessSection.tsx:70
 msgid "Inside"
 msgstr "بالداخل"
 
@@ -11931,7 +11980,7 @@ msgstr "استدعاء أدوات MCP من جميع الإضافات المفع�
 msgid "Invoke MCP tools from the {pluginId} plugin"
 msgstr "استدعاء أدوات MCP من الإضافة {pluginId}"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:668
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:669
 msgid "Invoke only this plugin's enabled MCP tools"
 msgstr "استدعاء أدوات MCP المفعّلة لهذه الإضافة فقط"
 
@@ -11955,7 +12004,7 @@ msgstr ""
 msgid "It can't be deleted while a site uses it."
 msgstr "لا يمكن حذفه ما دام موقع يستخدمه."
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:632
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:633
 #: packages/admin/src/components/settings/ItDashboardTokens.tsx:114
 msgid "IT dashboard (mgneb desktop)"
 msgstr ""
@@ -12205,7 +12254,7 @@ msgstr "التسمية (المفرد)"
 
 #: packages/admin/src/components/Dashboard.tsx:889
 #: packages/admin/src/components/settings/LandingPageSetting.tsx:51
-#: packages/admin/src/components/Sidebar.tsx:526
+#: packages/admin/src/components/Sidebar.tsx:533
 msgid "Landing page"
 msgstr "صفحة البداية"
 
@@ -12298,7 +12347,7 @@ msgstr "آخر تحديث"
 msgid "Last updated (default)"
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:476
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:477
 #: packages/admin/src/components/settings/ItDashboardTokens.tsx:254
 #: packages/admin/src/components/settings/PasskeyItem.tsx:136
 msgid "Last used"
@@ -12901,7 +12950,7 @@ msgstr "أحرف صغيرة وأرقام وشرطات، فريد في {0}."
 msgid "Lowercase letters, numbers and underscores. Reference fields store this."
 msgstr "أحرف إنجليزية صغيرة وأرقام وشرطات سفلية. تخزن حقول المرجع هذه القيمة."
 
-#: packages/admin/src/components/multisite/OrganizationsPage.tsx:228
+#: packages/admin/src/components/multisite/OrganizationsPage.tsx:210
 msgid "Lowercase letters, numbers, and hyphens."
 msgstr "أحرف صغيرة وأرقام وشرطات."
 
@@ -12928,7 +12977,7 @@ msgstr "جعله أساسيًا"
 
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:420
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:475
-#: packages/admin/src/components/Sidebar.tsx:471
+#: packages/admin/src/components/Sidebar.tsx:477
 msgid "Manage"
 msgstr "إدارة"
 
@@ -12941,6 +12990,10 @@ msgstr "إدارة {0} لـ {1}"
 #: packages/admin/src/components/BylineCreditsEditor.tsx:602
 msgid "Manage bylines in {entryLocale}"
 msgstr "إدارة الكُتّاب في {entryLocale}"
+
+#: packages/admin/src/components/multisite/SiteSwitcher.tsx:148
+msgid "Manage companies"
+msgstr ""
 
 #: packages/admin/src/components/Widgets.tsx:458
 msgid "Manage content widgets in your widget areas"
@@ -12961,10 +13014,6 @@ msgstr ""
 #: packages/admin/src/components/MenuList.tsx:161
 msgid "Manage navigation menus for your site"
 msgstr "إدارة قوائم التنقل لموقعك"
-
-#: packages/admin/src/components/multisite/SiteSwitcher.tsx:148
-msgid "Manage organizations"
-msgstr "إدارة المؤسسات"
 
 #: packages/admin/src/components/settings/ApiTokenSettings.tsx:139
 msgid "Manage people and roles"
@@ -13119,7 +13168,7 @@ msgstr "MDX"
 #: packages/admin/src/components/Settings.tsx:91
 #: packages/admin/src/components/settings/transfer/labels.ts:17
 #: packages/admin/src/components/settings/transfer/labels.ts:84
-#: packages/admin/src/components/Sidebar.tsx:552
+#: packages/admin/src/components/Sidebar.tsx:559
 #: packages/admin/src/components/WordPressImport.tsx:748
 #: packages/admin/src/components/WordPressImport.tsx:822
 #: packages/admin/src/components/WordPressImport.tsx:1229
@@ -13240,7 +13289,7 @@ msgstr "كتابة الوسائط"
 msgid "Medium section heading"
 msgstr "عنوان قسم متوسط"
 
-#: packages/admin/src/components/multisite/AccessSection.tsx:68
+#: packages/admin/src/components/multisite/AccessSection.tsx:69
 msgid "Member"
 msgstr "عضو"
 
@@ -13258,7 +13307,7 @@ msgid "Members of {0}"
 msgstr "أعضاء {0}"
 
 #: packages/admin/src/components/users/SitePermissionsPanel.tsx:106
-msgid "Membership, the organization role and removal are on the organization's page."
+msgid "Membership, the company role and removal are on the company's page."
 msgstr ""
 
 #: packages/admin/src/components/tasks/ForMePage.tsx:439
@@ -13326,7 +13375,7 @@ msgstr ""
 #: packages/admin/src/components/AdminCommandPalette.tsx:182
 #: packages/admin/src/components/MenuList.tsx:159
 #: packages/admin/src/components/settings/transfer/labels.ts:28
-#: packages/admin/src/components/Sidebar.tsx:573
+#: packages/admin/src/components/Sidebar.tsx:580
 #: packages/admin/src/components/WordPressImport.tsx:1233
 #: packages/admin/src/router.tsx:3795
 msgid "Menus"
@@ -13367,7 +13416,7 @@ msgstr "محتوى علامة meta لتحقق Google Search Console"
 msgid "Meta titles, descriptions, and social images"
 msgstr "العناوين التعريفية والأوصاف والصور الاجتماعية"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:587
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:588
 #: packages/admin/src/components/settings/ItDashboardTokens.tsx:109
 msgid "mgneb desktop"
 msgstr ""
@@ -13754,7 +13803,7 @@ msgstr "مدونتي الرائعة"
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:751
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:940
 #: packages/admin/src/components/multisite/OrganizationsPage.tsx:95
-#: packages/admin/src/components/multisite/OrganizationsPage.tsx:217
+#: packages/admin/src/components/multisite/OrganizationsPage.tsx:199
 #: packages/admin/src/components/multisite/RolesSection.tsx:381
 #: packages/admin/src/components/multisite/TeamsSection.tsx:212
 #: packages/admin/src/components/releases/ReleaseFormDialog.tsx:104
@@ -13785,7 +13834,7 @@ msgstr "الاسم وجزء الرابط مطلوبان"
 msgid "Name or email"
 msgstr "الاسم أو البريد الإلكتروني"
 
-#: packages/admin/src/components/multisite/OrganizationsPage.tsx:200
+#: packages/admin/src/components/multisite/OrganizationsPage.tsx:182
 msgid "Name or slug"
 msgstr "الاسم أو جزء الرابط"
 
@@ -13811,11 +13860,11 @@ msgstr "التنقل"
 
 #: packages/admin/src/components/AdminCommandPalette.tsx:373
 #: packages/admin/src/components/ContentTypeEditor.tsx:607
-#: packages/admin/src/components/settings/SidebarsSettings.tsx:109
+#: packages/admin/src/components/settings/SidebarsSettings.tsx:111
 msgid "Navigation"
 msgstr "التنقل"
 
-#: packages/admin/src/components/settings/SidebarsSettings.tsx:64
+#: packages/admin/src/components/settings/SidebarsSettings.tsx:66
 msgid "Navigation reset"
 msgstr "أُعيد ضبط التنقل"
 
@@ -13833,7 +13882,7 @@ msgstr "يحتاج إلى انتباه"
 
 #: packages/admin/src/components/notifications/NotificationsBell.tsx:298
 #: packages/admin/src/components/review/ReviewQueue.tsx:33
-#: packages/admin/src/components/Sidebar.tsx:513
+#: packages/admin/src/components/Sidebar.tsx:520
 #: packages/admin/src/router.tsx:671
 msgid "Needs my review"
 msgstr "بانتظار مراجعتي"
@@ -13895,6 +13944,11 @@ msgstr "حقل كاتب جديد"
 msgid "New collection"
 msgstr "مجموعة جديدة"
 
+#: packages/admin/src/components/multisite/OrganizationsPage.tsx:152
+#: packages/admin/src/components/multisite/OrganizationsPage.tsx:192
+msgid "New company"
+msgstr ""
+
 #: packages/admin/src/router.tsx:1016
 msgid "New content"
 msgstr "محتوى جديد"
@@ -13932,11 +13986,6 @@ msgstr "نموذج جديد"
 #: packages/admin/src/components/dashboard/OpsWidgets.tsx:314
 msgid "New leads"
 msgstr "عملاء محتملون جدد"
-
-#: packages/admin/src/components/multisite/OrganizationsPage.tsx:170
-#: packages/admin/src/components/multisite/OrganizationsPage.tsx:210
-msgid "New organization"
-msgstr "مؤسسة جديدة"
 
 #: packages/admin/src/components/MarketplaceMigrationBanner.tsx:15
 msgid "New plugin discovery uses the registry. Existing marketplace plugins can still be updated or uninstalled while you switch over."
@@ -14093,7 +14142,7 @@ msgstr "لا نشاط بعد"
 msgid "No alt text"
 msgstr "لا يوجد نص بديل"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:505
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:506
 msgid "No API tokens yet. Create one to get started."
 msgstr "لا يوجد رموز API بعد. قم بإنشاء أحدها للبدء."
 
@@ -14172,7 +14221,7 @@ msgstr "لا يوجد كُتّاب بعد"
 msgid "No changes"
 msgstr "لا توجد تغييرات"
 
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:290
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:307
 msgid "No changes match these filters."
 msgstr "لا توجد تغييرات تطابق عوامل التصفية هذه."
 
@@ -14192,11 +14241,20 @@ msgstr "لا توجد تعليقات في انتظار الإشراف."
 msgid "No comments match your filters."
 msgstr "لا توجد تعليقات تطابق عوامل التصفية."
 
+#: packages/admin/src/components/multisite/OrganizationsPage.tsx:172
+msgid "No companies match."
+msgstr ""
+
 #: packages/admin/src/components/dashboard/AllCompanies.tsx:235
 msgid "No companies yet"
 msgstr "لا شركات بعد"
 
+#: packages/admin/src/components/multisite/OrganizationsPage.tsx:174
+msgid "No companies yet. Create one to add sites and members."
+msgstr ""
+
 #: packages/admin/src/components/multisite/PeoplePage.tsx:127
+#: packages/admin/src/components/multisite/PeoplePage.tsx:210
 msgid "No company"
 msgstr ""
 
@@ -14510,9 +14568,9 @@ msgstr "لا إرسالات جديدة"
 msgid "No one found"
 msgstr "لم يُعثر على أحد"
 
-#: packages/admin/src/components/multisite/AccessSection.tsx:235
-msgid "No one has access beyond their role yet. Grant access to let a member or a team view, edit, publish or approve particular collections or entries."
-msgstr "لا يملك أحد وصولًا يتجاوز دوره بعد. امنح الوصول للسماح لعضو أو فريق بعرض مجموعات أو إدخالات معينة أو تعديلها أو نشرها أو اعتمادها."
+#: packages/admin/src/components/multisite/AccessSection.tsx:236
+msgid "No one has extra access yet. Give extra access to let a member or a team view, edit, publish or approve particular collections or entries."
+msgstr ""
 
 #: packages/admin/src/components/multisite/RolesSection.tsx:619
 msgid "No one holds this role yet."
@@ -14546,18 +14604,6 @@ msgstr "لا مهام مفتوحة لك."
 #: packages/admin/src/components/tasks/EntryTasksButton.tsx:83
 msgid "No open tasks on this entry."
 msgstr "لا مهام مفتوحة على هذا الإدخال."
-
-#: packages/admin/src/components/multisite/PeoplePage.tsx:210
-msgid "No organization"
-msgstr "لا توجد مؤسسة"
-
-#: packages/admin/src/components/multisite/OrganizationsPage.tsx:190
-msgid "No organizations match."
-msgstr "لا توجد مؤسسات مطابقة."
-
-#: packages/admin/src/components/multisite/OrganizationsPage.tsx:192
-msgid "No organizations yet. Create one to add sites and members."
-msgstr "لا توجد مؤسسات بعد. أنشئ مؤسسة لإضافة مواقع وأعضاء."
 
 #: packages/admin/src/components/MenuEditor.tsx:482
 msgid "No parent (top level)"
@@ -15057,7 +15103,7 @@ msgstr "مفعّل"
 msgid "visualEditing.onField"
 msgstr "على الحقل"
 
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:344
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:361
 msgid "on {siteName}"
 msgstr "على {siteName}"
 
@@ -15134,8 +15180,12 @@ msgstr "يمكن رفع الصور ومقاطع الفيديو فقط هنا."
 
 #. placeholder {0}: org.name
 #: packages/admin/src/components/multisite/TeamsSection.tsx:292
-msgid "Only members of {0} can be added. Removing someone from the team keeps them in the organization."
-msgstr "يمكن إضافة أعضاء {0} فقط. إزالة شخص من الفريق تُبقيه في المؤسسة."
+msgid "Only members of {0} can be added. Removing someone from the team keeps them in the company."
+msgstr ""
+
+#: packages/admin/src/components/users/SitePermissionsPanel.tsx:92
+msgid "Only the company's admins can change permissions."
+msgstr ""
 
 #: packages/admin/src/components/multisite/GroupBulkEditDialog.tsx:93
 msgid "Only the fields you fill in change. Everything else stays as it is on each asset."
@@ -15144,10 +15194,6 @@ msgstr "تتغير الحقول التي تملؤها فقط. يبقى كل ما
 #: packages/admin/src/components/AllowedTypesEditor.tsx:139
 msgid "Only the listed MIME types will be accepted for this field."
 msgstr "سيُقبل لهذا الحقل فقط أنواع MIME المدرجة."
-
-#: packages/admin/src/components/users/SitePermissionsPanel.tsx:92
-msgid "Only the organization's admins can change permissions."
-msgstr "يقتصر تغيير الأذونات على مسؤولي المؤسسة."
 
 #: packages/admin/src/components/SignupPage.tsx:429
 msgid "Oops!"
@@ -15160,7 +15206,7 @@ msgid "Open"
 msgstr "فتح"
 
 #. placeholder {0}: org.name
-#: packages/admin/src/components/multisite/OrganizationsPage.tsx:186
+#: packages/admin/src/components/multisite/OrganizationsPage.tsx:168
 msgid "Open {0}"
 msgstr "فتح {0}"
 
@@ -15176,6 +15222,10 @@ msgstr "فتح {brandName}"
 #: packages/admin/src/components/releases/ReleasesPage.tsx:88
 msgid "Open and scheduled"
 msgstr "مفتوحة ومجدولة"
+
+#: packages/admin/src/components/users/SitePermissionsPanel.tsx:116
+msgid "Open company members"
+msgstr ""
 
 #. placeholder {0}: folder.name
 #: packages/admin/src/components/media/MediaBrowserItems.tsx:208
@@ -15215,10 +15265,6 @@ msgstr "فتح في علامة تبويب جديدة"
 #: packages/admin/src/components/tasks/ForMePage.tsx:134
 msgid "Open Needs my review"
 msgstr ""
-
-#: packages/admin/src/components/users/SitePermissionsPanel.tsx:116
-msgid "Open organization members"
-msgstr "فتح أعضاء المؤسسة"
 
 #: packages/admin/src/components/EditorPreviewPane.tsx:408
 #: packages/admin/src/components/EditorPreviewPane.tsx:409
@@ -15314,7 +15360,7 @@ msgstr "نص اختياري عند التمرير"
 msgid "Optional tooltip on hover"
 msgstr "تلميح اختياري عند التمرير"
 
-#: packages/admin/src/components/multisite/AccessSection.tsx:444
+#: packages/admin/src/components/multisite/AccessSection.tsx:445
 msgid "Optional. Leave empty for the whole collection."
 msgstr "اختياري. اتركه فارغًا لتشمل المجموعة كاملة."
 
@@ -15381,36 +15427,6 @@ msgstr "تم حفظ الترتيب"
 #: packages/admin/src/components/FieldEditor.tsx:761
 msgid "Ordered page-building blocks"
 msgstr "كتل مرتبة لبناء الصفحات"
-
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:492
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:155
-#: packages/admin/src/components/multisite/SiteHealthPage.tsx:176
-#: packages/admin/src/components/multisite/SiteHealthPage.tsx:241
-#: packages/admin/src/router.tsx:3964
-msgid "Organization"
-msgstr "المؤسسة"
-
-#: packages/admin/src/components/multisite/OrganizationsPage.tsx:62
-msgid "Organization created"
-msgstr "أُنشئت المؤسسة"
-
-#. placeholder {0}: getRoleLabel(member.role)
-#: packages/admin/src/components/users/SitePermissionsPanel.tsx:176
-msgid "Organization role ({0})"
-msgstr "الدور في المؤسسة ({0})"
-
-#: packages/admin/src/components/multisite/OrganizationsPage.tsx:67
-#: packages/admin/src/components/multisite/PeoplePage.tsx:206
-#: packages/admin/src/components/multisite/PeoplePage.tsx:208
-#: packages/admin/src/components/multisite/SiteSwitcher.tsx:58
-#: packages/admin/src/components/Sidebar.tsx:646
-#: packages/admin/src/router.tsx:3844
-msgid "Organizations"
-msgstr "المؤسسات"
-
-#: packages/admin/src/components/multisite/OrganizationsPage.tsx:68
-msgid "Organizations group sites and the people who work on them. A member's role in an organization applies to all of its sites."
-msgstr "تجمع المؤسسات المواقع والأشخاص الذين يعملون عليها. ينطبق دور العضو في المؤسسة على جميع مواقعها."
 
 #: packages/admin/src/components/MediaDetailPanel.tsx:550
 msgid "Original"
@@ -15486,7 +15502,7 @@ msgstr "يَحل محل عنوان الصفحة في نتائج محركات ا�
 msgid "Overview"
 msgstr "نظرة عامة"
 
-#: packages/admin/src/components/multisite/AccessSection.tsx:66
+#: packages/admin/src/components/multisite/AccessSection.tsx:67
 msgid "Owner"
 msgstr "المالك"
 
@@ -15752,7 +15768,7 @@ msgid "Pending invitations"
 msgstr "الدعوات المعلّقة"
 
 #: packages/admin/src/components/multisite/PeoplePage.tsx:72
-#: packages/admin/src/components/Sidebar.tsx:652
+#: packages/admin/src/components/Sidebar.tsx:644
 #: packages/admin/src/router.tsx:3939
 msgid "People"
 msgstr "الأشخاص"
@@ -15763,8 +15779,8 @@ msgid "People are editing this entry together"
 msgstr "يعدّل عدة أشخاص هذا الإدخال معًا"
 
 #: packages/admin/src/routes/users.tsx:56
-msgid "People are managed by the organization"
-msgstr "تدير المؤسسة الأشخاص"
+msgid "People are managed by the company"
+msgstr ""
 
 #: packages/admin/src/components/presence/PresenceAvatars.tsx:288
 msgid "People in this entry"
@@ -16036,8 +16052,8 @@ msgid "Plugin store"
 msgstr "متجر الإضافات"
 
 #. placeholder {0}: plugin.name
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:663
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:666
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:664
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:667
 msgid "Plugin tools: {0}"
 msgstr "أدوات الإضافة: {0}"
 
@@ -16064,8 +16080,8 @@ msgstr "خطأ في عنصر واجهة الإضافة"
 #: packages/admin/src/components/PluginManager.tsx:190
 #: packages/admin/src/components/PluginManager.tsx:200
 #: packages/admin/src/components/PluginManager.tsx:211
-#: packages/admin/src/components/Sidebar.tsx:473
-#: packages/admin/src/components/Sidebar.tsx:660
+#: packages/admin/src/components/Sidebar.tsx:480
+#: packages/admin/src/components/Sidebar.tsx:685
 #: packages/admin/src/router.tsx:3623
 #: packages/admin/src/router.tsx:3709
 #: packages/admin/src/router.tsx:3758
@@ -16371,6 +16387,11 @@ msgstr "النشر الآن؟"
 msgid "Publish, unpublish, schedule, and unschedule content"
 msgstr "نشر المحتوى وإلغاء نشره وجدولته وإلغاء جدولته"
 
+#. js-lingui-explicit-id
+#: packages/admin/src/locales/server.ts:91
+msgid "visualEditing.published"
+msgstr "منشور"
+
 #: packages/admin/src/components/calendar/CalendarEntry.tsx:43
 #: packages/admin/src/components/calendar/CalendarEntryPanel.tsx:228
 #: packages/admin/src/components/calendar/CalendarReleases.tsx:54
@@ -16389,11 +16410,6 @@ msgstr "نشر المحتوى وإلغاء نشره وجدولته وإلغاء 
 #: packages/admin/src/components/revisions/RevisionViewBar.tsx:177
 #: packages/admin/src/router.tsx:2097
 msgid "Published"
-msgstr "منشور"
-
-#. js-lingui-explicit-id
-#: packages/admin/src/locales/server.ts:91
-msgid "visualEditing.published"
 msgstr "منشور"
 
 #. placeholder {0}: formatPublishingInstantWithZone(release.publishedAt, i18n.locale)
@@ -16582,7 +16598,7 @@ msgid "Read site settings"
 msgstr "قراءة إعدادات الموقع"
 
 #: packages/admin/src/components/settings/ApiTokenSettings.tsx:130
-msgid "Read sites, organizations, people, teams, roles, plugins and health. Group admins only."
+msgid "Read sites, companies, people, teams, roles, plugins and health. Group admins only."
 msgstr ""
 
 #: packages/admin/src/components/settings/ApiTokenSettings.tsx:129
@@ -16716,7 +16732,7 @@ msgstr "جاري إعادة التوجيه إلى تسجيل الدخول..."
 #: packages/admin/src/components/Redirects.tsx:748
 #: packages/admin/src/components/settings/transfer/labels.ts:33
 #: packages/admin/src/components/settings/transfer/labels.ts:90
-#: packages/admin/src/components/Sidebar.tsx:580
+#: packages/admin/src/components/Sidebar.tsx:587
 #: packages/admin/src/router.tsx:3837
 msgid "Redirects"
 msgstr "إعادات التوجيه"
@@ -16795,7 +16811,7 @@ msgstr "تم إلغاء التسجيل أو انتهت مهلته. يرجى ال
 
 #: packages/admin/src/components/PluginManager.tsx:229
 #: packages/admin/src/components/PluginManager.tsx:490
-#: packages/admin/src/components/Sidebar.tsx:669
+#: packages/admin/src/components/Sidebar.tsx:694
 #: packages/admin/src/router.tsx:3666
 msgid "Registry"
 msgstr "السجل"
@@ -16857,7 +16873,7 @@ msgstr "تتعذّر قراءة الإصدار"
 #: packages/admin/src/components/calendar/CalendarReleases.tsx:25
 #: packages/admin/src/components/releases/ReleasesPage.tsx:101
 #: packages/admin/src/components/releases/ReleasesPage.tsx:139
-#: packages/admin/src/components/Sidebar.tsx:504
+#: packages/admin/src/components/Sidebar.tsx:511
 #: packages/admin/src/router.tsx:655
 msgid "Releases"
 msgstr "الإصدارات"
@@ -16907,7 +16923,7 @@ msgstr "جارٍ إعادة تحميل الخطة…"
 #: packages/admin/src/components/ImageFieldRenderer.tsx:684
 #: packages/admin/src/components/ImageFieldRenderer.tsx:925
 #: packages/admin/src/components/media/MediaBrowserItems.tsx:250
-#: packages/admin/src/components/multisite/AccessSection.tsx:277
+#: packages/admin/src/components/multisite/AccessSection.tsx:278
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:1032
 #: packages/admin/src/components/multisite/SiteSettingsFields.tsx:110
 #: packages/admin/src/components/plugin-store/DeploymentPluginStorePage.tsx:134
@@ -17006,11 +17022,11 @@ msgid "Remove {name}?"
 msgstr "إزالة {name}؟"
 
 #. placeholder {0}: describeSubject(grant.subject)
-#: packages/admin/src/components/multisite/AccessSection.tsx:191
+#: packages/admin/src/components/multisite/AccessSection.tsx:192
 msgid "Remove access for {0}"
 msgstr "إزالة الوصول لـ {0}"
 
-#: packages/admin/src/components/multisite/AccessSection.tsx:271
+#: packages/admin/src/components/multisite/AccessSection.tsx:272
 msgid "Remove access?"
 msgstr "إزالة الوصول؟"
 
@@ -17211,7 +17227,7 @@ msgid "Removing starter content"
 msgstr "جارٍ إزالة المحتوى الأولي"
 
 #: packages/admin/src/components/editor/ImageDetailPanel.tsx:360
-#: packages/admin/src/components/multisite/AccessSection.tsx:278
+#: packages/admin/src/components/multisite/AccessSection.tsx:279
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:1033
 #: packages/admin/src/components/plugin-store/DeploymentPluginStorePage.tsx:147
 #: packages/admin/src/components/plugin-store/DeploymentPluginStorePage.tsx:231
@@ -17231,14 +17247,14 @@ msgstr "إعادة تسمية"
 msgid "Rename {0}"
 msgstr "إعادة تسمية {0}"
 
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:295
+msgid "Rename company"
+msgstr ""
+
 #: packages/admin/src/components/MenuEditor.tsx:535
 #: packages/admin/src/components/MenuEditor.tsx:540
 msgid "Rename menu"
 msgstr "إعادة تسمية القائمة"
-
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:295
-msgid "Rename organization"
-msgstr "إعادة تسمية المؤسسة"
 
 #: packages/admin/src/components/settings/PasskeyItem.tsx:152
 msgid "Rename passkey"
@@ -17501,7 +17517,7 @@ msgstr "إعادة إرسال الدعوة"
 #: packages/admin/src/components/ImageCropDialog.tsx:141
 #: packages/admin/src/components/MediaDetailPanel.tsx:1722
 #: packages/admin/src/components/MediaDetailPanel.tsx:1772
-#: packages/admin/src/components/settings/SidebarsSettings.tsx:121
+#: packages/admin/src/components/settings/SidebarsSettings.tsx:123
 msgid "Reset"
 msgstr "إعادة تعيين"
 
@@ -17513,11 +17529,11 @@ msgstr "إعادة تعيين عرض الأعمدة"
 msgid "Reset crop"
 msgstr "إعادة تعيين القص"
 
-#: packages/admin/src/components/settings/SidebarsSettings.tsx:119
+#: packages/admin/src/components/settings/SidebarsSettings.tsx:121
 msgid "Reset editor sidebar"
 msgstr "إعادة ضبط الشريط الجانبي للمحرر"
 
-#: packages/admin/src/components/settings/SidebarsSettings.tsx:119
+#: packages/admin/src/components/settings/SidebarsSettings.tsx:121
 msgid "Reset navigation"
 msgstr "إعادة ضبط التنقل"
 
@@ -17583,14 +17599,9 @@ msgstr "تم الحل"
 msgid "Resolving publisher handle..."
 msgstr "جارٍ التحقق من معرّف الناشر..."
 
-#: packages/admin/src/components/multisite/AccessSection.tsx:170
+#: packages/admin/src/components/multisite/AccessSection.tsx:171
 msgid "Resource"
 msgstr "المورد"
-
-#: packages/admin/src/components/users/SitePermissionsPanel.tsx:410
-#: packages/admin/src/components/users/SitePermissionsPanel.tsx:418
-msgid "Resource access"
-msgstr "الوصول إلى الموارد"
 
 #: packages/admin/src/components/editor/BlockMenu.tsx:209
 #: packages/admin/src/components/PortableTextEditor.tsx:5412
@@ -17654,7 +17665,7 @@ msgid "Restored the version from {date}"
 msgstr "استُعيدت النسخة من {date}"
 
 #. placeholder {0}: formatDate(entry.restoredFrom, i18n.locale, { dateStyle: "medium", timeStyle: "short", })
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:140
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:157
 msgid "Restored version from {0}"
 msgstr "استُعيدت النسخة من {0}"
 
@@ -17705,7 +17716,7 @@ msgstr "متقاعد"
 #: packages/admin/src/components/PublishWebhookResult.tsx:152
 #: packages/admin/src/components/SandboxedContentEditorPanel.tsx:401
 #: packages/admin/src/components/Sections.tsx:353
-#: packages/admin/src/components/settings/SidebarsSettings.tsx:92
+#: packages/admin/src/components/settings/SidebarsSettings.tsx:94
 #: packages/admin/src/components/ThemeMarketplaceBrowse.tsx:122
 #: packages/admin/src/lib/content-editor-panels.tsx:319
 #: packages/admin/src/router.tsx:4621
@@ -17870,14 +17881,14 @@ msgstr "المراجعات"
 
 #: packages/admin/src/components/settings/ApiTokenSettings.tsx:282
 #: packages/admin/src/components/settings/ApiTokenSettings.tsx:285
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:497
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:498
 #: packages/admin/src/components/settings/ItDashboardTokens.tsx:271
 #: packages/admin/src/components/settings/ItDashboardTokens.tsx:296
 msgid "Revoke token"
 msgstr "إبطال الرمز"
 
 #. placeholder {0}: token.name
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:495
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:496
 #: packages/admin/src/components/settings/ItDashboardTokens.tsx:269
 msgid "Revoke token {0}"
 msgstr "إبطال الرمز المميز {0}"
@@ -17887,12 +17898,12 @@ msgstr "إبطال الرمز المميز {0}"
 msgid "Revoke token: {0}"
 msgstr "إلغاء الرمز المميز: {0}"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:531
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:532
 #: packages/admin/src/components/settings/ItDashboardTokens.tsx:295
 msgid "Revoke?"
 msgstr "إبطال؟"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:534
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:535
 #: packages/admin/src/components/settings/ItDashboardTokens.tsx:298
 msgid "Revoking..."
 msgstr "جاري الإبطال..."
@@ -17992,18 +18003,18 @@ msgid "Roles pages"
 msgstr "صفحات الأدوار"
 
 #: packages/admin/src/components/users/SitePermissionsPanel.tsx:259
-msgid "Roles the organization defines, added to their role on this site."
+msgid "Roles the company defines, added to their role on this site."
 msgstr ""
 
 #: packages/admin/src/components/revisions/RevisionRollbackDialog.tsx:128
 msgid "Roll back and publish"
 msgstr ""
 
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:105
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:122
 msgid "Roll back to the replaced version"
 msgstr "الرجوع إلى النسخة المستبدلة"
 
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:106
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:123
 msgid "Roll back to this version"
 msgstr "الرجوع إلى هذه النسخة"
 
@@ -18020,7 +18031,7 @@ msgid "Rolled back to an earlier version"
 msgstr "أُرجع إلى نسخة سابقة"
 
 #. placeholder {0}: formatDate(entry.restoredFrom, i18n.locale, { dateStyle: "medium", timeStyle: "short", })
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:146
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:163
 msgid "Rolled back to the version from {0}"
 msgstr "أُرجع إلى النسخة المؤرخة {0}"
 
@@ -18415,8 +18426,8 @@ msgstr "قراءة المخطط"
 msgid "Schema Write"
 msgstr "كتابة المخطط"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:454
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:641
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:455
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:642
 #: packages/admin/src/components/settings/ItDashboardTokens.tsx:206
 msgid "Scopes"
 msgstr "النطاقات"
@@ -18524,6 +18535,10 @@ msgstr "البحث في التعليقات"
 msgid "Search comments..."
 msgstr "البحث في التعليقات..."
 
+#: packages/admin/src/components/multisite/OrganizationsPage.tsx:181
+msgid "Search companies"
+msgstr ""
+
 #: packages/admin/src/components/ContentPickerModal.tsx:250
 msgid "Search content..."
 msgstr "البحث في المحتوى..."
@@ -18595,10 +18610,6 @@ msgstr ""
 #: packages/admin/src/components/editor/LinkDestinationInput.tsx:285
 msgid "Search or type a URL"
 msgstr "ابحث أو اكتب عنوان URL"
-
-#: packages/admin/src/components/multisite/OrganizationsPage.tsx:199
-msgid "Search organizations"
-msgstr "البحث في المؤسسات"
 
 #: packages/admin/src/components/AdminCommandPalette.tsx:471
 msgid "Search pages and content..."
@@ -18717,7 +18728,7 @@ msgstr "عنوان القسم"
 #: packages/admin/src/components/Sections.tsx:218
 #: packages/admin/src/components/settings/transfer/labels.ts:32
 #: packages/admin/src/components/settings/transfer/labels.ts:93
-#: packages/admin/src/components/Sidebar.tsx:594
+#: packages/admin/src/components/Sidebar.tsx:601
 #: packages/admin/src/router.tsx:3973
 msgid "Sections"
 msgstr "أقسام"
@@ -19012,7 +19023,7 @@ msgstr "التحديد"
 msgid "Selection actions"
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:635
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:636
 msgid "Selects the multi-site and audit scopes, for 30 days."
 msgstr ""
 
@@ -19218,7 +19229,7 @@ msgid "Set up Windows Hello"
 msgstr "إعداد Windows Hello"
 
 #: packages/admin/src/components/SetupWizard.tsx:622
-msgid "Set up your organizations"
+msgid "Set up your companies"
 msgstr ""
 
 #: packages/admin/src/components/auth/SecondFactorGate.tsx:39
@@ -19247,7 +19258,7 @@ msgstr "جاري الإعداد..."
 #: packages/admin/src/components/PluginManager.tsx:582
 #: packages/admin/src/components/PluginManager.tsx:644
 #: packages/admin/src/components/Settings.tsx:56
-#: packages/admin/src/components/Sidebar.tsx:685
+#: packages/admin/src/components/Sidebar.tsx:710
 #: packages/admin/src/components/WordPressImport.tsx:1893
 #: packages/admin/src/router.tsx:3400
 #: packages/plugins/forms/src/admin.tsx:910
@@ -19354,7 +19365,7 @@ msgstr ""
 msgid "Show older versions"
 msgstr ""
 
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:366
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:383
 msgid "Show only this person's changes"
 msgstr "إظهار تغييرات هذا الشخص فقط"
 
@@ -19371,7 +19382,7 @@ msgid "Show settings"
 msgstr ""
 
 #. placeholder {0}: entry.title ?? entry.resourceId
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:286
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:303
 msgid "Show the change to {0}"
 msgstr "إظهار التغيير على {0}"
 
@@ -19388,8 +19399,8 @@ msgstr ""
 msgid "Show thumbnails"
 msgstr "عرض الصور المصغرة"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:371
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:378
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:377
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:384
 #: packages/admin/src/components/settings/ItDashboardTokens.tsx:144
 #: packages/admin/src/components/settings/ItDashboardTokens.tsx:151
 msgid "Show token"
@@ -19435,7 +19446,7 @@ msgid "Shows a button for creating a new entry"
 msgstr "يعرض زرًا لإنشاء إدخال جديد"
 
 #: packages/admin/src/components/Settings.tsx:193
-#: packages/admin/src/components/settings/SidebarsSettings.tsx:80
+#: packages/admin/src/components/settings/SidebarsSettings.tsx:82
 #: packages/admin/src/router.tsx:3558
 msgid "Sidebars"
 msgstr "الأشرطة الجانبية"
@@ -19462,7 +19473,7 @@ msgid "Sign in to {siteName}"
 msgstr "تسجيل الدخول إلى {siteName}"
 
 #: packages/admin/src/components/SetupWizard.tsx:623
-msgid "Sign in to become the first administrator. Only accounts from {domains} can sign in. Next you'll create organizations and their sites."
+msgid "Sign in to become the first administrator. Only accounts from {domains} can sign in. Next you'll create companies and their sites."
 msgstr ""
 
 #: packages/admin/src/components/LoginPage.tsx:281
@@ -19524,7 +19535,7 @@ msgstr ""
 msgid "Sign out and sign in again, then create the token within 5 minutes."
 msgstr ""
 
-#: packages/admin/src/components/multisite/AccessSection.tsx:51
+#: packages/admin/src/components/multisite/AccessSection.tsx:52
 msgid "Sign out and sign in again, then make the change within 5 minutes."
 msgstr "سجّل الخروج ثم سجّل الدخول مرة أخرى، وأجرِ التغيير خلال 5 دقائق."
 
@@ -19599,9 +19610,9 @@ msgstr ""
 msgid "Signing in with a provider takes you back to the dashboard. Return to Settings, Security and remove the passkey within 5 minutes."
 msgstr ""
 
-#: packages/admin/src/components/multisite/AccessSection.tsx:50
-msgid "Signing in with a provider takes you back to the dashboard. Return to the organization's Access tab and make the change within 5 minutes."
-msgstr "يعيدك تسجيل الدخول عبر مزوّد إلى لوحة المعلومات. عُد إلى علامة تبويب الوصول في المؤسسة وأجرِ التغيير خلال 5 دقائق."
+#: packages/admin/src/components/multisite/AccessSection.tsx:51
+msgid "Signing in with a provider takes you back to the dashboard. Return to the company's Access tab and make the change within 5 minutes."
+msgstr ""
 
 #: packages/admin/src/components/multisite/PeoplePage.tsx:269
 msgid "Signing out..."
@@ -19623,11 +19634,11 @@ msgstr "اختيار واحد من الخيارات المتاحة"
 msgid "Single line text input"
 msgstr "إدخال نص في سطر واحد"
 
-#: packages/admin/src/components/multisite/AccessSection.tsx:240
-#: packages/admin/src/components/multisite/AccessSection.tsx:413
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:225
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:357
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:493
+#: packages/admin/src/components/multisite/AccessSection.tsx:241
+#: packages/admin/src/components/multisite/AccessSection.tsx:414
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:242
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:374
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:510
 #: packages/admin/src/components/multisite/ConnectedApplications.tsx:68
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:389
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:217
@@ -19657,8 +19668,8 @@ msgid "Site Export"
 msgstr "تصدير الموقع"
 
 #: packages/admin/src/components/dashboard/OpsWidgets.tsx:417
-#: packages/admin/src/components/multisite/OrganizationsPage.tsx:157
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:360
+#: packages/admin/src/components/Sidebar.tsx:655
 #: packages/admin/src/router.tsx:3855
 msgid "Site health"
 msgstr "حالة الموقع"
@@ -19823,7 +19834,7 @@ msgstr "تم التخطي لأن حسابًا آخر يستخدم البريد �
 #: packages/admin/src/components/FieldEditor.tsx:1684
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:620
 #: packages/admin/src/components/multisite/OrganizationsPage.tsx:98
-#: packages/admin/src/components/multisite/OrganizationsPage.tsx:227
+#: packages/admin/src/components/multisite/OrganizationsPage.tsx:209
 #: packages/admin/src/components/multisite/RolesSection.tsx:392
 #: packages/admin/src/components/multisite/TeamsSection.tsx:223
 #: packages/admin/src/components/RelationForm.tsx:435
@@ -20494,8 +20505,8 @@ msgstr "التصنيف: {taxonomyName}"
 #. placeholder {0}: team.name
 #. placeholder {0}: teamName(assignment.teamId)
 #. placeholder {0}: teams.get(id)?.name ?? id
-#: packages/admin/src/components/multisite/AccessSection.tsx:151
-#: packages/admin/src/components/multisite/AccessSection.tsx:372
+#: packages/admin/src/components/multisite/AccessSection.tsx:152
+#: packages/admin/src/components/multisite/AccessSection.tsx:373
 #: packages/admin/src/components/multisite/RolesSection.tsx:568
 #: packages/admin/src/components/multisite/RolesSection.tsx:574
 msgid "Team {0}"
@@ -20712,6 +20723,14 @@ msgstr ""
 msgid "The colours {0} uses, by name."
 msgstr "الألوان التي يستخدمها {0}، حسب الاسم."
 
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1592
+msgid "The company has reached its email limit. Try again later, or copy the link and send it yourself."
+msgstr ""
+
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1437
+msgid "The company has reached its email limit. Try again later."
+msgstr ""
+
 #: packages/admin/src/components/multisite/ConnectedApplications.tsx:56
 msgid "The connected applications could not be loaded."
 msgstr "تعذّر تحميل التطبيقات المتصلة."
@@ -20907,14 +20926,6 @@ msgstr "اسم موقعك، يُستخدم في الترويسة والبيان�
 #: packages/admin/src/components/FieldEditor.tsx:1455
 msgid "The order controls how block types appear in the picker."
 msgstr "يتحكم الترتيب في كيفية ظهور أنواع الكتل في أداة الاختيار."
-
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1592
-msgid "The organization has reached its email limit. Try again later, or copy the link and send it yourself."
-msgstr "بلغت المؤسسة حدها من رسائل البريد الإلكتروني. حاول مرة أخرى لاحقًا، أو انسخ الرابط وأرسله بنفسك."
-
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1437
-msgid "The organization has reached its email limit. Try again later."
-msgstr "بلغت المؤسسة حدها من رسائل البريد الإلكتروني. حاول مرة أخرى لاحقًا."
 
 #: packages/admin/src/components/settings/transfer/labels.ts:198
 msgid "The package changed. Choose it again before importing."
@@ -21214,8 +21225,8 @@ msgstr "أصبحت النسخة المؤرخة {when} مسودتك. انشرها
 msgid "The video is in the Media Library, but this entry is now read-only."
 msgstr "الفيديو موجود في مكتبة الوسائط، لكن هذا الإدخال أصبح للقراءة فقط."
 
-#: packages/admin/src/components/multisite/AccessSection.tsx:360
-#: packages/admin/src/components/multisite/AccessSection.tsx:433
+#: packages/admin/src/components/multisite/AccessSection.tsx:361
+#: packages/admin/src/components/multisite/AccessSection.tsx:434
 #: packages/admin/src/components/users/SitePermissionsPanel.tsx:392
 #: packages/admin/src/components/users/SitePermissionsPanel.tsx:398
 #: packages/admin/src/components/users/SitePermissionsPanel.tsx:456
@@ -21460,7 +21471,7 @@ msgstr ""
 msgid "This entry was moved to Trash or deleted. Your edits are still on this page."
 msgstr ""
 
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:109
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:126
 msgid "This entry was recorded without its version."
 msgstr "سُجّل هذا الإدخال دون نسخته."
 
@@ -21843,7 +21854,7 @@ msgstr "هذه النسخة غير ظاهرة على الموقع"
 msgid "This version is what's live now."
 msgstr ""
 
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:110
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:127
 msgid "This version was removed before published versions were kept."
 msgstr "أُزيلت هذه النسخة قبل بدء الاحتفاظ بالنسخ المنشورة."
 
@@ -21924,8 +21935,8 @@ msgstr "العنوان (تلميح)"
 msgid "Title Separator"
 msgstr "فاصل العنوان"
 
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:523
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:527
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:540
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:544
 msgid "To"
 msgstr "إلى"
 
@@ -21983,12 +21994,12 @@ msgstr "الرمز المميز {0} · تنتهي صلاحيته {expires}"
 
 #. placeholder {0}: created.info.name
 #. placeholder {0}: newToken.info.name
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:347
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:353
 #: packages/admin/src/components/settings/ItDashboardTokens.tsx:126
 msgid "Token created: {0}"
 msgstr "تم إنشاء الرمز: {0}"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:621
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:622
 #: packages/admin/src/components/settings/ItDashboardTokens.tsx:200
 msgid "Token Name"
 msgstr "اسم الرمز"
@@ -22029,7 +22040,7 @@ msgstr "رسائل كثيرة جدًا في هذه الدقيقة. حاول مر
 msgid "Tooltip text"
 msgstr "نص التلميح"
 
-#: packages/admin/src/components/settings/SidebarsSettings.tsx:138
+#: packages/admin/src/components/settings/SidebarsSettings.tsx:140
 msgid "Top"
 msgstr "الأعلى"
 
@@ -22214,7 +22225,7 @@ msgstr "TSX"
 msgid "Turn into"
 msgstr "حوّل إلى"
 
-#: packages/admin/src/components/settings/SidebarsSettings.tsx:126
+#: packages/admin/src/components/settings/SidebarsSettings.tsx:128
 msgid "Turn off pages you don't use, and drag to reorder them within their group."
 msgstr ""
 
@@ -22344,7 +22355,7 @@ msgstr "تسطير"
 
 #: packages/admin/src/components/block-field-undo.tsx:219
 #: packages/admin/src/components/PortableTextEditor.tsx:5578
-#: packages/admin/src/components/settings/SidebarsSettings.tsx:68
+#: packages/admin/src/components/settings/SidebarsSettings.tsx:70
 msgid "Undo"
 msgstr "تراجع"
 
@@ -22979,7 +22990,7 @@ msgstr ""
 msgid "Use the default file types"
 msgstr "استخدام أنواع الملفات الافتراضية"
 
-#: packages/admin/src/components/multisite/AccessSection.tsx:446
+#: packages/admin/src/components/multisite/AccessSection.tsx:447
 msgid "Use the entry's ID, such as 01JABCDEF."
 msgstr "استخدم معرّف الإدخال، مثل 01JABCDEF."
 
@@ -23041,7 +23052,7 @@ msgstr "يُستخدم لتحديد هوية هذا القسم. أحرف صغي�
 #: packages/admin/src/components/DeviceAuthorizePage.tsx:331
 #: packages/admin/src/components/Header.tsx:91
 #: packages/admin/src/components/Header.tsx:161
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:494
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:511
 #: packages/admin/src/components/users/UserList.tsx:111
 msgid "User"
 msgstr "المستخدم"
@@ -23077,7 +23088,7 @@ msgid "Username"
 msgstr ""
 
 #: packages/admin/src/components/AdminCommandPalette.tsx:232
-#: packages/admin/src/components/Sidebar.tsx:638
+#: packages/admin/src/components/Sidebar.tsx:678
 #: packages/admin/src/components/users/UserList.tsx:74
 #: packages/admin/src/router.tsx:3995
 msgid "Users"
@@ -23451,7 +23462,7 @@ msgstr "أهلا بك في EmDash!"
 msgid "What each side is called. These name the fields bound to this relationship."
 msgstr "اسم كل جانب. تُسمّي هذه الأسماء الحقول المرتبطة بهذه العلاقة."
 
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:220
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:237
 msgid "What happened"
 msgstr "ما الذي حدث"
 
@@ -23503,8 +23514,8 @@ msgstr "ما كتبته لا يزال هنا. يؤدي الحفظ إلى است�
 msgid "What’s tracked"
 msgstr "ما الذي يُتتبَّع"
 
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:232
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:348
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:249
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:365
 #: packages/admin/src/components/releases/ReleaseFormDialog.tsx:126
 #: packages/admin/src/components/releases/ReleasesPage.tsx:173
 msgid "When"
@@ -23559,10 +23570,10 @@ msgstr "أنواع المحتوى التي يمكنها استخدام هذا ا
 msgid "While you edit, Show the site beside the editor previews your draft on the website."
 msgstr ""
 
-#: packages/admin/src/components/multisite/AccessSection.tsx:158
-#: packages/admin/src/components/multisite/AccessSection.tsx:400
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:239
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:350
+#: packages/admin/src/components/multisite/AccessSection.tsx:159
+#: packages/admin/src/components/multisite/AccessSection.tsx:401
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:256
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:367
 msgid "Who"
 msgstr "من"
 
@@ -23659,7 +23670,7 @@ msgstr "تم تحديث عنصر الواجهة"
 #: packages/admin/src/components/PluginManager.tsx:527
 #: packages/admin/src/components/settings/transfer/labels.ts:31
 #: packages/admin/src/components/settings/transfer/labels.ts:91
-#: packages/admin/src/components/Sidebar.tsx:587
+#: packages/admin/src/components/Sidebar.tsx:594
 #: packages/admin/src/components/Widgets.tsx:456
 #: packages/admin/src/components/WordPressImport.tsx:1241
 #: packages/admin/src/router.tsx:3829
@@ -23800,11 +23811,11 @@ msgstr ""
 msgid "You approved this draft."
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationsPage.tsx:193
-msgid "You aren't a member of any organization yet. Ask an organization Admin to add you."
-msgstr "لست عضوًا في أي مؤسسة بعد. اطلب من مسؤول مؤسسة إضافتك."
+#: packages/admin/src/components/multisite/OrganizationsPage.tsx:175
+msgid "You aren't a member of any company yet. Ask a Company admin to add you."
+msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationsPage.tsx:212
+#: packages/admin/src/components/multisite/OrganizationsPage.tsx:194
 msgid "You become the company's Company admin. Group admins can then add its sites."
 msgstr ""
 
@@ -24009,7 +24020,7 @@ msgid "you@example.com"
 msgstr "you@example.com"
 
 #: packages/admin/src/components/WelcomeModal.tsx:63
-msgid "Your access comes from the organizations you belong to. Switch between their sites from the menu at the top of the sidebar."
+msgid "Your access comes from the companies you belong to. Switch between their sites from the menu at the top of the sidebar."
 msgstr ""
 
 #: packages/admin/src/components/WelcomeModal.tsx:48
@@ -24035,6 +24046,10 @@ msgstr ""
 
 #: packages/admin/src/components/EntryLockNotice.tsx:194
 msgid "Your changes are no longer being saved. Join them to carry on."
+msgstr ""
+
+#: packages/admin/src/components/multisite/OrganizationsPage.tsx:161
+msgid "Your companies"
 msgstr ""
 
 #: packages/admin/src/components/auth/PasskeyRegistration.tsx:203
@@ -24121,10 +24136,6 @@ msgstr "اسمك"
 #: packages/admin/src/components/SignupPage.tsx:227
 msgid "Your name (optional)"
 msgstr "اسمك (اختياري)"
-
-#: packages/admin/src/components/multisite/OrganizationsPage.tsx:179
-msgid "Your organizations"
-msgstr "مؤسساتك"
 
 #: packages/admin/src/components/multisite/OrganizationsPage.tsx:120
 #: packages/admin/src/locales/emails.ts:150
