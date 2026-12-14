@@ -160,9 +160,10 @@ describe("PagedDataTable", () => {
 		);
 		await expect.element(screen.getByRole("status")).toHaveTextContent("Showing 1–3 of 3");
 		await expect.element(screen.getByText("Per page")).toBeVisible();
-		await expect.element(screen.getByRole("combobox", { name: "Page size" })).toHaveTextContent("50");
+		await expect
+			.element(screen.getByRole("combobox", { name: "Page size" }))
+			.toHaveTextContent("50");
 	});
-
 });
 
 describe("Block Kit tables with pages", () => {
