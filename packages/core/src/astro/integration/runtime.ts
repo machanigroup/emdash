@@ -716,6 +716,24 @@ export interface EmDashConfig {
 		 */
 		quickActions?: boolean;
 		/**
+		 * Who people contact when they can't sign in, shown on every sign-in screen as "Can't sign in? {label} with your
+		 * name, your company and the email address you tried." The `label` is plain text until `href` is set; `href`
+		 * must be a `mailto:` or `https:` address. Not shown when unset.
+		 *
+		 * @example
+		 * ```ts
+		 * emdash({
+		 *   admin: { helpContact: { label: "Contact IT", href: "mailto:it@example.com" } },
+		 * })
+		 * ```
+		 */
+		helpContact?: { label: string; href?: string };
+		/**
+		 * The copyright holder named at the foot of the sign-in screens, as "© {year} {copyright}. All rights reserved."
+		 * Not shown when unset.
+		 */
+		copyright?: string;
+		/**
 		 * Logos the sign-in page cycles through, one at a time, in place of the single `logo` (for a group of companies sharing
 		 * one admin). Each needs a `src` and the company's `name`, which is the logo's text alternative, and may set the
 		 * `background` of its rounded tile (a CSS colour; white by default). With reduced motion the first stays still.

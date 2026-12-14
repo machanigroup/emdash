@@ -622,6 +622,7 @@ export function SetupWizard() {
 				title={t`Set up your organizations`}
 				description={t`Sign in to become the first administrator. Only accounts from ${domains} can sign in. Next you'll create organizations and their sites.`}
 				error={urlError}
+				story={{ shared: true }}
 			/>
 		);
 	}

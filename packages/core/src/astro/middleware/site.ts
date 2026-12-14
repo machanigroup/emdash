@@ -59,6 +59,11 @@ export interface SiteRouter {
 	/** Every active site, for work that runs outside a request such as scheduled publishing. */
 	activeSites(): Promise<RequestSite[]>;
 	/**
+	 * The names of the active sites, sorted, from the table hostname routing has already loaded, so it adds no query
+	 * once that table is cached. For the admin host's sign-in page.
+	 */
+	activeSiteNames(): Promise<string[]>;
+	/**
 	 * Opens a new connection to an active site's database, for control-plane
 	 * work such as importing its accounts. The caller destroys it when done.
 	 * Null when the site isn't active.
@@ -302,6 +307,11 @@ export function createSiteRouter(
 				}
 			}
 			return sites.toSorted((a, b) => a.siteId.localeCompare(b.siteId));
+		},
+		async activeSiteNames() {
+			await ensureMigrated();
+			const names = (await resolver.allSites()).map((host) => host.name.trim()).filter(Boolean);
+			return [...new Set(names)].toSorted((a, b) => a.localeCompare(b));
 		},
 		async siteDatabase(siteId) {
 			await ensureMigrated();

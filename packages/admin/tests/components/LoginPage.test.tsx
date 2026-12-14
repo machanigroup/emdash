@@ -72,16 +72,18 @@ describe("LoginPage", () => {
 				<LoginPage />
 			</QueryWrapper>,
 		);
-		await expect.element(screen.getByText("Sign in with Passkey")).toBeInTheDocument();
+		await expect.element(screen.getByRole("button", { name: "Use a passkey" })).toBeInTheDocument();
 	});
 
-	it("shows 'Sign in with email link' button", async () => {
+	it("shows the 'Email me a sign-in link' button", async () => {
 		const screen = await render(
 			<QueryWrapper>
 				<LoginPage />
 			</QueryWrapper>,
 		);
-		await expect.element(screen.getByText("Sign in with email link")).toBeInTheDocument();
+		await expect
+			.element(screen.getByRole("button", { name: "Email me a sign-in link" }))
+			.toBeInTheDocument();
 	});
 
 	it("clicking email link button switches to magic link form", async () => {
@@ -90,10 +92,12 @@ describe("LoginPage", () => {
 				<LoginPage />
 			</QueryWrapper>,
 		);
-		const emailButton = screen.getByText("Sign in with email link");
+		const emailButton = screen.getByRole("button", { name: "Email me a sign-in link" });
 		await emailButton.click();
 		// Heading should change
-		await expect.element(screen.getByText("Sign in with email")).toBeInTheDocument();
+		await expect
+			.element(screen.getByRole("heading", { level: 1, name: "Email me a sign-in link" }))
+			.toBeInTheDocument();
 	});
 
 	it("magic link form has email input and submit button", async () => {
@@ -103,26 +107,30 @@ describe("LoginPage", () => {
 			</QueryWrapper>,
 		);
 		// Switch to magic link
-		await screen.getByText("Sign in with email link").click();
+		await screen.getByRole("button", { name: "Email me a sign-in link" }).click();
 		// Check for email input (by placeholder)
 		await expect.element(screen.getByPlaceholder("you@example.com")).toBeInTheDocument();
 		// Check for submit button
-		await expect.element(screen.getByText("Send magic link")).toBeInTheDocument();
+		await expect
+			.element(screen.getByRole("button", { name: "Send sign-in link" }))
+			.toBeInTheDocument();
 	});
 
-	it("'Back to login' from magic link returns to passkey view", async () => {
+	it("'Other ways to sign in' from the email form returns to the start", async () => {
 		const screen = await render(
 			<QueryWrapper>
 				<LoginPage />
 			</QueryWrapper>,
 		);
 		// Switch to magic link
-		await screen.getByText("Sign in with email link").click();
-		await expect.element(screen.getByText("Sign in with email")).toBeInTheDocument();
+		await screen.getByRole("button", { name: "Email me a sign-in link" }).click();
+		await expect
+			.element(screen.getByRole("heading", { level: 1, name: "Email me a sign-in link" }))
+			.toBeInTheDocument();
 		// Click back
-		await screen.getByText("Back to login").click();
+		await screen.getByRole("button", { name: "Other ways to sign in" }).click();
 		// Should see passkey button again
-		await expect.element(screen.getByText("Sign in with Passkey")).toBeInTheDocument();
+		await expect.element(screen.getByRole("button", { name: "Use a passkey" })).toBeInTheDocument();
 	});
 
 	it("hides sign up link when signup is not enabled", async () => {
@@ -132,7 +140,7 @@ describe("LoginPage", () => {
 			</QueryWrapper>,
 		);
 		// Wait for manifest to load (passkey button appears)
-		await expect.element(screen.getByText("Sign in with Passkey")).toBeInTheDocument();
+		await expect.element(screen.getByRole("button", { name: "Use a passkey" })).toBeInTheDocument();
 		// Sign up link should NOT be present
 		expect(screen.getByText("Sign up").query()).toBeNull();
 	});
@@ -180,7 +188,7 @@ describe("LoginPage", () => {
 		await expect.element(screen.getByRole("img", { name: "EmDash" })).toBeInTheDocument();
 	});
 
-	it("falls back to neutral help text for providers without a loginHelp export", async () => {
+	it("shows no help text for providers without a loginHelp export", async () => {
 		const passwordProvider: AuthProviderModule = {
 			id: "password",
 			label: "Email & Password",
@@ -200,8 +208,11 @@ describe("LoginPage", () => {
 			</QueryWrapper>,
 		);
 
-		await screen.getByText("Email & Password").click();
-		await expect.element(screen.getByText("Continue with Email & Password.")).toBeInTheDocument();
+		await screen.getByRole("button", { name: "Email & Password" }).click();
+		await expect
+			.element(screen.getByRole("heading", { level: 1, name: "Sign in with Email & Password" }))
+			.toBeInTheDocument();
+		await expect.element(screen.getByTestId("password-form")).toBeInTheDocument();
 		expect(screen.getByText("Enter your handle to sign in.").query()).toBeNull();
 	});
 
@@ -226,7 +237,7 @@ describe("LoginPage", () => {
 			</QueryWrapper>,
 		);
 
-		await screen.getByText("Mock Atmosphere").click();
+		await screen.getByRole("button", { name: "Mock Atmosphere" }).click();
 		await expect.element(screen.getByText("Enter your handle to sign in.")).toBeInTheDocument();
 		expect(screen.getByText("Continue with Mock Atmosphere.").query()).toBeNull();
 	});
@@ -254,7 +265,7 @@ describe("LoginPage", () => {
 			</I18nProvider>,
 		);
 
-		await screen.getByText("Atmosphere").click();
+		await screen.getByRole("button", { name: "Atmosphere" }).click();
 		await expect.element(screen.getByText("أدخل معرّفك لتسجيل الدخول.")).toBeInTheDocument();
 		expect(screen.getByText("Enter your handle to sign in.").query()).toBeNull();
 
@@ -287,7 +298,7 @@ describe("LoginPage", () => {
 			</QueryWrapper>,
 		);
 
-		await screen.getByText("Custom Provider").click();
+		await screen.getByRole("button", { name: "Custom Provider" }).click();
 		await expect.element(screen.getByText("Custom provider help.")).toBeInTheDocument();
 		expect(screen.getByText("Continue with Custom Provider.").query()).toBeNull();
 	});
@@ -320,18 +331,30 @@ describe("LoginPage", () => {
 			mockFetchAuthMode.mockResolvedValue({ authMode: "passkey", providersOnly: true });
 		});
 
-		it("shows only the company logos and the sign-in buttons", async () => {
+		it("shows the company logos, the provider button and no other sign-in method", async () => {
 			const screen = await renderShared();
 			await expect.element(screen.getByRole("button", { name: "Google" })).toBeVisible();
 			await expect.element(screen.getByRole("img", { name: "Machani Group" })).toBeVisible();
 			await expect
 				.element(screen.getByRole("heading", { level: 1, name: "Sign in" }))
 				.toBeInTheDocument();
+			expect(screen.getByRole("button", { name: "Use a passkey" }).query()).toBeNull();
+			expect(screen.getByRole("button", { name: "Email me a sign-in link" }).query()).toBeNull();
 			const text = screen.container.textContent ?? "";
-			expect(text).not.toContain("Sign in to");
-			expect(text).not.toContain("Svasa Life");
-			expect(text).not.toContain("One sign-in");
 			expect(text).not.toContain("{");
+		});
+
+		it("lists the websites the server reports, and none it doesn't", async () => {
+			mockFetchAuthMode.mockResolvedValue({
+				authMode: "passkey",
+				providersOnly: true,
+				sites: ["Svasa Homes", "Tresa Motors"],
+			});
+			const screen = await renderShared();
+			const sites = screen.getByTestId("sign-in-sites");
+			await expect.element(sites).toHaveTextContent("Svasa Homes");
+			await expect.element(sites).toHaveTextContent("Tresa Motors");
+			expect(sites.element().textContent).not.toContain("Svasa Life");
 		});
 
 		it("shows the single brand logo when no login logos are configured", async () => {
@@ -359,7 +382,8 @@ describe("LoginPage", () => {
 			);
 			const screen = await renderShared();
 			const alert = screen.getByRole("alert");
-			await expect.element(alert).toHaveTextContent("There's no invitation for that account.");
+			await expect.element(alert).toHaveTextContent("There's no invitation for that account");
+			await expect.element(alert).toHaveTextContent("ask your administrator to invite you.");
 			expect(alert.element().textContent).not.toContain("Self-signup");
 		});
 
