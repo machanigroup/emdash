@@ -289,7 +289,7 @@ function TeamMembersDialog({
 			<LayerDialog.Content>
 				<LayerDialog.Title>{team ? t`Members of ${team.name}` : t`Members`}</LayerDialog.Title>
 				<LayerDialog.Description>
-					{t`Only members of ${org.name} can be added. Removing someone from the team keeps them in the organization.`}
+					{t`Only members of ${org.name} can be added. Removing someone from the team keeps them in the company.`}
 				</LayerDialog.Description>
 				<LayerDialog.Body>
 					<div className="grid gap-4">

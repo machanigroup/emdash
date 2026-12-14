@@ -18,6 +18,7 @@ import {
 	type OrganizationDetail,
 } from "../../lib/api";
 import { needsReauthentication } from "../../lib/api/api-tokens.js";
+import { formatDate } from "../../lib/utils.js";
 import { ConfirmDialog } from "../ConfirmDialog.js";
 import { DialogError, getMutationError } from "../DialogError.js";
 import { DEFAULT_PAGE_SIZES, PagedDataTable, type PagedColumn } from "../PagedDataTable.js";
@@ -46,8 +47,8 @@ export function AccessReauthenticateDialog(props: {
 	return (
 		<ReauthenticateDialog
 			{...props}
-			reason={t`Changing resource access needs a sign-in from the last 5 minutes.`}
-			providerHint={t`Signing in with a provider takes you back to the dashboard. Return to the organization's Access tab and make the change within 5 minutes.`}
+			reason={t`Changing extra access needs a sign-in from the last 5 minutes.`}
+			providerHint={t`Signing in with a provider takes you back to the dashboard. Return to the company's Access tab and make the change within 5 minutes.`}
 			fallbackHint={t`Sign out and sign in again, then make the change within 5 minutes.`}
 		/>
 	);
@@ -80,7 +81,7 @@ export function splitRef(ref: string): { type: string; id: string; relation?: st
 }
 
 export function AccessSection({ org }: { org: OrganizationDetail }) {
-	const { t } = useLingui();
+	const { t, i18n } = useLingui();
 	const queryClient = useQueryClient();
 	const relationLabels = useRelationLabels();
 	const [siteId, setSiteId] = React.useState(ALL_SITES);
@@ -176,7 +177,7 @@ export function AccessSection({ org }: { org: OrganizationDetail }) {
 			label: t`Granted`,
 			width: "8rem",
 			hideable: true,
-			render: (grant) => new Date(grant.createdAt).toLocaleDateString(),
+			render: (grant) => formatDate(grant.createdAt, i18n.locale, { dateStyle: "medium" }),
 		},
 		{
 			key: "actions",
@@ -232,7 +233,7 @@ export function AccessSection({ org }: { org: OrganizationDetail }) {
 				empty={
 					grants.isError
 						? getMutationError(grants.error)
-						: t`No one has access beyond their role yet. Grant access to let a member or a team view, edit, publish or approve particular collections or entries.`
+						: t`No one has extra access yet. Give extra access to let a member or a team view, edit, publish or approve particular collections or entries.`
 				}
 				toolbar={
 					<div className="flex flex-wrap items-end justify-between gap-2">
@@ -253,7 +254,7 @@ export function AccessSection({ org }: { org: OrganizationDetail }) {
 							))}
 						</Select>
 						<Button icon={<Plus />} onClick={() => setGranting(true)}>
-							{t`Grant access`}
+							{t`Give extra access`}
 						</Button>
 					</div>
 				}
@@ -382,7 +383,7 @@ function GrantDialog({
 			onOpenChange={(next) => !next && !mutation.isPending && onClose()}
 		>
 			<LayerDialog.Content>
-				<LayerDialog.Title>{t`Grant access`}</LayerDialog.Title>
+				<LayerDialog.Title>{t`Give extra access`}</LayerDialog.Title>
 				<LayerDialog.Description>
 					{t`Access adds to a member's role on the resource and everything inside it. It never takes access away.`}
 				</LayerDialog.Description>
@@ -468,7 +469,7 @@ function GrantDialog({
 				</LayerDialog.Body>
 				<LayerDialog.Actions dismissLabel={t`Cancel`}>
 					<LayerDialog.Action type="submit" form={formId} disabled={!ready}>
-						{mutation.isPending ? t`Granting...` : t`Grant access`}
+						{mutation.isPending ? t`Granting...` : t`Give extra access`}
 					</LayerDialog.Action>
 				</LayerDialog.Actions>
 			</LayerDialog.Content>

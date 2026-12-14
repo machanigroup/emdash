@@ -152,7 +152,7 @@ export function OrganizationPage({ orgId }: { orgId: string }) {
 		queryFn: () => fetchOrganization(orgId),
 	});
 	const [renaming, setRenaming] = React.useState(false);
-	useBreadcrumbLabel(org?.name ?? (isLoading ? undefined : t`Organization`));
+	useBreadcrumbLabel(org?.name ?? (isLoading ? undefined : t`Company`));
 
 	if (isLoading) {
 		return (
@@ -166,7 +166,7 @@ export function OrganizationPage({ orgId }: { orgId: string }) {
 		return (
 			<Banner
 				variant="error"
-				title={t`Failed to load organization`}
+				title={t`Failed to load company`}
 				description={error instanceof Error ? error.message : undefined}
 				role="alert"
 			/>
@@ -191,7 +191,7 @@ export function OrganizationPage({ orgId }: { orgId: string }) {
 		{ value: "members", name: t`Members`, count: org.members.length as number | undefined },
 		...(org.teams ? [{ value: "teams", name: t`Teams`, count: org.teams.length }] : []),
 		...(org.roles ? [{ value: "roles", name: t`Roles`, count: org.roles.length }] : []),
-		...(org.resourceAccess ? [{ value: "access", name: t`Access`, count: undefined }] : []),
+		...(org.resourceAccess ? [{ value: "access", name: t`Extra access`, count: undefined }] : []),
 		...(showInvites ? [{ value: "invites", name: t`Invitations`, count: org.invites.length }] : []),
 	].map((option) => ({
 		...option,
@@ -207,7 +207,7 @@ export function OrganizationPage({ orgId }: { orgId: string }) {
 		<SettingsFrame
 			width="full"
 			title={org.name}
-			description={t`A member's role here applies to every site in the organization, unless a site gives them a different role.`}
+			description={t`A member's role here applies to every site in the company, unless a site gives them a different role.`}
 			actions={
 				org.canManageMembers ? (
 					<Button variant="secondary" icon={<Pencil />} onClick={() => setRenaming(true)}>
@@ -292,7 +292,7 @@ function RenameDialog({
 			onOpenChange={(next) => !next && !mutation.isPending && onClose()}
 		>
 			<LayerDialog.Content>
-				<LayerDialog.Title>{t`Rename organization`}</LayerDialog.Title>
+				<LayerDialog.Title>{t`Rename company`}</LayerDialog.Title>
 				<LayerDialog.Body>
 					<form
 						id={formId}
@@ -1434,7 +1434,7 @@ export function InviteEmailPreviewPanel({
 							description:
 								emailDelivery === "failed"
 									? t`The email provider refused it.`
-									: t`The organization has reached its email limit. Try again later.`,
+									: t`The company has reached its email limit. Try again later.`,
 							variant: "warning",
 							timeout: 6000,
 						},
@@ -1515,7 +1515,7 @@ function SiteRolesDialog({
 			<LayerDialog.Content>
 				<LayerDialog.Title>{t`Site roles of ${label}`}</LayerDialog.Title>
 				<LayerDialog.Description>
-					{t`Give ${label} a different role on a site, or keep their organization role.`}
+					{t`Give ${label} a different role on a site, or keep their company role.`}
 				</LayerDialog.Description>
 				<LayerDialog.Body>
 					<div className="grid gap-3">
@@ -1589,7 +1589,7 @@ function InvitesSection({ org, state }: { org: OrganizationDetail; state: ListUr
 					description:
 						result.emailDelivery === "failed"
 							? t`The email provider refused it. Copy the link and send it yourself.`
-							: t`The organization has reached its email limit. Try again later, or copy the link and send it yourself.`,
+							: t`The company has reached its email limit. Try again later, or copy the link and send it yourself.`,
 					variant: "warning",
 					timeout: 6000,
 				});

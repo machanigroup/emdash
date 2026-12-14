@@ -233,7 +233,7 @@ export function AllCompanies({ orgs }: { orgs: OrganizationSummary[] }) {
 			) : companies.length === 0 ? (
 				<DashboardCard title={t`All companies`}>
 					<CardEmpty title={t`No companies yet`}>
-						{t`Create an organization in Organizations to manage its sites from here.`}
+						{t`Create a company in Companies to manage its sites from here.`}
 					</CardEmpty>
 				</DashboardCard>
 			) : (

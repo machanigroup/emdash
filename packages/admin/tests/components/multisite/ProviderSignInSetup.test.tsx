@@ -34,7 +34,7 @@ describe("SetupWizard on a multi-site admin host", () => {
 		);
 
 		await expect
-			.element(screen.getByRole("heading", { name: "Set up your organizations" }))
+			.element(screen.getByRole("heading", { name: "Set up your companies" }))
 			.toBeVisible();
 		await expect
 			.element(screen.getByText(/Only accounts from machanigroup.com can sign in/))

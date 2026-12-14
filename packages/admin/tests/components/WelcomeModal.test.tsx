@@ -156,16 +156,16 @@ describe("WelcomeModal", () => {
 		await expect.element(screen.getByRole("heading", { name: title })).toBeInTheDocument();
 	});
 
-	it("points administrators to organizations on a multi-site admin host", async () => {
+	it("points administrators to companies on a multi-site admin host", async () => {
 		const screen = await render(
 			<QueryWrapper>
 				<WelcomeModal open={true} onClose={noop} userRole={50} multiSite />
 			</QueryWrapper>,
 		);
 		await expect
-			.element(screen.getByText(/invite people under Organizations, then Members/))
+			.element(screen.getByText(/invite people under Companies, then Members/))
 			.toBeInTheDocument();
-		await expect.element(screen.getByText(/organizations you belong to/)).toBeInTheDocument();
+		await expect.element(screen.getByText(/companies you belong to/)).toBeInTheDocument();
 		await expect.element(screen.getByText(/Show the site beside the editor/)).toBeInTheDocument();
 		expect(screen.getByText(ADMIN_TEXT_REGEX).query()).toBeNull();
 	});
@@ -177,6 +177,6 @@ describe("WelcomeModal", () => {
 			</QueryWrapper>,
 		);
 		await expect.element(screen.getByText(ADMIN_TEXT_REGEX)).toBeInTheDocument();
-		expect(screen.getByText(/organizations you belong to/).query()).toBeNull();
+		expect(screen.getByText(/companies you belong to/).query()).toBeNull();
 	});
 });

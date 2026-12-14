@@ -15,7 +15,7 @@ import * as React from "react";
 import { endPersonSessions, fetchPeople, type PersonSummary } from "../../lib/api";
 import { retryUnlessTimeout, timeoutSignal } from "../../lib/api/query-timeout.js";
 import { cursorQuery, useCursorPages, useListUrlState } from "../../lib/list-url-state.js";
-import { formatRelativeTime } from "../../lib/utils.js";
+import { formatDate, formatRelativeTime } from "../../lib/utils.js";
 import { ConfirmDialog } from "../ConfirmDialog.js";
 import { DetailsPanel } from "../DetailsPanel.js";
 import { LoadError } from "../LoadError.js";
@@ -70,7 +70,7 @@ export function PeoplePage() {
 	});
 
 	const title = t`People`;
-	const description = t`Everyone who can sign in to this admin, the organizations they belong to, and their roles.`;
+	const description = t`Everyone who can sign in to this admin, the companies they belong to, and their roles.`;
 	const signingOutName = signingOut ? personLabel(signingOut) : "";
 	const canManageSessions = query.data?.canManageSessions ?? false;
 	const open = openId ? people.find((person) => person.userId === openId) : undefined;
@@ -137,7 +137,7 @@ export function PeoplePage() {
 			width: "9rem",
 			render: (person) =>
 				person.lastLoginAt ? (
-					formatRelativeTime(person.lastLoginAt, i18n.locale)
+					formatDate(person.lastLoginAt, i18n.locale, { dateStyle: "medium" })
 				) : (
 					<span className="text-kumo-subtle">{t`Never`}</span>
 				),
@@ -203,11 +203,11 @@ export function PeoplePage() {
 							</div>
 						)}
 						<div className="grid gap-1">
-							<dt className="text-kumo-subtle">{t`Organizations`}</dt>
+							<dt className="text-kumo-subtle">{t`Companies`}</dt>
 							<dd>
-								<ul className="grid min-w-0 gap-1.5" aria-label={t`Organizations`}>
+								<ul className="grid min-w-0 gap-1.5" aria-label={t`Companies`}>
 									{open.organizations.length === 0 ? (
-										<li className="text-kumo-subtle">{t`No organization`}</li>
+										<li className="text-kumo-subtle">{t`No company`}</li>
 									) : (
 										open.organizations.map((org) => (
 											<li key={org.orgId} className="min-w-0 wrap-anywhere">
