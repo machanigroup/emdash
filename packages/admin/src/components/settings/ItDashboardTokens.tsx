@@ -11,6 +11,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import * as React from "react";
 
 import {
+	CONSOLE_PRESET,
 	createDeploymentToken,
 	fetchDeploymentTokens,
 	IT_DASHBOARD_PRESET,
@@ -42,6 +43,8 @@ export function ItDashboardTokens({ scopeLabel }: ItDashboardTokensProps) {
 	const { t, i18n } = useLingui();
 	const queryClient = useQueryClient();
 	const [creating, setCreating] = React.useState(false);
+	const [preset, setPreset] = React.useState<"it" | "console">("it");
+	const presetScopes = preset === "console" ? CONSOLE_PRESET.scopes : IT_DASHBOARD_PRESET.scopes;
 	const [name, setName] = React.useState("");
 	const [days, setDays] = React.useState<string>(String(IT_DASHBOARD_PRESET.expiryDays));
 	const [created, setCreated] = React.useState<ApiTokenCreateResult | null>(null);
@@ -102,17 +105,33 @@ export function ItDashboardTokens({ scopeLabel }: ItDashboardTokensProps) {
 						{t`Cancel`}
 					</Button>
 				) : (
-					<Button
-						icon={<Plus />}
-						onClick={() => {
-							create.reset();
-							setName(t`mgneb desktop`);
-							setDays(String(IT_DASHBOARD_PRESET.expiryDays));
-							setCreating(true);
-						}}
-					>
-						{t`IT dashboard (mgneb desktop)`}
-					</Button>
+					<div className="flex flex-wrap gap-2">
+						<Button
+							variant="outline"
+							icon={<Plus />}
+							onClick={() => {
+								create.reset();
+								setPreset("console");
+								setName(t`Console`);
+								setDays(String(CONSOLE_PRESET.expiryDays));
+								setCreating(true);
+							}}
+						>
+							{t`Console`}
+						</Button>
+						<Button
+							icon={<Plus />}
+							onClick={() => {
+								create.reset();
+								setPreset("it");
+								setName(t`mgneb desktop`);
+								setDays(String(IT_DASHBOARD_PRESET.expiryDays));
+								setCreating(true);
+							}}
+						>
+							{t`IT dashboard (mgneb desktop)`}
+						</Button>
+					</div>
 				)
 			}
 		>
@@ -126,7 +145,9 @@ export function ItDashboardTokens({ scopeLabel }: ItDashboardTokensProps) {
 									{t`Token created: ${created.info.name}`}
 								</p>
 								<p className="mt-0.5 text-sm leading-5 text-pretty text-kumo-subtle">
-									{t`Copy this token now. It won't be shown again. Paste it into mgneb desktop. It is stored in your Keychain, never on disk.`}
+									{preset === "console"
+										? t`Copy this token now. It won't be shown again. Paste it into Console. It is stored in your Keychain, never on disk.`
+										: t`Copy this token now. It won't be shown again. Paste it into mgneb desktop. It is stored in your Keychain, never on disk.`}
 								</p>
 							</div>
 							<Button variant="ghost" size="sm" onClick={() => setCreated(null)}>
@@ -183,7 +204,7 @@ export function ItDashboardTokens({ scopeLabel }: ItDashboardTokensProps) {
 							event.preventDefault();
 							create.mutate({
 								name: name.trim(),
-								scopes: [...IT_DASHBOARD_PRESET.scopes],
+								scopes: [...presetScopes],
 								expiresAt: expiresIn(Number(days)),
 							});
 						}}
@@ -205,7 +226,7 @@ export function ItDashboardTokens({ scopeLabel }: ItDashboardTokensProps) {
 						<div className="grid gap-1 text-sm">
 							<span className="font-medium">{t`Scopes`}</span>
 							<span className="break-words text-kumo-subtle">
-								{IT_DASHBOARD_PRESET.scopes.map((scope) => scopeLabel(scope)).join(", ")}
+								{presetScopes.map((scope) => scopeLabel(scope)).join(", ")}
 							</span>
 						</div>
 						<Select

@@ -221,6 +221,30 @@ describe("ApiTokenSettings IT dashboard preset", () => {
 		expect(screen.getByText("ec_pat_it-dashboard-secret").query()).toBeNull();
 	});
 
+	it("creates a Console token with the read, people and access scopes for 30 days", async () => {
+		mockFetchManifest.mockResolvedValue({
+			collections: {},
+			plugins: {},
+			multiSite: { siteId: null },
+		});
+		const screen = await renderApiTokenSettings();
+		await userEvent.click(screen.getByRole("button", { name: "Console" }));
+		const section = screen.getByRole("region", { name: "IT dashboard tokens" });
+		await userEvent.click(section.getByRole("button", { name: "Create Token" }));
+		await vi.waitFor(() => expect(mockCreateDeploymentToken).toHaveBeenCalled());
+		const input = mockCreateDeploymentToken.mock.calls[0]![0];
+		expect(input).toMatchObject({
+			name: "Console",
+			scopes: ["multisite:read", "multisite:people", "multisite:access"],
+		});
+		const days = (new Date(input.expiresAt).getTime() - Date.now()) / DAY;
+		expect(days).toBeGreaterThan(29);
+		expect(days).toBeLessThanOrEqual(30);
+		await expect
+			.element(screen.getByTestId("it-dashboard-token-created"))
+			.toHaveTextContent("Paste it into Console.");
+	});
+
 	it("hides the section from people who aren't Deployment Admins", async () => {
 		mockFetchManifest.mockResolvedValue({
 			collections: {},

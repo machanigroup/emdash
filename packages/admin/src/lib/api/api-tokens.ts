@@ -103,6 +103,19 @@ export const IT_DASHBOARD_PRESET = {
 	expiryDays: 30,
 } as const;
 
+/**
+ * What the "Console" preset selects, for 30 days: reading the deployment,
+ * and giving people access (invitations, roles and extra access).
+ */
+export const CONSOLE_PRESET = {
+	scopes: [
+		API_TOKEN_SCOPES.MultisiteRead,
+		API_TOKEN_SCOPES.MultisitePeople,
+		API_TOKEN_SCOPES.MultisiteAccess,
+	],
+	expiryDays: 30,
+} as const;
+
 /** Whether creating a token failed because the server wants a fresh sign-in first. */
 export function needsReauthentication(error: unknown): boolean {
 	return error instanceof ApiResponseError && error.code === "REAUTHENTICATION_REQUIRED";
