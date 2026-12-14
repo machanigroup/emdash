@@ -85,6 +85,8 @@ import { slugFromName } from "./slug.js";
 import { TeamsSection } from "./TeamsSection.js";
 
 const ORG_ROLE_VALUE = "org";
+/** A site override that takes the site away. */
+const NO_ACCESS_VALUE = "0";
 const HOSTNAME_SEPARATORS = /[\s,]+/;
 
 function parseHostnames(text: string): string[] {
@@ -804,6 +806,7 @@ function RoleSelect({
 	onChange,
 	disabled,
 	allowOrgRole = false,
+	allowNoAccess = false,
 	className,
 }: {
 	label: string;
@@ -811,12 +814,15 @@ function RoleSelect({
 	onChange: (value: string) => void;
 	disabled?: boolean;
 	allowOrgRole?: boolean;
+	/** Offer "No access", for a site of the company. */
+	allowNoAccess?: boolean;
 	className?: string;
 }) {
 	const { t } = useLingui();
 	const { roles } = useRolesConfig();
 	const items = Object.fromEntries([
 		...(allowOrgRole ? [[ORG_ROLE_VALUE, t`Organization role`]] : []),
+		...(allowNoAccess ? [[NO_ACCESS_VALUE, t`No access`]] : []),
 		...roles.map((role) => [String(role.value), role.label]),
 	]);
 	return (
@@ -830,6 +836,7 @@ function RoleSelect({
 			className={className}
 		>
 			{allowOrgRole && <Select.Option value={ORG_ROLE_VALUE}>{t`Organization role`}</Select.Option>}
+			{allowNoAccess && <Select.Option value={NO_ACCESS_VALUE}>{t`No access`}</Select.Option>}
 			{roles.map((role) => (
 				<Select.Option key={role.value} value={String(role.value)}>
 					{role.label}
@@ -1525,6 +1532,7 @@ function SiteRolesDialog({
 									<RoleSelect
 										label={t`Role on ${site.name}`}
 										allowOrgRole
+										allowNoAccess={(current?.role ?? 0) < 50}
 										disabled={mutation.isPending}
 										value={override ? String(override.role) : ORG_ROLE_VALUE}
 										onChange={(value) =>

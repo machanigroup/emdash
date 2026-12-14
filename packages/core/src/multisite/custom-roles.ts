@@ -16,6 +16,7 @@ import {
 	type SettingsAccess,
 } from "./custom-access.js";
 import { MultiSiteError } from "./errors.js";
+import { NO_ACCESS } from "./role-catalogue.js";
 import type { ControlPlaneDatabase } from "./types.js";
 
 const SLUG_PATTERN = /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/;
@@ -578,6 +579,10 @@ export async function resolveSiteAccess(
 		.where("s.status", "=", "active")
 		.executeTakeFirst();
 	if (!row) return null;
+	if (row.override_role === NO_ACCESS) {
+		if (toRoleLevel(row.org_role) < Role.ADMIN) return null;
+		return { role: Role.ADMIN, custom: null };
+	}
 	const builtIn = toRoleLevel(row.override_role ?? row.org_role);
 	if (toRoleLevel(row.org_role) >= Role.ADMIN) return { role: builtIn, custom: null };
 	const custom = await resolveCustomAccess(db, row.org_id, siteId, userId);

@@ -117,7 +117,8 @@ export const inviteEmailPreviewQuery = z.object({
 
 export const inviteEmailTestBody = z.object({ role });
 
-export const siteRoleBody = z.object({ role });
+/** A site role: a role level, or 0 for no access to the site. */
+export const siteRoleBody = z.object({ role: z.union([role, z.literal(0)]) });
 
 const invitationRoleKey = z.enum([
 	"viewer",
@@ -132,7 +133,12 @@ export const invitationBody = z.object({
 	orgId: z.string().min(1).max(100),
 	role: invitationRoleKey,
 	sites: z
-		.array(z.object({ siteId: z.string().min(1).max(100), role: invitationRoleKey.nullable() }))
+		.array(
+			z.object({
+				siteId: z.string().min(1).max(100),
+				role: z.union([invitationRoleKey, z.literal("no_access")]).nullable(),
+			}),
+		)
 		.max(50)
 		.optional(),
 	grants: z

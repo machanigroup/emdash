@@ -13,6 +13,7 @@ import {
 	type AppliedInviteAccess,
 } from "./invite-access.js";
 import { parseSiteLocales } from "./locales.js";
+import { NO_ACCESS, type SiteRoleLevel, toSiteRoleLevel } from "./role-catalogue.js";
 import { removeFromOrgTeams } from "./teams.js";
 import type { ControlPlaneDatabase, Organization, Site } from "./types.js";
 
@@ -157,7 +158,7 @@ export async function setSiteRoleOverride(
 	userId: string,
 	role: number,
 ): Promise<void> {
-	const level = requireRole(role);
+	const level = role === NO_ACCESS ? NO_ACCESS : requireRole(role);
 	const member = await db
 		.selectFrom("_emdash_sites as s")
 		.innerJoin("_emdash_org_members as m", (join) =>
@@ -243,15 +244,19 @@ export async function listSitesForUser(
 		.orderBy("org.slug")
 		.orderBy("s.slug")
 		.execute();
-	return rows.map((row) => ({
-		id: row.id,
-		slug: row.slug,
-		name: row.name,
-		orgId: row.org_id,
-		orgSlug: row.org_slug,
-		orgName: row.org_name,
-		role: toRoleLevel(row.override_role ?? row.org_role),
-	}));
+	return rows
+		.filter((row) => row.override_role !== NO_ACCESS || row.org_role >= Role.ADMIN)
+		.map((row) => ({
+			id: row.id,
+			slug: row.slug,
+			name: row.name,
+			orgId: row.org_id,
+			orgSlug: row.org_slug,
+			orgName: row.org_name,
+			role: toRoleLevel(
+				row.override_role === NO_ACCESS ? row.org_role : (row.override_role ?? row.org_role),
+			),
+		}));
 }
 
 /**
@@ -728,7 +733,8 @@ export interface OrgMember {
 	userId: string;
 	role: RoleLevel;
 	/** Per-site roles that replace `role` on those sites. */
-	siteRoles: Array<{ siteId: string; role: RoleLevel }>;
+	/** Sites with a different role, or {@link NO_ACCESS}. */
+	siteRoles: Array<{ siteId: string; role: SiteRoleLevel }>;
 }
 
 export async function listOrgMembers(
@@ -754,7 +760,7 @@ export async function listOrgMembers(
 		role: toRoleLevel(member.role),
 		siteRoles: overrides
 			.filter((override) => override.user_id === member.user_id)
-			.map((override) => ({ siteId: override.site_id, role: toRoleLevel(override.role) })),
+			.map((override) => ({ siteId: override.site_id, role: toSiteRoleLevel(override.role) })),
 	}));
 }
 

@@ -70,6 +70,7 @@ The answer is `201` when the call created the invitation or membership and `200`
 
 - **Keyed by company and email.** The address is trimmed and lowercased.
 - **Omitted fields are unchanged.** `sites`, when sent, is every site with a different role; a site left out goes back to the company role. `grants` adds to the person's extra access, or with `grantsMode: "replace"` becomes all of it. `teamIds`, when sent, is every team.
+- **No access on a site.** A site's role can be `no_access`: the person keeps the company role on the other sites. A Company admin always has every site.
 - **Site admin is given per site.** `role: "site_admin"` is refused; send the company role, and `site_admin` on the site. `company_admin` is only a company role.
 - **Pending access waits.** For someone without an account, the site roles and extra access are stored with the invitation and applied when they first sign in. A site that has left the company, or a grant whose resource is gone, is skipped and named in the `org_invite_accept` audit entry.
 - **Existing members** are changed through the same handlers as the admin, so an organization keeps at least one Company admin (`409 LAST_ORG_ADMIN`), and each change writes its own audit entry.
@@ -80,6 +81,16 @@ The answer is `201` when the call created the invitation or membership and `200`
 > Retries are safe in two ways. The same request again changes nothing. A retry whose answer was lost, sent with the same `Idempotency-Key`, gets the first answer back (with `Idempotent-Replayed: true`) for 24 hours. The same key with a different request is refused with `422 IDEMPOTENCY_KEY_REUSED`.
 
 To avoid overwriting a change someone made in the admin since you read it, send the `etag` you read as `If-Match`. A stale one is refused with `409 ETAG_MISMATCH`.
+
+## Site admins
+
+A Site admin who isn't a Company admin may call `PUT` for the sites they run, with a session or their own token. The invitation:
+
+- gives a role only on sites they run, and `no_access` on every other site of the company, which the API adds for them;
+- can't make anyone a Company admin, add teams, or give extra access outside their sites;
+- can't change someone who is already a member, or an invitation that gives access to another site. Those need a Company admin.
+
+The summary audit entry names the sites as `asSiteAdminOf`.
 
 ## Other routes
 
@@ -153,8 +164,9 @@ components:
         role:
           oneOf:
             - $ref: "#/components/schemas/RoleKey"
+            - const: no_access
             - type: "null"
-          description: null means the company role.
+          description: null means the company role; no_access means none on this site.
     Grant:
       type: object
       required: [object, relation]
@@ -214,7 +226,10 @@ components:
             type: object
             properties:
               siteId: { type: string }
-              role: { $ref: "#/components/schemas/RoleKey" }
+              role:
+                oneOf:
+                  - $ref: "#/components/schemas/RoleKey"
+                  - const: no_access
         grants: { type: array, items: { $ref: "#/components/schemas/Grant" } }
         teamIds: { type: array, items: { type: string } }
         expiresAt: { type: [string, "null"], format: date-time }

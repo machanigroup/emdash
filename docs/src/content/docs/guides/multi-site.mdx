@@ -7,7 +7,9 @@ import { Aside, Steps } from "@astrojs/starlight/components";
 
 One EmDash deployment can serve several sites. Each site is chosen by the request's hostname and keeps its own content, schema, settings, plugins, and media. Sites belong to organizations, and people sign in once on a shared admin host to manage every site they can reach.
 
-A member's role in an organization applies to all of its sites. An organization Admin can give a member a different role on one site.
+A member's role in an organization applies to all of its sites. An organization Admin can give a member a different role on one site, or **No access** to it: the person keeps their organization role on the other sites, and that site drops out of their site switcher. An organization Admin always has every site, so **No access** isn't offered for one. In the API, a site role of `0` (`PUT /multisite/sites/:siteId/roles/:userId` with `{ "role": 0 }`) means no access.
+
+A Site admin (Admin on a site through a site role, without being an organization Admin) can invite people to the sites they run, through the [invitations API](/reference/multisite-invitations-api/#site-admins). Such an invitation gives no access to the organization's other sites.
 
 ## Configure the deployment
 

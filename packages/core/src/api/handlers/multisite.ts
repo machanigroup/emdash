@@ -95,6 +95,7 @@ import {
 	type SiteDetail,
 	updateSite,
 } from "../../multisite/repository.js";
+import { NO_ACCESS, type SiteRoleLevel, toSiteRoleLevel } from "../../multisite/role-catalogue.js";
 import {
 	addTeamMember,
 	createTeam,
@@ -177,6 +178,12 @@ export type InviteEmailDelivery = "sent" | "daily_limit" | "rate_limited" | "fai
 export interface MultiSiteActor {
 	id: string;
 	role: RoleLevel;
+	/**
+	 * Set only by the invitations API for a Site admin, after it checked the
+	 * change stays inside the sites they run: lets that one call manage
+	 * members (`orgs:members`) of this one organization.
+	 */
+	siteAdminDelegation?: { orgId: string };
 }
 
 export type Failure = Extract<ApiResult<never>, { success: false }>;
@@ -252,6 +259,7 @@ export async function checkOrgPermission(
 	const org = await getOrganization(ctx.controlPlane, orgId);
 	if (!org) return fail("NOT_FOUND", "Organization not found");
 	if (isDeploymentAdmin(actor)) return null;
+	if (permission === "orgs:members" && actor.siteAdminDelegation?.orgId === orgId) return null;
 	const role = await orgRoleFor(ctx.controlPlane, orgId, actor.id);
 	if (role === null) return fail("NOT_FOUND", "Organization not found");
 	if (!hasPermission({ role }, permission)) return fail("FORBIDDEN", "Insufficient permissions");
@@ -488,7 +496,7 @@ export interface OrgDetail {
 		email: string | null;
 		name: string | null;
 		role: RoleLevel;
-		siteRoles: Array<{ siteId: string; role: RoleLevel }>;
+		siteRoles: Array<{ siteId: string; role: SiteRoleLevel }>;
 	}>;
 	invites: OrgInvite[];
 	/** The organization's teams, ordered by name. */
@@ -1291,6 +1299,16 @@ export async function handleSetSiteRole(
 		if (!site) return fail("NOT_FOUND", "Site not found");
 		const denied = await checkOrgPermission(ctx, actor, site.orgId, "orgs:members");
 		if (denied) return denied;
+		if (role === NO_ACCESS) {
+			const orgRole = await orgRoleFor(ctx.controlPlane, site.orgId, userId);
+			if (orgRole !== null && orgRole >= Role.ADMIN) {
+				return fail(
+					"VALIDATION_ERROR",
+					"A Company admin has access to every site of the company",
+					400,
+				);
+			}
+		}
 		if (role === null) await clearSiteRoleOverride(ctx.controlPlane, siteId, userId);
 		else await setSiteRoleOverride(ctx.controlPlane, siteId, userId, role);
 		return { success: true, data: { userId } };
@@ -1355,7 +1373,7 @@ export interface PersonOrganization {
 	orgName: string;
 	role: RoleLevel;
 	/** Sites of the organization where the person has a different role. */
-	siteRoles: Array<{ siteId: string; siteName: string; role: RoleLevel }>;
+	siteRoles: Array<{ siteId: string; siteName: string; role: SiteRoleLevel }>;
 }
 
 export interface PersonSummary {
@@ -1515,7 +1533,7 @@ export async function handleListPeople(
 						.map((override) => ({
 							siteId: override.site_id,
 							siteName: override.site_name,
-							role: toRoleLevel(override.role),
+							role: toSiteRoleLevel(override.role),
 						})),
 				})),
 		}));

@@ -1,4 +1,4 @@
-import { Role, type RoleLevel } from "@emdash-cms/auth";
+import { Role, toRoleLevel, type RoleLevel } from "@emdash-cms/auth";
 
 /**
  * Plain role names for a multi-site deployment. Each is exactly one EmDash
@@ -113,6 +113,21 @@ export const GRANTABLE_ROLE_KEYS = [
 ] as const;
 
 export type GrantableRoleKey = (typeof GRANTABLE_ROLE_KEYS)[number];
+
+/**
+ * The role a site override holds when the person has no access to that site,
+ * though they keep their company role everywhere else. Never a role level:
+ * it only appears in `_emdash_site_role_overrides` and pending invitations.
+ */
+export const NO_ACCESS = 0;
+
+/** A site override: a role level, or {@link NO_ACCESS}. */
+export type SiteRoleLevel = RoleLevel | typeof NO_ACCESS;
+
+/** A stored site override as a {@link SiteRoleLevel}. */
+export function toSiteRoleLevel(value: number): SiteRoleLevel {
+	return value === NO_ACCESS ? NO_ACCESS : toRoleLevel(value);
+}
 
 /** The EmDash role level a role key stands for. */
 export function roleLevelFor(key: GrantableRoleKey): RoleLevel {

@@ -1,9 +1,9 @@
-import { toRoleLevel, type RoleLevel } from "@emdash-cms/auth";
 import type { Kysely, Transaction } from "kysely";
 
 import { MultiSiteError } from "./errors.js";
 import { parseObject } from "./fga/model.js";
 import { writeTuple } from "./fga/tuples.js";
+import { type SiteRoleLevel, toSiteRoleLevel } from "./role-catalogue.js";
 import type { ControlPlaneDatabase } from "./types.js";
 
 type Db = Kysely<ControlPlaneDatabase> | Transaction<ControlPlaneDatabase>;
@@ -11,7 +11,8 @@ type Db = Kysely<ControlPlaneDatabase> | Transaction<ControlPlaneDatabase>;
 /** A role a pending invitation gives on one site instead of its company role. */
 export interface InviteSiteRole {
 	siteId: string;
-	role: RoleLevel;
+	/** A role level, or `NO_ACCESS`. */
+	role: SiteRoleLevel;
 }
 
 /** Extra access a pending invitation gives, such as `collection:{siteId}/posts` with `editor`. */
@@ -46,7 +47,7 @@ export async function getInviteAccess(db: Db, orgId: string, email: string): Pro
 			.execute(),
 	]);
 	return {
-		sites: sites.map((row) => ({ siteId: row.site_id, role: toRoleLevel(row.role) })),
+		sites: sites.map((row) => ({ siteId: row.site_id, role: toSiteRoleLevel(row.role) })),
 		grants: grants.map((row) => ({ object: row.object, relation: row.relation })),
 	};
 }
