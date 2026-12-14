@@ -244,8 +244,8 @@ msgstr "{0, plural, one {Đã tải # thư mục} other {Đã tải # thư mục
 
 #. placeholder {0}: item.count
 #. placeholder {0}: redirect.hits
-#: packages/admin/src/components/Redirects.tsx:382
-#: packages/admin/src/components/Redirects.tsx:505
+#: packages/admin/src/components/Redirects.tsx:376
+#: packages/admin/src/components/Redirects.tsx:706
 msgid "{0, plural, one {# hit} other {# hits}}"
 msgstr "{0, plural, one {# lượt truy cập} other {# lượt truy cập}}"
 
@@ -358,7 +358,7 @@ msgid "{0, plural, one {# post} other {# posts}}"
 msgstr "{0, plural, one {# bài viết} other {# bài viết}}"
 
 #. placeholder {0}: loopRedirectIds.size
-#: packages/admin/src/components/Redirects.tsx:793
+#: packages/admin/src/components/Redirects.tsx:782
 msgid "{0, plural, one {# redirect is part of a loop.} other {# redirects are part of a loop.}}"
 msgstr "{0, plural, one {# chuyển hướng nằm trong một vòng lặp.} other {# chuyển hướng nằm trong một vòng lặp.}}"
 
@@ -1478,7 +1478,7 @@ msgstr "{siteName} giờ ở {siteHost}. Từ nay hãy đăng nhập tại đị
 msgid "{siteZone} · Your time: {viewerZone}"
 msgstr "{siteZone} · Giờ của bạn: {viewerZone}"
 
-#: packages/admin/src/components/PagedDataTable.tsx:544
+#: packages/admin/src/components/PagedDataTable.tsx:552
 msgid "{size} rows"
 msgstr ""
 
@@ -1696,11 +1696,11 @@ msgstr "{widgetType} trong {areaName}"
 msgid "{words, plural, one {# word} other {# words}}"
 msgstr "{words, plural, one {# từ} other {# từ}}"
 
-#: packages/admin/src/components/Redirects.tsx:266
+#: packages/admin/src/components/Redirects.tsx:260
 msgid "/new-page or /articles/[slug]"
 msgstr "/new-page hoặc /articles/[slug]"
 
-#: packages/admin/src/components/Redirects.tsx:254
+#: packages/admin/src/components/Redirects.tsx:248
 msgid "/old-page or /blog/[slug]"
 msgstr "/old-page hoặc /blog/[slug]"
 
@@ -1806,19 +1806,19 @@ msgstr "3. Chọn \"Tất cả nội dung\""
 msgid "30 days"
 msgstr "30 ngày"
 
-#: packages/admin/src/components/Redirects.tsx:284
+#: packages/admin/src/components/Redirects.tsx:278
 msgid "301 Permanent"
 msgstr "301 Chuyển hướng vĩnh viễn"
 
-#: packages/admin/src/components/Redirects.tsx:285
+#: packages/admin/src/components/Redirects.tsx:279
 msgid "302 Temporary"
 msgstr "302 Chuyển hướng tạm thời"
 
-#: packages/admin/src/components/Redirects.tsx:286
+#: packages/admin/src/components/Redirects.tsx:280
 msgid "307 Temporary (Strict)"
 msgstr "307 Chuyển hướng tạm thời (Strict)"
 
-#: packages/admin/src/components/Redirects.tsx:287
+#: packages/admin/src/components/Redirects.tsx:281
 msgid "308 Permanent (Strict)"
 msgstr "308 Chuyển hướng vĩnh viễn (Strict)"
 
@@ -1834,15 +1834,15 @@ msgstr "4. Bấm \"Tải về tập tin được xuất ra\""
 msgid "4. Enter \"EmDash\" and click \"Add New\""
 msgstr "4. Nhập \"EmDash\" và bấm \"Thêm mới\""
 
-#: packages/admin/src/components/Redirects.tsx:768
+#: packages/admin/src/components/Redirects.tsx:757
 msgid "404 Errors"
 msgstr "Lỗi 404"
 
-#: packages/admin/src/components/Redirects.tsx:288
+#: packages/admin/src/components/Redirects.tsx:282
 msgid "410 Content Deleted (Gone)"
 msgstr "410 Nội dung đã xoá (Gone)"
 
-#: packages/admin/src/components/Redirects.tsx:289
+#: packages/admin/src/components/Redirects.tsx:283
 msgid "451 Unavailable for legal reasons"
 msgstr "451 Không khả dụng vì lý do pháp lý"
 
@@ -2135,8 +2135,7 @@ msgstr ""
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:410
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:964
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:1685
-#: packages/admin/src/components/Redirects.tsx:362
-#: packages/admin/src/components/Redirects.tsx:844
+#: packages/admin/src/components/Redirects.tsx:356
 #: packages/admin/src/components/RelationList.tsx:99
 #: packages/admin/src/components/TaxonomyManager.tsx:1329
 #: packages/admin/src/routes/byline-schema.tsx:238
@@ -2177,7 +2176,7 @@ msgid "Actions for comment by {author}"
 msgstr "Thao tác cho bình luận của {author}"
 
 #. placeholder {0}: redirect.source
-#: packages/admin/src/components/Redirects.tsx:525
+#: packages/admin/src/components/Redirects.tsx:611
 msgid "Actions for redirect {0}"
 msgstr "Thao tác cho chuyển hướng {0}"
 
@@ -2899,14 +2898,14 @@ msgid "All sources"
 msgstr "Tất cả nguồn"
 
 #: packages/admin/src/components/ContentList.tsx:1085
-#: packages/admin/src/components/Redirects.tsx:723
+#: packages/admin/src/components/Redirects.tsx:833
 #: packages/plugins/forms/src/admin.tsx:1555
 msgid "All statuses"
 msgstr "Tất cả trạng thái"
 
 #: packages/admin/src/components/MediaLibrary.tsx:973
 #: packages/admin/src/components/MediaPickerModal.tsx:440
-#: packages/admin/src/components/Redirects.tsx:730
+#: packages/admin/src/components/Redirects.tsx:842
 msgid "All types"
 msgstr "Tất cả loại"
 
@@ -3161,7 +3160,7 @@ msgstr "Một lần nhập khác đang dùng gói này."
 msgid "Another menu already uses this name. Enter a different one."
 msgstr "Đã có menu khác dùng tên này. Hãy nhập tên khác."
 
-#: packages/admin/src/components/Redirects.tsx:185
+#: packages/admin/src/components/Redirects.tsx:179
 msgid "Another redirect already uses this source path. Enter a different one."
 msgstr "Đã có chuyển hướng khác dùng đường dẫn nguồn này. Hãy nhập đường dẫn khác."
 
@@ -3569,11 +3568,11 @@ msgstr ""
 msgid "Authors will be assigned to users on this site"
 msgstr "Tác giả sẽ được gán cho tài khoản trên trang web này"
 
-#: packages/admin/src/components/Redirects.tsx:478
+#: packages/admin/src/components/Redirects.tsx:597
 msgid "auto"
 msgstr "tự động"
 
-#: packages/admin/src/components/Redirects.tsx:730
+#: packages/admin/src/components/Redirects.tsx:842
 msgid "Auto (slug change)"
 msgstr "Tự động (đổi slug)"
 
@@ -4082,7 +4081,7 @@ msgstr ""
 #: packages/admin/src/components/PortableTextEditor.tsx:4795
 #: packages/admin/src/components/PortableTextEditor.tsx:5546
 #: packages/admin/src/components/PublishingDateTimeEditor.tsx:386
-#: packages/admin/src/components/Redirects.tsx:306
+#: packages/admin/src/components/Redirects.tsx:300
 #: packages/admin/src/components/RelationDialog.tsx:72
 #: packages/admin/src/components/releases/ReleaseFormDialog.tsx:146
 #: packages/admin/src/components/SectionPickerModal.tsx:131
@@ -4914,7 +4913,7 @@ msgstr "Cơ chế chống bot của Cloudflare đã chặn và trả về trang 
 
 #: packages/admin/src/components/ContentTypeList.tsx:415
 #: packages/admin/src/components/editor/IframeBlockNode.tsx:41
-#: packages/admin/src/components/Redirects.tsx:837
+#: packages/admin/src/components/Redirects.tsx:659
 msgid "Code"
 msgstr "Mã"
 
@@ -5028,7 +5027,7 @@ msgstr "Đã đặt lại độ rộng cột"
 #: packages/admin/src/components/editor/GalleryDetailPanel.tsx:249
 #: packages/admin/src/components/editor/TableControls.tsx:26
 #: packages/admin/src/components/editor/TableControls.tsx:162
-#: packages/admin/src/components/PagedDataTable.tsx:478
+#: packages/admin/src/components/PagedDataTable.tsx:486
 msgid "Columns"
 msgstr "Cột"
 
@@ -5173,7 +5172,7 @@ msgstr ""
 msgid "Comments with this status will appear here."
 msgstr "Các bình luận có trạng thái này sẽ hiện ở đây."
 
-#: packages/admin/src/components/PagedDataTable.tsx:467
+#: packages/admin/src/components/PagedDataTable.tsx:475
 msgid "Compact"
 msgstr ""
 
@@ -5865,7 +5864,7 @@ msgstr ""
 #: packages/admin/src/components/MediaFolderDialog.tsx:207
 #: packages/admin/src/components/MenuList.tsx:244
 #: packages/admin/src/components/multisite/RolesSection.tsx:50
-#: packages/admin/src/components/Redirects.tsx:314
+#: packages/admin/src/components/Redirects.tsx:308
 #: packages/admin/src/components/TaxonomyManager.tsx:827
 #: packages/admin/src/components/Widgets.tsx:530
 msgid "Create"
@@ -6001,17 +6000,13 @@ msgid "Create personal access tokens for programmatic API access"
 msgstr "Tạo token truy cập cá nhân để kết nối API qua ứng dụng hoặc cửa sổ dòng lệnh"
 
 #. placeholder {0}: item.path
-#: packages/admin/src/components/Redirects.tsx:400
+#: packages/admin/src/components/Redirects.tsx:394
 msgid "Create redirect for {0}"
 msgstr "Tạo chuyển hướng cho {0}"
 
-#: packages/admin/src/components/Redirects.tsx:399
+#: packages/admin/src/components/Redirects.tsx:393
 msgid "Create redirect for this path"
 msgstr "Tạo chuyển hướng cho đường dẫn này"
-
-#: packages/admin/src/components/Redirects.tsx:815
-msgid "Create redirect rules to manage URL changes."
-msgstr "Tạo quy tắc chuyển hướng để quản lý các thay đổi URL."
 
 #: packages/admin/src/components/FieldEditor.tsx:1104
 msgid "Create relation"
@@ -6170,7 +6165,7 @@ msgstr "Đang tạo bản sao đã cắt..."
 
 #: packages/admin/src/components/MenuList.tsx:244
 #: packages/admin/src/components/multisite/OrganizationsPage.tsx:267
-#: packages/admin/src/components/Redirects.tsx:311
+#: packages/admin/src/components/Redirects.tsx:305
 #: packages/admin/src/components/RelationFormPanel.tsx:148
 #: packages/admin/src/components/Sections.tsx:306
 #: packages/admin/src/components/settings/ApiTokenSettings.tsx:691
@@ -6485,8 +6480,8 @@ msgstr ""
 #: packages/admin/src/components/multisite/RolesSection.tsx:53
 #: packages/admin/src/components/multisite/RolesSection.tsx:224
 #: packages/admin/src/components/multisite/TeamsSection.tsx:139
-#: packages/admin/src/components/Redirects.tsx:539
-#: packages/admin/src/components/Redirects.tsx:903
+#: packages/admin/src/components/Redirects.tsx:625
+#: packages/admin/src/components/Redirects.tsx:876
 #: packages/admin/src/components/RelationDeleteDialog.tsx:40
 #: packages/admin/src/components/RelationList.tsx:239
 #: packages/admin/src/components/releases/ReleasePanel.tsx:301
@@ -6663,11 +6658,11 @@ msgid "Delete Permanently?"
 msgstr "Xoá vĩnh viễn?"
 
 #. placeholder {0}: redirect.source
-#: packages/admin/src/components/Redirects.tsx:536
+#: packages/admin/src/components/Redirects.tsx:622
 msgid "Delete redirect {0}"
 msgstr "Xoá chuyển hướng {0}"
 
-#: packages/admin/src/components/Redirects.tsx:901
+#: packages/admin/src/components/Redirects.tsx:874
 msgid "Delete Redirect?"
 msgstr "Xoá chuyển hướng?"
 
@@ -6791,7 +6786,7 @@ msgstr "Việc xoá \"{0}\" cũng sẽ xoá {1, plural, one {# giá trị đã l
 #: packages/admin/src/components/multisite/GroupAssetPanel.tsx:377
 #: packages/admin/src/components/multisite/RolesSection.tsx:225
 #: packages/admin/src/components/multisite/TeamsSection.tsx:140
-#: packages/admin/src/components/Redirects.tsx:904
+#: packages/admin/src/components/Redirects.tsx:877
 #: packages/admin/src/components/RelationDeleteDialog.tsx:41
 #: packages/admin/src/components/releases/ReleasePanel.tsx:422
 #: packages/admin/src/components/Sections.tsx:425
@@ -6908,11 +6903,11 @@ msgstr "Mô tả (không bắt buộc)"
 msgid "Desktop width"
 msgstr ""
 
-#: packages/admin/src/components/Redirects.tsx:828
+#: packages/admin/src/components/Redirects.tsx:640
 msgid "Destination"
 msgstr "Đích đến"
 
-#: packages/admin/src/components/Redirects.tsx:265
+#: packages/admin/src/components/Redirects.tsx:259
 msgid "Destination path"
 msgstr "Đường dẫn đích"
 
@@ -6991,7 +6986,7 @@ msgid "Disable plugin MCP tools"
 msgstr "Tắt công cụ MCP của plugin"
 
 #. placeholder {0}: redirect.source
-#: packages/admin/src/components/Redirects.tsx:519
+#: packages/admin/src/components/Redirects.tsx:607
 msgid "Disable redirect {0}"
 msgstr "Tắt chuyển hướng {0}"
 
@@ -7011,7 +7006,8 @@ msgstr "Tắt tài khoản?"
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:223
 #: packages/admin/src/components/plugin-store/DeploymentPluginStorePage.tsx:265
 #: packages/admin/src/components/PluginManager.tsx:488
-#: packages/admin/src/components/Redirects.tsx:723
+#: packages/admin/src/components/Redirects.tsx:680
+#: packages/admin/src/components/Redirects.tsx:833
 #: packages/admin/src/components/users/UserDetail.tsx:205
 #: packages/admin/src/components/users/UserList.tsx:203
 msgid "Disabled"
@@ -7466,7 +7462,7 @@ msgstr ""
 msgid "e.g. application/zip or .pdf"
 msgstr "ví dụ: application/zip hoặc .pdf"
 
-#: packages/admin/src/components/Redirects.tsx:295
+#: packages/admin/src/components/Redirects.tsx:289
 msgid "e.g. import, blog"
 msgstr "ví dụ: import, blog"
 
@@ -7529,7 +7525,7 @@ msgstr "Phiên bản lưu cũ nhất"
 #: packages/admin/src/components/MenuCard.tsx:59
 #: packages/admin/src/components/MenuEditor.tsx:790
 #: packages/admin/src/components/multisite/RolesSection.tsx:51
-#: packages/admin/src/components/Redirects.tsx:530
+#: packages/admin/src/components/Redirects.tsx:616
 #: packages/admin/src/components/RelationList.tsx:230
 #: packages/admin/src/components/releases/ReleasePanel.tsx:277
 #: packages/admin/src/components/Sections.tsx:514
@@ -7699,12 +7695,12 @@ msgstr "Sửa các mục trong menu"
 msgid "visualEditing.editMode"
 msgstr "Chế độ sửa"
 
-#: packages/admin/src/components/Redirects.tsx:243
+#: packages/admin/src/components/Redirects.tsx:237
 msgid "Edit Redirect"
 msgstr "Sửa chuyển hướng"
 
 #. placeholder {0}: redirect.source
-#: packages/admin/src/components/Redirects.tsx:462
+#: packages/admin/src/components/Redirects.tsx:801
 msgid "Edit redirect {0}"
 msgstr "Sửa chuyển hướng {0}"
 
@@ -8071,7 +8067,7 @@ msgid "Enable plugin MCP tools"
 msgstr "Bật công cụ MCP của plugin"
 
 #. placeholder {0}: redirect.source
-#: packages/admin/src/components/Redirects.tsx:520
+#: packages/admin/src/components/Redirects.tsx:608
 msgid "Enable redirect {0}"
 msgstr "Bật chuyển hướng {0}"
 
@@ -8083,8 +8079,9 @@ msgstr "Bật theo dõi"
 msgid "Enable tracking to index existing content and keep references up to date."
 msgstr "Bật theo dõi để lập chỉ mục nội dung hiện có và cập nhật các tham chiếu."
 
-#: packages/admin/src/components/Redirects.tsx:301
-#: packages/admin/src/components/Redirects.tsx:723
+#: packages/admin/src/components/Redirects.tsx:295
+#: packages/admin/src/components/Redirects.tsx:680
+#: packages/admin/src/components/Redirects.tsx:833
 msgid "Enabled"
 msgstr "Đã bật"
 
@@ -8100,11 +8097,11 @@ msgstr "Nhập {formatted} trở xuống"
 msgid "Enter {formatted} or more"
 msgstr "Nhập {formatted} trở lên"
 
-#: packages/admin/src/components/Redirects.tsx:115
+#: packages/admin/src/components/Redirects.tsx:109
 msgid "Enter a destination different from the source."
 msgstr "Hãy nhập đích đến khác với nguồn."
 
-#: packages/admin/src/components/Redirects.tsx:111
+#: packages/admin/src/components/Redirects.tsx:105
 msgid "Enter a destination path."
 msgstr "Hãy nhập đường dẫn đích."
 
@@ -8192,7 +8189,7 @@ msgid "Enter a number."
 msgstr "Hãy nhập một số."
 
 #: packages/admin/src/components/MenuEditor.tsx:141
-#: packages/admin/src/components/Redirects.tsx:88
+#: packages/admin/src/components/Redirects.tsx:82
 msgid "Enter a path that starts with a single /."
 msgstr "Nhập đường dẫn bắt đầu bằng một dấu /."
 
@@ -8209,7 +8206,7 @@ msgstr "Nhập múi giờ hợp lệ để lưu"
 msgid "Enter a slug."
 msgstr "Nhập slug."
 
-#: packages/admin/src/components/Redirects.tsx:106
+#: packages/admin/src/components/Redirects.tsx:100
 msgid "Enter a source path."
 msgstr "Hãy nhập đường dẫn nguồn."
 
@@ -8469,7 +8466,7 @@ msgstr "Mọi mục được hiển thị lại, theo thứ tự mặc định."
 msgid "Everything published was updated recently."
 msgstr ""
 
-#: packages/admin/src/components/Redirects.tsx:712
+#: packages/admin/src/components/Redirects.tsx:821
 msgid "Exact group name..."
 msgstr "Tên nhóm chính xác..."
 
@@ -10417,7 +10414,7 @@ msgstr "Lọc theo bộ sưu tập"
 msgid "Filter by date range: {rangeLabel}"
 msgstr "Lọc theo khoảng ngày: {rangeLabel}"
 
-#: packages/admin/src/components/Redirects.tsx:711
+#: packages/admin/src/components/Redirects.tsx:820
 msgid "Filter by group"
 msgstr "Lọc theo nhóm"
 
@@ -10430,14 +10427,14 @@ msgid "Filter by source"
 msgstr "Lọc theo nguồn"
 
 #: packages/admin/src/components/ContentList.tsx:1127
-#: packages/admin/src/components/Redirects.tsx:724
+#: packages/admin/src/components/Redirects.tsx:834
 #: packages/plugins/forms/src/admin.tsx:1616
 msgid "Filter by status"
 msgstr "Lọc theo trạng thái"
 
 #: packages/admin/src/components/MediaLibrary.tsx:980
 #: packages/admin/src/components/MediaPickerModal.tsx:1432
-#: packages/admin/src/components/Redirects.tsx:731
+#: packages/admin/src/components/Redirects.tsx:843
 msgid "Filter by type"
 msgstr "Lọc theo loại"
 
@@ -10473,7 +10470,7 @@ msgstr "Hãy hoàn tất mọi thao tác sửa đang thực hiện."
 #: packages/admin/src/components/ListPaginationFooter.tsx:109
 #: packages/admin/src/components/MediaPickerModal.tsx:1727
 #: packages/admin/src/components/multisite/RolesSection.tsx:199
-#: packages/admin/src/components/PagedDataTable.tsx:548
+#: packages/admin/src/components/PagedDataTable.tsx:556
 msgid "First page"
 msgstr "Trang đầu"
 
@@ -10514,7 +10511,7 @@ msgstr "Hãy sửa các trường không hợp lệ trước khi thay đổi vi�
 msgid "Fix the {block} block to resume saving."
 msgstr "Hãy sửa khối {block} để tiếp tục lưu."
 
-#: packages/admin/src/components/Redirects.tsx:94
+#: packages/admin/src/components/Redirects.tsx:88
 msgid "Fix the percent-encoding in the path."
 msgstr "Sửa lại định dạng mã hoá URL trong đường dẫn."
 
@@ -10866,12 +10863,11 @@ msgid "Grid view"
 msgstr "Xem dạng lưới"
 
 #: packages/admin/src/components/ContentTypeEditor.tsx:610
-#: packages/admin/src/components/Redirects.tsx:495
-#: packages/admin/src/components/Redirects.tsx:832
+#: packages/admin/src/components/Redirects.tsx:651
 msgid "Group"
 msgstr "Nhóm"
 
-#: packages/admin/src/components/Redirects.tsx:294
+#: packages/admin/src/components/Redirects.tsx:288
 msgid "Group (optional)"
 msgstr "Nhóm (không bắt buộc)"
 
@@ -11110,8 +11106,8 @@ msgstr "Ẩn thanh công cụ"
 msgid "Hierarchical (like categories, with parent/child relationships)"
 msgstr "Phân cấp (như chuyên mục, có quan hệ cha/con)"
 
-#: packages/admin/src/components/Redirects.tsx:356
-#: packages/admin/src/components/Redirects.tsx:840
+#: packages/admin/src/components/Redirects.tsx:350
+#: packages/admin/src/components/Redirects.tsx:667
 msgid "Hits"
 msgstr "Lượt truy cập"
 
@@ -12253,7 +12249,7 @@ msgstr "Lần đăng nhập cuối"
 #: packages/admin/src/components/ListPaginationFooter.tsx:112
 #: packages/admin/src/components/MediaPickerModal.tsx:1730
 #: packages/admin/src/components/multisite/RolesSection.tsx:202
-#: packages/admin/src/components/PagedDataTable.tsx:560
+#: packages/admin/src/components/PagedDataTable.tsx:568
 msgid "Last page"
 msgstr "Trang cuối"
 
@@ -12264,7 +12260,7 @@ msgstr "Trang cuối"
 msgid "Last publish"
 msgstr ""
 
-#: packages/admin/src/components/Redirects.tsx:359
+#: packages/admin/src/components/Redirects.tsx:353
 msgid "Last seen"
 msgstr "Truy cập gần nhất"
 
@@ -12556,7 +12552,6 @@ msgstr ""
 #: packages/admin/src/components/MediaPickerModal.tsx:1692
 #: packages/admin/src/components/MediaUsedIn.tsx:248
 #: packages/admin/src/components/multisite/SiteSettingsFields.tsx:209
-#: packages/admin/src/components/Redirects.tsx:868
 #: packages/admin/src/components/RegistryBrowse.tsx:187
 #: packages/admin/src/components/settings/transfer/ApprovalsSection.tsx:134
 #: packages/admin/src/components/ThemeMarketplaceBrowse.tsx:170
@@ -12681,10 +12676,6 @@ msgstr ""
 msgid "Loading preview..."
 msgstr ""
 
-#: packages/admin/src/components/Redirects.tsx:805
-msgid "Loading redirects..."
-msgstr "Đang tải chuyển hướng..."
-
 #: packages/admin/src/components/ContentEditor.tsx:5265
 msgid "Loading references..."
 msgstr "Đang tải các tham chiếu..."
@@ -12757,10 +12748,9 @@ msgstr "Đang tải tiện ích..."
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:160
 #: packages/admin/src/components/multisite/SiteSettingsFields.tsx:173
 #: packages/admin/src/components/multisite/SiteSettingsFields.tsx:209
-#: packages/admin/src/components/PagedDataTable.tsx:231
-#: packages/admin/src/components/PagedDataTable.tsx:415
+#: packages/admin/src/components/PagedDataTable.tsx:236
+#: packages/admin/src/components/PagedDataTable.tsx:423
 #: packages/admin/src/components/PortableTextEditor.tsx:1975
-#: packages/admin/src/components/Redirects.tsx:868
 #: packages/admin/src/components/RegistryBrowse.tsx:187
 #: packages/admin/src/components/releases/ReleasePanel.tsx:159
 #: packages/admin/src/components/releases/ReleasesPage.tsx:146
@@ -12978,7 +12968,7 @@ msgstr ""
 msgid "Manage the people and teams credited on your content."
 msgstr "Quản lý những người và nhóm được ghi tên trong nội dung của bạn."
 
-#: packages/admin/src/components/Redirects.tsx:689
+#: packages/admin/src/components/Redirects.tsx:722
 msgid "Manage URL redirects and view 404 errors."
 msgstr "Quản lý chuyển hướng URL và theo dõi lỗi 404."
 
@@ -12999,7 +12989,7 @@ msgstr "Do nhà cung cấp thư viện bên ngoài quản lý"
 msgid "Managed by your identity provider. Change the name there."
 msgstr "Tên được đồng bộ từ dịch vụ đăng nhập liên kết. Vui lòng đổi tên tại hệ thống đó."
 
-#: packages/admin/src/components/Redirects.tsx:730
+#: packages/admin/src/components/Redirects.tsx:842
 msgid "Manual"
 msgstr "Thủ công"
 
@@ -13013,7 +13003,7 @@ msgid "Map WordPress user {0} to EmDash user"
 msgstr "Ghép tài khoản WordPress {0} với tài khoản EmDash"
 
 #. placeholder {0}: item.path
-#: packages/admin/src/components/Redirects.tsx:409
+#: packages/admin/src/components/Redirects.tsx:403
 msgid "Mark {0} as Gone (410)"
 msgstr "Đánh dấu {0} là đã xoá vĩnh viễn (410)"
 
@@ -13026,7 +13016,7 @@ msgstr ""
 msgid "Mark all as read"
 msgstr ""
 
-#: packages/admin/src/components/Redirects.tsx:344
+#: packages/admin/src/components/Redirects.tsx:338
 msgid "Mark as Gone (410) — tells search engines it was permanently deleted"
 msgstr "Đánh dấu là đã xoá vĩnh viễn (410) — báo cho công cụ tìm kiếm rằng nội dung đã bị xoá vĩnh viễn"
 
@@ -13937,8 +13927,8 @@ msgstr "Để tìm và cài đặt plugin mới, hệ thống hiện dùng kho l
 msgid "New public routes"
 msgstr "Định tuyến (route) công khai mới"
 
-#: packages/admin/src/components/Redirects.tsx:243
-#: packages/admin/src/components/Redirects.tsx:696
+#: packages/admin/src/components/Redirects.tsx:237
+#: packages/admin/src/components/Redirects.tsx:729
 msgid "New Redirect"
 msgstr "Chuyển hướng mới"
 
@@ -14021,7 +14011,7 @@ msgstr "Tháng sau"
 #: packages/admin/src/components/MediaPickerModal.tsx:1729
 #: packages/admin/src/components/multisite/GroupLibraryPage.tsx:520
 #: packages/admin/src/components/multisite/RolesSection.tsx:201
-#: packages/admin/src/components/PagedDataTable.tsx:558
+#: packages/admin/src/components/PagedDataTable.tsx:566
 msgid "Next page"
 msgstr "Trang sau"
 
@@ -14063,7 +14053,7 @@ msgstr "Chưa có {0} nào. Hãy tạo mới để bắt đầu."
 msgid "No {label} found."
 msgstr "Không tìm thấy {label} nào."
 
-#: packages/admin/src/components/Redirects.tsx:340
+#: packages/admin/src/components/Redirects.tsx:334
 msgid "No 404 errors recorded yet."
 msgstr "Chưa ghi nhận lỗi 404 nào."
 
@@ -14334,10 +14324,6 @@ msgstr ""
 msgid "No forms yet"
 msgstr ""
 
-#: packages/admin/src/components/Redirects.tsx:500
-msgid "No group"
-msgstr "Không có nhóm"
-
 #: packages/admin/src/components/multisite/GroupLibraryPage.tsx:281
 msgid "No Group library storage"
 msgstr ""
@@ -14595,13 +14581,13 @@ msgstr "Không có URL công khai"
 msgid "No recent activity"
 msgstr "Chưa có hoạt động nào gần đây"
 
-#: packages/admin/src/components/Redirects.tsx:810
-msgid "No redirects match these filters"
-msgstr "Không có chuyển hướng nào khớp với các bộ lọc này"
+#: packages/admin/src/components/Redirects.tsx:806
+msgid "No redirects match these filters. Try changing or clearing your filters."
+msgstr ""
 
-#: packages/admin/src/components/Redirects.tsx:810
-msgid "No redirects yet"
-msgstr "Chưa có chuyển hướng nào"
+#: packages/admin/src/components/Redirects.tsx:807
+msgid "No redirects yet. Create redirect rules to manage URL changes."
+msgstr ""
 
 #: packages/admin/src/components/ContentEditor.tsx:5175
 msgid "No references selected."
@@ -14960,7 +14946,7 @@ msgstr ""
 msgid "Nothing to preview yet."
 msgstr "Chưa có gì để xem trước."
 
-#: packages/admin/src/components/PagedDataTable.tsx:235
+#: packages/admin/src/components/PagedDataTable.tsx:240
 msgid "Nothing to show"
 msgstr ""
 
@@ -15527,7 +15513,7 @@ msgid "Page size"
 msgstr "Số mục mỗi trang"
 
 #: packages/admin/src/components/dashboard/CompanyInsights.tsx:141
-#: packages/admin/src/components/PagedDataTable.tsx:529
+#: packages/admin/src/components/PagedDataTable.tsx:537
 #: packages/admin/src/components/PluginManager.tsx:521
 #: packages/admin/src/components/tasks/ForMePage.tsx:106
 #: packages/admin/src/components/WordPressImport.tsx:1416
@@ -15561,8 +15547,7 @@ msgstr "Mục cha"
 msgid "Part of {0}."
 msgstr ""
 
-#: packages/admin/src/components/Redirects.tsx:468
-#: packages/admin/src/components/Redirects.tsx:474
+#: packages/admin/src/components/Redirects.tsx:594
 msgid "Part of a redirect loop"
 msgstr "Nằm trong vòng lặp chuyển hướng"
 
@@ -15680,7 +15665,7 @@ msgstr "Dán địa chỉ của nội dung cần nhúng."
 msgid "Paste your migration key"
 msgstr "Dán khoá di chuyển dữ liệu của bạn"
 
-#: packages/admin/src/components/Redirects.tsx:354
+#: packages/admin/src/components/Redirects.tsx:348
 msgid "Path"
 msgstr "Đường dẫn"
 
@@ -16225,7 +16210,7 @@ msgstr "Tháng trước"
 #: packages/admin/src/components/MediaPickerModal.tsx:1728
 #: packages/admin/src/components/multisite/GroupLibraryPage.tsx:511
 #: packages/admin/src/components/multisite/RolesSection.tsx:200
-#: packages/admin/src/components/PagedDataTable.tsx:554
+#: packages/admin/src/components/PagedDataTable.tsx:562
 msgid "Previous page"
 msgstr "Trang trước"
 
@@ -16359,11 +16344,6 @@ msgstr "Xuất bản ngay?"
 msgid "Publish, unpublish, schedule, and unschedule content"
 msgstr "Xuất bản, huỷ xuất bản, đặt lịch và huỷ đặt lịch nội dung"
 
-#. js-lingui-explicit-id
-#: packages/admin/src/locales/server.ts:91
-msgid "visualEditing.published"
-msgstr "Đã xuất bản"
-
 #: packages/admin/src/components/calendar/CalendarEntry.tsx:43
 #: packages/admin/src/components/calendar/CalendarEntryPanel.tsx:228
 #: packages/admin/src/components/calendar/CalendarReleases.tsx:54
@@ -16382,6 +16362,11 @@ msgstr "Đã xuất bản"
 #: packages/admin/src/components/revisions/RevisionViewBar.tsx:177
 #: packages/admin/src/router.tsx:2097
 msgid "Published"
+msgstr "Đã xuất bản"
+
+#. js-lingui-explicit-id
+#: packages/admin/src/locales/server.ts:91
+msgid "visualEditing.published"
 msgstr "Đã xuất bản"
 
 #. placeholder {0}: formatPublishingInstantWithZone(release.publishedAt, i18n.locale)
@@ -16688,7 +16673,7 @@ msgstr "Đã bỏ qua các bản ghi không có mục cha"
 msgid "Recovery link sent to {0}"
 msgstr "Đã gửi liên kết khôi phục tới {0}"
 
-#: packages/admin/src/components/Redirects.tsx:791
+#: packages/admin/src/components/Redirects.tsx:780
 msgid "Redirect loop detected"
 msgstr "Phát hiện vòng lặp chuyển hướng"
 
@@ -16700,8 +16685,9 @@ msgstr ""
 msgid "Redirecting to login..."
 msgstr "Đang chuyển đến trang đăng nhập..."
 
-#: packages/admin/src/components/Redirects.tsx:688
-#: packages/admin/src/components/Redirects.tsx:748
+#: packages/admin/src/components/Redirects.tsx:721
+#: packages/admin/src/components/Redirects.tsx:743
+#: packages/admin/src/components/Redirects.tsx:794
 #: packages/admin/src/components/settings/transfer/labels.ts:33
 #: packages/admin/src/components/settings/transfer/labels.ts:90
 #: packages/admin/src/components/Sidebar.tsx:580
@@ -17091,7 +17077,7 @@ msgstr "Xoá trường con"
 msgid "Remove tags"
 msgstr ""
 
-#: packages/admin/src/components/Redirects.tsx:96
+#: packages/admin/src/components/Redirects.tsx:90
 msgid "Remove the .. segments from the path."
 msgstr "Hãy xoá các đoạn .. khỏi đường dẫn."
 
@@ -18011,7 +17997,7 @@ msgstr ""
 msgid "Rolled back to the version from {0}"
 msgstr ""
 
-#: packages/admin/src/components/PagedDataTable.tsx:470
+#: packages/admin/src/components/PagedDataTable.tsx:478
 msgid "Roomy"
 msgstr ""
 
@@ -18041,12 +18027,12 @@ msgstr "Đã thêm hàng phía dưới"
 
 #: packages/admin/src/components/editor/TableControls.tsx:25
 #: packages/admin/src/components/editor/TableControls.tsx:162
-#: packages/admin/src/components/PagedDataTable.tsx:459
+#: packages/admin/src/components/PagedDataTable.tsx:467
 msgid "Rows"
 msgstr "Hàng"
 
 #: packages/admin/src/components/multisite/GroupLibraryPage.tsx:496
-#: packages/admin/src/components/PagedDataTable.tsx:540
+#: packages/admin/src/components/PagedDataTable.tsx:548
 msgid "Rows per page"
 msgstr ""
 
@@ -18108,7 +18094,7 @@ msgstr "Nội dung mẫu"
 #: packages/admin/src/components/multisite/RolesSection.tsx:506
 #: packages/admin/src/components/multisite/TeamsSection.tsx:237
 #: packages/admin/src/components/PortableTextEditor.tsx:1465
-#: packages/admin/src/components/Redirects.tsx:313
+#: packages/admin/src/components/Redirects.tsx:307
 #: packages/admin/src/components/releases/ReleaseFormDialog.tsx:148
 #: packages/admin/src/components/SaveButton.tsx:51
 #: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:426
@@ -18256,7 +18242,7 @@ msgstr "Khi lưu, bài được tạo ở dạng nháp và chưa hiện trên tr
 #: packages/admin/src/components/multisite/TeamsSection.tsx:237
 #: packages/admin/src/components/PluginSettings.tsx:154
 #: packages/admin/src/components/PluginSettings.tsx:197
-#: packages/admin/src/components/Redirects.tsx:310
+#: packages/admin/src/components/Redirects.tsx:304
 #: packages/admin/src/components/RelationFormPanel.tsx:151
 #: packages/admin/src/components/releases/ReleaseFormDialog.tsx:148
 #: packages/admin/src/components/SaveButton.tsx:52
@@ -18628,7 +18614,7 @@ msgstr "Tìm mẫu..."
 msgid "Search sites"
 msgstr ""
 
-#: packages/admin/src/components/Redirects.tsx:683
+#: packages/admin/src/components/Redirects.tsx:581
 msgid "Search source or destination..."
 msgstr "Tìm nguồn hoặc đích đến..."
 
@@ -19997,12 +19983,12 @@ msgstr "có thể sắp xếp"
 #: packages/admin/src/components/editor/ImageDetailPanel.tsx:791
 #: packages/admin/src/components/MarketplacePluginDetail.tsx:236
 #: packages/admin/src/components/PluginManager.tsx:725
-#: packages/admin/src/components/Redirects.tsx:825
+#: packages/admin/src/components/Redirects.tsx:634
 #: packages/admin/src/components/SectionEditor.tsx:301
 msgid "Source"
 msgstr "Nguồn"
 
-#: packages/admin/src/components/Redirects.tsx:253
+#: packages/admin/src/components/Redirects.tsx:247
 msgid "Source path"
 msgstr "Đường dẫn nguồn"
 
@@ -20142,7 +20128,7 @@ msgstr "Trạng thái"
 #: packages/admin/src/components/ContentList.tsx:823
 #: packages/admin/src/components/ContentTypeEditor.tsx:157
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:220
-#: packages/admin/src/components/Redirects.tsx:842
+#: packages/admin/src/components/Redirects.tsx:676
 #: packages/admin/src/components/releases/ReleasesPage.tsx:167
 #: packages/admin/src/components/settings/MediaUsageSettings.tsx:382
 #: packages/admin/src/components/settings/MediaUsageSettings.tsx:613
@@ -20153,7 +20139,7 @@ msgstr "Trạng thái"
 msgid "Status"
 msgstr "Trạng thái"
 
-#: packages/admin/src/components/Redirects.tsx:279
+#: packages/admin/src/components/Redirects.tsx:273
 msgid "Status code"
 msgstr "Mã trạng thái"
 
@@ -20369,7 +20355,7 @@ msgstr "Đã chèn bảng"
 msgid "Table size"
 msgstr "Kích thước bảng"
 
-#: packages/admin/src/components/PagedDataTable.tsx:451
+#: packages/admin/src/components/PagedDataTable.tsx:459
 msgid "Table view"
 msgstr ""
 
@@ -21676,11 +21662,11 @@ msgstr "Định danh của nhà phát hành không khớp với hồ sơ xác th
 msgid "This range has more than {maxEntries} entries"
 msgstr "Khoảng thời gian này có nhiều hơn {maxEntries} mục"
 
-#: packages/admin/src/components/Redirects.tsx:902
+#: packages/admin/src/components/Redirects.tsx:875
 msgid "This redirect rule will be permanently removed."
 msgstr "Quy tắc chuyển hướng này sẽ bị xoá vĩnh viễn."
 
-#: packages/admin/src/components/Redirects.tsx:643
+#: packages/admin/src/components/Redirects.tsx:547
 msgid "This redirect was already deleted."
 msgstr "Chuyển hướng này đã được xoá trước đó."
 
@@ -22182,10 +22168,6 @@ msgstr "Hãy thử tên tệp khác, hoặc xoá nội dung tìm kiếm và các
 msgid "Try Another URL"
 msgstr "Thử URL khác"
 
-#: packages/admin/src/components/Redirects.tsx:814
-msgid "Try changing or clearing your filters."
-msgstr "Hãy thử đổi hoặc xoá bộ lọc."
-
 #: packages/admin/src/components/ThemeMarketplaceBrowse.tsx:244
 #: packages/admin/src/components/ThemeMarketplaceDetail.tsx:143
 msgid "Try with my data"
@@ -22613,7 +22595,7 @@ msgstr "Hãy cập nhật gói emdash trong dự án của bạn và triển kha
 msgid "Update the profile for {0}."
 msgstr "Cập nhật hồ sơ của {0}."
 
-#: packages/admin/src/components/Redirects.tsx:246
+#: packages/admin/src/components/Redirects.tsx:240
 msgid "Update this redirect rule."
 msgstr "Cập nhật quy tắc chuyển hướng này."
 
@@ -22898,7 +22880,7 @@ msgstr "Danh sách nơi sử dụng có thể chưa được cập nhật."
 msgid "Use"
 msgstr ""
 
-#: packages/admin/src/components/Redirects.tsx:247
+#: packages/admin/src/components/Redirects.tsx:241
 msgid "Use [param] or [...rest] in paths for pattern matching."
 msgstr "Dùng [param] hoặc [...rest] trong đường dẫn để khớp theo mẫu."
 
@@ -23215,7 +23197,7 @@ msgstr "Tải lên video thất bại. Hãy thử lại."
 #: packages/admin/src/components/multisite/GroupLibraryPage.tsx:315
 #: packages/admin/src/components/multisite/RolesSection.tsx:49
 #: packages/admin/src/components/multisite/RolesSection.tsx:351
-#: packages/admin/src/components/PagedDataTable.tsx:455
+#: packages/admin/src/components/PagedDataTable.tsx:463
 msgid "View"
 msgstr ""
 
@@ -23289,7 +23271,7 @@ msgstr "Hiển thị với công cụ tìm kiếm"
 msgid "Visitors can open the site, but search engines are asked not to index it. Go live when it's ready to be found."
 msgstr "Khách truy cập vẫn có thể vào trang web, nhưng hệ thống sẽ yêu cầu các công cụ tìm kiếm không lập chỉ mục. Hãy chuyển sang chế độ chính thức khi trang web đã sẵn sàng xuất hiện trên kết quả tìm kiếm."
 
-#: packages/admin/src/components/Redirects.tsx:797
+#: packages/admin/src/components/Redirects.tsx:786
 msgid "Visitors hitting these paths will see an error."
 msgstr "Khách truy cập vào các đường dẫn này sẽ thấy lỗi."
 

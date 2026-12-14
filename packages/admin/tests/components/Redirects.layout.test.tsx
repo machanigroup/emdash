@@ -90,4 +90,38 @@ describe("Redirects layout", () => {
 			expect(document.documentElement.scrollHeight).toBeLessThanOrEqual(800);
 		},
 	);
+
+	it.each([
+		["table", 972],
+		["card", 360],
+	] as const)("dims a disabled redirect in its %s", async (_layout, width) => {
+		const screen = await render(
+			<Toasty>
+				<div style={{ width }}>
+					<Redirects />
+				</div>
+			</Toasty>,
+		);
+		// Redirect 7 is disabled and redirect 1 is enabled.
+		await expect.element(screen.getByText(fifty[0]!.source).first()).toBeInTheDocument();
+		// The table and the cards are both in the page, and the column's width shows one of them.
+		const shown = (text: string) => {
+			const element = screen
+				.getByText(text)
+				.elements()
+				.find((candidate) => candidate.getClientRects().length > 0);
+			if (!element) throw new Error(`${text} isn't shown`);
+			return element;
+		};
+		const opacity = (element: Element) => {
+			let total = 1;
+			for (let node: Element | null = element; node; node = node.parentElement) {
+				total *= Number(getComputedStyle(node).opacity);
+			}
+			return total;
+		};
+		expect(opacity(shown(fifty[6]!.destination))).toBeCloseTo(0.5);
+		expect(opacity(shown(fifty[6]!.source))).toBeCloseTo(0.5);
+		expect(opacity(shown(fifty[0]!.destination))).toBe(1);
+	});
 });

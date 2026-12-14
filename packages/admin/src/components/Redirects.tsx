@@ -686,7 +686,12 @@ export function Redirects() {
 		<>
 			<span className="min-w-0 font-medium text-kumo-default">{sourceCell(redirect)}</span>
 			{redirect.destination && (
-				<span className="flex min-w-0 items-center gap-1.5 text-xs text-kumo-subtle">
+				<span
+					className={cn(
+						"flex min-w-0 items-center gap-1.5 text-xs text-kumo-subtle",
+						!redirect.enabled && "opacity-50",
+					)}
+				>
 					<ArrowNext className="size-3 shrink-0" aria-hidden="true" />
 					<code dir="ltr" className="truncate">
 						{redirect.destination}

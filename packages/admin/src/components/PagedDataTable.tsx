@@ -10,6 +10,7 @@ import {
 import * as React from "react";
 
 import { cn } from "../lib/utils.js";
+import { keepRowFocus } from "./DataTable.js";
 
 export type TableDensity = "compact" | "comfortable";
 
@@ -202,6 +203,10 @@ export function PagedDataTable<Row>({
 	className,
 }: PagedDataTableProps<Row>) {
 	const fillRef = useFillHeight(fill && pagination !== undefined);
+	// When the row holding keyboard focus leaves, focus moves to the row that takes its place,
+	// as in DataTable.
+	const [tableElement, setTableElement] = React.useState<HTMLTableElement | null>(null);
+	React.useEffect(() => (tableElement ? keepRowFocus(tableElement) : undefined), [tableElement]);
 	const { t } = useLingui();
 	const [preferences, setPreferences] = usePreferences(preferencesKey);
 	const hidden = new Set(
@@ -274,7 +279,10 @@ export function PagedDataTable<Row>({
 			>
 				{state ?? (
 					<>
-						<table className="w-full table-fixed border-separate border-spacing-0 text-sm @max-md:hidden">
+						<table
+							ref={setTableElement}
+							className="w-full table-fixed border-separate border-spacing-0 text-sm @max-md:hidden"
+						>
 							<thead className="sticky top-0 z-10 bg-kumo-elevated">
 								<tr>
 									{shown.map((column) => (

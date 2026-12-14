@@ -110,7 +110,7 @@ function focusReplacement(tray: HTMLElement, lost: LostFocus) {
 }
 
 /** Watches the table for the row holding focus leaving it, and returns a cleanup. */
-function keepRowFocus(tray: HTMLElement) {
+export function keepRowFocus(tray: HTMLElement) {
 	const doc = tray.ownerDocument;
 	let focused: RowFocus | null = null;
 	let lost: LostFocus | null = null;
