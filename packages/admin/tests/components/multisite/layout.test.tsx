@@ -185,14 +185,14 @@ describe("multi-site screens fit the admin's main column", () => {
 	});
 
 	it("Organization page uses the whole column on wide screens", async () => {
-		window.history.replaceState(null, "", "/?tab=members");
+		window.history.replaceState(null, "", "/");
 		const width = MAIN_COLUMN_WIDTHS[3];
 		const { screen, column } = await renderInColumn(
 			width,
 			"ltr",
 			<OrganizationPage orgId="org-1" />,
 		);
-		await expectVisibleText(screen, longEmail);
+		await expectVisibleText(screen, longSite);
 		const table = column.querySelector("table")!;
 		expect(table.getBoundingClientRect().width).toBeGreaterThan(width - 4);
 	});
@@ -208,32 +208,14 @@ describe("multi-site screens fit the admin's main column", () => {
 			);
 			const search = screen.getByRole("searchbox");
 			await expect.element(search).toBeVisible();
-			const add = screen.getByRole("button", { name: path === "/" ? "Add site" : "Add member" });
+			// The members tab moved to Users, so ?tab=members falls back to the sites list.
+			const add = screen.getByRole("button", { name: "Add site" });
 			const searchHeight = Math.round(search.element().getBoundingClientRect().height);
 			const addHeight = Math.round(add.element().getBoundingClientRect().height);
 			expect(searchHeight).toBeGreaterThanOrEqual(36);
 			expect(addHeight).toBe(searchHeight);
 		},
 	);
-
-	it("Members are cards with 40px targets on phones", async () => {
-		window.history.replaceState(null, "", "/?tab=members");
-		const { screen, column } = await renderInColumn(
-			MAIN_COLUMN_WIDTHS[0],
-			"ltr",
-			<OrganizationPage orgId="org-1" />,
-		);
-		await expectVisibleText(screen, longEmail);
-		expect(column.querySelector("table")!.checkVisibility()).toBe(false);
-		const remove = screen
-			.getByRole("button", { name: "Remove Priya Venkataramana Subramanian" })
-			.elements()
-			.find((element) => element.checkVisibility())!;
-		const box = remove.getBoundingClientRect();
-		expect(box.height).toBeGreaterThanOrEqual(40);
-		expect(box.width).toBeGreaterThanOrEqual(40);
-		expect(layoutOverflow(column)).toEqual(FITS);
-	});
 
 	it.each(cases)("Edit site dialog at %ipx (%s)", async (width, dir) => {
 		window.history.replaceState(null, "", "/");
