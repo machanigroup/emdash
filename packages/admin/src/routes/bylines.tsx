@@ -9,8 +9,8 @@ import { BylineFormDialog, type BylineFormValues } from "../components/BylineFor
 import { ConfirmDialog } from "../components/ConfirmDialog.js";
 import { RowActionsMenu } from "../components/DataTable.js";
 import { LocaleSwitcher, useI18nConfig } from "../components/LocaleSwitcher.js";
-import { BYLINE_SCHEMA_NAV_ITEM } from "../components/Sidebar.js";
 import { PagedDataTable, type PagedColumn } from "../components/PagedDataTable.js";
+import { BYLINE_SCHEMA_NAV_ITEM } from "../components/Sidebar.js";
 import { FILTER_CONTROL_CLASS, TableToolbarSearch } from "../components/TableToolbar.js";
 import { TranslationsPanel } from "../components/TranslationsPanel.js";
 import {
@@ -211,7 +211,7 @@ export function BylinesPage() {
 		{
 			key: "slug",
 			label: t`Slug`,
-			width: "12rem",
+			width: "8rem",
 			hideable: true,
 			render: (item) => <bdi dir="ltr">/{item.slug}</bdi>,
 			title: (item) => `/${item.slug}`,
@@ -220,23 +220,21 @@ export function BylinesPage() {
 			key: "bio",
 			label: t`Bio`,
 			hideable: true,
-			hiddenByDefault: true,
 			render: (item) => item.bio ?? "",
 			title: (item) => item.bio ?? undefined,
 		},
 		{
 			key: "type",
 			label: t`Type`,
-			width: "8rem",
+			width: "7rem",
 			hideable: true,
 			render: (item) => <BylineTypeBadge byline={item} />,
-			title: (item) =>
-				item.isGuest ? t`Guest` : item.userId ? t`Linked user` : t`Unlinked`,
+			title: (item) => (item.isGuest ? t`Guest` : item.userId ? t`Linked user` : t`Unlinked`),
 		},
 		{
 			key: "website",
 			label: t`Website`,
-			width: "12rem",
+			width: "8rem",
 			hideable: true,
 			render: (item) => (item.websiteUrl ? <bdi dir="ltr">{item.websiteUrl}</bdi> : ""),
 			title: (item) => item.websiteUrl ?? undefined,
@@ -246,6 +244,7 @@ export function BylinesPage() {
 			label: t`Actions`,
 			width: "3.5rem",
 			align: "end",
+			actions: true,
 			render: (item) => (
 				<RowActionsMenu label={t`Actions for ${item.displayName}`}>
 					<DropdownMenu.Item
@@ -346,9 +345,7 @@ export function BylinesPage() {
 						<Select
 							aria-label={t`Filter byline type`}
 							value={guestFilter}
-							onValueChange={(value) =>
-								setGuestFilter((value as "all" | "guest" | "linked" | null) ?? "all")
-							}
+							onValueChange={(value) => setGuestFilter(value ?? "all")}
 							items={{
 								all: t`All bylines`,
 								guest: t`Guest only`,

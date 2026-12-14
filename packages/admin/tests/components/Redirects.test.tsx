@@ -105,17 +105,23 @@ describe("Redirects", () => {
 	it("pages with Next and Previous and keeps the cursor and page size in the URL", async () => {
 		window.history.replaceState(null, "", "/redirects");
 		const screen = await render(<Redirects />);
-		await expect.element(screen.getByText("/source-1", { exact: true }).first()).toBeInTheDocument();
+		await expect
+			.element(screen.getByText("/source-1", { exact: true }).first())
+			.toBeInTheDocument();
 		expect(vi.mocked(fetchRedirects)).toHaveBeenLastCalledWith(
 			expect.objectContaining({ cursor: undefined, limit: 50 }),
 		);
 
 		await screen.getByRole("button", { name: "Next page" }).click();
-		await expect.element(screen.getByText("/source-101", { exact: true }).first()).toBeInTheDocument();
+		await expect
+			.element(screen.getByText("/source-101", { exact: true }).first())
+			.toBeInTheDocument();
 		expect(new URLSearchParams(window.location.search).get("cursor")).toBe("page-2");
 
 		await screen.getByRole("button", { name: "Previous page" }).click();
-		await expect.element(screen.getByText("/source-1", { exact: true }).first()).toBeInTheDocument();
+		await expect
+			.element(screen.getByText("/source-1", { exact: true }).first())
+			.toBeInTheDocument();
 		expect(new URLSearchParams(window.location.search).get("cursor")).toBeNull();
 		window.history.replaceState(null, "", "/");
 	});
@@ -453,7 +459,9 @@ describe("Redirects", () => {
 
 	it("starts each opening of the form from the redirect it opens with", async () => {
 		const screen = await render(<Redirects />);
-		await expect.element(screen.getByText("/source-1", { exact: true }).first()).toBeInTheDocument();
+		await expect
+			.element(screen.getByText("/source-1", { exact: true }).first())
+			.toBeInTheDocument();
 
 		await screen.getByRole("button", { name: "Edit redirect /source-1", exact: true }).click();
 		const edit = screen.getByRole("dialog", { name: "Edit Redirect" });

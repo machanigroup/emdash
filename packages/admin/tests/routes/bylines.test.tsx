@@ -83,6 +83,8 @@ async function renderPage() {
 
 afterEach(async () => {
 	await page.viewport(1280, 800);
+	// The list keeps its search and page in the URL; start each test from a clean one.
+	window.history.replaceState(null, "", window.location.pathname);
 });
 
 function searchArgs(): (string | undefined)[] {
@@ -168,7 +170,9 @@ describe("BylinesPage search", () => {
 			);
 
 			await vi.advanceTimersByTimeAsync(0);
-			await expect.element(screen.getByText("Alice Example")).toBeInTheDocument();
+			await expect
+				.element(screen.getByRole("table").getByText("Alice Example"))
+				.toBeInTheDocument();
 
 			const input = screen.getByPlaceholder("Search bylines");
 			await input.fill("ali");
@@ -183,7 +187,9 @@ describe("BylinesPage search", () => {
 			// the centered full-page loader: the search input keeps focus and
 			// the previous results stay visible.
 			await expect.element(screen.getByPlaceholder("Search bylines")).toBeInTheDocument();
-			await expect.element(screen.getByText("Alice Example")).toBeInTheDocument();
+			await expect
+				.element(screen.getByRole("table").getByText("Alice Example"))
+				.toBeInTheDocument();
 
 			resolveSearch({ items: [], nextCursor: undefined });
 		} finally {
@@ -284,8 +290,9 @@ describe("BylinesPage directory", () => {
 		);
 
 		for (const text of [websiteUrl, bio]) {
-			await expect.element(screen.getByText(text, { exact: true })).toBeVisible();
-			const element = screen.getByText(text, { exact: true }).element();
+			const value = screen.getByRole("table").getByText(text, { exact: true });
+			await expect.element(value).toBeVisible();
+			const element = value.element();
 			let clip = element as HTMLElement;
 			while (getComputedStyle(clip).overflowX === "visible") clip = clip.parentElement!;
 			const firstCharacter = document.createRange();
