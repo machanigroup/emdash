@@ -69,6 +69,7 @@ const ROUTE_SCOPES: Record<string, Record<string, string>> = {
 	"orgs/index.ts": { GET: "multisite:read", POST: "multisite:sites" },
 	"people/[userId]/sessions.ts": { DELETE: "multisite:people" },
 	"people/index.ts": { GET: "multisite:read" },
+	"roles.ts": { GET: "multisite:read" },
 	"plugin-store/check.ts": { POST: "multisite:plugins" },
 	"plugin-store/index.ts": { GET: "multisite:read" },
 	"plugin-store/listings/[slug].ts": { PATCH: "admin" },
