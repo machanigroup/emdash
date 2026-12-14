@@ -35,6 +35,8 @@ export interface OrgMemberTable {
 	user_id: string;
 	role: number;
 	created_at: Generated<string>;
+	/** 1 when the membership came from a Site admin's invitation: sites added later give no access. */
+	site_limited: Generated<number>;
 }
 
 export interface SiteRoleOverrideTable {
@@ -58,6 +60,8 @@ export interface OrgInviteTable {
 	created_at: string;
 	/** Null only for invitations written by code that predates expiry. */
 	expires_at: string | null;
+	/** 1 for a Site admin's invitation, limited to the sites it names. */
+	site_limited: Generated<number>;
 }
 
 /** A plugin store setting, such as the encrypted GitHub token. */
