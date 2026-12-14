@@ -634,6 +634,24 @@ describe("BlockRenderer", () => {
 		expect(screen.getByText("Cancel")).toBeTruthy();
 	});
 
+	it("actions block stacks its actions on phones and wraps them in a row from sm up", () => {
+		const { container } = renderBlocks([
+			{
+				type: "actions",
+				elements: [
+					{ type: "button", action_id: "a1", label: "Run" },
+					{ type: "button", action_id: "a2", label: "Overview" },
+					{ type: "button", action_id: "a3", label: "Documentation" },
+				],
+			},
+		]);
+		const row = container.querySelector('[data-block="actions"]');
+		expect(row?.className).toContain("flex-col");
+		expect(row?.className).toContain("sm:flex-row");
+		expect(row?.className).toContain("sm:flex-wrap");
+		expect(row?.className).not.toMatch(/(^|\s)flex-wrap(\s|$)/);
+	});
+
 	it("stats block renders stat cards with values", () => {
 		renderBlocks([
 			{
