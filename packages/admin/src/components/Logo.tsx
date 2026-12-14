@@ -205,6 +205,8 @@ interface SignInLogoProps {
 	className?: string;
 	/** Always shows the tile, with the brand logo in it when fewer than two `logos` are listed. */
 	tile?: boolean;
+	/** Size and placement of the tile, in place of the centred large tile. */
+	tileClassName?: string;
 }
 
 /**
@@ -213,7 +215,14 @@ interface SignInLogoProps {
  * logo stays in the page, stacked, so none loads late; only the one showing is exposed to assistive technology. Reduced
  * motion keeps the first. With `tile`, a single logo sits on the same tile.
  */
-export function SignInLogo({ logoUrl, siteName, logos, className, tile = false }: SignInLogoProps) {
+export function SignInLogo({
+	logoUrl,
+	siteName,
+	logos,
+	className,
+	tile = false,
+	tileClassName = "mx-auto mb-6 size-32 sm:size-36",
+}: SignInLogoProps) {
 	const [shown, setShown] = React.useState(0);
 	const count = logos?.length ?? 0;
 	const tileLogos: SignInLogoProps["logos"] =
@@ -229,7 +238,10 @@ export function SignInLogo({ logoUrl, siteName, logos, className, tile = false }
 		return <BrandLogo logoUrl={logoUrl} siteName={siteName} className={className} />;
 	return (
 		<div
-			className="relative mx-auto mb-6 size-32 overflow-hidden rounded-[22%] shadow-lg ring-1 ring-kumo-line transition-colors duration-700 motion-reduce:transition-none sm:size-36"
+			className={cn(
+				"relative overflow-hidden rounded-[22%] shadow-lg ring-1 ring-kumo-line transition-colors duration-700 motion-reduce:transition-none",
+				tileClassName,
+			)}
 			style={{ backgroundColor: tileLogos?.[shown]?.background ?? LOGO_TILE_BACKGROUND }}
 		>
 			{!tileLogos?.length && (

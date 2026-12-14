@@ -13,6 +13,7 @@ import * as m007 from "./migrations/007_group_library.js";
 import * as m008 from "./migrations/008_custom_roles.js";
 import * as m009 from "./migrations/009_plugin_store_listing_details.js";
 import * as m010 from "./migrations/010_fga_tuples.js";
+import * as m011 from "./migrations/011_invite_access.js";
 import type { ControlPlaneDatabase } from "./types.js";
 
 /**
@@ -34,6 +35,7 @@ const MIGRATIONS: Record<string, Migration> = {
 	"008_custom_roles": m008,
 	"009_plugin_store_listing_details": m009,
 	"010_fga_tuples": m010,
+	"011_invite_access": m011,
 };
 
 class ControlPlaneMigrationProvider implements MigrationProvider {

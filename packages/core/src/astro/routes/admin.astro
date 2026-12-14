@@ -149,7 +149,13 @@ const faviconType = adminConfig?.favicon ? undefined : siteFaviconType;
 				client:only="react"
 				locale={resolvedLocale}
 				messages={messages}
-				adminBranding={{ logo: adminConfig?.logo, siteName: adminConfig?.siteName, loginLogos: adminConfig?.loginLogos }}
+				adminBranding={{
+					logo: adminConfig?.logo,
+					siteName: adminConfig?.siteName,
+					loginLogos: adminConfig?.loginLogos,
+					helpContact: adminConfig?.helpContact,
+					copyright: adminConfig?.copyright,
+				}}
 			/>
 		</div>
 	</body>

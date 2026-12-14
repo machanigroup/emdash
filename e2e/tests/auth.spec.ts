@@ -34,7 +34,7 @@ test.describe("Authentication", () => {
 			await expect(admin.page.locator("h1")).toContainText("Sign in");
 
 			// Should have passkey login button
-			await expect(admin.page.locator('button:has-text("Sign in with Passkey")')).toBeVisible();
+			await expect(admin.page.getByRole("button", { name: "Use a passkey" })).toBeVisible();
 		});
 
 		test("signup link is hidden when no allowed domains", async ({ admin }) => {

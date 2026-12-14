@@ -12,7 +12,12 @@ export function ActionsBlockComponent({
 	resolveLinkTarget?: LinkTargetResolver;
 }) {
 	return (
-		<div className="flex flex-wrap items-center gap-2">
+		// One action per line on phones (no row that wraps and leaves its last action alone), a wrapping row from the
+		// sm breakpoint up.
+		<div
+			data-block="actions"
+			className="flex flex-col items-start gap-2 sm:flex-row sm:flex-wrap sm:items-center"
+		>
 			{block.elements.map((el, i) => (
 				<div key={"action_id" in el ? el.action_id : i}>
 					{el.type === "link" ? (

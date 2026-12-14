@@ -5,7 +5,7 @@ import * as React from "react";
 import { fetchOrganizations } from "./api/multisite.js";
 import { isDeploymentAdminPath, resolvePluginLinkTarget } from "./plugin-links.js";
 
-/** Whether any link in `value` opens a screen only Deployment Admins can open. */
+/** Whether any link in `value` opens a screen only Group admins can open. */
 function linksToDeploymentScreens(value: unknown): boolean {
 	if (Array.isArray(value)) return value.some(linksToDeploymentScreens);
 	if (typeof value !== "object" || value === null) return false;
@@ -21,8 +21,8 @@ function linksToDeploymentScreens(value: unknown): boolean {
 }
 
 /**
- * Resolves the links in a plugin's blocks, hiding links to Deployment Admin screens from
- * everyone else. Asks whether the user is a Deployment Admin only when such a link is shown.
+ * Resolves the links in a plugin's blocks, hiding links to Group admin screens from
+ * everyone else. Asks whether the user is a Group admin only when such a link is shown.
  */
 export function usePluginLinkResolver(pluginId: string, blocks: Block[]): LinkTargetResolver {
 	const needsMonitor = React.useMemo(() => linksToDeploymentScreens(blocks), [blocks]);

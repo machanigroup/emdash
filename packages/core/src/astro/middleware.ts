@@ -1548,6 +1548,11 @@ async function routeAdminHost(
 											role: invite.role,
 											invitedBy: invite.invitedBy,
 											...(invite.teamIds.length > 0 ? { teamIds: invite.teamIds } : {}),
+											...(invite.access.sites.length > 0 ? { sites: invite.access.sites } : {}),
+											...(invite.access.grants.length > 0 ? { grants: invite.access.grants } : {}),
+											...(invite.access.skippedGrants.length > 0
+												? { skippedGrants: invite.access.skippedGrants }
+												: {}),
 										},
 										status: "success",
 									}),

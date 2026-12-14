@@ -1413,6 +1413,13 @@ export function injectMultiSiteRoutes(injectRoute: InjectRoute): void {
 		["/_emdash/api/multisite/group-media/[id]/usage", "api/multisite/group-media/[id]/usage.ts"],
 		["/_emdash/api/multisite/group-media/[id]/file", "api/multisite/group-media/[id]/file.ts"],
 		["/_emdash/api/multisite/health", "api/multisite/health.ts"],
+		["/_emdash/api/multisite/roles", "api/multisite/roles.ts"],
+		["/_emdash/api/multisite/invitations", "api/multisite/invitations/index.ts"],
+		["/_emdash/api/multisite/invitations/[email]", "api/multisite/invitations/[email]/index.ts"],
+		[
+			"/_emdash/api/multisite/invitations/[email]/resend",
+			"api/multisite/invitations/[email]/resend.ts",
+		],
 		["/_emdash/api/multisite/audit", "api/multisite/audit.ts"],
 		["/_emdash/api/multisite/for-me", "api/multisite/for-me.ts"],
 		["/_emdash/api/multisite/notifications", "api/multisite/notifications.ts"],

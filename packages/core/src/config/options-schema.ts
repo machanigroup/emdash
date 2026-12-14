@@ -12,6 +12,7 @@ import { z } from "zod";
 import { HEX_COLOR } from "../astro/admin-accent.js";
 import type { EmDashConfig } from "../astro/integration/runtime.js";
 import { isPrivateUseRedirect } from "../auth/desktop-handoff.js";
+import { isHelpContactHref } from "./help-contact.js";
 
 function isObject(value: unknown): value is Record<string, unknown> {
 	return typeof value === "object" && value !== null && !Array.isArray(value);
@@ -95,6 +96,25 @@ const configShape = {
 			.regex(HEX_COLOR, { error: "Expected a hex colour such as #115b78" })
 			.optional(),
 		quickActions: z.boolean({ error: "Expected true or false" }).optional(),
+		helpContact: z
+			.object({
+				label: z
+					.string()
+					.trim()
+					.min(1, { error: 'Expected the text people see, such as "Contact IT"' }),
+				href: z
+					.string()
+					.refine(isHelpContactHref, {
+						error: 'Expected a "mailto:" or "https:" address',
+					})
+					.optional(),
+			})
+			.optional(),
+		copyright: z
+			.string()
+			.trim()
+			.min(1, { error: "Expected the copyright holder's name" })
+			.optional(),
 		loginLogos: z
 			.array(
 				z.object({
