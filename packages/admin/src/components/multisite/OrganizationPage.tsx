@@ -190,11 +190,9 @@ export function OrganizationPage({ orgId }: { orgId: string }) {
 		state.set({ tab: value === "sites" ? null : value, q: null, page: null }, { push: true });
 	const tabOptions = [
 		{ value: "sites", name: t`Sites`, count: org.sites.length as number | undefined },
-		{ value: "members", name: t`Members`, count: org.members.length as number | undefined },
-		...(org.teams ? [{ value: "teams", name: t`Teams`, count: org.teams.length }] : []),
-		...(org.roles ? [{ value: "roles", name: t`Roles`, count: org.roles.length }] : []),
+		// People, invitations, teams and roles live on the Users page; this tab opens it.
+		{ value: "members", name: t`People`, count: org.members.length as number | undefined },
 		...(org.resourceAccess ? [{ value: "access", name: t`Extra access`, count: undefined }] : []),
-		...(showInvites ? [{ value: "invites", name: t`Invitations`, count: org.invites.length }] : []),
 	].map((option) => ({
 		...option,
 		text:

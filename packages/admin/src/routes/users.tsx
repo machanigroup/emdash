@@ -35,6 +35,7 @@ import {
 	type UpdateUserInput,
 } from "../lib/api";
 import { useSingleFlight } from "../lib/dialog-form.js";
+import { useListUrlState } from "../lib/list-url-state.js";
 
 /**
  * Debounce hook for search input
@@ -104,6 +105,8 @@ export function UsersPage() {
 		enabled: siteOrgId !== null,
 	});
 	const [invitingToSite, setInvitingToSite] = React.useState(false);
+	// Links from the organization page name the company to show.
+	const urlOrgId = useListUrlState().get("org") ?? null;
 
 	const usersQuery = useInfiniteQuery({
 		queryKey: ["users", debouncedSearch, roleFilter],
@@ -238,6 +241,9 @@ export function UsersPage() {
 	// On the shared admin of a multi-site deployment, people are managed per company: Company
 	// and Group admins get the company's Users page. With no site selected, Group admins pick
 	// the company there.
+	if (urlOrgId) {
+		return <CompanyUsers orgId={urlOrgId} siteId={manifest?.multiSite?.siteId ?? null} />;
+	}
 	if (manifest?.multiSite && !manifest.multiSite.siteId) {
 		return <CompanyUsers orgId={null} siteId={null} />;
 	}
