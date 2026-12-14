@@ -1,14 +1,29 @@
 import type { Kysely } from "kysely";
 
-import { currentTimestamp } from "../../database/dialect-helpers.js";
+import { columnExists, currentTimestamp } from "../../database/dialect-helpers.js";
 
 /**
  * Access an invitation gives besides its company role: a different role on
  * some sites, and extra access (grants). Both are applied when the
  * invitation becomes a membership. Also the answers kept for an
  * `Idempotency-Key`, so a retried invitation call gets the first answer.
+ *
+ * `site_limited` marks an invitation, and the membership it becomes, as
+ * limited to the sites it names: a Site admin's invitation. Sites the
+ * company adds later give such a member no access.
  */
 export async function up(db: Kysely<unknown>): Promise<void> {
+	for (const table of ["_emdash_org_invites", "_emdash_org_members"]) {
+		// oxlint-disable-next-line no-await-in-loop -- two tables, one after the other
+		if (!(await columnExists(db, table, "site_limited"))) {
+			// oxlint-disable-next-line no-await-in-loop -- as above
+			await db.schema
+				.alterTable(table)
+				.addColumn("site_limited", "integer", (col) => col.notNull().defaultTo(0))
+				.execute();
+		}
+	}
+
 	await db.schema
 		.createTable("_emdash_org_invite_sites")
 		.ifNotExists()
@@ -60,6 +75,8 @@ export async function up(db: Kysely<unknown>): Promise<void> {
 }
 
 export async function down(db: Kysely<unknown>): Promise<void> {
+	await db.schema.alterTable("_emdash_org_members").dropColumn("site_limited").execute();
+	await db.schema.alterTable("_emdash_org_invites").dropColumn("site_limited").execute();
 	await db.schema.dropTable("_emdash_invitation_requests").ifExists().execute();
 	await db.schema.dropTable("_emdash_org_invite_grants").ifExists().execute();
 	await db.schema.dropTable("_emdash_org_invite_sites").ifExists().execute();
