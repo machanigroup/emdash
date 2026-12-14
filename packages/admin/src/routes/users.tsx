@@ -19,6 +19,8 @@ import {
 	InviteUserModal,
 	SitePermissionsPanel,
 	useRolesConfig,
+	CompanyUsers,
+	InvitePeopleDialog,
 } from "../components/users";
 import {
 	fetchUsers,
@@ -29,6 +31,7 @@ import {
 	enableUser,
 	inviteUser,
 	fetchManifest,
+	fetchOrganization,
 	type UpdateUserInput,
 } from "../lib/api";
 import { useSingleFlight } from "../lib/dialog-form.js";
@@ -94,6 +97,13 @@ export function UsersPage() {
 
 	// Queries
 	const { data: manifest } = useQuery({ queryKey: ["manifest"], queryFn: fetchManifest });
+	const siteOrgId = manifest?.multiSite?.siteId ? (manifest.multiSite.orgId ?? null) : null;
+	const siteOrg = useQuery({
+		queryKey: ["multisite", "org", siteOrgId],
+		queryFn: () => fetchOrganization(siteOrgId!),
+		enabled: siteOrgId !== null,
+	});
+	const [invitingToSite, setInvitingToSite] = React.useState(false);
 
 	const usersQuery = useInfiniteQuery({
 		queryKey: ["users", debouncedSearch, roleFilter],
@@ -225,8 +235,18 @@ export function UsersPage() {
 		inviteMutation.mutateAsync({ email, role }),
 	);
 
+	// On the shared admin of a multi-site deployment, people are managed per company: Company
+	// and Group admins get the company's Users page. With no site selected, Group admins pick
+	// the company there.
+	if (manifest?.multiSite && !manifest.multiSite.siteId) {
+		return <CompanyUsers orgId={null} siteId={null} />;
+	}
+	if (siteOrgId !== null && siteOrg.data?.canManageMembers) {
+		return <CompanyUsers orgId={siteOrgId} siteId={manifest?.multiSite?.siteId ?? null} />;
+	}
+
 	// Loading state
-	if (usersQuery.isLoading && !usersQuery.data) {
+	if ((usersQuery.isLoading && !usersQuery.data) || (siteOrgId !== null && siteOrg.isLoading)) {
 		return <UserListSkeleton />;
 	}
 
@@ -266,8 +286,18 @@ export function UsersPage() {
 					onRoleFilterChange={setRoleFilter}
 					onLoadMore={() => void usersQuery.fetchNextPage()}
 					onSelectUser={managingOrgId ? setPermissionsUserId : undefined}
+					onInviteUser={siteOrg.data ? () => setInvitingToSite(true) : undefined}
 					notice={<OrganizationManagedNotice orgId={managingOrgId} />}
 				/>
+				{invitingToSite && siteOrg.data && (
+					<InvitePeopleDialog
+						org={siteOrg.data}
+						companies={[]}
+						siteId={managingSiteId}
+						siteOnly
+						onClose={() => setInvitingToSite(false)}
+					/>
+				)}
 				{managingOrgId && managingSiteId && permissionsUserId && (
 					<SitePermissionsPanel
 						key={permissionsUserId}

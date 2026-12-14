@@ -495,6 +495,9 @@ export interface OrgDetail {
 		userId: string;
 		email: string | null;
 		name: string | null;
+		avatarUrl: string | null;
+		/** When they last signed in, or null if never. */
+		lastLoginAt: string | null;
 		role: RoleLevel;
 		siteRoles: Array<{ siteId: string; role: SiteRoleLevel }>;
 	}>;
@@ -535,7 +538,7 @@ export async function handleGetOrg(
 			members.length > 0
 				? await ctx.accounts
 						.selectFrom("users")
-						.select(["id", "email", "name"])
+						.select(["id", "email", "name", "avatar_url", "last_login_at"])
 						.where(
 							"id",
 							"in",
@@ -574,6 +577,8 @@ export async function handleGetOrg(
 					...member,
 					email: byId.get(member.userId)?.email ?? null,
 					name: byId.get(member.userId)?.name ?? null,
+					avatarUrl: byId.get(member.userId)?.avatar_url ?? null,
+					lastLoginAt: byId.get(member.userId)?.last_login_at ?? null,
 				})),
 				invites,
 				teams,

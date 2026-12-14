@@ -56,7 +56,12 @@ export interface OrganizationMember {
 	userId: string;
 	email: string | null;
 	name: string | null;
+	/** Absent from older servers. */
+	avatarUrl?: string | null;
+	/** When they last signed in, or null if never. Absent from older servers. */
+	lastLoginAt?: string | null;
 	role: number;
+	/** Sites with a different role; role 0 is no access to that site. */
 	siteRoles: Array<{ siteId: string; role: number }>;
 }
 
