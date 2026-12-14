@@ -1221,12 +1221,13 @@ function FilterBar({
 	);
 }
 
-function DateRangeFilter({
+/** The list toolbars' date range: one button that opens a range calendar. */
+export function DateRangeFilter<Filter extends { from: string; to: string }>({
 	value,
 	onChange,
 }: {
-	value: ContentDateFilter;
-	onChange: (filter: ContentDateFilter) => void;
+	value: Filter;
+	onChange: (filter: Filter) => void;
 }) {
 	const { i18n, t } = useLingui();
 	const from = parseDateOnly(value.from);
