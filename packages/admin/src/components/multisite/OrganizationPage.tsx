@@ -190,11 +190,9 @@ export function OrganizationPage({ orgId }: { orgId: string }) {
 		state.set({ tab: value === "sites" ? null : value, q: null, page: null }, { push: true });
 	const tabOptions = [
 		{ value: "sites", name: t`Sites`, count: org.sites.length as number | undefined },
-		{ value: "members", name: t`Members`, count: org.members.length as number | undefined },
-		...(org.teams ? [{ value: "teams", name: t`Teams`, count: org.teams.length }] : []),
-		...(org.roles ? [{ value: "roles", name: t`Roles`, count: org.roles.length }] : []),
+		// People, invitations, teams and roles live on the Users page; this tab opens it.
+		{ value: "members", name: t`People`, count: org.members.length as number | undefined },
 		...(org.resourceAccess ? [{ value: "access", name: t`Extra access`, count: undefined }] : []),
-		...(showInvites ? [{ value: "invites", name: t`Invitations`, count: org.invites.length }] : []),
 	].map((option) => ({
 		...option,
 		text:
@@ -391,7 +389,9 @@ function SitesSection({ org, state }: { org: OrganizationDetail; state: ListUrlS
 			label: t`Site`,
 			render: (site) => (
 				<span className="flex min-w-0 items-center gap-2">
-					<span className="truncate">{site.name}</span>
+					<span className="truncate" dir="auto" title={site.name}>
+						{site.name}
+					</span>
 					{site.status === "disabled" && <Badge variant="neutral">{t`Disabled`}</Badge>}
 				</span>
 			),
@@ -451,7 +451,11 @@ function SitesSection({ org, state }: { org: OrganizationDetail; state: ListUrlS
 				card={(site) => (
 					<div className="grid min-w-0 gap-1.5">
 						<span className="flex min-w-0 items-center gap-2">
-							<span className="min-w-0 truncate font-medium text-kumo-default" title={site.name}>
+							<span
+								dir="auto"
+								className="min-w-0 truncate font-medium text-kumo-default"
+								title={site.name}
+							>
 								{site.name}
 							</span>
 							{site.status === "disabled" && <Badge variant="neutral">{t`Disabled`}</Badge>}

@@ -116,12 +116,12 @@ test.describe("Custom roles", () => {
 			return json(route, { assignment: roles[0]?.assignments[0], created: true });
 		});
 
-		await admin.goto(`/organizations/${ORG_ID}`);
+		// The organization page's Roles tab moved to the company's Users page.
+		await admin.goto(`/organizations/${ORG_ID}?tab=roles`);
 		await admin.waitForShell();
+		await expect(page).toHaveURL(/\/users\?.*tab=roles/, { timeout: 15000 });
 		const rolesTab = page.getByRole("tab", { name: /^Roles/ });
-		await expect(rolesTab).toBeVisible({ timeout: 15000 });
-		await rolesTab.click();
-		await expect(rolesTab).toHaveAttribute("aria-selected", "true");
+		await expect(rolesTab).toHaveAttribute("aria-selected", "true", { timeout: 15000 });
 		await expect(page.getByText("No custom roles yet.", { exact: false })).toBeVisible();
 
 		await page.getByRole("button", { name: "Create role" }).click();

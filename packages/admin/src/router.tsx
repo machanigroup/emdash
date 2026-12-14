@@ -63,7 +63,6 @@ import { ConnectedApplications } from "./components/multisite/ConnectedApplicati
 import { GroupLibraryPage } from "./components/multisite/GroupLibraryPage";
 import { OrganizationPage } from "./components/multisite/OrganizationPage";
 import { OrganizationsPage } from "./components/multisite/OrganizationsPage";
-import { PeoplePage } from "./components/multisite/PeoplePage";
 import { RequireDeploymentAdmin } from "./components/multisite/RequireDeploymentAdmin";
 import { SiteContext } from "./components/multisite/SiteContext";
 import { SiteHealthPage } from "./components/multisite/SiteHealthPage";
@@ -3968,16 +3967,21 @@ const sitePluginStoreRoute = createRoute({
 	staticData: { pageTitle: msg`Plugins` },
 });
 
+/** People moved into Users, which has a Company filter for Group admins. */
 const peopleRoute = createRoute({
 	getParentRoute: () => adminLayoutRoute,
 	path: "/people",
-	component: () => (
-		<RequireAdmin>
-			<PeoplePage />
-		</RequireAdmin>
-	),
+	component: () => <Navigate to="/users" replace />,
 	staticData: { pageTitle: msg`People` },
 });
+
+/** The organization page's people tabs and where they live on the Users page now. */
+const MOVED_ORG_TABS: Record<string, string | null> = {
+	members: null,
+	invites: "invitations",
+	teams: "teams",
+	roles: "roles",
+};
 
 /** The organization page's tab, search and page live in the URL; links can open a tab. */
 function searchText(value: unknown): string | undefined {
@@ -3998,6 +4002,17 @@ const organizationRoute = createRoute({
 	validateSearch: parseOrganizationSearch,
 	component: function OrganizationRouteComponent() {
 		const { orgId } = organizationRoute.useParams();
+		const { tab } = organizationRoute.useSearch();
+		if (tab && tab in MOVED_ORG_TABS) {
+			const moved = MOVED_ORG_TABS[tab];
+			return (
+				<Navigate
+					to="/users"
+					search={moved ? { org: orgId, tab: moved } : { org: orgId }}
+					replace
+				/>
+			);
+		}
 		return <OrganizationPage orgId={orgId} />;
 	},
 	staticData: {
