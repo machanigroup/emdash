@@ -179,6 +179,29 @@ describe("createSiteRouter", () => {
 		expect(await router.siteById("missing")).toBeNull();
 	});
 
+	it("names the active sites, sorted, without the disabled ones", async () => {
+		const router = createSiteRouter(deployment(), createDialect);
+		await registerBrandA(router);
+		const org = await createOrganization(router.controlPlane, { slug: "other", name: "Other" });
+		await createSite(router.controlPlane, {
+			orgId: org.id,
+			slug: "aardvark",
+			name: "Aardvark Homes",
+			databaseRef: "brand-a",
+			hostnames: ["aardvark.example"],
+		});
+		const disabled = await createSite(router.controlPlane, {
+			orgId: org.id,
+			slug: "off",
+			name: "Off",
+			databaseRef: "brand-a",
+			hostnames: ["off.example"],
+		});
+		await setSiteStatus(router.controlPlane, disabled.id, "disabled");
+		router.invalidate();
+		expect(await router.activeSiteNames()).toEqual(["Aardvark Homes", "Brand A"]);
+	});
+
 	it("resolves a hostname to the site's config", async () => {
 		const router = createSiteRouter(deployment(), createDialect);
 		const site = await registerBrandA(router);

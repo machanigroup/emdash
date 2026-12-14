@@ -108,17 +108,23 @@ const MULTISITE_SCREENS: Array<{
 	interact?: (page: Page) => Promise<void>;
 }> = [
 	{
-		name: "/organizations/$orgId?tab=members",
-		route: "/organizations/$orgId",
-		url: "/organizations/" + MOCK_ORG_ID + "?tab=members",
-	},
-	{
-		name: "/users with a person's permissions open",
+		name: "/users with a person's access open",
 		route: "/users",
 		url: "/users",
 		interact: async (page) => {
 			await page.locator("main").getByRole("button", { name: "Dev Admin" }).first().click();
 			await page.getByRole("dialog").getByRole("combobox").first().waitFor();
+		},
+	},
+	{ name: "/users?tab=invitations", route: "/users", url: "/users?tab=invitations" },
+	{ name: "/users?tab=roles", route: "/users", url: "/users?tab=roles" },
+	{
+		name: "/users with Invite people open",
+		route: "/users",
+		url: "/users",
+		interact: async (page) => {
+			await page.getByRole("button", { name: "Invite people" }).click();
+			await page.getByRole("dialog").getByRole("textbox").first().waitFor();
 		},
 	},
 	{
@@ -185,7 +191,17 @@ async function mockMultiSite(page: Page, asSite: boolean) {
 			},
 		],
 		members,
-		invites: [],
+		invites: Array.from({ length: 3 }, (_, index) => ({
+			email:
+				"invitee" +
+				index +
+				".venkataramanasubramanian@machanigroup-holdings-international.example.com",
+			role: [10, 30, 40][index],
+			createdAt: "2026-12-01T00:00:00.000Z",
+			expiresAt: "2026-12-08T00:00:00.000Z",
+			expired: index === 2,
+			teamIds: [],
+		})),
 		teams: [
 			{
 				id: "team-1",
@@ -221,6 +237,30 @@ async function mockMultiSite(page: Page, asSite: boolean) {
 	};
 	await page.route(new RegExp("/_emdash/api/multisite/orgs/" + MOCK_ORG_ID + "$"), (route) =>
 		route.fulfill(json(org)),
+	);
+	await page.route(/\/_emdash\/api\/multisite\/roles$/, (route) =>
+		route.fulfill(
+			json({
+				items: [
+					["viewer", "Viewer", 10],
+					["contributor", "Contributor", 20],
+					["author", "Author", 30],
+					["editor", "Editor", 40],
+					["site_admin", "Site admin", 50],
+					["company_admin", "Company admin", 50],
+					["group_admin", "Group admin", 50],
+				].map(([key, name, emdashRole]) => ({
+					key,
+					name,
+					description:
+						"Reads, writes and publishes the company's long-titled international content.",
+					emdashRole,
+					emdashRoleName: name,
+					scopes: ["site"],
+					grantable: key !== "group_admin",
+				})),
+			}),
+		),
 	);
 	await page.route(
 		new RegExp("/_emdash/api/multisite/orgs/" + MOCK_ORG_ID + "/collections$"),

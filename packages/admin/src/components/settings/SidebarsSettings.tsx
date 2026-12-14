@@ -12,7 +12,7 @@ import { fetchManifest } from "../../lib/api/client.js";
 import { useCurrentUser } from "../../lib/api/current-user.js";
 import { listEditorSections } from "../../lib/editor-sections.js";
 import { usePluginAdmins } from "../../lib/plugin-context.js";
-import { buildNavGroups, declaredLabelTranslator } from "../Sidebar.js";
+import { buildNavGroups, declaredLabelTranslator, useGroupAdmin } from "../Sidebar.js";
 import { LayoutList, type LayoutRowItem } from "./LayoutList.js";
 import { SettingsFrame } from "./SettingsLayout.js";
 
@@ -34,9 +34,11 @@ export function SidebarsSettings({ tab }: SidebarsSettingsProps) {
 	const role = useCurrentUser().data?.role ?? 0;
 	const { data: manifest } = useQuery({ queryKey: ["manifest"], queryFn: fetchManifest });
 
+	const groupAdmin = useGroupAdmin(!!manifest?.multiSite);
 	const navGroups = React.useMemo(
-		() => (manifest ? buildNavGroups({ manifest, pluginAdmins, role, i18n, translate }) : []),
-		[manifest, pluginAdmins, role, i18n, translate],
+		() =>
+			manifest ? buildNavGroups({ manifest, pluginAdmins, role, i18n, translate, groupAdmin }) : [],
+		[manifest, pluginAdmins, role, i18n, translate, groupAdmin],
 	);
 	const editorSections = React.useMemo((): LayoutRowItem[] => {
 		if (!manifest) return [];

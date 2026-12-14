@@ -54,19 +54,16 @@ describe("LoginPage on a multi-site admin host", () => {
 		await expect.element(screen.getByRole("link", { name: "Continue with Google" })).toBeVisible();
 		expect(screen.getByRole("link").elements()).toHaveLength(1);
 		await expect.element(screen.getByRole("combobox", { name: "Language" })).toBeVisible();
-		expect(screen.getByText("Sign in with Passkey").query()).toBeNull();
-		expect(screen.getByText("Sign in with email link").query()).toBeNull();
+		expect(screen.getByText("Use a passkey").query()).toBeNull();
+		expect(screen.getByText("Email me a sign-in link").query()).toBeNull();
 	});
 
-	it("rotates the company logos in the tile without listing company names", async () => {
+	it("rotates the company logos in the tile", async () => {
 		vi.useFakeTimers();
 		const screen = await renderLogin();
 
 		await expect.element(screen.getByRole("img", { name: "Machani Group" })).toBeInTheDocument();
 		await expect.element(screen.getByRole("img", { name: "Svasa Life" })).not.toBeInTheDocument();
-		expect(screen.getByText("Machani Group").query()).toBeNull();
-		expect(screen.getByText("Svasa Life").query()).toBeNull();
-		expect(screen.getByText(/Sign in to/).query()).toBeNull();
 
 		await vi.advanceTimersByTimeAsync(2600);
 

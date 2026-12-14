@@ -88,7 +88,7 @@ describe("PagedDataTable", () => {
 				/>
 			</div>,
 		);
-		await expect.element(screen.getByText("1–50 of 1,203")).toBeVisible();
+		await expect.element(screen.getByText("Showing 1–50 of 1,203")).toBeVisible();
 		const column = screen.getByTestId("column").element();
 		expect(layoutOverflow(column)).toEqual(FITS);
 		expect(column.getBoundingClientRect().height).toBeLessThanOrEqual(800);
@@ -115,7 +115,7 @@ describe("PagedDataTable", () => {
 		expect(new Set(heights).size).toBe(1);
 	});
 
-	it("shows one line per row and lets the user hide columns and change density", async () => {
+	it("lays rows out like the admin's other lists and lets the user hide columns", async () => {
 		const screen = await render(
 			<div style={{ width: 972 }}>
 				<PagedDataTable
@@ -128,11 +128,14 @@ describe("PagedDataTable", () => {
 			</div>,
 		);
 		const cell = screen.getByRole("cell", { name: `${longTitle} 0` }).element();
-		expect(getComputedStyle(cell).whiteSpace).toBe("nowrap");
-		expect(cell.getBoundingClientRect().height).toBeLessThan(40);
+		const style = getComputedStyle(cell);
+		expect(style.whiteSpace).toBe("nowrap");
+		expect(style.fontSize).toBe("14px");
+		expect(style.paddingInlineStart).toBe("16px");
+		expect(cell.getBoundingClientRect().height).toBeGreaterThanOrEqual(48);
+		expect(screen.getByRole("button", { name: /table view|roomy|compact/i }).query()).toBeNull();
 
-		// One labelled View menu holds the columns and the density.
-		await userEvent.click(screen.getByRole("button", { name: "Table view" }));
+		await userEvent.click(screen.getByRole("button", { name: "Columns" }));
 		await userEvent.click(page.getByRole("menuitemcheckbox", { name: "Collection" }));
 		await userEvent.keyboard("{Escape}");
 		await expect
@@ -141,14 +144,25 @@ describe("PagedDataTable", () => {
 		expect(JSON.parse(localStorage.getItem("emdash:table:test")!)).toMatchObject({
 			hidden: ["collection"],
 		});
+	});
 
-		await userEvent.click(screen.getByRole("button", { name: "Table view" }));
-		await userEvent.click(page.getByRole("menuitemradio", { name: "Roomy" }));
-		await userEvent.keyboard("{Escape}");
-		expect(cell.getBoundingClientRect().height).toBeGreaterThanOrEqual(40);
-		expect(JSON.parse(localStorage.getItem("emdash:table:test")!)).toMatchObject({
-			density: "comfortable",
-		});
+	it("shows where the page is and the page size as the admin's list footer does", async () => {
+		const screen = await render(
+			<div style={{ width: 972 }}>
+				<PagedDataTable
+					label="Audit history"
+					columns={columns}
+					rows={entries.slice(0, 3)}
+					rowKey={(row) => row.id}
+					pagination={{ pageSize: 50, onPageSizeChange: () => {}, summary: "1–3 of 3" }}
+				/>
+			</div>,
+		);
+		await expect.element(screen.getByRole("status")).toHaveTextContent("Showing 1–3 of 3");
+		await expect.element(screen.getByText("Per page")).toBeVisible();
+		await expect
+			.element(screen.getByRole("combobox", { name: "Page size" }))
+			.toHaveTextContent("50");
 	});
 });
 

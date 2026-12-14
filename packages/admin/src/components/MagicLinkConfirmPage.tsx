@@ -7,9 +7,9 @@ import { Button } from "@cloudflare/kumo";
 import { useLingui } from "@lingui/react/macro";
 import * as React from "react";
 
-import { useAdminBranding } from "../lib/admin-branding-context.js";
 import { apiFetch } from "../lib/api.js";
-import { BrandLogo } from "./Logo.js";
+import { ArrowPrev } from "./ArrowIcons.js";
+import { SignInLayout } from "./auth/SignInLayout.js";
 import { RouterLinkButton } from "./RouterLinkButton.js";
 
 interface MagicLinkConfirmPageProps {
@@ -19,7 +19,6 @@ interface MagicLinkConfirmPageProps {
 
 export function MagicLinkConfirmPage({ token, redirectUrl }: MagicLinkConfirmPageProps) {
 	const { t } = useLingui();
-	const { logo: brandLogo, siteName: brandSiteName } = useAdminBranding();
 	const [isLoading, setIsLoading] = React.useState(false);
 	const [errorCode, setErrorCode] = React.useState<string | null>(token ? null : "INVALID_TOKEN");
 
@@ -56,43 +55,40 @@ export function MagicLinkConfirmPage({ token, redirectUrl }: MagicLinkConfirmPag
 					: t`Signing in failed. Please try again.`;
 
 	return (
-		<div className="min-h-screen flex items-center justify-center bg-kumo-base p-4">
-			<div className="w-full max-w-md">
-				<div className="text-center mb-8">
-					<BrandLogo logoUrl={brandLogo} siteName={brandSiteName} className="h-10 mx-auto mb-2" />
-					<h1 className="text-2xl font-semibold text-kumo-default">{t`Sign in with email`}</h1>
-				</div>
-
-				<div className="bg-kumo-base border rounded-lg shadow-sm p-6 space-y-4">
-					{errorCode ? (
-						<div role="alert" className="rounded-lg bg-kumo-danger/10 p-3 text-sm text-kumo-danger">
-							{errorMessage}
-						</div>
-					) : (
-						<p className="text-kumo-subtle">{t`Continue to finish signing in. The link works only once.`}</p>
-					)}
-
-					{token && (errorCode === null || errorCode === "UNKNOWN_ERROR") && (
-						<Button
-							className="w-full justify-center"
-							variant="primary"
-							onClick={handleContinue}
-							loading={isLoading}
-						>
-							{t`Continue`}
-						</Button>
-					)}
-
-					<RouterLinkButton
-						to="/login"
-						activeOptions={{ exact: true }}
-						variant="ghost"
+		<SignInLayout
+			title={t`Finish signing in`}
+			description={
+				errorCode ? undefined : t`Continue to finish signing in. The link works only once.`
+			}
+			error={errorCode ? errorMessage : undefined}
+			errorTitle={errorCode ? t`This link can't sign you in` : undefined}
+		>
+			<div className="space-y-4">
+				{token && (errorCode === null || errorCode === "UNKNOWN_ERROR") && (
+					<Button
 						className="w-full justify-center"
+						variant="primary"
+						onClick={handleContinue}
+						loading={isLoading}
 					>
-						{t`Back to login`}
-					</RouterLinkButton>
-				</div>
+						{t`Continue`}
+					</Button>
+				)}
+				{!errorCode && (
+					<p className="text-xs text-pretty text-kumo-subtle">
+						{t`If you didn't ask for this link, close this page. Nobody can sign in without your email.`}
+					</p>
+				)}
+				<RouterLinkButton
+					to="/login"
+					activeOptions={{ exact: true }}
+					variant="ghost"
+					className="w-full justify-center"
+					icon={<ArrowPrev aria-hidden="true" />}
+				>
+					{t`Back to login`}
+				</RouterLinkButton>
 			</div>
-		</div>
+		</SignInLayout>
 	);
 }

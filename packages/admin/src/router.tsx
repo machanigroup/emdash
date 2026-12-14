@@ -63,7 +63,6 @@ import { ConnectedApplications } from "./components/multisite/ConnectedApplicati
 import { GroupLibraryPage } from "./components/multisite/GroupLibraryPage";
 import { OrganizationPage } from "./components/multisite/OrganizationPage";
 import { OrganizationsPage } from "./components/multisite/OrganizationsPage";
-import { PeoplePage } from "./components/multisite/PeoplePage";
 import { RequireDeploymentAdmin } from "./components/multisite/RequireDeploymentAdmin";
 import { SiteContext } from "./components/multisite/SiteContext";
 import { SiteHealthPage } from "./components/multisite/SiteHealthPage";
@@ -103,6 +102,7 @@ import { TransferSettings } from "./components/settings/TransferSettings";
 import { UploadSettings } from "./components/settings/UploadSettings";
 import { SetupWizard } from "./components/SetupWizard";
 import { Shell } from "./components/Shell";
+import { useGroupAdmin } from "./components/Sidebar";
 import { SignupPage } from "./components/SignupPage";
 import { ForMePage, parseForMeSearch } from "./components/tasks/ForMePage.js";
 import { TaxonomyManager } from "./components/TaxonomyManager";
@@ -2889,17 +2889,47 @@ function ContentEditPage() {
 const mediaRoute = createRoute({
 	getParentRoute: () => adminLayoutRoute,
 	path: "/media",
-	component: MediaPage,
+	component: MediaRoutePage,
 	staticData: { pageTitle: msg`Media` },
-	validateSearch: (search: Record<string, unknown>) => ({
+	validateSearch: (
+		search: Record<string, unknown>,
+	): { folder: string | undefined; tab?: "group" } => ({
 		folder:
 			typeof search.folder === "string" && search.folder.length > 0 && search.folder.length <= 64
 				? search.folder
 				: undefined,
+		...(search.tab === "group" ? { tab: "group" as const } : {}),
 	}),
 });
 
-function MediaPage() {
+/** Media, with the Group library as a second tab when the deployment shares one. */
+function MediaRoutePage() {
+	const { t } = useLingui();
+	const navigate = useNavigate();
+	const { tab: requested } = useSearch({ from: "/_admin/media" });
+	const { data: manifest } = useQuery({ queryKey: ["manifest"], queryFn: fetchManifest });
+	if (manifest?.multiSite?.groupLibrary !== true) return <MediaPage />;
+	const tab = requested === "group" ? "group" : "site";
+	const tabs = (
+		<Tabs
+			variant="underline"
+			value={tab}
+			onValueChange={(value) =>
+				void navigate({
+					to: "/media",
+					search: value === "group" ? { folder: undefined, tab: "group" } : { folder: undefined },
+				})
+			}
+			tabs={[
+				{ value: "site", label: t`This site` },
+				{ value: "group", label: t`Group library` },
+			]}
+		/>
+	);
+	return tab === "group" ? <GroupLibraryPage tabs={tabs} /> : <MediaPage tabs={tabs} />;
+}
+
+function MediaPage({ tabs }: { tabs?: React.ReactNode } = {}) {
 	const { t } = useLingui();
 	const queryClient = useQueryClient();
 	const navigate = useNavigate();
@@ -3178,6 +3208,7 @@ function MediaPage() {
 
 	return (
 		<MediaLibrary
+			pageTabs={tabs}
 			focusHeadingOnMount={folderChanged}
 			items={isRecoveringPage ? [] : (data?.items ?? [])}
 			isLoading={paginationPending}
@@ -3611,8 +3642,8 @@ const seoSettingsRoute = createRoute({
 });
 
 // Plugin manager route
-export function parsePluginsSearch(search: Record<string, unknown>): { tab?: "store" } {
-	return search.tab === "store" ? { tab: "store" } : {};
+export function parsePluginsSearch(search: Record<string, unknown>): { tab?: "store" | "group" } {
+	return search.tab === "store" || search.tab === "group" ? { tab: search.tab } : {};
 }
 
 const pluginManagerRoute = createRoute({
@@ -3631,9 +3662,11 @@ function PluginManagerPage() {
 		queryKey: ["manifest"],
 		queryFn: fetchManifest,
 	});
+	const groupAdmin = useGroupAdmin(!!manifest?.multiSite);
 	// A multi-site admin installs plugins from the store, which sits beside the installed list.
 	if (!manifest?.multiSite) return <PluginManager manifest={manifest} />;
-	const tab = requested === "store" ? "store" : "installed";
+	const tab =
+		requested === "store" ? "store" : requested === "group" && groupAdmin ? "group" : "installed";
 	const tabs = (
 		<Tabs
 			variant="underline"
@@ -3641,15 +3674,23 @@ function PluginManagerPage() {
 			onValueChange={(value) =>
 				void navigate({
 					to: "/plugins-manager",
-					search: value === "store" ? { tab: "store" } : {},
+					search: value === "store" || value === "group" ? { tab: value } : {},
 				})
 			}
 			tabs={[
 				{ value: "installed", label: t`Installed` },
 				{ value: "store", label: t`Store` },
+				...(groupAdmin ? [{ value: "group", label: t`Group store` }] : []),
 			]}
 		/>
 	);
+	if (tab === "group") {
+		return (
+			<RequireDeploymentAdmin>
+				<DeploymentPluginStorePage tabs={tabs} />
+			</RequireDeploymentAdmin>
+		);
+	}
 	return tab === "store" ? (
 		<RequireAdmin>
 			<SitePluginStorePage tabs={tabs} />
@@ -3841,7 +3882,7 @@ const organizationsRoute = createRoute({
 	getParentRoute: () => adminLayoutRoute,
 	path: "/organizations",
 	component: OrganizationsPage,
-	staticData: { pageTitle: msg`Organizations` },
+	staticData: { pageTitle: msg`Companies` },
 });
 
 const siteHealthRoute = createRoute({
@@ -3866,22 +3907,20 @@ const auditHistoryRoute = createRoute({
 	staticData: { pageTitle: msg`Audit history`, breadcrumb: { parent: "/organizations" } },
 });
 
+/** The Group library's old address: it is now the Group library tab of Media. */
 const groupLibraryRoute = createRoute({
 	getParentRoute: () => adminLayoutRoute,
 	path: "/organizations/group-library",
-	component: GroupLibraryPage,
-	staticData: { pageTitle: msg`Group library`, breadcrumb: { parent: "/organizations" } },
+	component: () => <Navigate to="/media" search={{ folder: undefined, tab: "group" }} replace />,
+	staticData: { pageTitle: msg`Media` },
 });
 
+/** The group's plugin store's old address: it is now the Group store tab of Plugins. */
 const deploymentPluginStoreRoute = createRoute({
 	getParentRoute: () => adminLayoutRoute,
 	path: "/organizations/plugin-store",
-	component: () => (
-		<RequireDeploymentAdmin>
-			<DeploymentPluginStorePage />
-		</RequireDeploymentAdmin>
-	),
-	staticData: { pageTitle: msg`Plugin store`, breadcrumb: { parent: "/organizations" } },
+	component: () => <Navigate to="/plugins-manager" search={{ tab: "group" }} replace />,
+	staticData: { pageTitle: msg`Plugins` },
 });
 
 /** The Installed tab of a multi-site admin: plugins the site installed from the store can be removed here. */
@@ -3928,16 +3967,21 @@ const sitePluginStoreRoute = createRoute({
 	staticData: { pageTitle: msg`Plugins` },
 });
 
+/** People moved into Users, which has a Company filter for Group admins. */
 const peopleRoute = createRoute({
 	getParentRoute: () => adminLayoutRoute,
 	path: "/people",
-	component: () => (
-		<RequireAdmin>
-			<PeoplePage />
-		</RequireAdmin>
-	),
+	component: () => <Navigate to="/users" replace />,
 	staticData: { pageTitle: msg`People` },
 });
+
+/** The organization page's people tabs and where they live on the Users page now. */
+const MOVED_ORG_TABS: Record<string, string | null> = {
+	members: null,
+	invites: "invitations",
+	teams: "teams",
+	roles: "roles",
+};
 
 /** The organization page's tab, search and page live in the URL; links can open a tab. */
 function searchText(value: unknown): string | undefined {
@@ -3958,10 +4002,21 @@ const organizationRoute = createRoute({
 	validateSearch: parseOrganizationSearch,
 	component: function OrganizationRouteComponent() {
 		const { orgId } = organizationRoute.useParams();
+		const { tab } = organizationRoute.useSearch();
+		if (tab && tab in MOVED_ORG_TABS) {
+			const moved = MOVED_ORG_TABS[tab];
+			return (
+				<Navigate
+					to="/users"
+					search={moved ? { org: orgId, tab: moved } : { org: orgId }}
+					replace
+				/>
+			);
+		}
 		return <OrganizationPage orgId={orgId} />;
 	},
 	staticData: {
-		pageTitle: msg`Organization`,
+		pageTitle: msg`Company`,
 		breadcrumb: { parent: "/organizations", dynamic: true },
 	},
 });

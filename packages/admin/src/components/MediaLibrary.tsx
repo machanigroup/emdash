@@ -105,6 +105,8 @@ import { RouterLinkButton } from "./RouterLinkButton.js";
 import { FILTER_CONTROL_CLASS, TableToolbar, TableToolbarSearch } from "./TableToolbar.js";
 
 export interface MediaLibraryProps {
+	/** Page tabs shown under the heading, such as this site's media and the Group library. */
+	pageTabs?: React.ReactNode;
 	items?: MediaItem[];
 	isLoading?: boolean;
 	/** Resolves the uploaded item when it can, so the upload dialog can ask for its alt text. */
@@ -231,6 +233,7 @@ export function MediaLibrary({
 	onDeleteFolder,
 	canMoveMedia,
 	onMoveMedia,
+	pageTabs,
 }: MediaLibraryProps) {
 	const { t } = useLingui();
 	const queryClient = useQueryClient();
@@ -891,6 +894,7 @@ export function MediaLibrary({
 					)}
 				</div>
 			</div>
+			{pageTabs}
 			{activeProvider === "local" && setupIncomplete ? (
 				<Banner
 					variant="alert"

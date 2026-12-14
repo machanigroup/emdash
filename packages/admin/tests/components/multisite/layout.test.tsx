@@ -159,16 +159,6 @@ async function expectVisibleText(
 	);
 }
 
-/** Opens a tab of the organization page: a tab, or on phones an option of the Section picker. */
-async function openTab(screen: Awaited<ReturnType<typeof render>>, name: RegExp) {
-	const tab = screen.getByRole("tab", { name }).elements()[0] as HTMLElement | undefined;
-	if (tab?.checkVisibility()) return tab.click();
-	await screen.getByRole("combobox", { name: "Section" }).click();
-	const option = screen.getByRole("option", { name });
-	await expect.element(option).toBeVisible();
-	(option.element() as HTMLElement).click();
-}
-
 const cases = MAIN_COLUMN_WIDTHS.flatMap((width) =>
 	(["ltr", "rtl"] as const).map((dir) => [width, dir] as const),
 );
@@ -190,12 +180,8 @@ describe("multi-site screens fit the admin's main column", () => {
 		const { screen, column } = await renderInColumn(width, dir, <OrganizationPage orgId="org-1" />);
 		await expectVisibleText(screen, longSite);
 		expect(layoutOverflow(column)).toEqual(FITS);
-		await openTab(screen, /Members/);
-		await expectVisibleText(screen, longEmail);
-		expect(layoutOverflow(column)).toEqual(FITS);
-		await openTab(screen, /Invitations/);
-		await expect.element(screen.getByRole("button", { name: "Resend invitation" })).toBeVisible();
-		expect(layoutOverflow(column)).toEqual(FITS);
+		// Members and Invitations moved to the Users page; the People tab opens it.
+		expect(screen.getByRole("tab", { name: /Invitations/ }).elements()).toHaveLength(0);
 	});
 
 	it("Organization page uses the whole column on wide screens", async () => {
