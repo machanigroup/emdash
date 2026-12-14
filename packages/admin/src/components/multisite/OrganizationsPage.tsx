@@ -5,21 +5,19 @@
 
 import { Banner, Button, Input, LayerDialog, useKumoToastManager } from "@cloudflare/kumo";
 import { useLingui } from "@lingui/react/macro";
-import { ImagesSquare, Plus } from "@phosphor-icons/react";
+import { Plus } from "@phosphor-icons/react";
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
 import * as React from "react";
 
 import {
 	createOrganization,
-	fetchManifest,
 	fetchOrganizationsPage,
 	type OrganizationSummary,
 } from "../../lib/api";
 import { cursorQuery, useCursorPages, useListUrlState } from "../../lib/list-url-state.js";
 import { DialogError, getMutationError } from "../DialogError.js";
 import { PagedDataTable, PagedTableSearch, type PagedColumn } from "../PagedDataTable.js";
-import { RouterLinkButton } from "../RouterLinkButton.js";
 import { SettingsFrame } from "../settings/SettingsLayout.js";
 import { RoleBadge } from "../users/RoleBadge.js";
 import { useRolesConfig } from "../users/useRolesConfig.js";
@@ -27,8 +25,6 @@ import { slugFromName } from "./slug.js";
 
 export function OrganizationsPage() {
 	const { t, i18n } = useLingui();
-	const { data: manifest } = useQuery({ queryKey: ["manifest"], queryFn: fetchManifest });
-	const groupLibrary = manifest?.multiSite?.groupLibrary === true;
 	const { getRoleLabel } = useRolesConfig("company");
 	const state = useListUrlState();
 	const submitted = state.get("q");
@@ -136,23 +132,10 @@ export function OrganizationsPage() {
 			title={title}
 			description={description}
 			actions={
-				data?.canCreate || groupLibrary ? (
-					<div className="flex flex-wrap gap-2">
-						{groupLibrary && (
-							<RouterLinkButton
-								to="/organizations/group-library"
-								variant="secondary"
-								icon={<ImagesSquare />}
-							>
-								{t`Group library`}
-							</RouterLinkButton>
-						)}
-						{data?.canCreate && (
-							<Button icon={<Plus />} onClick={openCreate}>
-								{t`New company`}
-							</Button>
-						)}
-					</div>
+				data?.canCreate ? (
+					<Button icon={<Plus />} onClick={openCreate}>
+						{t`New company`}
+					</Button>
 				) : undefined
 			}
 		>
