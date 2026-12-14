@@ -1,2 +1,9 @@
 # Keep JSON files on LF so generators do not create line-ending-only diffs.
 *.json text eol=lf
+
+# GitHub language stats (Linguist): database migrations are not counted; Prisma schemas are shown.
+apps/aggregator/migrations/** linguist-detectable=false
+apps/labeler/migrations/** linguist-detectable=false
+infra/perf-monitor/migrations/** linguist-detectable=false
+packages/core/src/database/migrations/** linguist-detectable=false
+packages/core/src/multisite/migrations/** linguist-detectable=false
