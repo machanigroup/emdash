@@ -32,7 +32,7 @@ msgid ", "
 msgstr ", "
 
 #. placeholder {0}: entry.title
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:185
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:186
 msgid "“{0}”"
 msgstr ""
 
@@ -158,7 +158,7 @@ msgid "{0, plural, one {# comment imported} other {# comments imported}}"
 msgstr "{0, plural, other {# komentar diimpor}}"
 
 #. placeholder {0}: result.affected
-#: packages/admin/src/router.tsx:3333
+#: packages/admin/src/router.tsx:3364
 msgid "{0, plural, one {# comment updated} other {# comments updated}}"
 msgstr "{0, plural, other {# komentar diperbarui}}"
 
@@ -238,7 +238,7 @@ msgstr ""
 #. placeholder {0}: locationFolders.length
 #. placeholder {0}: visibleFolders.length
 #: packages/admin/src/components/MediaDetailPanel.tsx:1549
-#: packages/admin/src/components/MediaLibrary.tsx:1025
+#: packages/admin/src/components/MediaLibrary.tsx:1029
 msgid "{0, plural, one {# folder loaded} other {# folders loaded}}"
 msgstr "{0, plural, other {# map dimuat}}"
 
@@ -393,7 +393,7 @@ msgid "{0, plural, one {# row} other {# rows}} × {1, plural, one {# column} oth
 msgstr "{0, plural, other {# baris}} × {1, plural, other {# kolom}} dipilih"
 
 #. placeholder {0}: selected.size
-#: packages/admin/src/components/multisite/GroupLibraryPage.tsx:396
+#: packages/admin/src/components/multisite/GroupLibraryPage.tsx:404
 msgid "{0, plural, one {# selected} other {# selected}}"
 msgstr ""
 
@@ -472,7 +472,7 @@ msgid "{0, plural, one {Add # image} other {Add # images}}"
 msgstr "{0, plural, other {Tambahkan # gambar}}"
 
 #. placeholder {0}: parsed.valid.length
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1335
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1339
 msgid "{0, plural, one {Add # member} other {Add # members}}"
 msgstr ""
 
@@ -482,7 +482,7 @@ msgid "{0, plural, one {Add # video} other {Add # videos}}"
 msgstr "{0, plural, other {Tambahkan # video}}"
 
 #. placeholder {0}: parsed.valid.length
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1331
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1335
 msgid "{0, plural, one {Add and email # person} other {Add and email # people}}"
 msgstr ""
 
@@ -497,7 +497,7 @@ msgid "{0, plural, one {Column deleted} other {# columns deleted}}"
 msgstr "{0, plural, other {# kolom dihapus}}"
 
 #. placeholder {0}: member.siteRoles.length
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:886
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:890
 msgid "{0, plural, one {Differs on # site} other {Differs on # sites}}"
 msgstr ""
 
@@ -563,9 +563,9 @@ msgstr "{0, plural, other {Pengguna}}"
 
 #. placeholder {0}: entry.siteName
 #. placeholder {1}: entry.orgName
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:244
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:288
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:374
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:245
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:289
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:375
 msgid "{0} · {1}"
 msgstr ""
 
@@ -611,6 +611,11 @@ msgstr ""
 #: packages/admin/src/components/WordPressImport.tsx:1391
 msgid "{0} detected"
 msgstr "{0} terdeteksi"
+
+#. placeholder {0}: i18n.number(extra)
+#: packages/admin/src/components/users/CompanyUsers.tsx:423
+msgid "{0} extra"
+msgstr ""
 
 #. placeholder {0}: term.locale.toUpperCase()
 #: packages/admin/src/components/TaxonomySidebar.tsx:650
@@ -678,8 +683,14 @@ msgstr ""
 
 #. placeholder {0}: removing?.name || removing?.email || ""
 #. placeholder {1}: org.name
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1038
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1042
 msgid "{0} loses access to every site in {1}, including any API tokens they created there."
+msgstr ""
+
+#. placeholder {0}: removing ? memberName(removing) : ""
+#. placeholder {1}: org.name
+#: packages/admin/src/components/users/CompanyUsers.tsx:467
+msgid "{0} loses access to every site of {1} and is signed out of them."
 msgstr ""
 
 #. placeholder {0}: changes.removed
@@ -903,7 +914,7 @@ msgstr "{count, plural, other {# utas komentar di {label}}}"
 msgid "{count, plural, one {# entry} other {# entries}}"
 msgstr "{count, plural, other {# entri}}"
 
-#: packages/admin/src/components/multisite/GroupLibraryPage.tsx:212
+#: packages/admin/src/components/multisite/GroupLibraryPage.tsx:219
 msgid "{count, plural, one {# file added} other {# files added}}"
 msgstr ""
 
@@ -978,11 +989,11 @@ msgstr "{filesMissing, plural, other {# berkas masih perlu diunggah. Pilih berka
 
 #. placeholder {0}: hasMore ? "+" : ""
 #. placeholder {1}: hasMore ? "+" : ""
-#: packages/admin/src/components/ContentList.tsx:1549
+#: packages/admin/src/components/ContentList.tsx:1550
 msgid "{filteredCount, plural, one {#{0} item} other {#{1} items}}"
 msgstr "{filteredCount, plural, other {#{1} item}}"
 
-#: packages/admin/src/components/multisite/GroupLibraryPage.tsx:492
+#: packages/admin/src/components/multisite/GroupLibraryPage.tsx:500
 msgid "{firstRow}–{lastRow} of {total}"
 msgstr ""
 
@@ -1124,7 +1135,7 @@ msgstr "Terlambat {lateness}"
 msgid "{list} +{more}"
 msgstr "{list} +{more}"
 
-#: packages/admin/src/components/ContentList.tsx:1538
+#: packages/admin/src/components/ContentList.tsx:1539
 msgid "{matchCount, plural, one {# item matching \"{searchQuery}\"} other {# items matching \"{searchQuery}\"}}"
 msgstr "{matchCount, plural, other {# item yang cocok dengan \"{searchQuery}\"}}"
 
@@ -1264,11 +1275,11 @@ msgstr "{name} harus paling banyak {bound}."
 msgid "{name} removed from {siteName}"
 msgstr ""
 
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:196
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:197
 msgid "{name} restored the version of {subject} from {date}"
 msgstr ""
 
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:195
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:196
 msgid "{name} rolled {subject} back to the version from {date}"
 msgstr ""
 
@@ -1276,7 +1287,7 @@ msgstr ""
 msgid "{name} was not moved"
 msgstr "{name} tidak dipindahkan"
 
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:201
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:202
 msgid "{name}: {action} {subject}"
 msgstr ""
 
@@ -1520,7 +1531,7 @@ msgstr "{toFix, plural, other {# untuk diperbaiki}}"
 msgid "{total, plural, one {# entry published in the last 12 weeks} other {# entries published in the last 12 weeks}}"
 msgstr ""
 
-#: packages/admin/src/components/ContentList.tsx:1544
+#: packages/admin/src/components/ContentList.tsx:1545
 msgid "{total, plural, one {# item} other {# items}}"
 msgstr "{total, plural, other {# item}}"
 
@@ -1572,7 +1583,7 @@ msgstr ""
 msgid "{when}, Published, {author}"
 msgstr "{when}, Dipublikasikan, {author}"
 
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:65
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:66
 msgid "{who} added a member to a company"
 msgstr ""
 
@@ -1592,15 +1603,15 @@ msgstr ""
 msgid "{who} asked you to review {what}"
 msgstr ""
 
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:59
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:60
 msgid "{who} cancelled the scheduled publishing of {entry}"
 msgstr ""
 
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:67
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:68
 msgid "{who} changed a member's company role"
 msgstr ""
 
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:53
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:54
 msgid "{who} created {entry}"
 msgstr ""
 
@@ -1608,7 +1619,7 @@ msgstr ""
 msgid "{who} created {what}"
 msgstr ""
 
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:55
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:56
 msgid "{who} deleted {entry}"
 msgstr ""
 
@@ -1616,11 +1627,11 @@ msgstr ""
 msgid "{who} deleted {what}"
 msgstr ""
 
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:64
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:65
 msgid "{who} deleted the file {entry}"
 msgstr ""
 
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:54
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:55
 msgid "{who} edited {entry}"
 msgstr ""
 
@@ -1628,7 +1639,7 @@ msgstr ""
 msgid "{who} edited {what}"
 msgstr ""
 
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:68
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:69
 msgid "{who} gave extra access"
 msgstr ""
 
@@ -1645,7 +1656,7 @@ msgstr ""
 msgid "{who} on {what}"
 msgstr ""
 
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:56
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:57
 msgid "{who} published {entry}"
 msgstr ""
 
@@ -1653,7 +1664,7 @@ msgstr ""
 msgid "{who} published {what}"
 msgstr ""
 
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:66
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:67
 msgid "{who} removed a member from a company"
 msgstr ""
 
@@ -1661,7 +1672,7 @@ msgstr ""
 msgid "{who} replied on {what}"
 msgstr ""
 
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:60
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:61
 msgid "{who} restored {entry} from the trash"
 msgstr ""
 
@@ -1669,15 +1680,15 @@ msgstr ""
 msgid "{who} restored {what}"
 msgstr ""
 
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:61
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:62
 msgid "{who} restored an earlier version of {entry}"
 msgstr ""
 
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:62
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:63
 msgid "{who} rolled {entry} back to an earlier version"
 msgstr ""
 
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:58
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:59
 msgid "{who} scheduled {entry} to publish later"
 msgstr ""
 
@@ -1685,11 +1696,11 @@ msgstr ""
 msgid "{who} scheduled {what}"
 msgstr ""
 
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:69
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:70
 msgid "{who} took back extra access"
 msgstr ""
 
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:57
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:58
 msgid "{who} unpublished {entry}"
 msgstr ""
 
@@ -1697,7 +1708,7 @@ msgstr ""
 msgid "{who} unpublished {what}"
 msgstr ""
 
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:63
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:64
 msgid "{who} uploaded {entry}"
 msgstr ""
 
@@ -1739,6 +1750,11 @@ msgstr "• URL di konten Anda diperbarui secara otomatis"
 #: packages/admin/src/components/WordPressImport.tsx:1690
 msgid "← Back"
 msgstr "← Kembali"
+
+#. placeholder {0}: i18n.number(sites.length - 2)
+#: packages/admin/src/components/users/CompanyUsers.tsx:416
+msgid "+{0}"
+msgstr ""
 
 #: packages/admin/src/components/presence/FieldPresence.tsx:49
 #: packages/admin/src/components/presence/PresenceAvatars.tsx:148
@@ -1893,7 +1909,7 @@ msgid "A field that lists its own file types can accept only the types that are 
 msgstr ""
 
 #: packages/admin/src/components/dashboard/OpsWidgets.tsx:553
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:187
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:188
 msgid "a file"
 msgstr ""
 
@@ -1942,7 +1958,7 @@ msgstr "Berkas media lebih besar dari yang diterima situs ini"
 msgid "A media file is missing from the package"
 msgstr "Berkas media hilang dari paket"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:212
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:210
 msgid "A member's role here applies to every site in the company, unless a site gives them a different role."
 msgstr ""
 
@@ -2001,7 +2017,7 @@ msgstr ""
 msgid "A short description of your site"
 msgstr "Deskripsi singkat dari situs Anda"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:774
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:778
 msgid "A site that isn't online answers every request with \"Site not found\", and nobody can manage it until it is back online."
 msgstr ""
 
@@ -2108,7 +2124,7 @@ msgstr ""
 msgid "Access denied"
 msgstr "Akses ditolak"
 
-#: packages/admin/src/router.tsx:3355
+#: packages/admin/src/router.tsx:3386
 msgid "Access Denied"
 msgstr "Akses Ditolak"
 
@@ -2137,9 +2153,9 @@ msgstr "Info Akun"
 msgid "ACF Fields"
 msgstr "Kolom ACF"
 
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:264
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:364
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:512
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:265
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:365
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:513
 msgid "Action"
 msgstr ""
 
@@ -2150,12 +2166,14 @@ msgstr ""
 #: packages/admin/src/components/ContentTypeList.tsx:227
 #: packages/admin/src/components/multisite/AccessSection.tsx:184
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:414
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:973
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1696
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:977
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1700
 #: packages/admin/src/components/Redirects.tsx:362
 #: packages/admin/src/components/Redirects.tsx:844
 #: packages/admin/src/components/RelationList.tsx:99
 #: packages/admin/src/components/TaxonomyManager.tsx:1329
+#: packages/admin/src/components/users/CompanyUsers.tsx:365
+#: packages/admin/src/components/users/CompanyUsers.tsx:756
 #: packages/admin/src/routes/byline-schema.tsx:238
 #: packages/admin/src/routes/bylines.tsx:384
 #: packages/plugins/forms/src/admin.tsx:461
@@ -2165,11 +2183,13 @@ msgstr "Tindakan"
 
 #. placeholder {0}: collection.label
 #. placeholder {0}: field.label
-#. placeholder {0}: item.displayName
+#. placeholder {0}: invite.email
 #: packages/admin/src/components/ContentTypeList.tsx:384
 #: packages/admin/src/components/RelationList.tsx:225
 #: packages/admin/src/components/tasks/TaskRow.tsx:146
 #: packages/admin/src/components/TaxonomyManager.tsx:398
+#: packages/admin/src/components/users/CompanyUsers.tsx:431
+#: packages/admin/src/components/users/CompanyUsers.tsx:784
 #: packages/admin/src/routes/byline-schema.tsx:422
 #: packages/admin/src/routes/bylines.tsx:441
 msgid "Actions for {0}"
@@ -2184,8 +2204,8 @@ msgstr ""
 msgid "Actions for {name}"
 msgstr ""
 
-#: packages/admin/src/components/ContentList.tsx:1680
-#: packages/admin/src/components/ContentList.tsx:1875
+#: packages/admin/src/components/ContentList.tsx:1681
+#: packages/admin/src/components/ContentList.tsx:1876
 msgid "Actions for {title}"
 msgstr "Tindakan untuk {title}"
 
@@ -2415,7 +2435,7 @@ msgstr "Tambahkan kolom seperti \"Jabatan\" atau \"Kata ganti\" untuk melengkapi
 msgid "Add fields to define the structure of your content"
 msgstr "Tambahkan kolom untuk menentukan struktur konten Anda"
 
-#: packages/admin/src/components/multisite/GroupLibraryPage.tsx:258
+#: packages/admin/src/components/multisite/GroupLibraryPage.tsx:266
 msgid "Add files"
 msgstr ""
 
@@ -2467,11 +2487,11 @@ msgstr "Tambahkan tautan"
 msgid "Add links to build your navigation menu"
 msgstr "Tambahkan tautan untuk membangun menu navigasi Anda"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1023
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1027
 msgid "Add member"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1170
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1174
 msgid "Add members"
 msgstr ""
 
@@ -2479,7 +2499,7 @@ msgstr ""
 msgid "Add MIME type or extension"
 msgstr "Tambahkan tipe MIME atau ekstensi"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1318
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1322
 msgid "Add more"
 msgstr ""
 
@@ -2488,8 +2508,8 @@ msgid "Add New"
 msgstr "Tambahkan Baru"
 
 #: packages/admin/src/components/MediaFolderDialog.tsx:160
-#: packages/admin/src/components/MediaLibrary.tsx:871
-#: packages/admin/src/components/MediaLibrary.tsx:876
+#: packages/admin/src/components/MediaLibrary.tsx:874
+#: packages/admin/src/components/MediaLibrary.tsx:879
 msgid "Add new folder"
 msgstr "Tambahkan map baru"
 
@@ -2498,12 +2518,12 @@ msgid "Add noindex meta tag"
 msgstr "Tambahkan tag meta noindex"
 
 #. placeholder {0}: org.name
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1180
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1184
 msgid "Add one address or many. Each person gets their own invitation email; people without an account are invited to create one and join {0}."
 msgstr ""
 
 #. placeholder {0}: org.name
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1181
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1185
 msgid "Add one address or many. People without an account are invited to create one and join {0}."
 msgstr ""
 
@@ -2550,9 +2570,9 @@ msgstr "Tambahkan yang dipilih"
 msgid "Add SEO metadata fields (title, description, image) and include in sitemap"
 msgstr "Tambahkan kolom metadata SEO (judul, deskripsi, gambar) dan sertakan dalam peta situs"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:519
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:597
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:668
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:523
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:601
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:672
 msgid "Add site"
 msgstr ""
 
@@ -2606,8 +2626,9 @@ msgid "Add your social media profiles. These are available to your site's theme 
 msgstr "Tambahkan profil media sosial Anda. Ini tersedia untuk tema situs Anda dan dapat ditampilkan di header, footer, atau bio penulis."
 
 #: packages/admin/src/components/BulkTagDialog.tsx:66
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1378
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1382
 #: packages/admin/src/components/settings/RestoreBackupSection.tsx:84
+#: packages/admin/src/components/users/CompanyUsers.tsx:938
 msgid "Added"
 msgstr "Ditambahkan"
 
@@ -2615,7 +2636,7 @@ msgstr "Ditambahkan"
 msgid "Added “{snippet}”"
 msgstr "“{snippet}” ditambahkan"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1367
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1371
 msgid "Added (email sent)"
 msgstr ""
 
@@ -2687,7 +2708,7 @@ msgstr "Ditambahkan:"
 
 #. placeholder {0}: progress.done + 1
 #. placeholder {1}: progress.total
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1300
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1304
 msgid "Adding {0} of {1}..."
 msgstr ""
 
@@ -2697,8 +2718,8 @@ msgstr ""
 
 #: packages/admin/src/components/MediaStorageImportDialog.tsx:267
 #: packages/admin/src/components/MenuEditor.tsx:674
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:668
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1329
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:672
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1333
 #: packages/admin/src/components/multisite/TeamsSection.tsx:364
 #: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:384
 msgid "Adding..."
@@ -2722,6 +2743,10 @@ msgstr "Menambahkan aturan ke robots.txt yang meminta crawler AI untuk tidak men
 
 #: packages/admin/src/components/settings/SeoSettings.tsx:300
 msgid "Adds rules to robots.txt that ask crawlers for AI search results and AI assistants, such as ChatGPT and Perplexity, not to fetch this site. Search engines can still index it."
+msgstr ""
+
+#: packages/admin/src/components/users/CompanyUsers.tsx:642
+msgid "Adds to their role on one site, section or entry. Never takes access away."
 msgstr ""
 
 #: packages/admin/src/components/WordPressImport.tsx:1572
@@ -2825,7 +2850,7 @@ msgstr "Perataan"
 msgid "All"
 msgstr "Semua"
 
-#: packages/admin/src/components/multisite/GroupLibraryPage.tsx:227
+#: packages/admin/src/components/multisite/GroupLibraryPage.tsx:234
 msgid "All assets"
 msgstr ""
 
@@ -2866,7 +2891,7 @@ msgstr "Semua komentar memerlukan persetujuan"
 
 #: packages/admin/src/components/Dashboard.tsx:188
 #: packages/admin/src/components/dashboard/AllCompanies.tsx:234
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:461
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:462
 msgid "All companies"
 msgstr ""
 
@@ -2896,6 +2921,7 @@ msgstr ""
 msgid "All releases"
 msgstr ""
 
+#: packages/admin/src/components/users/CompanyUsers.tsx:316
 #: packages/admin/src/components/users/UserList.tsx:62
 #: packages/admin/src/components/users/UserList.tsx:66
 msgid "All roles"
@@ -2903,7 +2929,7 @@ msgstr "Semua peran"
 
 #: packages/admin/src/components/multisite/AccessSection.tsx:208
 #: packages/admin/src/components/multisite/AccessSection.tsx:249
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:465
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:466
 msgid "All sites"
 msgstr ""
 
@@ -2917,7 +2943,7 @@ msgstr "Semua sumber"
 msgid "All statuses"
 msgstr "Semua status"
 
-#: packages/admin/src/components/MediaLibrary.tsx:973
+#: packages/admin/src/components/MediaLibrary.tsx:977
 #: packages/admin/src/components/MediaPickerModal.tsx:440
 #: packages/admin/src/components/Redirects.tsx:730
 msgid "All types"
@@ -2950,7 +2976,7 @@ msgid "Allowed block types"
 msgstr "Tipe blok yang diizinkan"
 
 #: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:265
-#: packages/admin/src/router.tsx:3485
+#: packages/admin/src/router.tsx:3516
 msgid "Allowed Domains"
 msgstr "Domain yang Diizinkan"
 
@@ -2998,7 +3024,7 @@ msgstr "Teks alternatif"
 #: packages/admin/src/components/editor/GalleryDetailPanel.tsx:485
 #: packages/admin/src/components/editor/ImageDetailPanel.tsx:516
 #: packages/admin/src/components/editor/ImageDetailPanel.tsx:520
-#: packages/admin/src/components/MediaLibrary.tsx:1239
+#: packages/admin/src/components/MediaLibrary.tsx:1243
 #: packages/admin/src/components/multisite/GroupAssetPanel.tsx:186
 #: packages/admin/src/components/PortableTextEditor.tsx:4757
 #: packages/admin/src/components/PortableTextEditor.tsx:4823
@@ -3019,11 +3045,11 @@ msgstr ""
 msgid "Alt text for {fileName}"
 msgstr ""
 
-#: packages/admin/src/components/MediaLibrary.tsx:1565
+#: packages/admin/src/components/MediaLibrary.tsx:1569
 msgid "Alt text is not applicable to folders"
 msgstr "Teks alt tidak berlaku untuk map"
 
-#: packages/admin/src/components/MediaLibrary.tsx:1864
+#: packages/admin/src/components/MediaLibrary.tsx:1868
 msgid "Alt text set"
 msgstr "Teks alt diatur"
 
@@ -3052,7 +3078,7 @@ msgid "An encrypted digital key you unlock using your fingerprint, face, PIN, or
 msgstr "Kunci digital terenkripsi yang Anda buka menggunakan sidik jari, wajah, PIN, atau kata sandi perangkat."
 
 #: packages/admin/src/components/dashboard/OpsWidgets.tsx:553
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:188
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:189
 msgid "an entry"
 msgstr ""
 
@@ -3117,10 +3143,10 @@ msgstr ""
 #: packages/admin/src/router.tsx:2215
 #: packages/admin/src/router.tsx:2247
 #: packages/admin/src/router.tsx:2268
-#: packages/admin/src/router.tsx:3305
-#: packages/admin/src/router.tsx:3341
-#: packages/admin/src/router.tsx:4091
-#: packages/admin/src/router.tsx:4285
+#: packages/admin/src/router.tsx:3336
+#: packages/admin/src/router.tsx:3372
+#: packages/admin/src/router.tsx:4146
+#: packages/admin/src/router.tsx:4340
 #: packages/admin/src/routes/byline-schema.tsx:143
 msgid "An error occurred"
 msgstr "Terjadi galat"
@@ -3206,7 +3232,7 @@ msgstr "Pengguna lain sudah menggunakan alamat email ini. Masukkan yang berbeda.
 msgid "Another widget area already uses this name. Enter a different one."
 msgstr "Area widget lain sudah menggunakan nama ini. Masukkan yang berbeda."
 
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:470
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:471
 msgid "Any action"
 msgstr ""
 
@@ -3223,15 +3249,15 @@ msgstr "Semua tipe media diizinkan (tunduk pada batasan global)."
 msgid "Any number"
 msgstr "Jumlah berapa pun"
 
-#: packages/admin/src/components/multisite/GroupLibraryPage.tsx:232
+#: packages/admin/src/components/multisite/GroupLibraryPage.tsx:239
 msgid "Any tag"
 msgstr ""
 
-#: packages/admin/src/components/multisite/GroupLibraryPage.tsx:235
+#: packages/admin/src/components/multisite/GroupLibraryPage.tsx:242
 msgid "Any use"
 msgstr ""
 
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:468
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:469
 msgid "Anyone"
 msgstr ""
 
@@ -3247,7 +3273,7 @@ msgstr "Apa pun yang diketik ke dalam kolom yang diubah selama pemulihan akan hi
 #: packages/admin/src/components/Settings.tsx:154
 #: packages/admin/src/components/settings/ApiTokenSettings.tsx:287
 #: packages/admin/src/components/settings/ApiTokenSettings.tsx:434
-#: packages/admin/src/router.tsx:3499
+#: packages/admin/src/router.tsx:3530
 msgid "API Tokens"
 msgstr "Token API"
 
@@ -3261,6 +3287,11 @@ msgstr "Kata Sandi Aplikasi"
 
 #: packages/admin/src/components/multisite/ConnectedApplications.tsx:49
 msgid "Applications"
+msgstr ""
+
+#. placeholder {0}: org.name
+#: packages/admin/src/components/users/CompanyUsers.tsx:564
+msgid "Applies to every {0} site unless a site says otherwise."
 msgstr ""
 
 #: packages/admin/src/components/settings/SidebarsSettings.tsx:129
@@ -3390,6 +3421,10 @@ msgstr "Apakah Anda yakin ingin menghapus kolom \"{0}\"?"
 msgid "Are you sure you want to delete this menu? This will also delete all menu items. This action cannot be undone."
 msgstr "Apakah Anda yakin ingin menghapus menu ini? Ini juga akan menghapus semua item menu. Tindakan ini tidak dapat dibatalkan."
 
+#: packages/admin/src/components/users/CompanyUsers.tsx:1059
+msgid "As a Site admin, you invite people to this site only."
+msgstr ""
+
 #: packages/admin/src/components/WelcomeModal.tsx:62
 msgid "As an administrator, you can invite other users from the Users section."
 msgstr "Sebagai administrator, Anda dapat mengundang pengguna lain dari bagian Pengguna."
@@ -3403,7 +3438,7 @@ msgstr ""
 msgid "As soon as it's ready"
 msgstr ""
 
-#: packages/admin/src/components/ContentList.tsx:1453
+#: packages/admin/src/components/ContentList.tsx:1454
 msgid "Ascending"
 msgstr "Naik"
 
@@ -3423,7 +3458,7 @@ msgstr ""
 msgid "Asset deleted"
 msgstr ""
 
-#: packages/admin/src/components/multisite/GroupLibraryPage.tsx:534
+#: packages/admin/src/components/multisite/GroupLibraryPage.tsx:542
 msgid "Asset details"
 msgstr ""
 
@@ -3431,7 +3466,7 @@ msgstr ""
 msgid "Asset saved"
 msgstr ""
 
-#: packages/admin/src/components/multisite/GroupLibraryPage.tsx:322
+#: packages/admin/src/components/multisite/GroupLibraryPage.tsx:330
 msgid "Assets"
 msgstr ""
 
@@ -3492,16 +3527,16 @@ msgid "Attribution"
 msgstr "Atribusi"
 
 #: packages/admin/src/components/AllowedTypesEditor.tsx:98
-#: packages/admin/src/components/MediaLibrary.tsx:977
+#: packages/admin/src/components/MediaLibrary.tsx:981
 #: packages/admin/src/components/MediaPickerModal.tsx:444
 msgid "Audio"
 msgstr "Audio"
 
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:295
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:557
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:296
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:546
 #: packages/admin/src/components/settings/ApiTokenSettings.tsx:169
 #: packages/admin/src/components/Sidebar.tsx:661
-#: packages/admin/src/router.tsx:3866
+#: packages/admin/src/router.tsx:3907
 msgid "Audit history"
 msgstr ""
 
@@ -3701,7 +3736,7 @@ msgstr "Kembali menyunting."
 msgid "Back to login"
 msgstr "Kembali ke masuk"
 
-#: packages/admin/src/components/MediaLibrary.tsx:1122
+#: packages/admin/src/components/MediaLibrary.tsx:1126
 msgid "Back to Main library"
 msgstr "Kembali ke Pustaka utama"
 
@@ -3743,7 +3778,7 @@ msgstr "Pengaturan cadangan disimpan"
 
 #: packages/admin/src/components/Settings.tsx:174
 #: packages/admin/src/components/settings/BackupSettings.tsx:145
-#: packages/admin/src/router.tsx:3537
+#: packages/admin/src/router.tsx:3568
 msgid "Backups"
 msgstr "Cadangan"
 
@@ -3847,7 +3882,7 @@ msgid "Brand"
 msgstr ""
 
 #: packages/admin/src/components/multisite/BrandAdminsDialog.tsx:58
-#: packages/admin/src/components/multisite/GroupLibraryPage.tsx:249
+#: packages/admin/src/components/multisite/GroupLibraryPage.tsx:257
 msgid "Brand admins"
 msgstr ""
 
@@ -3856,7 +3891,7 @@ msgid "Brand admins add, edit, replace and delete Group library media and brand 
 msgstr ""
 
 #: packages/admin/src/components/multisite/GroupAssetPanel.tsx:239
-#: packages/admin/src/components/multisite/GroupLibraryPage.tsx:330
+#: packages/admin/src/components/multisite/GroupLibraryPage.tsx:338
 msgid "Brand kit"
 msgstr ""
 
@@ -3967,7 +4002,7 @@ msgid "Byline schema"
 msgstr "Skema byline"
 
 #: packages/admin/src/components/Sidebar.tsx:675
-#: packages/admin/src/router.tsx:4028
+#: packages/admin/src/router.tsx:4083
 msgid "Byline Schema"
 msgstr "Skema Byline"
 
@@ -3982,7 +4017,7 @@ msgstr "Byline diperbarui"
 #: packages/admin/src/components/settings/transfer/labels.ts:79
 #: packages/admin/src/components/Sidebar.tsx:608
 #: packages/admin/src/lib/editor-sections.ts:34
-#: packages/admin/src/router.tsx:4017
+#: packages/admin/src/router.tsx:4072
 #: packages/admin/src/routes/bylines.tsx:305
 msgid "Bylines"
 msgstr "Byline"
@@ -4007,6 +4042,10 @@ msgstr "C++"
 #: packages/admin/src/routes/calendar.tsx:290
 msgid "Calendar"
 msgstr "Kalender"
+
+#: packages/admin/src/components/users/CompanyUsers.tsx:822
+msgid "Can"
+msgstr ""
 
 #: packages/admin/src/components/multisite/AccessSection.tsx:65
 msgid "Can approve"
@@ -4082,11 +4121,11 @@ msgstr "Tidak dapat mencapai EmDash"
 #: packages/admin/src/components/MenuList.tsx:238
 #: packages/admin/src/components/multisite/AccessSection.tsx:470
 #: packages/admin/src/components/multisite/GroupBulkEditDialog.tsx:178
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:317
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:666
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:795
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1322
-#: packages/admin/src/components/multisite/OrganizationsPage.tsx:221
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:315
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:670
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:799
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1326
+#: packages/admin/src/components/multisite/OrganizationsPage.tsx:204
 #: packages/admin/src/components/multisite/RolesSection.tsx:504
 #: packages/admin/src/components/multisite/SiteSettingsFields.tsx:216
 #: packages/admin/src/components/multisite/TeamsSection.tsx:235
@@ -4110,6 +4149,7 @@ msgstr "Tidak dapat mencapai EmDash"
 #: packages/admin/src/components/TaxonomyManager.tsx:524
 #: packages/admin/src/components/TaxonomyManager.tsx:825
 #: packages/admin/src/components/TaxonomyManager.tsx:1021
+#: packages/admin/src/components/users/CompanyUsers.tsx:1081
 #: packages/admin/src/components/users/InviteUserModal.tsx:232
 #: packages/admin/src/components/Widgets.tsx:524
 #: packages/admin/src/components/WordPressImport.tsx:1999
@@ -4132,9 +4172,10 @@ msgstr "Batalkan {0}"
 msgid "Cancel import"
 msgstr "Batalkan impor"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1655
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1656
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1776
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1659
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1660
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1780
+#: packages/admin/src/components/users/CompanyUsers.tsx:792
 msgid "Cancel invitation"
 msgstr ""
 
@@ -4233,7 +4274,7 @@ msgstr "Ubah"
 #. placeholder {0}: selectedUser?.name || selectedUser?.email
 #. placeholder {1}: getRoleLabel(selectedUser?.role ?? 0)
 #. placeholder {2}: getRoleLabel(pendingSaveData?.role ?? 0)
-#: packages/admin/src/routes/users.tsx:368
+#: packages/admin/src/routes/users.tsx:404
 msgid "Change <0>{0}</0> from <1>{1}</1> to <2>{2}</2>? They will lose access to higher-level features."
 msgstr "Ubah <0>{0}</0> dari <1>{1}</1> ke <2>{2}</2>? Mereka akan kehilangan akses ke fitur tingkat lebih tinggi."
 
@@ -4565,8 +4606,8 @@ msgstr "Pilih pengelola kredensial pada perangkat ini, perangkat lain, atau kunc
 msgid "Choose a date"
 msgstr "Pilih tanggal"
 
-#: packages/admin/src/components/ContentList.tsx:1298
-#: packages/admin/src/components/ContentList.tsx:1304
+#: packages/admin/src/components/ContentList.tsx:1299
+#: packages/admin/src/components/ContentList.tsx:1305
 #: packages/admin/src/lib/block-strings.tsx:15
 msgid "Choose a date range"
 msgstr "Pilih rentang tanggal"
@@ -4774,7 +4815,7 @@ msgstr "Pilih…"
 msgid "Choosing a byline replaces this automatic credit."
 msgstr "Memilih byline menggantikan kredit otomatis ini."
 
-#: packages/admin/src/components/ContentList.tsx:1312
+#: packages/admin/src/components/ContentList.tsx:1313
 #: packages/admin/src/components/DataTable.tsx:365
 #: packages/admin/src/lib/block-strings.tsx:16
 msgid "Clear"
@@ -4788,7 +4829,7 @@ msgstr "Pembersihan selesai"
 #: packages/admin/src/components/calendar/CalendarFilters.tsx:185
 #: packages/admin/src/components/calendar/CalendarMonth.tsx:88
 #: packages/admin/src/components/ContentList.tsx:1216
-#: packages/admin/src/components/MediaLibrary.tsx:1107
+#: packages/admin/src/components/MediaLibrary.tsx:1111
 #: packages/admin/src/components/Sections.tsx:370
 #: packages/admin/src/components/ToolbarFilters.tsx:83
 #: packages/admin/src/components/users/UserList.tsx:140
@@ -4801,13 +4842,13 @@ msgstr "Bersihkan filter"
 msgid "Clear formatting"
 msgstr "Bersihkan pemformatan"
 
-#: packages/admin/src/components/MediaLibrary.tsx:1107
-#: packages/admin/src/components/MediaLibrary.tsx:1147
+#: packages/admin/src/components/MediaLibrary.tsx:1111
+#: packages/admin/src/components/MediaLibrary.tsx:1151
 #: packages/admin/src/components/TaxonomyManager.tsx:1353
 msgid "Clear search"
 msgstr "Bersihkan pencarian"
 
-#: packages/admin/src/components/multisite/GroupLibraryPage.tsx:406
+#: packages/admin/src/components/multisite/GroupLibraryPage.tsx:414
 msgid "Clear selection"
 msgstr ""
 
@@ -4957,11 +4998,11 @@ msgstr "kolega@contoh.com"
 #: packages/admin/src/components/calendar/CalendarFilters.tsx:70
 #: packages/admin/src/components/ContentPickerModal.tsx:266
 #: packages/admin/src/components/multisite/AccessSection.tsx:429
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:272
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:376
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:513
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:523
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:524
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:273
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:377
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:514
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:526
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:527
 #: packages/admin/src/components/multisite/RolesSection.tsx:429
 #: packages/admin/src/components/users/SitePermissionsPanel.tsx:453
 msgid "Collection"
@@ -5146,7 +5187,7 @@ msgstr "Utas komentar"
 #: packages/admin/src/components/settings/transfer/labels.ts:34
 #: packages/admin/src/components/settings/transfer/labels.ts:88
 #: packages/admin/src/components/Sidebar.tsx:572
-#: packages/admin/src/router.tsx:3230
+#: packages/admin/src/router.tsx:3261
 msgid "Comments"
 msgstr "Komentar"
 
@@ -5186,17 +5227,17 @@ msgstr "Komentar di entri ini: {count} terbuka"
 msgid "Comments with this status will appear here."
 msgstr "Komentar dengan status ini akan muncul di sini."
 
-#: packages/admin/src/components/multisite/OrganizationsPage.tsx:67
+#: packages/admin/src/components/multisite/OrganizationsPage.tsx:63
 #: packages/admin/src/components/multisite/PeoplePage.tsx:124
 #: packages/admin/src/components/multisite/PeoplePage.tsx:206
 #: packages/admin/src/components/multisite/PeoplePage.tsx:208
 #: packages/admin/src/components/multisite/SiteSwitcher.tsx:58
 #: packages/admin/src/components/Sidebar.tsx:638
-#: packages/admin/src/router.tsx:3844
+#: packages/admin/src/router.tsx:3885
 msgid "Companies"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationsPage.tsx:68
+#: packages/admin/src/components/multisite/OrganizationsPage.tsx:64
 msgid "Companies group sites and the people who work on them. A member's role in a company applies to all of its sites."
 msgstr ""
 
@@ -5208,14 +5249,17 @@ msgstr ""
 msgid "Companies that may use them"
 msgstr ""
 
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:509
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:510
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:157
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:176
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:241
-#: packages/admin/src/router.tsx:3964
+#: packages/admin/src/components/users/CompanyUsers.tsx:215
+#: packages/admin/src/components/users/CompanyUsers.tsx:989
+#: packages/admin/src/router.tsx:4019
 msgid "Company"
 msgstr ""
 
+#: packages/admin/src/components/users/CompanyUsers.tsx:122
 #: packages/admin/src/components/users/roleDefinitions.ts:74
 msgid "Company admin"
 msgstr ""
@@ -5224,12 +5268,12 @@ msgstr ""
 msgid "Company and site"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationsPage.tsx:62
+#: packages/admin/src/components/multisite/OrganizationsPage.tsx:58
 msgid "Company created"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:826
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:840
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:830
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:844
 msgid "Company role"
 msgstr ""
 
@@ -5351,7 +5395,7 @@ msgstr "Tersambung {0}"
 #: packages/admin/src/components/multisite/ConnectedApplications.tsx:46
 #: packages/admin/src/components/Settings.tsx:139
 #: packages/admin/src/components/Settings.tsx:143
-#: packages/admin/src/router.tsx:3508
+#: packages/admin/src/router.tsx:3539
 msgid "Connected applications"
 msgstr ""
 
@@ -5478,7 +5522,7 @@ msgstr "Tipe konten"
 #: packages/admin/src/components/AdminCommandPalette.tsx:206
 #: packages/admin/src/components/ContentTypeList.tsx:148
 #: packages/admin/src/components/Sidebar.tsx:671
-#: packages/admin/src/router.tsx:4036
+#: packages/admin/src/router.tsx:4091
 msgid "Content Types"
 msgstr "Tipe Konten"
 
@@ -5562,11 +5606,12 @@ msgstr "Kontributor"
 #: packages/admin/src/components/co-editing/SyncStatus.tsx:240
 #: packages/admin/src/components/editor/CodeBlockNode.tsx:254
 #: packages/admin/src/components/editor/CodeBlockNode.tsx:278
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1216
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1403
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1755
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1220
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1407
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1759
 #: packages/admin/src/components/settings/transfer/CopyableDigest.tsx:43
 #: packages/admin/src/components/settings/transfer/ImportSection.tsx:576
+#: packages/admin/src/components/users/CompanyUsers.tsx:973
 msgid "Copied"
 msgstr "Disalin"
 
@@ -5597,12 +5642,13 @@ msgstr "Salin gagal"
 msgid "Copy invite link"
 msgstr "Salin tautan undangan"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1403
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1755
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1407
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1759
+#: packages/admin/src/components/users/CompanyUsers.tsx:973
 msgid "Copy link"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1216
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1220
 msgid "Copy message"
 msgstr ""
 
@@ -5755,7 +5801,7 @@ msgstr ""
 msgid "Couldn’t add the menu item"
 msgstr "Tidak dapat menambahkan item menu"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1117
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1121
 msgid "Couldn't add this address"
 msgstr ""
 
@@ -5848,7 +5894,7 @@ msgstr "Tidak dapat memuat bilah samping Anda"
 msgid "Couldn't map \"{draft}\" to a MIME type. Type the MIME directly."
 msgstr "Tidak dapat memetakan \"{draft}\" ke tipe MIME. Ketik MIME secara langsung."
 
-#: packages/admin/src/components/MediaLibrary.tsx:679
+#: packages/admin/src/components/MediaLibrary.tsx:682
 msgid "Couldn’t move file"
 msgstr "Tidak dapat memindahkan berkas"
 
@@ -6001,7 +6047,7 @@ msgstr "Buat dan tambahkan"
 msgid "Create and manage forms"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationsPage.tsx:227
+#: packages/admin/src/components/multisite/OrganizationsPage.tsx:210
 msgid "Create company"
 msgstr ""
 
@@ -6178,7 +6224,7 @@ msgstr "Buat, perbarui, hapus konten"
 #: packages/admin/src/components/ContentList.tsx:1095
 #: packages/admin/src/components/ContentSettingsPanel.tsx:1142
 #: packages/admin/src/components/ContentTypeEditor.tsx:694
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:35
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:36
 #: packages/admin/src/components/settings/ApiTokenSettings.tsx:462
 #: packages/admin/src/components/settings/ItDashboardTokens.tsx:265
 #: packages/admin/src/components/users/UserDetail.tsx:223
@@ -6225,7 +6271,7 @@ msgid "Creating cropped copy..."
 msgstr "Membuat salinan terpangkas..."
 
 #: packages/admin/src/components/MenuList.tsx:244
-#: packages/admin/src/components/multisite/OrganizationsPage.tsx:227
+#: packages/admin/src/components/multisite/OrganizationsPage.tsx:210
 #: packages/admin/src/components/Redirects.tsx:311
 #: packages/admin/src/components/RelationFormPanel.tsx:148
 #: packages/admin/src/components/Sections.tsx:306
@@ -6277,8 +6323,8 @@ msgstr ""
 #: packages/admin/src/components/FieldEditor.tsx:1930
 #: packages/admin/src/components/Settings.tsx:112
 #: packages/admin/src/components/settings/CropPresetSettings.tsx:92
-#: packages/admin/src/router.tsx:3436
-#: packages/admin/src/router.tsx:3437
+#: packages/admin/src/router.tsx:3467
+#: packages/admin/src/router.tsx:3468
 msgid "Crop shapes"
 msgstr ""
 
@@ -6287,7 +6333,7 @@ msgid "Crop shapes saved"
 msgstr ""
 
 #: packages/admin/src/components/MediaDetailPanel.tsx:784
-#: packages/admin/src/components/MediaLibrary.tsx:1395
+#: packages/admin/src/components/MediaLibrary.tsx:1399
 msgid "Cropped copy created."
 msgstr "Salinan terpangkas dibuat."
 
@@ -6406,7 +6452,7 @@ msgid "Dashboard"
 msgstr "Dasbor"
 
 #: packages/admin/src/components/dashboard/OpsWidgets.tsx:438
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:640
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:644
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:179
 msgid "Database"
 msgstr ""
@@ -6445,7 +6491,7 @@ msgstr "Kolom tanggal untuk pemfilteran"
 msgid "Date Format"
 msgstr "Format Tanggal"
 
-#: packages/admin/src/components/ContentList.tsx:1244
+#: packages/admin/src/components/ContentList.tsx:1245
 msgid "Date range"
 msgstr "Rentang tanggal"
 
@@ -6704,17 +6750,17 @@ msgid "Delete menu item?"
 msgstr "Hapus item menu?"
 
 #: packages/admin/src/components/comments/CommentInbox.tsx:619
-#: packages/admin/src/components/ContentList.tsx:1888
+#: packages/admin/src/components/ContentList.tsx:1889
 msgid "Delete permanently"
 msgstr "Hapus permanen"
 
 #: packages/admin/src/components/comments/CommentDetail.tsx:185
-#: packages/admin/src/components/ContentList.tsx:1895
+#: packages/admin/src/components/ContentList.tsx:1896
 msgid "Delete Permanently"
 msgstr "Hapus Permanen"
 
 #: packages/admin/src/components/comments/CommentInbox.tsx:491
-#: packages/admin/src/components/ContentList.tsx:1893
+#: packages/admin/src/components/ContentList.tsx:1894
 msgid "Delete Permanently?"
 msgstr "Hapus Permanen?"
 
@@ -6798,7 +6844,7 @@ msgid "Delete widget?"
 msgstr "Hapus widget?"
 
 #: packages/admin/src/components/ContentList.tsx:991
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:37
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:38
 msgid "Deleted"
 msgstr "Dihapus"
 
@@ -6807,7 +6853,7 @@ msgstr "Dihapus"
 msgid "Deleted {name}"
 msgstr "{name} dihapus"
 
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:46
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:47
 msgid "Deleted media"
 msgstr ""
 
@@ -6834,7 +6880,7 @@ msgstr "Menghapus \"{0}\" juga akan menghapus {1, plural, other {# nilai tersimp
 #: packages/admin/src/components/BlocksField.tsx:1225
 #: packages/admin/src/components/comments/CommentInbox.tsx:471
 #: packages/admin/src/components/comments/CommentInbox.tsx:497
-#: packages/admin/src/components/ContentList.tsx:1896
+#: packages/admin/src/components/ContentList.tsx:1897
 #: packages/admin/src/components/ContentTypeEditor.tsx:927
 #: packages/admin/src/components/ContentTypeList.tsx:272
 #: packages/admin/src/components/editorial/MarginComments.tsx:989
@@ -6884,15 +6930,15 @@ msgstr ""
 msgid "Demo"
 msgstr "Demo"
 
-#: packages/admin/src/routes/users.tsx:375
+#: packages/admin/src/routes/users.tsx:411
 msgid "Demote User"
 msgstr "Turunkan Pengguna"
 
-#: packages/admin/src/routes/users.tsx:366
+#: packages/admin/src/routes/users.tsx:402
 msgid "Demote User?"
 msgstr "Turunkan Pengguna?"
 
-#: packages/admin/src/routes/users.tsx:376
+#: packages/admin/src/routes/users.tsx:412
 msgid "Demoting..."
 msgstr "Menurunkan..."
 
@@ -6905,7 +6951,7 @@ msgstr "Tolak"
 msgid "Deployment settings"
 msgstr ""
 
-#: packages/admin/src/components/ContentList.tsx:1457
+#: packages/admin/src/components/ContentList.tsx:1458
 msgid "Descending"
 msgstr "Turun"
 
@@ -6997,7 +7043,7 @@ msgstr "Terikat perangkat"
 msgid "Device-bound passkey"
 msgstr "Kunci sandi terikat perangkat"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:780
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:784
 msgid "Did this site have its own accounts before it joined? Import them so those people can sign in here, with the roles they had on the site."
 msgstr ""
 
@@ -7046,16 +7092,16 @@ msgstr "Nonaktifkan alat MCP pengaya"
 msgid "Disable redirect {0}"
 msgstr "Nonaktifkan pengalihan {0}"
 
-#: packages/admin/src/routes/users.tsx:350
+#: packages/admin/src/routes/users.tsx:386
 msgid "Disable User"
 msgstr "Nonaktifkan Pengguna"
 
-#: packages/admin/src/routes/users.tsx:343
+#: packages/admin/src/routes/users.tsx:379
 msgid "Disable User?"
 msgstr "Nonaktifkan Pengguna?"
 
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:395
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:457
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:461
 #: packages/admin/src/components/multisite/PeoplePage.tsx:89
 #: packages/admin/src/components/multisite/PeoplePage.tsx:202
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:41
@@ -7073,11 +7119,11 @@ msgid "Disabled:"
 msgstr "Dinonaktifkan:"
 
 #. placeholder {0}: selectedUser?.name || selectedUser?.email
-#: packages/admin/src/routes/users.tsx:345
+#: packages/admin/src/routes/users.tsx:381
 msgid "Disabling <0>{0}</0> will prevent them from logging in until re-enabled. Their content will be preserved."
 msgstr "Menonaktifkan <0>{0}</0> akan mencegah mereka masuk hingga diaktifkan kembali. Konten mereka akan dipertahankan."
 
-#: packages/admin/src/routes/users.tsx:351
+#: packages/admin/src/routes/users.tsx:387
 msgid "Disabling..."
 msgstr "Menonaktifkan..."
 
@@ -7213,7 +7259,7 @@ msgid "Document"
 msgstr "Dokumen"
 
 #: packages/admin/src/components/AllowedTypesEditor.tsx:95
-#: packages/admin/src/components/MediaLibrary.tsx:978
+#: packages/admin/src/components/MediaLibrary.tsx:982
 #: packages/admin/src/components/MediaPickerModal.tsx:445
 msgid "Documents"
 msgstr "Dokumen"
@@ -7256,15 +7302,16 @@ msgstr "Jangan petakan"
 
 #: packages/admin/src/components/BulkTagDialog.tsx:506
 #: packages/admin/src/components/BylineCreditsEditor.tsx:777
-#: packages/admin/src/components/ContentList.tsx:1320
+#: packages/admin/src/components/ContentList.tsx:1321
 #: packages/admin/src/components/MediaUploadDialog.tsx:498
 #: packages/admin/src/components/multisite/BrandAdminsDialog.tsx:113
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1307
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1554
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1311
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1558
 #: packages/admin/src/components/multisite/RolesSection.tsx:658
 #: packages/admin/src/components/multisite/TeamsSection.tsx:358
 #: packages/admin/src/components/tasks/ForMePage.tsx:476
 #: packages/admin/src/components/ToolbarFilters.tsx:87
+#: packages/admin/src/components/users/CompanyUsers.tsx:1067
 #: packages/admin/src/components/users/InviteUserModal.tsx:225
 #: packages/admin/src/components/WordPressImport.tsx:2210
 #: packages/admin/src/lib/block-strings.tsx:17
@@ -7309,7 +7356,7 @@ msgstr "Unduh Cadangan"
 msgid "Download backups and schedule automatic backups to storage"
 msgstr "Unduh cadangan dan jadwalkan cadangan otomatis ke penyimpanan"
 
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:569
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:558
 msgid "Download CSV"
 msgstr ""
 
@@ -7444,7 +7491,7 @@ msgstr "Lepaskan gambar di sini atau <0>telusuri</0>"
 msgid "Drop an image here or browse for {label}"
 msgstr "Lepaskan gambar di sini atau telusuri untuk {label}"
 
-#: packages/admin/src/components/MediaLibrary.tsx:833
+#: packages/admin/src/components/MediaLibrary.tsx:836
 msgid "Drop files to upload"
 msgstr "Lepaskan berkas untuk diunggah"
 
@@ -7480,7 +7527,7 @@ msgstr ""
 msgid "Due date"
 msgstr ""
 
-#: packages/admin/src/components/ContentList.tsx:1716
+#: packages/admin/src/components/ContentList.tsx:1717
 #: packages/admin/src/components/ContentSettingsPanel.tsx:1486
 #: packages/admin/src/components/ContentSettingsPanel.tsx:1501
 #: packages/admin/src/components/editor/BlockMenu.tsx:227
@@ -7550,8 +7597,12 @@ msgstr ""
 msgid "Each path segment can contain at most one placeholder, e.g. {0}"
 msgstr "Setiap segmen jalur dapat berisi paling banyak satu pengganti, cth. {0}"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1175
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1179
 msgid "Each person got their own email with a link to accept. They sign in using the address it was sent to."
+msgstr ""
+
+#: packages/admin/src/components/users/CompanyUsers.tsx:815
+msgid "Each role is one EmDash role. A person has one company role, and can have a different role, or no access, on a site."
 msgstr ""
 
 #: packages/admin/src/components/settings/CropPresetSettings.tsx:255
@@ -7570,7 +7621,7 @@ msgstr ""
 msgid "Earliest saved version"
 msgstr "Versi tersimpan paling awal"
 
-#: packages/admin/src/components/ContentList.tsx:1692
+#: packages/admin/src/components/ContentList.tsx:1693
 #: packages/admin/src/components/ContentTypeEditor.tsx:1028
 #: packages/admin/src/components/ContentTypeList.tsx:391
 #: packages/admin/src/components/editor/PluginBlockNode.tsx:380
@@ -7598,8 +7649,8 @@ msgstr "Sunting"
 #. placeholder {0}: collection.label
 #. placeholder {0}: domain.domain
 #: packages/admin/src/components/ContentTypeList.tsx:388
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:497
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:740
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:501
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:744
 #: packages/admin/src/components/multisite/RolesSection.tsx:161
 #: packages/admin/src/components/multisite/TeamsSection.tsx:101
 #: packages/admin/src/components/PortableTextEditor.tsx:1405
@@ -7633,6 +7684,10 @@ msgstr "Sunting {itemLabel}: {tabEntryTitle}"
 #: packages/admin/src/components/TaxonomySidebar.tsx:448
 msgid "Edit {label}"
 msgstr "Sunting {label}"
+
+#: packages/admin/src/components/users/CompanyUsers.tsx:433
+msgid "Edit access"
+msgstr ""
 
 #: packages/admin/src/components/ContentEditor.tsx:5599
 msgid "Edit as JSON"
@@ -7672,8 +7727,8 @@ msgstr "Sunting komentar"
 msgid "Edit content"
 msgstr "Sunting konten"
 
-#: packages/admin/src/router.tsx:4231
-#: packages/admin/src/router.tsx:4250
+#: packages/admin/src/router.tsx:4286
+#: packages/admin/src/router.tsx:4305
 msgid "Edit content type"
 msgstr "Sunting tipe konten"
 
@@ -7694,8 +7749,8 @@ msgid "Edit folder"
 msgstr "Sunting map"
 
 #. placeholder {0}: folder.name
-#: packages/admin/src/components/MediaLibrary.tsx:1484
-#: packages/admin/src/components/MediaLibrary.tsx:1547
+#: packages/admin/src/components/MediaLibrary.tsx:1488
+#: packages/admin/src/components/MediaLibrary.tsx:1551
 msgid "Edit folder {0}"
 msgstr "Sunting map {0}"
 
@@ -7733,7 +7788,7 @@ msgid "Edit media alt text, captions, and focal points"
 msgstr "Sunting teks alt, keterangan, dan titik fokus media"
 
 #: packages/admin/src/components/MenuEditor.tsx:186
-#: packages/admin/src/router.tsx:3802
+#: packages/admin/src/router.tsx:3843
 msgid "Edit menu"
 msgstr "Sunting menu"
 
@@ -7769,11 +7824,11 @@ msgid "Edit role"
 msgstr "Sunting peran"
 
 #: packages/admin/src/components/SectionEditor.tsx:50
-#: packages/admin/src/router.tsx:3981
+#: packages/admin/src/router.tsx:4036
 msgid "Edit section"
 msgstr "Sunting bagian"
 
-#: packages/admin/src/components/multisite/GroupLibraryPage.tsx:398
+#: packages/admin/src/components/multisite/GroupLibraryPage.tsx:406
 msgid "Edit selected"
 msgstr ""
 
@@ -7919,14 +7974,15 @@ msgstr "em1.…"
 
 #: packages/admin/src/components/InviteAcceptPage.tsx:69
 #: packages/admin/src/components/multisite/BrandAdminsDialog.tsx:104
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:950
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1667
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:954
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1671
 #: packages/admin/src/components/multisite/PeoplePage.tsx:96
 #: packages/admin/src/components/multisite/PeoplePage.tsx:194
 #: packages/admin/src/components/Settings.tsx:166
 #: packages/admin/src/components/SignupPage.tsx:220
+#: packages/admin/src/components/users/CompanyUsers.tsx:748
 #: packages/admin/src/components/users/UserDetail.tsx:158
-#: packages/admin/src/router.tsx:3524
+#: packages/admin/src/router.tsx:3555
 #: packages/plugins/forms/src/admin.tsx:613
 msgid "Email"
 msgstr "Surel"
@@ -7937,7 +7993,8 @@ msgstr "Surel"
 msgid "Email address"
 msgstr "Alamat surel"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1235
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1239
+#: packages/admin/src/components/users/CompanyUsers.tsx:982
 msgid "Email addresses"
 msgstr ""
 
@@ -7976,7 +8033,7 @@ msgstr "Penyedia surel aktif"
 
 #: packages/admin/src/components/Settings.tsx:161
 #: packages/admin/src/components/settings/EmailSettings.tsx:181
-#: packages/admin/src/router.tsx:3523
+#: packages/admin/src/router.tsx:3554
 msgid "Email Settings"
 msgstr "Pengaturan Surel"
 
@@ -8023,8 +8080,8 @@ msgid "Embeds"
 msgstr "Sematan"
 
 #: packages/admin/src/components/dashboard/OpsWidgets.tsx:552
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:175
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:371
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:176
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:372
 msgid "EmDash"
 msgstr ""
 
@@ -8073,6 +8130,10 @@ msgstr "EmDash tidak pernah menerima PIN, kata sandi, atau informasi biometrik A
 #: packages/admin/src/router.tsx:2746
 msgid "EmDash or this entry’s fields changed since you opened it."
 msgstr "EmDash atau kolom entri ini diubah sejak Anda membukanya."
+
+#: packages/admin/src/components/users/CompanyUsers.tsx:825
+msgid "EmDash role"
+msgstr ""
 
 #: packages/admin/src/components/settings/transfer/ExportDownload.tsx:39
 msgid "EmDash site package"
@@ -8407,7 +8468,7 @@ msgid "Entry {0} in {collectionName} on {siteName}"
 msgstr ""
 
 #: packages/admin/src/components/multisite/AccessSection.tsx:444
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:378
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:379
 msgid "Entry ID"
 msgstr ""
 
@@ -8427,7 +8488,7 @@ msgstr "Sama dengan"
 #: packages/admin/src/components/MenuEditor.tsx:358
 #: packages/admin/src/components/SetupWizard.tsx:609
 #: packages/admin/src/components/TaxonomyManager.tsx:1127
-#: packages/admin/src/router.tsx:4618
+#: packages/admin/src/router.tsx:4673
 msgid "Error"
 msgstr "Galat"
 
@@ -8455,7 +8516,7 @@ msgstr "esc"
 msgid "Esc"
 msgstr "Esc"
 
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:560
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:549
 msgid "Every change on every site, newest first. Select a change to see its details. Sites without the Audit Log plugin have no entries."
 msgstr ""
 
@@ -8504,12 +8565,22 @@ msgstr ""
 msgid "Everyone in {0} is in this team."
 msgstr ""
 
-#: packages/admin/src/routes/users.tsx:57
+#. placeholder {0}: detail.name
+#: packages/admin/src/components/users/CompanyUsers.tsx:199
+msgid "Everyone in {0}. Change a role or access right here."
+msgstr ""
+
+#: packages/admin/src/routes/users.tsx:61
 msgid "Everyone in this site's company can work on it with their company role. Open a person to change their permissions on this site. Add or remove people on the company's page."
 msgstr ""
 
 #: packages/admin/src/components/multisite/PeoplePage.tsx:73
 msgid "Everyone who can sign in to this admin, the companies they belong to, and their roles."
+msgstr ""
+
+#. placeholder {0}: detail.name
+#: packages/admin/src/components/users/CompanyUsers.tsx:198
+msgid "Everyone who can work on {siteName}, from {0}. Change a role or access right here."
 msgstr ""
 
 #: packages/admin/src/components/settings/SidebarsSettings.tsx:67
@@ -8554,18 +8625,20 @@ msgstr "Luaskan semua"
 msgid "Expand details"
 msgstr "Luaskan rincian"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1630
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1634
 #: packages/admin/src/components/settings/transfer/ExportSection.tsx:303
 #: packages/admin/src/components/settings/transfer/ExportSection.tsx:307
+#: packages/admin/src/components/users/CompanyUsers.tsx:777
 msgid "Expired"
 msgstr "Kedaluwarsa"
 
-#: packages/admin/src/components/multisite/GroupLibraryPage.tsx:386
+#: packages/admin/src/components/multisite/GroupLibraryPage.tsx:394
 msgid "Expired licences"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1693
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1736
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1697
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1740
+#: packages/admin/src/components/users/CompanyUsers.tsx:753
 msgid "Expires"
 msgstr ""
 
@@ -8625,7 +8698,10 @@ msgstr "Mengekspor: {stage}"
 msgid "External provider"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:196
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:195
+#: packages/admin/src/components/users/CompanyUsers.tsx:359
+#: packages/admin/src/components/users/CompanyUsers.tsx:641
+#: packages/admin/src/components/users/CompanyUsers.tsx:647
 #: packages/admin/src/components/users/SitePermissionsPanel.tsx:413
 #: packages/admin/src/components/users/SitePermissionsPanel.tsx:421
 msgid "Extra access"
@@ -8675,7 +8751,7 @@ msgstr "Gagal mengaktifkan versi tipe blok"
 msgid "Failed to add domain"
 msgstr "Gagal menambahkan domain"
 
-#: packages/admin/src/lib/api/multisite.ts:328
+#: packages/admin/src/lib/api/multisite.ts:333
 msgid "Failed to add member"
 msgstr ""
 
@@ -8683,7 +8759,7 @@ msgstr ""
 msgid "Failed to add passkey"
 msgstr "Gagal menambahkan passkey"
 
-#: packages/admin/src/lib/api/multisite.ts:277
+#: packages/admin/src/lib/api/multisite.ts:282
 msgid "Failed to add site"
 msgstr ""
 
@@ -8703,7 +8779,7 @@ msgstr "Gagal menambahkan komentar"
 msgid "Failed to add the entry to the release"
 msgstr ""
 
-#: packages/admin/src/components/multisite/GroupLibraryPage.tsx:219
+#: packages/admin/src/components/multisite/GroupLibraryPage.tsx:226
 #: packages/admin/src/lib/api/group-media.ts:172
 msgid "Failed to add the file"
 msgstr ""
@@ -8712,7 +8788,7 @@ msgstr ""
 msgid "Failed to add the repository"
 msgstr ""
 
-#: packages/admin/src/lib/api/multisite.ts:364
+#: packages/admin/src/lib/api/multisite.ts:369
 msgid "Failed to add the team member"
 msgstr ""
 
@@ -8741,16 +8817,16 @@ msgstr "Gagal menyetujui permintaan"
 msgid "Failed to cancel import"
 msgstr "Gagal membatalkan impor"
 
-#: packages/admin/src/lib/api/multisite.ts:458
+#: packages/admin/src/lib/api/multisite.ts:463
 msgid "Failed to cancel invitation"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:870
-#: packages/admin/src/lib/api/multisite.ts:442
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:874
+#: packages/admin/src/lib/api/multisite.ts:447
 msgid "Failed to change role"
 msgstr ""
 
-#: packages/admin/src/lib/api/multisite.ts:503
+#: packages/admin/src/lib/api/multisite.ts:508
 msgid "Failed to change site role"
 msgstr ""
 
@@ -8762,7 +8838,7 @@ msgstr "Gagal mengubah domain"
 msgid "Failed to change the listing"
 msgstr ""
 
-#: packages/admin/src/lib/api/multisite.ts:299
+#: packages/admin/src/lib/api/multisite.ts:304
 msgid "Failed to change the logo"
 msgstr ""
 
@@ -8844,7 +8920,7 @@ msgstr "Gagal membuat terjemahan byline"
 msgid "Failed to create collection"
 msgstr "Gagal membuat koleksi"
 
-#: packages/admin/src/lib/api/multisite.ts:251
+#: packages/admin/src/lib/api/multisite.ts:256
 msgid "Failed to create company"
 msgstr ""
 
@@ -8909,7 +8985,7 @@ msgstr ""
 msgid "Failed to create the release"
 msgstr ""
 
-#: packages/admin/src/lib/api/multisite.ts:397
+#: packages/admin/src/lib/api/multisite.ts:402
 msgid "Failed to create the role"
 msgstr ""
 
@@ -8917,7 +8993,7 @@ msgstr ""
 msgid "Failed to create the task"
 msgstr ""
 
-#: packages/admin/src/lib/api/multisite.ts:341
+#: packages/admin/src/lib/api/multisite.ts:346
 msgid "Failed to create the team"
 msgstr ""
 
@@ -9034,7 +9110,7 @@ msgstr "Gagal menghapus komentar"
 msgid "Failed to delete the release"
 msgstr ""
 
-#: packages/admin/src/lib/api/multisite.ts:412
+#: packages/admin/src/lib/api/multisite.ts:417
 msgid "Failed to delete the role"
 msgstr ""
 
@@ -9042,7 +9118,7 @@ msgstr ""
 msgid "Failed to delete the task"
 msgstr ""
 
-#: packages/admin/src/lib/api/multisite.ts:356
+#: packages/admin/src/lib/api/multisite.ts:361
 msgid "Failed to delete the team"
 msgstr ""
 
@@ -9079,7 +9155,7 @@ msgstr "Gagal menonaktifkan pengguna"
 msgid "Failed to discard draft"
 msgstr "Gagal membuang draf"
 
-#: packages/admin/src/lib/api/multisite.ts:604
+#: packages/admin/src/lib/api/multisite.ts:609
 msgid "Failed to disconnect the application"
 msgstr ""
 
@@ -9377,7 +9453,7 @@ msgstr "Gagal mengambil status pembaruan"
 #: packages/admin/src/lib/api/current-user.ts:43
 #: packages/admin/src/lib/api/users.ts:91
 #: packages/admin/src/lib/api/users.ts:96
-#: packages/admin/src/router.tsx:3251
+#: packages/admin/src/router.tsx:3282
 msgid "Failed to fetch user"
 msgstr "Gagal mengambil pengguna"
 
@@ -9422,11 +9498,11 @@ msgstr "Gagal mendapatkan opsi pendaftaran"
 msgid "Failed to get upload URL"
 msgstr "Gagal mendapatkan URL unggahan"
 
-#: packages/admin/src/lib/api/multisite.ts:422
+#: packages/admin/src/lib/api/multisite.ts:427
 msgid "Failed to give the role"
 msgstr ""
 
-#: packages/admin/src/lib/api/multisite.ts:651
+#: packages/admin/src/lib/api/multisite.ts:656
 msgid "Failed to grant access"
 msgstr ""
 
@@ -9434,7 +9510,7 @@ msgstr ""
 msgid "Failed to import"
 msgstr "Gagal mengimpor"
 
-#: packages/admin/src/lib/api/multisite.ts:518
+#: packages/admin/src/lib/api/multisite.ts:523
 msgid "Failed to import accounts"
 msgstr ""
 
@@ -9475,7 +9551,7 @@ msgstr "Gagal mendaftar kolom byline"
 msgid "Failed to list files to upload"
 msgstr "Gagal mendaftar berkas untuk diunggah"
 
-#: packages/admin/src/lib/api/multisite.ts:643
+#: packages/admin/src/lib/api/multisite.ts:648
 msgid "Failed to load access"
 msgstr ""
 
@@ -9492,7 +9568,7 @@ msgstr "Gagal memuat domain yang diizinkan"
 msgid "Failed to load approval requests"
 msgstr "Gagal memuat permintaan persetujuan"
 
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:575
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:564
 #: packages/admin/src/lib/api/multisite-ops.ts:96
 msgid "Failed to load audit history"
 msgstr ""
@@ -9506,7 +9582,7 @@ msgstr "Gagal memuat pengaturan cadangan"
 msgid "Failed to load bylines: {0}"
 msgstr "Gagal memuat byline: {0}"
 
-#: packages/admin/src/lib/api/multisite.ts:390
+#: packages/admin/src/lib/api/multisite.ts:395
 msgid "Failed to load collections"
 msgstr ""
 
@@ -9514,19 +9590,19 @@ msgstr ""
 msgid "Failed to load comments"
 msgstr "Gagal memuat komentar"
 
-#: packages/admin/src/components/multisite/OrganizationsPage.tsx:75
-#: packages/admin/src/lib/api/multisite.ts:225
-#: packages/admin/src/lib/api/multisite.ts:243
+#: packages/admin/src/components/multisite/OrganizationsPage.tsx:71
+#: packages/admin/src/lib/api/multisite.ts:230
+#: packages/admin/src/lib/api/multisite.ts:248
 msgid "Failed to load companies"
 msgstr ""
 
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:171
 #: packages/admin/src/components/users/SitePermissionsPanel.tsx:76
-#: packages/admin/src/lib/api/multisite.ts:256
+#: packages/admin/src/lib/api/multisite.ts:261
 msgid "Failed to load company"
 msgstr ""
 
-#: packages/admin/src/lib/api/multisite.ts:597
+#: packages/admin/src/lib/api/multisite.ts:602
 msgid "Failed to load connected applications"
 msgstr ""
 
@@ -9600,7 +9676,7 @@ msgid "Failed to load passkeys"
 msgstr "Gagal memuat kunci sandi"
 
 #: packages/admin/src/components/multisite/PeoplePage.tsx:160
-#: packages/admin/src/lib/api/multisite.ts:564
+#: packages/admin/src/lib/api/multisite.ts:569
 #: packages/admin/src/lib/api/tasks.ts:122
 msgid "Failed to load people"
 msgstr ""
@@ -9631,6 +9707,10 @@ msgstr ""
 msgid "Failed to load review settings"
 msgstr ""
 
+#: packages/admin/src/lib/api/invitations.ts:39
+msgid "Failed to load roles"
+msgstr ""
+
 #: packages/admin/src/components/settings/SessionList.tsx:109
 #: packages/admin/src/lib/api/sessions.ts:27
 msgid "Failed to load sessions"
@@ -9640,11 +9720,11 @@ msgstr ""
 msgid "Failed to load setup"
 msgstr "Gagal memuat pengaturan"
 
-#: packages/admin/src/lib/api/multisite.ts:269
+#: packages/admin/src/lib/api/multisite.ts:274
 msgid "Failed to load site storage options"
 msgstr ""
 
-#: packages/admin/src/lib/api/multisite.ts:213
+#: packages/admin/src/lib/api/multisite.ts:218
 msgid "Failed to load sites"
 msgstr ""
 
@@ -9666,6 +9746,10 @@ msgstr ""
 msgid "Failed to load the calendar"
 msgstr "Gagal memuat kalender"
 
+#: packages/admin/src/components/users/CompanyUsers.tsx:166
+msgid "Failed to load the company"
+msgstr ""
+
 #: packages/admin/src/lib/api/dashboard-overview.ts:94
 msgid "Failed to load the dashboard"
 msgstr ""
@@ -9674,8 +9758,8 @@ msgstr ""
 msgid "Failed to load the dashboard overview"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1467
-#: packages/admin/src/lib/api/multisite.ts:480
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1471
+#: packages/admin/src/lib/api/multisite.ts:485
 msgid "Failed to load the email preview"
 msgstr ""
 
@@ -9684,7 +9768,7 @@ msgid "Failed to load the entry's release"
 msgstr ""
 
 #: packages/admin/src/components/multisite/GroupLibraryPage.tsx:83
-#: packages/admin/src/components/multisite/GroupLibraryPage.tsx:482
+#: packages/admin/src/components/multisite/GroupLibraryPage.tsx:490
 #: packages/admin/src/lib/api/group-media.ts:139
 #: packages/admin/src/lib/api/group-media.ts:158
 msgid "Failed to load the Group library"
@@ -9733,7 +9817,7 @@ msgid "Failed to load upload rules"
 msgstr ""
 
 #. placeholder {0}: usersQuery.error.message
-#: packages/admin/src/routes/users.tsx:237
+#: packages/admin/src/routes/users.tsx:263
 msgid "Failed to load users: {0}"
 msgstr "Gagal memuat pengguna: {0}"
 
@@ -9763,12 +9847,12 @@ msgid "Failed to notify the live site"
 msgstr ""
 
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:135
-#: packages/admin/src/lib/api/multisite.ts:527
+#: packages/admin/src/lib/api/multisite.ts:532
 msgid "Failed to open the site"
 msgstr ""
 
 #: packages/admin/src/lib/api/comments.ts:131
-#: packages/admin/src/router.tsx:3340
+#: packages/admin/src/router.tsx:3371
 msgid "Failed to perform bulk action"
 msgstr "Gagal menjalankan tindakan massal"
 
@@ -9807,7 +9891,7 @@ msgstr "Gagal membaca penggunaan kolom byline"
 msgid "Failed to read the backup file"
 msgstr ""
 
-#: packages/admin/src/router.tsx:4090
+#: packages/admin/src/router.tsx:4145
 msgid "Failed to register {slug}"
 msgstr "Gagal mendaftarkan {slug}"
 
@@ -9819,11 +9903,11 @@ msgstr "Gagal mendaftarkan tabel yang tidak tertaut"
 msgid "Failed to release the entry lock"
 msgstr "Gagal melepaskan kunci entri"
 
-#: packages/admin/src/lib/api/multisite.ts:656
+#: packages/admin/src/lib/api/multisite.ts:661
 msgid "Failed to remove access"
 msgstr ""
 
-#: packages/admin/src/lib/api/multisite.ts:450
+#: packages/admin/src/lib/api/multisite.ts:455
 msgid "Failed to remove member"
 msgstr ""
 
@@ -9848,7 +9932,7 @@ msgstr ""
 msgid "Failed to remove the repository"
 msgstr ""
 
-#: packages/admin/src/lib/api/multisite.ts:376
+#: packages/admin/src/lib/api/multisite.ts:381
 msgid "Failed to remove the team member"
 msgstr ""
 
@@ -9856,7 +9940,7 @@ msgstr ""
 msgid "Failed to remove the token"
 msgstr ""
 
-#: packages/admin/src/lib/api/multisite.ts:264
+#: packages/admin/src/lib/api/multisite.ts:269
 msgid "Failed to rename company"
 msgstr ""
 
@@ -9910,8 +9994,8 @@ msgstr "Gagal membalas"
 msgid "Failed to request changes"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1614
-#: packages/admin/src/lib/api/multisite.ts:467
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1618
+#: packages/admin/src/lib/api/multisite.ts:472
 msgid "Failed to resend the invitation"
 msgstr ""
 
@@ -9955,7 +10039,7 @@ msgstr ""
 #: packages/admin/src/components/ContentEditor.tsx:4042
 #: packages/admin/src/router.tsx:1064
 #: packages/admin/src/router.tsx:1920
-#: packages/admin/src/router.tsx:4284
+#: packages/admin/src/router.tsx:4339
 msgid "Failed to save"
 msgstr "Gagal menyimpan"
 
@@ -10017,11 +10101,11 @@ msgstr ""
 msgid "Failed to save the release"
 msgstr ""
 
-#: packages/admin/src/lib/api/multisite.ts:407
+#: packages/admin/src/lib/api/multisite.ts:412
 msgid "Failed to save the role"
 msgstr ""
 
-#: packages/admin/src/lib/api/multisite.ts:351
+#: packages/admin/src/lib/api/multisite.ts:356
 msgid "Failed to save the team"
 msgstr ""
 
@@ -10060,7 +10144,12 @@ msgstr "Gagal mengirimkan tautan pemulihan"
 msgid "Failed to send test email"
 msgstr "Gagal mengirimkan surel uji"
 
-#: packages/admin/src/lib/api/multisite.ts:492
+#: packages/admin/src/components/users/CompanyUsers.tsx:923
+#: packages/admin/src/lib/api/invitations.ts:74
+msgid "Failed to send the invitation"
+msgstr ""
+
+#: packages/admin/src/lib/api/multisite.ts:497
 msgid "Failed to send the test email"
 msgstr ""
 
@@ -10082,7 +10171,7 @@ msgstr ""
 msgid "Failed to sign out the session"
 msgstr ""
 
-#: packages/admin/src/lib/api/multisite.ts:573
+#: packages/admin/src/lib/api/multisite.ts:578
 msgid "Failed to sign the person out"
 msgstr ""
 
@@ -10106,7 +10195,7 @@ msgstr "Gagal memulai impor"
 msgid "Failed to submit for review"
 msgstr ""
 
-#: packages/admin/src/lib/api/multisite.ts:434
+#: packages/admin/src/lib/api/multisite.ts:439
 msgid "Failed to take the role back"
 msgstr ""
 
@@ -10236,11 +10325,11 @@ msgstr "Gagal memperbarui bagian"
 msgid "Failed to update settings"
 msgstr "Gagal memperbarui pengaturan"
 
-#: packages/admin/src/lib/api/multisite.ts:285
+#: packages/admin/src/lib/api/multisite.ts:290
 msgid "Failed to update site"
 msgstr ""
 
-#: packages/admin/src/router.tsx:3304
+#: packages/admin/src/router.tsx:3335
 msgid "Failed to update status"
 msgstr "Gagal memperbarui status"
 
@@ -10281,7 +10370,7 @@ msgstr "Gagal mengunggah berkas"
 msgid "Failed to upload media"
 msgstr "Gagal mengunggah media"
 
-#: packages/admin/src/lib/api/multisite.ts:314
+#: packages/admin/src/lib/api/multisite.ts:319
 msgid "Failed to upload the logo"
 msgstr ""
 
@@ -10380,7 +10469,7 @@ msgid "Fields created:"
 msgstr "Kolom dibuat:"
 
 #: packages/admin/src/components/FieldEditor.tsx:724
-#: packages/admin/src/components/multisite/GroupLibraryPage.tsx:433
+#: packages/admin/src/components/multisite/GroupLibraryPage.tsx:441
 msgid "File"
 msgstr "Berkas"
 
@@ -10411,7 +10500,7 @@ msgstr ""
 
 #: packages/admin/src/components/MediaDetailPanel.tsx:1468
 #: packages/admin/src/components/MediaDetailPanel.tsx:1473
-#: packages/admin/src/components/MediaLibrary.tsx:1231
+#: packages/admin/src/components/MediaLibrary.tsx:1235
 msgid "Filename"
 msgstr "Nama berkas"
 
@@ -10419,7 +10508,7 @@ msgstr "Nama berkas"
 msgid "Filename cannot be changed after upload"
 msgstr "Nama berkas tidak dapat diubah setelah unggahan"
 
-#: packages/admin/src/components/multisite/GroupLibraryPage.tsx:345
+#: packages/admin/src/components/multisite/GroupLibraryPage.tsx:353
 msgid "Filename, alt text, credit, licence or tag"
 msgstr ""
 
@@ -10470,7 +10559,7 @@ msgstr "Filter berdasarkan kapabilitas"
 msgid "Filter by collection"
 msgstr "Filter berdasarkan koleksi"
 
-#: packages/admin/src/components/ContentList.tsx:1290
+#: packages/admin/src/components/ContentList.tsx:1291
 msgid "Filter by date range: {rangeLabel}"
 msgstr "Filter berdasarkan rentang tanggal: {rangeLabel}"
 
@@ -10478,6 +10567,7 @@ msgstr "Filter berdasarkan rentang tanggal: {rangeLabel}"
 msgid "Filter by group"
 msgstr "Filter berdasarkan grup"
 
+#: packages/admin/src/components/users/CompanyUsers.tsx:339
 #: packages/admin/src/components/users/UserList.tsx:98
 msgid "Filter by role"
 msgstr "Filter berdasarkan peran"
@@ -10492,7 +10582,7 @@ msgstr "Filter berdasarkan sumber"
 msgid "Filter by status"
 msgstr "Filter berdasarkan status"
 
-#: packages/admin/src/components/MediaLibrary.tsx:980
+#: packages/admin/src/components/MediaLibrary.tsx:984
 #: packages/admin/src/components/MediaPickerModal.tsx:1432
 #: packages/admin/src/components/Redirects.tsx:731
 msgid "Filter by type"
@@ -10592,8 +10682,8 @@ msgstr ""
 #: packages/admin/src/components/MediaPickerModal.tsx:1341
 #: packages/admin/src/components/multisite/GroupAssetPanel.tsx:226
 #: packages/admin/src/components/multisite/GroupBulkEditDialog.tsx:139
-#: packages/admin/src/components/multisite/GroupLibraryPage.tsx:439
-#: packages/admin/src/router.tsx:3156
+#: packages/admin/src/components/multisite/GroupLibraryPage.tsx:447
+#: packages/admin/src/router.tsx:3186
 msgid "Folder"
 msgstr "Map"
 
@@ -10601,7 +10691,7 @@ msgstr "Map"
 msgid "Folder deleted"
 msgstr "Map dihapus"
 
-#: packages/admin/src/router.tsx:2935
+#: packages/admin/src/router.tsx:2965
 msgid "Folder no longer exists"
 msgstr "Map tidak ada lagi"
 
@@ -10625,15 +10715,15 @@ msgstr "Map berhasil disunting"
 msgid "Folder unavailable"
 msgstr "Map tidak tersedia"
 
-#: packages/admin/src/components/MediaLibrary.tsx:1040
+#: packages/admin/src/components/MediaLibrary.tsx:1044
 #: packages/admin/src/components/MediaPickerModal.tsx:1470
-#: packages/admin/src/components/multisite/GroupLibraryPage.tsx:287
+#: packages/admin/src/components/multisite/GroupLibraryPage.tsx:295
 msgid "Folders"
 msgstr "Map"
 
 #: packages/admin/src/components/MediaDetailPanel.tsx:1576
-#: packages/admin/src/components/MediaLibrary.tsx:1050
-#: packages/admin/src/components/MediaLibrary.tsx:1577
+#: packages/admin/src/components/MediaLibrary.tsx:1054
+#: packages/admin/src/components/MediaLibrary.tsx:1581
 #: packages/admin/src/components/MediaPickerModal.tsx:1475
 msgid "Folders could not be loaded."
 msgstr "Map tidak dapat dimuat."
@@ -10692,13 +10782,8 @@ msgstr ""
 msgid "Freeform"
 msgstr "Bebas"
 
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:531
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:535
-msgid "From"
-msgstr ""
-
 #. placeholder {0}: formatter.format(from)
-#: packages/admin/src/components/ContentList.tsx:1241
+#: packages/admin/src/components/ContentList.tsx:1242
 msgid "From {0}"
 msgstr "Dari {0}"
 
@@ -10762,12 +10847,12 @@ msgid "Gallery settings"
 msgstr "Pengaturan galeri"
 
 #: packages/admin/src/components/Settings.tsx:66
-#: packages/admin/src/router.tsx:3579
+#: packages/admin/src/router.tsx:3610
 msgid "General"
 msgstr "Umum"
 
 #: packages/admin/src/components/settings/GeneralSettings.tsx:319
-#: packages/admin/src/router.tsx:3578
+#: packages/admin/src/router.tsx:3609
 msgid "General Settings"
 msgstr "Pengaturan Umum"
 
@@ -10787,7 +10872,7 @@ msgstr "GitHub"
 msgid "GitHub access"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1525
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1529
 msgid "Give {label} a different role on a site, or keep their company role."
 msgstr ""
 
@@ -10857,7 +10942,7 @@ msgid "Go to block"
 msgstr "Pergi ke blok"
 
 #: packages/admin/src/components/WordPressImport.tsx:2542
-#: packages/admin/src/router.tsx:4638
+#: packages/admin/src/router.tsx:4693
 msgid "Go to Dashboard"
 msgstr "Pergi ke Dasbor"
 
@@ -10922,7 +11007,7 @@ msgstr ""
 msgid "GraphQL"
 msgstr "GraphQL"
 
-#: packages/admin/src/components/MediaLibrary.tsx:1000
+#: packages/admin/src/components/MediaLibrary.tsx:1004
 #: packages/admin/src/components/MediaPickerModal.tsx:1388
 msgid "Grid view"
 msgstr "Tampilan kisi"
@@ -10958,12 +11043,11 @@ msgstr ""
 #: packages/admin/src/components/MediaPickerModal.tsx:405
 #: packages/admin/src/components/MediaPickerModal.tsx:434
 #: packages/admin/src/components/multisite/GroupLibraryPage.tsx:65
-#: packages/admin/src/components/multisite/OrganizationsPage.tsx:147
-#: packages/admin/src/router.tsx:3873
+#: packages/admin/src/router.tsx:2925
 msgid "Group library"
 msgstr ""
 
-#: packages/admin/src/components/multisite/GroupLibraryPage.tsx:415
+#: packages/admin/src/components/multisite/GroupLibraryPage.tsx:423
 msgid "Group library assets"
 msgstr ""
 
@@ -10975,10 +11059,14 @@ msgstr ""
 msgid "Group media into a folder in the library."
 msgstr "Grupkan media menjadi map di pustaka."
 
+#: packages/admin/src/router.tsx:3683
+msgid "Group store"
+msgstr ""
+
 #: packages/admin/src/components/multisite/GroupAssetPanel.tsx:135
 #: packages/admin/src/components/multisite/GroupBulkEditDialog.tsx:77
-#: packages/admin/src/components/multisite/GroupLibraryPage.tsx:228
-#: packages/admin/src/components/multisite/GroupLibraryPage.tsx:642
+#: packages/admin/src/components/multisite/GroupLibraryPage.tsx:235
+#: packages/admin/src/components/multisite/GroupLibraryPage.tsx:650
 msgid "Group-wide"
 msgstr ""
 
@@ -11087,7 +11175,7 @@ msgid "Height"
 msgstr "Tinggi"
 
 #. placeholder {0}: org.name
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1130
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1134
 msgid ""
 "Hello,\n"
 "\n"
@@ -11137,7 +11225,7 @@ msgstr "Sembunyikan komentar"
 msgid "Hide earlier entries"
 msgstr "Sembunyikan entri sebelumnya"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1285
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1289
 msgid "Hide email preview"
 msgstr ""
 
@@ -11243,7 +11331,7 @@ msgstr "Host"
 msgid "Host and user are required."
 msgstr "Host dan pengguna diperlukan."
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:632
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:636
 #: packages/admin/src/components/multisite/SiteSettingsFields.tsx:257
 msgid "Hostnames"
 msgstr ""
@@ -11465,7 +11553,7 @@ msgstr "URL Gambar"
 
 #: packages/admin/src/components/AllowedTypesEditor.tsx:93
 #: packages/admin/src/components/editor/GalleryDetailPanel.tsx:256
-#: packages/admin/src/components/MediaLibrary.tsx:974
+#: packages/admin/src/components/MediaLibrary.tsx:978
 #: packages/admin/src/components/MediaPickerModal.tsx:442
 msgid "Images"
 msgstr "Gambar"
@@ -11489,7 +11577,7 @@ msgid "Implicit TLS (port 465)"
 msgstr "TLS implisit (port 465)"
 
 #: packages/admin/src/components/AdminCommandPalette.tsx:248
-#: packages/admin/src/components/MediaLibrary.tsx:862
+#: packages/admin/src/components/MediaLibrary.tsx:865
 #: packages/admin/src/components/settings/transfer/ImportSection.tsx:210
 #: packages/admin/src/components/Sidebar.tsx:703
 #: packages/admin/src/components/WordPressImport.tsx:749
@@ -11511,7 +11599,7 @@ msgstr "Impor paket situs"
 msgid "Import a site package into this site while it is empty, overwriting its initial setup. Admin includes this; choose it instead of Admin to give an agent narrower access."
 msgstr "Impor paket situs ke dalam situs ini saat kosong, menimpa penyiapan inisialnya. Admin menyertakan ini; pilih di tempat Admin untuk memberikan akses yang lebih sempit kepada agen."
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:788
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:792
 msgid "Import accounts"
 msgstr ""
 
@@ -11548,14 +11636,14 @@ msgstr "Impor Selesai dengan Galat"
 msgid "Import failed"
 msgstr "Impor gagal"
 
-#: packages/admin/src/components/MediaLibrary.tsx:858
-#: packages/admin/src/components/MediaLibrary.tsx:863
+#: packages/admin/src/components/MediaLibrary.tsx:861
+#: packages/admin/src/components/MediaLibrary.tsx:866
 #: packages/admin/src/components/MediaStorageImportDialog.tsx:144
 msgid "Import from storage"
 msgstr ""
 
 #: packages/admin/src/components/WordPressImport.tsx:759
-#: packages/admin/src/router.tsx:3787
+#: packages/admin/src/router.tsx:3828
 msgid "Import from WordPress"
 msgstr "Impor dari WordPress"
 
@@ -11591,7 +11679,7 @@ msgstr "Impor melalui EmDash Exporter"
 msgid "Imported"
 msgstr "Diimpor"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:698
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:702
 msgid "Imported {imported} accounts, {linked} already here"
 msgstr ""
 
@@ -11646,7 +11734,7 @@ msgstr "Mengimpor blok yang dapat digunakan kembali..."
 msgid "Importing terms and bylines"
 msgstr "Mengimpor istilah dan byline"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:788
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:792
 msgid "Importing..."
 msgstr ""
 
@@ -11654,7 +11742,7 @@ msgstr ""
 msgid "In \"{collection}\", an entry on the site and one in the backup both use the slug \"{detail}\"."
 msgstr ""
 
-#: packages/admin/src/components/multisite/GroupLibraryPage.tsx:236
+#: packages/admin/src/components/multisite/GroupLibraryPage.tsx:243
 msgid "In a brand kit"
 msgstr ""
 
@@ -11699,7 +11787,7 @@ msgstr "Tidak Kompatibel"
 msgid "Increase column width"
 msgstr "Tambahkan lebar kolom"
 
-#: packages/admin/src/components/MediaLibrary.tsx:906
+#: packages/admin/src/components/MediaLibrary.tsx:910
 msgid "Index existing content and keep Used in results up to date."
 msgstr "Indeks konten yang ada dan jaga agar Digunakan dalam hasil terbaru."
 
@@ -11877,7 +11965,7 @@ msgstr "Pemasangan tidak tersedia."
 #: packages/admin/src/components/plugin-store/SitePluginStorePage.tsx:130
 #: packages/admin/src/components/RegistryBrowse.tsx:242
 #: packages/admin/src/components/RegistryPluginDetail.tsx:631
-#: packages/admin/src/router.tsx:3648
+#: packages/admin/src/router.tsx:3681
 msgid "Installed"
 msgstr "Terpasang"
 
@@ -11924,36 +12012,47 @@ msgstr "Tautan tidak valid"
 msgid "Invalid port"
 msgstr "Port tidak valid"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1476
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1480
 msgid "Invitation email preview"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1741
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1745
 msgid "Invitation link"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1606
+#. placeholder {0}: result.email
+#: packages/admin/src/components/users/CompanyUsers.tsx:737
+msgid "Invitation renewed for {0}"
+msgstr ""
+
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1610
 msgid "Invitation renewed until {until}"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1596
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1600
 msgid "Invitation renewed, but the email wasn't sent"
 msgstr ""
 
+#: packages/admin/src/components/users/CompanyUsers.tsx:939
+msgid "Invitation sent"
+msgstr ""
+
 #. placeholder {0}: result.email
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1589
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1593
+#: packages/admin/src/components/users/CompanyUsers.tsx:736
 msgid "Invitation sent to {0}"
 msgstr ""
 
-#: packages/admin/src/routes/users.tsx:159
+#: packages/admin/src/routes/users.tsx:172
 msgid "Invitation sent to {email}"
 msgstr "Undangan dikirimkan ke {email}"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:197
+#: packages/admin/src/components/users/CompanyUsers.tsx:180
+#: packages/admin/src/components/users/CompanyUsers.tsx:952
 msgid "Invitations"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1170
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1174
 msgid "Invitations sent"
 msgstr ""
 
@@ -11969,6 +12068,15 @@ msgstr "Undangan kedaluwarsa"
 msgid "Invite Link Created"
 msgstr "Tautan Undangan Dibuat"
 
+#: packages/admin/src/components/users/CompanyUsers.tsx:1077
+msgid "Invite more"
+msgstr ""
+
+#: packages/admin/src/components/users/CompanyUsers.tsx:207
+#: packages/admin/src/components/users/CompanyUsers.tsx:946
+msgid "Invite people"
+msgstr ""
+
 #: packages/admin/src/components/users/InviteUserModal.tsx:144
 #: packages/admin/src/components/users/UserList.tsx:77
 msgid "Invite User"
@@ -11982,7 +12090,7 @@ msgstr "Validasi undangan gagal"
 msgid "Invite your first team member"
 msgstr "Undang anggota tim pertama Anda"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1378
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1382
 msgid "Invited"
 msgstr ""
 
@@ -12035,7 +12143,7 @@ msgstr "Itu memiliki pemformatan yang tidak dapat disimpan penyunting ini."
 msgid "It is stored by the authenticator or credential manager you selected in the secure system prompt."
 msgstr "Disimpan oleh otentikator atau pengelola kredensial yang Anda pilih dalam perintah sistem yang aman."
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1590
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1594
 msgid "It now expires {until}."
 msgstr ""
 
@@ -12148,12 +12256,12 @@ msgstr "Bergabung..."
 msgid "Joining…"
 msgstr "Bergabung…"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1731
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1735
 msgid "Joins"
 msgstr ""
 
 #. placeholder {0}: teamNames(invite.teamIds)
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1687
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1691
 msgid "Joins {0}"
 msgstr ""
 
@@ -12341,6 +12449,7 @@ msgid "Last seen"
 msgstr "Terakhir dilihat"
 
 #: packages/admin/src/components/multisite/PeoplePage.tsx:136
+#: packages/admin/src/components/users/CompanyUsers.tsx:362
 msgid "Last sign-in"
 msgstr ""
 
@@ -12432,10 +12541,10 @@ msgstr "Kiri"
 msgid "Let people approve their own work"
 msgstr ""
 
-#: packages/admin/src/components/MediaLibrary.tsx:358
-#: packages/admin/src/components/MediaLibrary.tsx:483
-#: packages/admin/src/components/MediaLibrary.tsx:793
-#: packages/admin/src/components/MediaLibrary.tsx:1360
+#: packages/admin/src/components/MediaLibrary.tsx:361
+#: packages/admin/src/components/MediaLibrary.tsx:486
+#: packages/admin/src/components/MediaLibrary.tsx:796
+#: packages/admin/src/components/MediaLibrary.tsx:1364
 #: packages/admin/src/components/MediaPickerModal.tsx:404
 #: packages/admin/src/components/MediaPickerModal.tsx:428
 msgid "Library"
@@ -12443,7 +12552,7 @@ msgstr "Pustaka"
 
 #: packages/admin/src/components/multisite/GroupAssetPanel.tsx:207
 #: packages/admin/src/components/multisite/GroupBulkEditDialog.tsx:127
-#: packages/admin/src/components/multisite/GroupLibraryPage.tsx:445
+#: packages/admin/src/components/multisite/GroupLibraryPage.tsx:453
 msgid "Licence"
 msgstr ""
 
@@ -12455,7 +12564,7 @@ msgstr ""
 #: packages/admin/src/components/MediaPickerModal.tsx:1621
 #: packages/admin/src/components/MediaPickerModal.tsx:1672
 #: packages/admin/src/components/multisite/GroupAssetPanel.tsx:175
-#: packages/admin/src/components/multisite/GroupLibraryPage.tsx:646
+#: packages/admin/src/components/multisite/GroupLibraryPage.tsx:654
 msgid "Licence expired"
 msgstr ""
 
@@ -12584,7 +12693,7 @@ msgstr "Cantumkan setiap opsi hanya sekali."
 msgid "List this page in the sitemap, which search engines and feeds read to find pages"
 msgstr ""
 
-#: packages/admin/src/components/MediaLibrary.tsx:1009
+#: packages/admin/src/components/MediaLibrary.tsx:1013
 #: packages/admin/src/components/MediaPickerModal.tsx:1398
 msgid "List view"
 msgstr "Tampilan daftar"
@@ -12624,7 +12733,7 @@ msgstr ""
 
 #: packages/admin/src/components/ContentPickerModal.tsx:381
 #: packages/admin/src/components/MarketplaceBrowse.tsx:200
-#: packages/admin/src/components/MediaLibrary.tsx:1337
+#: packages/admin/src/components/MediaLibrary.tsx:1341
 #: packages/admin/src/components/MediaPickerModal.tsx:1692
 #: packages/admin/src/components/MediaUsedIn.tsx:248
 #: packages/admin/src/components/multisite/SiteSettingsFields.tsx:209
@@ -12638,14 +12747,14 @@ msgstr "Muat lebih banyak"
 
 #: packages/admin/src/components/ContentList.tsx:964
 #: packages/admin/src/components/ContentList.tsx:1027
-#: packages/admin/src/components/MediaLibrary.tsx:1353
+#: packages/admin/src/components/MediaLibrary.tsx:1357
 #: packages/admin/src/components/users/UserList.tsx:182
 msgid "Load More"
 msgstr "Muat Lebih Banyak"
 
 #: packages/admin/src/components/MediaDetailPanel.tsx:1595
-#: packages/admin/src/components/MediaLibrary.tsx:1080
-#: packages/admin/src/components/MediaLibrary.tsx:1280
+#: packages/admin/src/components/MediaLibrary.tsx:1084
+#: packages/admin/src/components/MediaLibrary.tsx:1284
 #: packages/admin/src/components/MediaPickerModal.tsx:1524
 msgid "Load more folders"
 msgstr "Muat lebih banyak map"
@@ -12657,7 +12766,7 @@ msgstr "Muat pratinjau"
 #: packages/admin/src/components/calendar/CalendarToolbar.tsx:113
 #: packages/admin/src/components/ContentEditor.tsx:3451
 #: packages/admin/src/components/dashboard/AllCompanies.tsx:228
-#: packages/admin/src/router.tsx:4593
+#: packages/admin/src/router.tsx:4648
 msgid "Loading"
 msgstr "Memuat"
 
@@ -12686,8 +12795,8 @@ msgstr "Memuat koleksi..."
 msgid "Loading comments..."
 msgstr "Memuat komentar..."
 
-#: packages/admin/src/router.tsx:4595
-#: packages/admin/src/router.tsx:4607
+#: packages/admin/src/router.tsx:4650
+#: packages/admin/src/router.tsx:4662
 msgid "Loading configuration..."
 msgstr "Memuat konfigurasi..."
 
@@ -12703,8 +12812,8 @@ msgstr "Memuat penyunting..."
 msgid "Loading exports…"
 msgstr "Memuat ekspor…"
 
-#: packages/admin/src/components/MediaLibrary.tsx:1024
-#: packages/admin/src/components/MediaLibrary.tsx:1248
+#: packages/admin/src/components/MediaLibrary.tsx:1028
+#: packages/admin/src/components/MediaLibrary.tsx:1252
 #: packages/admin/src/components/MediaPickerModal.tsx:1493
 msgid "Loading folders"
 msgstr "Memuat map"
@@ -12749,7 +12858,7 @@ msgstr "Memuat pengaya..."
 msgid "Loading preview"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1462
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1466
 msgid "Loading preview..."
 msgstr ""
 
@@ -12821,11 +12930,11 @@ msgstr "Memuat widget..."
 #: packages/admin/src/components/MediaDetailPanel.tsx:634
 #: packages/admin/src/components/MediaDetailPanel.tsx:636
 #: packages/admin/src/components/MediaDetailPanel.tsx:1783
-#: packages/admin/src/components/MediaLibrary.tsx:1353
+#: packages/admin/src/components/MediaLibrary.tsx:1357
 #: packages/admin/src/components/MediaUsedIn.tsx:245
 #: packages/admin/src/components/multisite/BrandKitPanel.tsx:72
 #: packages/admin/src/components/multisite/GroupLibraryPage.tsx:73
-#: packages/admin/src/components/multisite/GroupLibraryPage.tsx:475
+#: packages/admin/src/components/multisite/GroupLibraryPage.tsx:483
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:163
 #: packages/admin/src/components/multisite/SiteSettingsFields.tsx:173
 #: packages/admin/src/components/multisite/SiteSettingsFields.tsx:209
@@ -12852,6 +12961,7 @@ msgstr "Memuat widget..."
 #: packages/admin/src/components/ThemeMarketplaceBrowse.tsx:170
 #: packages/admin/src/components/ThemeMarketplaceBrowse.tsx:244
 #: packages/admin/src/components/ThemeMarketplaceDetail.tsx:143
+#: packages/admin/src/components/users/CompanyUsers.tsx:158
 #: packages/admin/src/components/users/SitePermissionsPanel.tsx:71
 #: packages/admin/src/components/users/UserList.tsx:171
 #: packages/admin/src/routes/bylines.tsx:510
@@ -12964,7 +13074,7 @@ msgstr ""
 msgid "Lowercase letters, numbers and underscores. Reference fields store this."
 msgstr "Huruf kecil, angka, dan garis bawah. Kolom referensi menyimpan ini."
 
-#: packages/admin/src/components/multisite/OrganizationsPage.tsx:210
+#: packages/admin/src/components/multisite/OrganizationsPage.tsx:193
 msgid "Lowercase letters, numbers, and hyphens."
 msgstr ""
 
@@ -12990,7 +13100,7 @@ msgid "Make primary"
 msgstr ""
 
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:422
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:477
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:481
 #: packages/admin/src/components/Sidebar.tsx:477
 msgid "Manage"
 msgstr "Kelola"
@@ -13021,7 +13131,7 @@ msgstr ""
 msgid "Manage installed plugins. Enable or disable plugins to control their functionality."
 msgstr "Kelola pengaya yang terpasang. Aktifkan atau nonaktifkan pengaya untuk mengontrol fungsinya."
 
-#: packages/admin/src/routes/users.tsx:66
+#: packages/admin/src/routes/users.tsx:70
 msgid "Manage members"
 msgstr ""
 
@@ -13123,11 +13233,11 @@ msgstr "Markdown"
 msgid "Marketplace"
 msgstr "Marketplace"
 
-#: packages/admin/src/router.tsx:3775
+#: packages/admin/src/router.tsx:3816
 msgid "Marketplace browsing is no longer available."
 msgstr "Penjelajahan Marketplace tidak lagi tersedia."
 
-#: packages/admin/src/router.tsx:3748
+#: packages/admin/src/router.tsx:3789
 msgid "Marketplace browsing is no longer available. Manage installed plugins from Plugins."
 msgstr "Penjelajahan Marketplace tidak lagi tersedia. Kelola pengaya yang terpasang dari Pengaya."
 
@@ -13188,6 +13298,7 @@ msgstr "MDX"
 #: packages/admin/src/components/WordPressImport.tsx:1229
 #: packages/admin/src/components/WordPressImport.tsx:1422
 #: packages/admin/src/router.tsx:2893
+#: packages/admin/src/router.tsx:3915
 msgid "Media"
 msgstr "Media"
 
@@ -13236,7 +13347,8 @@ msgid "visualEditing.mediaLibrary"
 msgstr "Pustaka Media"
 
 #: packages/admin/src/components/AdminCommandPalette.tsx:175
-#: packages/admin/src/components/MediaLibrary.tsx:849
+#: packages/admin/src/components/MediaLibrary.tsx:852
+#: packages/admin/src/components/multisite/GroupLibraryPage.tsx:65
 msgid "Media Library"
 msgstr "Pustaka Media"
 
@@ -13248,7 +13360,7 @@ msgstr "Tautan media telah dibuat relatif"
 msgid "Media list"
 msgstr ""
 
-#: packages/admin/src/components/MediaLibrary.tsx:1346
+#: packages/admin/src/components/MediaLibrary.tsx:1350
 #: packages/admin/src/components/MediaPickerModal.tsx:1726
 msgid "Media pagination"
 msgstr "Paginasi media"
@@ -13261,21 +13373,21 @@ msgstr "Baca Media"
 msgid "Media results"
 msgstr "Hasil media"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:652
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:656
 msgid "Media storage"
 msgstr ""
 
-#: packages/admin/src/router.tsx:3408
+#: packages/admin/src/router.tsx:3439
 msgid "Media Usage"
 msgstr "Penggunaan Media"
 
 #: packages/admin/src/components/Settings.tsx:96
 #: packages/admin/src/components/settings/MediaUsageSettings.tsx:299
-#: packages/admin/src/router.tsx:3409
+#: packages/admin/src/router.tsx:3440
 msgid "Media usage tracking"
 msgstr "Pelacakan penggunaan media"
 
-#: packages/admin/src/components/MediaLibrary.tsx:903
+#: packages/admin/src/components/MediaLibrary.tsx:907
 msgid "Media usage tracking is indexing existing content"
 msgstr "Pelacakan penggunaan media sedang mengindeks konten yang ada"
 
@@ -13287,11 +13399,11 @@ msgstr "Pelacakan penggunaan media mati"
 msgid "Media usage tracking is ready"
 msgstr "Pelacakan penggunaan media siap"
 
-#: packages/admin/src/components/MediaLibrary.tsx:904
+#: packages/admin/src/components/MediaLibrary.tsx:908
 msgid "Media usage tracking is setting up"
 msgstr "Pelacakan penggunaan media disiapkan"
 
-#: packages/admin/src/components/MediaLibrary.tsx:901
+#: packages/admin/src/components/MediaLibrary.tsx:905
 msgid "Media usage tracking needs attention"
 msgstr "Pelacakan penggunaan media perlu perhatian"
 
@@ -13307,9 +13419,8 @@ msgstr "Judul bagian sedang"
 msgid "Member"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:193
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:987
-#: packages/admin/src/components/multisite/OrganizationsPage.tsx:112
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:991
+#: packages/admin/src/components/multisite/OrganizationsPage.tsx:108
 #: packages/admin/src/components/multisite/TeamsSection.tsx:96
 #: packages/admin/src/components/multisite/TeamsSection.tsx:290
 msgid "Members"
@@ -13391,7 +13502,7 @@ msgstr "Menu diganti nama"
 #: packages/admin/src/components/settings/transfer/labels.ts:28
 #: packages/admin/src/components/Sidebar.tsx:580
 #: packages/admin/src/components/WordPressImport.tsx:1233
-#: packages/admin/src/router.tsx:3795
+#: packages/admin/src/router.tsx:3836
 msgid "Menus"
 msgstr "Menu"
 
@@ -13408,7 +13519,7 @@ msgstr "Kelola Menu"
 msgid "Merge selected cells"
 msgstr "Gabungkan sel yang dipilih"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1195
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1199
 msgid "Message"
 msgstr ""
 
@@ -13471,7 +13582,7 @@ msgstr "Menit"
 msgid "Missing"
 msgstr ""
 
-#: packages/admin/src/components/MediaLibrary.tsx:975
+#: packages/admin/src/components/MediaLibrary.tsx:979
 msgid "Missing alt text"
 msgstr ""
 
@@ -13577,7 +13688,7 @@ msgstr "Lebih dari satu postingan cocok dengan tautan ini"
 msgid "Most Popular"
 msgstr "Terpopuler"
 
-#: packages/admin/src/components/ContentList.tsx:1732
+#: packages/admin/src/components/ContentList.tsx:1733
 msgid "Move \"{title}\" to trash? You can restore it later."
 msgstr "Pindahkan \"{title}\" ke tempat sampah? Anda dapat memulihkannya nanti."
 
@@ -13651,20 +13762,20 @@ msgid "Move to top"
 msgstr "Pindahkan ke atas"
 
 #: packages/admin/src/components/ContentList.tsx:750
-#: packages/admin/src/components/ContentList.tsx:1725
+#: packages/admin/src/components/ContentList.tsx:1726
 msgid "Move to trash"
 msgstr "Pindahkan ke tempat sampah"
 
 #: packages/admin/src/components/ContentList.tsx:759
 #: packages/admin/src/components/ContentList.tsx:760
-#: packages/admin/src/components/ContentList.tsx:1733
+#: packages/admin/src/components/ContentList.tsx:1734
 #: packages/admin/src/components/ContentSettingsPanel.tsx:1442
 #: packages/admin/src/components/ContentSettingsPanel.tsx:1449
 msgid "Move to Trash"
 msgstr "Pindahkan ke Tempat Sampah"
 
 #: packages/admin/src/components/ContentList.tsx:754
-#: packages/admin/src/components/ContentList.tsx:1731
+#: packages/admin/src/components/ContentList.tsx:1732
 #: packages/admin/src/components/ContentSettingsPanel.tsx:1447
 msgid "Move to Trash?"
 msgstr "Pindahkan ke Tempat Sampah?"
@@ -13753,7 +13864,7 @@ msgid "Moved an image"
 msgstr "Gambar dipindahkan"
 
 #. placeholder {0}: folder.name
-#: packages/admin/src/components/MediaLibrary.tsx:672
+#: packages/admin/src/components/MediaLibrary.tsx:675
 msgid "Moved to {0}"
 msgstr "Dipindahkan ke {0}"
 
@@ -13784,7 +13895,7 @@ msgstr "Pindahkan {label} telah dibatalkan."
 msgid "Moving from another EmDash site?"
 msgstr "Pindahkan dari situs EmDash lain?"
 
-#: packages/admin/src/components/ContentList.tsx:1734
+#: packages/admin/src/components/ContentList.tsx:1735
 #: packages/admin/src/components/ContentSettingsPanel.tsx:1450
 msgid "Moving to trash..."
 msgstr "Memindahkan ke sampah..."
@@ -13812,12 +13923,12 @@ msgstr "Blog Hebat Saya"
 #: packages/admin/src/components/MenuList.tsx:220
 #: packages/admin/src/components/MenuList.tsx:223
 #: packages/admin/src/components/multisite/BrandKitPanel.tsx:109
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:309
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:612
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:753
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:947
-#: packages/admin/src/components/multisite/OrganizationsPage.tsx:95
-#: packages/admin/src/components/multisite/OrganizationsPage.tsx:199
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:307
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:616
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:757
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:951
+#: packages/admin/src/components/multisite/OrganizationsPage.tsx:91
+#: packages/admin/src/components/multisite/OrganizationsPage.tsx:182
 #: packages/admin/src/components/multisite/RolesSection.tsx:381
 #: packages/admin/src/components/multisite/TeamsSection.tsx:212
 #: packages/admin/src/components/releases/ReleaseFormDialog.tsx:104
@@ -13836,7 +13947,7 @@ msgstr "Blog Hebat Saya"
 msgid "Name"
 msgstr "Nama"
 
-#: packages/admin/src/components/multisite/GroupLibraryPage.tsx:282
+#: packages/admin/src/components/multisite/GroupLibraryPage.tsx:290
 msgid "Name a storage for the Group library in multiSite.groupLibrary in the EmDash configuration to add files."
 msgstr ""
 
@@ -13848,7 +13959,7 @@ msgstr ""
 msgid "Name or email"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationsPage.tsx:182
+#: packages/admin/src/components/multisite/OrganizationsPage.tsx:165
 msgid "Name or slug"
 msgstr ""
 
@@ -13908,6 +14019,7 @@ msgstr ""
 #: packages/admin/src/components/dashboard/AllCompanies.tsx:153
 #: packages/admin/src/components/multisite/PeoplePage.tsx:142
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:257
+#: packages/admin/src/components/users/CompanyUsers.tsx:427
 #: packages/admin/src/components/users/UserDetail.tsx:240
 #: packages/admin/src/components/users/UserList.tsx:198
 #: packages/plugins/forms/src/admin.tsx:501
@@ -13958,8 +14070,8 @@ msgstr "Kolom byline baru"
 msgid "New collection"
 msgstr "Koleksi baru"
 
-#: packages/admin/src/components/multisite/OrganizationsPage.tsx:152
-#: packages/admin/src/components/multisite/OrganizationsPage.tsx:192
+#: packages/admin/src/components/multisite/OrganizationsPage.tsx:137
+#: packages/admin/src/components/multisite/OrganizationsPage.tsx:175
 msgid "New company"
 msgstr ""
 
@@ -13967,7 +14079,7 @@ msgstr ""
 msgid "New content"
 msgstr "Konten baru"
 
-#: packages/admin/src/router.tsx:4133
+#: packages/admin/src/router.tsx:4188
 msgid "New content type"
 msgstr "Tipe konten baru"
 
@@ -13988,7 +14100,7 @@ msgstr ""
 msgid "New field"
 msgstr "Kolom baru"
 
-#: packages/admin/src/components/MediaLibrary.tsx:875
+#: packages/admin/src/components/MediaLibrary.tsx:878
 msgid "New folder"
 msgstr "Map baru"
 
@@ -14091,7 +14203,7 @@ msgstr "Bulan selanjutnya"
 #: packages/admin/src/components/ContentList.tsx:952
 #: packages/admin/src/components/ListPaginationFooter.tsx:111
 #: packages/admin/src/components/MediaPickerModal.tsx:1729
-#: packages/admin/src/components/multisite/GroupLibraryPage.tsx:520
+#: packages/admin/src/components/multisite/GroupLibraryPage.tsx:528
 #: packages/admin/src/components/multisite/RolesSection.tsx:201
 #: packages/admin/src/components/PagedDataTable.tsx:563
 msgid "Next page"
@@ -14111,7 +14223,7 @@ msgstr "Selanjutnya, {0} akan dibuka"
 msgid "Next, the browser's passkey window will open"
 msgstr "Selanjutnya, jendela kunci sandi peramban akan dibuka"
 
-#: packages/admin/src/components/ContentList.tsx:1751
+#: packages/admin/src/components/ContentList.tsx:1752
 #: packages/admin/src/components/users/UserDetail.tsx:246
 #: packages/admin/src/routes/byline-schema.tsx:419
 msgid "No"
@@ -14139,9 +14251,11 @@ msgstr "Tidak ada {label} yang ditemukan."
 msgid "No 404 errors recorded yet."
 msgstr "Belum ada galat 404 tercatat."
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:827
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:841
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:831
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:845
 #: packages/admin/src/components/multisite/PeoplePage.tsx:112
+#: packages/admin/src/components/users/CompanyUsers.tsx:126
+#: packages/admin/src/components/users/CompanyUsers.tsx:607
 #: packages/admin/src/components/users/SitePermissionsPanel.tsx:180
 #: packages/admin/src/components/users/SitePermissionsPanel.tsx:202
 msgid "No access"
@@ -14156,7 +14270,7 @@ msgid "No activity yet"
 msgstr ""
 
 #: packages/admin/src/components/media/MediaBrowserItems.tsx:73
-#: packages/admin/src/components/MediaLibrary.tsx:1864
+#: packages/admin/src/components/MediaLibrary.tsx:1868
 msgid "No alt text"
 msgstr "Tidak ada teks alt"
 
@@ -14172,7 +14286,7 @@ msgstr ""
 msgid "No approved comments yet."
 msgstr "Belum ada komentar disetujui."
 
-#: packages/admin/src/components/multisite/GroupLibraryPage.tsx:487
+#: packages/admin/src/components/multisite/GroupLibraryPage.tsx:495
 msgid "No assets match."
 msgstr ""
 
@@ -14239,7 +14353,7 @@ msgstr "Belum ada byline"
 msgid "No changes"
 msgstr "Tidak ada perubahan"
 
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:307
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:308
 msgid "No changes match these filters."
 msgstr ""
 
@@ -14259,7 +14373,7 @@ msgstr "Tidak ada komentar yang menunggu moderasi."
 msgid "No comments match your filters."
 msgstr "Tidak ada komentar yang cocok dengan filter."
 
-#: packages/admin/src/components/multisite/OrganizationsPage.tsx:172
+#: packages/admin/src/components/multisite/OrganizationsPage.tsx:155
 msgid "No companies match."
 msgstr ""
 
@@ -14267,7 +14381,7 @@ msgstr ""
 msgid "No companies yet"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationsPage.tsx:174
+#: packages/admin/src/components/multisite/OrganizationsPage.tsx:157
 msgid "No companies yet. Create one to add sites and members."
 msgstr ""
 
@@ -14321,7 +14435,7 @@ msgid "No detailed description available."
 msgstr "Tidak ada deskripsi rincian tersedia."
 
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:408
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:466
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:470
 #: packages/admin/src/components/multisite/SiteSwitcher.tsx:57
 msgid "No domain yet"
 msgstr ""
@@ -14391,6 +14505,10 @@ msgstr "Tidak ada kecocokan persis di situs ini"
 msgid "No expiry"
 msgstr "Tidak ada kedaluwarsa"
 
+#: packages/admin/src/components/users/CompanyUsers.tsx:645
+msgid "No extra access."
+msgstr ""
+
 #: packages/admin/src/components/RelationsPanel.tsx:182
 msgid "No field on this content type uses it yet"
 msgstr "Belum ada kolom di tipe konten ini yang menggunakannya"
@@ -14431,7 +14549,7 @@ msgstr ""
 msgid "No group"
 msgstr "Tidak ada grup"
 
-#: packages/admin/src/components/multisite/GroupLibraryPage.tsx:281
+#: packages/admin/src/components/multisite/GroupLibraryPage.tsx:289
 msgid "No Group library storage"
 msgstr ""
 
@@ -14461,7 +14579,7 @@ msgstr "Belum ada gambar di galeri ini."
 msgid "No installable releases"
 msgstr "Tidak ada rilis yang dapat diinstal"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1719
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1723
 msgid "No invitations match."
 msgstr ""
 
@@ -14518,8 +14636,8 @@ msgstr "Tidak ada byline yang cocok."
 msgid "No matching content found."
 msgstr "Tidak ditemukan ada konten yang cocok."
 
-#: packages/admin/src/components/MediaLibrary.tsx:1099
-#: packages/admin/src/components/MediaLibrary.tsx:1143
+#: packages/admin/src/components/MediaLibrary.tsx:1103
+#: packages/admin/src/components/MediaLibrary.tsx:1147
 msgid "No matching media"
 msgstr "Tidak ada media yang cocok"
 
@@ -14540,16 +14658,16 @@ msgstr "Tidak ada zona waktu yang cocok"
 msgid "No maximum"
 msgstr "Tidak ada maksimum"
 
-#: packages/admin/src/components/MediaLibrary.tsx:1166
+#: packages/admin/src/components/MediaLibrary.tsx:1170
 msgid "No media available from this provider."
 msgstr "Tidak ada media tersedia dari penyedia ini."
 
-#: packages/admin/src/components/MediaLibrary.tsx:1165
+#: packages/admin/src/components/MediaLibrary.tsx:1169
 #: packages/admin/src/components/MediaPickerModal.tsx:1562
 msgid "No media found"
 msgstr "Tidak ada media ditemukan"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1010
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1014
 msgid "No members match."
 msgstr ""
 
@@ -14557,7 +14675,7 @@ msgstr ""
 msgid "No members yet"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1010
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1014
 msgid "No members yet."
 msgstr ""
 
@@ -14598,6 +14716,10 @@ msgstr ""
 msgid "No one is in this team yet."
 msgstr ""
 
+#: packages/admin/src/components/users/CompanyUsers.tsx:371
+msgid "No one matches these filters."
+msgstr ""
+
 #: packages/admin/src/components/multisite/PeoplePage.tsx:177
 msgid "No one matches."
 msgstr ""
@@ -14635,7 +14757,8 @@ msgstr "Tidak ada kunci sandi terdaftar"
 msgid "No passkeys registered yet."
 msgstr "Belum ada kunci sandi terdaftar."
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1719
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1723
+#: packages/admin/src/components/users/CompanyUsers.tsx:762
 msgid "No pending invitations."
 msgstr ""
 
@@ -14651,7 +14774,7 @@ msgstr "Tidak ada pengaya dikonfigurasikan"
 msgid "No plugins found"
 msgstr "Tidak ada pengaya yang ditemukan"
 
-#: packages/admin/src/components/plugin-store/DeploymentPluginStorePage.tsx:382
+#: packages/admin/src/components/plugin-store/DeploymentPluginStorePage.tsx:383
 msgid "No plugins found yet. Add a repository and a token, then check for updates."
 msgstr ""
 
@@ -14748,7 +14871,7 @@ msgstr ""
 msgid "No site uses this asset yet. The URL stays the same."
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:502
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:506
 msgid "No sites match."
 msgstr ""
 
@@ -14760,11 +14883,11 @@ msgstr ""
 msgid "No sites yet."
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:505
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:509
 msgid "No sites yet. A Group admin can add them."
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:504
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:508
 msgid "No sites yet. Add one to start publishing."
 msgstr ""
 
@@ -14873,6 +14996,8 @@ msgstr "Non-tamu"
 #: packages/admin/src/components/multisite/RolesSection.tsx:345
 #: packages/admin/src/components/multisite/RolesSection.tsx:350
 #: packages/admin/src/components/PortableTextEditor.tsx:4414
+#: packages/admin/src/components/users/CompanyUsers.tsx:419
+#: packages/admin/src/components/users/CompanyUsers.tsx:423
 #: packages/plugins/forms/src/admin.tsx:628
 msgid "None"
 msgstr "Tidak ada"
@@ -14895,7 +15020,7 @@ msgid "noreply@example.com"
 msgstr "noreply@example.com"
 
 #. placeholder {0}: parsed.invalid.join(", ")
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1243
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1247
 msgid "Not an email address: {0}"
 msgstr ""
 
@@ -14906,6 +15031,10 @@ msgstr ""
 #: packages/admin/src/components/RegistryPluginDetail.tsx:718
 msgid "Not compatible with this environment"
 msgstr "Tidak kompatibel dengan lingkungan ini"
+
+#: packages/admin/src/components/users/CompanyUsers.tsx:940
+msgid "Not emailed. Send them the link."
+msgstr ""
 
 #: packages/admin/src/components/multisite/RolesSection.tsx:251
 msgid "Not given to anyone"
@@ -14946,11 +15075,11 @@ msgstr "Tidak disimpan"
 msgid "Not saved yet"
 msgstr "Belum disimpan"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1373
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1377
 msgid "Not sent"
 msgstr ""
 
-#: packages/admin/src/components/ContentList.tsx:1750
+#: packages/admin/src/components/ContentList.tsx:1751
 #: packages/admin/src/components/PluginSettings.tsx:330
 #: packages/admin/src/components/settings/GeneralSettings.tsx:401
 #: packages/admin/src/components/settings/LandingPageSetting.tsx:62
@@ -15121,7 +15250,7 @@ msgstr "Nyala"
 msgid "visualEditing.onField"
 msgstr "Pada {field}"
 
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:361
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:362
 msgid "on {siteName}"
 msgstr ""
 
@@ -15151,7 +15280,7 @@ msgstr "Satu"
 msgid "One MIME type per line, such as image/png. End a line with a slash, such as video/, to allow every type in that group."
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1236
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1240
 msgid "One per line, or separated by commas."
 msgstr ""
 
@@ -15224,7 +15353,7 @@ msgid "Open"
 msgstr "Buka"
 
 #. placeholder {0}: org.name
-#: packages/admin/src/components/multisite/OrganizationsPage.tsx:168
+#: packages/admin/src/components/multisite/OrganizationsPage.tsx:151
 msgid "Open {0}"
 msgstr ""
 
@@ -15247,8 +15376,8 @@ msgstr ""
 
 #. placeholder {0}: folder.name
 #: packages/admin/src/components/media/MediaBrowserItems.tsx:208
-#: packages/admin/src/components/MediaLibrary.tsx:1468
-#: packages/admin/src/components/MediaLibrary.tsx:1534
+#: packages/admin/src/components/MediaLibrary.tsx:1472
+#: packages/admin/src/components/MediaLibrary.tsx:1538
 msgid "Open folder {0}"
 msgstr "Buka map {0}"
 
@@ -15261,11 +15390,11 @@ msgstr "Buka di admin"
 msgid "Open in editor"
 msgstr "Buka di penyunting"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1210
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1214
 msgid "Open in email app"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1207
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1211
 msgid "Open in Gmail"
 msgstr ""
 
@@ -15299,7 +15428,7 @@ msgstr "Buka hanya baca"
 msgid "Open release"
 msgstr ""
 
-#: packages/admin/src/components/MediaLibrary.tsx:909
+#: packages/admin/src/components/MediaLibrary.tsx:913
 msgid "Open setup"
 msgstr "Buka penyiapan"
 
@@ -15382,11 +15511,11 @@ msgstr "Tooltip opsional saat melayang"
 msgid "Optional. Leave empty for the whole collection."
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:633
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:637
 msgid "Optional. One per line; the first is the site's main address. Point each domain at this deployment."
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1255
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1259
 msgid "Optional. Someone invited joins these teams when they accept."
 msgstr ""
 
@@ -15434,7 +15563,7 @@ msgstr "Atau unggah berkas ekspor"
 msgid "or upload directly"
 msgstr "atau unggah langsung"
 
-#: packages/admin/src/components/ContentList.tsx:1451
+#: packages/admin/src/components/ContentList.tsx:1452
 msgid "Order"
 msgstr "Urutan"
 
@@ -15551,11 +15680,11 @@ msgstr ""
 msgid "Page {page} of {pageCount}"
 msgstr ""
 
-#: packages/admin/src/router.tsx:4490
+#: packages/admin/src/router.tsx:4545
 msgid "Page not found"
 msgstr "Halaman tidak ditemukan"
 
-#: packages/admin/src/router.tsx:4633
+#: packages/admin/src/router.tsx:4688
 msgid "Page Not Found"
 msgstr "Halaman Tidak Ditemukan"
 
@@ -15602,7 +15731,7 @@ msgid "Parent"
 msgstr "Induk"
 
 #. placeholder {0}: org.name
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:741
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:745
 msgid "Part of {0}."
 msgstr ""
 
@@ -15781,13 +15910,15 @@ msgstr "Tertunda"
 msgid "Pending changes"
 msgstr "Perubahan tertunda"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1710
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1714
 msgid "Pending invitations"
 msgstr ""
 
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:194
 #: packages/admin/src/components/multisite/PeoplePage.tsx:72
 #: packages/admin/src/components/Sidebar.tsx:644
-#: packages/admin/src/router.tsx:3939
+#: packages/admin/src/components/users/CompanyUsers.tsx:179
+#: packages/admin/src/router.tsx:3975
 msgid "People"
 msgstr ""
 
@@ -15796,7 +15927,7 @@ msgstr ""
 msgid "People are editing this entry together"
 msgstr "Orang menyunting entri ini bersama"
 
-#: packages/admin/src/routes/users.tsx:56
+#: packages/admin/src/routes/users.tsx:60
 msgid "People are managed by the company"
 msgstr ""
 
@@ -15825,7 +15956,7 @@ msgstr "Per halaman"
 msgid "Period"
 msgstr "Periode"
 
-#: packages/admin/src/components/ContentList.tsx:1894
+#: packages/admin/src/components/ContentList.tsx:1895
 msgid "Permanently delete \"{title}\"? This cannot be undone."
 msgstr "Hapus permanen \"{title}\"? Ini tidak dapat dibatalkan."
 
@@ -15836,6 +15967,7 @@ msgid "Permissions"
 msgstr "Izin"
 
 #: packages/admin/src/components/multisite/PeoplePage.tsx:85
+#: packages/admin/src/components/users/CompanyUsers.tsx:351
 msgid "Person"
 msgstr ""
 
@@ -15937,7 +16069,7 @@ msgstr "Silakan masukkan URL yang valid"
 #: packages/admin/src/components/BlockTypeList.tsx:67
 #: packages/admin/src/components/FieldEditor.tsx:1505
 #: packages/admin/src/components/WordPressImport.tsx:1266
-#: packages/admin/src/router.tsx:4436
+#: packages/admin/src/router.tsx:4491
 msgid "Plugin"
 msgstr "Pengaya"
 
@@ -15975,8 +16107,8 @@ msgid "Plugin details"
 msgstr "Rincian pengaya"
 
 #: packages/admin/src/components/RegistryPluginDetail.tsx:466
-#: packages/admin/src/router.tsx:3717
-#: packages/admin/src/router.tsx:3725
+#: packages/admin/src/router.tsx:3758
+#: packages/admin/src/router.tsx:3766
 msgid "Plugin Details"
 msgstr "Rincian Pengaya"
 
@@ -16039,7 +16171,7 @@ msgid "Plugin Permissions"
 msgstr "Izin Pengaya"
 
 #: packages/admin/src/components/RegistryBrowse.tsx:112
-#: packages/admin/src/router.tsx:3666
+#: packages/admin/src/router.tsx:3707
 msgid "Plugin Registry"
 msgstr "Registri Pengaya"
 
@@ -16048,8 +16180,8 @@ msgstr "Registri Pengaya"
 msgid "Plugin registry configuration error"
 msgstr "Galat konfigurasi registri pengaya"
 
-#: packages/admin/src/router.tsx:3702
-#: packages/admin/src/router.tsx:3739
+#: packages/admin/src/router.tsx:3743
+#: packages/admin/src/router.tsx:3780
 msgid "Plugin registry is not configured."
 msgstr "Registri pengaya tidak dikonfigurasikan."
 
@@ -16059,13 +16191,12 @@ msgid "Plugin responded with {0}: {text}"
 msgstr "Pengaya merespons dengan {0}: {text}"
 
 #: packages/admin/src/components/PluginSettings.tsx:39
-#: packages/admin/src/router.tsx:4419
+#: packages/admin/src/router.tsx:4474
 msgid "Plugin Settings"
 msgstr "Pengaturan Pengaya"
 
 #: packages/admin/src/components/plugin-store/DeploymentPluginStorePage.tsx:347
 #: packages/admin/src/components/plugin-store/SitePluginStorePage.tsx:167
-#: packages/admin/src/router.tsx:3884
 msgid "Plugin store"
 msgstr ""
 
@@ -16093,21 +16224,23 @@ msgid "Plugin widget error"
 msgstr "Galat widget pengaya"
 
 #: packages/admin/src/components/AdminCommandPalette.tsx:240
-#: packages/admin/src/components/plugin-store/DeploymentPluginStorePage.tsx:373
+#: packages/admin/src/components/plugin-store/DeploymentPluginStorePage.tsx:347
+#: packages/admin/src/components/plugin-store/DeploymentPluginStorePage.tsx:374
 #: packages/admin/src/components/plugin-store/SitePluginStorePage.tsx:167
 #: packages/admin/src/components/PluginManager.tsx:190
 #: packages/admin/src/components/PluginManager.tsx:200
 #: packages/admin/src/components/PluginManager.tsx:211
 #: packages/admin/src/components/Sidebar.tsx:480
 #: packages/admin/src/components/Sidebar.tsx:685
-#: packages/admin/src/router.tsx:3623
-#: packages/admin/src/router.tsx:3709
-#: packages/admin/src/router.tsx:3758
-#: packages/admin/src/router.tsx:3928
+#: packages/admin/src/router.tsx:3654
+#: packages/admin/src/router.tsx:3750
+#: packages/admin/src/router.tsx:3799
+#: packages/admin/src/router.tsx:3923
+#: packages/admin/src/router.tsx:3967
 msgid "Plugins"
 msgstr "Pengaya"
 
-#: packages/admin/src/components/plugin-store/DeploymentPluginStorePage.tsx:374
+#: packages/admin/src/components/plugin-store/DeploymentPluginStorePage.tsx:375
 msgid "Plugins found in the repositories' releases. Listed plugins appear in every site's plugin store."
 msgstr ""
 
@@ -16212,8 +16345,8 @@ msgstr "Tekan Spasi untuk mengambil gambar. Gunakan tombol Panah untuk memindahk
 #: packages/admin/src/components/editor/IframeBlockNode.tsx:42
 #: packages/admin/src/components/EditorPreviewPane.tsx:355
 #: packages/admin/src/components/MediaDetailPanel.tsx:1730
-#: packages/admin/src/components/MediaLibrary.tsx:1229
-#: packages/admin/src/components/multisite/GroupLibraryPage.tsx:430
+#: packages/admin/src/components/MediaLibrary.tsx:1233
+#: packages/admin/src/components/multisite/GroupLibraryPage.tsx:438
 #: packages/plugins/forms/src/admin.tsx:1670
 msgid "Preview"
 msgstr "Pratinjau"
@@ -16230,7 +16363,7 @@ msgstr "Pratinjau konten sebelum dipublikasikan"
 msgid "Preview draft"
 msgstr "Pratinjau draf"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1285
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1289
 msgid "Preview email"
 msgstr ""
 
@@ -16269,7 +16402,7 @@ msgstr "Bulan sebelumnya"
 #: packages/admin/src/components/ContentList.tsx:940
 #: packages/admin/src/components/ListPaginationFooter.tsx:110
 #: packages/admin/src/components/MediaPickerModal.tsx:1728
-#: packages/admin/src/components/multisite/GroupLibraryPage.tsx:511
+#: packages/admin/src/components/multisite/GroupLibraryPage.tsx:519
 #: packages/admin/src/components/multisite/RolesSection.tsx:200
 #: packages/admin/src/components/PagedDataTable.tsx:559
 msgid "Previous page"
@@ -16420,7 +16553,7 @@ msgstr "Dipublikasikan"
 #: packages/admin/src/components/Dashboard.tsx:1175
 #: packages/admin/src/components/dashboard/CompanyInsights.tsx:54
 #: packages/admin/src/components/dashboard/ContentInsights.tsx:168
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:38
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:39
 #: packages/admin/src/components/releases/release-display.tsx:13
 #: packages/admin/src/components/releases/ReleasesPage.tsx:89
 #: packages/admin/src/components/review/EntryReviewBar.tsx:100
@@ -16751,7 +16884,7 @@ msgstr "Mengalihkan ke masuk..."
 #: packages/admin/src/components/settings/transfer/labels.ts:33
 #: packages/admin/src/components/settings/transfer/labels.ts:90
 #: packages/admin/src/components/Sidebar.tsx:587
-#: packages/admin/src/router.tsx:3837
+#: packages/admin/src/router.tsx:3878
 msgid "Redirects"
 msgstr "Pengalihan"
 
@@ -16830,7 +16963,7 @@ msgstr "Pendaftaran telah dibatalkan atau waktu habis. Silakan coba lagi."
 #: packages/admin/src/components/PluginManager.tsx:229
 #: packages/admin/src/components/PluginManager.tsx:490
 #: packages/admin/src/components/Sidebar.tsx:694
-#: packages/admin/src/router.tsx:3666
+#: packages/admin/src/router.tsx:3707
 msgid "Registry"
 msgstr "Registri"
 
@@ -16839,7 +16972,7 @@ msgstr "Registri"
 #: packages/admin/src/components/RelationsPanel.tsx:65
 #: packages/admin/src/components/settings/transfer/labels.ts:14
 #: packages/admin/src/components/settings/transfer/labels.ts:77
-#: packages/admin/src/router.tsx:4169
+#: packages/admin/src/router.tsx:4224
 msgid "Relations"
 msgstr "Relasi"
 
@@ -16942,7 +17075,7 @@ msgstr "Memuat ulang rencana…"
 #: packages/admin/src/components/ImageFieldRenderer.tsx:925
 #: packages/admin/src/components/media/MediaBrowserItems.tsx:250
 #: packages/admin/src/components/multisite/AccessSection.tsx:278
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1039
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1043
 #: packages/admin/src/components/multisite/SiteSettingsFields.tsx:110
 #: packages/admin/src/components/plugin-store/DeploymentPluginStorePage.tsx:134
 #: packages/admin/src/components/plugin-store/DeploymentPluginStorePage.tsx:230
@@ -16955,6 +17088,8 @@ msgstr "Memuat ulang rencana…"
 #: packages/admin/src/components/settings/PasskeyItem.tsx:162
 #: packages/admin/src/components/settings/PasskeyItem.tsx:184
 #: packages/admin/src/components/settings/SeoSettings.tsx:230
+#: packages/admin/src/components/users/CompanyUsers.tsx:468
+#: packages/admin/src/components/users/CompanyUsers.tsx:671
 #: packages/plugins/forms/src/admin.tsx:1159
 msgid "Remove"
 msgstr "Hapus"
@@ -17020,7 +17155,7 @@ msgstr ""
 #: packages/admin/src/components/ContentEditor.tsx:5843
 #: packages/admin/src/components/ContentEditor.tsx:5909
 #: packages/admin/src/components/ImageFieldRenderer.tsx:912
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:931
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:935
 #: packages/admin/src/components/SeoImageField.tsx:206
 #: packages/admin/src/components/SeoImageField.tsx:207
 msgid "Remove {label}"
@@ -17063,6 +17198,17 @@ msgstr "Hapus Domain"
 #: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:438
 msgid "Remove Domain?"
 msgstr "Hapus Domain?"
+
+#. placeholder {0}: org.name
+#: packages/admin/src/components/users/CompanyUsers.tsx:437
+#: packages/admin/src/components/users/CompanyUsers.tsx:711
+msgid "Remove from {0}"
+msgstr ""
+
+#. placeholder {0}: org.name
+#: packages/admin/src/components/users/CompanyUsers.tsx:466
+msgid "Remove from {0}?"
+msgstr ""
 
 #: packages/admin/src/components/BylineCreditsEditor.tsx:748
 msgid "Remove from post"
@@ -17108,7 +17254,7 @@ msgstr ""
 msgid "Remove link"
 msgstr "Hapus tautan"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1037
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1041
 msgid "Remove member?"
 msgstr ""
 
@@ -17246,16 +17392,17 @@ msgstr "Menghapus konten awal"
 
 #: packages/admin/src/components/editor/ImageDetailPanel.tsx:360
 #: packages/admin/src/components/multisite/AccessSection.tsx:279
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1040
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1044
 #: packages/admin/src/components/plugin-store/DeploymentPluginStorePage.tsx:147
 #: packages/admin/src/components/plugin-store/DeploymentPluginStorePage.tsx:231
 #: packages/admin/src/components/plugin-store/SitePluginStorePage.tsx:79
 #: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:441
 #: packages/admin/src/components/settings/PasskeyItem.tsx:185
+#: packages/admin/src/components/users/CompanyUsers.tsx:469
 msgid "Removing..."
 msgstr "Menghapus..."
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:216
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:214
 #: packages/admin/src/components/settings/PasskeyItem.tsx:151
 msgid "Rename"
 msgstr "Ganti nama"
@@ -17265,7 +17412,7 @@ msgstr "Ganti nama"
 msgid "Rename {0}"
 msgstr "Ganti nama {0}"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:297
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:295
 msgid "Rename company"
 msgstr ""
 
@@ -17519,6 +17666,10 @@ msgstr "Jadwalkan ulang"
 msgid "Rescheduled"
 msgstr "Dijadwalkan ulang"
 
+#: packages/admin/src/components/users/CompanyUsers.tsx:786
+msgid "Resend"
+msgstr ""
+
 #: packages/admin/src/components/SignupPage.tsx:174
 msgid "Resend email"
 msgstr "Kirimkan ulang surel"
@@ -17527,7 +17678,7 @@ msgstr "Kirimkan ulang surel"
 msgid "Resend in {resendCooldown}s"
 msgstr "Kirimkan ulang dalam {resendCooldown}d"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1637
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1641
 msgid "Resend invitation"
 msgstr ""
 
@@ -17626,7 +17777,7 @@ msgstr ""
 msgid "Restart numbering"
 msgstr "Mulai ulang penomoran"
 
-#: packages/admin/src/components/ContentList.tsx:1880
+#: packages/admin/src/components/ContentList.tsx:1881
 #: packages/admin/src/components/revisions/RevisionRestoreDialog.tsx:154
 #: packages/admin/src/components/revisions/RevisionViewBar.tsx:273
 #: packages/admin/src/components/settings/RestoreBackupSection.tsx:286
@@ -17665,11 +17816,11 @@ msgstr ""
 msgid "Restore this version?"
 msgstr "Pulihkan versi ini?"
 
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:42
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:43
 msgid "Restored"
 msgstr ""
 
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:43
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:44
 #: packages/admin/src/components/revisions/change-labels.ts:158
 msgid "Restored an earlier version"
 msgstr "Versi sebelumnya dipulihkan"
@@ -17683,7 +17834,7 @@ msgid "Restored the version from {date}"
 msgstr "Versi dari {date} dipulihkan"
 
 #. placeholder {0}: formatDate(entry.restoredFrom, i18n.locale, { dateStyle: "medium", timeStyle: "short", })
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:157
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:158
 msgid "Restored version from {0}"
 msgstr ""
 
@@ -17701,7 +17852,7 @@ msgid "Resubmit for review"
 msgstr ""
 
 #: packages/admin/src/components/BulkTagDialog.tsx:446
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1381
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1385
 msgid "Results"
 msgstr "Hasil"
 
@@ -17724,8 +17875,8 @@ msgstr "Pensiun"
 #: packages/admin/src/components/MarketplaceBrowse.tsx:143
 #: packages/admin/src/components/media/MediaBrowserItems.tsx:247
 #: packages/admin/src/components/MediaDetailPanel.tsx:1582
-#: packages/admin/src/components/MediaLibrary.tsx:1044
-#: packages/admin/src/components/MediaLibrary.tsx:1580
+#: packages/admin/src/components/MediaLibrary.tsx:1048
+#: packages/admin/src/components/MediaLibrary.tsx:1584
 #: packages/admin/src/components/MediaPickerModal.tsx:1353
 #: packages/admin/src/components/MediaPickerModal.tsx:1460
 #: packages/admin/src/components/MediaPickerModal.tsx:1482
@@ -17737,7 +17888,7 @@ msgstr "Pensiun"
 #: packages/admin/src/components/settings/SidebarsSettings.tsx:94
 #: packages/admin/src/components/ThemeMarketplaceBrowse.tsx:122
 #: packages/admin/src/lib/content-editor-panels.tsx:319
-#: packages/admin/src/router.tsx:4621
+#: packages/admin/src/router.tsx:4676
 #: packages/admin/src/routes/byline-schema.tsx:264
 #: packages/admin/src/routes/calendar.tsx:323
 msgid "Retry"
@@ -17875,8 +18026,8 @@ msgstr "Meninjau…"
 #: packages/admin/src/components/Settings.tsx:84
 #: packages/admin/src/components/settings/ReviewSettings.tsx:90
 #: packages/admin/src/components/tasks/ForMePage.tsx:448
-#: packages/admin/src/router.tsx:3450
-#: packages/admin/src/router.tsx:3451
+#: packages/admin/src/router.tsx:3481
+#: packages/admin/src/router.tsx:3482
 msgid "Reviews"
 msgstr ""
 
@@ -17956,13 +18107,19 @@ msgstr "Skor risiko: {0}/100"
 msgid "robots.txt"
 msgstr "robots.txt"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:964
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1248
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1249
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1673
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1726
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:968
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1252
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1253
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1677
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1730
 #: packages/admin/src/components/multisite/PeoplePage.tsx:103
 #: packages/admin/src/components/multisite/RolesSection.tsx:373
+#: packages/admin/src/components/users/CompanyUsers.tsx:353
+#: packages/admin/src/components/users/CompanyUsers.tsx:563
+#: packages/admin/src/components/users/CompanyUsers.tsx:566
+#: packages/admin/src/components/users/CompanyUsers.tsx:750
+#: packages/admin/src/components/users/CompanyUsers.tsx:820
+#: packages/admin/src/components/users/CompanyUsers.tsx:1003
 #: packages/admin/src/components/users/InviteUserModal.tsx:200
 #: packages/admin/src/components/users/InviteUserModal.tsx:203
 #: packages/admin/src/components/users/UserDetail.tsx:173
@@ -17980,12 +18137,15 @@ msgid "Role holders"
 msgstr ""
 
 #. placeholder {0}: memberLabel(member)
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:899
+#. placeholder {0}: memberName(member)
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:903
+#: packages/admin/src/components/users/CompanyUsers.tsx:380
 msgid "Role of {0}"
 msgstr ""
 
 #. placeholder {0}: site.name
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1535
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1539
+#: packages/admin/src/components/users/CompanyUsers.tsx:615
 msgid "Role on {0}"
 msgstr ""
 
@@ -18006,9 +18166,10 @@ msgstr ""
 msgid "Role updated for {0}."
 msgstr "Peran diperbarui untuk {0}."
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:195
 #: packages/admin/src/components/multisite/RolesSection.tsx:128
 #: packages/admin/src/components/RelationForm.tsx:361
+#: packages/admin/src/components/users/CompanyUsers.tsx:184
+#: packages/admin/src/components/users/CompanyUsers.tsx:813
 msgid "Roles"
 msgstr "Peran"
 
@@ -18028,11 +18189,11 @@ msgstr ""
 msgid "Roll back and publish"
 msgstr ""
 
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:122
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:123
 msgid "Roll back to the replaced version"
 msgstr ""
 
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:123
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:124
 msgid "Roll back to this version"
 msgstr ""
 
@@ -18044,12 +18205,12 @@ msgstr ""
 msgid "Rolled back"
 msgstr ""
 
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:44
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:45
 msgid "Rolled back to an earlier version"
 msgstr ""
 
 #. placeholder {0}: formatDate(entry.restoredFrom, i18n.locale, { dateStyle: "medium", timeStyle: "short", })
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:163
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:164
 msgid "Rolled back to the version from {0}"
 msgstr ""
 
@@ -18082,7 +18243,7 @@ msgstr "Baris ditambahkan di bawah"
 msgid "Rows"
 msgstr "Baris"
 
-#: packages/admin/src/components/multisite/GroupLibraryPage.tsx:496
+#: packages/admin/src/components/multisite/GroupLibraryPage.tsx:504
 msgid "Rows per page"
 msgstr ""
 
@@ -18114,7 +18275,11 @@ msgstr "Rust"
 msgid "Same as current version"
 msgstr "Sama seperti versi saat ini"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:891
+#: packages/admin/src/components/users/CompanyUsers.tsx:602
+msgid "Same as role ({companyRole})"
+msgstr ""
+
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:895
 msgid "Same everywhere"
 msgstr ""
 
@@ -18139,8 +18304,8 @@ msgstr "Konten sampel"
 #: packages/admin/src/components/MenuEditor.tsx:575
 #: packages/admin/src/components/MenuEditor.tsx:901
 #: packages/admin/src/components/multisite/GroupAssetPanel.tsx:278
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:323
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:797
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:321
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:801
 #: packages/admin/src/components/multisite/RolesSection.tsx:506
 #: packages/admin/src/components/multisite/TeamsSection.tsx:237
 #: packages/admin/src/components/PortableTextEditor.tsx:1465
@@ -18261,6 +18426,10 @@ msgstr ""
 msgid "Saved {0}"
 msgstr ""
 
+#: packages/admin/src/components/users/CompanyUsers.tsx:713
+msgid "Saved as you change it"
+msgstr ""
+
 #: packages/admin/src/components/TaxonomySidebar.tsx:714
 msgid "Saved immediately; term changes do not wait for Publish changes."
 msgstr "Disimpan segera; perubahan taksoni tidak menunggu untuk Publikasikan perubahan."
@@ -18286,8 +18455,8 @@ msgstr "Menyimpan membuat draf yang tetap sembunyi dari situs. Anda dapat memubl
 #: packages/admin/src/components/MenuEditor.tsx:575
 #: packages/admin/src/components/MenuEditor.tsx:901
 #: packages/admin/src/components/multisite/GroupBulkEditDialog.tsx:180
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:323
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:797
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:321
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:801
 #: packages/admin/src/components/multisite/RolesSection.tsx:506
 #: packages/admin/src/components/multisite/TeamsSection.tsx:237
 #: packages/admin/src/components/PluginSettings.tsx:154
@@ -18372,7 +18541,7 @@ msgstr "Jadwal dihapus"
 #: packages/admin/src/components/ContentList.tsx:1088
 #: packages/admin/src/components/ContentStatusBadge.tsx:63
 #: packages/admin/src/components/dashboard/AllCompanies.tsx:137
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:40
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:41
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:191
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:299
 #: packages/admin/src/components/releases/release-display.tsx:11
@@ -18488,7 +18657,7 @@ msgid "SCSS"
 msgstr "SCSS"
 
 #: packages/admin/src/components/ContentTypeEditor.tsx:126
-#: packages/admin/src/components/multisite/GroupLibraryPage.tsx:344
+#: packages/admin/src/components/multisite/GroupLibraryPage.tsx:352
 #: packages/admin/src/components/Settings.tsx:229
 #: packages/admin/src/components/Settings.tsx:229
 #: packages/admin/src/components/Widgets.tsx:167
@@ -18521,11 +18690,12 @@ msgstr "Cari tipe blok"
 msgid "Search blocks"
 msgstr "Cari blok"
 
-#: packages/admin/src/components/MediaLibrary.tsx:954
+#: packages/admin/src/components/MediaLibrary.tsx:958
 #: packages/admin/src/components/MediaPickerModal.tsx:1411
 msgid "Search by filename..."
 msgstr "Cari berdasarkan nama berkas..."
 
+#: packages/admin/src/components/users/CompanyUsers.tsx:328
 #: packages/admin/src/components/users/UserList.tsx:85
 msgid "Search by name or email..."
 msgstr "Cari berdasarkan nama atau surel..."
@@ -18553,7 +18723,7 @@ msgstr "Cari komentar"
 msgid "Search comments..."
 msgstr "Cari komentar..."
 
-#: packages/admin/src/components/multisite/OrganizationsPage.tsx:181
+#: packages/admin/src/components/multisite/OrganizationsPage.tsx:164
 msgid "Search companies"
 msgstr ""
 
@@ -18603,16 +18773,16 @@ msgstr "Cari untuk zona waktu IANA (cth. Asia/Jakarta)"
 msgid "Search form"
 msgstr "Formulir pencarian"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1720
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1724
 msgid "Search invitations"
 msgstr ""
 
-#: packages/admin/src/components/MediaLibrary.tsx:955
+#: packages/admin/src/components/MediaLibrary.tsx:959
 #: packages/admin/src/components/MediaPickerModal.tsx:1413
 msgid "Search media"
 msgstr "Cari media"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1013
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1017
 msgid "Search members"
 msgstr ""
 
@@ -18636,6 +18806,7 @@ msgstr "Cari halaman dan konten..."
 #: packages/admin/src/components/multisite/PeoplePage.tsx:183
 #: packages/admin/src/components/tasks/AssigneeField.tsx:96
 #: packages/admin/src/components/tasks/AssigneeField.tsx:96
+#: packages/admin/src/components/users/CompanyUsers.tsx:331
 msgid "Search people"
 msgstr ""
 
@@ -18658,7 +18829,7 @@ msgstr "Cari profil publik yang dapat digunakan kembali."
 msgid "Search sections..."
 msgstr "Cari bagian..."
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:509
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:513
 msgid "Search sites"
 msgstr ""
 
@@ -18698,7 +18869,7 @@ msgstr "Cari pengguna"
 msgid "Search will be turned off for some collections"
 msgstr "Pencarian akan dimatikan untuk beberapa koleksi"
 
-#: packages/admin/src/components/MediaLibrary.tsx:954
+#: packages/admin/src/components/MediaLibrary.tsx:958
 #: packages/admin/src/components/MediaPickerModal.tsx:1411
 msgid "Search..."
 msgstr "Cari..."
@@ -18713,7 +18884,7 @@ msgstr "Dapat Dicari"
 msgid "Searching…"
 msgstr "Mencari…"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:231
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:229
 #: packages/admin/src/components/PortableTextEditor.tsx:2591
 msgid "Section"
 msgstr "Bagian"
@@ -18747,7 +18918,7 @@ msgstr "Judul bagian"
 #: packages/admin/src/components/settings/transfer/labels.ts:32
 #: packages/admin/src/components/settings/transfer/labels.ts:93
 #: packages/admin/src/components/Sidebar.tsx:601
-#: packages/admin/src/router.tsx:3973
+#: packages/admin/src/router.tsx:4028
 msgid "Sections"
 msgstr "Bagian"
 
@@ -18763,7 +18934,7 @@ msgstr "Amankan akun Anda"
 #: packages/admin/src/components/Settings.tsx:124
 #: packages/admin/src/components/settings/EmailSettings.tsx:261
 #: packages/admin/src/components/settings/EmailSettings.tsx:350
-#: packages/admin/src/router.tsx:3462
+#: packages/admin/src/router.tsx:3493
 msgid "Security"
 msgstr "Keamanan"
 
@@ -18805,7 +18976,7 @@ msgstr "Galat keamanan. Pastikan Anda berada di sambungan yang aman."
 #: packages/admin/src/components/Settings.tsx:120
 #: packages/admin/src/components/settings/SecuritySettings.tsx:110
 #: packages/admin/src/components/settings/SecuritySettings.tsx:132
-#: packages/admin/src/router.tsx:3461
+#: packages/admin/src/router.tsx:3492
 msgid "Security Settings"
 msgstr "Pengaturan Keamanan"
 
@@ -18830,7 +19001,7 @@ msgid "Select"
 msgstr "Pilih"
 
 #. placeholder {0}: item.filename
-#: packages/admin/src/components/multisite/GroupLibraryPage.tsx:608
+#: packages/admin/src/components/multisite/GroupLibraryPage.tsx:616
 msgid "Select {0}"
 msgstr ""
 
@@ -18844,7 +19015,7 @@ msgstr ""
 msgid "Select {label}"
 msgstr "Pilih {label}"
 
-#: packages/admin/src/components/ContentList.tsx:1624
+#: packages/admin/src/components/ContentList.tsx:1625
 msgid "Select {title}"
 msgstr "Pilih {title}"
 
@@ -18886,7 +19057,7 @@ msgstr ""
 msgid "Select all on this page"
 msgstr "Pilih semua di halaman ini"
 
-#: packages/admin/src/components/multisite/GroupLibraryPage.tsx:552
+#: packages/admin/src/components/multisite/GroupLibraryPage.tsx:560
 msgid "Select an asset to edit its details, see where it's used, or replace it."
 msgstr ""
 
@@ -18919,7 +19090,7 @@ msgstr "Pilih varian mode gelap untuk {label}"
 msgid "Select default social image"
 msgstr "Pilih gambar sosial bawaan"
 
-#: packages/admin/src/components/multisite/GroupLibraryPage.tsx:420
+#: packages/admin/src/components/multisite/GroupLibraryPage.tsx:428
 msgid "Select every asset on this page"
 msgstr ""
 
@@ -19048,9 +19219,14 @@ msgstr ""
 #: packages/admin/src/components/Settings.tsx:131
 #: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:219
 #: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:241
-#: packages/admin/src/router.tsx:3486
+#: packages/admin/src/router.tsx:3517
 msgid "Self-Signup Domains"
 msgstr "Domain Pendaftaran Mandiri"
+
+#. placeholder {0}: addresses.length
+#: packages/admin/src/components/users/CompanyUsers.tsx:1091
+msgid "Send {0} invitations"
+msgstr ""
 
 #: packages/plugins/forms/src/admin.tsx:995
 msgid "Send a daily summary to the notification recipients instead of an email for each submission. Email must be configured."
@@ -19084,6 +19260,10 @@ msgstr "Kirimkan surel melalui situs Anda"
 msgid "Send emails"
 msgstr "Kirimkan surel"
 
+#: packages/admin/src/components/users/CompanyUsers.tsx:1092
+msgid "Send invitation"
+msgstr ""
+
 #: packages/admin/src/components/users/InviteUserModal.tsx:234
 msgid "Send Invite"
 msgstr "Kirimkan Undangan"
@@ -19092,7 +19272,7 @@ msgstr "Kirimkan Undangan"
 msgid "Send magic link"
 msgstr "Kirimkan tautan ajaib"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1489
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1493
 msgid "Send me a test"
 msgstr ""
 
@@ -19108,7 +19288,7 @@ msgstr "Kirimkan Uji"
 msgid "Send Test Email"
 msgstr "Kirimkan Surel Uji"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1170
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1174
 msgid "Send the invitation"
 msgstr ""
 
@@ -19125,25 +19305,26 @@ msgid "Sender name (optional)"
 msgstr "Nama pengirim (opsional)"
 
 #: packages/admin/src/components/LoginPage.tsx:153
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1489
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1637
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1493
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1641
 #: packages/admin/src/components/review/EntryReviewBar.tsx:262
 #: packages/admin/src/components/settings/EmailSettings.tsx:410
 #: packages/admin/src/components/settings/GeneralSettings.tsx:682
 #: packages/admin/src/components/SignupPage.tsx:109
 #: packages/admin/src/components/SignupPage.tsx:171
+#: packages/admin/src/components/users/CompanyUsers.tsx:1089
 #: packages/admin/src/components/users/InviteUserModal.tsx:234
 #: packages/admin/src/components/users/UserDetail.tsx:342
 msgid "Sending..."
 msgstr "Mengirimkan..."
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1367
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1371
 msgid "Sent"
 msgstr ""
 
 #. placeholder {0}: progress.done
 #. placeholder {1}: progress.total
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1299
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1303
 msgid "Sent {0} of {1}. Waiting a minute to stay within the email limit..."
 msgstr ""
 
@@ -19151,7 +19332,7 @@ msgstr ""
 #: packages/admin/src/components/ContentTypeEditor.tsx:716
 #: packages/admin/src/components/Settings.tsx:78
 #: packages/admin/src/lib/editor-sections.ts:37
-#: packages/admin/src/router.tsx:3609
+#: packages/admin/src/router.tsx:3640
 msgid "SEO"
 msgstr "SEO"
 
@@ -19162,7 +19343,7 @@ msgid "SEO settings"
 msgstr "Pengaturan SEO"
 
 #: packages/admin/src/components/settings/SeoSettings.tsx:134
-#: packages/admin/src/router.tsx:3608
+#: packages/admin/src/router.tsx:3639
 msgid "SEO Settings"
 msgstr "Pengaturan SEO"
 
@@ -19233,7 +19414,7 @@ msgstr "Atur ke draf"
 msgid "Set up an email provider in Email settings to email users."
 msgstr "Siapkan penyedia surel di pengaturan Surel untuk menyureli pengguna."
 
-#: packages/admin/src/components/MediaLibrary.tsx:899
+#: packages/admin/src/components/MediaLibrary.tsx:903
 msgid "Set up media usage tracking"
 msgstr "Siapkan pelacakan penggunaan media"
 
@@ -19278,7 +19459,7 @@ msgstr "Menyiapkan..."
 #: packages/admin/src/components/Settings.tsx:56
 #: packages/admin/src/components/Sidebar.tsx:710
 #: packages/admin/src/components/WordPressImport.tsx:1893
-#: packages/admin/src/router.tsx:3400
+#: packages/admin/src/router.tsx:3431
 #: packages/plugins/forms/src/admin.tsx:910
 msgid "Settings"
 msgstr "Pengaturan"
@@ -19383,7 +19564,7 @@ msgstr ""
 msgid "Show older versions"
 msgstr "Tampilkan versi lebih lama"
 
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:383
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:384
 msgid "Show only this person's changes"
 msgstr ""
 
@@ -19400,12 +19581,12 @@ msgid "Show settings"
 msgstr "Tampilkan pengaturan"
 
 #. placeholder {0}: entry.title ?? entry.resourceId
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:303
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:304
 msgid "Show the change to {0}"
 msgstr ""
 
 #. placeholder {0}: invite.email
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1716
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1720
 msgid "Show the invitation for {0}"
 msgstr ""
 
@@ -19465,7 +19646,7 @@ msgstr "Menampilkan tombol untuk membuat entri baru"
 
 #: packages/admin/src/components/Settings.tsx:193
 #: packages/admin/src/components/settings/SidebarsSettings.tsx:82
-#: packages/admin/src/router.tsx:3558
+#: packages/admin/src/router.tsx:3589
 msgid "Sidebars"
 msgstr "Bilah samping"
 
@@ -19654,21 +19835,22 @@ msgstr "Input teks satu baris"
 
 #: packages/admin/src/components/multisite/AccessSection.tsx:241
 #: packages/admin/src/components/multisite/AccessSection.tsx:414
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:242
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:374
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:510
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:243
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:375
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:511
 #: packages/admin/src/components/multisite/ConnectedApplications.tsx:68
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:391
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:389
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:217
 #: packages/admin/src/components/Settings.tsx:62
 #: packages/admin/src/components/SetupWizard.tsx:415
 msgid "Site"
 msgstr "Situs"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:571
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:575
 msgid "Site added"
 msgstr ""
 
+#: packages/admin/src/components/users/CompanyUsers.tsx:128
 #: packages/admin/src/components/users/roleDefinitions.ts:42
 msgid "Site admin"
 msgstr ""
@@ -19688,7 +19870,7 @@ msgstr "Ekspor Situs"
 #: packages/admin/src/components/dashboard/OpsWidgets.tsx:417
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:360
 #: packages/admin/src/components/Sidebar.tsx:655
-#: packages/admin/src/router.tsx:3855
+#: packages/admin/src/router.tsx:3896
 msgid "Site health"
 msgstr ""
 
@@ -19717,7 +19899,7 @@ msgstr "Impor Situs"
 msgid "Site Import Analysis"
 msgstr "Analisis Impor Situs"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:771
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:775
 msgid "Site is online"
 msgstr ""
 
@@ -19725,12 +19907,12 @@ msgstr ""
 msgid "Site Name"
 msgstr "Nama Situs"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:957
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:961
 msgid "Site roles"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:920
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1523
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:924
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1527
 msgid "Site roles of {label}"
 msgstr ""
 
@@ -19788,8 +19970,11 @@ msgstr "Peta situs dan URL absolut di metadata pencarian dan sosial akan menggun
 #: packages/admin/src/components/dashboard/AllCompanies.tsx:132
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:192
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:447
-#: packages/admin/src/components/multisite/OrganizationsPage.tsx:105
+#: packages/admin/src/components/multisite/OrganizationsPage.tsx:101
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:322
+#: packages/admin/src/components/users/CompanyUsers.tsx:356
+#: packages/admin/src/components/users/CompanyUsers.tsx:596
+#: packages/admin/src/components/users/CompanyUsers.tsx:1027
 msgid "Sites"
 msgstr ""
 
@@ -19802,12 +19987,12 @@ msgstr ""
 msgid "Sites on Cloudflare D1 can additionally restore the database to any minute within the last 30 days using D1 Time Travel — always on, no setup required."
 msgstr "Situs di Cloudflare D1 juga dapat memulihkan basis data ke menit mana pun dalam 30 hari terakhir menggunakan D1 Time Travel — selalu aktif, tanpa perlu penyiapan."
 
-#: packages/admin/src/components/MediaLibrary.tsx:1236
+#: packages/admin/src/components/MediaLibrary.tsx:1240
 #: packages/admin/src/components/settings/transfer/ImportReview.tsx:280
 msgid "Size"
 msgstr "Ukuran"
 
-#: packages/admin/src/components/MediaLibrary.tsx:1561
+#: packages/admin/src/components/MediaLibrary.tsx:1565
 msgid "Size is not applicable to folders"
 msgstr "Ukuran tidak dapat diterapkan ke berkas"
 
@@ -19828,7 +20013,7 @@ msgid "Skipped"
 msgstr "Dilewati"
 
 #. placeholder {0}: conflicts.join(", ")
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:701
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:705
 msgid "Skipped because another account uses the email: {0}"
 msgstr ""
 
@@ -19850,9 +20035,9 @@ msgstr ""
 #: packages/admin/src/components/FieldEditor.tsx:1678
 #: packages/admin/src/components/FieldEditor.tsx:1681
 #: packages/admin/src/components/FieldEditor.tsx:1684
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:622
-#: packages/admin/src/components/multisite/OrganizationsPage.tsx:98
-#: packages/admin/src/components/multisite/OrganizationsPage.tsx:209
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:626
+#: packages/admin/src/components/multisite/OrganizationsPage.tsx:94
+#: packages/admin/src/components/multisite/OrganizationsPage.tsx:192
 #: packages/admin/src/components/multisite/RolesSection.tsx:392
 #: packages/admin/src/components/multisite/TeamsSection.tsx:223
 #: packages/admin/src/components/RelationForm.tsx:435
@@ -19918,7 +20103,7 @@ msgstr "smtp.example.com"
 
 #: packages/admin/src/components/Settings.tsx:72
 #: packages/admin/src/components/settings/SocialSettings.tsx:89
-#: packages/admin/src/router.tsx:3594
+#: packages/admin/src/router.tsx:3625
 msgid "Social Links"
 msgstr "Tautan Sosial"
 
@@ -19935,7 +20120,7 @@ msgstr "Tautan profil media sosial"
 msgid "Social Profiles"
 msgstr "Profil Sosial"
 
-#: packages/admin/src/router.tsx:3593
+#: packages/admin/src/router.tsx:3624
 msgid "Social Settings"
 msgstr "Pengaturan Sosial"
 
@@ -19964,7 +20149,7 @@ msgstr "Beberapa konten tidak akan memiliki penulis"
 msgid "Some decimal numbers will be rounded"
 msgstr "Beberapa nomor desimal akan dibulatkan"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1177
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1181
 msgid "Some emails didn't go out. Send those people the invitation from your own email, or resend it later from Pending invitations."
 msgstr ""
 
@@ -20005,19 +20190,19 @@ msgstr "Seseorang"
 msgid "Something went wrong"
 msgstr "Terjadi kesalahan"
 
-#: packages/admin/src/components/ContentList.tsx:1413
+#: packages/admin/src/components/ContentList.tsx:1414
 msgid "Sort"
 msgstr "Sortir"
 
-#: packages/admin/src/components/ContentList.tsx:1434
+#: packages/admin/src/components/ContentList.tsx:1435
 msgid "Sort by"
 msgstr "Sortir berdasarkan"
 
-#: packages/admin/src/components/ContentList.tsx:1415
+#: packages/admin/src/components/ContentList.tsx:1416
 msgid "Sort by {label}, ascending"
 msgstr "Sortir berdasarkan {label}, naik"
 
-#: packages/admin/src/components/ContentList.tsx:1416
+#: packages/admin/src/components/ContentList.tsx:1417
 msgid "Sort by {label}, descending"
 msgstr "Sortir berdasarkan {label}, turun"
 
@@ -20226,7 +20411,7 @@ msgstr "Menghentikan impor"
 msgid "Storage not checked"
 msgstr ""
 
-#: packages/admin/src/router.tsx:3649
+#: packages/admin/src/router.tsx:3682
 msgid "Store"
 msgstr ""
 
@@ -20276,11 +20461,11 @@ msgstr "Slug sub-kolom tidak dapat diubah setelah pembuatan."
 msgid "Sub-Fields"
 msgstr "Sub-Kolom"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1190
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1194
 msgid "Subject"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1472
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1476
 msgid "Subject:"
 msgstr ""
 
@@ -20414,7 +20599,7 @@ msgstr "Ukuran tabel"
 msgid "Tables cannot be pasted inside lists or quotes. Paste the table into its own paragraph and try again."
 msgstr "Tabel tidak dapat ditempel di dalam daftar atau kutipan. Tempel tabel ke dalam paragrafnya sendiri dan coba lagi."
 
-#: packages/admin/src/components/multisite/GroupLibraryPage.tsx:351
+#: packages/admin/src/components/multisite/GroupLibraryPage.tsx:359
 msgid "Tag"
 msgstr ""
 
@@ -20483,7 +20668,7 @@ msgstr ""
 #: packages/admin/src/components/settings/transfer/labels.ts:13
 #: packages/admin/src/components/TaxonomySidebar.tsx:989
 #: packages/admin/src/lib/editor-sections.ts:36
-#: packages/admin/src/router.tsx:3815
+#: packages/admin/src/router.tsx:3856
 msgid "Taxonomies"
 msgstr "Taksonomi"
 
@@ -20538,10 +20723,11 @@ msgstr ""
 msgid "Team members"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:194
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1253
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1683
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1257
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1687
 #: packages/admin/src/components/multisite/TeamsSection.tsx:53
+#: packages/admin/src/components/users/CompanyUsers.tsx:182
+#: packages/admin/src/components/users/CompanyUsers.tsx:687
 msgid "Teams"
 msgstr ""
 
@@ -20603,7 +20789,7 @@ msgstr "Istilah diperbarui"
 msgid "Terms"
 msgstr "Istilah"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1438
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1442
 #: packages/admin/src/components/settings/EmailSettings.tsx:99
 msgid "Test email sent to {to}"
 msgstr "Surel uji dikirimkan ke {to}"
@@ -20741,11 +20927,11 @@ msgstr "Penyunting kode tidak dapat dimuat. Simpan pekerjaan Anda, lalu muat ula
 msgid "The colours {0} uses, by name."
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1600
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1604
 msgid "The company has reached its email limit. Try again later, or copy the link and send it yourself."
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1444
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1448
 msgid "The company has reached its email limit. Try again later."
 msgstr ""
 
@@ -20793,12 +20979,12 @@ msgstr ""
 msgid "The download stopped"
 msgstr "Unduhan terhenti"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1360
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1443
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1364
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1447
 msgid "The email provider refused it."
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1599
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1603
 msgid "The email provider refused it. Copy the link and send it yourself."
 msgstr ""
 
@@ -20830,7 +21016,7 @@ msgstr "Berkas bukan paket situs EmDash yang valid."
 msgid "The file is removed from the Group library and its storage. No site uses it."
 msgstr ""
 
-#: packages/admin/src/components/MediaLibrary.tsx:682
+#: packages/admin/src/components/MediaLibrary.tsx:685
 msgid "The file or folder no longer exists."
 msgstr "Berkas atau map tidak ada lagi."
 
@@ -21021,7 +21207,7 @@ msgstr "Konten paket ditulis ke situs ini. Impor tidak dapat dibatalkan setelah 
 msgid "The package’s file index is not valid."
 msgstr "Indeks berkas paket tidak valid."
 
-#: packages/admin/src/router.tsx:4635
+#: packages/admin/src/router.tsx:4690
 msgid "The page you're looking for doesn't exist."
 msgstr "Halaman yang Anda cari tidak ada."
 
@@ -21136,7 +21322,7 @@ msgstr "Catatan penerbit dan paket yang ditandatangani valid. Bukti tidak disedi
 msgid "The site as it was before is saved as {safetyBackup}."
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:599
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:603
 msgid "The site gets its own content and media, kept in the database and storage you choose. You can add its domain now or later."
 msgstr ""
 
@@ -21180,8 +21366,8 @@ msgstr ""
 msgid "The stored value doesn't match this field's type"
 msgstr "Nilai yang tersimpan tidak cocok dengan tipe kolom ini"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1440
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1451
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1444
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1455
 msgid "The test email wasn't sent"
 msgstr ""
 
@@ -21263,7 +21449,7 @@ msgstr "Tema"
 msgid "Theme \"{id}\" not found"
 msgstr "Tema \"{id}\" tidak ditemukan"
 
-#: packages/admin/src/router.tsx:3766
+#: packages/admin/src/router.tsx:3807
 msgid "Theme Details"
 msgstr "Rincian Tema"
 
@@ -21308,7 +21494,7 @@ msgstr "Entri ini terlindungi kata sandi di WordPress. EmDash tidak memiliki kat
 msgid "These may not be the latest comments."
 msgstr "Ini mungkin bukan komentar terbaru."
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1706
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1710
 msgid "These people join when they first sign in with the invited email. Invitations expire after 7 days; resend one to renew it for 7 more days."
 msgstr ""
 
@@ -21319,6 +21505,10 @@ msgstr "Alat ini tetap dinonaktifkan setelah pemasangan hingga Anda mengaktifkan
 #: packages/admin/src/router.tsx:1357
 msgid "They changed its publishing or schedule, or replaced its draft."
 msgstr "Mereka mengubah publikasi atau jadwalnya, atau mengganti drafnya."
+
+#: packages/admin/src/components/users/CompanyUsers.tsx:948
+msgid "They sign in using this address. The invitation lasts 7 days."
+msgstr ""
 
 #: packages/admin/src/components/ContentTypeEditor.tsx:939
 msgid "This also removes:"
@@ -21489,7 +21679,7 @@ msgstr "Entri ini telah dipindahkan ke Sampah atau dihapus"
 msgid "This entry was moved to Trash or deleted. Your edits are still on this page."
 msgstr "Entri ini telah disimpan ke Sampah atau dihapus. Suntingan Anda masih pada halaman ini."
 
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:126
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:127
 msgid "This entry was recorded without its version."
 msgstr ""
 
@@ -21563,7 +21753,7 @@ msgstr "Berkas ini bukan paket situs EmDash yang dapat dibaca."
 msgid "This file is not an EmDash site package: it must start with manifest.json."
 msgstr "Berkas ini bukan paket situs EmDash: harus diawali dengan manifest.json."
 
-#: packages/admin/src/components/MediaLibrary.tsx:1114
+#: packages/admin/src/components/MediaLibrary.tsx:1118
 msgid "This folder is empty"
 msgstr "Map ini kosong"
 
@@ -21775,6 +21965,7 @@ msgid "This sign-in link is invalid or has already been used. Request a new one 
 msgstr "Tautan masuk ini tidak valid atau sudah digunakan. Minta yang baru dari halaman masuk."
 
 #: packages/admin/src/components/Dashboard.tsx:187
+#: packages/admin/src/router.tsx:2924
 msgid "This site"
 msgstr ""
 
@@ -21872,7 +22063,7 @@ msgstr "Versi ini tidak terlihat di situs"
 msgid "This version is what's live now."
 msgstr ""
 
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:127
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:128
 msgid "This version was removed before published versions were kept."
 msgstr ""
 
@@ -21953,14 +22144,14 @@ msgstr "Judul (Tooltip)"
 msgid "Title Separator"
 msgstr "Pemisah Judul"
 
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:540
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:544
-msgid "To"
-msgstr ""
-
 #: packages/admin/src/components/AdminCommandPalette.tsx:516
 msgid "to close"
 msgstr "untuk menutup"
+
+#. placeholder {0}: siteNames.get(siteId) ?? ""
+#: packages/admin/src/components/users/CompanyUsers.tsx:681
+msgid "To give extra access on {0}, open the site's Users list and choose the person."
+msgstr ""
 
 #: packages/admin/src/components/settings/BackupSettings.tsx:204
 msgid "To move a site to another EmDash installation, use <0>Transfer</0>."
@@ -21985,7 +22176,7 @@ msgstr "untuk memilih"
 msgid "Today"
 msgstr "Hari ini"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1357
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1361
 msgid "Today's email limit is reached. Resend the invitation tomorrow."
 msgstr ""
 
@@ -22046,11 +22237,11 @@ msgstr "TOML"
 msgid "Tomorrow"
 msgstr "Besok"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1359
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1363
 msgid "Too many emails this minute. Resend the invitation in a minute."
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1617
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1621
 msgid "Too many emails this minute. Try again in a minute."
 msgstr ""
 
@@ -22077,7 +22268,7 @@ msgstr "Lacak di mana media digunakan di semua konten Anda."
 #: packages/admin/src/components/Settings.tsx:182
 #: packages/admin/src/components/settings/TransferSettings.tsx:47
 #: packages/admin/src/components/settings/TransferSettings.tsx:80
-#: packages/admin/src/router.tsx:3544
+#: packages/admin/src/router.tsx:3575
 msgid "Transfer"
 msgstr "Transfer"
 
@@ -22147,7 +22338,7 @@ msgstr "Paginasi tempat sampah"
 msgid "True/false toggle"
 msgstr "Pengalihan benar/salah"
 
-#: packages/admin/src/components/MediaLibrary.tsx:1103
+#: packages/admin/src/components/MediaLibrary.tsx:1107
 msgid "Try a broader media type or clear your filters."
 msgstr "Coba tipe media yang lebih luas atau bersihkan filter Anda."
 
@@ -22181,7 +22372,7 @@ msgstr "Coba sesuaikan pencarian atau filter Anda."
 #: packages/admin/src/components/settings/transfer/ExportSection.tsx:333
 #: packages/admin/src/components/settings/transfer/ImportReview.tsx:471
 #: packages/admin/src/components/settings/transfer/ImportSection.tsx:460
-#: packages/admin/src/routes/users.tsx:242
+#: packages/admin/src/routes/users.tsx:268
 msgid "Try again"
 msgstr "Coba lagi"
 
@@ -22193,7 +22384,7 @@ msgstr "Coba Lagi"
 msgid "Try again in a moment."
 msgstr "Coba lagi dalam beberapa saat."
 
-#: packages/admin/src/components/MediaLibrary.tsx:689
+#: packages/admin/src/components/MediaLibrary.tsx:692
 msgid "Try again."
 msgstr "Coba lagi."
 
@@ -22205,12 +22396,12 @@ msgstr "Coba lagi. Jika terus gagal, periksa log peladen."
 msgid "Try another code"
 msgstr "Coba kode lain"
 
-#: packages/admin/src/components/MediaLibrary.tsx:1144
+#: packages/admin/src/components/MediaLibrary.tsx:1148
 #: packages/admin/src/components/MediaPickerModal.tsx:1565
 msgid "Try another filename or clear your search."
 msgstr "Coba nama berkas lain atau bersihkan pencarian Anda."
 
-#: packages/admin/src/components/MediaLibrary.tsx:1102
+#: packages/admin/src/components/MediaLibrary.tsx:1106
 msgid "Try another filename, or clear your search and filters."
 msgstr "Coba nama berkas lain, atau bersihkan pencarian dan filter Anda."
 
@@ -22299,7 +22490,7 @@ msgstr "Dua rekaman memiliki nilai yang sama di mana harus unik"
 #: packages/admin/src/components/BylineFieldEditor.tsx:388
 #: packages/admin/src/components/BylineFieldEditor.tsx:391
 #: packages/admin/src/components/FieldEditor.tsx:1708
-#: packages/admin/src/components/MediaLibrary.tsx:1233
+#: packages/admin/src/components/MediaLibrary.tsx:1237
 #: packages/admin/src/routes/byline-schema.tsx:229
 #: packages/admin/src/routes/bylines.tsx:378
 #: packages/plugins/forms/src/admin.tsx:1178
@@ -22336,7 +22527,7 @@ msgstr "Ketik untuk memfilter"
 msgid "Type to search"
 msgstr "Ketik untuk mencari"
 
-#: packages/admin/src/components/MediaLibrary.tsx:1557
+#: packages/admin/src/components/MediaLibrary.tsx:1561
 msgid "Type: Folder"
 msgstr "Tipe: Map"
 
@@ -22405,7 +22596,7 @@ msgid "Unique identifier (ULID)"
 msgstr "Pengenal unik (ULID)"
 
 #: packages/admin/src/components/dashboard/OpsWidgets.tsx:497
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1737
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1741
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:78
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:95
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:128
@@ -22498,7 +22689,7 @@ msgstr "Batalkan publikasi {itemLabel}"
 msgid "Unpublish {itemLabel}?"
 msgstr "Batalkan publikasi {itemLabel}?"
 
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:39
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:40
 #: packages/admin/src/router.tsx:2122
 msgid "Unpublished"
 msgstr "Tidak diterbitkan"
@@ -22547,7 +22738,7 @@ msgstr "Konten yang belum disimpan mungkin meninggalkan situs Anda"
 msgid "Unschedule"
 msgstr ""
 
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:41
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:42
 #: packages/admin/src/router.tsx:2207
 msgid "Unscheduled"
 msgstr "Tidak dijadwalkan"
@@ -22567,7 +22758,7 @@ msgid "Unsupported widget element type: {0}"
 msgstr "Tipe elemen widget tidak didukung: {0}"
 
 #. placeholder {0}: formatter.format(to)
-#: packages/admin/src/components/ContentList.tsx:1243
+#: packages/admin/src/components/ContentList.tsx:1244
 msgid "Until {0}"
 msgstr "Hingga {0}"
 
@@ -22662,7 +22853,7 @@ msgstr "Perbarui ke v{0}"
 #: packages/admin/src/components/ContentList.tsx:1096
 #: packages/admin/src/components/ContentSettingsPanel.tsx:1149
 #: packages/admin/src/components/ContentTypeEditor.tsx:695
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:36
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:37
 #: packages/admin/src/components/RegistryPluginDetail.tsx:586
 msgid "Updated"
 msgstr "Diperbarui"
@@ -22705,7 +22896,7 @@ msgstr "Memperbarui..."
 msgid "visualEditing.uploadImage"
 msgstr "Unggah"
 
-#: packages/admin/src/components/MediaLibrary.tsx:888
+#: packages/admin/src/components/MediaLibrary.tsx:891
 #: packages/admin/src/components/multisite/SiteSettingsFields.tsx:91
 msgid "Upload"
 msgstr "Unggah"
@@ -22757,18 +22948,18 @@ msgstr "Unggah gagal"
 msgid "Upload files"
 msgstr "Unggah berkas"
 
-#: packages/admin/src/components/MediaLibrary.tsx:792
-#: packages/admin/src/components/MediaLibrary.tsx:1119
-#: packages/admin/src/components/MediaLibrary.tsx:1134
-#: packages/admin/src/components/MediaLibrary.tsx:1158
+#: packages/admin/src/components/MediaLibrary.tsx:795
+#: packages/admin/src/components/MediaLibrary.tsx:1123
+#: packages/admin/src/components/MediaLibrary.tsx:1138
+#: packages/admin/src/components/MediaLibrary.tsx:1162
 msgid "Upload Files"
 msgstr "Unggah Berkas"
 
-#: packages/admin/src/components/MediaLibrary.tsx:1115
+#: packages/admin/src/components/MediaLibrary.tsx:1119
 msgid "Upload files here or move media here from Media Details."
 msgstr "Unggah berkas di sini atau pindahkan media di sini dari Rincian Media."
 
-#: packages/admin/src/components/MediaLibrary.tsx:1131
+#: packages/admin/src/components/MediaLibrary.tsx:1135
 msgid "Upload images, videos, and documents to keep reusable assets in one place."
 msgstr "Unggah gambar, video, dan dokumen agar aset yang dapat digunakan kembali tersimpan di satu tempat."
 
@@ -22776,7 +22967,7 @@ msgstr "Unggah gambar, video, dan dokumen agar aset yang dapat digunakan kembali
 msgid "Upload Media"
 msgstr "Unggah Media"
 
-#: packages/admin/src/components/MediaLibrary.tsx:1155
+#: packages/admin/src/components/MediaLibrary.tsx:1159
 msgid "Upload media to keep reusable assets in one place."
 msgstr "Unggah media agar aset yang dapat digunakan kembali tersimpan di satu tempat."
 
@@ -22790,8 +22981,8 @@ msgstr "Unggah atau pilih video"
 
 #: packages/admin/src/components/Settings.tsx:104
 #: packages/admin/src/components/settings/UploadSettings.tsx:113
-#: packages/admin/src/router.tsx:3422
-#: packages/admin/src/router.tsx:3423
+#: packages/admin/src/router.tsx:3453
+#: packages/admin/src/router.tsx:3454
 msgid "Upload rules"
 msgstr ""
 
@@ -22804,7 +22995,7 @@ msgid "Upload site packages and check whether they can be imported. Admin includ
 msgstr "Unggah paket situs dan periksa apakah dapat diimpor. Admin menyertakan ini; pilih sebagai ganti Admin untuk memberi agen akses yang lebih sempit."
 
 #. placeholder {0}: activeProviderInfo?.name || t`Library`
-#: packages/admin/src/components/MediaLibrary.tsx:793
+#: packages/admin/src/components/MediaLibrary.tsx:796
 msgid "Upload to {0}"
 msgstr "Unggah ke {0}"
 
@@ -22824,7 +23015,7 @@ msgstr ""
 msgid "Uploaded"
 msgstr "Diunggah"
 
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:45
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:46
 msgid "Uploaded media"
 msgstr ""
 
@@ -22931,7 +23122,7 @@ msgstr "Penggunaan berhasil dimuat"
 msgid "Usage may be out of date."
 msgstr "Penggunaan mungkin sudah usang."
 
-#: packages/admin/src/components/multisite/GroupLibraryPage.tsx:369
+#: packages/admin/src/components/multisite/GroupLibraryPage.tsx:377
 msgid "Use"
 msgstr ""
 
@@ -22982,7 +23173,7 @@ msgstr "Gunakan URL yang diakhiri dengan ekstensi gambar yang dikenali, seperti 
 msgid "Use another device"
 msgstr "Gunakan perangkat lain"
 
-#: packages/admin/src/components/ContentList.tsx:1317
+#: packages/admin/src/components/ContentList.tsx:1318
 msgid "Use as end date"
 msgstr "Gunakan sebagai tanggal akhir"
 
@@ -23070,7 +23261,7 @@ msgstr "Digunakan untuk mengidentifikasi bagian ini. Hanya huruf kecil, angka, d
 #: packages/admin/src/components/DeviceAuthorizePage.tsx:331
 #: packages/admin/src/components/Header.tsx:91
 #: packages/admin/src/components/Header.tsx:161
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:511
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:512
 #: packages/admin/src/components/users/UserList.tsx:111
 msgid "User"
 msgstr "Pengguna"
@@ -23107,8 +23298,9 @@ msgstr "Nama pengguna"
 
 #: packages/admin/src/components/AdminCommandPalette.tsx:232
 #: packages/admin/src/components/Sidebar.tsx:678
+#: packages/admin/src/components/users/CompanyUsers.tsx:195
 #: packages/admin/src/components/users/UserList.tsx:74
-#: packages/admin/src/router.tsx:3995
+#: packages/admin/src/router.tsx:4050
 msgid "Users"
 msgstr "Pengguna"
 
@@ -23229,7 +23421,7 @@ msgstr "Vertikal"
 
 #: packages/admin/src/components/AllowedTypesEditor.tsx:99
 #: packages/admin/src/components/editor/BlockMenu.tsx:46
-#: packages/admin/src/components/MediaLibrary.tsx:976
+#: packages/admin/src/components/MediaLibrary.tsx:980
 #: packages/admin/src/components/MediaPickerModal.tsx:443
 #: packages/admin/src/components/PortableTextEditor.tsx:2577
 #: packages/admin/src/components/revisions/RevisionDocument.tsx:485
@@ -23249,7 +23441,7 @@ msgstr "Pemutar video untuk {0}"
 msgid "Video upload failed. Try again."
 msgstr "Unggah video gagal. Coba lagi."
 
-#: packages/admin/src/components/multisite/GroupLibraryPage.tsx:315
+#: packages/admin/src/components/multisite/GroupLibraryPage.tsx:323
 #: packages/admin/src/components/multisite/RolesSection.tsx:49
 #: packages/admin/src/components/multisite/RolesSection.tsx:351
 msgid "View"
@@ -23257,7 +23449,7 @@ msgstr ""
 
 #. placeholder {0}: site.name
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:429
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:485
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:489
 msgid "View {0}"
 msgstr ""
 
@@ -23273,16 +23465,16 @@ msgstr ""
 msgid "View live"
 msgstr "Lihat tayangan"
 
-#: packages/admin/src/components/MediaLibrary.tsx:985
+#: packages/admin/src/components/MediaLibrary.tsx:989
 #: packages/admin/src/components/MediaPickerModal.tsx:1371
 msgid "View mode"
 msgstr "Mode tampilan"
 
-#: packages/admin/src/components/ContentList.tsx:1708
+#: packages/admin/src/components/ContentList.tsx:1709
 msgid "View published"
 msgstr "Lihat terpublikasi"
 
-#: packages/admin/src/components/MediaLibrary.tsx:909
+#: packages/admin/src/components/MediaLibrary.tsx:913
 msgid "View setup"
 msgstr "Lihat penyiapan"
 
@@ -23480,7 +23672,7 @@ msgstr "Selamat datang di EmDash!"
 msgid "What each side is called. These name the fields bound to this relationship."
 msgstr "Apa yang disebut untuk setiap sisi. Ini menamai kolom yang terikat pada relasi ini."
 
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:237
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:238
 msgid "What happened"
 msgstr ""
 
@@ -23532,8 +23724,8 @@ msgstr "Apa yang Anda ketik masih ada di sini. Menyimpan menggantikan versi yang
 msgid "What’s tracked"
 msgstr "Apa yang dilacak"
 
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:249
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:365
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:250
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:366
 #: packages/admin/src/components/releases/ReleaseFormDialog.tsx:126
 #: packages/admin/src/components/releases/ReleasesPage.tsx:173
 msgid "When"
@@ -23590,8 +23782,8 @@ msgstr ""
 
 #: packages/admin/src/components/multisite/AccessSection.tsx:159
 #: packages/admin/src/components/multisite/AccessSection.tsx:401
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:256
-#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:367
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:257
+#: packages/admin/src/components/multisite/AuditHistoryPage.tsx:368
 msgid "Who"
 msgstr ""
 
@@ -23691,7 +23883,7 @@ msgstr "Widget diperbarui"
 #: packages/admin/src/components/Sidebar.tsx:594
 #: packages/admin/src/components/Widgets.tsx:456
 #: packages/admin/src/components/WordPressImport.tsx:1241
-#: packages/admin/src/router.tsx:3829
+#: packages/admin/src/router.tsx:3870
 msgid "Widgets"
 msgstr "Widget"
 
@@ -23774,7 +23966,7 @@ msgstr "Tulis HTML…"
 msgid "Write JavaScript…"
 msgstr "Tulis JavaScript…"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1178
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1182
 msgid "Write the invitation once and send it to everyone from your own email. Each person signs in with Google using the address it was sent to."
 msgstr ""
 
@@ -23806,7 +23998,7 @@ msgstr "YAML"
 msgid "Yearly"
 msgstr "Tahunan"
 
-#: packages/admin/src/components/ContentList.tsx:1753
+#: packages/admin/src/components/ContentList.tsx:1754
 #: packages/admin/src/components/users/UserDetail.tsx:246
 #: packages/admin/src/routes/byline-schema.tsx:416
 #: packages/admin/src/routes/byline-schema.tsx:419
@@ -23829,11 +24021,11 @@ msgstr "Anda"
 msgid "You approved this draft."
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationsPage.tsx:175
+#: packages/admin/src/components/multisite/OrganizationsPage.tsx:158
 msgid "You aren't a member of any company yet. Ask a Company admin to add you."
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationsPage.tsx:194
+#: packages/admin/src/components/multisite/OrganizationsPage.tsx:177
 msgid "You become the company's Company admin. Group admins can then add its sites."
 msgstr ""
 
@@ -23890,7 +24082,7 @@ msgstr ""
 msgid "You don't have permission to do this."
 msgstr ""
 
-#: packages/admin/src/components/MediaLibrary.tsx:687
+#: packages/admin/src/components/MediaLibrary.tsx:690
 msgid "You don’t have permission to move this file."
 msgstr "Anda tidak memiliki izin untuk memindahkan berkas ini."
 
@@ -23930,7 +24122,7 @@ msgstr "Anda memerlukan izin Admin untuk mentransfer situs ini."
 msgid "You need admin permissions to view this page."
 msgstr "Anda memerlukan izin admin untuk melihat halaman ini."
 
-#: packages/admin/src/router.tsx:3356
+#: packages/admin/src/router.tsx:3387
 msgid "You need Editor permissions to moderate comments."
 msgstr "Anda memerlukan izin Penyunting untuk memoderasi komentar."
 
@@ -23977,7 +24169,7 @@ msgid "You're all caught up"
 msgstr ""
 
 #. placeholder {0}: org.name
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1128
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:1132
 msgid "You're invited to {0}'s website"
 msgstr ""
 
@@ -24066,7 +24258,7 @@ msgstr "Perubahan Anda tidak lagi disimpan."
 msgid "Your changes are no longer being saved. Join them to carry on."
 msgstr "Perubahan Anda tidak lagi disimpan. Gabung mereka untuk membawa."
 
-#: packages/admin/src/components/multisite/OrganizationsPage.tsx:161
+#: packages/admin/src/components/multisite/OrganizationsPage.tsx:144
 msgid "Your companies"
 msgstr ""
 
@@ -24141,8 +24333,8 @@ msgstr "Suntingan terbaru Anda tidak dapat disimpan"
 msgid "Your LinkedIn profile username"
 msgstr "Nama pengguna profil LinkedIn Anda"
 
-#: packages/admin/src/components/MediaLibrary.tsx:1130
-#: packages/admin/src/components/MediaLibrary.tsx:1154
+#: packages/admin/src/components/MediaLibrary.tsx:1134
+#: packages/admin/src/components/MediaLibrary.tsx:1158
 msgid "Your media library is empty"
 msgstr "Pustaka media Anda kosong"
 
@@ -24155,7 +24347,7 @@ msgstr "Nama Anda"
 msgid "Your name (optional)"
 msgstr "Nama Anda (opsional)"
 
-#: packages/admin/src/components/multisite/OrganizationsPage.tsx:120
+#: packages/admin/src/components/multisite/OrganizationsPage.tsx:116
 #: packages/admin/src/locales/emails.ts:150
 msgid "Your role"
 msgstr ""
