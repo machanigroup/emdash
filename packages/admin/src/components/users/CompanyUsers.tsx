@@ -1148,7 +1148,19 @@ export function InvitePeopleDialog({
 					)}
 				</LayerDialog.Body>
 				{outcomes ? (
-					<LayerDialog.Actions dismissLabel={t`Done`}>{null}</LayerDialog.Actions>
+					<LayerDialog.Actions dismissLabel={t`Done`}>
+						<LayerDialog.Action
+							key="invite-more"
+							onClick={() => {
+								setOutcomes(null);
+								setEmails("");
+								setCopied(null);
+								send.reset();
+							}}
+						>
+							{t`Invite more`}
+						</LayerDialog.Action>
+					</LayerDialog.Actions>
 				) : (
 					<LayerDialog.Actions dismissLabel={t`Cancel`}>
 						<LayerDialog.Action
