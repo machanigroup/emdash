@@ -123,6 +123,33 @@ export interface OrgInviteTeamTable {
 	team_id: string;
 }
 
+/** A role an invitation gives on one site instead of its company role. */
+export interface OrgInviteSiteTable {
+	org_id: string;
+	email: string;
+	site_id: string;
+	role: number;
+}
+
+/** Extra access an invitation gives: `object` such as `collection:{siteId}/posts`, and a relation on it. */
+export interface OrgInviteGrantTable {
+	org_id: string;
+	email: string;
+	object: string;
+	relation: string;
+}
+
+/** The first answer to an invitation call made with an `Idempotency-Key`, kept for 24 hours. */
+export interface InvitationRequestTable {
+	/** Who called: the token id, or the user id for a session. */
+	caller: string;
+	idempotency_key: string;
+	request_hash: string;
+	status: number;
+	body: string;
+	created_at: Generated<string>;
+}
+
 export interface CustomRoleTable {
 	id: string;
 	org_id: string;
@@ -249,6 +276,9 @@ export interface ControlPlaneDatabase {
 	_emdash_teams: TeamTable;
 	_emdash_team_members: TeamMemberTable;
 	_emdash_org_invite_teams: OrgInviteTeamTable;
+	_emdash_org_invite_sites: OrgInviteSiteTable;
+	_emdash_org_invite_grants: OrgInviteGrantTable;
+	_emdash_invitation_requests: InvitationRequestTable;
 	_emdash_custom_roles: CustomRoleTable;
 	_emdash_custom_role_grants: CustomRoleGrantTable;
 	_emdash_custom_role_assignments: CustomRoleAssignmentTable;

@@ -6,6 +6,12 @@ import { removeOrgRoleAssignments } from "./custom-roles.js";
 import { MultiSiteError } from "./errors.js";
 import { removeOrgTuplesForUser, type StoredTuple } from "./fga/tuples.js";
 import { requireHostname } from "./hosts.js";
+import {
+	applyInviteAccess,
+	clearInviteAccess,
+	getInviteAccess,
+	type AppliedInviteAccess,
+} from "./invite-access.js";
 import { parseSiteLocales } from "./locales.js";
 import { removeFromOrgTeams } from "./teams.js";
 import type { ControlPlaneDatabase, Organization, Site } from "./types.js";
@@ -338,6 +344,7 @@ export async function cancelOrgInvite(
 			.where("org_id", "=", orgId)
 			.where("email", "=", normalized)
 			.execute();
+		await clearInviteAccess(trx, orgId, normalized);
 		const result = await trx
 			.deleteFrom("_emdash_org_invites")
 			.where("org_id", "=", orgId)
@@ -368,6 +375,8 @@ export interface AcceptedOrgInvite {
 	invitedBy: string | null;
 	/** Teams of the organization the person joined with the invitation. */
 	teamIds: string[];
+	/** Site roles and extra access the invitation gave besides the company role. */
+	access: AppliedInviteAccess;
 }
 
 /**
@@ -404,8 +413,20 @@ export async function acceptOrgInvites(
 			invites.map((invite) => invite.org_id),
 		)
 		.execute();
+	const pendingAccess = await Promise.all(
+		invites.map((invite) => getInviteAccess(db, invite.org_id, normalized)),
+	);
+	const joined = new Set<string>();
 	await db.transaction().execute(async (trx) => {
 		for (const invite of invites) {
+			// oxlint-disable-next-line no-await-in-loop -- as below
+			const existing = await trx
+				.selectFrom("_emdash_org_members")
+				.select("role")
+				.where("org_id", "=", invite.org_id)
+				.where("user_id", "=", userId)
+				.executeTakeFirst();
+			if (!existing) joined.add(invite.org_id);
 			// oxlint-disable-next-line no-await-in-loop -- a handful of invitations, inside one transaction
 			await trx
 				.insertInto("_emdash_org_members")
@@ -421,11 +442,26 @@ export async function acceptOrgInvites(
 				.execute();
 		}
 		await trx.deleteFrom("_emdash_org_invite_teams").where("email", "=", normalized).execute();
+		await clearInviteAccess(trx, null, normalized);
 		await trx.deleteFrom("_emdash_org_invites").where("email", "=", normalized).execute();
 	});
+	const appliedAccess = await Promise.all(
+		invites.map(async (invite, index) =>
+			joined.has(invite.org_id)
+				? applyInviteAccess(
+						db,
+						invite.org_id,
+						userId,
+						pendingAccess[index] ?? { sites: [], grants: [] },
+						invite.invited_by,
+					)
+				: { sites: [], grants: [], skippedGrants: [] },
+		),
+	);
 	await options.onAccepted?.(
-		invites.map((invite) => ({
+		invites.map((invite, index) => ({
 			orgId: invite.org_id,
+			access: appliedAccess[index] ?? { sites: [], grants: [], skippedGrants: [] },
 			role: toRoleLevel(invite.role),
 			invitedBy: invite.invited_by,
 			teamIds: inviteTeams.filter((row) => row.org_id === invite.org_id).map((row) => row.team_id),
