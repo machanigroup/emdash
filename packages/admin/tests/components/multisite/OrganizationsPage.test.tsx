@@ -53,7 +53,7 @@ beforeEach(() => {
 });
 
 describe("OrganizationsPage", () => {
-	it("lists organizations on one line each and opens one from its row", async () => {
+	it("lists companies on one line each and opens one from its row", async () => {
 		const screen = await renderPage();
 		const row = screen.getByRole("row", { name: /Acme/ });
 		await expect.element(row).toHaveTextContent("acme");
@@ -76,7 +76,7 @@ describe("OrganizationsPage", () => {
 				search: undefined,
 			}),
 		);
-		await userEvent.fill(screen.getByLabelText("Search organizations"), "ac");
+		await userEvent.fill(screen.getByLabelText("Search companies"), "ac");
 		await vi.waitFor(() =>
 			expect(api.fetchOrganizationsPage).toHaveBeenLastCalledWith({
 				cursor: undefined,
@@ -87,12 +87,12 @@ describe("OrganizationsPage", () => {
 		expect(new URLSearchParams(window.location.search).get("q")).toBe("ac");
 	});
 
-	it("creates an organization with a slug suggested from its name", async () => {
+	it("creates a company with a slug suggested from its name", async () => {
 		const screen = await renderPage();
-		await screen.getByRole("button", { name: "New organization" }).click();
+		await screen.getByRole("button", { name: "New company" }).click();
 		await userEvent.fill(screen.getByLabelText("Name"), "Brand Studio");
 		await expect.element(screen.getByLabelText("Slug")).toHaveValue("brand-studio");
-		await screen.getByRole("button", { name: "Create organization" }).click();
+		await screen.getByRole("button", { name: "Create company" }).click();
 
 		await vi.waitFor(() =>
 			expect(api.createOrganization).toHaveBeenCalledWith({
@@ -113,11 +113,9 @@ describe("OrganizationsPage", () => {
 		const screen = await renderPage();
 		await expect
 			.element(
-				screen.getByText(
-					"You aren't a member of any organization yet. Ask an organization Admin to add you.",
-				),
+				screen.getByText("You aren't a member of any company yet. Ask a Company admin to add you."),
 			)
 			.toBeInTheDocument();
-		expect(screen.getByRole("button", { name: "New organization" }).query()).toBeNull();
+		expect(screen.getByRole("button", { name: "New company" }).query()).toBeNull();
 	});
 });

@@ -6,7 +6,9 @@ import { useLingui as useLinguiContext } from "@lingui/react";
 import { useLingui } from "@lingui/react/macro";
 import {
 	Buildings,
+	ClockCounterClockwise,
 	Gear,
+	Heartbeat,
 	PencilSimple,
 	Storefront,
 	Users,
@@ -21,6 +23,8 @@ import { formatAdminVersion } from "../lib/admin-version.js";
 import { useAdminLayout } from "../lib/api/admin-layout.js";
 import { fetchCommentCounts } from "../lib/api/comments";
 import { useCurrentUser } from "../lib/api/current-user";
+import { fetchOrganizations } from "../lib/api/multisite.js";
+import { retryUnlessTimeout, timeoutSignal } from "../lib/api/query-timeout.js";
 import { fetchReviewQueue, REVIEW_QUEUE_QUERY_KEY } from "../lib/api/review.js";
 import { useLandingPage, type LandingPageLink } from "../lib/landing-page.js";
 import { hasAdminPermission, PERMISSION_MIN_ROLE } from "../lib/permissions.js";
@@ -437,7 +441,7 @@ export function isItemActive(itemPath: string, currentPath: string): boolean {
 	return path === "/" ? current === "/" : current === path || current.startsWith(`${path}/`);
 }
 
-export type NavGroupKey = "top" | "content" | "manage" | "admin" | "plugins";
+export type NavGroupKey = "top" | "content" | "manage" | "admin" | "group" | "plugins";
 
 /** A navigation entry with its layout ID, `navPathId(resolveItemPath(item))`. */
 export type NavLink = NavItem & { readonly id: string };
@@ -459,6 +463,8 @@ export interface NavBuildInput {
 	/** Entries waiting for the user's review; the link shows only while the site requires approvals. */
 	reviewQueue?: { count: number } | null;
 	landingPage?: LandingPageLink | null;
+	/** A Group admin of a multi-site deployment, who gets the Group section. */
+	groupAdmin?: boolean;
 }
 
 function flatEntries(links: NavLink[]): NavEntry<NavLink>[] {
@@ -470,6 +476,7 @@ const NAV_GROUP_LABELS: Record<NavGroupKey, MessageDescriptor | null> = {
 	content: msg`Content`,
 	manage: msg`Manage`,
 	admin: msg({ message: "Admin", context: "navigation group" }),
+	group: msg({ message: "Group", context: "navigation group" }),
 	plugins: msg`Plugins`,
 };
 
@@ -625,6 +632,39 @@ export function buildNavGroups(input: NavBuildInput): NavGroup[] {
 		}
 	}
 
+	const companyItems: NavItem[] = [
+		{
+			to: "/organizations",
+			label: translate(msg`Companies`),
+			icon: Buildings,
+			minRole: PERMISSION_MIN_ROLE["orgs:members"],
+		},
+		{
+			to: "/people",
+			label: translate(msg`People`),
+			icon: UsersThree,
+			minRole: PERMISSION_MIN_ROLE["orgs:members"],
+		},
+	];
+	const groupItems: NavItem[] =
+		manifest.multiSite && input.groupAdmin
+			? [
+					...companyItems,
+					{
+						to: "/organizations/health",
+						label: translate(msg`Site health`),
+						icon: Heartbeat,
+						minRole: PERMISSION_MIN_ROLE["orgs:members"],
+					},
+					{
+						to: "/organizations/audit",
+						label: translate(msg`Audit history`),
+						icon: ClockCounterClockwise,
+						minRole: PERMISSION_MIN_ROLE["orgs:members"],
+					},
+				]
+			: [];
+
 	const adminItems: NavItem[] = [
 		{
 			to: "/content-types",
@@ -639,22 +679,7 @@ export function buildNavGroups(input: NavBuildInput): NavGroup[] {
 			icon: Users,
 			minRole: PERMISSION_MIN_ROLE["users:manage"],
 		},
-		...(manifest.multiSite
-			? [
-					{
-						to: "/organizations",
-						label: translate(msg`Organizations`),
-						icon: Buildings,
-						minRole: PERMISSION_MIN_ROLE["orgs:members"],
-					},
-					{
-						to: "/people",
-						label: translate(msg`People`),
-						icon: UsersThree,
-						minRole: PERMISSION_MIN_ROLE["orgs:members"],
-					},
-				]
-			: []),
+		...(manifest.multiSite && !input.groupAdmin ? companyItems : []),
 		{
 			to: "/plugins-manager",
 			label: translate(msg`Plugins`),
@@ -732,6 +757,7 @@ export function buildNavGroups(input: NavBuildInput): NavGroup[] {
 		["content", collections.length > 0 ? groupNavItems(visibleLinks(contentItems)) : []],
 		["manage", flatEntries(visibleLinks(manageItems))],
 		["admin", flatEntries(visibleLinks(adminItems))],
+		["group", flatEntries(visibleLinks(groupItems))],
 		["plugins", groupNavItems(visibleLinks(pluginItems))],
 	];
 	return entriesByGroup
@@ -740,6 +766,17 @@ export function buildNavGroups(input: NavBuildInput): NavGroup[] {
 			const label = NAV_GROUP_LABELS[key];
 			return { key, label: label ? translate(label) : null, entries };
 		});
+}
+
+/** Whether the signed-in user is a Group admin of this multi-site deployment. */
+export function useGroupAdmin(multiSite: boolean): boolean {
+	const { data } = useQuery({
+		queryKey: ["multisite", "orgs"],
+		queryFn: ({ signal }) => fetchOrganizations({ signal: timeoutSignal(signal) }),
+		retry: retryUnlessTimeout,
+		enabled: multiSite,
+	});
+	return multiSite && data?.canMonitor === true;
 }
 
 /**
@@ -785,6 +822,7 @@ export function SidebarNav({ manifest }: SidebarNavProps) {
 		[reviewQueueData],
 	);
 	const landingPage = useLandingPage(manifest, routeLocale);
+	const groupAdmin = useGroupAdmin(!!manifest.multiSite);
 
 	const groups = React.useMemo(
 		() =>
@@ -799,10 +837,12 @@ export function SidebarNav({ manifest }: SidebarNavProps) {
 					commentBadge,
 					reviewQueue,
 					landingPage,
+					groupAdmin,
 				}),
 				layout.nav,
 			),
 		[
+			groupAdmin,
 			manifest,
 			pluginAdmins,
 			role,

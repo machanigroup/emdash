@@ -619,8 +619,8 @@ export function SetupWizard() {
 		const domains = status.multiSite.signInDomains.join(", ");
 		return (
 			<ProviderSignIn
-				title={t`Set up your organizations`}
-				description={t`Sign in to become the first administrator. Only accounts from ${domains} can sign in. Next you'll create organizations and their sites.`}
+				title={t`Set up your companies`}
+				description={t`Sign in to become the first administrator. Only accounts from ${domains} can sign in. Next you'll create companies and their sites.`}
 				error={urlError}
 			/>
 		);

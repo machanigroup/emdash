@@ -127,12 +127,12 @@ export const API_TOKEN_SCOPE_VALUES: {
 	{
 		scope: API_TOKEN_SCOPES.MultisiteRead,
 		label: msg`Read sites, people and teams`,
-		description: msg`Read sites, organizations, people, teams, roles, plugins and health. Group admins only.`,
+		description: msg`Read sites, companies, people, teams, roles, plugins and health. Group admins only.`,
 	},
 	{
 		scope: API_TOKEN_SCOPES.MultisiteSites,
 		label: msg`Manage sites`,
-		description: msg`Add sites and organizations, and change a site's name, hostnames, logo and status.`,
+		description: msg`Add sites and companies, and change a site's name, hostnames, logo and status.`,
 	},
 	{
 		scope: API_TOKEN_SCOPES.MultisitePeople,
@@ -141,7 +141,7 @@ export const API_TOKEN_SCOPE_VALUES: {
 	},
 	{
 		scope: API_TOKEN_SCOPES.MultisiteAccess,
-		label: msg`Grant resource access`,
+		label: msg`Give extra access`,
 		description: msg`Give and take back access to sites, collections and entries. Not part of the IT dashboard preset.`,
 	},
 	{
@@ -315,119 +315,120 @@ export function ApiTokenSettings() {
 	}
 
 	return (
-		<SettingsFrame title={title} description={description}>
+		<SettingsFrame
+			title={title}
+			description={description}
+			actions={
+				showCreateForm ? undefined : (
+					<Button icon={<Plus />} onClick={() => setShowCreateForm(true)}>
+						{t(msg`Create Token`)}
+					</Button>
+				)
+			}
+		>
 			<div className="grid gap-8">
-				<SettingsSection
-					title={t(msg`Create New Token`)}
-					description={t`Create personal access tokens for programmatic API access`}
-					actions={
-						showCreateForm ? (
-							<Button variant="ghost" size="sm" onClick={() => setShowCreateForm(false)}>
-								{t`Cancel`}
-							</Button>
-						) : (
-							<Button icon={<Plus />} onClick={() => setShowCreateForm(true)}>
-								{t(msg`Create Token`)}
-							</Button>
-						)
-					}
-				>
-					{newToken && (
-						<SettingRow className="bg-kumo-success-tint">
-							<div className="grid gap-4">
-								<div className="flex items-start gap-3">
-									<span
-										className="flex h-5 shrink-0 items-center text-kumo-success"
-										aria-hidden="true"
-									>
-										<Key className="h-5 w-5" />
-									</span>
-									<div className="min-w-0 flex-1">
-										<p className="text-sm font-medium text-kumo-success">
-											{t`Token created: ${newToken.info.name}`}
-										</p>
-										<p className="mt-0.5 text-sm leading-5 text-kumo-subtle">
-											{t`Copy this token now — it won't be shown again.`}
-										</p>
+				{(showCreateForm || newToken) && (
+					<SettingsSection
+						title={t(msg`Create New Token`)}
+						actions={
+							showCreateForm ? (
+								<Button variant="ghost" size="sm" onClick={() => setShowCreateForm(false)}>
+									{t`Cancel`}
+								</Button>
+							) : undefined
+						}
+					>
+						{newToken && (
+							<SettingRow className="bg-kumo-success-tint">
+								<div className="grid gap-4">
+									<div className="flex items-start gap-3">
+										<span
+											className="flex h-5 shrink-0 items-center text-kumo-success"
+											aria-hidden="true"
+										>
+											<Key className="h-5 w-5" />
+										</span>
+										<div className="min-w-0 flex-1">
+											<p className="text-sm font-medium text-kumo-success">
+												{t`Token created: ${newToken.info.name}`}
+											</p>
+											<p className="mt-0.5 text-sm leading-5 text-kumo-subtle">
+												{t`Copy this token now — it won't be shown again.`}
+											</p>
+										</div>
+										<Button
+											variant="ghost"
+											size="sm"
+											className="shrink-0"
+											onClick={() => setNewToken(null)}
+										>
+											{t`Dismiss`}
+										</Button>
 									</div>
-									<Button
-										variant="ghost"
-										size="sm"
-										className="shrink-0"
-										onClick={() => setNewToken(null)}
-									>
-										{t`Dismiss`}
-									</Button>
-								</div>
-								<div className="flex min-w-0 flex-col gap-2 sm:flex-row sm:items-center sm:ps-8">
-									<code
-										dir="ltr"
-										className="flex min-h-10 min-w-0 flex-1 select-all items-center overflow-hidden break-all rounded border border-kumo-line bg-kumo-base px-3 py-2 font-mono text-[0.9em] leading-5"
-									>
-										{tokenVisible ? newToken.token : "••••••••••••••••••••••••••••"}
-									</code>
-									<div className="flex shrink-0 items-center gap-1 self-end sm:self-auto">
-										<Tooltip
-											content={tokenVisible ? t`Hide token` : t`Show token`}
-											render={
-												<Button
-													variant="ghost"
-													shape="square"
-													size="sm"
-													onClick={() => setTokenVisible(!tokenVisible)}
-													aria-label={tokenVisible ? t`Hide token` : t`Show token`}
-													icon={tokenVisible ? <EyeSlash /> : <Eye />}
-												/>
-											}
-										/>
-										<Tooltip
-											content={t`Copy token`}
-											render={
-												<Button
-													variant="ghost"
-													shape="square"
-													size="sm"
-													onClick={handleCopyToken}
-													aria-label={t`Copy token`}
-													icon={<Copy />}
-												/>
-											}
-										/>
+									<div className="flex min-w-0 flex-col gap-2 sm:flex-row sm:items-center sm:ps-8">
+										<code
+											dir="ltr"
+											className="flex min-h-10 min-w-0 flex-1 select-all items-center overflow-hidden break-all rounded border border-kumo-line bg-kumo-base px-3 py-2 font-mono text-[0.9em] leading-5"
+										>
+											{tokenVisible ? newToken.token : "••••••••••••••••••••••••••••"}
+										</code>
+										<div className="flex shrink-0 items-center gap-1 self-end sm:self-auto">
+											<Tooltip
+												content={tokenVisible ? t`Hide token` : t`Show token`}
+												render={
+													<Button
+														variant="ghost"
+														shape="square"
+														size="sm"
+														onClick={() => setTokenVisible(!tokenVisible)}
+														aria-label={tokenVisible ? t`Hide token` : t`Show token`}
+														icon={tokenVisible ? <EyeSlash /> : <Eye />}
+													/>
+												}
+											/>
+											<Tooltip
+												content={t`Copy token`}
+												render={
+													<Button
+														variant="ghost"
+														shape="square"
+														size="sm"
+														onClick={handleCopyToken}
+														aria-label={t`Copy token`}
+														icon={<Copy />}
+													/>
+												}
+											/>
+										</div>
 									</div>
+									{copied && (
+										<p className="text-sm text-kumo-success sm:ps-8" role="status">
+											{t`Copied to clipboard`}
+										</p>
+									)}
 								</div>
-								{copied && (
-									<p className="text-sm text-kumo-success sm:ps-8" role="status">
-										{t`Copied to clipboard`}
-									</p>
-								)}
-							</div>
-						</SettingRow>
-					)}
-					{showCreateForm ? (
-						<SettingRow>
-							<CreateTokenForm
-								expirySelectItems={expirySelectItems}
-								isCreating={createMutation.isPending}
-								error={
-									createMutation.error && !needsReauthentication(createMutation.error)
-										? createMutation.error.message
-										: null
-								}
-								pluginScopes={plugins
-									.filter((plugin) => (plugin.mcpTools?.length ?? 0) > 0)
-									.map((plugin) => ({ scope: `mcp:tools:${plugin.id}`, name: plugin.name }))}
-								multiSite={multiSite}
-								onSubmit={(input) => createMutation.mutate(input)}
-							/>
-						</SettingRow>
-					) : (
-						!newToken && (
-							<SettingRow className="text-sm leading-5 text-kumo-subtle">
-								{t`Create personal access tokens for programmatic API access`}
 							</SettingRow>
-						)
-					)}
-				</SettingsSection>
+						)}
+						{showCreateForm ? (
+							<SettingRow>
+								<CreateTokenForm
+									expirySelectItems={expirySelectItems}
+									isCreating={createMutation.isPending}
+									error={
+										createMutation.error && !needsReauthentication(createMutation.error)
+											? createMutation.error.message
+											: null
+									}
+									pluginScopes={plugins
+										.filter((plugin) => (plugin.mcpTools?.length ?? 0) > 0)
+										.map((plugin) => ({ scope: `mcp:tools:${plugin.id}`, name: plugin.name }))}
+									multiSite={multiSite}
+									onSubmit={(input) => createMutation.mutate(input)}
+								/>
+							</SettingRow>
+						) : null}
+					</SettingsSection>
+				)}
 
 				<SettingsSection
 					title={t`API Tokens`}

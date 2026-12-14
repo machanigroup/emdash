@@ -135,7 +135,7 @@ beforeEach(() => {
 });
 
 describe("SitePermissionsPanel", () => {
-	it("changes the person's role on this site and back to their organization role", async () => {
+	it("changes the person's role on this site and back to their company role", async () => {
 		const screen = await openPanel();
 		await screen.getByRole("combobox", { name: "Role on Svasa Homes" }).click();
 		await choose("Editor");
@@ -158,7 +158,7 @@ describe("SitePermissionsPanel", () => {
 			.element(screen.getByRole("combobox", { name: "Role on Svasa Homes" }))
 			.toHaveTextContent("Editor");
 		await screen.getByRole("combobox", { name: "Role on Svasa Homes" }).click();
-		await choose("Organization role (Author)");
+		await choose("Company role (Author)");
 		await vi.waitFor(() => expect(api.setSiteRole).toHaveBeenLastCalledWith("site-a", "u-1", null));
 	});
 
@@ -178,7 +178,7 @@ describe("SitePermissionsPanel", () => {
 
 	it("lists only this person's grants and asks for a recent sign-in before granting", async () => {
 		const screen = await openPanel();
-		const grants = screen.getByRole("list", { name: "Resource access" });
+		const grants = screen.getByRole("list", { name: "Extra access" });
 		await expect.element(grants).toHaveTextContent("Can edit");
 		await expect.element(grants).toHaveTextContent("Careers");
 		expect(grants.element().querySelectorAll("li")).toHaveLength(1);
@@ -186,7 +186,7 @@ describe("SitePermissionsPanel", () => {
 		api.grantAccess.mockRejectedValueOnce(
 			new ApiResponseError(403, "REAUTHENTICATION_REQUIRED", "Sign in again"),
 		);
-		await screen.getByRole("button", { name: "Grant access" }).click();
+		await screen.getByRole("button", { name: "Give extra access" }).click();
 		await expect.element(page.getByRole("heading", { name: "Confirm it's you" })).toBeVisible();
 		expect(api.grantAccess).toHaveBeenCalledWith("org-1", {
 			object: "site:site-a",
@@ -198,13 +198,13 @@ describe("SitePermissionsPanel", () => {
 	it("shows permissions read-only to someone who can't manage members", async () => {
 		const screen = await openPanel(organization({ canManageMembers: false }));
 		await expect
-			.element(screen.getByText("Only the organization's admins can change permissions."))
+			.element(screen.getByText("Only the company's admins can change permissions."))
 			.toBeVisible();
 		await expect
 			.element(screen.getByRole("combobox", { name: "Role on Svasa Homes" }))
 			.toBeDisabled();
 		expect(screen.getByRole("button", { name: "Give role" }).elements()).toHaveLength(0);
-		expect(screen.getByRole("button", { name: "Grant access" }).elements()).toHaveLength(0);
+		expect(screen.getByRole("button", { name: "Give extra access" }).elements()).toHaveLength(0);
 	});
 
 	it.each([
@@ -215,10 +215,10 @@ describe("SitePermissionsPanel", () => {
 	])("fits a %ix%i screen with 40px targets", async (width, height) => {
 		await page.viewport(width, height);
 		const screen = await openPanel();
-		await expect.element(screen.getByRole("list", { name: "Resource access" })).toBeVisible();
+		await expect.element(screen.getByRole("list", { name: "Extra access" })).toBeVisible();
 		const panel = screen.getByRole("dialog").element();
 		expect(layoutOverflow(panel)).toEqual(FITS);
-		for (const name of ["Grant access", "Give role", "Remove Can edit on Careers"]) {
+		for (const name of ["Give extra access", "Give role", "Remove Can edit on Careers"]) {
 			const box = screen.getByRole("button", { name }).element().getBoundingClientRect();
 			expect(box.height, name).toBeGreaterThanOrEqual(40);
 		}

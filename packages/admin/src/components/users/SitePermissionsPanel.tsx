@@ -73,7 +73,7 @@ export function SitePermissionsPanel({
 			) : org.error || !org.data ? (
 				<Banner
 					variant="error"
-					title={t`Failed to load organization`}
+					title={t`Failed to load company`}
 					description={getMutationError(org.error) ?? undefined}
 					role="alert"
 				/>
@@ -82,14 +82,14 @@ export function SitePermissionsPanel({
 					{!member ? (
 						<Banner
 							variant="secondary"
-							description={t`${name} isn't a member of ${org.data.name}. Add them on the organization's page.`}
+							description={t`${name} isn't a member of ${org.data.name}. Add them on the company's page.`}
 						/>
 					) : (
 						<>
 							{!org.data.canManageMembers && (
 								<Banner
 									variant="secondary"
-									description={t`Only the organization's admins can change permissions.`}
+									description={t`Only the company's admins can change permissions.`}
 								/>
 							)}
 							<SiteRoleSection org={org.data} siteId={siteId} userId={userId} />
@@ -103,7 +103,7 @@ export function SitePermissionsPanel({
 					)}
 					<div className="grid gap-2 border-t border-kumo-line pt-4">
 						<p className="text-sm text-pretty text-kumo-subtle">
-							{t`Membership, the organization role and removal are on the organization's page.`}
+							{t`Membership, the company role and removal are on the company's page.`}
 						</p>
 						<div>
 							<RouterLinkButton
@@ -113,7 +113,7 @@ export function SitePermissionsPanel({
 								variant="secondary"
 								className="min-h-10"
 							>
-								{t`Open organization members`}
+								{t`Open company members`}
 							</RouterLinkButton>
 						</div>
 					</div>
@@ -173,7 +173,7 @@ function SiteRoleSection({
 		mutationFn: (role: number | null) => setSiteRole(siteId, userId, role),
 		onSuccess: invalidate,
 	});
-	const orgRoleLabel = t`Organization role (${getRoleLabel(member.role)})`;
+	const orgRoleLabel = t`Company role (${getRoleLabel(member.role)})`;
 	const items = Object.fromEntries([
 		[ORG_ROLE, orgRoleLabel],
 		...roles.map((role) => [String(role.value), role.label]),
@@ -182,7 +182,7 @@ function SiteRoleSection({
 	return (
 		<PanelSection
 			title={t`Role on this site`}
-			description={t`A role here replaces their organization role on ${siteName} only.`}
+			description={t`A role here replaces their company role on ${siteName} only.`}
 		>
 			<Select
 				label={t`Role on ${siteName}`}
@@ -256,7 +256,7 @@ function CustomRolesSection({
 	return (
 		<PanelSection
 			title={t`Custom roles`}
-			description={t`Roles the organization defines, added to their role on this site.`}
+			description={t`Roles the company defines, added to their role on this site.`}
 		>
 			{held.length === 0 ? (
 				<p className="text-sm text-kumo-subtle">{t`No custom roles here.`}</p>
@@ -407,7 +407,7 @@ function ResourceAccessSection({
 
 	return (
 		<PanelSection
-			title={t`Resource access`}
+			title={t`Extra access`}
 			description={t`Access adds to their role on this site. It never takes access away.`}
 		>
 			{grants.isLoading ? (
@@ -415,7 +415,7 @@ function ResourceAccessSection({
 			) : (grants.data ?? []).length === 0 ? (
 				<p className="text-sm text-kumo-subtle">{t`No access granted on this site.`}</p>
 			) : (
-				<ul aria-label={t`Resource access`} className="grid gap-2">
+				<ul aria-label={t`Extra access`} className="grid gap-2">
 					{grants.data!.map((item) => (
 						<li
 							key={item.object + item.relation}
@@ -481,7 +481,7 @@ function ResourceAccessSection({
 							disabled={grant.isPending}
 							onClick={() => grant.mutate()}
 						>
-							{grant.isPending ? t`Granting...` : t`Grant access`}
+							{grant.isPending ? t`Granting...` : t`Give extra access`}
 						</Button>
 					</div>
 				</div>

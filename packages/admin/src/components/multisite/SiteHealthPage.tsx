@@ -173,7 +173,7 @@ export function SiteHealthDetails({ site }: { site: SiteHealth }) {
 	const { t } = useLingui();
 	return (
 		<dl className="grid gap-4">
-			<Detail label={t`Organization`}>
+			<Detail label={t`Company`}>
 				<span className="text-sm wrap-anywhere">{site.orgName}</span>
 			</Detail>
 			<Detail label={t`Database`}>
@@ -238,7 +238,7 @@ export function SiteHealthTable({
 		},
 		{
 			key: "organization",
-			label: t`Organization`,
+			label: t`Company`,
 			render: (site) => site.orgName,
 			hideable: true,
 			hiddenByDefault: true,

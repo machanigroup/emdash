@@ -5,7 +5,7 @@
 
 import { Banner, Button, Input, LayerDialog, useKumoToastManager } from "@cloudflare/kumo";
 import { useLingui } from "@lingui/react/macro";
-import { ClockCounterClockwise, Heartbeat, ImagesSquare, Plus } from "@phosphor-icons/react";
+import { ImagesSquare, Plus } from "@phosphor-icons/react";
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
 import * as React from "react";
@@ -59,20 +59,20 @@ export function OrganizationsPage() {
 		onSuccess: ({ id }) => {
 			void queryClient.invalidateQueries({ queryKey: ["multisite"] });
 			setCreating(false);
-			toastManager.add({ title: t`Organization created`, variant: "success", timeout: 3000 });
+			toastManager.add({ title: t`Company created`, variant: "success", timeout: 3000 });
 			void navigate({ to: "/organizations/$orgId", params: { orgId: id } });
 		},
 	});
 
-	const title = t`Organizations`;
-	const description = t`Organizations group sites and the people who work on them. A member's role in an organization applies to all of its sites.`;
+	const title = t`Companies`;
+	const description = t`Companies group sites and the people who work on them. A member's role in a company applies to all of its sites.`;
 
 	if (error) {
 		return (
 			<SettingsFrame title={title} description={description}>
 				<Banner
 					variant="error"
-					title={t`Failed to load organizations`}
+					title={t`Failed to load companies`}
 					description={error instanceof Error ? error.message : undefined}
 					role="alert"
 				/>
@@ -136,7 +136,7 @@ export function OrganizationsPage() {
 			title={title}
 			description={description}
 			actions={
-				data?.canCreate || data?.canMonitor || groupLibrary ? (
+				data?.canCreate || groupLibrary ? (
 					<div className="flex flex-wrap gap-2">
 						{groupLibrary && (
 							<RouterLinkButton
@@ -147,27 +147,9 @@ export function OrganizationsPage() {
 								{t`Group library`}
 							</RouterLinkButton>
 						)}
-						{data?.canMonitor && (
-							<>
-								<RouterLinkButton
-									to="/organizations/health"
-									variant="secondary"
-									icon={<Heartbeat />}
-								>
-									{t`Site health`}
-								</RouterLinkButton>
-								<RouterLinkButton
-									to="/organizations/audit"
-									variant="secondary"
-									icon={<ClockCounterClockwise />}
-								>
-									{t`Audit history`}
-								</RouterLinkButton>
-							</>
-						)}
 						{data?.canCreate && (
 							<Button icon={<Plus />} onClick={openCreate}>
-								{t`New organization`}
+								{t`New company`}
 							</Button>
 						)}
 					</div>
@@ -176,7 +158,7 @@ export function OrganizationsPage() {
 		>
 			<PagedDataTable
 				fill
-				label={t`Your organizations`}
+				label={t`Your companies`}
 				columns={columns}
 				rows={data?.items ?? []}
 				rowKey={(org) => org.id}
@@ -187,16 +169,16 @@ export function OrganizationsPage() {
 				pagination={pagination}
 				empty={
 					submitted
-						? t`No organizations match.`
+						? t`No companies match.`
 						: data?.canCreate
-							? t`No organizations yet. Create one to add sites and members.`
-							: t`You aren't a member of any organization yet. Ask an organization Admin to add you.`
+							? t`No companies yet. Create one to add sites and members.`
+							: t`You aren't a member of any company yet. Ask a Company admin to add you.`
 				}
 				toolbar={
 					<PagedTableSearch
 						value={submitted}
 						onSearch={(q) => state.set({ q, cursor: null })}
-						aria-label={t`Search organizations`}
+						aria-label={t`Search companies`}
 						placeholder={t`Name or slug`}
 					/>
 				}
@@ -207,7 +189,7 @@ export function OrganizationsPage() {
 				onOpenChange={(open) => !createMutation.isPending && setCreating(open)}
 			>
 				<LayerDialog.Content>
-					<LayerDialog.Title>{t`New organization`}</LayerDialog.Title>
+					<LayerDialog.Title>{t`New company`}</LayerDialog.Title>
 					<LayerDialog.Description>
 						{t`You become the company's Company admin. Group admins can then add its sites.`}
 					</LayerDialog.Description>
@@ -242,7 +224,7 @@ export function OrganizationsPage() {
 							form={formId}
 							disabled={!name.trim() || !slug || createMutation.isPending}
 						>
-							{createMutation.isPending ? t`Creating...` : t`Create organization`}
+							{createMutation.isPending ? t`Creating...` : t`Create company`}
 						</LayerDialog.Action>
 					</LayerDialog.Actions>
 				</LayerDialog.Content>
