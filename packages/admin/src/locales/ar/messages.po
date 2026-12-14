@@ -108,7 +108,7 @@ msgstr "{0, plural, zero {(لا عناصر)} one {(عنصر واحد)} two {(ع�
 #: packages/admin/src/components/releases/ReleasePanel.tsx:357
 #: packages/admin/src/components/review/ReviewQueue.tsx:88
 msgid "{0, plural, one {{1} of # approval} other {{2} of # approvals}}"
-msgstr "{0, plural, zero {{2} من # موافقات} one {{1} من موافقة واحدة} two {{2} من موافقتين} few {{2} من # موافقات} many {{2} من # موافقة} other {{2} من # موافقة}}"
+msgstr "{0, plural, zero {لا تلزم أي موافقة} one {{1} من موافقة واحدة} two {{2} من موافقتين} few {{2} من # موافقات} many {{2} من # موافقة} other {{2} من # موافقة}}"
 
 #. placeholder {0}: bounds.max
 #: packages/admin/src/components/ContentEditor.tsx:5366
@@ -145,7 +145,7 @@ msgstr "{0, plural, zero {لا توجد عمليات تحقق فاشلة} one {�
 #. placeholder {0}: seedInfo.collections
 #: packages/admin/src/components/SetupWizard.tsx:226
 msgid "{0, plural, one {# collection} other {# collections}}"
-msgstr "{0, plural, few {# مجموعات} many {# مجموعةً} other {# مجموعة}}"
+msgstr "{0, plural, zero {لا مجموعات} one {مجموعة واحدة} two {مجموعتان} few {# مجموعات} many {# مجموعةً} other {# مجموعة}}"
 
 #. placeholder {0}: data.scheduled.upcoming
 #: packages/admin/src/components/dashboard/OpsWidgets.tsx:511
@@ -165,17 +165,17 @@ msgstr "{0, plural, zero {لم تُحدَّث تعليقات} one {تعليق و
 #. placeholder {0}: comments.length
 #: packages/admin/src/components/comments/CommentInbox.tsx:407
 msgid "{0, plural, one {# comment} other {# comments}}"
-msgstr "{0, plural, few {# تعليقات} many {# تعليقًا} other {# تعليق}}"
+msgstr "{0, plural, zero {لا تعليقات} one {تعليق واحد} two {تعليقان} few {# تعليقات} many {# تعليقًا} other {# تعليق}}"
 
 #. placeholder {0}: result.errors.length
 #: packages/admin/src/components/WordPressImport.tsx:2366
 msgid "{0, plural, one {# content error} other {# content errors}}"
-msgstr "{0, plural, few {# أخطاء في المحتوى} many {# خطأً في المحتوى} other {# خطأ في المحتوى}}"
+msgstr "{0, plural, zero {لا أخطاء في المحتوى} one {خطأ واحد في المحتوى} two {خطآن في المحتوى} few {# أخطاء في المحتوى} many {# خطأً في المحتوى} other {# خطأ في المحتوى}}"
 
 #. placeholder {0}: result.imported
 #: packages/admin/src/components/WordPressImport.tsx:2297
 msgid "{0, plural, one {# content item imported} other {# content items imported}}"
-msgstr "{0, plural, few {# عناصر محتوى تم استيرادها} other {# عنصر محتوى تم استيراده}}"
+msgstr "{0, plural, zero {لم يُستورد أي عنصر محتوى} one {عنصر محتوى واحد تم استيراده} two {عنصرا محتوى تم استيرادهما} few {# عناصر محتوى تم استيرادها} many {# عنصر محتوى تم استيراده} other {# عنصر محتوى تم استيراده}}"
 
 #. placeholder {0}: preview.totals.added
 #: packages/admin/src/components/settings/RestoreBackupSection.tsx:214
@@ -195,7 +195,7 @@ msgstr "{0, plural, zero {لم يُنقل أي إدخال إلى سلة المح
 #. placeholder {0}: release.entryCount
 #: packages/admin/src/components/calendar/CalendarReleases.tsx:60
 msgid "{0, plural, one {# entry publishes together:} other {# entries publish together:}}"
-msgstr "{0, plural, zero {لا توجد إدخالات تُنشر معًا:} one {إدخال واحد يُنشر معًا:} two {إدخالان يُنشران معًا:} few {# إدخالات تُنشر معًا:} many {# إدخالًا تُنشر معًا:} other {# إدخال تُنشر معًا:}}"
+msgstr "{0, plural, zero {لا توجد إدخالات تُنشر معًا:} one {إدخال واحد يُنشر معًا:} two {إدخالان يُنشران معًا:} few {# إدخالات تُنشر معًا:} many {# إدخالًا يُنشر معًا:} other {# إدخال يُنشر معًا:}}"
 
 #. placeholder {0}: release.entryCount
 #. placeholder {0}: states.length
@@ -228,7 +228,7 @@ msgstr "{0, plural, zero {لا ملفات قيد الرفع} one {ملف واح�
 #. placeholder {0}: uploadQueue.overflowCount
 #: packages/admin/src/components/MediaPickerModal.tsx:1446
 msgid "{0, plural, one {# file was not added because the upload list is full.} other {# files were not added because the upload list is full.}}"
-msgstr "{0, plural, one {لم يُضف ملف واحد لأن قائمة الرفع ممتلئة.} two {لم يُضف ملفان لأن قائمة الرفع ممتلئة.} few {لم تُضف # ملفات لأن قائمة الرفع ممتلئة.} many {لم يُضف # ملفًا لأن قائمة الرفع ممتلئة.} other {لم يُضف # ملف لأن قائمة الرفع ممتلئة.}}"
+msgstr "{0, plural, zero {لم يُستبعد أي ملف بسبب امتلاء قائمة الرفع.} one {لم يُضف ملف واحد لأن قائمة الرفع ممتلئة.} two {لم يُضف ملفان لأن قائمة الرفع ممتلئة.} few {لم تُضف # ملفات لأن قائمة الرفع ممتلئة.} many {لم يُضف # ملفًا لأن قائمة الرفع ممتلئة.} other {لم يُضف # ملف لأن قائمة الرفع ممتلئة.}}"
 
 #. placeholder {0}: site.media.count
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:293
@@ -252,12 +252,12 @@ msgstr "{0, plural, zero {لا توجد زيارات} one {زيارة واحدة
 #. placeholder {0}: data.scheduled.overdue + data.scheduled.rejected
 #: packages/admin/src/components/dashboard/OpsWidgets.tsx:499
 msgid "{0, plural, one {# item didn't publish} other {# items didn't publish}}"
-msgstr "{0, plural, zero {لم يتعذّر نشر أي عنصر} one {عنصر واحد لم يُنشر} two {عنصران لم يُنشرا} few {# عناصر لم تُنشر} many {# عنصرًا لم يُنشر} other {# عنصر لم يُنشر}}"
+msgstr "{0, plural, zero {لا توجد عناصر تعذّر نشرها} one {عنصر واحد لم يُنشر} two {عنصران لم يُنشرا} few {# عناصر لم تُنشر} many {# عنصرًا لم يُنشر} other {# عنصر لم يُنشر}}"
 
 #. placeholder {0}: menu.itemCount ?? 0
 #: packages/admin/src/components/MenuCard.tsx:46
 msgid "{0, plural, one {# item} other {# items}}"
-msgstr "{0, plural, few {# عناصر} many {# عنصرًا} other {# عنصر}}"
+msgstr "{0, plural, zero {لا عناصر} one {عنصر واحد} two {عنصران} few {# عناصر} many {# عنصرًا} other {# عنصر}}"
 
 #. placeholder {0}: relation.linkCount
 #: packages/admin/src/components/RelationImpact.tsx:53
@@ -279,12 +279,12 @@ msgstr "{0, plural, zero {لا أدوات MCP} one {أداة MCP واحدة} two
 #. placeholder {0}: mediaResult.failed.length
 #: packages/admin/src/components/WordPressImport.tsx:2371
 msgid "{0, plural, one {# media error} other {# media errors}}"
-msgstr "{0, plural, few {# أخطاء في الوسائط} many {# خطأً في الوسائط} other {# خطأ في الوسائط}}"
+msgstr "{0, plural, zero {لا أخطاء في الوسائط} one {خطأ واحد في الوسائط} two {خطآن في الوسائط} few {# أخطاء في الوسائط} many {# خطأً في الوسائط} other {# خطأ في الوسائط}}"
 
 #. placeholder {0}: mediaResult.imported.length
 #: packages/admin/src/components/WordPressImport.tsx:2313
 msgid "{0, plural, one {# media file imported} other {# media files imported}}"
-msgstr "{0, plural, few {# ملفات وسائط تم استيرادها} other {# ملف وسائط تم استيراده}}"
+msgstr "{0, plural, zero {لم يُستورد أي ملف وسائط} one {ملف وسائط واحد تم استيراده} two {ملفا وسائط تم استيرادهما} few {# ملفات وسائط تم استيرادها} many {# ملف وسائط تم استيراده} other {# ملف وسائط تم استيراده}}"
 
 #. placeholder {0}: names.length
 #: packages/admin/src/components/multisite/TeamsSection.tsx:79
@@ -304,7 +304,7 @@ msgstr "{0, plural, zero {لم تُتخطَّ أي قائمة} one {تُخطّي
 #. placeholder {0}: navMenus.length
 #: packages/admin/src/components/WordPressImport.tsx:1985
 msgid "{0, plural, one {# menu will be imported} other {# menus will be imported}}"
-msgstr "{0, plural, few {# قوائم سيتم استيرادها} many {# قائمةً سيتم استيرادها} other {# قائمة سيتم استيرادها}}"
+msgstr "{0, plural, zero {لن تُستورد أي قائمة} one {قائمة واحدة سيتم استيرادها} two {قائمتان سيتم استيرادهما} few {# قوائم سيتم استيرادها} many {# قائمةً سيتم استيرادها} other {# قائمة سيتم استيرادها}}"
 
 #. placeholder {0}: scheduled.overdue
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:136
@@ -340,7 +340,7 @@ msgstr "{0, plural, zero {لا أذونات مطلوبة} one {إذن واحد �
 #: packages/admin/src/components/MarketplaceBrowse.tsx:290
 #: packages/admin/src/components/PluginManager.tsx:553
 msgid "{0, plural, one {# permission} other {# permissions}}"
-msgstr "{0, plural, few {# صلاحيات} many {# صلاحيةً} other {# صلاحية}}"
+msgstr "{0, plural, zero {لا صلاحيات} one {صلاحية واحدة} two {صلاحيتان} few {# صلاحيات} many {# صلاحيةً} other {# صلاحية}}"
 
 #. placeholder {0}: store.data.updates
 #: packages/admin/src/components/dashboard/AllCompanies.tsx:207
@@ -355,12 +355,12 @@ msgstr "{0, plural, zero {لا توجد إضافات} one {إضافة واحدة
 #. placeholder {0}: mapping.postCount
 #: packages/admin/src/components/WordPressImport.tsx:2610
 msgid "{0, plural, one {# post} other {# posts}}"
-msgstr "{0, plural, few {# منشورات} many {# منشورًا} other {# منشور}}"
+msgstr "{0, plural, zero {لا منشورات} one {منشور واحد} two {منشوران} few {# منشورات} many {# منشورًا} other {# منشور}}"
 
 #. placeholder {0}: loopRedirectIds.size
 #: packages/admin/src/components/Redirects.tsx:793
 msgid "{0, plural, one {# redirect is part of a loop.} other {# redirects are part of a loop.}}"
-msgstr "{0, plural, few {يوجد # إعادات توجيه تدور في حلقة لا منتهية.} other {يوجد # إعادة توجيه تدور في حلقة لا منتهية.}}"
+msgstr "{0, plural, zero {لا توجد إعادات توجيه تدور في حلقة لا منتهية.} one {توجد إعادة توجيه واحدة تدور في حلقة لا منتهية.} two {توجد إعادتا توجيه تدوران في حلقة لا منتهية.} few {يوجد # إعادات توجيه تدور في حلقة لا منتهية.} many {يوجد # إعادة توجيه تدور في حلقة لا منتهية.} other {يوجد # إعادة توجيه تدور في حلقة لا منتهية.}}"
 
 #. placeholder {0}: principal.references
 #: packages/admin/src/components/settings/transfer/ImportReview.tsx:335
@@ -390,7 +390,7 @@ msgstr "{0, plural, zero {لا يوجد مراجعون} one {مراجع واحد
 #: packages/admin/src/components/editor/TableControls.tsx:223
 #: packages/admin/src/components/PortableTextEditor.tsx:4390
 msgid "{0, plural, one {# row} other {# rows}} × {1, plural, one {# column} other {# columns}} selected"
-msgstr "تم تحديد {0, plural, one {صف واحد} two {صفين} few {# صفوف} many {# صفًا} other {# صف}} × {1, plural, one {عمود واحد} two {عمودين} few {# أعمدة} many {# عمودًا} other {# عمود}}"
+msgstr "تم تحديد {0, plural, zero {صفر من الصفوف} one {صف واحد} two {صفين} few {# صفوف} many {# صفًا} other {# صف}} × {1, plural, zero {صفر من الأعمدة} one {عمود واحد} two {عمودين} few {# أعمدة} many {# عمودًا} other {# عمود}}"
 
 #. placeholder {0}: selected.size
 #: packages/admin/src/components/multisite/GroupLibraryPage.tsx:404
@@ -412,7 +412,7 @@ msgstr "{0, plural, zero {لا توجد مواقع بدونه} one {موقع و�
 #. placeholder {0}: result.skipped
 #: packages/admin/src/components/WordPressImport.tsx:2305
 msgid "{0, plural, one {# skipped (already exists)} other {# skipped (already exist)}}"
-msgstr "{0, plural, other {تم تخطي # (موجود بالفعل)}}"
+msgstr "{0, plural, zero {لم يُتخطَّ أي عنصر} one {تم تخطي عنصر واحد (موجود بالفعل)} two {تم تخطي عنصرين (موجودان بالفعل)} few {تم تخطي # عناصر (موجودة بالفعل)} many {تم تخطي # عنصرًا (موجودة بالفعل)} other {تم تخطي # عنصر (موجودة بالفعل)}}"
 
 #. placeholder {0}: result.taxonomyAssignments
 #: packages/admin/src/components/WordPressImport.tsx:2329
@@ -442,7 +442,7 @@ msgstr "{0, plural, zero {لا شيء قادم} one {عنصر واحد قادم}
 #. placeholder {0}: uploadQueue.failedCount
 #: packages/admin/src/components/MediaPickerModal.tsx:1797
 msgid "{0, plural, one {# upload failed} other {# uploads failed}}"
-msgstr "{0, plural, one {فشل رفع واحد} two {فشلت عمليتا رفع} few {فشلت # عمليات رفع} many {فشلت # عملية رفع} other {فشلت # عملية رفع}}"
+msgstr "{0, plural, zero {لم تفشل أي عملية رفع} one {فشلت عملية رفع واحدة} two {فشلت عمليتا رفع} few {فشلت # عمليات رفع} many {فشلت # عملية رفع} other {فشلت # عملية رفع}}"
 
 #. placeholder {0}: keys.length
 #: packages/admin/src/components/JsonShapeField.tsx:555
@@ -457,19 +457,19 @@ msgstr "{0, plural, zero {لا توجد نسخ} one {نسخة واحدة} two {�
 #. placeholder {0}: section.keywords.length - 3
 #: packages/admin/src/components/Sections.tsx:499
 msgid "{0, plural, one {+# more} other {+# more}}"
-msgstr "{0, plural, other {+# أخرى}}"
+msgstr "{0, plural, zero {+#} one {+# آخر} two {+# آخران} few {+# أخرى} many {+# أخرى} other {+# أخرى}}"
 
 #. placeholder {0}: selected.size
 #. placeholder {0}: selectedItems.length
 #: packages/admin/src/components/MediaPickerModal.tsx:967
 #: packages/admin/src/components/MediaStorageImportDialog.tsx:268
 msgid "{0, plural, one {Add # file} other {Add # files}}"
-msgstr "{0, plural, one {إضافة ملف واحد} two {إضافة ملفين} few {إضافة # ملفات} many {إضافة # ملفًا} other {إضافة # ملف}}"
+msgstr "{0, plural, zero {لا ملفات لإضافتها} one {إضافة ملف واحد} two {إضافة ملفين} few {إضافة # ملفات} many {إضافة # ملفًا} other {إضافة # ملف}}"
 
 #. placeholder {0}: selectedItems.length
 #: packages/admin/src/components/MediaPickerModal.tsx:970
 msgid "{0, plural, one {Add # image} other {Add # images}}"
-msgstr "{0, plural, one {إضافة صورة واحدة} two {إضافة صورتين} few {إضافة # صور} many {إضافة # صورة} other {إضافة # صورة}}"
+msgstr "{0, plural, zero {لا صور لإضافتها} one {إضافة صورة واحدة} two {إضافة صورتين} few {إضافة # صور} many {إضافة # صورة} other {إضافة # صورة}}"
 
 #. placeholder {0}: parsed.valid.length
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:1339
@@ -489,12 +489,12 @@ msgstr "{0, plural, zero {لا يوجد أشخاص للإضافة} one {إضاف
 #. placeholder {0}: bounds.min
 #: packages/admin/src/components/ContentEditor.tsx:5376
 msgid "{0, plural, one {At least # character} other {At least # characters}}"
-msgstr "{0, plural, one {حرف واحد على الأقل} two {حرفان على الأقل} few {# أحرف على الأقل} many {# حرفًا على الأقل} other {# حرف على الأقل}}"
+msgstr "{0, plural, zero {لا يلزم أي حرف} one {حرف واحد على الأقل} two {حرفان على الأقل} few {# أحرف على الأقل} many {# حرفًا على الأقل} other {# حرف على الأقل}}"
 
 #. placeholder {0}: state.columns
 #: packages/admin/src/components/editor/TableControls.tsx:230
 msgid "{0, plural, one {Column deleted} other {# columns deleted}}"
-msgstr "{0, plural, one {حُذف العمود} two {حُذف عمودان} few {حُذفت # أعمدة} many {حُذف # عمودًا} other {حُذف # عمود}}"
+msgstr "{0, plural, zero {لم يُحذف أي عمود} one {حُذف العمود} two {حُذف عمودان} few {حُذفت # أعمدة} many {حُذف # عمودًا} other {حُذف # عمود}}"
 
 #. placeholder {0}: member.siteRoles.length
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:890
@@ -514,12 +514,12 @@ msgstr "{0, plural, zero {لا توجد أصول للتعديل} one {تعديل
 #. placeholder {0}: fields.length
 #: packages/admin/src/components/ContentTypeEditor.tsx:820
 msgid "{0, plural, one {field} other {fields}}"
-msgstr "{0, plural, zero {حقول} one {حقل} two {حقلان} few {# حقول} many {# حقلًا} other {# حقل}}"
+msgstr "{0, plural, zero {حقل} one {حقل} two {حقلان} few {حقول} many {حقلًا} other {حقل}}"
 
 #. placeholder {0}: stats.mediaCount
 #: packages/admin/src/components/Dashboard.tsx:1029
 msgid "{0, plural, one {Media file} other {Media files}}"
-msgstr "{0, plural, one {ملف وسائط} other {ملفات وسائط}}"
+msgstr "{0, plural, zero {ملفات وسائط} one {ملف وسائط} two {ملفا وسائط} few {ملفات وسائط} many {ملف وسائط} other {ملف وسائط}}"
 
 #. placeholder {0}: data.total
 #: packages/admin/src/components/dashboard/OpsWidgets.tsx:342
@@ -539,12 +539,12 @@ msgstr "{0, plural, zero {لا توجد تعليقات للحذف.} one {حذف 
 #. placeholder {0}: state.rows
 #: packages/admin/src/components/editor/TableControls.tsx:228
 msgid "{0, plural, one {Row deleted} other {# rows deleted}}"
-msgstr "{0, plural, one {حُذف الصف} two {حُذف صفان} few {حُذفت # صفوف} many {حُذف # صفًا} other {حُذف # صف}}"
+msgstr "{0, plural, zero {لم يُحذف أي صف} one {حُذف الصف} two {حُذف صفان} few {حُذفت # صفوف} many {حُذف # صفًا} other {حُذف # صف}}"
 
 #. placeholder {0}: names.length - SCAFFOLD_NAMES_SHOWN
 #: packages/admin/src/components/settings/transfer/ImportReview.tsx:574
 msgid "{0, plural, one {Show # more} other {Show # more}}"
-msgstr "{0, plural, other {عرض # أخرى}}"
+msgstr "{0, plural, zero {لا يوجد المزيد} one {عرض عنصر آخر} two {عرض عنصرين آخرين} few {عرض # عناصر أخرى} many {عرض # عنصرًا آخر} other {عرض # عنصر آخر}}"
 
 #. placeholder {0}: users.length
 #: packages/admin/src/components/presence/PresenceAvatars.tsx:152
@@ -559,7 +559,7 @@ msgstr "{0, plural, zero {لم تتغير المسودة بعد أي موافق�
 #. placeholder {0}: stats.userCount
 #: packages/admin/src/components/Dashboard.tsx:1037
 msgid "{0, plural, one {User} other {Users}}"
-msgstr "{0, plural, one {مستخدم} other {المستخدمون}}"
+msgstr "{0, plural, zero {مستخدمون} one {مستخدم} two {مستخدمان} few {مستخدمين} many {مستخدمًا} other {مستخدم}}"
 
 #. placeholder {0}: entry.siteName
 #. placeholder {1}: entry.orgName
@@ -885,7 +885,7 @@ msgstr "{collections, plural, zero {لا توجد مجموعات} one {مجمو�
 
 #: packages/admin/src/components/editor/TableControls.tsx:199
 msgid "{columns, plural, one {Column deleted} other {# columns deleted}}"
-msgstr "{columns, plural, one {حُذف العمود} two {حُذف عمودان} few {حُذفت # أعمدة} many {حُذف # عمودًا} other {حُذف # عمود}}"
+msgstr "{columns, plural, zero {لم يُحذف أي عمود} one {حُذف العمود} two {حُذف عمودان} few {حُذفت # أعمدة} many {حُذف # عمودًا} other {حُذف # عمود}}"
 
 #. placeholder {0}: rows.length
 #: packages/admin/src/components/MediaUploadDialog.tsx:468
@@ -921,14 +921,14 @@ msgstr "{count, plural, zero {لم يُضف أي ملف} one {أُضيف ملف 
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:100
 #: packages/admin/src/components/WordPressImport.tsx:2154
 msgid "{count, plural, one {# file} other {# files}}"
-msgstr "{count, plural, few {# ملفات} many {# ملفًا} other {# ملف}}"
+msgstr "{count, plural, zero {لا ملفات} one {ملف واحد} two {ملفان} few {# ملفات} many {# ملفًا} other {# ملف}}"
 
 #: packages/admin/src/components/BlockListField.tsx:167
 #: packages/admin/src/components/JsonShapeField.tsx:322
 #: packages/admin/src/components/revisions/RevisionFieldValue.tsx:421
 #: packages/admin/src/components/WordPressImport.tsx:2443
 msgid "{count, plural, one {# item} other {# items}}"
-msgstr "{count, plural, few {# عناصر} many {# عنصرًا} other {# عنصر}}"
+msgstr "{count, plural, zero {لا عناصر} one {عنصر واحد} two {عنصران} few {# عناصر} many {# عنصرًا} other {# عنصر}}"
 
 #: packages/admin/src/components/tasks/EntryTasksButton.tsx:40
 msgid "{count, plural, one {# open task} other {# open tasks}}"
@@ -977,7 +977,7 @@ msgstr "{failed, plural, zero {أُرسلت كل الرسائل.} one {تعذّ�
 
 #: packages/admin/src/components/MediaUploadDialog.tsx:323
 msgid "{failedCount, plural, one {# upload failed} other {# uploads failed}}"
-msgstr "{failedCount, plural, one {فشل رفع واحد} two {فشلت عمليتا رفع} few {فشلت # عمليات رفع} many {فشلت # عملية رفع} other {فشلت # عملية رفع}}"
+msgstr "{failedCount, plural, zero {لم تفشل أي عملية رفع} one {فشلت عملية رفع واحدة} two {فشلت عمليتا رفع} few {فشلت # عمليات رفع} many {فشلت # عملية رفع} other {فشلت # عملية رفع}}"
 
 #: packages/admin/src/components/MediaUploadDialog.tsx:111
 msgid "{fileName} is decorative"
@@ -985,7 +985,7 @@ msgstr "{fileName} زخرفية"
 
 #: packages/admin/src/components/settings/transfer/ImportSection.tsx:262
 msgid "{filesMissing, plural, one {# file still needs to be uploaded. Choose the same package file again to finish; files already uploaded are skipped.} other {# files still need to be uploaded. Choose the same package file again to finish; files already uploaded are skipped.}}"
-msgstr "{filesMissing, plural, one {لا يزال هناك ملف واحد بحاجة إلى الرفع. اختر ملف الحزمة نفسه مرة أخرى للإنهاء؛ ستُتخطّى الملفات المرفوعة مسبقًا.} two {لا يزال هناك ملفان بحاجة إلى الرفع. اختر ملف الحزمة نفسه مرة أخرى للإنهاء؛ ستُتخطّى الملفات المرفوعة مسبقًا.} few {لا تزال هناك # ملفات بحاجة إلى الرفع. اختر ملف الحزمة نفسه مرة أخرى للإنهاء؛ ستُتخطّى الملفات المرفوعة مسبقًا.} many {لا يزال هناك # ملفًا بحاجة إلى الرفع. اختر ملف الحزمة نفسه مرة أخرى للإنهاء؛ ستُتخطّى الملفات المرفوعة مسبقًا.} other {لا يزال هناك # ملف بحاجة إلى الرفع. اختر ملف الحزمة نفسه مرة أخرى للإنهاء؛ ستُتخطّى الملفات المرفوعة مسبقًا.}}"
+msgstr "{filesMissing, plural, zero {لا توجد ملفات أخرى بحاجة إلى الرفع. اختر ملف الحزمة نفسه مرة أخرى للإنهاء؛ ستُتخطّى الملفات المرفوعة مسبقًا.} one {لا يزال هناك ملف واحد بحاجة إلى الرفع. اختر ملف الحزمة نفسه مرة أخرى للإنهاء؛ ستُتخطّى الملفات المرفوعة مسبقًا.} two {لا يزال هناك ملفان بحاجة إلى الرفع. اختر ملف الحزمة نفسه مرة أخرى للإنهاء؛ ستُتخطّى الملفات المرفوعة مسبقًا.} few {لا تزال هناك # ملفات بحاجة إلى الرفع. اختر ملف الحزمة نفسه مرة أخرى للإنهاء؛ ستُتخطّى الملفات المرفوعة مسبقًا.} many {لا يزال هناك # ملفًا بحاجة إلى الرفع. اختر ملف الحزمة نفسه مرة أخرى للإنهاء؛ ستُتخطّى الملفات المرفوعة مسبقًا.} other {لا يزال هناك # ملف بحاجة إلى الرفع. اختر ملف الحزمة نفسه مرة أخرى للإنهاء؛ ستُتخطّى الملفات المرفوعة مسبقًا.}}"
 
 #. placeholder {0}: hasMore ? "+" : ""
 #. placeholder {1}: hasMore ? "+" : ""
@@ -1047,7 +1047,7 @@ msgstr "لا يُحَل {host} إلى عنوان عام"
 
 #: packages/admin/src/components/MediaImportSummary.tsx:9
 msgid "{importedFiles, plural, one {<count>#</count> file imported} other {<count>#</count> files imported}}"
-msgstr "{importedFiles, plural, one {استُورد <count>#</count> ملف} few {استُوردت <count>#</count> ملفات} many {استُورد <count>#</count> ملفًا} other {استُورد <count>#</count> ملف}}"
+msgstr "{importedFiles, plural, zero {لم يُستورد <count>أي</count> ملف} one {استُورد ملف <count>واحد</count>} two {استُورد <count>ملفان</count>} few {استُوردت <count>#</count> ملفات} many {استُورد <count>#</count> ملفًا} other {استُورد <count>#</count> ملف}}"
 
 #: packages/admin/src/locales/emails.ts:140
 msgid "{inviterName} added you to {organizationName} on {brandName}."
@@ -1137,7 +1137,7 @@ msgstr "{list} +{more}"
 
 #: packages/admin/src/components/ContentList.tsx:1539
 msgid "{matchCount, plural, one {# item matching \"{searchQuery}\"} other {# items matching \"{searchQuery}\"}}"
-msgstr "{matchCount, plural, one {عنصر واحد يطابق \"{searchQuery}\"} two {عنصران يطابقان \"{searchQuery}\"} few {# عناصر تطابق \"{searchQuery}\"} many {# عنصرًا يطابق \"{searchQuery}\"} other {# عنصر يطابق \"{searchQuery}\"}}"
+msgstr "{matchCount, plural, zero {لا توجد عناصر تطابق \"{searchQuery}\"} one {عنصر واحد يطابق \"{searchQuery}\"} two {عنصران يطابقان \"{searchQuery}\"} few {# عناصر تطابق \"{searchQuery}\"} many {# عنصرًا يطابق \"{searchQuery}\"} other {# عنصر يطابق \"{searchQuery}\"}}"
 
 #: packages/admin/src/components/WordPressImport.tsx:2597
 msgid "{matchedCount} of {totalCount} assigned"
@@ -1149,11 +1149,11 @@ msgstr "{matchedCount} من {totalCount} مؤلف مطابَق بالبريد ا
 
 #: packages/admin/src/lib/content-validation-errors.ts:100
 msgid "{maximum, plural, one {{name} can have at most # character.} other {{name} can have at most # characters.}}"
-msgstr "{maximum, plural, one {يمكن أن يحتوي {name} على حرف واحد كحد أقصى.} two {يمكن أن يحتوي {name} على حرفين كحد أقصى.} few {يمكن أن يحتوي {name} على # أحرف كحد أقصى.} many {يمكن أن يحتوي {name} على # حرفًا كحد أقصى.} other {يمكن أن يحتوي {name} على # حرف كحد أقصى.}}"
+msgstr "{maximum, plural, zero {لا يمكن أن يحتوي {name} على أي حرف.} one {يمكن أن يحتوي {name} على حرف واحد كحد أقصى.} two {يمكن أن يحتوي {name} على حرفين كحد أقصى.} few {يمكن أن يحتوي {name} على # أحرف كحد أقصى.} many {يمكن أن يحتوي {name} على # حرفًا كحد أقصى.} other {يمكن أن يحتوي {name} على # حرف كحد أقصى.}}"
 
 #: packages/admin/src/lib/content-validation-errors.ts:106
 msgid "{maximum, plural, one {{name} can have at most # item.} other {{name} can have at most # items.}}"
-msgstr "{maximum, plural, one {يمكن أن يحتوي {name} على عنصر واحد كحد أقصى.} two {يمكن أن يحتوي {name} على عنصرين كحد أقصى.} few {يمكن أن يحتوي {name} على # عناصر كحد أقصى.} many {يمكن أن يحتوي {name} على # عنصرًا كحد أقصى.} other {يمكن أن يحتوي {name} على # عنصر كحد أقصى.}}"
+msgstr "{maximum, plural, zero {لا يمكن أن يحتوي {name} على أي عنصر.} one {يمكن أن يحتوي {name} على عنصر واحد كحد أقصى.} two {يمكن أن يحتوي {name} على عنصرين كحد أقصى.} few {يمكن أن يحتوي {name} على # عناصر كحد أقصى.} many {يمكن أن يحتوي {name} على # عنصرًا كحد أقصى.} other {يمكن أن يحتوي {name} على # عنصر كحد أقصى.}}"
 
 #: packages/admin/src/components/block-field-notes.tsx:75
 msgid "{maximum, plural, one {Keep to # item} other {Keep to # items}}"
@@ -1169,11 +1169,11 @@ msgstr "{maxItems, plural, zero {لا يقبل هذا الحقل أي كتلة.}
 
 #: packages/admin/src/lib/content-validation-errors.ts:81
 msgid "{minimum, plural, one {{name} needs at least # character.} other {{name} needs at least # characters.}}"
-msgstr "{minimum, plural, one {يحتاج {name} إلى حرف واحد على الأقل.} two {يحتاج {name} إلى حرفين على الأقل.} few {يحتاج {name} إلى # أحرف على الأقل.} many {يحتاج {name} إلى # حرفًا على الأقل.} other {يحتاج {name} إلى # حرف على الأقل.}}"
+msgstr "{minimum, plural, zero {لا يحتاج {name} إلى أي حرف.} one {يحتاج {name} إلى حرف واحد على الأقل.} two {يحتاج {name} إلى حرفين على الأقل.} few {يحتاج {name} إلى # أحرف على الأقل.} many {يحتاج {name} إلى # حرفًا على الأقل.} other {يحتاج {name} إلى # حرف على الأقل.}}"
 
 #: packages/admin/src/lib/content-validation-errors.ts:87
 msgid "{minimum, plural, one {{name} needs at least # item.} other {{name} needs at least # items.}}"
-msgstr "{minimum, plural, one {يحتاج {name} إلى عنصر واحد على الأقل.} two {يحتاج {name} إلى عنصرين على الأقل.} few {يحتاج {name} إلى # عناصر على الأقل.} many {يحتاج {name} إلى # عنصرًا على الأقل.} other {يحتاج {name} إلى # عنصر على الأقل.}}"
+msgstr "{minimum, plural, zero {لا يحتاج {name} إلى أي عنصر.} one {يحتاج {name} إلى عنصر واحد على الأقل.} two {يحتاج {name} إلى عنصرين على الأقل.} few {يحتاج {name} إلى # عناصر على الأقل.} many {يحتاج {name} إلى # عنصرًا على الأقل.} other {يحتاج {name} إلى # عنصر على الأقل.}}"
 
 #: packages/admin/src/components/block-field-notes.tsx:61
 msgid "{minimum, plural, one {Add at least # item} other {Add at least # items}}"
@@ -1305,11 +1305,11 @@ msgstr "{named} و{more} آخرون"
 
 #: packages/admin/src/components/WordPressImport.tsx:1961
 msgid "{needsNewCollections, plural, one {# new collection will be created} other {# new collections will be created}}"
-msgstr "{needsNewCollections, plural, few {سيتم انشاء # مجموعات جديدة} many {سيتم إنشاء # مجموعةً جديدة} other {سيتم إنشاء # مجموعة جديدة}}"
+msgstr "{needsNewCollections, plural, zero {لن تُنشأ أي مجموعة جديدة} one {سيتم إنشاء مجموعة جديدة واحدة} two {سيتم إنشاء مجموعتين جديدتين} few {سيتم إنشاء # مجموعات جديدة} many {سيتم إنشاء # مجموعةً جديدة} other {سيتم إنشاء # مجموعة جديدة}}"
 
 #: packages/admin/src/components/WordPressImport.tsx:1970
 msgid "{needsNewFields, plural, one {Fields will be added to # existing collection} other {Fields will be added to # existing collections}}"
-msgstr "{needsNewFields, plural, few {سيتم إضافة حقول إلى # مجموعات موجودة حاليًا} many {سيتم إضافة حقول إلى # مجموعةً موجود حاليًا} other {سيتم إضافة حقول إلى # مجموعة موجودة حاليًا}}"
+msgstr "{needsNewFields, plural, zero {لن تُضاف حقول إلى أي مجموعة موجودة} one {سيتم إضافة حقول إلى مجموعة واحدة موجودة حاليًا} two {سيتم إضافة حقول إلى مجموعتين موجودتين حاليًا} few {سيتم إضافة حقول إلى # مجموعات موجودة حاليًا} many {سيتم إضافة حقول إلى # مجموعةً موجودة حاليًا} other {سيتم إضافة حقول إلى # مجموعة موجودة حاليًا}}"
 
 #: packages/admin/src/components/settings/ChangeDomainDialog.tsx:53
 msgid "{origin} redirects elsewhere"
@@ -1329,15 +1329,15 @@ msgstr "{overdue} متأخرة"
 
 #: packages/admin/src/components/Dashboard.tsx:687
 msgid "{overdueCount, plural, one {One scheduled item is overdue and the scheduler heartbeat is stale. Run `npx emdash doctor` and verify the deployed Cron Trigger.} other {# scheduled items are overdue and the scheduler heartbeat is stale. Run `npx emdash doctor` and verify the deployed Cron Trigger.}}"
-msgstr "{overdueCount, plural, one {هناك عنصر مجدول واحد متأخر، ونبض المُجدوِل قديم. شغّل `npx emdash doctor` وتحقق من مشغّل Cron المنشور.} other {هناك # عناصر مجدولة متأخرة، ونبض المُجدوِل قديم. شغّل `npx emdash doctor` وتحقق من مشغّل Cron المنشور.}}"
+msgstr "{overdueCount, plural, zero {لا توجد عناصر مجدولة متأخرة، ونبض المُجدوِل قديم. شغّل `npx emdash doctor` وتحقق من مشغّل Cron المنشور.} one {هناك عنصر مجدول واحد متأخر، ونبض المُجدوِل قديم. شغّل `npx emdash doctor` وتحقق من مشغّل Cron المنشور.} two {هناك عنصران مجدولان متأخران، ونبض المُجدوِل قديم. شغّل `npx emdash doctor` وتحقق من مشغّل Cron المنشور.} few {هناك # عناصر مجدولة متأخرة، ونبض المُجدوِل قديم. شغّل `npx emdash doctor` وتحقق من مشغّل Cron المنشور.} many {هناك # عنصرًا مجدولًا متأخرًا، ونبض المُجدوِل قديم. شغّل `npx emdash doctor` وتحقق من مشغّل Cron المنشور.} other {هناك # عنصر مجدول متأخر، ونبض المُجدوِل قديم. شغّل `npx emdash doctor` وتحقق من مشغّل Cron المنشور.}}"
 
 #: packages/admin/src/components/Dashboard.tsx:682
 msgid "{overdueCount, plural, one {One scheduled item is overdue, but no scheduler run has completed. Run `npx emdash doctor` and verify the deployed Cron Trigger.} other {# scheduled items are overdue, but no scheduler run has completed. Run `npx emdash doctor` and verify the deployed Cron Trigger.}}"
-msgstr "{overdueCount, plural, one {هناك عنصر مجدول واحد متأخر، لكن لم يكتمل أي تشغيل للمُجدوِل. شغّل `npx emdash doctor` وتحقق من مشغّل Cron المنشور.} other {هناك # عناصر مجدولة متأخرة، لكن لم يكتمل أي تشغيل للمُجدوِل. شغّل `npx emdash doctor` وتحقق من مشغّل Cron المنشور.}}"
+msgstr "{overdueCount, plural, zero {لا توجد عناصر مجدولة متأخرة، لكن لم يكتمل أي تشغيل للمُجدوِل. شغّل `npx emdash doctor` وتحقق من مشغّل Cron المنشور.} one {هناك عنصر مجدول واحد متأخر، لكن لم يكتمل أي تشغيل للمُجدوِل. شغّل `npx emdash doctor` وتحقق من مشغّل Cron المنشور.} two {هناك عنصران مجدولان متأخران، لكن لم يكتمل أي تشغيل للمُجدوِل. شغّل `npx emdash doctor` وتحقق من مشغّل Cron المنشور.} few {هناك # عناصر مجدولة متأخرة، لكن لم يكتمل أي تشغيل للمُجدوِل. شغّل `npx emdash doctor` وتحقق من مشغّل Cron المنشور.} many {هناك # عنصرًا مجدولًا متأخرًا، لكن لم يكتمل أي تشغيل للمُجدوِل. شغّل `npx emdash doctor` وتحقق من مشغّل Cron المنشور.} other {هناك # عنصر مجدول متأخر، لكن لم يكتمل أي تشغيل للمُجدوِل. شغّل `npx emdash doctor` وتحقق من مشغّل Cron المنشور.}}"
 
 #: packages/admin/src/components/MediaUploadDialog.tsx:419
 msgid "{overflowCount, plural, one {# file was not added because the upload list is full.} other {# files were not added because the upload list is full.}}"
-msgstr "{overflowCount, plural, one {لم يُضف ملف واحد لأن قائمة الرفع ممتلئة.} two {لم يُضف ملفان لأن قائمة الرفع ممتلئة.} few {لم تُضف # ملفات لأن قائمة الرفع ممتلئة.} many {لم يُضف # ملفًا لأن قائمة الرفع ممتلئة.} other {لم يُضف # ملف لأن قائمة الرفع ممتلئة.}}"
+msgstr "{overflowCount, plural, zero {لم يُستبعد أي ملف بسبب امتلاء قائمة الرفع.} one {لم يُضف ملف واحد لأن قائمة الرفع ممتلئة.} two {لم يُضف ملفان لأن قائمة الرفع ممتلئة.} few {لم تُضف # ملفات لأن قائمة الرفع ممتلئة.} many {لم يُضف # ملفًا لأن قائمة الرفع ممتلئة.} other {لم يُضف # ملف لأن قائمة الرفع ممتلئة.}}"
 
 #: packages/admin/src/components/EditorPreviewPane.tsx:477
 msgid "{path} isn’t an entry you can edit here."
@@ -1396,7 +1396,7 @@ msgstr ""
 #: packages/admin/src/components/PortableTextEditor.tsx:2091
 #: packages/admin/src/components/PortableTextEditor.tsx:2102
 msgid "{readingTime, plural, one {# min read} other {# min read}}"
-msgstr "{readingTime, plural, one {قراءة في دقيقة واحدة} two {قراءة في دقيقتين} few {قراءة في # دقائق} many {قراءة في # دقيقة} other {قراءة في # دقيقة}}"
+msgstr "{readingTime, plural, zero {قراءة في أقل من دقيقة} one {قراءة في دقيقة واحدة} two {قراءة في دقيقتين} few {قراءة في # دقائق} many {قراءة في # دقيقة} other {قراءة في # دقيقة}}"
 
 #. placeholder {0}: results.length
 #: packages/admin/src/components/BulkTagDialog.tsx:441
@@ -1409,7 +1409,7 @@ msgstr "{records, plural, zero {لم يُكتب أي سجل} one {كُتب سج�
 
 #: packages/admin/src/components/MediaPickerModal.tsx:1061
 msgid "{rejectedCount, plural, one {# file was not added.} other {# files were not added.}}"
-msgstr "{rejectedCount, plural, one {لم يُضف ملف واحد.} two {لم يُضف ملفان.} few {لم تُضف # ملفات.} many {لم يُضف # ملفًا.} other {لم يُضف # ملف.}}"
+msgstr "{rejectedCount, plural, zero {لم يُستبعد أي ملف.} one {لم يُضف ملف واحد.} two {لم يُضف ملفان.} few {لم تُضف # ملفات.} many {لم يُضف # ملفًا.} other {لم يُضف # ملف.}}"
 
 #: packages/admin/src/components/review/EntryReviewBar.tsx:192
 msgid "{required, plural, one {{approvalCount} of # approval} other {{approvalCount} of # approvals}}"
@@ -1421,7 +1421,7 @@ msgstr ""
 
 #: packages/admin/src/components/MediaImportSummary.tsx:11
 msgid "{rewrittenUrls, plural, one {<rewrittenCount>#</rewrittenCount> image URL updated in {updatedContentItems, plural, one {<contentCount>#</contentCount> content item} other {<contentCount>#</contentCount> content items}}} other {<rewrittenCount>#</rewrittenCount> image URLs updated in {updatedContentItems, plural, one {<contentCount>#</contentCount> content item} other {<contentCount>#</contentCount> content items}}}}"
-msgstr "{rewrittenUrls, plural, one {حُدّث <rewrittenCount>#</rewrittenCount> عنوان URL لصورة في {updatedContentItems, plural, one {<contentCount>#</contentCount> عنصر محتوى} other {<contentCount>#</contentCount> عناصر محتوى}}} other {حُدّثت <rewrittenCount>#</rewrittenCount> عناوين URL لصور في {updatedContentItems, plural, one {<contentCount>#</contentCount> عنصر محتوى} other {<contentCount>#</contentCount> عناصر محتوى}}}}"
+msgstr "{rewrittenUrls, plural, zero {لم يُحدَّث أي عنوان URL لصورة} one {حُدّث عنوان URL <rewrittenCount>واحد</rewrittenCount> لصورة في {updatedContentItems, plural, zero {أي عنصر محتوى} one {عنصر محتوى <contentCount>واحد</contentCount>} two {<contentCount>عنصري</contentCount> محتوى} few {<contentCount>#</contentCount> عناصر محتوى} many {<contentCount>#</contentCount> عنصر محتوى} other {<contentCount>#</contentCount> عنصر محتوى}}} two {حُدّث <rewrittenCount>عنوانا</rewrittenCount> URL لصورتين في {updatedContentItems, plural, zero {أي عنصر محتوى} one {عنصر محتوى <contentCount>واحد</contentCount>} two {<contentCount>عنصري</contentCount> محتوى} few {<contentCount>#</contentCount> عناصر محتوى} many {<contentCount>#</contentCount> عنصر محتوى} other {<contentCount>#</contentCount> عنصر محتوى}}} few {حُدّثت <rewrittenCount>#</rewrittenCount> عناوين URL لصور في {updatedContentItems, plural, zero {أي عنصر محتوى} one {عنصر محتوى <contentCount>واحد</contentCount>} two {<contentCount>عنصري</contentCount> محتوى} few {<contentCount>#</contentCount> عناصر محتوى} many {<contentCount>#</contentCount> عنصر محتوى} other {<contentCount>#</contentCount> عنصر محتوى}}} many {حُدّث <rewrittenCount>#</rewrittenCount> عنوان URL لصور في {updatedContentItems, plural, zero {أي عنصر محتوى} one {عنصر محتوى <contentCount>واحد</contentCount>} two {<contentCount>عنصري</contentCount> محتوى} few {<contentCount>#</contentCount> عناصر محتوى} many {<contentCount>#</contentCount> عنصر محتوى} other {<contentCount>#</contentCount> عنصر محتوى}}} other {حُدّث <rewrittenCount>#</rewrittenCount> عنوان URL لصور في {updatedContentItems, plural, zero {أي عنصر محتوى} one {عنصر محتوى <contentCount>واحد</contentCount>} two {<contentCount>عنصري</contentCount> محتوى} few {<contentCount>#</contentCount> عناصر محتوى} many {<contentCount>#</contentCount> عنصر محتوى} other {<contentCount>#</contentCount> عنصر محتوى}}}}"
 
 #: packages/admin/src/components/editor/TableControls.tsx:142
 msgid "{row} × {column} table"
@@ -1429,7 +1429,7 @@ msgstr "جدول {row} × {column}"
 
 #: packages/admin/src/components/editor/TableControls.tsx:197
 msgid "{rows, plural, one {Row deleted} other {# rows deleted}}"
-msgstr "{rows, plural, one {حُذف الصف} two {حُذف صفان} few {حُذفت # صفوف} many {حُذف # صفًا} other {حُذف # صف}}"
+msgstr "{rows, plural, zero {لم يُحذف أي صف} one {حُذف الصف} two {حُذف صفان} few {حُذفت # صفوف} many {حُذف # صفًا} other {حُذف # صف}}"
 
 #: packages/admin/src/components/PortableTextEditor.tsx:2403
 msgid "{rows} × {columns} table pasted"
@@ -1445,11 +1445,11 @@ msgstr ""
 
 #: packages/admin/src/components/DataTable.tsx:360
 msgid "{selectedCount, plural, one {# selected} other {# selected}}"
-msgstr "{selectedCount, plural, other {# محدد}}"
+msgstr "{selectedCount, plural, zero {لم يُحدَّد أي عنصر} one {عنصر واحد محدد} two {عنصران محددان} few {# عناصر محددة} many {# عنصرًا محددًا} other {# عنصر محدد}}"
 
 #: packages/admin/src/components/ContentList.tsx:755
 msgid "{selectedCount, plural, one {Move # item to trash? You can restore it later.} other {Move # items to trash? You can restore them later.}}"
-msgstr "{selectedCount, plural, one {نقل عنصر واحد إلى سلة المحذوفات؟ يمكنك استعادته لاحقًا.} two {نقل عنصرين إلى سلة المحذوفات؟ يمكنك استعادتهما لاحقًا.} few {نقل # عناصر إلى سلة المحذوفات؟ يمكنك استعادتها لاحقًا.} many {نقل # عنصرًا إلى سلة المحذوفات؟ يمكنك استعادتها لاحقًا.} other {نقل # عنصر إلى سلة المحذوفات؟ يمكنك استعادتها لاحقًا.}}"
+msgstr "{selectedCount, plural, zero {لا توجد عناصر لنقلها إلى سلة المحذوفات.} one {نقل عنصر واحد إلى سلة المحذوفات؟ يمكنك استعادته لاحقًا.} two {نقل عنصرين إلى سلة المحذوفات؟ يمكنك استعادتهما لاحقًا.} few {نقل # عناصر إلى سلة المحذوفات؟ يمكنك استعادتها لاحقًا.} many {نقل # عنصرًا إلى سلة المحذوفات؟ يمكنك استعادتها لاحقًا.} other {نقل # عنصر إلى سلة المحذوفات؟ يمكنك استعادتها لاحقًا.}}"
 
 #: packages/admin/src/components/ContentList.tsx:638
 msgid "{selectedCount, plural, one {Publish # item?} other {Publish # items?}}"
@@ -1545,11 +1545,11 @@ msgstr "{total, plural, zero {لا عناصر} one {عنصر واحد} two {عن
 
 #: packages/admin/src/components/Dashboard.tsx:1013
 msgid "{totalDrafts, plural, one {Draft} other {Drafts}}"
-msgstr "{totalDrafts, plural, one {مسودة} other {مسودات}}"
+msgstr "{totalDrafts, plural, zero {مسودات} one {مسودة} two {مسودتان} few {مسودات} many {مسودة} other {مسودة}}"
 
 #: packages/admin/src/components/Dashboard.tsx:1019
 msgid "{totalScheduled, plural, one {Scheduled} other {Scheduled}}"
-msgstr "{totalScheduled, plural, other {مجدول}}"
+msgstr "{totalScheduled, plural, zero {مجدول} one {مجدول} two {مجدول} few {مجدول} many {مجدول} other {مجدول}}"
 
 #: packages/admin/src/components/JsonShapeField.tsx:945
 msgid "{trimmed} is already in the list"
@@ -1731,7 +1731,7 @@ msgstr "{widgetType} في {areaName}"
 #: packages/admin/src/components/PortableTextEditor.tsx:2087
 #: packages/admin/src/components/PortableTextEditor.tsx:2100
 msgid "{words, plural, one {# word} other {# words}}"
-msgstr "{words, plural, zero {# كلمة} one {كلمة واحدة} two {كلمتان} few {# كلمات} many {# كلمة} other {# كلمة}}"
+msgstr "{words, plural, zero {لا كلمات} one {كلمة واحدة} two {كلمتان} few {# كلمات} many {# كلمة} other {# كلمة}}"
 
 #: packages/admin/src/components/Redirects.tsx:266
 msgid "/new-page or /articles/[slug]"
@@ -6909,7 +6909,7 @@ msgstr "يؤدي حذف \"{0}\" أيضًا إلى حذف كل مصطلح فيه�
 #. placeholder {1}: deleteUsageQuery.data.totalAffectedRows
 #: packages/admin/src/routes/byline-schema.tsx:352
 msgid "Deleting \"{0}\" will also remove {1, plural, one {# stored value} other {# stored values}} across all bylines. This cannot be undone."
-msgstr "سيؤدي حذف \"{0}\" أيضًا إلى إزالة {1, plural, one {قيمة مخزنة واحدة} two {قيمتين مخزنتين} few {# قيم مخزنة} many {# قيمة مخزنة} other {# قيمة مخزنة}} عبر جميع الكُتّاب. لا يمكن التراجع عن هذا الإجراء."
+msgstr "سيؤدي حذف \"{0}\" أيضًا إلى إزالة {1, plural, zero {صفر من القيم المخزنة} one {قيمة مخزنة واحدة} two {قيمتين مخزنتين} few {# قيم مخزنة} many {# قيمة مخزنة} other {# قيمة مخزنة}} عبر جميع الكُتّاب. لا يمكن التراجع عن هذا الإجراء."
 
 #: packages/admin/src/components/BlocksField.tsx:1225
 #: packages/admin/src/components/comments/CommentInbox.tsx:471
