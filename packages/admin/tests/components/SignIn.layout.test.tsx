@@ -143,7 +143,7 @@ const STATES: State[] = [
 		name: "first-run-setup",
 		hosted: true,
 		ui: () => <SetupWizard />,
-		heading: "Set up your organizations",
+		heading: "Set up your companies",
 		noSites: true,
 	},
 	{ name: "start", ui: () => <LoginPage />, heading: "Sign in" },
