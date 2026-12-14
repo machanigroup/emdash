@@ -1,44 +1,33 @@
 /**
  * Organizations of a multi-site deployment that the user belongs to, or every
- * organization for a deployment Admin.
+ * organization for a Group admin.
  */
 
-import { Badge, Banner, Button, Input, LayerDialog, useKumoToastManager } from "@cloudflare/kumo";
+import { Banner, Button, Input, LayerDialog, useKumoToastManager } from "@cloudflare/kumo";
 import { useLingui } from "@lingui/react/macro";
-import {
-	ClockCounterClockwise,
-	Heartbeat,
-	ImagesSquare,
-	MagnifyingGlass,
-	Plus,
-} from "@phosphor-icons/react";
+import { Plus } from "@phosphor-icons/react";
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
 import * as React from "react";
 
 import {
 	createOrganization,
-	fetchManifest,
 	fetchOrganizationsPage,
 	type OrganizationSummary,
 } from "../../lib/api";
 import { cursorQuery, useCursorPages, useListUrlState } from "../../lib/list-url-state.js";
 import { DialogError, getMutationError } from "../DialogError.js";
-import { PagedDataTable, type PagedColumn } from "../PagedDataTable.js";
-import { RouterLinkButton } from "../RouterLinkButton.js";
+import { PagedDataTable, PagedTableSearch, type PagedColumn } from "../PagedDataTable.js";
 import { SettingsFrame } from "../settings/SettingsLayout.js";
+import { RoleBadge } from "../users/RoleBadge.js";
 import { useRolesConfig } from "../users/useRolesConfig.js";
 import { slugFromName } from "./slug.js";
 
 export function OrganizationsPage() {
 	const { t, i18n } = useLingui();
-	const { data: manifest } = useQuery({ queryKey: ["manifest"], queryFn: fetchManifest });
-	const groupLibrary = manifest?.multiSite?.groupLibrary === true;
-	const { getRoleLabel } = useRolesConfig();
+	const { getRoleLabel } = useRolesConfig("company");
 	const state = useListUrlState();
 	const submitted = state.get("q");
-	const [search, setSearch] = React.useState(submitted);
-	React.useEffect(() => setSearch(submitted), [submitted]);
 	const queryClient = useQueryClient();
 	const navigate = useNavigate();
 	const toastManager = useKumoToastManager();
@@ -66,20 +55,20 @@ export function OrganizationsPage() {
 		onSuccess: ({ id }) => {
 			void queryClient.invalidateQueries({ queryKey: ["multisite"] });
 			setCreating(false);
-			toastManager.add({ title: t`Organization created`, variant: "success", timeout: 3000 });
+			toastManager.add({ title: t`Company created`, variant: "success", timeout: 3000 });
 			void navigate({ to: "/organizations/$orgId", params: { orgId: id } });
 		},
 	});
 
-	const title = t`Organizations`;
-	const description = t`Organizations group sites and the people who work on them. A member's role in an organization applies to all of its sites.`;
+	const title = t`Companies`;
+	const description = t`Companies group sites and the people who work on them. A member's role in a company applies to all of its sites.`;
 
 	if (error) {
 		return (
 			<SettingsFrame title={title} description={description}>
 				<Banner
 					variant="error"
-					title={t`Failed to load organizations`}
+					title={t`Failed to load companies`}
 					description={error instanceof Error ? error.message : undefined}
 					role="alert"
 				/>
@@ -126,8 +115,7 @@ export function OrganizationsPage() {
 			key: "role",
 			label: t`Your role`,
 			width: "9rem",
-			render: (org) =>
-				org.role !== null ? <Badge variant="neutral">{getRoleLabel(org.role)}</Badge> : null,
+			render: (org) => (org.role !== null ? <RoleBadge scope="company" role={org.role} /> : null),
 			title: (org) => (org.role !== null ? getRoleLabel(org.role) : undefined),
 			hideable: true,
 		},
@@ -144,47 +132,16 @@ export function OrganizationsPage() {
 			title={title}
 			description={description}
 			actions={
-				data?.canCreate || data?.canMonitor || groupLibrary ? (
-					<div className="flex flex-wrap gap-2">
-						{groupLibrary && (
-							<RouterLinkButton
-								to="/organizations/group-library"
-								variant="secondary"
-								icon={<ImagesSquare />}
-							>
-								{t`Group library`}
-							</RouterLinkButton>
-						)}
-						{data?.canMonitor && (
-							<>
-								<RouterLinkButton
-									to="/organizations/health"
-									variant="secondary"
-									icon={<Heartbeat />}
-								>
-									{t`Site health`}
-								</RouterLinkButton>
-								<RouterLinkButton
-									to="/organizations/audit"
-									variant="secondary"
-									icon={<ClockCounterClockwise />}
-								>
-									{t`Audit history`}
-								</RouterLinkButton>
-							</>
-						)}
-						{data?.canCreate && (
-							<Button icon={<Plus />} onClick={openCreate}>
-								{t`New organization`}
-							</Button>
-						)}
-					</div>
+				data?.canCreate ? (
+					<Button icon={<Plus />} onClick={openCreate}>
+						{t`New company`}
+					</Button>
 				) : undefined
 			}
 		>
 			<PagedDataTable
 				fill
-				label={t`Your organizations`}
+				label={t`Your companies`}
 				columns={columns}
 				rows={data?.items ?? []}
 				rowKey={(org) => org.id}
@@ -195,32 +152,18 @@ export function OrganizationsPage() {
 				pagination={pagination}
 				empty={
 					submitted
-						? t`No organizations match.`
+						? t`No companies match.`
 						: data?.canCreate
-							? t`No organizations yet. Create one to add sites and members.`
-							: t`You aren't a member of any organization yet. Ask an organization Admin to add you.`
+							? t`No companies yet. Create one to add sites and members.`
+							: t`You aren't a member of any company yet. Ask a Company admin to add you.`
 				}
 				toolbar={
-					<form
-						role="search"
-						className="flex min-w-0 flex-1 items-center gap-2"
-						onSubmit={(event) => {
-							event.preventDefault();
-							state.set({ q: search.trim(), cursor: null });
-						}}
-					>
-						<Input
-							size="sm"
-							className="min-w-0 flex-1"
-							aria-label={t`Search organizations`}
-							placeholder={t`Name or slug`}
-							value={search}
-							onChange={(event) => setSearch(event.target.value)}
-						/>
-						<Button type="submit" size="sm" variant="secondary" icon={<MagnifyingGlass />}>
-							{t`Search`}
-						</Button>
-					</form>
+					<PagedTableSearch
+						value={submitted}
+						onSearch={(q) => state.set({ q, cursor: null })}
+						aria-label={t`Search companies`}
+						placeholder={t`Name or slug`}
+					/>
 				}
 			/>
 
@@ -229,9 +172,9 @@ export function OrganizationsPage() {
 				onOpenChange={(open) => !createMutation.isPending && setCreating(open)}
 			>
 				<LayerDialog.Content>
-					<LayerDialog.Title>{t`New organization`}</LayerDialog.Title>
+					<LayerDialog.Title>{t`New company`}</LayerDialog.Title>
 					<LayerDialog.Description>
-						{t`You become the organization's Admin. Deployment Admins can then add its sites.`}
+						{t`You become the company's Company admin. Group admins can then add its sites.`}
 					</LayerDialog.Description>
 					<LayerDialog.Body>
 						<form id={formId} noValidate onSubmit={handleCreate} className="grid gap-4">
@@ -264,7 +207,7 @@ export function OrganizationsPage() {
 							form={formId}
 							disabled={!name.trim() || !slug || createMutation.isPending}
 						>
-							{createMutation.isPending ? t`Creating...` : t`Create organization`}
+							{createMutation.isPending ? t`Creating...` : t`Create company`}
 						</LayerDialog.Action>
 					</LayerDialog.Actions>
 				</LayerDialog.Content>

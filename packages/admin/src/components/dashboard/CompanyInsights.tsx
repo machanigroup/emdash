@@ -1,6 +1,6 @@
 /**
  * Content insights side by side for every site the person may compare: every
- * company for Deployment Admins, otherwise the sites they edit.
+ * company for Group admins, otherwise the sites they edit.
  */
 
 import { Button, LayerCard, LayerDialog, Table } from "@cloudflare/kumo";

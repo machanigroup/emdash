@@ -60,8 +60,8 @@ function scopeDescriptor(isAdmin: boolean, userRole: number): MessageDescriptor 
 }
 
 const MSG_ADMIN_INVITE = msg`As an administrator, you can invite other users from the Users section.`;
-const MSG_MULTISITE_ACCESS = msg`Your access comes from the organizations you belong to. Switch between their sites from the menu at the top of the sidebar.`;
-const MSG_MULTISITE_ADMIN_INVITE = msg`As an administrator, you can invite people under Organizations, then Members.`;
+const MSG_MULTISITE_ACCESS = msg`Your access comes from the companies you belong to. Switch between their sites from the menu at the top of the sidebar.`;
+const MSG_MULTISITE_ADMIN_INVITE = msg`As an administrator, you can invite people under Companies, then Members.`;
 const MSG_PREVIEW_TIP = msg`While you edit, Show the site beside the editor previews your draft on the website.`;
 
 async function dismissWelcome(fallbackMessage: string): Promise<void> {

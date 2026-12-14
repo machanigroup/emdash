@@ -55,19 +55,19 @@ interface Filters {
 	expired: boolean;
 }
 
-export function GroupLibraryPage() {
+export function GroupLibraryPage({ tabs }: { tabs?: React.ReactNode } = {}) {
 	const { t } = useLingui();
 	const overviewQuery = useQuery({
 		queryKey: [...GROUP_LIBRARY_KEY, "overview"],
 		queryFn: ({ signal }) => fetchGroupLibraryOverview({ signal: timeoutSignal(signal) }),
 		retry: retryUnlessTimeout,
 	});
-	const title = t`Group library`;
+	const title = tabs ? t`Media Library` : t`Group library`;
 	const description = t`Media every company's sites can pick from: group imagery, logos and approved photography, kept once in the group's media storage.`;
 
 	if (overviewQuery.isLoading) {
 		return (
-			<PageFrame title={title} description={description}>
+			<PageFrame title={title} description={description} tabs={tabs}>
 				<div role="status" className="flex items-center gap-2 text-sm text-kumo-subtle">
 					<Loader size="sm" />
 					<span>{t`Loading...`}</span>
@@ -78,7 +78,7 @@ export function GroupLibraryPage() {
 	const overview = overviewQuery.data;
 	if (!overview) {
 		return (
-			<PageFrame title={title} description={description}>
+			<PageFrame title={title} description={description} tabs={tabs}>
 				<LoadError
 					title={t`Failed to load the Group library`}
 					error={overviewQuery.error}
@@ -90,27 +90,31 @@ export function GroupLibraryPage() {
 	}
 	if (!overview.canManage) {
 		return (
-			<PageFrame title={title} description={description}>
+			<PageFrame title={title} description={description} tabs={tabs}>
 				<Banner
 					variant="default"
-					title={t`Only Deployment Admins and brand admins manage the Group library`}
+					title={t`Only Group admins and brand admins manage the Group library`}
 					description={t`You can still use its media: choose Group library in the media picker of any image field.`}
 				/>
 			</PageFrame>
 		);
 	}
-	return <GroupLibraryManager overview={overview} title={title} description={description} />;
+	return (
+		<GroupLibraryManager overview={overview} title={title} description={description} tabs={tabs} />
+	);
 }
 
 function PageFrame({
 	title,
 	description,
 	actions,
+	tabs,
 	children,
 }: {
 	title: string;
 	description: string;
 	actions?: React.ReactNode;
+	tabs?: React.ReactNode;
 	children: React.ReactNode;
 }) {
 	return (
@@ -124,6 +128,7 @@ function PageFrame({
 				</div>
 				{actions && <div className="flex shrink-0 flex-wrap gap-2">{actions}</div>}
 			</div>
+			{tabs}
 			{children}
 		</div>
 	);
@@ -133,10 +138,12 @@ function GroupLibraryManager({
 	overview,
 	title,
 	description,
+	tabs,
 }: {
 	overview: GroupLibraryOverview;
 	title: string;
 	description: string;
+	tabs?: React.ReactNode;
 }) {
 	const { t } = useLingui();
 	const queryClient = useQueryClient();
@@ -242,6 +249,7 @@ function GroupLibraryManager({
 		<PageFrame
 			title={title}
 			description={description}
+			tabs={tabs}
 			actions={
 				<>
 					{overview.isDeploymentAdmin && (

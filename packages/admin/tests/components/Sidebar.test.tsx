@@ -408,14 +408,14 @@ describe("buildNavGroups", () => {
 			locale: "ca",
 			messages: {
 				ca: {
-					[msg`Admin`.id]: "Administrador",
+					[msg`Site admin`.id]: "Administrador del lloc",
 					[msg({ message: "Admin", context: "navigation group" }).id]: "Administració",
 				},
 			},
 		});
 		const groups = build({ i18n: catalan, translate: catalan._.bind(catalan) });
 		expect(group(groups, "admin")?.label).toBe("Administració");
-		expect(catalan._(getRoleConfig(ROLE_ADMIN).label)).toBe("Administrador");
+		expect(catalan._(getRoleConfig(ROLE_ADMIN).label)).toBe("Administrador del lloc");
 	});
 
 	it("gives a taxonomy link that carries the route locale an ID without it", () => {

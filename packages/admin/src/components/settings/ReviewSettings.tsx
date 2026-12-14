@@ -17,6 +17,7 @@ import {
 } from "../../lib/api/review.js";
 import { fetchUsers } from "../../lib/api/users.js";
 import { SaveButton } from "../SaveButton.js";
+import { RoleBadge } from "../users/RoleBadge.js";
 import { useRolesConfig } from "../users/useRolesConfig.js";
 import { SettingRow, SettingsFrame, SettingsSection } from "./SettingsLayout.js";
 
@@ -46,7 +47,12 @@ export function ReviewSettings() {
 	const { t } = useLingui();
 	const queryClient = useQueryClient();
 	const toastManager = useKumoToastManager();
-	const { roles, getRoleLabel } = useRolesConfig();
+	const { roles } = useRolesConfig();
+	// The collections whose reviewer list is open. A closed one renders no list, so nothing
+	// hidden inside a closed <details> is laid out (or measured) under the visible rows.
+	const [openCollections, setOpenCollections] = React.useState<ReadonlySet<string>>(
+		() => new Set(),
+	);
 
 	const { data, isLoading, error } = useQuery({
 		queryKey: REVIEW_SETTINGS_QUERY_KEY,
@@ -208,9 +214,23 @@ export function ReviewSettings() {
 						collections.map(([slug, collection]) => {
 							const named = draft.collectionReviewers[slug] ?? [];
 							const label = collection.label;
+							const isOpen = openCollections.has(slug);
 							return (
 								<SettingRow key={slug}>
-									<details className="group">
+									<details
+										className="group"
+										open={isOpen}
+										onToggle={(event) => {
+											const open = event.currentTarget.open;
+											setOpenCollections((previous) => {
+												if (previous.has(slug) === open) return previous;
+												const next = new Set(previous);
+												if (open) next.add(slug);
+												else next.delete(slug);
+												return next;
+											});
+										}}
+									>
 										<summary className="flex cursor-pointer items-center justify-between gap-3 text-sm font-medium">
 											<span>{label}</span>
 											<span className="text-kumo-subtle font-normal">
@@ -219,31 +239,33 @@ export function ReviewSettings() {
 													: plural(named.length, { one: "# reviewer", other: "# reviewers" })}
 											</span>
 										</summary>
-										<div className="mt-3 grid gap-2 sm:grid-cols-2">
-											{reviewers.map((person) => (
-												<Checkbox
-													key={person.id}
-													disabled={!enabled}
-													checked={named.includes(person.id)}
-													label={
-														<span className="text-sm">
-															{person.name?.trim() || person.email}{" "}
-															<span className="text-kumo-subtle">
-																({getRoleLabel(person.role)})
+										{isOpen && (
+											<div className="mt-3 grid gap-2 sm:grid-cols-2">
+												{reviewers.map((person) => (
+													<Checkbox
+														key={person.id}
+														disabled={!enabled}
+														checked={named.includes(person.id)}
+														label={
+															<span className="flex min-w-0 flex-wrap items-center gap-x-1.5 gap-y-0.5 text-sm">
+																<span className="min-w-0 wrap-anywhere">
+																	{person.name?.trim() || person.email}
+																</span>
+																<RoleBadge role={person.role} />
 															</span>
-														</span>
-													}
-													onCheckedChange={(checked) =>
-														update({
-															collectionReviewers: {
-																...draft.collectionReviewers,
-																[slug]: toggle(named, person.id, checked === true),
-															},
-														})
-													}
-												/>
-											))}
-										</div>
+														}
+														onCheckedChange={(checked) =>
+															update({
+																collectionReviewers: {
+																	...draft.collectionReviewers,
+																	[slug]: toggle(named, person.id, checked === true),
+																},
+															})
+														}
+													/>
+												))}
+											</div>
+										)}
 									</details>
 								</SettingRow>
 							);

@@ -412,6 +412,8 @@ export interface AuthModeInfo {
 	providers?: Array<{ id: string; label: string }>;
 	/** True on a shared multi-site admin where people sign in only through providers. */
 	providersOnly?: boolean;
+	/** On the shared admin host: the names of the websites edited there. */
+	sites?: string[];
 }
 
 export async function fetchAuthMode(): Promise<AuthModeInfo> {

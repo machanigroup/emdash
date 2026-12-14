@@ -332,7 +332,7 @@ function ListingRow({ item, sites }: { item: StoreItem; sites: StoreOverview["si
 	);
 }
 
-export function DeploymentPluginStorePage() {
+export function DeploymentPluginStorePage({ tabs }: { tabs?: React.ReactNode } = {}) {
 	const { t } = useLingui();
 	const invalidate = useInvalidate();
 	const overview = useQuery({ queryKey: OVERVIEW_KEY, queryFn: fetchStoreOverview });
@@ -344,7 +344,7 @@ export function DeploymentPluginStorePage() {
 
 	return (
 		<SettingsFrame
-			title={t`Plugin store`}
+			title={tabs ? t`Plugins` : t`Plugin store`}
 			description={t`Choose where the store reads plugins from and which plugins sites can install. Company admins install approved plugins on their own site.`}
 			actions={
 				<Button
@@ -358,6 +358,7 @@ export function DeploymentPluginStorePage() {
 				</Button>
 			}
 		>
+			{tabs}
 			{overview.isLoading && (
 				<div className="flex justify-center py-12">
 					<Loader />

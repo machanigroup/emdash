@@ -129,7 +129,7 @@ async function expectVisibleText(
 describe("OrganizationPage", () => {
 	it("has no Access tab while resource access is off", async () => {
 		const screen = await renderPage();
-		await expect.element(screen.getByRole("tab", { name: /Members/ })).toBeVisible();
+		await expect.element(screen.getByRole("tab", { name: /People/ })).toBeVisible();
 		expect(screen.getByRole("tab", { name: "Access" }).elements()).toHaveLength(0);
 	});
 
@@ -139,16 +139,14 @@ describe("OrganizationPage", () => {
 		await expect.element(screen.getByRole("tab", { name: "Access" })).toBeVisible();
 	});
 
-	it("lists the organization's sites, members, and pending invitations", async () => {
+	it("lists the organization's sites and opens its people", async () => {
 		const screen = await renderPage();
 
 		await expect.element(screen.getByRole("heading", { name: "Acme" })).toBeInTheDocument();
 		await expect.element(screen.getByText("brand-a.com").first()).toBeInTheDocument();
-		await screen.getByRole("tab", { name: "Members (2)" }).click();
-		await expect.element(screen.getByText("ravi@example.com").first()).toBeInTheDocument();
+		expect(screen.getByRole("tab", { name: /Invitations/ }).elements()).toHaveLength(0);
+		await screen.getByRole("tab", { name: "People (2)" }).click();
 		expect(new URLSearchParams(window.location.search).get("tab")).toBe("members");
-		await screen.getByRole("tab", { name: "Invitations (1)" }).click();
-		await expect.element(screen.getByText("new@example.com").first()).toBeInTheDocument();
 	});
 
 	it("shows 50 members a page and searches them", async () => {
