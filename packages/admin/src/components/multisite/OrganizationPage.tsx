@@ -391,7 +391,9 @@ function SitesSection({ org, state }: { org: OrganizationDetail; state: ListUrlS
 			label: t`Site`,
 			render: (site) => (
 				<span className="flex min-w-0 items-center gap-2">
-					<span className="truncate">{site.name}</span>
+					<span className="truncate" dir="auto" title={site.name}>
+						{site.name}
+					</span>
 					{site.status === "disabled" && <Badge variant="neutral">{t`Disabled`}</Badge>}
 				</span>
 			),
@@ -451,7 +453,11 @@ function SitesSection({ org, state }: { org: OrganizationDetail; state: ListUrlS
 				card={(site) => (
 					<div className="grid min-w-0 gap-1.5">
 						<span className="flex min-w-0 items-center gap-2">
-							<span className="min-w-0 truncate font-medium text-kumo-default" title={site.name}>
+							<span
+								dir="auto"
+								className="min-w-0 truncate font-medium text-kumo-default"
+								title={site.name}
+							>
 								{site.name}
 							</span>
 							{site.status === "disabled" && <Badge variant="neutral">{t`Disabled`}</Badge>}

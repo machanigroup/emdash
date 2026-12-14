@@ -12,6 +12,7 @@ const api = vi.hoisted(() => ({
 	fetchOrganization: vi.fn(),
 	fetchOrganizationCollections: vi.fn(),
 	fetchAccessGrants: vi.fn(),
+	fetchOrganizations: vi.fn(),
 }));
 
 vi.mock("../../src/lib/api", async () => ({
@@ -65,8 +66,36 @@ async function renderPage() {
 }
 
 describe("UsersPage on a site of a multi-site deployment", () => {
-	it("lists the site's people, opens their site permissions, and links to the company", async () => {
+	const org = (canManageMembers: boolean) => ({
+		id: "org-1",
+		slug: "acme",
+		name: "Acme",
+		viewerRole: canManageMembers ? 50 : 40,
+		canManageMembers,
+		canManageSites: false,
+		sites: [
+			{
+				id: "site-a",
+				orgId: "org-1",
+				slug: "a",
+				name: "Acme Homes",
+				databaseRef: "default",
+				storageRef: null,
+				status: "active",
+				hostnames: [],
+				primaryHostname: null,
+				url: null,
+			},
+		],
+		members: [
+			{ userId: "u-ravi", email: "ravi@example.com", name: "Ravi", role: 30, siteRoles: [] },
+		],
+		invites: [],
+	});
+
+	it("gives a Site admin the site's people, their site permissions, and inviting to this site", async () => {
 		api.fetchManifest.mockResolvedValue({ multiSite: { siteId: "site-a", orgId: "org-1" } });
+		api.fetchOrganization.mockResolvedValue(org(false));
 		const screen = await renderPage();
 
 		await expect.element(screen.getByText("People are managed by the company")).toBeVisible();
@@ -74,41 +103,29 @@ describe("UsersPage on a site of a multi-site deployment", () => {
 		await expect
 			.element(screen.getByRole("link", { name: "Manage members" }))
 			.toHaveAttribute("href", "/organizations/org-1");
-		expect(screen.getByRole("button", { name: "Invite User" }).query()).toBeNull();
+		await expect.element(screen.getByRole("button", { name: "Invite User" })).toBeVisible();
 
-		api.fetchOrganization.mockResolvedValue({
-			id: "org-1",
-			slug: "acme",
-			name: "Acme",
-			viewerRole: 50,
-			canManageMembers: true,
-			canManageSites: false,
-			sites: [
-				{
-					id: "site-a",
-					orgId: "org-1",
-					slug: "a",
-					name: "Acme Homes",
-					databaseRef: "default",
-					storageRef: null,
-					status: "active",
-					hostnames: [],
-					primaryHostname: null,
-					url: null,
-				},
-			],
-			members: [
-				{ userId: "u-ravi", email: "ravi@example.com", name: "Ravi", role: 30, siteRoles: [] },
-			],
-			invites: [],
-		});
 		await screen.getByRole("button", { name: "Ravi" }).click();
 		const panel = screen.getByRole("dialog", { name: "Ravi's permissions" });
-		await expect.element(panel.getByRole("combobox", { name: "Role on Acme Homes" })).toBeEnabled();
-		expect(api.fetchOrganization).toHaveBeenCalledWith("org-1");
 		await expect
-			.element(panel.getByRole("link", { name: "Open company members" }))
-			.toHaveAttribute("href", "/organizations/org-1");
+			.element(panel.getByRole("combobox", { name: "Role on Acme Homes" }))
+			.toBeInTheDocument();
+		expect(api.fetchOrganization).toHaveBeenCalledWith("org-1");
+	});
+
+	it("gives a Company admin the company's Users page", async () => {
+		api.fetchManifest.mockResolvedValue({ multiSite: { siteId: "site-a", orgId: "org-1" } });
+		api.fetchOrganization.mockResolvedValue(org(true));
+		api.fetchOrganizations.mockResolvedValue({
+			items: [{ id: "org-1", name: "Acme" }],
+			canCreate: false,
+		});
+		const screen = await renderPage();
+
+		await expect.element(screen.getByRole("button", { name: "Invite people" })).toBeVisible();
+		await expect.element(screen.getByRole("tab", { name: /People/ })).toBeVisible();
+		await expect.element(screen.getByRole("button", { name: "Ravi", exact: true })).toBeVisible();
+		expect(screen.getByText("People are managed by the company").query()).toBeNull();
 	});
 
 	it("keeps invitations and editing for a single-site deployment", async () => {

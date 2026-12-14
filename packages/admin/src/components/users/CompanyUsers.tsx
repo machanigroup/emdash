@@ -15,7 +15,6 @@ import {
 	LayerDialog,
 	Loader,
 	Select,
-	Tabs,
 	useKumoToastManager,
 } from "@cloudflare/kumo";
 import { useLingui } from "@lingui/react/macro";
@@ -63,6 +62,7 @@ import { DialogError, getMutationError } from "../DialogError.js";
 import { splitRef, useRelationLabels } from "../multisite/AccessSection.js";
 import { RolesSection } from "../multisite/RolesSection.js";
 import { TeamsSection } from "../multisite/TeamsSection.js";
+import { PageHeader } from "../PageHeader.js";
 import {
 	FILTER_CONTROL_CLASS,
 	FILTER_CONTROL_SIZE,
@@ -191,48 +191,30 @@ export function CompanyUsers({ orgId: defaultOrgId, siteId }: CompanyUsersProps)
 
 	return (
 		<div className="space-y-4">
-			<div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-3">
-				<div className="min-w-0">
-					<h1 className="text-2xl font-semibold leading-tight">{t`Users`}</h1>
-					<p className="mt-1 text-sm text-kumo-subtle">
-						{siteName
-							? t`Everyone who can work on ${siteName}, from ${detail.name}. Change a role or access right here.`
-							: t`Everyone in ${detail.name}. Change a role or access right here.`}
-					</p>
-				</div>
-				{detail.canManageMembers && (
-					<Button icon={<UserPlus />} onClick={() => setInviting(true)}>
-						{t`Invite people`}
-					</Button>
-				)}
-			</div>
-			<div className="@container">
-				<div className="flex flex-wrap items-end gap-3">
-					<Tabs
-						variant="underline"
-						className="min-w-0 flex-1 @max-md:hidden"
-						value={tab}
-						onValueChange={(value) => showTab(String(value))}
-						tabs={tabOptions.map((option) => ({ value: option.value, label: text(option) }))}
-					/>
-					<Select
-						aria-label={t`Section`}
-						value={tab}
-						onValueChange={(value) => value !== null && showTab(String(value))}
-						items={Object.fromEntries(tabOptions.map((option) => [option.value, text(option)]))}
-						className="hidden min-h-10 w-full @max-md:block"
-					>
-						{tabOptions.map((option) => (
-							<Select.Option key={option.value} value={option.value}>
-								{text(option)}
-							</Select.Option>
-						))}
-					</Select>
-					{isGroupAdmin && (orgs.data?.items.length ?? 0) > 1 && (
+			<PageHeader
+				title={t`Users`}
+				description={
+					siteName
+						? t`Everyone who can work on ${siteName}, from ${detail.name}. Change a role or access right here.`
+						: t`Everyone in ${detail.name}. Change a role or access right here.`
+				}
+				tabs={tabOptions.map((option) => ({ value: option.value, label: text(option) }))}
+				value={tab}
+				onValueChange={(value) => showTab(String(value))}
+				actions={
+					detail.canManageMembers ? (
+						<Button icon={<UserPlus />} onClick={() => setInviting(true)}>
+							{t`Invite people`}
+						</Button>
+					) : undefined
+				}
+				tools={
+					isGroupAdmin &&
+					(orgs.data?.items.length ?? 0) > 1 && (
 						<Select
 							aria-label={t`Company`}
 							size={FILTER_CONTROL_SIZE}
-							className={`${FILTER_CONTROL_CLASS} @max-md:w-full`}
+							className={FILTER_CONTROL_CLASS}
 							value={detail.id}
 							onValueChange={(value) =>
 								value !== null && state.set({ org: String(value), q: null }, { push: true })
@@ -247,9 +229,9 @@ export function CompanyUsers({ orgId: defaultOrgId, siteId }: CompanyUsersProps)
 								</Select.Option>
 							))}
 						</Select>
-					)}
-				</div>
-			</div>
+					)
+				}
+			/>
 			{tab === "invitations" ? (
 				<InvitationsTab org={detail} />
 			) : tab === "teams" && detail.teams ? (

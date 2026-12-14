@@ -72,10 +72,6 @@ vi.mock("../src/components/settings/SeoSettings.js", () => ({
 	SeoSettings: () => <div>SEO settings content</div>,
 }));
 
-vi.mock("../src/components/multisite/PeoplePage.js", () => ({
-	PeoplePage: () => <div>People page content</div>,
-}));
-
 vi.mock("../src/components/multisite/SiteHealthPage.js", () => ({
 	SiteHealthPage: () => <div>Site health content</div>,
 }));
@@ -126,7 +122,8 @@ const WRAPPED_ROUTES: Array<[string, string]> = [
 	["/settings/social", "Social settings content"],
 	["/settings/seo", "SEO settings content"],
 	["/users", "Users page content"],
-	["/people", "People page content"],
+	// People moved into Users.
+	["/people", "Users page content"],
 	["/import/wordpress", "WordPress import content"],
 	["/plugins-manager/test-plugin/settings", "Plugin settings content"],
 ];
