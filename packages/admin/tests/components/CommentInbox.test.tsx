@@ -46,7 +46,6 @@ const noopProps = {
 	onCommentStatusChange: vi.fn().mockResolvedValue(undefined),
 	onCommentDelete: vi.fn().mockResolvedValue(undefined),
 	onBulkAction: vi.fn().mockResolvedValue(undefined),
-	onLoadMore: vi.fn(),
 	isAdmin: true,
 	isStatusPending: false,
 	deleteError: null,
@@ -93,7 +92,9 @@ describe("CommentInbox", () => {
 	it("toggles selection when a row checkbox is clicked", async () => {
 		const screen = await render(<CommentInbox {...noopProps} />);
 
-		const checkbox = screen.getByRole("checkbox", { name: "Select comment by Author Dash" });
+		const checkbox = screen
+			.getByRole("table")
+			.getByRole("checkbox", { name: "Select comment by Author Dash" });
 		await expect.element(checkbox).toBeInTheDocument();
 
 		await checkbox.click();
@@ -114,7 +115,7 @@ describe("CommentInbox", () => {
 	it("approves a comment with the Approve button on its row", async () => {
 		const screen = await render(<CommentInbox {...noopProps} />);
 
-		await screen.getByRole("button", { name: "Approve", exact: true }).click();
+		await screen.getByRole("table").getByRole("button", { name: "Approve", exact: true }).click();
 
 		expect(noopProps.onCommentStatusChange).toHaveBeenCalledWith(sampleComment.id, "approved");
 	});
@@ -146,6 +147,7 @@ describe("CommentInbox", () => {
 		const screen = await render(<ModeratedInbox />);
 		const approve = (author: string) =>
 			screen
+				.getByRole("table")
 				.getByRole("row")
 				.filter({ hasText: author })
 				.getByRole("button", { name: "Approve", exact: true });
@@ -154,7 +156,7 @@ describe("CommentInbox", () => {
 
 		await userEvent.keyboard("{Enter}");
 
-		await expect.element(screen.getByText("Author 2")).not.toBeInTheDocument();
+		await expect.element(screen.getByRole("table").getByText("Author 2")).not.toBeInTheDocument();
 		await expect.element(approve("Author 3")).toHaveFocus();
 	});
 
@@ -168,9 +170,13 @@ describe("CommentInbox", () => {
 		);
 
 		await expect
-			.element(screen.getByRole("button", { name: "Actions for comment by Author Dash" }))
+			.element(
+				screen
+					.getByRole("table")
+					.getByRole("button", { name: "Actions for comment by Author Dash" }),
+			)
 			.toBeVisible();
-		expect(screen.getByRole("button", { name: "Approve", exact: true }).query()).toBeNull();
+		expect(screen.getByRole("button", { name: "Approve", exact: true }).elements()).toHaveLength(0);
 	});
 
 	it.each([
@@ -179,7 +185,10 @@ describe("CommentInbox", () => {
 	] as const)("moves a comment with %s in its row's menu", async (item, status) => {
 		const screen = await render(<CommentInbox {...noopProps} />);
 
-		await screen.getByRole("button", { name: "Actions for comment by Author Dash" }).click();
+		await screen
+			.getByRole("table")
+			.getByRole("button", { name: "Actions for comment by Author Dash" })
+			.click();
 		await screen.getByRole("menuitem", { name: item, exact: true }).click();
 
 		expect(noopProps.onCommentStatusChange).toHaveBeenCalledWith(sampleComment.id, status);
@@ -187,7 +196,9 @@ describe("CommentInbox", () => {
 
 	it("offers Delete permanently in the row's menu only to admins", async () => {
 		const screen = await render(<CommentInbox {...noopProps} isAdmin={false} />);
-		const menuButton = screen.getByRole("button", { name: "Actions for comment by Author Dash" });
+		const menuButton = screen
+			.getByRole("table")
+			.getByRole("button", { name: "Actions for comment by Author Dash" });
 
 		await menuButton.click();
 		await expect.element(screen.getByRole("menuitem", { name: "Trash" })).toBeVisible();
@@ -202,10 +213,13 @@ describe("CommentInbox", () => {
 		expect(noopProps.onCommentDelete).not.toHaveBeenCalled();
 	});
 
-	it("opens a comment's details from its author's name", async () => {
+	it("opens a comment's details from its row's open button", async () => {
 		const screen = await render(<CommentInbox {...noopProps} />);
 
-		await screen.getByRole("button", { name: "Author Dash", exact: true }).click();
+		await screen
+			.getByRole("table")
+			.getByRole("button", { name: "Open comment by Author Dash" })
+			.click();
 
 		await expect.element(screen.getByRole("heading", { name: "Comment Detail" })).toBeVisible();
 	});
@@ -214,7 +228,10 @@ describe("CommentInbox", () => {
 		const screen = await render(<CommentInbox {...noopProps} />);
 		const dialog = screen.getByRole("dialog", { name: "Delete Permanently?" });
 
-		await screen.getByRole("checkbox", { name: "Select comment by Author Dash" }).click();
+		await screen
+			.getByRole("table")
+			.getByRole("checkbox", { name: "Select comment by Author Dash" })
+			.click();
 		await screen.getByRole("button", { name: "Delete", exact: true }).click();
 
 		await expect.element(dialog).toBeVisible();
@@ -238,7 +255,10 @@ describe("CommentInbox", () => {
 
 	it("disables the bulk actions while another request is running", async () => {
 		const screen = await render(<CommentInbox {...noopProps} />);
-		await screen.getByRole("checkbox", { name: "Select comment by Author Dash" }).click();
+		await screen
+			.getByRole("table")
+			.getByRole("checkbox", { name: "Select comment by Author Dash" })
+			.click();
 		const count = screen.getByText("1 selected");
 		await expect.element(count).toBeVisible();
 		const barElement = count.element().parentElement!;
@@ -257,7 +277,10 @@ describe("CommentInbox", () => {
 		const screen = await render(
 			<CommentInbox {...noopProps} onBulkAction={vi.fn(() => approve.promise)} />,
 		);
-		await screen.getByRole("checkbox", { name: "Select comment by Author Dash" }).click();
+		await screen
+			.getByRole("table")
+			.getByRole("checkbox", { name: "Select comment by Author Dash" })
+			.click();
 		const count = screen.getByText("1 selected");
 		await expect.element(count).toBeVisible();
 		await page
@@ -280,8 +303,14 @@ describe("CommentInbox", () => {
 		const screen = await render(<CommentInbox {...noopProps} onBulkAction={onBulkAction} />);
 		const dialog = screen.getByRole("dialog", { name: "Delete Permanently?" });
 
-		await screen.getByRole("checkbox", { name: "Select comment by Author Dash" }).click();
-		await screen.getByRole("button", { name: "Spam", exact: true }).click();
+		await screen
+			.getByRole("table")
+			.getByRole("checkbox", { name: "Select comment by Author Dash" })
+			.click();
+		await page
+			.elementLocator(screen.getByText("1 selected").element().parentElement!)
+			.getByRole("button", { name: "Spam", exact: true })
+			.click();
 		const working = screen.getByText(/^Working on 1 items/);
 		await expect.element(working).toBeVisible();
 		await screen.getByRole("button", { name: "Delete", exact: true }).click();
@@ -299,7 +328,10 @@ describe("CommentInbox", () => {
 		const screen = await render(<CommentInbox {...noopProps} onBulkAction={onBulkAction} />);
 		const dialog = screen.getByRole("dialog", { name: "Delete Permanently?" });
 
-		await screen.getByRole("checkbox", { name: "Select comment by Author Dash" }).click();
+		await screen
+			.getByRole("table")
+			.getByRole("checkbox", { name: "Select comment by Author Dash" })
+			.click();
 		await screen.getByRole("button", { name: "Delete", exact: true }).click();
 		await expect.element(dialog).toBeVisible();
 		dialog.getByRole("button", { name: "Delete", exact: true }).element().click();

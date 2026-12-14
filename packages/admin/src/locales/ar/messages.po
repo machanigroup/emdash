@@ -158,14 +158,9 @@ msgid "{0, plural, one {# comment imported} other {# comments imported}}"
 msgstr "{0, plural, zero {لم يُستورد أي تعليق} one {استُورد تعليق واحد} two {استُورد تعليقان} few {استُوردت # تعليقات} many {استُورد # تعليقًا} other {استُورد # تعليق}}"
 
 #. placeholder {0}: result.affected
-#: packages/admin/src/router.tsx:3333
+#: packages/admin/src/router.tsx:3339
 msgid "{0, plural, one {# comment updated} other {# comments updated}}"
 msgstr "{0, plural, zero {لم تُحدَّث تعليقات} one {تعليق واحد محدَّث} two {تعليقان محدَّثان} few {# تعليقات محدَّثة} many {# تعليقًا محدَّثًا} other {# تعليق محدَّث}}"
-
-#. placeholder {0}: comments.length
-#: packages/admin/src/components/comments/CommentInbox.tsx:407
-msgid "{0, plural, one {# comment} other {# comments}}"
-msgstr "{0, plural, few {# تعليقات} many {# تعليقًا} other {# تعليق}}"
 
 #. placeholder {0}: result.errors.length
 #: packages/admin/src/components/WordPressImport.tsx:2366
@@ -532,7 +527,7 @@ msgid "{0, plural, one {One more entry is not shown.} other {# more entries are 
 msgstr "{0, plural, zero {لا توجد إدخالات أخرى مخفية.} one {إدخال آخر واحد غير معروض.} two {إدخالان آخران غير معروضين.} few {# إدخالات أخرى غير معروضة.} many {# إدخالًا آخر غير معروض.} other {# إدخال آخر غير معروض.}}"
 
 #. placeholder {0}: bulkDeleteIds.length
-#: packages/admin/src/components/comments/CommentInbox.tsx:492
+#: packages/admin/src/components/comments/CommentInbox.tsx:475
 msgid "{0, plural, one {Permanently delete # comment? This cannot be undone.} other {Permanently delete # comments? This cannot be undone.}}"
 msgstr "{0, plural, zero {لا توجد تعليقات للحذف.} one {حذف تعليق واحد نهائيًا؟ لا يمكن التراجع عن ذلك.} two {حذف تعليقين نهائيًا؟ لا يمكن التراجع عن ذلك.} few {حذف # تعليقات نهائيًا؟ لا يمكن التراجع عن ذلك.} many {حذف # تعليقًا نهائيًا؟ لا يمكن التراجع عن ذلك.} other {حذف # تعليق نهائيًا؟ لا يمكن التراجع عن ذلك.}}"
 
@@ -736,17 +731,17 @@ msgid "{0} of {1} steps · {2} of {3}"
 msgstr "{0} من {1} خطوات · {2} من {3}"
 
 #. placeholder {0}: failedIds.length
-#: packages/admin/src/router.tsx:910
+#: packages/admin/src/router.tsx:911
 msgid "{0} of {total} could not be deleted"
 msgstr "تعذّر حذف {0} من {total}"
 
 #. placeholder {0}: failedIds.length
-#: packages/admin/src/router.tsx:866
+#: packages/admin/src/router.tsx:867
 msgid "{0} of {total} could not be published"
 msgstr "تعذّر نشر {0} من {total}"
 
 #. placeholder {0}: failedIds.length
-#: packages/admin/src/router.tsx:889
+#: packages/admin/src/router.tsx:890
 msgid "{0} of {total} could not be updated"
 msgstr "تعذّر تحديث {0} من {total}"
 
@@ -1209,7 +1204,7 @@ msgstr "{name} · يشاهد"
 msgid "{name} (default)"
 msgstr "{name} (افتراضي)"
 
-#: packages/admin/src/router.tsx:1356
+#: packages/admin/src/router.tsx:1357
 msgid "{name} changed this entry"
 msgstr "غيّر {name} هذا الإدخال"
 
@@ -2059,7 +2054,7 @@ msgid "Accept & Update"
 msgstr "قبول وتحديث"
 
 #: packages/admin/src/locales/emails.ts:152
-#: packages/admin/src/router.tsx:558
+#: packages/admin/src/router.tsx:559
 msgid "Accept invitation"
 msgstr ""
 
@@ -2091,7 +2086,7 @@ msgstr ""
 msgid "Access denied"
 msgstr "تم رفض الوصول"
 
-#: packages/admin/src/router.tsx:3355
+#: packages/admin/src/router.tsx:3366
 msgid "Access Denied"
 msgstr "الوصول مرفوض"
 
@@ -2127,7 +2122,7 @@ msgid "Action"
 msgstr "الإجراء"
 
 #: packages/admin/src/components/BlockListField.tsx:751
-#: packages/admin/src/components/comments/CommentInbox.tsx:372
+#: packages/admin/src/components/comments/CommentInbox.tsx:233
 #: packages/admin/src/components/ContentList.tsx:851
 #: packages/admin/src/components/ContentList.tsx:994
 #: packages/admin/src/components/ContentTypeList.tsx:227
@@ -2171,7 +2166,7 @@ msgstr "إجراءات {name}"
 msgid "Actions for {title}"
 msgstr ""
 
-#: packages/admin/src/components/comments/CommentInbox.tsx:591
+#: packages/admin/src/components/comments/CommentInbox.tsx:540
 msgid "Actions for comment by {author}"
 msgstr ""
 
@@ -2834,7 +2829,7 @@ msgstr "نجحت جميع الفحوصات"
 msgid "All clear"
 msgstr "لا شيء معلّق"
 
-#: packages/admin/src/components/comments/CommentInbox.tsx:189
+#: packages/admin/src/components/comments/CommentInbox.tsx:176
 #: packages/admin/src/components/multisite/RolesSection.tsx:337
 msgid "All collections"
 msgstr "جميع المجموعات"
@@ -2936,7 +2931,7 @@ msgid "Allowed block types"
 msgstr "أنواع الكتل المسموح بها"
 
 #: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:265
-#: packages/admin/src/router.tsx:3485
+#: packages/admin/src/router.tsx:3493
 msgid "Allowed Domains"
 msgstr "النطاقات المسموح بها"
 
@@ -3091,22 +3086,22 @@ msgstr "إدخالًا"
 #: packages/admin/src/components/TaxonomySidebar.tsx:712
 #: packages/admin/src/components/TaxonomySidebar.tsx:875
 #: packages/admin/src/components/ThemeMarketplaceBrowse.tsx:114
-#: packages/admin/src/router.tsx:815
-#: packages/admin/src/router.tsx:841
-#: packages/admin/src/router.tsx:1069
-#: packages/admin/src/router.tsx:1301
-#: packages/admin/src/router.tsx:1467
-#: packages/admin/src/router.tsx:1535
-#: packages/admin/src/router.tsx:1925
-#: packages/admin/src/router.tsx:2103
-#: packages/admin/src/router.tsx:2128
-#: packages/admin/src/router.tsx:2215
-#: packages/admin/src/router.tsx:2247
-#: packages/admin/src/router.tsx:2268
-#: packages/admin/src/router.tsx:3305
-#: packages/admin/src/router.tsx:3341
-#: packages/admin/src/router.tsx:4091
-#: packages/admin/src/router.tsx:4285
+#: packages/admin/src/router.tsx:816
+#: packages/admin/src/router.tsx:842
+#: packages/admin/src/router.tsx:1070
+#: packages/admin/src/router.tsx:1302
+#: packages/admin/src/router.tsx:1468
+#: packages/admin/src/router.tsx:1536
+#: packages/admin/src/router.tsx:1926
+#: packages/admin/src/router.tsx:2104
+#: packages/admin/src/router.tsx:2129
+#: packages/admin/src/router.tsx:2216
+#: packages/admin/src/router.tsx:2248
+#: packages/admin/src/router.tsx:2269
+#: packages/admin/src/router.tsx:3311
+#: packages/admin/src/router.tsx:3347
+#: packages/admin/src/router.tsx:4099
+#: packages/admin/src/router.tsx:4293
 #: packages/admin/src/routes/byline-schema.tsx:143
 msgid "An error occurred"
 msgstr "حدث خطأ"
@@ -3233,7 +3228,7 @@ msgstr "سيُفقد كل ما يُكتب في الحقول المتغيرة أ�
 #: packages/admin/src/components/Settings.tsx:154
 #: packages/admin/src/components/settings/ApiTokenSettings.tsx:287
 #: packages/admin/src/components/settings/ApiTokenSettings.tsx:433
-#: packages/admin/src/router.tsx:3499
+#: packages/admin/src/router.tsx:3507
 msgid "API Tokens"
 msgstr "رموز API"
 
@@ -3290,8 +3285,8 @@ msgid "Approvals needed to publish"
 msgstr ""
 
 #: packages/admin/src/components/comments/CommentDetail.tsx:151
-#: packages/admin/src/components/comments/CommentInbox.tsx:307
-#: packages/admin/src/components/comments/CommentInbox.tsx:584
+#: packages/admin/src/components/comments/CommentInbox.tsx:351
+#: packages/admin/src/components/comments/CommentInbox.tsx:533
 #: packages/admin/src/components/multisite/RolesSection.tsx:54
 #: packages/admin/src/components/review/EntryReviewBar.tsx:297
 #: packages/admin/src/components/settings/transfer/ApprovalsSection.tsx:118
@@ -3319,7 +3314,7 @@ msgstr "وافق باستخدام الوجه أو البصمة أو رمز PIN �
 msgid "approved"
 msgstr "موافق عليه"
 
-#: packages/admin/src/components/comments/CommentInbox.tsx:257
+#: packages/admin/src/components/comments/CommentInbox.tsx:301
 #: packages/admin/src/components/review/EntryReviewBar.tsx:98
 #: packages/admin/src/components/review/EntryReviewBar.tsx:166
 msgid "Approved"
@@ -3487,7 +3482,7 @@ msgstr "صوت"
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:539
 #: packages/admin/src/components/multisite/OrganizationsPage.tsx:172
 #: packages/admin/src/components/settings/ApiTokenSettings.tsx:169
-#: packages/admin/src/router.tsx:3866
+#: packages/admin/src/router.tsx:3874
 msgid "Audit history"
 msgstr "سجل التدقيق"
 
@@ -3515,6 +3510,7 @@ msgid "Authentication was cancelled or timed out. Please try again."
 msgstr "تم إلغاء المصادقة أو انتهت مهلتها. يرجى المحاولة مجددًا."
 
 #: packages/admin/src/components/comments/CommentDetail.tsx:80
+#: packages/admin/src/components/comments/CommentInbox.tsx:203
 #: packages/admin/src/components/ContentSettingsPanel.tsx:1535
 #: packages/admin/src/components/RelationForm.tsx:395
 #: packages/admin/src/components/users/roleDefinitions.ts:30
@@ -3538,7 +3534,7 @@ msgstr "فشل التفويض"
 msgid "Authorize"
 msgstr "تفويض"
 
-#: packages/admin/src/router.tsx:569
+#: packages/admin/src/router.tsx:570
 msgid "Authorize device"
 msgstr ""
 
@@ -3614,7 +3610,7 @@ msgstr "موضوع الرد التلقائي"
 msgid "Autoresponder subject and body are required"
 msgstr "موضوع الرد التلقائي ونصه مطلوبان"
 
-#: packages/admin/src/router.tsx:2070
+#: packages/admin/src/router.tsx:2071
 msgid "Autosave failed"
 msgstr "فشل الحفظ التلقائي"
 
@@ -3729,7 +3725,7 @@ msgstr "حُفظت إعدادات النسخ الاحتياطي"
 
 #: packages/admin/src/components/Settings.tsx:174
 #: packages/admin/src/components/settings/BackupSettings.tsx:145
-#: packages/admin/src/router.tsx:3537
+#: packages/admin/src/router.tsx:3545
 msgid "Backups"
 msgstr "النسخ الاحتياطية"
 
@@ -3954,7 +3950,7 @@ msgid "Byline schema"
 msgstr "مخطط الكاتب"
 
 #: packages/admin/src/components/Sidebar.tsx:635
-#: packages/admin/src/router.tsx:4028
+#: packages/admin/src/router.tsx:4036
 msgid "Byline Schema"
 msgstr "مخطط الكاتب"
 
@@ -3969,7 +3965,7 @@ msgstr "حُدّث الكاتب"
 #: packages/admin/src/components/settings/transfer/labels.ts:79
 #: packages/admin/src/components/Sidebar.tsx:601
 #: packages/admin/src/lib/editor-sections.ts:34
-#: packages/admin/src/router.tsx:4017
+#: packages/admin/src/router.tsx:4025
 #: packages/admin/src/routes/bylines.tsx:283
 #: packages/admin/src/routes/bylines.tsx:330
 msgid "Bylines"
@@ -3991,7 +3987,7 @@ msgstr "C++"
 #: packages/admin/src/components/ContentTypeEditor.tsx:613
 #: packages/admin/src/components/dashboard/OpsWidgets.tsx:258
 #: packages/admin/src/components/Sidebar.tsx:497
-#: packages/admin/src/router.tsx:647
+#: packages/admin/src/router.tsx:648
 #: packages/admin/src/routes/calendar.tsx:290
 msgid "Calendar"
 msgstr "التقويم"
@@ -4366,7 +4362,7 @@ msgstr "سجل التغييرات"
 msgid "Changes apply everywhere this byline appears."
 msgstr "تُطبَّق التغييرات في كل مكان يظهر فيه هذا الكاتب."
 
-#: packages/admin/src/router.tsx:2146
+#: packages/admin/src/router.tsx:2147
 msgid "Changes discarded"
 msgstr "تم تجاهل التغييرات"
 
@@ -4964,9 +4960,9 @@ msgstr "تحتوي المجموعة “{0}” على إدخالات"
 msgid "Collection “{0}” was created on this site"
 msgstr "أُنشئت المجموعة “{0}” على هذا الموقع"
 
-#: packages/admin/src/router.tsx:930
-#: packages/admin/src/router.tsx:1136
-#: packages/admin/src/router.tsx:2699
+#: packages/admin/src/router.tsx:931
+#: packages/admin/src/router.tsx:1137
+#: packages/admin/src/router.tsx:2700
 msgid "Collection \"{collection}\" not found"
 msgstr ""
 
@@ -5051,7 +5047,7 @@ msgid "visualEditing.comment"
 msgstr ""
 
 #: packages/admin/src/components/comments/CommentDetail.tsx:98
-#: packages/admin/src/components/comments/CommentInbox.tsx:364
+#: packages/admin/src/components/comments/CommentInbox.tsx:209
 msgid "Comment"
 msgstr "تعليق"
 
@@ -5126,14 +5122,15 @@ msgstr "تفاعلات التعليقات"
 msgid "Comment thread"
 msgstr ""
 
-#: packages/admin/src/components/comments/CommentInbox.tsx:199
+#: packages/admin/src/components/comments/CommentInbox.tsx:243
+#: packages/admin/src/components/comments/CommentInbox.tsx:396
 #: packages/admin/src/components/ContentTypeEditor.tsx:729
 #: packages/admin/src/components/editorial/MarginComments.tsx:477
 #: packages/admin/src/components/editorial/MarginComments.tsx:479
 #: packages/admin/src/components/settings/transfer/labels.ts:34
 #: packages/admin/src/components/settings/transfer/labels.ts:88
 #: packages/admin/src/components/Sidebar.tsx:565
-#: packages/admin/src/router.tsx:3230
+#: packages/admin/src/router.tsx:3231
 msgid "Comments"
 msgstr "التعليقات"
 
@@ -5169,7 +5166,7 @@ msgstr ""
 msgid "visualEditing.commentsOnEntryCount"
 msgstr ""
 
-#: packages/admin/src/components/comments/CommentInbox.tsx:649
+#: packages/admin/src/components/comments/CommentInbox.tsx:617
 msgid "Comments with this status will appear here."
 msgstr "ستظهر هنا التعليقات ذات هذه الحالة."
 
@@ -5241,7 +5238,7 @@ msgstr "تأكيد"
 msgid "Confirm it's you"
 msgstr ""
 
-#: packages/admin/src/router.tsx:532
+#: packages/admin/src/router.tsx:533
 msgid "Confirm magic link"
 msgstr ""
 
@@ -5302,7 +5299,7 @@ msgstr "متصل {0}"
 #: packages/admin/src/components/multisite/ConnectedApplications.tsx:46
 #: packages/admin/src/components/Settings.tsx:139
 #: packages/admin/src/components/Settings.tsx:143
-#: packages/admin/src/router.tsx:3508
+#: packages/admin/src/router.tsx:3516
 msgid "Connected applications"
 msgstr "التطبيقات المتصلة"
 
@@ -5329,13 +5326,13 @@ msgstr "المحتوى"
 
 #: packages/admin/src/components/AdminCommandPalette.tsx:411
 #: packages/admin/src/components/comments/CommentDetail.tsx:106
-#: packages/admin/src/components/comments/CommentInbox.tsx:366
+#: packages/admin/src/components/comments/CommentInbox.tsx:221
 #: packages/admin/src/components/Dashboard.tsx:1142
 #: packages/admin/src/components/Dashboard.tsx:1145
 #: packages/admin/src/components/SectionEditor.tsx:197
 #: packages/admin/src/components/Sidebar.tsx:470
 #: packages/admin/src/components/Widgets.tsx:985
-#: packages/admin/src/router.tsx:682
+#: packages/admin/src/router.tsx:683
 msgid "Content"
 msgstr "محتوى"
 
@@ -5356,7 +5353,7 @@ msgstr "أخطاء المحتوى ({0})"
 msgid "Content found:"
 msgstr "المحتوى الذي تم العثور عليه:"
 
-#: packages/admin/src/router.tsx:2196
+#: packages/admin/src/router.tsx:2197
 msgid "Content has been scheduled for publishing"
 msgstr "تمت جدولة المحتوى للنشر"
 
@@ -5364,7 +5361,7 @@ msgstr "تمت جدولة المحتوى للنشر"
 msgid "Content ID:"
 msgstr "معرف المحتوى:"
 
-#: packages/admin/src/router.tsx:2097
+#: packages/admin/src/router.tsx:2098
 msgid "Content is now live"
 msgstr "المحتوى منشور الآن"
 
@@ -5393,11 +5390,11 @@ msgstr "يشير المحتوى إلى الوسائط بطريقة غير صال
 msgid "Content refers to media that is not in the package"
 msgstr "يشير المحتوى إلى وسائط غير موجودة في الحزمة"
 
-#: packages/admin/src/router.tsx:2122
+#: packages/admin/src/router.tsx:2123
 msgid "Content removed from public view"
 msgstr "أُزيل المحتوى من العرض العام"
 
-#: packages/admin/src/router.tsx:2208
+#: packages/admin/src/router.tsx:2209
 msgid "Content reverted to draft"
 msgstr "أُعيد المحتوى إلى المسودة"
 
@@ -5424,7 +5421,7 @@ msgstr "أنواع المحتوى"
 #: packages/admin/src/components/AdminCommandPalette.tsx:206
 #: packages/admin/src/components/ContentTypeList.tsx:148
 #: packages/admin/src/components/Sidebar.tsx:631
-#: packages/admin/src/router.tsx:4036
+#: packages/admin/src/router.tsx:4044
 msgid "Content Types"
 msgstr "أنواع المحتوى"
 
@@ -6132,7 +6129,7 @@ msgid "Created {0}"
 msgstr "تم إنشاء {0}"
 
 #. placeholder {0}: result.locale?.toUpperCase() ?? t`new`
-#: packages/admin/src/router.tsx:2239
+#: packages/admin/src/router.tsx:2240
 msgid "Created {0} translation"
 msgstr "تم إنشاء ترجمة {0}"
 
@@ -6213,8 +6210,8 @@ msgstr ""
 #: packages/admin/src/components/FieldEditor.tsx:1930
 #: packages/admin/src/components/Settings.tsx:112
 #: packages/admin/src/components/settings/CropPresetSettings.tsx:92
-#: packages/admin/src/router.tsx:3436
-#: packages/admin/src/router.tsx:3437
+#: packages/admin/src/router.tsx:3444
+#: packages/admin/src/router.tsx:3445
 msgid "Crop shapes"
 msgstr ""
 
@@ -6337,7 +6334,7 @@ msgstr "نسخة الوضع الداكن"
 #: packages/admin/src/components/dashboard/DashboardGreeting.tsx:49
 #: packages/admin/src/components/Shell.tsx:95
 #: packages/admin/src/components/Sidebar.tsx:487
-#: packages/admin/src/router.tsx:623
+#: packages/admin/src/router.tsx:624
 msgid "Dashboard"
 msgstr "لوحة المعلومات"
 
@@ -6352,7 +6349,7 @@ msgstr "قاعدة البيانات"
 msgid "Database answered in {0} ms"
 msgstr "استجابت قاعدة البيانات خلال {0} ms"
 
-#: packages/admin/src/components/comments/CommentInbox.tsx:369
+#: packages/admin/src/components/comments/CommentInbox.tsx:227
 #: packages/admin/src/components/ContentList.tsx:524
 #: packages/admin/src/components/ContentList.tsx:839
 #: packages/plugins/forms/src/admin.tsx:618
@@ -6454,9 +6451,9 @@ msgstr ""
 
 #: packages/admin/src/components/BlocksField.tsx:1224
 #: packages/admin/src/components/BylineFormDialog.tsx:549
-#: packages/admin/src/components/comments/CommentInbox.tsx:344
-#: packages/admin/src/components/comments/CommentInbox.tsx:470
-#: packages/admin/src/components/comments/CommentInbox.tsx:496
+#: packages/admin/src/components/comments/CommentInbox.tsx:388
+#: packages/admin/src/components/comments/CommentInbox.tsx:453
+#: packages/admin/src/components/comments/CommentInbox.tsx:479
 #: packages/admin/src/components/ContentTypeEditor.tsx:926
 #: packages/admin/src/components/ContentTypeEditor.tsx:1037
 #: packages/admin/src/components/ContentTypeList.tsx:271
@@ -6595,7 +6592,7 @@ msgstr "حذف الأعمدة"
 msgid "Delete comment"
 msgstr ""
 
-#: packages/admin/src/components/comments/CommentInbox.tsx:468
+#: packages/admin/src/components/comments/CommentInbox.tsx:451
 msgid "Delete Comment?"
 msgstr "حذف التعليق؟"
 
@@ -6639,7 +6636,7 @@ msgstr "حذف القائمة"
 msgid "Delete menu item?"
 msgstr ""
 
-#: packages/admin/src/components/comments/CommentInbox.tsx:619
+#: packages/admin/src/components/comments/CommentInbox.tsx:568
 #: packages/admin/src/components/ContentList.tsx:1888
 msgid "Delete permanently"
 msgstr "حذف نهائي"
@@ -6649,7 +6646,7 @@ msgstr "حذف نهائي"
 msgid "Delete Permanently"
 msgstr "حذف نهائي"
 
-#: packages/admin/src/components/comments/CommentInbox.tsx:491
+#: packages/admin/src/components/comments/CommentInbox.tsx:474
 #: packages/admin/src/components/ContentList.tsx:1893
 msgid "Delete Permanently?"
 msgstr "حذف نهائي؟"
@@ -6768,8 +6765,8 @@ msgid "Deleting \"{0}\" will also remove {1, plural, one {# stored value} other 
 msgstr "سيؤدي حذف \"{0}\" أيضًا إلى إزالة {1, plural, one {قيمة مخزنة واحدة} two {قيمتين مخزنتين} few {# قيم مخزنة} many {# قيمة مخزنة} other {# قيمة مخزنة}} عبر جميع الكُتّاب. لا يمكن التراجع عن هذا الإجراء."
 
 #: packages/admin/src/components/BlocksField.tsx:1225
-#: packages/admin/src/components/comments/CommentInbox.tsx:471
-#: packages/admin/src/components/comments/CommentInbox.tsx:497
+#: packages/admin/src/components/comments/CommentInbox.tsx:454
+#: packages/admin/src/components/comments/CommentInbox.tsx:480
 #: packages/admin/src/components/ContentList.tsx:1896
 #: packages/admin/src/components/ContentTypeEditor.tsx:927
 #: packages/admin/src/components/ContentTypeList.tsx:272
@@ -7451,7 +7448,7 @@ msgstr ""
 msgid "Duplicated {name}"
 msgstr ""
 
-#: packages/admin/src/router.tsx:2263
+#: packages/admin/src/router.tsx:2264
 msgid "Duplicated as a new draft"
 msgstr ""
 
@@ -7610,12 +7607,12 @@ msgstr ""
 msgid "Edit comment"
 msgstr ""
 
-#: packages/admin/src/router.tsx:1180
+#: packages/admin/src/router.tsx:1181
 msgid "Edit content"
 msgstr ""
 
-#: packages/admin/src/router.tsx:4231
-#: packages/admin/src/router.tsx:4250
+#: packages/admin/src/router.tsx:4239
+#: packages/admin/src/router.tsx:4258
 msgid "Edit content type"
 msgstr ""
 
@@ -7675,7 +7672,7 @@ msgid "Edit media alt text, captions, and focal points"
 msgstr "تعديل النص البديل للوسائط والتعليقات التوضيحية ونقاط التركيز"
 
 #: packages/admin/src/components/MenuEditor.tsx:186
-#: packages/admin/src/router.tsx:3802
+#: packages/admin/src/router.tsx:3810
 msgid "Edit menu"
 msgstr ""
 
@@ -7711,7 +7708,7 @@ msgid "Edit role"
 msgstr "تعديل الدور"
 
 #: packages/admin/src/components/SectionEditor.tsx:50
-#: packages/admin/src/router.tsx:3981
+#: packages/admin/src/router.tsx:3989
 msgid "Edit section"
 msgstr ""
 
@@ -7859,6 +7856,7 @@ msgstr "يمكن للمحررين اختيار صورة ثانية يعرضها 
 msgid "em1.…"
 msgstr "em1.…"
 
+#: packages/admin/src/components/comments/CommentInbox.tsx:215
 #: packages/admin/src/components/InviteAcceptPage.tsx:69
 #: packages/admin/src/components/multisite/BrandAdminsDialog.tsx:104
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:941
@@ -7868,7 +7866,7 @@ msgstr "em1.…"
 #: packages/admin/src/components/Settings.tsx:166
 #: packages/admin/src/components/SignupPage.tsx:220
 #: packages/admin/src/components/users/UserDetail.tsx:158
-#: packages/admin/src/router.tsx:3524
+#: packages/admin/src/router.tsx:3532
 #: packages/plugins/forms/src/admin.tsx:613
 msgid "Email"
 msgstr "البريد الإلكتروني"
@@ -7918,7 +7916,7 @@ msgstr "مزود البريد الإلكتروني نشط"
 
 #: packages/admin/src/components/Settings.tsx:161
 #: packages/admin/src/components/settings/EmailSettings.tsx:181
-#: packages/admin/src/router.tsx:3523
+#: packages/admin/src/router.tsx:3531
 msgid "Email Settings"
 msgstr "إعدادات البريد الإلكتروني"
 
@@ -8012,7 +8010,7 @@ msgstr "يفحص EmDash المحتوى الموجود."
 msgid "EmDash never receives your PIN, password, or biometric information."
 msgstr "لا يتلقى EmDash أبدًا رمز PIN أو كلمة المرور أو معلوماتك البيومترية."
 
-#: packages/admin/src/router.tsx:2746
+#: packages/admin/src/router.tsx:2747
 msgid "EmDash or this entry’s fields changed since you opened it."
 msgstr ""
 
@@ -8370,7 +8368,7 @@ msgstr "يساوي"
 #: packages/admin/src/components/MenuEditor.tsx:358
 #: packages/admin/src/components/SetupWizard.tsx:609
 #: packages/admin/src/components/TaxonomyManager.tsx:1127
-#: packages/admin/src/router.tsx:4618
+#: packages/admin/src/router.tsx:4626
 msgid "Error"
 msgstr "خطأ"
 
@@ -8859,7 +8857,7 @@ msgid "Failed to create the team"
 msgstr "فشل إنشاء الفريق"
 
 #: packages/admin/src/components/TaxonomySidebar.tsx:874
-#: packages/admin/src/router.tsx:2244
+#: packages/admin/src/router.tsx:2245
 msgid "Failed to create translation"
 msgstr "فشل إنشاء الترجمة"
 
@@ -8871,7 +8869,7 @@ msgstr "فشل إنشاء عنصر الواجهة"
 msgid "Failed to create widget area"
 msgstr "فشل إنشاء منطقة عناصر الواجهة"
 
-#: packages/admin/src/router.tsx:909
+#: packages/admin/src/router.tsx:910
 msgid "Failed to delete"
 msgstr "فشل الحذف"
 
@@ -9033,8 +9031,8 @@ msgstr "فشل إغلاق رسالة الترحيب"
 msgid "Failed to download a package file"
 msgstr "فشل تنزيل ملف من الحزمة"
 
-#: packages/admin/src/router.tsx:840
-#: packages/admin/src/router.tsx:2267
+#: packages/admin/src/router.tsx:841
+#: packages/admin/src/router.tsx:2268
 msgid "Failed to duplicate"
 msgstr "فشل التكرار"
 
@@ -9314,7 +9312,7 @@ msgstr "فشل جلب حالة التحديث"
 #: packages/admin/src/lib/api/current-user.ts:43
 #: packages/admin/src/lib/api/users.ts:91
 #: packages/admin/src/lib/api/users.ts:96
-#: packages/admin/src/router.tsx:3251
+#: packages/admin/src/router.tsx:3252
 msgid "Failed to fetch user"
 msgstr "فشل جلب بيانات المستخدم"
 
@@ -9416,7 +9414,7 @@ msgstr "فشل سرد الملفات المراد رفعها"
 msgid "Failed to load access"
 msgstr "فشل تحميل الوصول"
 
-#: packages/admin/src/router.tsx:607
+#: packages/admin/src/router.tsx:608
 msgid "Failed to load admin"
 msgstr "فشل تحميل لوحة الإدارة"
 
@@ -9705,7 +9703,7 @@ msgid "Failed to open the site"
 msgstr "فشل فتح الموقع"
 
 #: packages/admin/src/lib/api/comments.ts:131
-#: packages/admin/src/router.tsx:3340
+#: packages/admin/src/router.tsx:3346
 msgid "Failed to perform bulk action"
 msgstr "فشل تنفيذ الإجراء الجماعي"
 
@@ -9722,9 +9720,9 @@ msgstr "فشل تحضير الاستيراد"
 msgid "Failed to probe URL"
 msgstr ""
 
-#: packages/admin/src/router.tsx:865
-#: packages/admin/src/router.tsx:2102
-#: packages/admin/src/router.tsx:2477
+#: packages/admin/src/router.tsx:866
+#: packages/admin/src/router.tsx:2103
+#: packages/admin/src/router.tsx:2478
 msgid "Failed to publish"
 msgstr "فشل النشر"
 
@@ -9744,7 +9742,7 @@ msgstr "فشلت قراءة استخدام حقل الكاتب"
 msgid "Failed to read the backup file"
 msgstr "فشلت قراءة ملف النسخة الاحتياطية"
 
-#: packages/admin/src/router.tsx:4090
+#: packages/admin/src/router.tsx:4098
 msgid "Failed to register {slug}"
 msgstr ""
 
@@ -9852,7 +9850,7 @@ msgstr ""
 msgid "Failed to resend the invitation"
 msgstr "فشلت إعادة إرسال الدعوة"
 
-#: packages/admin/src/router.tsx:814
+#: packages/admin/src/router.tsx:815
 msgid "Failed to restore"
 msgstr "فشل الاستعادة"
 
@@ -9890,9 +9888,9 @@ msgstr ""
 
 #: packages/admin/src/components/ContentEditor.tsx:3790
 #: packages/admin/src/components/ContentEditor.tsx:4042
-#: packages/admin/src/router.tsx:1064
-#: packages/admin/src/router.tsx:1920
-#: packages/admin/src/router.tsx:4284
+#: packages/admin/src/router.tsx:1065
+#: packages/admin/src/router.tsx:1921
+#: packages/admin/src/router.tsx:4292
 msgid "Failed to save"
 msgstr "فشل الحفظ"
 
@@ -10052,8 +10050,8 @@ msgstr "فشل سحب الدور"
 msgid "Failed to uninstall plugin"
 msgstr "فشل إلغاء تثبيت الإضافة"
 
-#: packages/admin/src/router.tsx:2127
-#: packages/admin/src/router.tsx:2524
+#: packages/admin/src/router.tsx:2128
+#: packages/admin/src/router.tsx:2525
 msgid "Failed to unpublish"
 msgstr "فشل إلغاء النشر"
 
@@ -10061,8 +10059,8 @@ msgstr "فشل إلغاء النشر"
 msgid "Failed to unpublish content"
 msgstr ""
 
-#: packages/admin/src/router.tsx:2214
-#: packages/admin/src/router.tsx:2618
+#: packages/admin/src/router.tsx:2215
+#: packages/admin/src/router.tsx:2619
 msgid "Failed to unschedule"
 msgstr "فشل إلغاء الجدولة"
 
@@ -10074,7 +10072,7 @@ msgstr ""
 msgid "Failed to unschedule the release"
 msgstr ""
 
-#: packages/admin/src/router.tsx:888
+#: packages/admin/src/router.tsx:889
 msgid "Failed to update"
 msgstr "فشل التحديث"
 
@@ -10177,7 +10175,7 @@ msgstr "فشل تحديث الإعدادات"
 msgid "Failed to update site"
 msgstr "فشل تحديث الموقع"
 
-#: packages/admin/src/router.tsx:3304
+#: packages/admin/src/router.tsx:3310
 msgid "Failed to update status"
 msgstr "فشل تحديث الحالة"
 
@@ -10403,7 +10401,7 @@ msgstr "التصفية حسب الكاتب"
 msgid "Filter by capability"
 msgstr "تصفية حسب الإمكانية"
 
-#: packages/admin/src/components/comments/CommentInbox.tsx:224
+#: packages/admin/src/components/comments/CommentInbox.tsx:268
 msgid "Filter by collection"
 msgstr "تصفية حسب المجموعة"
 
@@ -10452,7 +10450,7 @@ msgstr ""
 msgid "Find files in this site's storage that are not in the media library yet, and add them."
 msgstr ""
 
-#: packages/admin/src/router.tsx:1312
+#: packages/admin/src/router.tsx:1313
 msgid "Find it in this entry’s revisions."
 msgstr ""
 
@@ -10530,7 +10528,7 @@ msgstr ""
 #: packages/admin/src/components/multisite/GroupAssetPanel.tsx:226
 #: packages/admin/src/components/multisite/GroupBulkEditDialog.tsx:139
 #: packages/admin/src/components/multisite/GroupLibraryPage.tsx:439
-#: packages/admin/src/router.tsx:3156
+#: packages/admin/src/router.tsx:3157
 msgid "Folder"
 msgstr "مجلد"
 
@@ -10538,7 +10536,7 @@ msgstr "مجلد"
 msgid "Folder deleted"
 msgstr "حُذف المجلد"
 
-#: packages/admin/src/router.tsx:2935
+#: packages/admin/src/router.tsx:2936
 msgid "Folder no longer exists"
 msgstr "لم يعد المجلد موجودًا"
 
@@ -10604,7 +10602,7 @@ msgstr "على سبيل المثال: خالٍ من حقوق الملكية، Ge
 #: packages/admin/src/components/Sidebar.tsx:490
 #: packages/admin/src/components/tasks/ForMePage.tsx:412
 #: packages/admin/src/components/tasks/ForMePage.tsx:495
-#: packages/admin/src/router.tsx:663
+#: packages/admin/src/router.tsx:664
 msgid "For me"
 msgstr "لي"
 
@@ -10691,12 +10689,12 @@ msgid "Gallery settings"
 msgstr "إعدادات المعرض"
 
 #: packages/admin/src/components/Settings.tsx:66
-#: packages/admin/src/router.tsx:3579
+#: packages/admin/src/router.tsx:3587
 msgid "General"
 msgstr "عام"
 
 #: packages/admin/src/components/settings/GeneralSettings.tsx:319
-#: packages/admin/src/router.tsx:3578
+#: packages/admin/src/router.tsx:3586
 msgid "General Settings"
 msgstr "الإعدادات العامة"
 
@@ -10778,7 +10776,7 @@ msgid "Go to block"
 msgstr ""
 
 #: packages/admin/src/components/WordPressImport.tsx:2542
-#: packages/admin/src/router.tsx:4638
+#: packages/admin/src/router.tsx:4646
 msgid "Go to Dashboard"
 msgstr "الذهاب إلى لوحة المعلومات"
 
@@ -10880,7 +10878,7 @@ msgstr ""
 #: packages/admin/src/components/MediaPickerModal.tsx:434
 #: packages/admin/src/components/multisite/GroupLibraryPage.tsx:65
 #: packages/admin/src/components/multisite/OrganizationsPage.tsx:155
-#: packages/admin/src/router.tsx:3873
+#: packages/admin/src/router.tsx:3881
 msgid "Group library"
 msgstr "مكتبة المجموعة"
 
@@ -11477,7 +11475,7 @@ msgid "Import from storage"
 msgstr ""
 
 #: packages/admin/src/components/WordPressImport.tsx:759
-#: packages/admin/src/router.tsx:3787
+#: packages/admin/src/router.tsx:3795
 msgid "Import from WordPress"
 msgstr "الاستيراد من WordPress"
 
@@ -11799,7 +11797,7 @@ msgstr "التثبيت غير متاح."
 #: packages/admin/src/components/plugin-store/SitePluginStorePage.tsx:130
 #: packages/admin/src/components/RegistryBrowse.tsx:242
 #: packages/admin/src/components/RegistryPluginDetail.tsx:631
-#: packages/admin/src/router.tsx:3648
+#: packages/admin/src/router.tsx:3656
 msgid "Installed"
 msgstr "مثبَّت"
 
@@ -11969,7 +11967,7 @@ msgstr ""
 msgid "It was started somewhere else, so its plan can no longer be changed. Its progress will appear here."
 msgstr "بدأ من مكان آخر، لذا لم يعد من الممكن تغيير خطته. سيظهر تقدمه هنا."
 
-#: packages/admin/src/router.tsx:2767
+#: packages/admin/src/router.tsx:2768
 msgid "It’s shown read-only. An entry in Trash can be restored from there."
 msgstr ""
 
@@ -12578,7 +12576,7 @@ msgstr ""
 #: packages/admin/src/components/calendar/CalendarToolbar.tsx:113
 #: packages/admin/src/components/ContentEditor.tsx:3451
 #: packages/admin/src/components/dashboard/AllCompanies.tsx:228
-#: packages/admin/src/router.tsx:4593
+#: packages/admin/src/router.tsx:4601
 msgid "Loading"
 msgstr "جارٍ التحميل"
 
@@ -12603,12 +12601,8 @@ msgstr "جارٍ تحميل حقول الكاتب…"
 msgid "Loading collections..."
 msgstr "جاري تحميل المجموعات..."
 
-#: packages/admin/src/components/comments/CommentInbox.tsx:378
-msgid "Loading comments..."
-msgstr "جاري تحميل التعليقات..."
-
-#: packages/admin/src/router.tsx:4595
-#: packages/admin/src/router.tsx:4607
+#: packages/admin/src/router.tsx:4603
+#: packages/admin/src/router.tsx:4615
 msgid "Loading configuration..."
 msgstr "جارٍ تحميل الإعدادات..."
 
@@ -12823,7 +12817,7 @@ msgstr "تثبيت نسبة العرض إلى الارتفاع"
 msgid "Locked because this field has stored values. Delete the values (or the field) to change this."
 msgstr "مقفل لأن هذا الحقل يحتوي على قيم مخزنة. احذف القيم (أو الحقل) لتغيير ذلك."
 
-#: packages/admin/src/router.tsx:518
+#: packages/admin/src/router.tsx:519
 msgid "Log in"
 msgstr ""
 
@@ -13025,7 +13019,7 @@ msgstr "تعليم كجديد"
 msgid "Mark as read"
 msgstr "تعليم كمقروء"
 
-#: packages/admin/src/components/comments/CommentInbox.tsx:598
+#: packages/admin/src/components/comments/CommentInbox.tsx:547
 msgid "Mark as spam"
 msgstr "تحديد كغير مرغوب فيه"
 
@@ -13038,11 +13032,11 @@ msgstr "Markdown"
 msgid "Marketplace"
 msgstr "السوق"
 
-#: packages/admin/src/router.tsx:3775
+#: packages/admin/src/router.tsx:3783
 msgid "Marketplace browsing is no longer available."
 msgstr "لم يعد تصفح السوق متاحًا."
 
-#: packages/admin/src/router.tsx:3748
+#: packages/admin/src/router.tsx:3756
 msgid "Marketplace browsing is no longer available. Manage installed plugins from Plugins."
 msgstr "لم يعد تصفح السوق متاحًا. أدِر الإضافات المثبتة من صفحة الإضافات."
 
@@ -13102,7 +13096,7 @@ msgstr "MDX"
 #: packages/admin/src/components/WordPressImport.tsx:822
 #: packages/admin/src/components/WordPressImport.tsx:1229
 #: packages/admin/src/components/WordPressImport.tsx:1422
-#: packages/admin/src/router.tsx:2893
+#: packages/admin/src/router.tsx:2894
 msgid "Media"
 msgstr "وسائط"
 
@@ -13180,13 +13174,13 @@ msgstr "نتائج الوسائط"
 msgid "Media storage"
 msgstr "تخزين الوسائط"
 
-#: packages/admin/src/router.tsx:3408
+#: packages/admin/src/router.tsx:3416
 msgid "Media Usage"
 msgstr ""
 
 #: packages/admin/src/components/Settings.tsx:96
 #: packages/admin/src/components/settings/MediaUsageSettings.tsx:299
-#: packages/admin/src/router.tsx:3409
+#: packages/admin/src/router.tsx:3417
 msgid "Media usage tracking"
 msgstr "تتبع استخدام الوسائط"
 
@@ -13306,7 +13300,7 @@ msgstr ""
 #: packages/admin/src/components/settings/transfer/labels.ts:28
 #: packages/admin/src/components/Sidebar.tsx:573
 #: packages/admin/src/components/WordPressImport.tsx:1233
-#: packages/admin/src/router.tsx:3795
+#: packages/admin/src/router.tsx:3803
 msgid "Menus"
 msgstr "القوائم"
 
@@ -13611,11 +13605,11 @@ msgstr ""
 msgid "Moved {name} to position {position} of {total}"
 msgstr ""
 
-#: packages/admin/src/router.tsx:885
+#: packages/admin/src/router.tsx:886
 msgid "Moved {total} items to draft"
 msgstr "نُقل {total} من العناصر إلى المسودات"
 
-#: packages/admin/src/router.tsx:906
+#: packages/admin/src/router.tsx:907
 msgid "Moved {total} items to trash"
 msgstr "نُقل {total} من العناصر إلى سلة المحذوفات"
 
@@ -13812,7 +13806,7 @@ msgstr "يحتاج إلى انتباه"
 #: packages/admin/src/components/notifications/NotificationsBell.tsx:298
 #: packages/admin/src/components/review/ReviewQueue.tsx:33
 #: packages/admin/src/components/Sidebar.tsx:513
-#: packages/admin/src/router.tsx:671
+#: packages/admin/src/router.tsx:672
 msgid "Needs my review"
 msgstr "بانتظار مراجعتي"
 
@@ -13834,7 +13828,7 @@ msgstr "أبدًا"
 msgid "Never signed in"
 msgstr "لم يسجّل الدخول قط"
 
-#: packages/admin/src/router.tsx:2239
+#: packages/admin/src/router.tsx:2240
 msgid "new"
 msgstr "جديد"
 
@@ -13872,11 +13866,11 @@ msgstr "حقل كاتب جديد"
 msgid "New collection"
 msgstr "مجموعة جديدة"
 
-#: packages/admin/src/router.tsx:1016
+#: packages/admin/src/router.tsx:1017
 msgid "New content"
 msgstr "محتوى جديد"
 
-#: packages/admin/src/router.tsx:4133
+#: packages/admin/src/router.tsx:4141
 msgid "New content type"
 msgstr "نوع محتوى جديد"
 
@@ -14001,7 +13995,6 @@ msgstr "التالي"
 msgid "Next month"
 msgstr "الشهر التالي"
 
-#: packages/admin/src/components/comments/CommentInbox.tsx:434
 #: packages/admin/src/components/ContentList.tsx:952
 #: packages/admin/src/components/ListPaginationFooter.tsx:111
 #: packages/admin/src/components/MediaPickerModal.tsx:1729
@@ -14074,7 +14067,7 @@ msgstr "لا يوجد رموز API بعد. قم بإنشاء أحدها للبد
 msgid "No applications are connected. When you connect an AI client such as Claude to this admin, it appears here."
 msgstr "لا توجد تطبيقات متصلة. عند ربط عميل ذكاء اصطناعي مثل Claude بلوحة الإدارة هذه، سيظهر هنا."
 
-#: packages/admin/src/components/comments/CommentInbox.tsx:635
+#: packages/admin/src/components/comments/CommentInbox.tsx:603
 msgid "No approved comments yet."
 msgstr "لا توجد تعليقات موافق عليها بعد."
 
@@ -14157,11 +14150,11 @@ msgstr "لم يتم تهيئة مجموعات"
 msgid "No collections yet."
 msgstr "لا توجد مجموعات بعد."
 
-#: packages/admin/src/components/comments/CommentInbox.tsx:634
+#: packages/admin/src/components/comments/CommentInbox.tsx:602
 msgid "No comments awaiting moderation."
 msgstr "لا توجد تعليقات في انتظار الإشراف."
 
-#: packages/admin/src/components/comments/CommentInbox.tsx:644
+#: packages/admin/src/components/comments/CommentInbox.tsx:612
 msgid "No comments match your filters."
 msgstr "لا توجد تعليقات تطابق عوامل التصفية."
 
@@ -14674,7 +14667,7 @@ msgstr "لا توجد مواقع بعد. أضف موقعًا لبدء النشر
 msgid "No size limits yet."
 msgstr "لا توجد حدود للحجم بعد."
 
-#: packages/admin/src/components/comments/CommentInbox.tsx:636
+#: packages/admin/src/components/comments/CommentInbox.tsx:604
 msgid "No spam comments."
 msgstr "لا توجد تعليقات غير مرغوب فيها."
 
@@ -15143,6 +15136,11 @@ msgstr "فتح {brandName}"
 msgid "Open and scheduled"
 msgstr "مفتوحة ومجدولة"
 
+#. placeholder {0}: comment.authorName
+#: packages/admin/src/components/comments/CommentInbox.tsx:402
+msgid "Open comment by {0}"
+msgstr ""
+
 #. placeholder {0}: folder.name
 #: packages/admin/src/components/media/MediaBrowserItems.tsx:208
 #: packages/admin/src/components/MediaLibrary.tsx:1468
@@ -15352,7 +15350,7 @@ msgstr "كتل مرتبة لبناء الصفحات"
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:154
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:176
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:241
-#: packages/admin/src/router.tsx:3964
+#: packages/admin/src/router.tsx:3972
 msgid "Organization"
 msgstr "المؤسسة"
 
@@ -15376,7 +15374,7 @@ msgstr "الدور في المؤسسة ({0})"
 #: packages/admin/src/components/multisite/PeoplePage.tsx:209
 #: packages/admin/src/components/multisite/SiteSwitcher.tsx:58
 #: packages/admin/src/components/Sidebar.tsx:646
-#: packages/admin/src/router.tsx:3844
+#: packages/admin/src/router.tsx:3852
 msgid "Organizations"
 msgstr "المؤسسات"
 
@@ -15489,11 +15487,11 @@ msgstr "الصفحة {current} من {pageCount}"
 msgid "Page {page} of {pageCount}"
 msgstr "الصفحة {page} من {pageCount}"
 
-#: packages/admin/src/router.tsx:4490
+#: packages/admin/src/router.tsx:4498
 msgid "Page not found"
 msgstr "الصفحة غير موجودة"
 
-#: packages/admin/src/router.tsx:4633
+#: packages/admin/src/router.tsx:4641
 msgid "Page Not Found"
 msgstr "الصفحة غير موجودة"
 
@@ -15709,7 +15707,7 @@ msgstr "PDF"
 msgid "pending"
 msgstr "معلّق"
 
-#: packages/admin/src/components/comments/CommentInbox.tsx:241
+#: packages/admin/src/components/comments/CommentInbox.tsx:285
 msgid "Pending"
 msgstr "معلّق"
 
@@ -15723,7 +15721,7 @@ msgstr "الدعوات المعلّقة"
 
 #: packages/admin/src/components/multisite/PeoplePage.tsx:73
 #: packages/admin/src/components/Sidebar.tsx:652
-#: packages/admin/src/router.tsx:3939
+#: packages/admin/src/router.tsx:3947
 msgid "People"
 msgstr "الأشخاص"
 
@@ -15872,7 +15870,7 @@ msgstr "يرجى إدخال رابط صحيح"
 #: packages/admin/src/components/BlockTypeList.tsx:67
 #: packages/admin/src/components/FieldEditor.tsx:1505
 #: packages/admin/src/components/WordPressImport.tsx:1266
-#: packages/admin/src/router.tsx:4436
+#: packages/admin/src/router.tsx:4444
 msgid "Plugin"
 msgstr "إضافة"
 
@@ -15910,8 +15908,8 @@ msgid "Plugin details"
 msgstr "تفاصيل الإضافة"
 
 #: packages/admin/src/components/RegistryPluginDetail.tsx:466
-#: packages/admin/src/router.tsx:3717
 #: packages/admin/src/router.tsx:3725
+#: packages/admin/src/router.tsx:3733
 msgid "Plugin Details"
 msgstr "تفاصيل الإضافة"
 
@@ -15974,7 +15972,7 @@ msgid "Plugin Permissions"
 msgstr "صلاحيات الإضافة"
 
 #: packages/admin/src/components/RegistryBrowse.tsx:112
-#: packages/admin/src/router.tsx:3666
+#: packages/admin/src/router.tsx:3674
 msgid "Plugin Registry"
 msgstr "سجل الإضافات"
 
@@ -15983,8 +15981,8 @@ msgstr "سجل الإضافات"
 msgid "Plugin registry configuration error"
 msgstr "خطأ في إعدادات سجل الإضافات"
 
-#: packages/admin/src/router.tsx:3702
-#: packages/admin/src/router.tsx:3739
+#: packages/admin/src/router.tsx:3710
+#: packages/admin/src/router.tsx:3747
 msgid "Plugin registry is not configured."
 msgstr "سجل الإضافات غير مُعدّ."
 
@@ -15994,13 +15992,13 @@ msgid "Plugin responded with {0}: {text}"
 msgstr "ردّت الإضافة بـ {0}: {text}"
 
 #: packages/admin/src/components/PluginSettings.tsx:39
-#: packages/admin/src/router.tsx:4419
+#: packages/admin/src/router.tsx:4427
 msgid "Plugin Settings"
 msgstr "إعدادات الإضافة"
 
 #: packages/admin/src/components/plugin-store/DeploymentPluginStorePage.tsx:347
 #: packages/admin/src/components/plugin-store/SitePluginStorePage.tsx:167
-#: packages/admin/src/router.tsx:3884
+#: packages/admin/src/router.tsx:3892
 msgid "Plugin store"
 msgstr "متجر الإضافات"
 
@@ -16035,10 +16033,10 @@ msgstr "خطأ في عنصر واجهة الإضافة"
 #: packages/admin/src/components/PluginManager.tsx:211
 #: packages/admin/src/components/Sidebar.tsx:473
 #: packages/admin/src/components/Sidebar.tsx:660
-#: packages/admin/src/router.tsx:3623
-#: packages/admin/src/router.tsx:3709
-#: packages/admin/src/router.tsx:3758
-#: packages/admin/src/router.tsx:3928
+#: packages/admin/src/router.tsx:3631
+#: packages/admin/src/router.tsx:3717
+#: packages/admin/src/router.tsx:3766
+#: packages/admin/src/router.tsx:3936
 msgid "Plugins"
 msgstr "الإضافات"
 
@@ -16178,7 +16176,7 @@ msgstr "معاينة {0}"
 msgid "Preview of this entry"
 msgstr "معاينة هذا الإدخال"
 
-#: packages/admin/src/router.tsx:1544
+#: packages/admin/src/router.tsx:1545
 msgid "Preview opens once your edits are saved"
 msgstr "تُفتح المعاينة بعد حفظ تعديلاتك"
 
@@ -16200,7 +16198,6 @@ msgstr "السابق"
 msgid "Previous month"
 msgstr "الشهر السابق"
 
-#: packages/admin/src/components/comments/CommentInbox.tsx:415
 #: packages/admin/src/components/ContentList.tsx:940
 #: packages/admin/src/components/ListPaginationFooter.tsx:110
 #: packages/admin/src/components/MediaPickerModal.tsx:1728
@@ -16356,7 +16353,7 @@ msgstr "نشر المحتوى وإلغاء نشره وجدولته وإلغاء 
 #: packages/admin/src/components/review/EntryReviewBar.tsx:100
 #: packages/admin/src/components/revisions/RevisionList.tsx:271
 #: packages/admin/src/components/revisions/RevisionViewBar.tsx:177
-#: packages/admin/src/router.tsx:2097
+#: packages/admin/src/router.tsx:2098
 msgid "Published"
 msgstr "منشور"
 
@@ -16376,7 +16373,7 @@ msgstr "تم نشر {0}"
 msgid "Published {liveSince}"
 msgstr "نُشر {liveSince}"
 
-#: packages/admin/src/router.tsx:862
+#: packages/admin/src/router.tsx:863
 msgid "Published {total} items"
 msgstr "نُشر {total} من العناصر"
 
@@ -16573,7 +16570,7 @@ msgid "Read your taxonomies and terms"
 msgstr "قراءة التصنيفات والمصطلحات الخاصة بك"
 
 #: packages/admin/src/components/EntryLockNotice.tsx:96
-#: packages/admin/src/router.tsx:2724
+#: packages/admin/src/router.tsx:2725
 msgid "Read-only"
 msgstr "للقراءة فقط"
 
@@ -16687,7 +16684,7 @@ msgstr "جاري إعادة التوجيه إلى تسجيل الدخول..."
 #: packages/admin/src/components/settings/transfer/labels.ts:33
 #: packages/admin/src/components/settings/transfer/labels.ts:90
 #: packages/admin/src/components/Sidebar.tsx:580
-#: packages/admin/src/router.tsx:3837
+#: packages/admin/src/router.tsx:3845
 msgid "Redirects"
 msgstr "إعادات التوجيه"
 
@@ -16766,7 +16763,7 @@ msgstr "تم إلغاء التسجيل أو انتهت مهلته. يرجى ال
 #: packages/admin/src/components/PluginManager.tsx:229
 #: packages/admin/src/components/PluginManager.tsx:490
 #: packages/admin/src/components/Sidebar.tsx:669
-#: packages/admin/src/router.tsx:3666
+#: packages/admin/src/router.tsx:3674
 msgid "Registry"
 msgstr "السجل"
 
@@ -16775,7 +16772,7 @@ msgstr "السجل"
 #: packages/admin/src/components/RelationsPanel.tsx:65
 #: packages/admin/src/components/settings/transfer/labels.ts:14
 #: packages/admin/src/components/settings/transfer/labels.ts:77
-#: packages/admin/src/router.tsx:4169
+#: packages/admin/src/router.tsx:4177
 msgid "Relations"
 msgstr "العلاقات"
 
@@ -16828,7 +16825,7 @@ msgstr "تتعذّر قراءة الإصدار"
 #: packages/admin/src/components/releases/ReleasesPage.tsx:101
 #: packages/admin/src/components/releases/ReleasesPage.tsx:139
 #: packages/admin/src/components/Sidebar.tsx:504
-#: packages/admin/src/router.tsx:655
+#: packages/admin/src/router.tsx:656
 msgid "Releases"
 msgstr "الإصدارات"
 
@@ -16837,7 +16834,7 @@ msgid "Releases pages"
 msgstr "صفحات الإصدارات"
 
 #: packages/admin/src/components/co-editing/SyncStatus.tsx:109
-#: packages/admin/src/router.tsx:2754
+#: packages/admin/src/router.tsx:2755
 msgid "Reload"
 msgstr "إعادة التحميل"
 
@@ -16858,7 +16855,7 @@ msgstr "إعادة تحميل المعاينة"
 msgid "Reloading preview"
 msgstr "جارٍ إعادة تحميل المعاينة"
 
-#: packages/admin/src/router.tsx:2745
+#: packages/admin/src/router.tsx:2746
 msgid "Reloading the admin"
 msgstr "جارٍ إعادة تحميل لوحة الإدارة"
 
@@ -17678,7 +17675,7 @@ msgstr "متقاعد"
 #: packages/admin/src/components/settings/SidebarsSettings.tsx:92
 #: packages/admin/src/components/ThemeMarketplaceBrowse.tsx:122
 #: packages/admin/src/lib/content-editor-panels.tsx:319
-#: packages/admin/src/router.tsx:4621
+#: packages/admin/src/router.tsx:4629
 #: packages/admin/src/routes/byline-schema.tsx:264
 #: packages/admin/src/routes/calendar.tsx:323
 msgid "Retry"
@@ -17751,7 +17748,7 @@ msgstr "أُعيد"
 msgid "Reverted {0}"
 msgstr "تم التراجع عن {0}"
 
-#: packages/admin/src/router.tsx:2147
+#: packages/admin/src/router.tsx:2148
 msgid "Reverted to published version"
 msgstr "تمت الإعادة إلى النسخة المنشورة"
 
@@ -17768,7 +17765,7 @@ msgstr "مراجعة"
 msgid "Review and block publishing, scheduling, and unpublishing content"
 msgstr "مراجعة نشر المحتوى وجدولته وإلغاء نشره ومنعها"
 
-#: packages/admin/src/components/comments/CommentInbox.tsx:200
+#: packages/admin/src/components/comments/CommentInbox.tsx:244
 msgid "Review and moderate comments across your content."
 msgstr "راجع التعليقات وأشرف عليها عبر محتواك."
 
@@ -17816,8 +17813,8 @@ msgstr "جارٍ المراجعة…"
 #: packages/admin/src/components/Settings.tsx:84
 #: packages/admin/src/components/settings/ReviewSettings.tsx:84
 #: packages/admin/src/components/tasks/ForMePage.tsx:448
-#: packages/admin/src/router.tsx:3450
-#: packages/admin/src/router.tsx:3451
+#: packages/admin/src/router.tsx:3458
+#: packages/admin/src/router.tsx:3459
 msgid "Reviews"
 msgstr "المراجعات"
 
@@ -18322,7 +18319,7 @@ msgstr ""
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:191
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:299
 #: packages/admin/src/components/releases/release-display.tsx:11
-#: packages/admin/src/router.tsx:2195
+#: packages/admin/src/router.tsx:2196
 msgid "Scheduled"
 msgstr "مجدول"
 
@@ -18493,11 +18490,11 @@ msgstr "ابحث عن كُتّاب لإضافتهم…"
 msgid "Search bylines…"
 msgstr "البحث في الكُتّاب…"
 
-#: packages/admin/src/components/comments/CommentInbox.tsx:212
+#: packages/admin/src/components/comments/CommentInbox.tsx:256
 msgid "Search comments"
 msgstr "البحث في التعليقات"
 
-#: packages/admin/src/components/comments/CommentInbox.tsx:194
+#: packages/admin/src/components/comments/CommentInbox.tsx:181
 msgid "Search comments..."
 msgstr "البحث في التعليقات..."
 
@@ -18695,7 +18692,7 @@ msgstr "عنوان القسم"
 #: packages/admin/src/components/settings/transfer/labels.ts:32
 #: packages/admin/src/components/settings/transfer/labels.ts:93
 #: packages/admin/src/components/Sidebar.tsx:594
-#: packages/admin/src/router.tsx:3973
+#: packages/admin/src/router.tsx:3981
 msgid "Sections"
 msgstr "أقسام"
 
@@ -18711,7 +18708,7 @@ msgstr "تأمين حسابك"
 #: packages/admin/src/components/Settings.tsx:124
 #: packages/admin/src/components/settings/EmailSettings.tsx:261
 #: packages/admin/src/components/settings/EmailSettings.tsx:350
-#: packages/admin/src/router.tsx:3462
+#: packages/admin/src/router.tsx:3470
 msgid "Security"
 msgstr "الأمن"
 
@@ -18753,7 +18750,7 @@ msgstr "خطأ أمني. تأكد من أنك على اتصال آمن."
 #: packages/admin/src/components/Settings.tsx:120
 #: packages/admin/src/components/settings/SecuritySettings.tsx:110
 #: packages/admin/src/components/settings/SecuritySettings.tsx:132
-#: packages/admin/src/router.tsx:3461
+#: packages/admin/src/router.tsx:3469
 msgid "Security Settings"
 msgstr "إعدادات الأمن"
 
@@ -18829,7 +18826,7 @@ msgstr "اختر إصدارًا قبل التحقق منه"
 msgid "Select all"
 msgstr ""
 
-#: packages/admin/src/components/comments/CommentInbox.tsx:361
+#: packages/admin/src/components/comments/CommentInbox.tsx:416
 #: packages/admin/src/components/ContentList.tsx:802
 msgid "Select all on this page"
 msgstr "تحديد الكل في هذه الصفحة"
@@ -18850,10 +18847,9 @@ msgstr "حدد إدخالًا واحدًا على الأقل."
 msgid "Select column"
 msgstr "تحديد العمود"
 
-#. placeholder {0}: comment.authorName
-#: packages/admin/src/components/comments/CommentInbox.tsx:548
-msgid "Select comment by {0}"
-msgstr "اختيار تعليق {0}"
+#: packages/admin/src/components/comments/CommentInbox.tsx:526
+msgid "Select comment by {author}"
+msgstr ""
 
 #: packages/admin/src/components/ContentPickerModal.tsx:219
 msgid "Select content"
@@ -18996,7 +18992,7 @@ msgstr ""
 #: packages/admin/src/components/Settings.tsx:131
 #: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:219
 #: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:241
-#: packages/admin/src/router.tsx:3486
+#: packages/admin/src/router.tsx:3494
 msgid "Self-Signup Domains"
 msgstr "نطاقات التسجيل الذاتي"
 
@@ -19099,7 +19095,7 @@ msgstr "أُرسلت {0} من {1}. جارٍ الانتظار دقيقة للبق
 #: packages/admin/src/components/ContentTypeEditor.tsx:716
 #: packages/admin/src/components/Settings.tsx:78
 #: packages/admin/src/lib/editor-sections.ts:37
-#: packages/admin/src/router.tsx:3609
+#: packages/admin/src/router.tsx:3617
 msgid "SEO"
 msgstr "تحسين محركات البحث"
 
@@ -19110,7 +19106,7 @@ msgid "SEO settings"
 msgstr "إعدادات تحسين محركات البحث"
 
 #: packages/admin/src/components/settings/SeoSettings.tsx:134
-#: packages/admin/src/router.tsx:3608
+#: packages/admin/src/router.tsx:3616
 msgid "SEO Settings"
 msgstr "إعدادات تحسين محركات البحث"
 
@@ -19226,7 +19222,7 @@ msgstr "جاري الإعداد..."
 #: packages/admin/src/components/Settings.tsx:56
 #: packages/admin/src/components/Sidebar.tsx:685
 #: packages/admin/src/components/WordPressImport.tsx:1893
-#: packages/admin/src/router.tsx:3400
+#: packages/admin/src/router.tsx:3408
 #: packages/plugins/forms/src/admin.tsx:910
 msgid "Settings"
 msgstr "الإعدادات"
@@ -19244,7 +19240,7 @@ msgstr "قراءة الإعدادات"
 msgid "Settings saved successfully"
 msgstr "تم حفظ الإعدادات بنجاح"
 
-#: packages/admin/src/router.tsx:510
+#: packages/admin/src/router.tsx:511
 msgid "Setup"
 msgstr ""
 
@@ -19409,7 +19405,7 @@ msgstr "يعرض زرًا لإنشاء إدخال جديد"
 
 #: packages/admin/src/components/Settings.tsx:193
 #: packages/admin/src/components/settings/SidebarsSettings.tsx:80
-#: packages/admin/src/router.tsx:3558
+#: packages/admin/src/router.tsx:3566
 msgid "Sidebars"
 msgstr "الأشرطة الجانبية"
 
@@ -19514,7 +19510,7 @@ msgstr "تسجيل الخروج من كل مكان"
 msgid "Sign out everywhere?"
 msgstr "تسجيل الخروج من كل مكان؟"
 
-#: packages/admin/src/router.tsx:550
+#: packages/admin/src/router.tsx:551
 msgid "Sign up"
 msgstr ""
 
@@ -19628,7 +19624,7 @@ msgstr "تصدير الموقع"
 #: packages/admin/src/components/dashboard/OpsWidgets.tsx:417
 #: packages/admin/src/components/multisite/OrganizationsPage.tsx:165
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:360
-#: packages/admin/src/router.tsx:3855
+#: packages/admin/src/router.tsx:3863
 msgid "Site health"
 msgstr "حالة الموقع"
 
@@ -19859,7 +19855,7 @@ msgstr ""
 
 #: packages/admin/src/components/Settings.tsx:72
 #: packages/admin/src/components/settings/SocialSettings.tsx:89
-#: packages/admin/src/router.tsx:3594
+#: packages/admin/src/router.tsx:3602
 msgid "Social Links"
 msgstr "روابط وسائل التواصل الاجتماعي"
 
@@ -19876,7 +19872,7 @@ msgstr "روابط الملفات الشخصية في وسائل التواصل 
 msgid "Social Profiles"
 msgstr "الملفات الشخصية في وسائل التواصل الاجتماعي"
 
-#: packages/admin/src/router.tsx:3593
+#: packages/admin/src/router.tsx:3601
 msgid "Social Settings"
 msgstr ""
 
@@ -19937,7 +19933,7 @@ msgstr "تعذّرت قراءة بعض المواقع"
 #: packages/admin/src/components/review/ReviewQueue.tsx:66
 #: packages/admin/src/components/tasks/ForMePage.tsx:216
 #: packages/admin/src/components/tasks/ForMePage.tsx:265
-#: packages/admin/src/router.tsx:1354
+#: packages/admin/src/router.tsx:1355
 msgid "Someone"
 msgstr "شخص ما"
 
@@ -19998,8 +19994,8 @@ msgid "spam"
 msgstr "غير مرغوب فيه"
 
 #: packages/admin/src/components/comments/CommentDetail.tsx:162
-#: packages/admin/src/components/comments/CommentInbox.tsx:272
-#: packages/admin/src/components/comments/CommentInbox.tsx:318
+#: packages/admin/src/components/comments/CommentInbox.tsx:316
+#: packages/admin/src/components/comments/CommentInbox.tsx:362
 msgid "Spam"
 msgstr "غير مرغوب فيه"
 
@@ -20167,7 +20163,7 @@ msgstr "جارٍ إيقاف الاستيراد"
 msgid "Storage not checked"
 msgstr "لم يُتحقق من التخزين"
 
-#: packages/admin/src/router.tsx:3649
+#: packages/admin/src/router.tsx:3657
 msgid "Store"
 msgstr ""
 
@@ -20429,7 +20425,7 @@ msgstr "تعذّر تحميل المهام."
 #: packages/admin/src/components/settings/transfer/labels.ts:13
 #: packages/admin/src/components/TaxonomySidebar.tsx:989
 #: packages/admin/src/lib/editor-sections.ts:36
-#: packages/admin/src/router.tsx:3815
+#: packages/admin/src/router.tsx:3823
 msgid "Taxonomies"
 msgstr "التصنيفات"
 
@@ -20626,7 +20622,7 @@ msgstr "الحقل {0} في {1}، الذي يختار الإدخالات الت�
 msgid "The admin shows a language switch and translations only for sites with more than one language."
 msgstr "لا تعرض لوحة الإدارة مبدّل اللغة والترجمات إلا للمواقع التي تحتوي على أكثر من لغة."
 
-#: packages/admin/src/router.tsx:1287
+#: packages/admin/src/router.tsx:1288
 msgid "The admin was updated"
 msgstr ""
 
@@ -20967,7 +20963,7 @@ msgstr "يُكتب محتوى الحزمة إلى هذا الموقع. لا يم
 msgid "The package’s file index is not valid."
 msgstr "فهرس ملفات الحزمة غير صالح."
 
-#: packages/admin/src/router.tsx:4635
+#: packages/admin/src/router.tsx:4643
 msgid "The page you're looking for doesn't exist."
 msgstr "الصفحة التي تبحث عنها غير موجودة."
 
@@ -21209,7 +21205,7 @@ msgstr "المظهر"
 msgid "Theme \"{id}\" not found"
 msgstr ""
 
-#: packages/admin/src/router.tsx:3766
+#: packages/admin/src/router.tsx:3774
 msgid "Theme Details"
 msgstr ""
 
@@ -21262,7 +21258,7 @@ msgstr "ينضم هؤلاء الأشخاص عند أول تسجيل دخول ل�
 msgid "These tools remain disabled after installation until you explicitly enable agent access."
 msgstr "تبقى هذه الأدوات معطّلة بعد التثبيت حتى تفعّل وصول الوكلاء صراحةً."
 
-#: packages/admin/src/router.tsx:1357
+#: packages/admin/src/router.tsx:1358
 msgid "They changed its publishing or schedule, or replaced its draft."
 msgstr ""
 
@@ -21387,7 +21383,7 @@ msgid "This entry changed somewhere else after you opened it."
 msgstr "تغيّر هذا الإدخال من مكان آخر بعد أن فتحته."
 
 #: packages/admin/src/components/ContentEditor.tsx:2588
-#: packages/admin/src/router.tsx:1660
+#: packages/admin/src/router.tsx:1661
 msgid "This entry changed somewhere else. Save anyway, or reload to get the newer version."
 msgstr "تغيّر هذا الإدخال من مكان آخر. احفظ على أي حال، أو أعد التحميل للحصول على النسخة الأحدث."
 
@@ -21395,11 +21391,11 @@ msgstr "تغيّر هذا الإدخال من مكان آخر. احفظ على �
 msgid "This entry does not use these fields yet. Add one to edit it."
 msgstr ""
 
-#: packages/admin/src/router.tsx:2711
+#: packages/admin/src/router.tsx:2712
 msgid "This entry doesn't exist or isn't published. Your role can only view published content."
 msgstr ""
 
-#: packages/admin/src/router.tsx:2712
+#: packages/admin/src/router.tsx:2713
 msgid "This entry doesn't exist or was deleted."
 msgstr ""
 
@@ -21427,7 +21423,7 @@ msgstr ""
 msgid "This entry was due {lateness} but hasn't published. Scheduled publishing may not be running."
 msgstr ""
 
-#: packages/admin/src/router.tsx:2766
+#: packages/admin/src/router.tsx:2767
 msgid "This entry was moved to Trash or deleted"
 msgstr ""
 
@@ -21844,7 +21840,7 @@ msgstr "سيؤدي هذا إلى حذف \"{0}\" نهائيًا وإزالته م
 msgid "This will permanently delete \"{0}\". This action cannot be undone."
 msgstr "سيؤدي هذا إلى حذف \"{0}\" نهائيًا. لا يمكن التراجع عن هذا الإجراء."
 
-#: packages/admin/src/components/comments/CommentInbox.tsx:469
+#: packages/admin/src/components/comments/CommentInbox.tsx:452
 msgid "This will permanently delete this comment. This action cannot be undone."
 msgstr "سيؤدي هذا إلى حذف هذا التعليق نهائيًا. لا يمكن التراجع عن هذا الإجراء."
 
@@ -22023,7 +22019,7 @@ msgstr "تتبّع أماكن استخدام الوسائط عبر محتواك.
 #: packages/admin/src/components/Settings.tsx:182
 #: packages/admin/src/components/settings/TransferSettings.tsx:47
 #: packages/admin/src/components/settings/TransferSettings.tsx:80
-#: packages/admin/src/router.tsx:3544
+#: packages/admin/src/router.tsx:3552
 msgid "Transfer"
 msgstr "النقل"
 
@@ -22052,7 +22048,7 @@ msgstr "جارٍ الترجمة..."
 #: packages/admin/src/components/MenuEditor.tsx:211
 #: packages/admin/src/components/TaxonomyManager.tsx:1173
 #: packages/admin/src/components/TaxonomySidebar.tsx:870
-#: packages/admin/src/router.tsx:2238
+#: packages/admin/src/router.tsx:2239
 msgid "Translation created"
 msgstr "تم إنشاء الترجمة"
 
@@ -22070,9 +22066,9 @@ msgid "trash"
 msgstr "سلة المحذوفات"
 
 #: packages/admin/src/components/comments/CommentDetail.tsx:173
-#: packages/admin/src/components/comments/CommentInbox.tsx:288
-#: packages/admin/src/components/comments/CommentInbox.tsx:329
-#: packages/admin/src/components/comments/CommentInbox.tsx:607
+#: packages/admin/src/components/comments/CommentInbox.tsx:332
+#: packages/admin/src/components/comments/CommentInbox.tsx:373
+#: packages/admin/src/components/comments/CommentInbox.tsx:556
 #: packages/admin/src/components/ContentList.tsx:574
 msgid "Trash"
 msgstr "سلة المحذوفات"
@@ -22081,7 +22077,7 @@ msgstr "سلة المحذوفات"
 msgid "Trash is empty"
 msgstr "سلة المحذوفات فارغة"
 
-#: packages/admin/src/components/comments/CommentInbox.tsx:637
+#: packages/admin/src/components/comments/CommentInbox.tsx:605
 msgid "Trash is empty."
 msgstr "سلة المحذوفات فارغة."
 
@@ -22097,7 +22093,7 @@ msgstr "زر صح/خطأ"
 msgid "Try a broader media type or clear your filters."
 msgstr "جرّب نوع وسائط أوسع أو امسح عوامل التصفية."
 
-#: packages/admin/src/components/comments/CommentInbox.tsx:648
+#: packages/admin/src/components/comments/CommentInbox.tsx:616
 msgid "Try a different search or collection filter."
 msgstr "جرّب بحثًا مختلفًا أو عامل تصفية مختلفًا للمجموعة."
 
@@ -22131,7 +22127,7 @@ msgstr "حاول مجددًا"
 msgid "Try Again"
 msgstr "حاول مجددًا"
 
-#: packages/admin/src/router.tsx:1545
+#: packages/admin/src/router.tsx:1546
 msgid "Try again in a moment."
 msgstr ""
 
@@ -22438,7 +22434,7 @@ msgid "Unpublish {itemLabel}?"
 msgstr ""
 
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:38
-#: packages/admin/src/router.tsx:2122
+#: packages/admin/src/router.tsx:2123
 msgid "Unpublished"
 msgstr "غير منشور"
 
@@ -22487,7 +22483,7 @@ msgid "Unschedule"
 msgstr ""
 
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:40
-#: packages/admin/src/router.tsx:2207
+#: packages/admin/src/router.tsx:2208
 msgid "Unscheduled"
 msgstr "غير مجدول"
 
@@ -22729,8 +22725,8 @@ msgstr ""
 
 #: packages/admin/src/components/Settings.tsx:104
 #: packages/admin/src/components/settings/UploadSettings.tsx:113
-#: packages/admin/src/router.tsx:3422
-#: packages/admin/src/router.tsx:3423
+#: packages/admin/src/router.tsx:3430
+#: packages/admin/src/router.tsx:3431
 msgid "Upload rules"
 msgstr "قواعد الرفع"
 
@@ -23047,7 +23043,7 @@ msgstr ""
 #: packages/admin/src/components/AdminCommandPalette.tsx:232
 #: packages/admin/src/components/Sidebar.tsx:638
 #: packages/admin/src/components/users/UserList.tsx:74
-#: packages/admin/src/router.tsx:3995
+#: packages/admin/src/router.tsx:4003
 msgid "Users"
 msgstr "المستخدمون"
 
@@ -23630,7 +23626,7 @@ msgstr "تم تحديث عنصر الواجهة"
 #: packages/admin/src/components/Sidebar.tsx:587
 #: packages/admin/src/components/Widgets.tsx:456
 #: packages/admin/src/components/WordPressImport.tsx:1241
-#: packages/admin/src/router.tsx:3829
+#: packages/admin/src/router.tsx:3837
 msgid "Widgets"
 msgstr "عناصر واجهة المستخدم"
 
@@ -23869,7 +23865,7 @@ msgstr "تحتاج إلى أذونات المسؤول لنقل هذا الموق
 msgid "You need admin permissions to view this page."
 msgstr ""
 
-#: packages/admin/src/router.tsx:3356
+#: packages/admin/src/router.tsx:3367
 msgid "You need Editor permissions to moderate comments."
 msgstr "تحتاج إلى صلاحيات المحرر للإشراف على التعليقات."
 
@@ -24040,11 +24036,11 @@ msgstr "ستُستبدل مسودتك بالنسخة المؤرخة {when}. تب
 msgid "Your earlier edits weren’t kept"
 msgstr ""
 
-#: packages/admin/src/router.tsx:1288
+#: packages/admin/src/router.tsx:1289
 msgid "Your edits are still on this page. Reload it to edit with others."
 msgstr ""
 
-#: packages/admin/src/router.tsx:1509
+#: packages/admin/src/router.tsx:1510
 msgid "Your edits couldn’t be saved, so this didn’t run. Try again."
 msgstr ""
 
@@ -24068,7 +24064,7 @@ msgstr "اسم مستخدم Instagram الخاص بك"
 msgid "Your last edits weren’t saved"
 msgstr ""
 
-#: packages/admin/src/router.tsx:1321
+#: packages/admin/src/router.tsx:1322
 msgid "Your latest edits couldn’t be saved"
 msgstr ""
 
@@ -24103,11 +24099,11 @@ msgstr "دورك"
 msgid "Your Role"
 msgstr "دورك"
 
-#: packages/admin/src/router.tsx:2732
+#: packages/admin/src/router.tsx:2733
 msgid "Your role can edit your own entries only while they are drafts."
 msgstr ""
 
-#: packages/admin/src/router.tsx:2733
+#: packages/admin/src/router.tsx:2734
 msgid "Your role can't edit this entry."
 msgstr ""
 
@@ -24154,15 +24150,15 @@ msgstr "معرّف Twitter/X الخاص بك (مثال: @username)"
 msgid "Your unsaved changes will be lost."
 msgstr "ستُفقد تغييراتك غير المحفوظة."
 
-#: packages/admin/src/router.tsx:1311
+#: packages/admin/src/router.tsx:1312
 msgid "Your unsaved edits are in a recovery revision"
 msgstr ""
 
-#: packages/admin/src/router.tsx:1296
+#: packages/admin/src/router.tsx:1297
 msgid "Your unsaved edits are in a recovery revision. Reload the page to edit with others."
 msgstr ""
 
-#: packages/admin/src/router.tsx:1300
+#: packages/admin/src/router.tsx:1301
 msgid "Your unsaved edits couldn’t be kept"
 msgstr ""
 

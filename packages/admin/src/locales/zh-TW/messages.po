@@ -158,14 +158,9 @@ msgid "{0, plural, one {# comment imported} other {# comments imported}}"
 msgstr "{0, plural, one {# 則留言已匯入} other {# 則留言已匯入}}"
 
 #. placeholder {0}: result.affected
-#: packages/admin/src/router.tsx:3333
+#: packages/admin/src/router.tsx:3339
 msgid "{0, plural, one {# comment updated} other {# comments updated}}"
 msgstr "{0, plural, one {# 則留言已更新} other {# 則留言已更新}}"
-
-#. placeholder {0}: comments.length
-#: packages/admin/src/components/comments/CommentInbox.tsx:407
-msgid "{0, plural, one {# comment} other {# comments}}"
-msgstr "{0, plural, one {# 則留言} other {# 則留言}}"
 
 #. placeholder {0}: result.errors.length
 #: packages/admin/src/components/WordPressImport.tsx:2366
@@ -532,7 +527,7 @@ msgid "{0, plural, one {One more entry is not shown.} other {# more entries are 
 msgstr "{0, plural, one {還有一筆內容未顯示。} other {還有 # 筆內容未顯示。}}"
 
 #. placeholder {0}: bulkDeleteIds.length
-#: packages/admin/src/components/comments/CommentInbox.tsx:492
+#: packages/admin/src/components/comments/CommentInbox.tsx:475
 msgid "{0, plural, one {Permanently delete # comment? This cannot be undone.} other {Permanently delete # comments? This cannot be undone.}}"
 msgstr "{0, plural, one {要永久刪除 # 則留言嗎？這個操作無法復原。} other {要永久刪除 # 則留言嗎？這個操作無法復原。}}"
 
@@ -736,17 +731,17 @@ msgid "{0} of {1} steps · {2} of {3}"
 msgstr "已完成 {0} / {1} 個步驟 · {2} / {3}"
 
 #. placeholder {0}: failedIds.length
-#: packages/admin/src/router.tsx:910
+#: packages/admin/src/router.tsx:911
 msgid "{0} of {total} could not be deleted"
 msgstr "{total} 個項目中有 {0} 個無法刪除"
 
 #. placeholder {0}: failedIds.length
-#: packages/admin/src/router.tsx:866
+#: packages/admin/src/router.tsx:867
 msgid "{0} of {total} could not be published"
 msgstr "{total} 個項目中有 {0} 個無法發佈"
 
 #. placeholder {0}: failedIds.length
-#: packages/admin/src/router.tsx:889
+#: packages/admin/src/router.tsx:890
 msgid "{0} of {total} could not be updated"
 msgstr "{total} 個項目中有 {0} 個無法更新"
 
@@ -1209,7 +1204,7 @@ msgstr "{name} · 正在檢視"
 msgid "{name} (default)"
 msgstr ""
 
-#: packages/admin/src/router.tsx:1356
+#: packages/admin/src/router.tsx:1357
 msgid "{name} changed this entry"
 msgstr "{name} 已變更這筆內容"
 
@@ -2059,7 +2054,7 @@ msgid "Accept & Update"
 msgstr "接受並更新"
 
 #: packages/admin/src/locales/emails.ts:152
-#: packages/admin/src/router.tsx:558
+#: packages/admin/src/router.tsx:559
 msgid "Accept invitation"
 msgstr "接受邀請"
 
@@ -2091,7 +2086,7 @@ msgstr ""
 msgid "Access denied"
 msgstr "存取遭拒"
 
-#: packages/admin/src/router.tsx:3355
+#: packages/admin/src/router.tsx:3366
 msgid "Access Denied"
 msgstr "存取遭拒"
 
@@ -2127,7 +2122,7 @@ msgid "Action"
 msgstr ""
 
 #: packages/admin/src/components/BlockListField.tsx:751
-#: packages/admin/src/components/comments/CommentInbox.tsx:372
+#: packages/admin/src/components/comments/CommentInbox.tsx:233
 #: packages/admin/src/components/ContentList.tsx:851
 #: packages/admin/src/components/ContentList.tsx:994
 #: packages/admin/src/components/ContentTypeList.tsx:227
@@ -2171,7 +2166,7 @@ msgstr ""
 msgid "Actions for {title}"
 msgstr "{title} 的操作"
 
-#: packages/admin/src/components/comments/CommentInbox.tsx:591
+#: packages/admin/src/components/comments/CommentInbox.tsx:540
 msgid "Actions for comment by {author}"
 msgstr "{author} 的留言操作"
 
@@ -2834,7 +2829,7 @@ msgstr ""
 msgid "All clear"
 msgstr ""
 
-#: packages/admin/src/components/comments/CommentInbox.tsx:189
+#: packages/admin/src/components/comments/CommentInbox.tsx:176
 #: packages/admin/src/components/multisite/RolesSection.tsx:337
 msgid "All collections"
 msgstr "所有內容集合"
@@ -2936,7 +2931,7 @@ msgid "Allowed block types"
 msgstr "允許的區塊類型"
 
 #: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:265
-#: packages/admin/src/router.tsx:3485
+#: packages/admin/src/router.tsx:3493
 msgid "Allowed Domains"
 msgstr "允許的網域"
 
@@ -3091,22 +3086,22 @@ msgstr ""
 #: packages/admin/src/components/TaxonomySidebar.tsx:712
 #: packages/admin/src/components/TaxonomySidebar.tsx:875
 #: packages/admin/src/components/ThemeMarketplaceBrowse.tsx:114
-#: packages/admin/src/router.tsx:815
-#: packages/admin/src/router.tsx:841
-#: packages/admin/src/router.tsx:1069
-#: packages/admin/src/router.tsx:1301
-#: packages/admin/src/router.tsx:1467
-#: packages/admin/src/router.tsx:1535
-#: packages/admin/src/router.tsx:1925
-#: packages/admin/src/router.tsx:2103
-#: packages/admin/src/router.tsx:2128
-#: packages/admin/src/router.tsx:2215
-#: packages/admin/src/router.tsx:2247
-#: packages/admin/src/router.tsx:2268
-#: packages/admin/src/router.tsx:3305
-#: packages/admin/src/router.tsx:3341
-#: packages/admin/src/router.tsx:4091
-#: packages/admin/src/router.tsx:4285
+#: packages/admin/src/router.tsx:816
+#: packages/admin/src/router.tsx:842
+#: packages/admin/src/router.tsx:1070
+#: packages/admin/src/router.tsx:1302
+#: packages/admin/src/router.tsx:1468
+#: packages/admin/src/router.tsx:1536
+#: packages/admin/src/router.tsx:1926
+#: packages/admin/src/router.tsx:2104
+#: packages/admin/src/router.tsx:2129
+#: packages/admin/src/router.tsx:2216
+#: packages/admin/src/router.tsx:2248
+#: packages/admin/src/router.tsx:2269
+#: packages/admin/src/router.tsx:3311
+#: packages/admin/src/router.tsx:3347
+#: packages/admin/src/router.tsx:4099
+#: packages/admin/src/router.tsx:4293
 #: packages/admin/src/routes/byline-schema.tsx:143
 msgid "An error occurred"
 msgstr "發生錯誤"
@@ -3233,7 +3228,7 @@ msgstr "還原期間，在受影響欄位中輸入的所有內容都會遺失。
 #: packages/admin/src/components/Settings.tsx:154
 #: packages/admin/src/components/settings/ApiTokenSettings.tsx:287
 #: packages/admin/src/components/settings/ApiTokenSettings.tsx:433
-#: packages/admin/src/router.tsx:3499
+#: packages/admin/src/router.tsx:3507
 msgid "API Tokens"
 msgstr "API 權杖"
 
@@ -3290,8 +3285,8 @@ msgid "Approvals needed to publish"
 msgstr ""
 
 #: packages/admin/src/components/comments/CommentDetail.tsx:151
-#: packages/admin/src/components/comments/CommentInbox.tsx:307
-#: packages/admin/src/components/comments/CommentInbox.tsx:584
+#: packages/admin/src/components/comments/CommentInbox.tsx:351
+#: packages/admin/src/components/comments/CommentInbox.tsx:533
 #: packages/admin/src/components/multisite/RolesSection.tsx:54
 #: packages/admin/src/components/review/EntryReviewBar.tsx:297
 #: packages/admin/src/components/settings/transfer/ApprovalsSection.tsx:118
@@ -3319,7 +3314,7 @@ msgstr "請使用該裝置的臉部辨識、指紋、PIN 碼或密碼核准。"
 msgid "approved"
 msgstr "已核准"
 
-#: packages/admin/src/components/comments/CommentInbox.tsx:257
+#: packages/admin/src/components/comments/CommentInbox.tsx:301
 #: packages/admin/src/components/review/EntryReviewBar.tsx:98
 #: packages/admin/src/components/review/EntryReviewBar.tsx:166
 msgid "Approved"
@@ -3487,7 +3482,7 @@ msgstr "音訊"
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:539
 #: packages/admin/src/components/multisite/OrganizationsPage.tsx:172
 #: packages/admin/src/components/settings/ApiTokenSettings.tsx:169
-#: packages/admin/src/router.tsx:3866
+#: packages/admin/src/router.tsx:3874
 msgid "Audit history"
 msgstr ""
 
@@ -3515,6 +3510,7 @@ msgid "Authentication was cancelled or timed out. Please try again."
 msgstr "身分驗證已取消或逾時。請再試一次。"
 
 #: packages/admin/src/components/comments/CommentDetail.tsx:80
+#: packages/admin/src/components/comments/CommentInbox.tsx:203
 #: packages/admin/src/components/ContentSettingsPanel.tsx:1535
 #: packages/admin/src/components/RelationForm.tsx:395
 #: packages/admin/src/components/users/roleDefinitions.ts:30
@@ -3538,7 +3534,7 @@ msgstr "授權失敗"
 msgid "Authorize"
 msgstr "授權"
 
-#: packages/admin/src/router.tsx:569
+#: packages/admin/src/router.tsx:570
 msgid "Authorize device"
 msgstr "授權裝置"
 
@@ -3614,7 +3610,7 @@ msgstr "自動回覆主旨"
 msgid "Autoresponder subject and body are required"
 msgstr "自動回覆的主旨與內文為必填項目"
 
-#: packages/admin/src/router.tsx:2070
+#: packages/admin/src/router.tsx:2071
 msgid "Autosave failed"
 msgstr "自動儲存失敗"
 
@@ -3729,7 +3725,7 @@ msgstr "已儲存備份設定"
 
 #: packages/admin/src/components/Settings.tsx:174
 #: packages/admin/src/components/settings/BackupSettings.tsx:145
-#: packages/admin/src/router.tsx:3537
+#: packages/admin/src/router.tsx:3545
 msgid "Backups"
 msgstr "備份"
 
@@ -3954,7 +3950,7 @@ msgid "Byline schema"
 msgstr "署名結構描述"
 
 #: packages/admin/src/components/Sidebar.tsx:635
-#: packages/admin/src/router.tsx:4028
+#: packages/admin/src/router.tsx:4036
 msgid "Byline Schema"
 msgstr "署名結構描述"
 
@@ -3969,7 +3965,7 @@ msgstr "已更新署名"
 #: packages/admin/src/components/settings/transfer/labels.ts:79
 #: packages/admin/src/components/Sidebar.tsx:601
 #: packages/admin/src/lib/editor-sections.ts:34
-#: packages/admin/src/router.tsx:4017
+#: packages/admin/src/router.tsx:4025
 #: packages/admin/src/routes/bylines.tsx:283
 #: packages/admin/src/routes/bylines.tsx:330
 msgid "Bylines"
@@ -3991,7 +3987,7 @@ msgstr "C++"
 #: packages/admin/src/components/ContentTypeEditor.tsx:613
 #: packages/admin/src/components/dashboard/OpsWidgets.tsx:258
 #: packages/admin/src/components/Sidebar.tsx:497
-#: packages/admin/src/router.tsx:647
+#: packages/admin/src/router.tsx:648
 #: packages/admin/src/routes/calendar.tsx:290
 msgid "Calendar"
 msgstr "行事曆"
@@ -4366,7 +4362,7 @@ msgstr "變更記錄"
 msgid "Changes apply everywhere this byline appears."
 msgstr "變更會套用到所有使用這個署名的地方。"
 
-#: packages/admin/src/router.tsx:2146
+#: packages/admin/src/router.tsx:2147
 msgid "Changes discarded"
 msgstr "已捨棄變更"
 
@@ -4964,9 +4960,9 @@ msgstr "集合「{0}」已有內容"
 msgid "Collection “{0}” was created on this site"
 msgstr "集合「{0}」是在這個網站上建立的"
 
-#: packages/admin/src/router.tsx:930
-#: packages/admin/src/router.tsx:1136
-#: packages/admin/src/router.tsx:2699
+#: packages/admin/src/router.tsx:931
+#: packages/admin/src/router.tsx:1137
+#: packages/admin/src/router.tsx:2700
 msgid "Collection \"{collection}\" not found"
 msgstr "找不到內容集合「{collection}」"
 
@@ -5051,7 +5047,7 @@ msgid "visualEditing.comment"
 msgstr ""
 
 #: packages/admin/src/components/comments/CommentDetail.tsx:98
-#: packages/admin/src/components/comments/CommentInbox.tsx:364
+#: packages/admin/src/components/comments/CommentInbox.tsx:209
 msgid "Comment"
 msgstr "留言"
 
@@ -5126,14 +5122,15 @@ msgstr "留言反應"
 msgid "Comment thread"
 msgstr ""
 
-#: packages/admin/src/components/comments/CommentInbox.tsx:199
+#: packages/admin/src/components/comments/CommentInbox.tsx:243
+#: packages/admin/src/components/comments/CommentInbox.tsx:396
 #: packages/admin/src/components/ContentTypeEditor.tsx:729
 #: packages/admin/src/components/editorial/MarginComments.tsx:477
 #: packages/admin/src/components/editorial/MarginComments.tsx:479
 #: packages/admin/src/components/settings/transfer/labels.ts:34
 #: packages/admin/src/components/settings/transfer/labels.ts:88
 #: packages/admin/src/components/Sidebar.tsx:565
-#: packages/admin/src/router.tsx:3230
+#: packages/admin/src/router.tsx:3231
 msgid "Comments"
 msgstr "留言"
 
@@ -5169,7 +5166,7 @@ msgstr ""
 msgid "visualEditing.commentsOnEntryCount"
 msgstr ""
 
-#: packages/admin/src/components/comments/CommentInbox.tsx:649
+#: packages/admin/src/components/comments/CommentInbox.tsx:617
 msgid "Comments with this status will appear here."
 msgstr "這個狀態的留言會顯示在這裡。"
 
@@ -5241,7 +5238,7 @@ msgstr "確認"
 msgid "Confirm it's you"
 msgstr ""
 
-#: packages/admin/src/router.tsx:532
+#: packages/admin/src/router.tsx:533
 msgid "Confirm magic link"
 msgstr "確認快速登入連結"
 
@@ -5302,7 +5299,7 @@ msgstr "已連線 {0}"
 #: packages/admin/src/components/multisite/ConnectedApplications.tsx:46
 #: packages/admin/src/components/Settings.tsx:139
 #: packages/admin/src/components/Settings.tsx:143
-#: packages/admin/src/router.tsx:3508
+#: packages/admin/src/router.tsx:3516
 msgid "Connected applications"
 msgstr ""
 
@@ -5329,13 +5326,13 @@ msgstr "內容"
 
 #: packages/admin/src/components/AdminCommandPalette.tsx:411
 #: packages/admin/src/components/comments/CommentDetail.tsx:106
-#: packages/admin/src/components/comments/CommentInbox.tsx:366
+#: packages/admin/src/components/comments/CommentInbox.tsx:221
 #: packages/admin/src/components/Dashboard.tsx:1142
 #: packages/admin/src/components/Dashboard.tsx:1145
 #: packages/admin/src/components/SectionEditor.tsx:197
 #: packages/admin/src/components/Sidebar.tsx:470
 #: packages/admin/src/components/Widgets.tsx:985
-#: packages/admin/src/router.tsx:682
+#: packages/admin/src/router.tsx:683
 msgid "Content"
 msgstr "內容"
 
@@ -5356,7 +5353,7 @@ msgstr "內容錯誤 ({0})"
 msgid "Content found:"
 msgstr "找到的內容:"
 
-#: packages/admin/src/router.tsx:2196
+#: packages/admin/src/router.tsx:2197
 msgid "Content has been scheduled for publishing"
 msgstr "已排程發佈內容"
 
@@ -5364,7 +5361,7 @@ msgstr "已排程發佈內容"
 msgid "Content ID:"
 msgstr "內容 ID:"
 
-#: packages/admin/src/router.tsx:2097
+#: packages/admin/src/router.tsx:2098
 msgid "Content is now live"
 msgstr "內容現已上線"
 
@@ -5393,11 +5390,11 @@ msgstr "內容以無效的方式參照媒體"
 msgid "Content refers to media that is not in the package"
 msgstr "內容參照的媒體不在套件中"
 
-#: packages/admin/src/router.tsx:2122
+#: packages/admin/src/router.tsx:2123
 msgid "Content removed from public view"
 msgstr "已從公開頁面移除內容"
 
-#: packages/admin/src/router.tsx:2208
+#: packages/admin/src/router.tsx:2209
 msgid "Content reverted to draft"
 msgstr "內容已還原為草稿"
 
@@ -5424,7 +5421,7 @@ msgstr "內容類型"
 #: packages/admin/src/components/AdminCommandPalette.tsx:206
 #: packages/admin/src/components/ContentTypeList.tsx:148
 #: packages/admin/src/components/Sidebar.tsx:631
-#: packages/admin/src/router.tsx:4036
+#: packages/admin/src/router.tsx:4044
 msgid "Content Types"
 msgstr "內容類型"
 
@@ -6132,7 +6129,7 @@ msgid "Created {0}"
 msgstr "建立於 {0}"
 
 #. placeholder {0}: result.locale?.toUpperCase() ?? t`new`
-#: packages/admin/src/router.tsx:2239
+#: packages/admin/src/router.tsx:2240
 msgid "Created {0} translation"
 msgstr "已建立 {0} 翻譯"
 
@@ -6213,8 +6210,8 @@ msgstr ""
 #: packages/admin/src/components/FieldEditor.tsx:1930
 #: packages/admin/src/components/Settings.tsx:112
 #: packages/admin/src/components/settings/CropPresetSettings.tsx:92
-#: packages/admin/src/router.tsx:3436
-#: packages/admin/src/router.tsx:3437
+#: packages/admin/src/router.tsx:3444
+#: packages/admin/src/router.tsx:3445
 msgid "Crop shapes"
 msgstr ""
 
@@ -6337,7 +6334,7 @@ msgstr "深色模式版本"
 #: packages/admin/src/components/dashboard/DashboardGreeting.tsx:49
 #: packages/admin/src/components/Shell.tsx:95
 #: packages/admin/src/components/Sidebar.tsx:487
-#: packages/admin/src/router.tsx:623
+#: packages/admin/src/router.tsx:624
 msgid "Dashboard"
 msgstr "控制台"
 
@@ -6352,7 +6349,7 @@ msgstr ""
 msgid "Database answered in {0} ms"
 msgstr ""
 
-#: packages/admin/src/components/comments/CommentInbox.tsx:369
+#: packages/admin/src/components/comments/CommentInbox.tsx:227
 #: packages/admin/src/components/ContentList.tsx:524
 #: packages/admin/src/components/ContentList.tsx:839
 #: packages/plugins/forms/src/admin.tsx:618
@@ -6454,9 +6451,9 @@ msgstr ""
 
 #: packages/admin/src/components/BlocksField.tsx:1224
 #: packages/admin/src/components/BylineFormDialog.tsx:549
-#: packages/admin/src/components/comments/CommentInbox.tsx:344
-#: packages/admin/src/components/comments/CommentInbox.tsx:470
-#: packages/admin/src/components/comments/CommentInbox.tsx:496
+#: packages/admin/src/components/comments/CommentInbox.tsx:388
+#: packages/admin/src/components/comments/CommentInbox.tsx:453
+#: packages/admin/src/components/comments/CommentInbox.tsx:479
 #: packages/admin/src/components/ContentTypeEditor.tsx:926
 #: packages/admin/src/components/ContentTypeEditor.tsx:1037
 #: packages/admin/src/components/ContentTypeList.tsx:271
@@ -6595,7 +6592,7 @@ msgstr "刪除欄"
 msgid "Delete comment"
 msgstr ""
 
-#: packages/admin/src/components/comments/CommentInbox.tsx:468
+#: packages/admin/src/components/comments/CommentInbox.tsx:451
 msgid "Delete Comment?"
 msgstr "要刪除留言嗎？"
 
@@ -6639,7 +6636,7 @@ msgstr "刪除選單"
 msgid "Delete menu item?"
 msgstr "要刪除選單項目嗎？"
 
-#: packages/admin/src/components/comments/CommentInbox.tsx:619
+#: packages/admin/src/components/comments/CommentInbox.tsx:568
 #: packages/admin/src/components/ContentList.tsx:1888
 msgid "Delete permanently"
 msgstr "永久刪除"
@@ -6649,7 +6646,7 @@ msgstr "永久刪除"
 msgid "Delete Permanently"
 msgstr "永久刪除"
 
-#: packages/admin/src/components/comments/CommentInbox.tsx:491
+#: packages/admin/src/components/comments/CommentInbox.tsx:474
 #: packages/admin/src/components/ContentList.tsx:1893
 msgid "Delete Permanently?"
 msgstr "要永久刪除嗎？"
@@ -6768,8 +6765,8 @@ msgid "Deleting \"{0}\" will also remove {1, plural, one {# stored value} other 
 msgstr "刪除「{0}」也會移除所有署名資料中的 {1, plural, one {# 個已儲存值} other {# 個已儲存值}}。此動作無法復原。"
 
 #: packages/admin/src/components/BlocksField.tsx:1225
-#: packages/admin/src/components/comments/CommentInbox.tsx:471
-#: packages/admin/src/components/comments/CommentInbox.tsx:497
+#: packages/admin/src/components/comments/CommentInbox.tsx:454
+#: packages/admin/src/components/comments/CommentInbox.tsx:480
 #: packages/admin/src/components/ContentList.tsx:1896
 #: packages/admin/src/components/ContentTypeEditor.tsx:927
 #: packages/admin/src/components/ContentTypeList.tsx:272
@@ -7451,7 +7448,7 @@ msgstr "已複製 {copied}"
 msgid "Duplicated {name}"
 msgstr "已複製 {name}"
 
-#: packages/admin/src/router.tsx:2263
+#: packages/admin/src/router.tsx:2264
 msgid "Duplicated as a new draft"
 msgstr ""
 
@@ -7610,12 +7607,12 @@ msgstr "編輯說明文字"
 msgid "Edit comment"
 msgstr ""
 
-#: packages/admin/src/router.tsx:1180
+#: packages/admin/src/router.tsx:1181
 msgid "Edit content"
 msgstr "編輯內容"
 
-#: packages/admin/src/router.tsx:4231
-#: packages/admin/src/router.tsx:4250
+#: packages/admin/src/router.tsx:4239
+#: packages/admin/src/router.tsx:4258
 msgid "Edit content type"
 msgstr "編輯內容類型"
 
@@ -7675,7 +7672,7 @@ msgid "Edit media alt text, captions, and focal points"
 msgstr "編輯媒體的替代文字、說明文字與焦點"
 
 #: packages/admin/src/components/MenuEditor.tsx:186
-#: packages/admin/src/router.tsx:3802
+#: packages/admin/src/router.tsx:3810
 msgid "Edit menu"
 msgstr "編輯選單"
 
@@ -7711,7 +7708,7 @@ msgid "Edit role"
 msgstr "編輯角色"
 
 #: packages/admin/src/components/SectionEditor.tsx:50
-#: packages/admin/src/router.tsx:3981
+#: packages/admin/src/router.tsx:3989
 msgid "Edit section"
 msgstr "編輯區段"
 
@@ -7859,6 +7856,7 @@ msgstr "編輯者可以選擇第二張圖片，供網站在深色模式下顯示
 msgid "em1.…"
 msgstr "em1.…"
 
+#: packages/admin/src/components/comments/CommentInbox.tsx:215
 #: packages/admin/src/components/InviteAcceptPage.tsx:69
 #: packages/admin/src/components/multisite/BrandAdminsDialog.tsx:104
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:941
@@ -7868,7 +7866,7 @@ msgstr "em1.…"
 #: packages/admin/src/components/Settings.tsx:166
 #: packages/admin/src/components/SignupPage.tsx:220
 #: packages/admin/src/components/users/UserDetail.tsx:158
-#: packages/admin/src/router.tsx:3524
+#: packages/admin/src/router.tsx:3532
 #: packages/plugins/forms/src/admin.tsx:613
 msgid "Email"
 msgstr "電子郵件"
@@ -7918,7 +7916,7 @@ msgstr "電子郵件服務提供者已啟用"
 
 #: packages/admin/src/components/Settings.tsx:161
 #: packages/admin/src/components/settings/EmailSettings.tsx:181
-#: packages/admin/src/router.tsx:3523
+#: packages/admin/src/router.tsx:3531
 msgid "Email Settings"
 msgstr "電子郵件設定"
 
@@ -8012,7 +8010,7 @@ msgstr "EmDash 正在掃描現有內容。"
 msgid "EmDash never receives your PIN, password, or biometric information."
 msgstr "EmDash 絕不會收到你的 PIN 碼、密碼或生物辨識資訊。"
 
-#: packages/admin/src/router.tsx:2746
+#: packages/admin/src/router.tsx:2747
 msgid "EmDash or this entry’s fields changed since you opened it."
 msgstr "自您開啟這筆內容後，EmDash 或這筆內容的欄位已有變更。"
 
@@ -8370,7 +8368,7 @@ msgstr "等於"
 #: packages/admin/src/components/MenuEditor.tsx:358
 #: packages/admin/src/components/SetupWizard.tsx:609
 #: packages/admin/src/components/TaxonomyManager.tsx:1127
-#: packages/admin/src/router.tsx:4618
+#: packages/admin/src/router.tsx:4626
 msgid "Error"
 msgstr "錯誤"
 
@@ -8859,7 +8857,7 @@ msgid "Failed to create the team"
 msgstr ""
 
 #: packages/admin/src/components/TaxonomySidebar.tsx:874
-#: packages/admin/src/router.tsx:2244
+#: packages/admin/src/router.tsx:2245
 msgid "Failed to create translation"
 msgstr "無法建立翻譯"
 
@@ -8871,7 +8869,7 @@ msgstr "無法建立小工具"
 msgid "Failed to create widget area"
 msgstr "無法建立小工具區域"
 
-#: packages/admin/src/router.tsx:909
+#: packages/admin/src/router.tsx:910
 msgid "Failed to delete"
 msgstr "無法刪除"
 
@@ -9033,8 +9031,8 @@ msgstr "關閉歡迎畫面失敗"
 msgid "Failed to download a package file"
 msgstr "無法下載套件檔案"
 
-#: packages/admin/src/router.tsx:840
-#: packages/admin/src/router.tsx:2267
+#: packages/admin/src/router.tsx:841
+#: packages/admin/src/router.tsx:2268
 msgid "Failed to duplicate"
 msgstr "無法建立副本"
 
@@ -9314,7 +9312,7 @@ msgstr "無法取得更新狀態"
 #: packages/admin/src/lib/api/current-user.ts:43
 #: packages/admin/src/lib/api/users.ts:91
 #: packages/admin/src/lib/api/users.ts:96
-#: packages/admin/src/router.tsx:3251
+#: packages/admin/src/router.tsx:3252
 msgid "Failed to fetch user"
 msgstr "無法擷取使用者"
 
@@ -9416,7 +9414,7 @@ msgstr "無法列出要上傳的檔案"
 msgid "Failed to load access"
 msgstr ""
 
-#: packages/admin/src/router.tsx:607
+#: packages/admin/src/router.tsx:608
 msgid "Failed to load admin"
 msgstr "無法載入管理介面"
 
@@ -9705,7 +9703,7 @@ msgid "Failed to open the site"
 msgstr ""
 
 #: packages/admin/src/lib/api/comments.ts:131
-#: packages/admin/src/router.tsx:3340
+#: packages/admin/src/router.tsx:3346
 msgid "Failed to perform bulk action"
 msgstr "執行批次操作失敗"
 
@@ -9722,9 +9720,9 @@ msgstr "準備匯入失敗"
 msgid "Failed to probe URL"
 msgstr "無法檢查網址"
 
-#: packages/admin/src/router.tsx:865
-#: packages/admin/src/router.tsx:2102
-#: packages/admin/src/router.tsx:2477
+#: packages/admin/src/router.tsx:866
+#: packages/admin/src/router.tsx:2103
+#: packages/admin/src/router.tsx:2478
 msgid "Failed to publish"
 msgstr "發佈失敗"
 
@@ -9744,7 +9742,7 @@ msgstr "無法讀取署名欄位的使用情況"
 msgid "Failed to read the backup file"
 msgstr ""
 
-#: packages/admin/src/router.tsx:4090
+#: packages/admin/src/router.tsx:4098
 msgid "Failed to register {slug}"
 msgstr "無法註冊 {slug}"
 
@@ -9852,7 +9850,7 @@ msgstr ""
 msgid "Failed to resend the invitation"
 msgstr ""
 
-#: packages/admin/src/router.tsx:814
+#: packages/admin/src/router.tsx:815
 msgid "Failed to restore"
 msgstr "還原失敗"
 
@@ -9890,9 +9888,9 @@ msgstr ""
 
 #: packages/admin/src/components/ContentEditor.tsx:3790
 #: packages/admin/src/components/ContentEditor.tsx:4042
-#: packages/admin/src/router.tsx:1064
-#: packages/admin/src/router.tsx:1920
-#: packages/admin/src/router.tsx:4284
+#: packages/admin/src/router.tsx:1065
+#: packages/admin/src/router.tsx:1921
+#: packages/admin/src/router.tsx:4292
 msgid "Failed to save"
 msgstr "儲存失敗"
 
@@ -10052,8 +10050,8 @@ msgstr ""
 msgid "Failed to uninstall plugin"
 msgstr "無法解除安裝外掛"
 
-#: packages/admin/src/router.tsx:2127
-#: packages/admin/src/router.tsx:2524
+#: packages/admin/src/router.tsx:2128
+#: packages/admin/src/router.tsx:2525
 msgid "Failed to unpublish"
 msgstr "取消發佈失敗"
 
@@ -10061,8 +10059,8 @@ msgstr "取消發佈失敗"
 msgid "Failed to unpublish content"
 msgstr "無法取消發佈內容"
 
-#: packages/admin/src/router.tsx:2214
-#: packages/admin/src/router.tsx:2618
+#: packages/admin/src/router.tsx:2215
+#: packages/admin/src/router.tsx:2619
 msgid "Failed to unschedule"
 msgstr "無法取消排程"
 
@@ -10074,7 +10072,7 @@ msgstr "無法取消內容排程"
 msgid "Failed to unschedule the release"
 msgstr ""
 
-#: packages/admin/src/router.tsx:888
+#: packages/admin/src/router.tsx:889
 msgid "Failed to update"
 msgstr "更新失敗"
 
@@ -10177,7 +10175,7 @@ msgstr "無法更新設定"
 msgid "Failed to update site"
 msgstr ""
 
-#: packages/admin/src/router.tsx:3304
+#: packages/admin/src/router.tsx:3310
 msgid "Failed to update status"
 msgstr "無法更新狀態"
 
@@ -10403,7 +10401,7 @@ msgstr "依署名篩選"
 msgid "Filter by capability"
 msgstr "依權限篩選"
 
-#: packages/admin/src/components/comments/CommentInbox.tsx:224
+#: packages/admin/src/components/comments/CommentInbox.tsx:268
 msgid "Filter by collection"
 msgstr "依內容集合篩選"
 
@@ -10452,7 +10450,7 @@ msgstr ""
 msgid "Find files in this site's storage that are not in the media library yet, and add them."
 msgstr ""
 
-#: packages/admin/src/router.tsx:1312
+#: packages/admin/src/router.tsx:1313
 msgid "Find it in this entry’s revisions."
 msgstr "可在這筆內容的修訂記錄中找到。"
 
@@ -10530,7 +10528,7 @@ msgstr ""
 #: packages/admin/src/components/multisite/GroupAssetPanel.tsx:226
 #: packages/admin/src/components/multisite/GroupBulkEditDialog.tsx:139
 #: packages/admin/src/components/multisite/GroupLibraryPage.tsx:439
-#: packages/admin/src/router.tsx:3156
+#: packages/admin/src/router.tsx:3157
 msgid "Folder"
 msgstr "資料夾"
 
@@ -10538,7 +10536,7 @@ msgstr "資料夾"
 msgid "Folder deleted"
 msgstr "已刪除資料夾"
 
-#: packages/admin/src/router.tsx:2935
+#: packages/admin/src/router.tsx:2936
 msgid "Folder no longer exists"
 msgstr "資料夾已不存在"
 
@@ -10604,7 +10602,7 @@ msgstr ""
 #: packages/admin/src/components/Sidebar.tsx:490
 #: packages/admin/src/components/tasks/ForMePage.tsx:412
 #: packages/admin/src/components/tasks/ForMePage.tsx:495
-#: packages/admin/src/router.tsx:663
+#: packages/admin/src/router.tsx:664
 msgid "For me"
 msgstr ""
 
@@ -10691,12 +10689,12 @@ msgid "Gallery settings"
 msgstr "圖庫設定"
 
 #: packages/admin/src/components/Settings.tsx:66
-#: packages/admin/src/router.tsx:3579
+#: packages/admin/src/router.tsx:3587
 msgid "General"
 msgstr "一般"
 
 #: packages/admin/src/components/settings/GeneralSettings.tsx:319
-#: packages/admin/src/router.tsx:3578
+#: packages/admin/src/router.tsx:3586
 msgid "General Settings"
 msgstr "一般設定"
 
@@ -10778,7 +10776,7 @@ msgid "Go to block"
 msgstr ""
 
 #: packages/admin/src/components/WordPressImport.tsx:2542
-#: packages/admin/src/router.tsx:4638
+#: packages/admin/src/router.tsx:4646
 msgid "Go to Dashboard"
 msgstr "前往控制台"
 
@@ -10880,7 +10878,7 @@ msgstr ""
 #: packages/admin/src/components/MediaPickerModal.tsx:434
 #: packages/admin/src/components/multisite/GroupLibraryPage.tsx:65
 #: packages/admin/src/components/multisite/OrganizationsPage.tsx:155
-#: packages/admin/src/router.tsx:3873
+#: packages/admin/src/router.tsx:3881
 msgid "Group library"
 msgstr ""
 
@@ -11477,7 +11475,7 @@ msgid "Import from storage"
 msgstr ""
 
 #: packages/admin/src/components/WordPressImport.tsx:759
-#: packages/admin/src/router.tsx:3787
+#: packages/admin/src/router.tsx:3795
 msgid "Import from WordPress"
 msgstr "從 WordPress 匯入"
 
@@ -11799,7 +11797,7 @@ msgstr "無法安裝。"
 #: packages/admin/src/components/plugin-store/SitePluginStorePage.tsx:130
 #: packages/admin/src/components/RegistryBrowse.tsx:242
 #: packages/admin/src/components/RegistryPluginDetail.tsx:631
-#: packages/admin/src/router.tsx:3648
+#: packages/admin/src/router.tsx:3656
 msgid "Installed"
 msgstr "已安裝"
 
@@ -11969,7 +11967,7 @@ msgstr ""
 msgid "It was started somewhere else, so its plan can no longer be changed. Its progress will appear here."
 msgstr "匯入已從其他地方開始，因此無法再變更計畫。進度會顯示在這裡。"
 
-#: packages/admin/src/router.tsx:2767
+#: packages/admin/src/router.tsx:2768
 msgid "It’s shown read-only. An entry in Trash can be restored from there."
 msgstr "目前以唯讀模式顯示。若這筆內容在回收桶中，可前往回收桶還原。"
 
@@ -12578,7 +12576,7 @@ msgstr "載入預覽"
 #: packages/admin/src/components/calendar/CalendarToolbar.tsx:113
 #: packages/admin/src/components/ContentEditor.tsx:3451
 #: packages/admin/src/components/dashboard/AllCompanies.tsx:228
-#: packages/admin/src/router.tsx:4593
+#: packages/admin/src/router.tsx:4601
 msgid "Loading"
 msgstr "正在載入"
 
@@ -12603,12 +12601,8 @@ msgstr "正在載入署名欄位…"
 msgid "Loading collections..."
 msgstr "正在載入內容集合…"
 
-#: packages/admin/src/components/comments/CommentInbox.tsx:378
-msgid "Loading comments..."
-msgstr "正在載入留言..."
-
-#: packages/admin/src/router.tsx:4595
-#: packages/admin/src/router.tsx:4607
+#: packages/admin/src/router.tsx:4603
+#: packages/admin/src/router.tsx:4615
 msgid "Loading configuration..."
 msgstr "正在載入設定..."
 
@@ -12823,7 +12817,7 @@ msgstr "鎖定長寬比"
 msgid "Locked because this field has stored values. Delete the values (or the field) to change this."
 msgstr "這個欄位已有儲存值，因此已鎖定。請刪除這些值 (或刪除此欄位) 後再變更。"
 
-#: packages/admin/src/router.tsx:518
+#: packages/admin/src/router.tsx:519
 msgid "Log in"
 msgstr "登入"
 
@@ -13025,7 +13019,7 @@ msgstr ""
 msgid "Mark as read"
 msgstr ""
 
-#: packages/admin/src/components/comments/CommentInbox.tsx:598
+#: packages/admin/src/components/comments/CommentInbox.tsx:547
 msgid "Mark as spam"
 msgstr "標示為垃圾留言"
 
@@ -13038,11 +13032,11 @@ msgstr "Markdown"
 msgid "Marketplace"
 msgstr "市集"
 
-#: packages/admin/src/router.tsx:3775
+#: packages/admin/src/router.tsx:3783
 msgid "Marketplace browsing is no longer available."
 msgstr "已無法瀏覽外掛市集。"
 
-#: packages/admin/src/router.tsx:3748
+#: packages/admin/src/router.tsx:3756
 msgid "Marketplace browsing is no longer available. Manage installed plugins from Plugins."
 msgstr "已無法瀏覽外掛市集。請從 [外掛] 管理已安裝的外掛。"
 
@@ -13102,7 +13096,7 @@ msgstr "MDX"
 #: packages/admin/src/components/WordPressImport.tsx:822
 #: packages/admin/src/components/WordPressImport.tsx:1229
 #: packages/admin/src/components/WordPressImport.tsx:1422
-#: packages/admin/src/router.tsx:2893
+#: packages/admin/src/router.tsx:2894
 msgid "Media"
 msgstr "媒體"
 
@@ -13180,13 +13174,13 @@ msgstr "媒體結果"
 msgid "Media storage"
 msgstr ""
 
-#: packages/admin/src/router.tsx:3408
+#: packages/admin/src/router.tsx:3416
 msgid "Media Usage"
 msgstr "媒體使用情況"
 
 #: packages/admin/src/components/Settings.tsx:96
 #: packages/admin/src/components/settings/MediaUsageSettings.tsx:299
-#: packages/admin/src/router.tsx:3409
+#: packages/admin/src/router.tsx:3417
 msgid "Media usage tracking"
 msgstr "媒體使用追蹤"
 
@@ -13306,7 +13300,7 @@ msgstr "已重新命名選單"
 #: packages/admin/src/components/settings/transfer/labels.ts:28
 #: packages/admin/src/components/Sidebar.tsx:573
 #: packages/admin/src/components/WordPressImport.tsx:1233
-#: packages/admin/src/router.tsx:3795
+#: packages/admin/src/router.tsx:3803
 msgid "Menus"
 msgstr "選單"
 
@@ -13611,11 +13605,11 @@ msgstr "已將 {moved} 移到第 {position} 個位置，共 {total} 個"
 msgid "Moved {name} to position {position} of {total}"
 msgstr "已將 {name} 移到第 {position} 個位置，共 {total} 個"
 
-#: packages/admin/src/router.tsx:885
+#: packages/admin/src/router.tsx:886
 msgid "Moved {total} items to draft"
 msgstr "已將 {total} 個項目移至草稿"
 
-#: packages/admin/src/router.tsx:906
+#: packages/admin/src/router.tsx:907
 msgid "Moved {total} items to trash"
 msgstr "已將 {total} 個項目移至回收桶"
 
@@ -13812,7 +13806,7 @@ msgstr "需要處理"
 #: packages/admin/src/components/notifications/NotificationsBell.tsx:298
 #: packages/admin/src/components/review/ReviewQueue.tsx:33
 #: packages/admin/src/components/Sidebar.tsx:513
-#: packages/admin/src/router.tsx:671
+#: packages/admin/src/router.tsx:672
 msgid "Needs my review"
 msgstr ""
 
@@ -13834,7 +13828,7 @@ msgstr "從未"
 msgid "Never signed in"
 msgstr ""
 
-#: packages/admin/src/router.tsx:2239
+#: packages/admin/src/router.tsx:2240
 msgid "new"
 msgstr "新增"
 
@@ -13872,11 +13866,11 @@ msgstr "新增署名欄位"
 msgid "New collection"
 msgstr "新內容集合"
 
-#: packages/admin/src/router.tsx:1016
+#: packages/admin/src/router.tsx:1017
 msgid "New content"
 msgstr "新增內容"
 
-#: packages/admin/src/router.tsx:4133
+#: packages/admin/src/router.tsx:4141
 msgid "New content type"
 msgstr "新增內容類型"
 
@@ -14001,7 +13995,6 @@ msgstr "下一個"
 msgid "Next month"
 msgstr "下個月"
 
-#: packages/admin/src/components/comments/CommentInbox.tsx:434
 #: packages/admin/src/components/ContentList.tsx:952
 #: packages/admin/src/components/ListPaginationFooter.tsx:111
 #: packages/admin/src/components/MediaPickerModal.tsx:1729
@@ -14074,7 +14067,7 @@ msgstr "尚無 API 權杖。建立一個即可開始。"
 msgid "No applications are connected. When you connect an AI client such as Claude to this admin, it appears here."
 msgstr ""
 
-#: packages/admin/src/components/comments/CommentInbox.tsx:635
+#: packages/admin/src/components/comments/CommentInbox.tsx:603
 msgid "No approved comments yet."
 msgstr "尚無已核准的留言。"
 
@@ -14157,11 +14150,11 @@ msgstr "尚未設定任何內容集合"
 msgid "No collections yet."
 msgstr ""
 
-#: packages/admin/src/components/comments/CommentInbox.tsx:634
+#: packages/admin/src/components/comments/CommentInbox.tsx:602
 msgid "No comments awaiting moderation."
 msgstr "沒有待審核的留言。"
 
-#: packages/admin/src/components/comments/CommentInbox.tsx:644
+#: packages/admin/src/components/comments/CommentInbox.tsx:612
 msgid "No comments match your filters."
 msgstr "沒有留言符合篩選條件。"
 
@@ -14674,7 +14667,7 @@ msgstr ""
 msgid "No size limits yet."
 msgstr ""
 
-#: packages/admin/src/components/comments/CommentInbox.tsx:636
+#: packages/admin/src/components/comments/CommentInbox.tsx:604
 msgid "No spam comments."
 msgstr "沒有垃圾留言。"
 
@@ -15143,6 +15136,11 @@ msgstr ""
 msgid "Open and scheduled"
 msgstr ""
 
+#. placeholder {0}: comment.authorName
+#: packages/admin/src/components/comments/CommentInbox.tsx:402
+msgid "Open comment by {0}"
+msgstr ""
+
 #. placeholder {0}: folder.name
 #: packages/admin/src/components/media/MediaBrowserItems.tsx:208
 #: packages/admin/src/components/MediaLibrary.tsx:1468
@@ -15352,7 +15350,7 @@ msgstr "依順序排列的頁面編排區塊"
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:154
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:176
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:241
-#: packages/admin/src/router.tsx:3964
+#: packages/admin/src/router.tsx:3972
 msgid "Organization"
 msgstr ""
 
@@ -15376,7 +15374,7 @@ msgstr ""
 #: packages/admin/src/components/multisite/PeoplePage.tsx:209
 #: packages/admin/src/components/multisite/SiteSwitcher.tsx:58
 #: packages/admin/src/components/Sidebar.tsx:646
-#: packages/admin/src/router.tsx:3844
+#: packages/admin/src/router.tsx:3852
 msgid "Organizations"
 msgstr ""
 
@@ -15489,11 +15487,11 @@ msgstr ""
 msgid "Page {page} of {pageCount}"
 msgstr ""
 
-#: packages/admin/src/router.tsx:4490
+#: packages/admin/src/router.tsx:4498
 msgid "Page not found"
 msgstr "找不到頁面"
 
-#: packages/admin/src/router.tsx:4633
+#: packages/admin/src/router.tsx:4641
 msgid "Page Not Found"
 msgstr "找不到頁面"
 
@@ -15709,7 +15707,7 @@ msgstr "PDF"
 msgid "pending"
 msgstr "待處理"
 
-#: packages/admin/src/components/comments/CommentInbox.tsx:241
+#: packages/admin/src/components/comments/CommentInbox.tsx:285
 msgid "Pending"
 msgstr "待處理"
 
@@ -15723,7 +15721,7 @@ msgstr ""
 
 #: packages/admin/src/components/multisite/PeoplePage.tsx:73
 #: packages/admin/src/components/Sidebar.tsx:652
-#: packages/admin/src/router.tsx:3939
+#: packages/admin/src/router.tsx:3947
 msgid "People"
 msgstr ""
 
@@ -15872,7 +15870,7 @@ msgstr "請輸入有效的網址"
 #: packages/admin/src/components/BlockTypeList.tsx:67
 #: packages/admin/src/components/FieldEditor.tsx:1505
 #: packages/admin/src/components/WordPressImport.tsx:1266
-#: packages/admin/src/router.tsx:4436
+#: packages/admin/src/router.tsx:4444
 msgid "Plugin"
 msgstr "外掛"
 
@@ -15910,8 +15908,8 @@ msgid "Plugin details"
 msgstr "外掛詳細資料"
 
 #: packages/admin/src/components/RegistryPluginDetail.tsx:466
-#: packages/admin/src/router.tsx:3717
 #: packages/admin/src/router.tsx:3725
+#: packages/admin/src/router.tsx:3733
 msgid "Plugin Details"
 msgstr "外掛詳細資料"
 
@@ -15974,7 +15972,7 @@ msgid "Plugin Permissions"
 msgstr "外掛權限"
 
 #: packages/admin/src/components/RegistryBrowse.tsx:112
-#: packages/admin/src/router.tsx:3666
+#: packages/admin/src/router.tsx:3674
 msgid "Plugin Registry"
 msgstr "外掛庫"
 
@@ -15983,8 +15981,8 @@ msgstr "外掛庫"
 msgid "Plugin registry configuration error"
 msgstr "外掛庫設定錯誤"
 
-#: packages/admin/src/router.tsx:3702
-#: packages/admin/src/router.tsx:3739
+#: packages/admin/src/router.tsx:3710
+#: packages/admin/src/router.tsx:3747
 msgid "Plugin registry is not configured."
 msgstr "尚未設定外掛庫。"
 
@@ -15994,13 +15992,13 @@ msgid "Plugin responded with {0}: {text}"
 msgstr "外掛回應 {0}: {text}"
 
 #: packages/admin/src/components/PluginSettings.tsx:39
-#: packages/admin/src/router.tsx:4419
+#: packages/admin/src/router.tsx:4427
 msgid "Plugin Settings"
 msgstr "外掛設定"
 
 #: packages/admin/src/components/plugin-store/DeploymentPluginStorePage.tsx:347
 #: packages/admin/src/components/plugin-store/SitePluginStorePage.tsx:167
-#: packages/admin/src/router.tsx:3884
+#: packages/admin/src/router.tsx:3892
 msgid "Plugin store"
 msgstr ""
 
@@ -16035,10 +16033,10 @@ msgstr "外掛小工具錯誤"
 #: packages/admin/src/components/PluginManager.tsx:211
 #: packages/admin/src/components/Sidebar.tsx:473
 #: packages/admin/src/components/Sidebar.tsx:660
-#: packages/admin/src/router.tsx:3623
-#: packages/admin/src/router.tsx:3709
-#: packages/admin/src/router.tsx:3758
-#: packages/admin/src/router.tsx:3928
+#: packages/admin/src/router.tsx:3631
+#: packages/admin/src/router.tsx:3717
+#: packages/admin/src/router.tsx:3766
+#: packages/admin/src/router.tsx:3936
 msgid "Plugins"
 msgstr "外掛"
 
@@ -16178,7 +16176,7 @@ msgstr "{0} 的預覽"
 msgid "Preview of this entry"
 msgstr ""
 
-#: packages/admin/src/router.tsx:1544
+#: packages/admin/src/router.tsx:1545
 msgid "Preview opens once your edits are saved"
 msgstr "儲存編輯內容後就會開啟預覽"
 
@@ -16200,7 +16198,6 @@ msgstr "上一個"
 msgid "Previous month"
 msgstr "上個月"
 
-#: packages/admin/src/components/comments/CommentInbox.tsx:415
 #: packages/admin/src/components/ContentList.tsx:940
 #: packages/admin/src/components/ListPaginationFooter.tsx:110
 #: packages/admin/src/components/MediaPickerModal.tsx:1728
@@ -16356,7 +16353,7 @@ msgstr "發佈、取消發佈、排程及取消排程內容"
 #: packages/admin/src/components/review/EntryReviewBar.tsx:100
 #: packages/admin/src/components/revisions/RevisionList.tsx:271
 #: packages/admin/src/components/revisions/RevisionViewBar.tsx:177
-#: packages/admin/src/router.tsx:2097
+#: packages/admin/src/router.tsx:2098
 msgid "Published"
 msgstr "已發佈"
 
@@ -16376,7 +16373,7 @@ msgstr "發佈於 {0}"
 msgid "Published {liveSince}"
 msgstr "已於 {liveSince} 發佈"
 
-#: packages/admin/src/router.tsx:862
+#: packages/admin/src/router.tsx:863
 msgid "Published {total} items"
 msgstr "已發佈 {total} 個項目"
 
@@ -16573,7 +16570,7 @@ msgid "Read your taxonomies and terms"
 msgstr "讀取您的分類法及分類項目"
 
 #: packages/admin/src/components/EntryLockNotice.tsx:96
-#: packages/admin/src/router.tsx:2724
+#: packages/admin/src/router.tsx:2725
 msgid "Read-only"
 msgstr "唯讀"
 
@@ -16687,7 +16684,7 @@ msgstr "正在重新導向至登入頁面..."
 #: packages/admin/src/components/settings/transfer/labels.ts:33
 #: packages/admin/src/components/settings/transfer/labels.ts:90
 #: packages/admin/src/components/Sidebar.tsx:580
-#: packages/admin/src/router.tsx:3837
+#: packages/admin/src/router.tsx:3845
 msgid "Redirects"
 msgstr "重新導向"
 
@@ -16766,7 +16763,7 @@ msgstr "註冊已取消或逾時。請再試一次。"
 #: packages/admin/src/components/PluginManager.tsx:229
 #: packages/admin/src/components/PluginManager.tsx:490
 #: packages/admin/src/components/Sidebar.tsx:669
-#: packages/admin/src/router.tsx:3666
+#: packages/admin/src/router.tsx:3674
 msgid "Registry"
 msgstr "外掛庫"
 
@@ -16775,7 +16772,7 @@ msgstr "外掛庫"
 #: packages/admin/src/components/RelationsPanel.tsx:65
 #: packages/admin/src/components/settings/transfer/labels.ts:14
 #: packages/admin/src/components/settings/transfer/labels.ts:77
-#: packages/admin/src/router.tsx:4169
+#: packages/admin/src/router.tsx:4177
 msgid "Relations"
 msgstr "關聯"
 
@@ -16828,7 +16825,7 @@ msgstr ""
 #: packages/admin/src/components/releases/ReleasesPage.tsx:101
 #: packages/admin/src/components/releases/ReleasesPage.tsx:139
 #: packages/admin/src/components/Sidebar.tsx:504
-#: packages/admin/src/router.tsx:655
+#: packages/admin/src/router.tsx:656
 msgid "Releases"
 msgstr ""
 
@@ -16837,7 +16834,7 @@ msgid "Releases pages"
 msgstr ""
 
 #: packages/admin/src/components/co-editing/SyncStatus.tsx:109
-#: packages/admin/src/router.tsx:2754
+#: packages/admin/src/router.tsx:2755
 msgid "Reload"
 msgstr "重新載入"
 
@@ -16858,7 +16855,7 @@ msgstr ""
 msgid "Reloading preview"
 msgstr ""
 
-#: packages/admin/src/router.tsx:2745
+#: packages/admin/src/router.tsx:2746
 msgid "Reloading the admin"
 msgstr "正在重新載入管理介面"
 
@@ -17678,7 +17675,7 @@ msgstr "已淘汰"
 #: packages/admin/src/components/settings/SidebarsSettings.tsx:92
 #: packages/admin/src/components/ThemeMarketplaceBrowse.tsx:122
 #: packages/admin/src/lib/content-editor-panels.tsx:319
-#: packages/admin/src/router.tsx:4621
+#: packages/admin/src/router.tsx:4629
 #: packages/admin/src/routes/byline-schema.tsx:264
 #: packages/admin/src/routes/calendar.tsx:323
 msgid "Retry"
@@ -17751,7 +17748,7 @@ msgstr ""
 msgid "Reverted {0}"
 msgstr ""
 
-#: packages/admin/src/router.tsx:2147
+#: packages/admin/src/router.tsx:2148
 msgid "Reverted to published version"
 msgstr "已還原至已發佈版本"
 
@@ -17768,7 +17765,7 @@ msgstr "審閱"
 msgid "Review and block publishing, scheduling, and unpublishing content"
 msgstr "審查並阻止內容的發佈、排程與取消發佈"
 
-#: packages/admin/src/components/comments/CommentInbox.tsx:200
+#: packages/admin/src/components/comments/CommentInbox.tsx:244
 msgid "Review and moderate comments across your content."
 msgstr "審查及管理各篇內容的留言。"
 
@@ -17816,8 +17813,8 @@ msgstr "正在檢查…"
 #: packages/admin/src/components/Settings.tsx:84
 #: packages/admin/src/components/settings/ReviewSettings.tsx:84
 #: packages/admin/src/components/tasks/ForMePage.tsx:448
-#: packages/admin/src/router.tsx:3450
-#: packages/admin/src/router.tsx:3451
+#: packages/admin/src/router.tsx:3458
+#: packages/admin/src/router.tsx:3459
 msgid "Reviews"
 msgstr ""
 
@@ -18322,7 +18319,7 @@ msgstr "已移除排程"
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:191
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:299
 #: packages/admin/src/components/releases/release-display.tsx:11
-#: packages/admin/src/router.tsx:2195
+#: packages/admin/src/router.tsx:2196
 msgid "Scheduled"
 msgstr "已排程"
 
@@ -18493,11 +18490,11 @@ msgstr "搜尋要新增的署名…"
 msgid "Search bylines…"
 msgstr "搜尋署名…"
 
-#: packages/admin/src/components/comments/CommentInbox.tsx:212
+#: packages/admin/src/components/comments/CommentInbox.tsx:256
 msgid "Search comments"
 msgstr "搜尋留言"
 
-#: packages/admin/src/components/comments/CommentInbox.tsx:194
+#: packages/admin/src/components/comments/CommentInbox.tsx:181
 msgid "Search comments..."
 msgstr "搜尋留言..."
 
@@ -18695,7 +18692,7 @@ msgstr "區段標題"
 #: packages/admin/src/components/settings/transfer/labels.ts:32
 #: packages/admin/src/components/settings/transfer/labels.ts:93
 #: packages/admin/src/components/Sidebar.tsx:594
-#: packages/admin/src/router.tsx:3973
+#: packages/admin/src/router.tsx:3981
 msgid "Sections"
 msgstr "區段"
 
@@ -18711,7 +18708,7 @@ msgstr "保護您的帳號"
 #: packages/admin/src/components/Settings.tsx:124
 #: packages/admin/src/components/settings/EmailSettings.tsx:261
 #: packages/admin/src/components/settings/EmailSettings.tsx:350
-#: packages/admin/src/router.tsx:3462
+#: packages/admin/src/router.tsx:3470
 msgid "Security"
 msgstr "安全性"
 
@@ -18753,7 +18750,7 @@ msgstr "發生安全性錯誤。請確認您使用安全連線。"
 #: packages/admin/src/components/Settings.tsx:120
 #: packages/admin/src/components/settings/SecuritySettings.tsx:110
 #: packages/admin/src/components/settings/SecuritySettings.tsx:132
-#: packages/admin/src/router.tsx:3461
+#: packages/admin/src/router.tsx:3469
 msgid "Security Settings"
 msgstr "安全性設定"
 
@@ -18829,7 +18826,7 @@ msgstr "驗證前請先選取版本"
 msgid "Select all"
 msgstr ""
 
-#: packages/admin/src/components/comments/CommentInbox.tsx:361
+#: packages/admin/src/components/comments/CommentInbox.tsx:416
 #: packages/admin/src/components/ContentList.tsx:802
 msgid "Select all on this page"
 msgstr "選取這個頁面上的全部項目"
@@ -18850,10 +18847,9 @@ msgstr "請至少選取一個內容項目。"
 msgid "Select column"
 msgstr "選取欄"
 
-#. placeholder {0}: comment.authorName
-#: packages/admin/src/components/comments/CommentInbox.tsx:548
-msgid "Select comment by {0}"
-msgstr "選取 {0} 的留言"
+#: packages/admin/src/components/comments/CommentInbox.tsx:526
+msgid "Select comment by {author}"
+msgstr ""
 
 #: packages/admin/src/components/ContentPickerModal.tsx:219
 msgid "Select content"
@@ -18996,7 +18992,7 @@ msgstr ""
 #: packages/admin/src/components/Settings.tsx:131
 #: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:219
 #: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:241
-#: packages/admin/src/router.tsx:3486
+#: packages/admin/src/router.tsx:3494
 msgid "Self-Signup Domains"
 msgstr "開放自行註冊的網域"
 
@@ -19099,7 +19095,7 @@ msgstr ""
 #: packages/admin/src/components/ContentTypeEditor.tsx:716
 #: packages/admin/src/components/Settings.tsx:78
 #: packages/admin/src/lib/editor-sections.ts:37
-#: packages/admin/src/router.tsx:3609
+#: packages/admin/src/router.tsx:3617
 msgid "SEO"
 msgstr "SEO"
 
@@ -19110,7 +19106,7 @@ msgid "SEO settings"
 msgstr "SEO 設定"
 
 #: packages/admin/src/components/settings/SeoSettings.tsx:134
-#: packages/admin/src/router.tsx:3608
+#: packages/admin/src/router.tsx:3616
 msgid "SEO Settings"
 msgstr "SEO 設定"
 
@@ -19226,7 +19222,7 @@ msgstr "正在設定…"
 #: packages/admin/src/components/Settings.tsx:56
 #: packages/admin/src/components/Sidebar.tsx:685
 #: packages/admin/src/components/WordPressImport.tsx:1893
-#: packages/admin/src/router.tsx:3400
+#: packages/admin/src/router.tsx:3408
 #: packages/plugins/forms/src/admin.tsx:910
 msgid "Settings"
 msgstr "設定"
@@ -19244,7 +19240,7 @@ msgstr "讀取設定"
 msgid "Settings saved successfully"
 msgstr "設定已成功儲存"
 
-#: packages/admin/src/router.tsx:510
+#: packages/admin/src/router.tsx:511
 msgid "Setup"
 msgstr "初始設定"
 
@@ -19409,7 +19405,7 @@ msgstr "顯示用來建立內容項目的按鈕"
 
 #: packages/admin/src/components/Settings.tsx:193
 #: packages/admin/src/components/settings/SidebarsSettings.tsx:80
-#: packages/admin/src/router.tsx:3558
+#: packages/admin/src/router.tsx:3566
 msgid "Sidebars"
 msgstr "側邊欄"
 
@@ -19514,7 +19510,7 @@ msgstr ""
 msgid "Sign out everywhere?"
 msgstr ""
 
-#: packages/admin/src/router.tsx:550
+#: packages/admin/src/router.tsx:551
 msgid "Sign up"
 msgstr "註冊"
 
@@ -19628,7 +19624,7 @@ msgstr "網站匯出"
 #: packages/admin/src/components/dashboard/OpsWidgets.tsx:417
 #: packages/admin/src/components/multisite/OrganizationsPage.tsx:165
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:360
-#: packages/admin/src/router.tsx:3855
+#: packages/admin/src/router.tsx:3863
 msgid "Site health"
 msgstr ""
 
@@ -19859,7 +19855,7 @@ msgstr "smtp.example.com"
 
 #: packages/admin/src/components/Settings.tsx:72
 #: packages/admin/src/components/settings/SocialSettings.tsx:89
-#: packages/admin/src/router.tsx:3594
+#: packages/admin/src/router.tsx:3602
 msgid "Social Links"
 msgstr "社群連結"
 
@@ -19876,7 +19872,7 @@ msgstr "社群媒體個人檔案連結"
 msgid "Social Profiles"
 msgstr "社群個人檔案"
 
-#: packages/admin/src/router.tsx:3593
+#: packages/admin/src/router.tsx:3601
 msgid "Social Settings"
 msgstr "社群設定"
 
@@ -19937,7 +19933,7 @@ msgstr ""
 #: packages/admin/src/components/review/ReviewQueue.tsx:66
 #: packages/admin/src/components/tasks/ForMePage.tsx:216
 #: packages/admin/src/components/tasks/ForMePage.tsx:265
-#: packages/admin/src/router.tsx:1354
+#: packages/admin/src/router.tsx:1355
 msgid "Someone"
 msgstr "有人"
 
@@ -19998,8 +19994,8 @@ msgid "spam"
 msgstr "垃圾留言"
 
 #: packages/admin/src/components/comments/CommentDetail.tsx:162
-#: packages/admin/src/components/comments/CommentInbox.tsx:272
-#: packages/admin/src/components/comments/CommentInbox.tsx:318
+#: packages/admin/src/components/comments/CommentInbox.tsx:316
+#: packages/admin/src/components/comments/CommentInbox.tsx:362
 msgid "Spam"
 msgstr "垃圾留言"
 
@@ -20167,7 +20163,7 @@ msgstr "正在停止匯入"
 msgid "Storage not checked"
 msgstr ""
 
-#: packages/admin/src/router.tsx:3649
+#: packages/admin/src/router.tsx:3657
 msgid "Store"
 msgstr ""
 
@@ -20429,7 +20425,7 @@ msgstr ""
 #: packages/admin/src/components/settings/transfer/labels.ts:13
 #: packages/admin/src/components/TaxonomySidebar.tsx:989
 #: packages/admin/src/lib/editor-sections.ts:36
-#: packages/admin/src/router.tsx:3815
+#: packages/admin/src/router.tsx:3823
 msgid "Taxonomies"
 msgstr "分類法"
 
@@ -20626,7 +20622,7 @@ msgstr "{1} 上的 {0} 欄位，用來選取該內容項目連到的項目"
 msgid "The admin shows a language switch and translations only for sites with more than one language."
 msgstr ""
 
-#: packages/admin/src/router.tsx:1287
+#: packages/admin/src/router.tsx:1288
 msgid "The admin was updated"
 msgstr "管理介面已更新"
 
@@ -20967,7 +20963,7 @@ msgstr "套件的內容會寫入這個網站。匯入一旦開始，就無法復
 msgid "The package’s file index is not valid."
 msgstr "套件的檔案索引無效。"
 
-#: packages/admin/src/router.tsx:4635
+#: packages/admin/src/router.tsx:4643
 msgid "The page you're looking for doesn't exist."
 msgstr "您要找的頁面不存在。"
 
@@ -21209,7 +21205,7 @@ msgstr "佈景主題"
 msgid "Theme \"{id}\" not found"
 msgstr "找不到佈景主題「{id}」"
 
-#: packages/admin/src/router.tsx:3766
+#: packages/admin/src/router.tsx:3774
 msgid "Theme Details"
 msgstr "佈景主題詳細資料"
 
@@ -21262,7 +21258,7 @@ msgstr ""
 msgid "These tools remain disabled after installation until you explicitly enable agent access."
 msgstr "安裝後這些工具會維持停用狀態，直到您明確啟用 Agent 存取權為止。"
 
-#: packages/admin/src/router.tsx:1357
+#: packages/admin/src/router.tsx:1358
 msgid "They changed its publishing or schedule, or replaced its draft."
 msgstr "對方變更了這筆內容的發佈狀態或排程，或是替換了草稿。"
 
@@ -21387,7 +21383,7 @@ msgid "This entry changed somewhere else after you opened it."
 msgstr "你開啟這個內容項目後，它已在其他地方變更。"
 
 #: packages/admin/src/components/ContentEditor.tsx:2588
-#: packages/admin/src/router.tsx:1660
+#: packages/admin/src/router.tsx:1661
 msgid "This entry changed somewhere else. Save anyway, or reload to get the newer version."
 msgstr "這個內容項目已在其他地方變更。你可以選擇仍要儲存，或重新載入以取得較新的版本。"
 
@@ -21395,11 +21391,11 @@ msgstr "這個內容項目已在其他地方變更。你可以選擇仍要儲存
 msgid "This entry does not use these fields yet. Add one to edit it."
 msgstr ""
 
-#: packages/admin/src/router.tsx:2711
+#: packages/admin/src/router.tsx:2712
 msgid "This entry doesn't exist or isn't published. Your role can only view published content."
 msgstr "這筆內容不存在或尚未發佈。您的角色只能檢視已發佈的內容。"
 
-#: packages/admin/src/router.tsx:2712
+#: packages/admin/src/router.tsx:2713
 msgid "This entry doesn't exist or was deleted."
 msgstr "這筆內容不存在或已刪除。"
 
@@ -21427,7 +21423,7 @@ msgstr "這筆內容仍在載入中。"
 msgid "This entry was due {lateness} but hasn't published. Scheduled publishing may not be running."
 msgstr "這個內容項目應於 {lateness} 發佈，但尚未發佈。排程發佈功能可能未在執行。"
 
-#: packages/admin/src/router.tsx:2766
+#: packages/admin/src/router.tsx:2767
 msgid "This entry was moved to Trash or deleted"
 msgstr "這筆內容已移至回收桶或已刪除"
 
@@ -21844,7 +21840,7 @@ msgstr "這會永久刪除「{0}」並將其從所有內容中移除。"
 msgid "This will permanently delete \"{0}\". This action cannot be undone."
 msgstr "這會永久刪除「{0}」。此動作無法復原。"
 
-#: packages/admin/src/components/comments/CommentInbox.tsx:469
+#: packages/admin/src/components/comments/CommentInbox.tsx:452
 msgid "This will permanently delete this comment. This action cannot be undone."
 msgstr "這會永久刪除這則留言。此動作無法復原。"
 
@@ -22023,7 +22019,7 @@ msgstr "追蹤各篇內容中的媒體使用位置。"
 #: packages/admin/src/components/Settings.tsx:182
 #: packages/admin/src/components/settings/TransferSettings.tsx:47
 #: packages/admin/src/components/settings/TransferSettings.tsx:80
-#: packages/admin/src/router.tsx:3544
+#: packages/admin/src/router.tsx:3552
 msgid "Transfer"
 msgstr "移轉"
 
@@ -22052,7 +22048,7 @@ msgstr "正在翻譯..."
 #: packages/admin/src/components/MenuEditor.tsx:211
 #: packages/admin/src/components/TaxonomyManager.tsx:1173
 #: packages/admin/src/components/TaxonomySidebar.tsx:870
-#: packages/admin/src/router.tsx:2238
+#: packages/admin/src/router.tsx:2239
 msgid "Translation created"
 msgstr "翻譯已建立"
 
@@ -22070,9 +22066,9 @@ msgid "trash"
 msgstr "回收桶"
 
 #: packages/admin/src/components/comments/CommentDetail.tsx:173
-#: packages/admin/src/components/comments/CommentInbox.tsx:288
-#: packages/admin/src/components/comments/CommentInbox.tsx:329
-#: packages/admin/src/components/comments/CommentInbox.tsx:607
+#: packages/admin/src/components/comments/CommentInbox.tsx:332
+#: packages/admin/src/components/comments/CommentInbox.tsx:373
+#: packages/admin/src/components/comments/CommentInbox.tsx:556
 #: packages/admin/src/components/ContentList.tsx:574
 msgid "Trash"
 msgstr "回收桶"
@@ -22081,7 +22077,7 @@ msgstr "回收桶"
 msgid "Trash is empty"
 msgstr "回收桶是空的"
 
-#: packages/admin/src/components/comments/CommentInbox.tsx:637
+#: packages/admin/src/components/comments/CommentInbox.tsx:605
 msgid "Trash is empty."
 msgstr "回收桶是空的。"
 
@@ -22097,7 +22093,7 @@ msgstr "是/否切換開關"
 msgid "Try a broader media type or clear your filters."
 msgstr "請嘗試更廣泛的媒體類型，或清除篩選條件。"
 
-#: packages/admin/src/components/comments/CommentInbox.tsx:648
+#: packages/admin/src/components/comments/CommentInbox.tsx:616
 msgid "Try a different search or collection filter."
 msgstr "請嘗試其他搜尋字詞或集合篩選條件。"
 
@@ -22131,7 +22127,7 @@ msgstr "再試一次"
 msgid "Try Again"
 msgstr "再試一次"
 
-#: packages/admin/src/router.tsx:1545
+#: packages/admin/src/router.tsx:1546
 msgid "Try again in a moment."
 msgstr "請稍後再試。"
 
@@ -22438,7 +22434,7 @@ msgid "Unpublish {itemLabel}?"
 msgstr ""
 
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:38
-#: packages/admin/src/router.tsx:2122
+#: packages/admin/src/router.tsx:2123
 msgid "Unpublished"
 msgstr "未發佈"
 
@@ -22487,7 +22483,7 @@ msgid "Unschedule"
 msgstr ""
 
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:40
-#: packages/admin/src/router.tsx:2207
+#: packages/admin/src/router.tsx:2208
 msgid "Unscheduled"
 msgstr "未排程"
 
@@ -22729,8 +22725,8 @@ msgstr "上傳或選擇影片"
 
 #: packages/admin/src/components/Settings.tsx:104
 #: packages/admin/src/components/settings/UploadSettings.tsx:113
-#: packages/admin/src/router.tsx:3422
-#: packages/admin/src/router.tsx:3423
+#: packages/admin/src/router.tsx:3430
+#: packages/admin/src/router.tsx:3431
 msgid "Upload rules"
 msgstr ""
 
@@ -23047,7 +23043,7 @@ msgstr "使用者名稱"
 #: packages/admin/src/components/AdminCommandPalette.tsx:232
 #: packages/admin/src/components/Sidebar.tsx:638
 #: packages/admin/src/components/users/UserList.tsx:74
-#: packages/admin/src/router.tsx:3995
+#: packages/admin/src/router.tsx:4003
 msgid "Users"
 msgstr "使用者"
 
@@ -23630,7 +23626,7 @@ msgstr "已更新小工具"
 #: packages/admin/src/components/Sidebar.tsx:587
 #: packages/admin/src/components/Widgets.tsx:456
 #: packages/admin/src/components/WordPressImport.tsx:1241
-#: packages/admin/src/router.tsx:3829
+#: packages/admin/src/router.tsx:3837
 msgid "Widgets"
 msgstr "小工具"
 
@@ -23869,7 +23865,7 @@ msgstr "你需要管理員權限才能移轉這個網站。"
 msgid "You need admin permissions to view this page."
 msgstr "您需要管理員權限才能檢視這個頁面。"
 
-#: packages/admin/src/router.tsx:3356
+#: packages/admin/src/router.tsx:3367
 msgid "You need Editor permissions to moderate comments."
 msgstr "您需要編輯者權限才能審核留言。"
 
@@ -24040,11 +24036,11 @@ msgstr "您的草稿將替換為 {when} 的版本。目前的草稿會保留在 
 msgid "Your earlier edits weren’t kept"
 msgstr "先前的編輯內容未能保留"
 
-#: packages/admin/src/router.tsx:1288
+#: packages/admin/src/router.tsx:1289
 msgid "Your edits are still on this page. Reload it to edit with others."
 msgstr "您的編輯內容仍保留在這個頁面上。請重新載入頁面，以便與他人共同編輯。"
 
-#: packages/admin/src/router.tsx:1509
+#: packages/admin/src/router.tsx:1510
 msgid "Your edits couldn’t be saved, so this didn’t run. Try again."
 msgstr "您的編輯內容無法儲存，因此未執行這項操作。請再試一次。"
 
@@ -24068,7 +24064,7 @@ msgstr "您的 Instagram 使用者名稱"
 msgid "Your last edits weren’t saved"
 msgstr "您最後的編輯內容未能儲存"
 
-#: packages/admin/src/router.tsx:1321
+#: packages/admin/src/router.tsx:1322
 msgid "Your latest edits couldn’t be saved"
 msgstr "您最新的編輯內容無法儲存"
 
@@ -24103,11 +24099,11 @@ msgstr ""
 msgid "Your Role"
 msgstr "您的角色"
 
-#: packages/admin/src/router.tsx:2732
+#: packages/admin/src/router.tsx:2733
 msgid "Your role can edit your own entries only while they are drafts."
 msgstr "您的角色只能在自己的內容仍為草稿時進行編輯。"
 
-#: packages/admin/src/router.tsx:2733
+#: packages/admin/src/router.tsx:2734
 msgid "Your role can't edit this entry."
 msgstr "您的角色無法編輯這筆內容。"
 
@@ -24154,15 +24150,15 @@ msgstr "您的 Twitter/X 代號 (例如 @username)"
 msgid "Your unsaved changes will be lost."
 msgstr "尚未儲存的變更將會遺失。"
 
-#: packages/admin/src/router.tsx:1311
+#: packages/admin/src/router.tsx:1312
 msgid "Your unsaved edits are in a recovery revision"
 msgstr "尚未儲存的編輯內容已存入復原用的內容修訂"
 
-#: packages/admin/src/router.tsx:1296
+#: packages/admin/src/router.tsx:1297
 msgid "Your unsaved edits are in a recovery revision. Reload the page to edit with others."
 msgstr "尚未儲存的編輯內容已存入復原用的內容修訂。請重新載入頁面，以便與他人共同編輯。"
 
-#: packages/admin/src/router.tsx:1300
+#: packages/admin/src/router.tsx:1301
 msgid "Your unsaved edits couldn’t be kept"
 msgstr "尚未儲存的編輯內容未能保留"
 
