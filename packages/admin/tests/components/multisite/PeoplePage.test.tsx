@@ -77,11 +77,11 @@ describe("PeoplePage", () => {
 			</Toasty>,
 		);
 		const ravi = screen.getByRole("row", { name: /Ravi Kumar/ });
-		await expect.element(ravi).toHaveTextContent("Azara (Editor), Svasa Homes (Author)");
+		await expect.element(ravi).toHaveTextContent("EditorAzara, Svasa Homes");
 		await expect
 			.element(screen.getByRole("row", { name: /new\.editor/ }))
 			.toHaveTextContent("Never");
-		await expect.element(screen.getByText("Deployment Admin").first()).toBeVisible();
+		await expect.element(screen.getByText("Group admin").first()).toBeVisible();
 
 		await screen.getByRole("button", { name: "Show Ravi Kumar" }).click();
 		const panel = screen.getByRole("dialog", { name: "Ravi Kumar" });

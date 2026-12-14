@@ -57,7 +57,7 @@ describe("OrganizationsPage", () => {
 		const screen = await renderPage();
 		const row = screen.getByRole("row", { name: /Acme/ });
 		await expect.element(row).toHaveTextContent("acme");
-		await expect.element(row).toHaveTextContent("Admin");
+		await expect.element(row).toHaveTextContent("Company admin");
 		await expect.element(row.getByRole("cell", { name: "2", exact: true })).toBeVisible();
 		await expect.element(row.getByRole("cell", { name: "3", exact: true })).toBeVisible();
 		await screen.getByRole("button", { name: "Open Acme" }).click();

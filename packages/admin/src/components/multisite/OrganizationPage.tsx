@@ -65,6 +65,7 @@ import { DialogError, getMutationError } from "../DialogError.js";
 import { PagedDataTable, type PagedColumn } from "../PagedDataTable.js";
 import { SettingsFrame } from "../settings/SettingsLayout.js";
 import { FILTER_CONTROL_CLASS, FILTER_CONTROL_SIZE, TableToolbarSearch } from "../TableToolbar.js";
+import { RoleBadge, RoleBadgeMenu } from "../users/RoleBadge.js";
 import { useRolesConfig } from "../users/useRolesConfig.js";
 import { AccessSection } from "./AccessSection.js";
 import {
@@ -499,7 +500,7 @@ function SitesSection({ org, state }: { org: OrganizationDetail; state: ListUrlS
 						? t`No sites match.`
 						: org.canManageSites
 							? t`No sites yet. Add one to start publishing.`
-							: t`No sites yet. A deployment Admin can add them.`
+							: t`No sites yet. A Group admin can add them.`
 				}
 				toolbar={
 					<TableToolbar
@@ -815,9 +816,9 @@ function RoleSelect({
 	className?: string;
 }) {
 	const { t } = useLingui();
-	const { roles } = useRolesConfig();
+	const { roles } = useRolesConfig(allowOrgRole ? "site" : "company");
 	const items = Object.fromEntries([
-		...(allowOrgRole ? [[ORG_ROLE_VALUE, t`Organization role`]] : []),
+		...(allowOrgRole ? [[ORG_ROLE_VALUE, t`Company role`]] : []),
 		...roles.map((role) => [String(role.value), role.label]),
 	]);
 	return (
@@ -830,7 +831,7 @@ function RoleSelect({
 			disabled={disabled}
 			className={className}
 		>
-			{allowOrgRole && <Select.Option value={ORG_ROLE_VALUE}>{t`Organization role`}</Select.Option>}
+			{allowOrgRole && <Select.Option value={ORG_ROLE_VALUE}>{t`Company role`}</Select.Option>}
 			{roles.map((role) => (
 				<Select.Option key={role.value} value={String(role.value)}>
 					{role.label}
@@ -846,7 +847,7 @@ function memberLabel(member: OrganizationMember) {
 
 function MembersSection({ org, state }: { org: OrganizationDetail; state: ListUrlState }) {
 	const { t } = useLingui();
-	const { getRoleLabel } = useRolesConfig();
+	const { getRoleLabel } = useRolesConfig("company");
 	const queryClient = useQueryClient();
 	const toastManager = useKumoToastManager();
 	const [adding, setAdding] = React.useState(false);
@@ -883,18 +884,18 @@ function MembersSection({ org, state }: { org: OrganizationDetail; state: ListUr
 			<span className="text-kumo-subtle">{t`Same everywhere`}</span>
 		);
 
-	/** The member's role: a picker of one fixed width, so the actions column lines up. */
-	const roleSelect = (member: OrganizationMember, touch: boolean) =>
+	/** The member's role, changed from the badge's menu. */
+	const roleSelect = (member: OrganizationMember, _touch: boolean) =>
 		org.canManageMembers ? (
-			<RoleSelect
+			<RoleBadgeMenu
+				scope="company"
 				label={t`Role of ${memberLabel(member)}`}
-				value={String(member.role)}
+				role={member.role}
 				disabled={roleMutation.isPending}
-				className={touch ? "min-h-10 w-40" : "w-36"}
-				onChange={(value) => roleMutation.mutate({ userId: member.userId, role: Number(value) })}
+				onChange={(role) => roleMutation.mutate({ userId: member.userId, role })}
 			/>
 		) : (
-			<Badge variant="neutral">{getRoleLabel(member.role)}</Badge>
+			<RoleBadge scope="company" role={member.role} />
 		);
 
 	/** Site roles and Remove; `touch` sizes them for a finger on a phone card. */
@@ -1556,7 +1557,7 @@ function InvitesSection({ org, state }: { org: OrganizationDetail; state: ListUr
 			ids.flatMap((id) => org.teams?.find((team) => team.id === id)?.name ?? []),
 		);
 	const expiryDate = new Intl.DateTimeFormat(i18n.locale, { dateStyle: "medium" });
-	const { getRoleLabel } = useRolesConfig();
+	const { getRoleLabel } = useRolesConfig("company");
 	const queryClient = useQueryClient();
 	const toastManager = useKumoToastManager();
 	const [links, setLinks] = React.useState<Record<string, string>>({});
@@ -1663,7 +1664,8 @@ function InvitesSection({ org, state }: { org: OrganizationDetail; state: ListUr
 			key: "role",
 			label: t`Role`,
 			width: "7rem",
-			render: (invite) => getRoleLabel(invite.role),
+			render: (invite) => <RoleBadge scope="company" role={invite.role} />,
+			title: (invite) => getRoleLabel(invite.role),
 			hideable: true,
 		},
 		...(org.teams && org.teams.length > 0

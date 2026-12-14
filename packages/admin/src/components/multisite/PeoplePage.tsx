@@ -1,6 +1,6 @@
 /**
  * Everyone with access to a multi-site deployment: their organizations and
- * roles, last sign-in, and active sessions. Deployment Admins see everyone
+ * roles, last sign-in, and active sessions. Group admins see everyone
  * and can sign a person out everywhere; organization Admins see the members
  * of the organizations they administer.
  */
@@ -21,6 +21,8 @@ import { DetailsPanel } from "../DetailsPanel.js";
 import { LoadError } from "../LoadError.js";
 import { PagedDataTable, PagedTableSearch, type PagedColumn } from "../PagedDataTable.js";
 import { SettingsFrame } from "../settings/SettingsLayout.js";
+import { RoleBadge } from "../users/RoleBadge.js";
+import { getRoleConfig } from "../users/roleDefinitions.js";
 import { useRolesConfig } from "../users/useRolesConfig.js";
 
 const ROLE_ADMIN = 50;
@@ -31,7 +33,7 @@ function personLabel(person: PersonSummary) {
 
 export function PeoplePage() {
 	const { t, i18n } = useLingui();
-	const { getRoleLabel } = useRolesConfig();
+	const { getRoleLabel } = useRolesConfig("company");
 	const queryClient = useQueryClient();
 	const toastManager = useKumoToastManager();
 	const state = useListUrlState();
@@ -84,9 +86,6 @@ export function PeoplePage() {
 			render: (person) => (
 				<span className="flex min-w-0 items-center gap-2">
 					<span className="truncate">{person.name || <bdi dir="ltr">{person.email}</bdi>}</span>
-					{person.deploymentRole >= ROLE_ADMIN && (
-						<Badge variant="primary">{t`Deployment Admin`}</Badge>
-					)}
 					{person.disabled && <Badge variant="destructive">{t`Disabled`}</Badge>}
 				</span>
 			),
@@ -100,15 +99,34 @@ export function PeoplePage() {
 			hideable: true,
 		},
 		{
+			key: "role",
+			label: t`Role`,
+			width: "10rem",
+			render: (person) => {
+				if (person.deploymentRole >= ROLE_ADMIN)
+					return <RoleBadge scope="group" role={ROLE_ADMIN} />;
+				const top = Math.max(0, ...person.organizations.map((org) => org.role));
+				return top > 0 ? (
+					<RoleBadge scope="company" role={top} />
+				) : (
+					<span className="text-kumo-subtle">{t`No access`}</span>
+				);
+			},
+			title: (person) =>
+				person.deploymentRole >= ROLE_ADMIN
+					? t`Group admin`
+					: person.organizations
+							.map((org) => t`${org.orgName}: ${getRoleLabel(org.role)}`)
+							.join(", "),
+		},
+		{
 			key: "organizations",
-			label: t`Organizations`,
+			label: t`Companies`,
 			render: (person) =>
 				person.organizations.length === 0 ? (
-					<span className="text-kumo-subtle">{t`No organization`}</span>
+					<span className="text-kumo-subtle">{t`No company`}</span>
 				) : (
-					person.organizations
-						.map((org) => t`${org.orgName} (${getRoleLabel(org.role)})`)
-						.join(", ")
+					person.organizations.map((org) => org.orgName).join(", ")
 				),
 			title: (person) => person.organizations.map((org) => org.orgName).join(", "),
 			hideable: true,
@@ -180,9 +198,7 @@ export function PeoplePage() {
 						</div>
 						{(open.deploymentRole >= ROLE_ADMIN || open.disabled) && (
 							<div className="flex flex-wrap gap-2">
-								{open.deploymentRole >= ROLE_ADMIN && (
-									<Badge variant="primary">{t`Deployment Admin`}</Badge>
-								)}
+								{open.deploymentRole >= ROLE_ADMIN && <RoleBadge scope="group" role={ROLE_ADMIN} />}
 								{open.disabled && <Badge variant="destructive">{t`Disabled`}</Badge>}
 							</div>
 						)}
@@ -202,10 +218,10 @@ export function PeoplePage() {
 												>
 													{org.orgName}
 												</Link>
-												<Badge variant="neutral">{getRoleLabel(org.role)}</Badge>
+												<RoleBadge scope="company" role={org.role} />
 												{org.siteRoles.map((siteRole) => (
 													<span key={siteRole.siteId} className="block text-xs text-kumo-subtle">
-														{t`${siteRole.siteName}: ${getRoleLabel(siteRole.role)}`}
+														{t`${siteRole.siteName}: ${t(getRoleConfig(siteRole.role).label)}`}
 													</span>
 												))}
 											</li>

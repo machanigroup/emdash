@@ -107,7 +107,7 @@ export interface DashboardProps {
 
 /**
  * Admin dashboard: a greeting, what needs attention, the site's operations at a
- * glance, and for Deployment Admins every company of the group.
+ * glance, and for Group admins every company of the group.
  */
 export function Dashboard({ manifest }: DashboardProps) {
 	const { t } = useLingui();
