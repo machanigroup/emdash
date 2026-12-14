@@ -1385,6 +1385,14 @@ msgstr "{previewRows} × {previewColumns} 表格"
 msgid "{problems, plural, one {# problem} other {# problems}}"
 msgstr ""
 
+#: packages/admin/src/components/auth/SignInLayout.tsx:94
+msgid "{provider} confirms it's you and returns you here. No new password."
+msgstr ""
+
+#: packages/admin/src/components/multisite/ProviderSignIn.tsx:48
+msgid "{provider} confirms who you are and sends you back here. We never see your {provider} password."
+msgstr ""
+
 #: packages/admin/src/components/PortableTextEditor.tsx:2091
 #: packages/admin/src/components/PortableTextEditor.tsx:2102
 msgid "{readingTime, plural, one {# min read} other {# min read}}"
@@ -1745,6 +1753,10 @@ msgstr "• 已上傳至您的 EmDash 媒體儲存空間"
 msgid "• URLs in your content are updated automatically"
 msgstr "• 內容中的網址會自動更新"
 
+#: packages/admin/src/components/auth/SignInLayout.tsx:234
+msgid "© {year} {copyright}. All rights reserved."
+msgstr ""
+
 #: packages/admin/src/components/SetupWizard.tsx:296
 #: packages/admin/src/components/SetupWizard.tsx:347
 #: packages/admin/src/components/WordPressImport.tsx:1690
@@ -1979,6 +1991,10 @@ msgstr "有套件檔案與資訊清單不符"
 msgid "A package file is missing"
 msgstr "缺少套件檔案"
 
+#: packages/admin/src/components/LoginPage.tsx:428
+msgid "A passkey uses your device's fingerprint, face, screen lock or security key."
+msgstr ""
+
 #: packages/admin/src/components/ContentSettingsPanel.tsx:193
 #: packages/admin/src/components/ContentSettingsPanel.tsx:244
 #: packages/admin/src/components/ContentSettingsPanel.tsx:270
@@ -2083,6 +2099,10 @@ msgstr "關於焦點"
 #: packages/admin/src/components/BylineFilter.tsx:185
 msgid "About inferred bylines"
 msgstr "關於自動推定的署名"
+
+#: packages/admin/src/components/auth/SignInLayout.tsx:121
+msgid "About this admin"
+msgstr ""
 
 #: packages/admin/src/components/CapabilityConsentDialog.tsx:351
 msgid "Accept & Install"
@@ -3541,16 +3561,16 @@ msgid "Audit history"
 msgstr ""
 
 #. placeholder {0}: error.message
-#: packages/admin/src/components/auth/PasskeyLogin.tsx:274
+#: packages/admin/src/components/auth/PasskeyLogin.tsx:283
 #: packages/admin/src/components/auth/PasskeyRegistration.tsx:439
 msgid "Authentication error: {0}"
 msgstr "驗證錯誤: {0}"
 
-#: packages/admin/src/components/LoginPage.tsx:219
+#: packages/admin/src/components/LoginPage.tsx:251
 msgid "Authentication error: {error}"
 msgstr "驗證錯誤: {error}"
 
-#: packages/admin/src/components/auth/PasskeyLogin.tsx:251
+#: packages/admin/src/components/auth/PasskeyLogin.tsx:260
 msgid "Authentication failed"
 msgstr "驗證失敗"
 
@@ -3559,7 +3579,7 @@ msgstr "驗證失敗"
 msgid "Authentication is managed by an external provider ({0}). Passkey settings are not available when using external authentication."
 msgstr "身分驗證由外部服務提供者 ({0}) 管理。使用外部驗證時，無法使用通行密鑰設定。"
 
-#: packages/admin/src/components/auth/PasskeyLogin.tsx:258
+#: packages/admin/src/components/auth/PasskeyLogin.tsx:267
 msgid "Authentication was cancelled or timed out. Please try again."
 msgstr "身分驗證已取消或逾時。請再試一次。"
 
@@ -3728,10 +3748,7 @@ msgid "Back to editing."
 msgstr "已返回編輯。"
 
 #: packages/admin/src/components/InviteAcceptPage.tsx:203
-#: packages/admin/src/components/LoginPage.tsx:120
-#: packages/admin/src/components/LoginPage.tsx:157
-#: packages/admin/src/components/LoginPage.tsx:360
-#: packages/admin/src/components/MagicLinkConfirmPage.tsx:92
+#: packages/admin/src/components/MagicLinkConfirmPage.tsx:89
 #: packages/admin/src/components/SignupPage.tsx:307
 msgid "Back to login"
 msgstr "返回登入頁面"
@@ -4094,6 +4111,10 @@ msgstr "可以檢視內容"
 #: packages/admin/src/components/co-editing/SyncStatus.tsx:150
 msgid "Can’t reach EmDash"
 msgstr "無法連線至 EmDash"
+
+#: packages/admin/src/components/auth/SignInLayout.tsx:217
+msgid "Can't sign in? {contact} with your name, your company and the email address you tried."
+msgstr ""
 
 #: packages/admin/src/components/BulkTagDialog.tsx:325
 #: packages/admin/src/components/BulkTagDialog.tsx:506
@@ -4483,6 +4504,10 @@ msgstr "請檢查 astro.config.mjs 中的 registry.policy.minimumReleaseAgeExclu
 msgid "Check Site"
 msgstr "檢查網站"
 
+#: packages/admin/src/components/LoginPage.tsx:221
+msgid "Check that you chose the account your invitation was sent to, or ask your administrator to invite you."
+msgstr ""
+
 #: packages/admin/src/components/block-field-notes.tsx:52
 msgid "Check the format"
 msgstr "請檢查格式"
@@ -4495,7 +4520,7 @@ msgstr "請檢查伺服器記錄，再使用媒體使用情況復原 API 處理�
 msgid "Check your connection and try again."
 msgstr "請檢查連線後再試一次。"
 
-#: packages/admin/src/components/LoginPage.tsx:102
+#: packages/admin/src/components/LoginPage.tsx:332
 #: packages/admin/src/components/SignupPage.tsx:151
 #: packages/admin/src/components/SignupPage.tsx:427
 msgid "Check your email"
@@ -4722,6 +4747,10 @@ msgstr "選擇要上傳的檔案"
 msgid "Choose from media"
 msgstr ""
 
+#: packages/admin/src/components/auth/SignInLayout.tsx:88
+msgid "Choose how to sign in"
+msgstr ""
+
 #: packages/admin/src/components/block-field-notes.tsx:55
 msgid "Choose one of the options"
 msgstr "請從選項中擇一"
@@ -4738,6 +4767,10 @@ msgstr "選擇替換圖片"
 #: packages/admin/src/components/settings/EmailSettings.tsx:439
 msgid "Choose SMTP above or install an email provider plugin to enable email features like invitations, magic links, and password recovery."
 msgstr "請在上方選取 SMTP，或安裝電子郵件供應商外掛，以啟用邀請、快速登入連結與密碼復原等電子郵件功能。"
+
+#: packages/admin/src/components/auth/SignInLayout.tsx:85
+msgid "Choose the account your invitation was sent to on {provider}'s page."
+msgstr ""
 
 #: packages/admin/src/components/PublishingDateTimeEditor.tsx:686
 msgid "Choose the date this entry shows as published."
@@ -4875,10 +4908,6 @@ msgstr "請點擊下方按鈕以登入："
 #: packages/admin/src/components/SignupPage.tsx:158
 msgid "Click the link in the email to continue setting up your account."
 msgstr "按一下電子郵件中的連結，以繼續設定帳號。"
-
-#: packages/admin/src/components/LoginPage.tsx:115
-msgid "Click the link in the email to sign in."
-msgstr "按一下電子郵件中的連結以登入。"
 
 #: packages/admin/src/locales/emails.ts:99
 msgid "Click this link to create your account:"
@@ -5089,6 +5118,11 @@ msgstr "欄"
 #: packages/admin/src/components/editor/TableControls.tsx:29
 msgid "Columns distributed evenly"
 msgstr "已平均分配欄寬"
+
+#: packages/admin/src/components/auth/SignInLayout.tsx:93
+#: packages/admin/src/components/auth/SignInLayout.tsx:97
+msgid "Come back signed in"
+msgstr ""
 
 #: packages/admin/src/components/Dashboard.tsx:1244
 #: packages/admin/src/components/Dashboard.tsx:1247
@@ -5543,7 +5577,7 @@ msgid "Content Write"
 msgstr "寫入內容"
 
 #: packages/admin/src/components/auth/PasskeyRegistration.tsx:275
-#: packages/admin/src/components/MagicLinkConfirmPage.tsx:82
+#: packages/admin/src/components/MagicLinkConfirmPage.tsx:74
 #: packages/admin/src/components/SignupPage.tsx:112
 msgid "Continue"
 msgstr "繼續"
@@ -5566,7 +5600,7 @@ msgstr "接續編號"
 msgid "Continue on {handoverHost}"
 msgstr "前往 {handoverHost} 繼續"
 
-#: packages/admin/src/components/MagicLinkConfirmPage.tsx:72
+#: packages/admin/src/components/MagicLinkConfirmPage.tsx:61
 msgid "Continue to finish signing in. The link works only once."
 msgstr "繼續以完成登入。這個連結只能使用一次。"
 
@@ -5574,14 +5608,14 @@ msgstr "繼續以完成登入。這個連結只能使用一次。"
 msgid "Continue to import"
 msgstr "繼續匯入"
 
-#. placeholder {0}: activeProviderEntry.label
-#: packages/admin/src/components/LoginPage.tsx:244
-msgid "Continue with {0}."
-msgstr "使用 {0} 繼續。"
-
-#: packages/admin/src/components/multisite/ProviderSignIn.tsx:31
+#: packages/admin/src/components/LoginPage.tsx:394
+#: packages/admin/src/components/multisite/ProviderSignIn.tsx:43
 #: packages/admin/src/components/settings/ReauthenticateDialog.tsx:82
 msgid "Continue with {name}"
+msgstr ""
+
+#: packages/admin/src/components/auth/SignInLayout.tsx:84
+msgid "Continue with {provider}"
 msgstr ""
 
 #: packages/admin/src/components/auth/PasskeyRegistration.tsx:674
@@ -6176,7 +6210,7 @@ msgstr "建立權杖"
 msgid "Create Widget Area"
 msgstr "建立小工具區域"
 
-#: packages/admin/src/components/SetupWizard.tsx:637
+#: packages/admin/src/components/SetupWizard.tsx:638
 msgid "Create your account"
 msgstr "建立您的帳號"
 
@@ -7292,7 +7326,7 @@ msgstr "網域已更新"
 msgid "Domains"
 msgstr ""
 
-#: packages/admin/src/components/LoginPage.tsx:375
+#: packages/admin/src/components/LoginPage.tsx:302
 msgid "Don't have an account? <0>Sign up</0>"
 msgstr "還沒有帳號嗎？<0>註冊</0>"
 
@@ -7844,10 +7878,18 @@ msgstr ""
 msgid "Edit that entry"
 msgstr ""
 
+#: packages/admin/src/components/auth/SignInLayout.tsx:106
+msgid "Edit the site"
+msgstr ""
+
 #: packages/admin/src/components/editor/PluginBlockNode.tsx:380
 #: packages/admin/src/components/editor/PluginBlockNode.tsx:381
 msgid "Edit URL"
 msgstr "編輯網址"
+
+#: packages/admin/src/components/auth/SignInLayout.tsx:102
+msgid "Edit your sites"
+msgstr ""
 
 #: packages/admin/src/components/revisions/change-labels.ts:137
 msgid "Edited “{snippet}”"
@@ -7987,7 +8029,7 @@ msgstr "em1.…"
 msgid "Email"
 msgstr "電子郵件"
 
-#: packages/admin/src/components/LoginPage.tsx:130
+#: packages/admin/src/components/LoginPage.tsx:106
 #: packages/admin/src/components/SignupPage.tsx:87
 #: packages/admin/src/components/users/InviteUserModal.tsx:183
 msgid "Email address"
@@ -8013,6 +8055,11 @@ msgstr "電子郵件為必填"
 
 #: packages/admin/src/components/settings/SessionList.tsx:21
 msgid "Email link"
+msgstr ""
+
+#: packages/admin/src/components/LoginPage.tsx:314
+#: packages/admin/src/components/LoginPage.tsx:411
+msgid "Email me a sign-in link"
 msgstr ""
 
 #: packages/admin/src/components/settings/EmailSettings.tsx:477
@@ -8522,6 +8569,10 @@ msgstr ""
 
 #: packages/admin/src/components/multisite/RolesSection.tsx:244
 msgid "Every collection"
+msgstr ""
+
+#: packages/admin/src/components/auth/SignInLayout.tsx:74
+msgid "Every company's website, written and published in one place."
 msgstr ""
 
 #: packages/admin/src/components/releases/ReleasePanel.tsx:395
@@ -9228,7 +9279,7 @@ msgstr "無法取得允許的網域"
 msgid "Failed to fetch API tokens"
 msgstr "無法取得 API 權杖"
 
-#: packages/admin/src/lib/api/client.ts:419
+#: packages/admin/src/lib/api/client.ts:421
 msgid "Failed to fetch auth mode"
 msgstr "無法擷取驗證模式"
 
@@ -9486,7 +9537,7 @@ msgstr "無法產生預覽"
 msgid "Failed to generate preview URL"
 msgstr "產生預覽網址失敗"
 
-#: packages/admin/src/components/auth/PasskeyLogin.tsx:173
+#: packages/admin/src/components/auth/PasskeyLogin.tsx:182
 msgid "Failed to get authentication options"
 msgstr "無法取得驗證選項"
 
@@ -10130,8 +10181,8 @@ msgstr "無法排程發佈內容"
 msgid "Failed to schedule the release"
 msgstr ""
 
-#: packages/admin/src/components/LoginPage.tsx:71
-#: packages/admin/src/components/LoginPage.tsx:76
+#: packages/admin/src/components/LoginPage.tsx:96
+#: packages/admin/src/components/LoginPage.tsx:148
 msgid "Failed to send magic link"
 msgstr "無法傳送快速登入連結"
 
@@ -10378,7 +10429,7 @@ msgstr ""
 msgid "Failed to upload to provider"
 msgstr "無法上傳至服務提供者"
 
-#: packages/admin/src/components/auth/PasskeyLogin.tsx:245
+#: packages/admin/src/components/auth/PasskeyLogin.tsx:254
 msgid "Failed to verify authentication"
 msgstr "無法驗證身分"
 
@@ -10617,6 +10668,10 @@ msgstr ""
 msgid "Finish any current edits."
 msgstr "完成目前正在進行的編輯。"
 
+#: packages/admin/src/components/MagicLinkConfirmPage.tsx:59
+msgid "Finish signing in"
+msgstr ""
+
 #: packages/admin/src/components/ListPaginationFooter.tsx:109
 #: packages/admin/src/components/MediaPickerModal.tsx:1727
 #: packages/admin/src/components/multisite/RolesSection.tsx:199
@@ -10761,9 +10816,21 @@ msgstr ""
 msgid "For me"
 msgstr ""
 
+#: packages/admin/src/components/auth/SignInLayout.tsx:78
+msgid "For staff of {copyright} companies who look after their website's pages, news, projects and photos. Invitation only."
+msgstr ""
+
 #: packages/admin/src/components/WordPressImport.tsx:70
 msgid "For the best import experience, install the <0>EmDash Exporter</0> plugin on your WordPress site."
 msgstr "若要獲得最佳匯入體驗，請在 WordPress 網站安裝 <0>EmDash Exporter</0> 外掛。"
+
+#: packages/admin/src/components/auth/SignInLayout.tsx:79
+msgid "For the people who look after these websites' pages, news, projects and photos. Invitation only."
+msgstr ""
+
+#: packages/admin/src/components/auth/SignInLayout.tsx:80
+msgid "For the people who look after this website. Invitation only."
+msgstr ""
 
 #: packages/admin/src/components/PortableTextEditor.tsx:3950
 msgid "Format selection"
@@ -11439,7 +11506,7 @@ msgstr ""
 msgid "Idle drafts"
 msgstr ""
 
-#: packages/admin/src/components/LoginPage.tsx:104
+#: packages/admin/src/components/LoginPage.tsx:334
 msgid "If an account exists for <0>{email}</0>, we've sent a sign-in link."
 msgstr "如果 <0>{email}</0> 有對應的帳號，我們已傳送登入連結。"
 
@@ -11450,6 +11517,10 @@ msgstr ""
 #: packages/admin/src/components/settings/ChangeDomainDialog.tsx:188
 msgid "If the site can't be reached from the internet yet, for example on localhost or behind a login, you can use the address without the check."
 msgstr "如果網站還無法從網際網路連線，例如位於 localhost 或需要登入，你可以略過檢查，直接使用這個網址。"
+
+#: packages/admin/src/components/MagicLinkConfirmPage.tsx:79
+msgid "If you didn't ask for this link, close this page. Nobody can sign in without your email."
+msgstr ""
 
 #: packages/admin/src/locales/emails.ts:111
 msgid "If you didn't request this, you can safely ignore this email."
@@ -12388,7 +12459,7 @@ msgstr ""
 msgid "Landscape"
 msgstr "橫向"
 
-#: packages/admin/src/components/auth/SignInLayout.tsx:23
+#: packages/admin/src/components/auth/SignInLayout.tsx:57
 #: packages/admin/src/components/editor/CodeBlockNode.tsx:286
 #: packages/admin/src/components/Settings.tsx:206
 #: packages/admin/src/components/Settings.tsx:220
@@ -14641,7 +14712,7 @@ msgstr "找不到符合的內容。"
 msgid "No matching media"
 msgstr "沒有符合的媒體"
 
-#: packages/admin/src/components/auth/PasskeyLogin.tsx:261
+#: packages/admin/src/components/auth/PasskeyLogin.tsx:270
 msgid "No matching passkey found for this account."
 msgstr "找不到與這個帳號相符的通行密鑰。"
 
@@ -14859,7 +14930,7 @@ msgstr "目前沒有區段"
 msgid "No SEO description"
 msgstr ""
 
-#: packages/admin/src/components/multisite/ProviderSignIn.tsx:36
+#: packages/admin/src/components/multisite/ProviderSignIn.tsx:54
 msgid "No sign-in provider is configured. Add one to authProviders in the EmDash config."
 msgstr ""
 
@@ -15109,6 +15180,10 @@ msgstr ""
 
 #: packages/plugins/forms/src/admin.tsx:1865
 msgid "Notes"
+msgstr ""
+
+#: packages/admin/src/components/LoginPage.tsx:161
+msgid "Nothing after a few minutes? Check your spam folder, then send it again."
 msgstr ""
 
 #: packages/admin/src/components/calendar/CalendarAgenda.tsx:143
@@ -15451,6 +15526,10 @@ msgstr ""
 msgid "Open the dashboard"
 msgstr "開啟控制台"
 
+#: packages/admin/src/components/LoginPage.tsx:156
+msgid "Open the email we sent you."
+msgstr ""
+
 #: packages/admin/src/locales/emails.ts:117
 msgid "Open the sign-in page at the new address:"
 msgstr "開啟新網址的登入頁面："
@@ -15537,6 +15616,10 @@ msgstr ""
 msgid "Options (one per line)"
 msgstr "選項 (每行一個)"
 
+#: packages/admin/src/components/auth/SignInLayout.tsx:326
+msgid "or"
+msgstr ""
+
 #: packages/admin/src/components/MediaUploadDialog.tsx:390
 msgid "Or browse files from your computer"
 msgstr "或瀏覽電腦中的檔案"
@@ -15550,7 +15633,6 @@ msgid "or connect by URL"
 msgstr "或透過網址連線"
 
 #: packages/admin/src/components/InviteAcceptPage.tsx:126
-#: packages/admin/src/components/LoginPage.tsx:310
 #: packages/admin/src/components/SetupWizard.tsx:376
 msgid "Or continue with"
 msgstr "或繼續使用"
@@ -15612,6 +15694,11 @@ msgstr ""
 #: packages/admin/src/components/JsonShapeField.tsx:554
 #: packages/admin/src/components/JsonShapeField.tsx:565
 msgid "Other values"
+msgstr ""
+
+#: packages/admin/src/components/LoginPage.tsx:135
+#: packages/admin/src/components/LoginPage.tsx:364
+msgid "Other ways to sign in"
 msgstr ""
 
 #: packages/admin/src/components/editor/DocumentOutline.tsx:242
@@ -15804,7 +15891,7 @@ msgstr "通行密鑰是安全且無須密碼的帳號登入方式。您可以為
 msgid "Passkeys from the old address don't work there. Sign in with an email link, then add a passkey in Security settings."
 msgstr "舊網址的通行密鑰無法在新網址使用。請透過電子郵件連結登入，再到 [安全性] 設定中新增通行密鑰。"
 
-#: packages/admin/src/components/auth/PasskeyLogin.tsx:297
+#: packages/admin/src/components/auth/PasskeyLogin.tsx:306
 #: packages/admin/src/components/auth/PasskeyRegistration.tsx:476
 msgid "Passkeys Not Available Here"
 msgstr "此處無法使用通行密鑰"
@@ -15829,7 +15916,7 @@ msgstr "通行密鑰只能在建立時的網址使用。請前往 {handoverHost}
 msgid "Passkeys require a <0>secure context</0>: use <1>HTTPS</1>, or open the admin at <2>http://localhost</2> (with your dev port). Plain <3>http://</3> on a custom hostname is not treated as secure, even on loopback."
 msgstr "通行密鑰需要<0>安全環境</0>：請使用 <1>HTTPS</1>，或從 <2>http://localhost</2> 開啟管理介面 (加上開發環境的連接埠)。自訂主機名稱的純 <3>http://</3> 網址，即使指向回送位址，也不視為安全環境。"
 
-#: packages/admin/src/components/auth/PasskeyLogin.tsx:155
+#: packages/admin/src/components/auth/PasskeyLogin.tsx:164
 msgid "Passkeys require HTTPS or http://localhost (with your port); this hostname is not a secure browser context."
 msgstr "通行密鑰需要 HTTPS 或 http://localhost (含您的通訊埠)；這個主機名稱不屬於安全的瀏覽器環境。"
 
@@ -16325,7 +16412,7 @@ msgstr "正在準備這個網站"
 msgid "Preparing to download files from WordPress..."
 msgstr "正在準備從 WordPress 下載檔案…"
 
-#: packages/admin/src/components/auth/PasskeyLogin.tsx:163
+#: packages/admin/src/components/auth/PasskeyLogin.tsx:172
 #: packages/admin/src/components/SetupWizard.tsx:304
 msgid "Preparing..."
 msgstr "正在準備…"
@@ -18926,7 +19013,7 @@ msgstr "區段"
 msgid "Sections could not be loaded."
 msgstr "無法載入區段。"
 
-#: packages/admin/src/components/SetupWizard.tsx:638
+#: packages/admin/src/components/SetupWizard.tsx:639
 msgid "Secure your account"
 msgstr "保護您的帳號"
 
@@ -18966,7 +19053,7 @@ msgstr "通過安全稽核"
 msgid "Security contacts"
 msgstr "安全性聯絡人"
 
-#: packages/admin/src/components/auth/PasskeyLogin.tsx:267
+#: packages/admin/src/components/auth/PasskeyLogin.tsx:276
 #: packages/admin/src/components/auth/PasskeyRegistration.tsx:436
 msgid "Security error. Make sure you're on a secure connection."
 msgstr "發生安全性錯誤。請確認您使用安全連線。"
@@ -19162,6 +19249,10 @@ msgstr ""
 msgid "Select text within one paragraph to comment on it"
 msgstr ""
 
+#: packages/admin/src/components/LoginPage.tsx:157
+msgid "Select the sign-in link. It works once, for 15 minutes."
+msgstr ""
+
 #: packages/admin/src/components/ContentList.tsx:735
 msgid "Select up to 50 posts at a time."
 msgstr "每次最多可選取 50 篇文章。"
@@ -19268,9 +19359,9 @@ msgstr ""
 msgid "Send Invite"
 msgstr "傳送邀請"
 
-#: packages/admin/src/components/LoginPage.tsx:153
-msgid "Send magic link"
-msgstr "傳送快速登入連結"
+#: packages/admin/src/components/LoginPage.tsx:179
+msgid "Send it again"
+msgstr ""
 
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:1493
 msgid "Send me a test"
@@ -19279,6 +19370,10 @@ msgstr ""
 #: packages/admin/src/components/users/UserDetail.tsx:342
 msgid "Send Recovery Link"
 msgstr "傳送復原連結"
+
+#: packages/admin/src/components/LoginPage.tsx:132
+msgid "Send sign-in link"
+msgstr ""
 
 #: packages/admin/src/components/settings/EmailSettings.tsx:410
 msgid "Send Test"
@@ -19304,7 +19399,7 @@ msgstr "寄件者電子郵件地址 (選填)"
 msgid "Sender name (optional)"
 msgstr "寄件者名稱 (選填)"
 
-#: packages/admin/src/components/LoginPage.tsx:153
+#: packages/admin/src/components/LoginPage.tsx:132
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:1493
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:1641
 #: packages/admin/src/components/review/EntryReviewBar.tsx:262
@@ -19326,6 +19421,10 @@ msgstr ""
 #. placeholder {1}: progress.total
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:1303
 msgid "Sent {0} of {1}. Waiting a minute to stay within the email limit..."
+msgstr ""
+
+#: packages/admin/src/components/LoginPage.tsx:150
+msgid "Sent again."
 msgstr ""
 
 #: packages/admin/src/components/ContentSettingsPanel.tsx:1301
@@ -19435,7 +19534,7 @@ msgstr ""
 msgid "Set up your passkey"
 msgstr ""
 
-#: packages/admin/src/components/SetupWizard.tsx:636
+#: packages/admin/src/components/SetupWizard.tsx:637
 msgid "Set up your site"
 msgstr "設定您的網站"
 
@@ -19650,7 +19749,8 @@ msgstr "顯示用來建立內容項目的按鈕"
 msgid "Sidebars"
 msgstr "側邊欄"
 
-#: packages/admin/src/components/LoginPage.tsx:262
+#: packages/admin/src/components/LoginPage.tsx:291
+#: packages/admin/src/components/LoginPage.tsx:372
 #: packages/admin/src/components/SignupPage.tsx:466
 #: packages/admin/src/locales/emails.ts:109
 #: packages/auth-atproto/src/admin.tsx:112
@@ -19675,17 +19775,13 @@ msgstr "登入 {siteName}"
 msgid "Sign in to become the first administrator. Only accounts from {domains} can sign in. Next you'll create companies and their sites."
 msgstr ""
 
-#: packages/admin/src/components/LoginPage.tsx:281
-msgid "Sign in to your site"
-msgstr "登入您的網站"
-
 #: packages/admin/src/locales/emails.ts:155
 msgid "Sign in using {email}."
 msgstr ""
 
 #. placeholder {0}: activeProviderEntry.label ?? activeProvider
 #. placeholder {0}: provider.label
-#: packages/admin/src/components/LoginPage.tsx:280
+#: packages/admin/src/components/LoginPage.tsx:354
 #: packages/admin/src/components/SetupWizard.tsx:334
 msgid "Sign in with {0}"
 msgstr "使用 {0} 登入"
@@ -19694,17 +19790,7 @@ msgstr "使用 {0} 登入"
 msgid "Sign in with {provider} using {email}."
 msgstr ""
 
-#: packages/admin/src/components/LoginPage.tsx:278
-#: packages/admin/src/components/MagicLinkConfirmPage.tsx:63
-msgid "Sign in with email"
-msgstr "使用電子郵件登入"
-
-#: packages/admin/src/components/LoginPage.tsx:339
-msgid "Sign in with email link"
-msgstr "使用電子郵件連結登入"
-
-#: packages/admin/src/components/auth/PasskeyLogin.tsx:134
-#: packages/admin/src/components/LoginPage.tsx:301
+#: packages/admin/src/components/auth/PasskeyLogin.tsx:143
 msgid "Sign in with Passkey"
 msgstr "使用通行密鑰登入"
 
@@ -19759,11 +19845,15 @@ msgstr "註冊"
 msgid "Sign-in"
 msgstr ""
 
+#: packages/admin/src/components/LoginPage.tsx:240
+msgid "Sign-in didn't finish"
+msgstr ""
+
 #: packages/admin/src/components/settings/SessionList.tsx:20
 msgid "Sign-in provider"
 msgstr ""
 
-#: packages/admin/src/components/LoginPage.tsx:204
+#: packages/admin/src/components/LoginPage.tsx:229
 msgid "Sign-in was cancelled. Try again when you're ready."
 msgstr ""
 
@@ -19793,7 +19883,7 @@ msgstr "已驗證簽署版本"
 msgid "Signed-in sessions"
 msgstr ""
 
-#: packages/admin/src/components/MagicLinkConfirmPage.tsx:56
+#: packages/admin/src/components/MagicLinkConfirmPage.tsx:55
 msgid "Signing in failed. Please try again."
 msgstr "登入失敗。請再試一次。"
 
@@ -20862,6 +20952,10 @@ msgstr "{1} 上的 {0} 欄位，列出連到該內容項目的項目"
 msgid "the {0} field on {1}, which picks entries it links to"
 msgstr "{1} 上的 {0} 欄位，用來選取該內容項目連到的項目"
 
+#: packages/admin/src/components/LoginPage.tsx:158
+msgid "The admin opens, signed in."
+msgstr ""
+
 #: packages/admin/src/components/multisite/SiteSettingsFields.tsx:385
 msgid "The admin shows a language switch and translations only for sites with more than one language."
 msgstr ""
@@ -21097,7 +21191,6 @@ msgstr "上次匯出失敗"
 msgid "The latest media request failed. Showing the previous page."
 msgstr "最新的媒體請求失敗。目前顯示上一頁。"
 
-#: packages/admin/src/components/LoginPage.tsx:116
 #: packages/admin/src/components/SignupPage.tsx:159
 msgid "The link will expire in 15 minutes."
 msgstr "此連結將於 15 分鐘後到期。"
@@ -21482,8 +21575,8 @@ msgstr "佈景主題"
 msgid "There are too many redirects to check them for loops before importing"
 msgstr "重新導向的數量太多，無法在匯入前檢查是否形成循環"
 
-#: packages/admin/src/components/LoginPage.tsx:196
-msgid "There's no invitation for that account. Check that you chose the account your invitation was sent to, or ask your administrator to invite you."
+#: packages/admin/src/components/LoginPage.tsx:239
+msgid "There's no invitation for that account"
 msgstr ""
 
 #: packages/admin/src/components/WordPressImport.tsx:2458
@@ -21781,11 +21874,11 @@ msgstr "這次匯入已開始"
 msgid "This invitation expires on {expiryDate}."
 msgstr ""
 
-#: packages/admin/src/components/LoginPage.tsx:200
+#: packages/admin/src/components/LoginPage.tsx:225
 msgid "This invitation link has expired or was already used. If your invitation is still pending, sign in below; otherwise ask for a new one."
 msgstr ""
 
-#: packages/admin/src/components/LoginPage.tsx:198
+#: packages/admin/src/components/LoginPage.tsx:223
 msgid "This invitation was sent to a different email address. Sign in with the account it was sent to."
 msgstr ""
 
@@ -21808,6 +21901,10 @@ msgstr ""
 #: packages/admin/src/components/editor/LinkDestinationInput.tsx:347
 msgid "This link can't be used. Enter a web address, such as https://example.com."
 msgstr "無法使用這個連結。請輸入網址，例如 https://example.com。"
+
+#: packages/admin/src/components/MagicLinkConfirmPage.tsx:64
+msgid "This link can't sign you in"
+msgstr ""
 
 #: packages/admin/src/locales/emails.ts:110
 msgid "This link expires in 15 minutes."
@@ -21956,11 +22053,11 @@ msgstr ""
 msgid "this shape"
 msgstr ""
 
-#: packages/admin/src/components/MagicLinkConfirmPage.tsx:51
+#: packages/admin/src/components/MagicLinkConfirmPage.tsx:50
 msgid "This sign-in link has expired. Request a new one from the login page."
 msgstr "這個登入連結已過期。請從登入頁面申請新連結。"
 
-#: packages/admin/src/components/MagicLinkConfirmPage.tsx:53
+#: packages/admin/src/components/MagicLinkConfirmPage.tsx:52
 msgid "This sign-in link is invalid or has already been used. Request a new one from the login page."
 msgstr "這個登入連結無效或已使用過。請從登入頁面申請新連結。"
 
@@ -22006,7 +22103,7 @@ msgstr "這個網站尚無內容，因此你可以匯入從其他 EmDash 網站�
 msgid "This site has no images yet. Upload one instead."
 msgstr ""
 
-#: packages/admin/src/components/MagicLinkConfirmPage.tsx:55
+#: packages/admin/src/components/MagicLinkConfirmPage.tsx:54
 msgid "This site has no session storage configured, so sign-in cannot complete. Ask the site administrator to set session.driver in astro.config.mjs."
 msgstr "這個網站未設定工作階段儲存空間，因此無法完成登入。請要求網站管理員在 astro.config.mjs 中設定 session.driver。"
 
@@ -22070,6 +22167,10 @@ msgstr ""
 #: packages/admin/src/components/editor/VideoNode.tsx:253
 msgid "This video can't be played."
 msgstr "無法播放這部影片。"
+
+#: packages/admin/src/components/auth/SignInLayout.tsx:75
+msgid "This website's pages, posts and media, written and published in one place."
+msgstr ""
 
 #: packages/admin/src/components/Widgets.tsx:791
 msgid "This will delete the widget area and all its widgets. This action cannot be undone."
@@ -23161,6 +23262,14 @@ msgstr "請使用 587 (STARTTLS) 或 465 (隱含 TLS)。"
 msgid "Use 63 characters or fewer."
 msgstr "請使用不超過 63 個字元。"
 
+#: packages/admin/src/components/LoginPage.tsx:181
+msgid "Use a different email"
+msgstr ""
+
+#: packages/admin/src/components/LoginPage.tsx:418
+msgid "Use a passkey"
+msgstr ""
+
 #: packages/admin/src/components/auth/PasskeyRegistration.tsx:624
 msgid "Use a security key"
 msgstr "使用安全金鑰"
@@ -23195,8 +23304,17 @@ msgstr "請使用小寫字母、數字和連字號。"
 msgid "Use lowercase letters, numbers, and underscores, starting with a letter."
 msgstr "請以字母開頭，並使用小寫字母、數字和底線。"
 
+#: packages/admin/src/components/LoginPage.tsx:292
+#: packages/admin/src/components/LoginPage.tsx:375
+msgid "Use the account your invitation was sent to."
+msgstr ""
+
 #: packages/admin/src/components/settings/UploadSettings.tsx:178
 msgid "Use the default file types"
+msgstr ""
+
+#: packages/admin/src/components/auth/SignInLayout.tsx:89
+msgid "Use the email address or passkey your invitation was sent to."
 msgstr ""
 
 #: packages/admin/src/components/multisite/AccessSection.tsx:447
@@ -23207,13 +23325,13 @@ msgstr ""
 msgid "Use URL"
 msgstr "使用網址"
 
-#: packages/admin/src/components/auth/PasskeyLogin.tsx:333
+#: packages/admin/src/components/auth/PasskeyLogin.tsx:343
 msgid "Use your device's biometric authentication, security key, or PIN to sign in."
 msgstr "使用裝置的生物特徵辨識、安全金鑰或 PIN 登入。"
 
-#: packages/admin/src/components/LoginPage.tsx:246
-msgid "Use your registered passkey to sign in securely."
-msgstr "使用已註冊的通行密鑰安全登入。"
+#: packages/admin/src/components/LoginPage.tsx:376
+msgid "Use your passkey, or get a sign-in link by email."
+msgstr ""
 
 #: packages/admin/src/components/settings/SeoSettings.tsx:191
 msgid "Used as the fallback Open Graph image when a page has none. Recommended size: 1200×630."
@@ -23367,7 +23485,7 @@ msgstr "正在驗證您的邀請…"
 msgid "Verifying your link..."
 msgstr "正在驗證您的連結…"
 
-#: packages/admin/src/components/auth/PasskeyLogin.tsx:208
+#: packages/admin/src/components/auth/PasskeyLogin.tsx:217
 #: packages/admin/src/components/auth/PasskeyRegistration.tsx:373
 #: packages/admin/src/components/RegistryPluginDetail.tsx:646
 msgid "Verifying..."
@@ -23397,6 +23515,10 @@ msgstr "版本 {0} (使用中)"
 #. placeholder {0}: item.latestVersion
 #: packages/admin/src/components/plugin-store/StorePlugin.tsx:152
 msgid "Version {0} is out. This plugin is built into the CMS, so the update arrives with the next CMS release."
+msgstr ""
+
+#: packages/admin/src/components/auth/SignInLayout.tsx:239
+msgid "Version {build}"
 msgstr ""
 
 #: packages/admin/src/components/revisions/useRevisionView.ts:674
@@ -23559,7 +23681,7 @@ msgstr ""
 msgid "Waiting for my review"
 msgstr ""
 
-#: packages/admin/src/components/auth/PasskeyLogin.tsx:177
+#: packages/admin/src/components/auth/PasskeyLogin.tsx:186
 #: packages/admin/src/components/auth/PasskeyRegistration.tsx:341
 msgid "Waiting for passkey..."
 msgstr "正在等待通行密鑰..."
@@ -23594,9 +23716,9 @@ msgstr "我們無法連線至位於 {0} 的 WordPress 網站。這可能表示�
 msgid "We'll check what import options are available for your site."
 msgstr "我們會檢查您的網站有哪些可用的匯入選項。"
 
-#: packages/admin/src/components/LoginPage.tsx:239
-msgid "We'll send you a link to sign in without a password."
-msgstr "我們會傳送連結給您，讓您不必輸入密碼即可登入。"
+#: packages/admin/src/components/LoginPage.tsx:315
+msgid "We'll send a link that signs you in without a password. It works once and expires in 15 minutes."
+msgstr ""
 
 #: packages/admin/src/components/SignupPage.tsx:26
 msgid "We've sent a verification link to <0>{email}</0>"
@@ -23606,7 +23728,7 @@ msgstr "我們已將驗證連結寄到 <0>{email}</0>"
 msgid "Web address"
 msgstr "網址"
 
-#: packages/admin/src/components/auth/PasskeyLogin.tsx:156
+#: packages/admin/src/components/auth/PasskeyLogin.tsx:165
 #: packages/admin/src/components/auth/PasskeyRegistration.tsx:320
 msgid "WebAuthn is not supported in this browser"
 msgstr "此瀏覽器不支援 WebAuthn"
@@ -23641,6 +23763,10 @@ msgstr "網站"
 #: packages/admin/src/components/BylineFormDialog.tsx:444
 msgid "Website URL"
 msgstr "網站網址"
+
+#: packages/admin/src/components/auth/SignInLayout.tsx:158
+msgid "Websites edited here"
+msgstr ""
 
 #: packages/admin/src/components/dashboard/ContentInsights.tsx:167
 msgid "Week of"
@@ -23683,6 +23809,10 @@ msgstr "接下來會怎麼做？"
 #: packages/admin/src/components/WordPressImport.tsx:2173
 msgid "What happens when you import:"
 msgstr "匯入時會進行下列作業:"
+
+#: packages/admin/src/components/auth/SignInLayout.tsx:138
+msgid "What happens when you sign in"
+msgstr ""
 
 #: packages/admin/src/components/auth/PasskeyRegistration.tsx:235
 msgid "What is a passkey?"
@@ -24134,6 +24264,14 @@ msgstr "您已失去這筆內容的編輯權限。您的編輯內容仍保留在
 msgid "You no longer hold this entry"
 msgstr "你已不再持有這個內容項目的編輯權"
 
+#: packages/admin/src/components/auth/SignInLayout.tsx:103
+msgid "You see the websites you have been given, and nothing else."
+msgstr ""
+
+#: packages/admin/src/components/auth/SignInLayout.tsx:107
+msgid "You see what your role lets you edit, and nothing else."
+msgstr ""
+
 #. placeholder {0}: passkey.name
 #: packages/admin/src/components/settings/PasskeyItem.tsx:181
 msgid "You won't be able to use \"{0}\" to sign in anymore. This action cannot be undone."
@@ -24187,7 +24325,7 @@ msgstr "您目前已離線"
 msgid "You're signed in at {0}"
 msgstr "你已登入 {0}"
 
-#: packages/admin/src/components/SetupWizard.tsx:641
+#: packages/admin/src/components/SetupWizard.tsx:642
 msgid "You're signed in via Cloudflare Access"
 msgstr "您已透過 Cloudflare Access 登入"
 
@@ -24237,11 +24375,11 @@ msgstr ""
 msgid "Your account has been created successfully."
 msgstr "您的帳號已成功建立。"
 
-#: packages/admin/src/components/LoginPage.tsx:202
+#: packages/admin/src/components/LoginPage.tsx:227
 msgid "Your account no longer exists. Ask your administrator to invite you again."
 msgstr ""
 
-#: packages/admin/src/components/auth/PasskeyLogin.tsx:303
+#: packages/admin/src/components/auth/PasskeyLogin.tsx:312
 #: packages/admin/src/components/auth/PasskeyRegistration.tsx:482
 msgid "Your browser doesn't support passkeys. Please use a modern browser like Chrome, Safari, Firefox, or Edge."
 msgstr "您的瀏覽器不支援通行密鑰。請使用 Chrome、Safari、Firefox 或 Edge 等現代瀏覽器。"
@@ -24271,7 +24409,7 @@ msgstr "你的憑證管理程式 (例如 Google Password Manager) 會儲存通�
 msgid "Your credential manager, such as iCloud Keychain, saves it and may sync it to your other devices."
 msgstr "你的憑證管理程式 (例如 iCloud Keychain) 會儲存通行密鑰，也可能同步至其他裝置。"
 
-#: packages/admin/src/components/auth/PasskeyLogin.tsx:264
+#: packages/admin/src/components/auth/PasskeyLogin.tsx:273
 #: packages/admin/src/components/auth/PasskeyRegistration.tsx:433
 msgid "Your device doesn't support the required security features."
 msgstr "您的裝置不支援所需的安全性功能。"
@@ -24347,6 +24485,11 @@ msgstr "您的姓名"
 msgid "Your name (optional)"
 msgstr "您的姓名 (選填)"
 
+#: packages/admin/src/components/LoginPage.tsx:427
+#: packages/admin/src/components/multisite/ProviderSignIn.tsx:49
+msgid "Your provider confirms who you are and sends you back here. We never see your password."
+msgstr ""
+
 #: packages/admin/src/components/multisite/OrganizationsPage.tsx:116
 #: packages/admin/src/locales/emails.ts:150
 msgid "Your role"
@@ -24368,11 +24511,15 @@ msgstr "您的角色無法編輯這筆內容。"
 msgid "Your role does not permit any of the permissions this device requested."
 msgstr "你的角色不允許使用這個裝置要求的任何權限。"
 
+#: packages/admin/src/components/auth/SignInLayout.tsx:98
+msgid "Your sign-in is confirmed and you return here. No new password."
+msgstr ""
+
 #: packages/admin/src/components/auth/SecondFactorGate.tsx:79
 msgid "Your sign-in is more than 5 minutes old. Sign out and sign in again to set up your passkey."
 msgstr ""
 
-#: packages/admin/src/components/LoginPage.tsx:206
+#: packages/admin/src/components/LoginPage.tsx:231
 msgid "Your sign-in took too long. Please try again."
 msgstr ""
 

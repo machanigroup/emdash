@@ -1385,6 +1385,14 @@ msgstr "{previewRows} × {previewColumns} méretű táblázat"
 msgid "{problems, plural, one {# problem} other {# problems}}"
 msgstr ""
 
+#: packages/admin/src/components/auth/SignInLayout.tsx:94
+msgid "{provider} confirms it's you and returns you here. No new password."
+msgstr ""
+
+#: packages/admin/src/components/multisite/ProviderSignIn.tsx:48
+msgid "{provider} confirms who you are and sends you back here. We never see your {provider} password."
+msgstr ""
+
 #: packages/admin/src/components/PortableTextEditor.tsx:2091
 #: packages/admin/src/components/PortableTextEditor.tsx:2102
 msgid "{readingTime, plural, one {# min read} other {# min read}}"
@@ -1745,6 +1753,10 @@ msgstr "• Feltöltés az EmDash médiatáradba"
 msgid "• URLs in your content are updated automatically"
 msgstr "• A tartalomban lévő URL-ek automatikusan frissülnek"
 
+#: packages/admin/src/components/auth/SignInLayout.tsx:234
+msgid "© {year} {copyright}. All rights reserved."
+msgstr ""
+
 #: packages/admin/src/components/SetupWizard.tsx:296
 #: packages/admin/src/components/SetupWizard.tsx:347
 #: packages/admin/src/components/WordPressImport.tsx:1690
@@ -1979,6 +1991,10 @@ msgstr "Egy csomagfájl nem egyezik a jegyzékkel"
 msgid "A package file is missing"
 msgstr "Egy csomagfájl hiányzik"
 
+#: packages/admin/src/components/LoginPage.tsx:428
+msgid "A passkey uses your device's fingerprint, face, screen lock or security key."
+msgstr ""
+
 #: packages/admin/src/components/ContentSettingsPanel.tsx:193
 #: packages/admin/src/components/ContentSettingsPanel.tsx:244
 #: packages/admin/src/components/ContentSettingsPanel.tsx:270
@@ -2083,6 +2099,10 @@ msgstr "A fókuszpontról"
 #: packages/admin/src/components/BylineFilter.tsx:185
 msgid "About inferred bylines"
 msgstr "A kikövetkeztetett szerzőkről"
+
+#: packages/admin/src/components/auth/SignInLayout.tsx:121
+msgid "About this admin"
+msgstr ""
 
 #: packages/admin/src/components/CapabilityConsentDialog.tsx:351
 msgid "Accept & Install"
@@ -3541,16 +3561,16 @@ msgid "Audit history"
 msgstr ""
 
 #. placeholder {0}: error.message
-#: packages/admin/src/components/auth/PasskeyLogin.tsx:274
+#: packages/admin/src/components/auth/PasskeyLogin.tsx:283
 #: packages/admin/src/components/auth/PasskeyRegistration.tsx:439
 msgid "Authentication error: {0}"
 msgstr "Hitelesítési hiba: {0}"
 
-#: packages/admin/src/components/LoginPage.tsx:219
+#: packages/admin/src/components/LoginPage.tsx:251
 msgid "Authentication error: {error}"
 msgstr "Hitelesítési hiba: {error}"
 
-#: packages/admin/src/components/auth/PasskeyLogin.tsx:251
+#: packages/admin/src/components/auth/PasskeyLogin.tsx:260
 msgid "Authentication failed"
 msgstr "A hitelesítés sikertelen"
 
@@ -3559,7 +3579,7 @@ msgstr "A hitelesítés sikertelen"
 msgid "Authentication is managed by an external provider ({0}). Passkey settings are not available when using external authentication."
 msgstr "A hitelesítést külső szolgáltató kezeli ({0}). Külső hitelesítés használatakor a passkey-beállítások nem érhetők el."
 
-#: packages/admin/src/components/auth/PasskeyLogin.tsx:258
+#: packages/admin/src/components/auth/PasskeyLogin.tsx:267
 msgid "Authentication was cancelled or timed out. Please try again."
 msgstr "A hitelesítés megszakadt vagy időtúllépés történt. Próbáld újra."
 
@@ -3728,10 +3748,7 @@ msgid "Back to editing."
 msgstr "Visszatértél a szerkesztéshez."
 
 #: packages/admin/src/components/InviteAcceptPage.tsx:203
-#: packages/admin/src/components/LoginPage.tsx:120
-#: packages/admin/src/components/LoginPage.tsx:157
-#: packages/admin/src/components/LoginPage.tsx:360
-#: packages/admin/src/components/MagicLinkConfirmPage.tsx:92
+#: packages/admin/src/components/MagicLinkConfirmPage.tsx:89
 #: packages/admin/src/components/SignupPage.tsx:307
 msgid "Back to login"
 msgstr "Vissza a bejelentkezéshez"
@@ -4094,6 +4111,10 @@ msgstr "Tartalmat tekinthet meg"
 #: packages/admin/src/components/co-editing/SyncStatus.tsx:150
 msgid "Can’t reach EmDash"
 msgstr "Az EmDash nem érhető el"
+
+#: packages/admin/src/components/auth/SignInLayout.tsx:217
+msgid "Can't sign in? {contact} with your name, your company and the email address you tried."
+msgstr ""
 
 #: packages/admin/src/components/BulkTagDialog.tsx:325
 #: packages/admin/src/components/BulkTagDialog.tsx:506
@@ -4483,6 +4504,10 @@ msgstr "Ellenőrizd a registry.policy.minimumReleaseAgeExclude beállítást az 
 msgid "Check Site"
 msgstr "Weboldal ellenőrzése"
 
+#: packages/admin/src/components/LoginPage.tsx:221
+msgid "Check that you chose the account your invitation was sent to, or ask your administrator to invite you."
+msgstr ""
+
 #: packages/admin/src/components/block-field-notes.tsx:52
 msgid "Check the format"
 msgstr "Ellenőrizd a formátumot"
@@ -4495,7 +4520,7 @@ msgstr "Ellenőrizd a szerver naplóit, majd használd a médiahasználat helyre
 msgid "Check your connection and try again."
 msgstr "Ellenőrizd a kapcsolatot, és próbáld újra."
 
-#: packages/admin/src/components/LoginPage.tsx:102
+#: packages/admin/src/components/LoginPage.tsx:332
 #: packages/admin/src/components/SignupPage.tsx:151
 #: packages/admin/src/components/SignupPage.tsx:427
 msgid "Check your email"
@@ -4722,6 +4747,10 @@ msgstr "Feltöltendő fájlok kiválasztása"
 msgid "Choose from media"
 msgstr ""
 
+#: packages/admin/src/components/auth/SignInLayout.tsx:88
+msgid "Choose how to sign in"
+msgstr ""
+
 #: packages/admin/src/components/block-field-notes.tsx:55
 msgid "Choose one of the options"
 msgstr "Válassz a lehetőségek közül"
@@ -4738,6 +4767,10 @@ msgstr "Cserekép kiválasztása"
 #: packages/admin/src/components/settings/EmailSettings.tsx:439
 msgid "Choose SMTP above or install an email provider plugin to enable email features like invitations, magic links, and password recovery."
 msgstr "Válaszd fent az SMTP-t, vagy telepíts egy e-mail-szolgáltató plugint a meghívók, a bejelentkezési linkek és a jelszó-helyreállítás használatához."
+
+#: packages/admin/src/components/auth/SignInLayout.tsx:85
+msgid "Choose the account your invitation was sent to on {provider}'s page."
+msgstr ""
 
 #: packages/admin/src/components/PublishingDateTimeEditor.tsx:686
 msgid "Choose the date this entry shows as published."
@@ -4875,10 +4908,6 @@ msgstr "A bejelentkezéshez kattints az alábbi gombra:"
 #: packages/admin/src/components/SignupPage.tsx:158
 msgid "Click the link in the email to continue setting up your account."
 msgstr "A fiók beállításának folytatásához kattints az e-mailben lévő linkre."
-
-#: packages/admin/src/components/LoginPage.tsx:115
-msgid "Click the link in the email to sign in."
-msgstr "A bejelentkezéshez kattints az e-mailben lévő linkre."
 
 #: packages/admin/src/locales/emails.ts:99
 msgid "Click this link to create your account:"
@@ -5089,6 +5118,11 @@ msgstr "Oszlopok"
 #: packages/admin/src/components/editor/TableControls.tsx:29
 msgid "Columns distributed evenly"
 msgstr "Oszlopok egyenletesen elosztva"
+
+#: packages/admin/src/components/auth/SignInLayout.tsx:93
+#: packages/admin/src/components/auth/SignInLayout.tsx:97
+msgid "Come back signed in"
+msgstr ""
 
 #: packages/admin/src/components/Dashboard.tsx:1244
 #: packages/admin/src/components/Dashboard.tsx:1247
@@ -5543,7 +5577,7 @@ msgid "Content Write"
 msgstr "Tartalom írása"
 
 #: packages/admin/src/components/auth/PasskeyRegistration.tsx:275
-#: packages/admin/src/components/MagicLinkConfirmPage.tsx:82
+#: packages/admin/src/components/MagicLinkConfirmPage.tsx:74
 #: packages/admin/src/components/SignupPage.tsx:112
 msgid "Continue"
 msgstr "Folytatás"
@@ -5566,7 +5600,7 @@ msgstr "Számozás folytatása"
 msgid "Continue on {handoverHost}"
 msgstr "Folytatás itt: {handoverHost}"
 
-#: packages/admin/src/components/MagicLinkConfirmPage.tsx:72
+#: packages/admin/src/components/MagicLinkConfirmPage.tsx:61
 msgid "Continue to finish signing in. The link works only once."
 msgstr "Folytasd a bejelentkezés befejezéséhez. A hivatkozás csak egyszer használható."
 
@@ -5574,14 +5608,14 @@ msgstr "Folytasd a bejelentkezés befejezéséhez. A hivatkozás csak egyszer ha
 msgid "Continue to import"
 msgstr "Tovább az importáláshoz"
 
-#. placeholder {0}: activeProviderEntry.label
-#: packages/admin/src/components/LoginPage.tsx:244
-msgid "Continue with {0}."
-msgstr "Folytasd ezzel: {0}."
-
-#: packages/admin/src/components/multisite/ProviderSignIn.tsx:31
+#: packages/admin/src/components/LoginPage.tsx:394
+#: packages/admin/src/components/multisite/ProviderSignIn.tsx:43
 #: packages/admin/src/components/settings/ReauthenticateDialog.tsx:82
 msgid "Continue with {name}"
+msgstr ""
+
+#: packages/admin/src/components/auth/SignInLayout.tsx:84
+msgid "Continue with {provider}"
 msgstr ""
 
 #: packages/admin/src/components/auth/PasskeyRegistration.tsx:674
@@ -6176,7 +6210,7 @@ msgstr "Token létrehozása"
 msgid "Create Widget Area"
 msgstr "Widgetterület létrehozása"
 
-#: packages/admin/src/components/SetupWizard.tsx:637
+#: packages/admin/src/components/SetupWizard.tsx:638
 msgid "Create your account"
 msgstr "Fiók létrehozása"
 
@@ -7292,7 +7326,7 @@ msgstr "Domain frissítve"
 msgid "Domains"
 msgstr ""
 
-#: packages/admin/src/components/LoginPage.tsx:375
+#: packages/admin/src/components/LoginPage.tsx:302
 msgid "Don't have an account? <0>Sign up</0>"
 msgstr "Nincs még fiókod? <0>Regisztráció</0>"
 
@@ -7844,10 +7878,18 @@ msgstr ""
 msgid "Edit that entry"
 msgstr ""
 
+#: packages/admin/src/components/auth/SignInLayout.tsx:106
+msgid "Edit the site"
+msgstr ""
+
 #: packages/admin/src/components/editor/PluginBlockNode.tsx:380
 #: packages/admin/src/components/editor/PluginBlockNode.tsx:381
 msgid "Edit URL"
 msgstr "URL szerkesztése"
+
+#: packages/admin/src/components/auth/SignInLayout.tsx:102
+msgid "Edit your sites"
+msgstr ""
 
 #: packages/admin/src/components/revisions/change-labels.ts:137
 msgid "Edited “{snippet}”"
@@ -7987,7 +8029,7 @@ msgstr "em1.…"
 msgid "Email"
 msgstr "E-mail"
 
-#: packages/admin/src/components/LoginPage.tsx:130
+#: packages/admin/src/components/LoginPage.tsx:106
 #: packages/admin/src/components/SignupPage.tsx:87
 #: packages/admin/src/components/users/InviteUserModal.tsx:183
 msgid "Email address"
@@ -8013,6 +8055,11 @@ msgstr "Az e-mail cím kötelező"
 
 #: packages/admin/src/components/settings/SessionList.tsx:21
 msgid "Email link"
+msgstr ""
+
+#: packages/admin/src/components/LoginPage.tsx:314
+#: packages/admin/src/components/LoginPage.tsx:411
+msgid "Email me a sign-in link"
 msgstr ""
 
 #: packages/admin/src/components/settings/EmailSettings.tsx:477
@@ -8522,6 +8569,10 @@ msgstr ""
 
 #: packages/admin/src/components/multisite/RolesSection.tsx:244
 msgid "Every collection"
+msgstr ""
+
+#: packages/admin/src/components/auth/SignInLayout.tsx:74
+msgid "Every company's website, written and published in one place."
 msgstr ""
 
 #: packages/admin/src/components/releases/ReleasePanel.tsx:395
@@ -9228,7 +9279,7 @@ msgstr "Nem sikerült lekérni az engedélyezett domaineket"
 msgid "Failed to fetch API tokens"
 msgstr "Nem sikerült lekérni az API-tokeneket"
 
-#: packages/admin/src/lib/api/client.ts:419
+#: packages/admin/src/lib/api/client.ts:421
 msgid "Failed to fetch auth mode"
 msgstr "Nem sikerült hitelesítési módot lekérni"
 
@@ -9486,7 +9537,7 @@ msgstr "Nem sikerült előnézetet generálni"
 msgid "Failed to generate preview URL"
 msgstr "Nem sikerült előnézeti URL-t generálni"
 
-#: packages/admin/src/components/auth/PasskeyLogin.tsx:173
+#: packages/admin/src/components/auth/PasskeyLogin.tsx:182
 msgid "Failed to get authentication options"
 msgstr "Nem sikerült hitelesítési opciókat lekérni"
 
@@ -10130,8 +10181,8 @@ msgstr "Nem sikerült ütemezni a tartalmat"
 msgid "Failed to schedule the release"
 msgstr ""
 
-#: packages/admin/src/components/LoginPage.tsx:71
-#: packages/admin/src/components/LoginPage.tsx:76
+#: packages/admin/src/components/LoginPage.tsx:96
+#: packages/admin/src/components/LoginPage.tsx:148
 msgid "Failed to send magic link"
 msgstr "Nem sikerült a bejelentkezési link elküldése"
 
@@ -10378,7 +10429,7 @@ msgstr ""
 msgid "Failed to upload to provider"
 msgstr "Nem sikerült feltölteni a szolgáltatóhoz"
 
-#: packages/admin/src/components/auth/PasskeyLogin.tsx:245
+#: packages/admin/src/components/auth/PasskeyLogin.tsx:254
 msgid "Failed to verify authentication"
 msgstr "Nem sikerült a hitelesítést ellenőrizni"
 
@@ -10617,6 +10668,10 @@ msgstr ""
 msgid "Finish any current edits."
 msgstr "Fejezd be a folyamatban lévő szerkesztéseket."
 
+#: packages/admin/src/components/MagicLinkConfirmPage.tsx:59
+msgid "Finish signing in"
+msgstr ""
+
 #: packages/admin/src/components/ListPaginationFooter.tsx:109
 #: packages/admin/src/components/MediaPickerModal.tsx:1727
 #: packages/admin/src/components/multisite/RolesSection.tsx:199
@@ -10761,9 +10816,21 @@ msgstr ""
 msgid "For me"
 msgstr ""
 
+#: packages/admin/src/components/auth/SignInLayout.tsx:78
+msgid "For staff of {copyright} companies who look after their website's pages, news, projects and photos. Invitation only."
+msgstr ""
+
 #: packages/admin/src/components/WordPressImport.tsx:70
 msgid "For the best import experience, install the <0>EmDash Exporter</0> plugin on your WordPress site."
 msgstr "A lehető legjobb importáláshoz telepítsd az <0>EmDash Exporter</0> plugint a WordPress-weboldaladra."
+
+#: packages/admin/src/components/auth/SignInLayout.tsx:79
+msgid "For the people who look after these websites' pages, news, projects and photos. Invitation only."
+msgstr ""
+
+#: packages/admin/src/components/auth/SignInLayout.tsx:80
+msgid "For the people who look after this website. Invitation only."
+msgstr ""
 
 #: packages/admin/src/components/PortableTextEditor.tsx:3950
 msgid "Format selection"
@@ -11439,7 +11506,7 @@ msgstr ""
 msgid "Idle drafts"
 msgstr ""
 
-#: packages/admin/src/components/LoginPage.tsx:104
+#: packages/admin/src/components/LoginPage.tsx:334
 msgid "If an account exists for <0>{email}</0>, we've sent a sign-in link."
 msgstr "Ha létezik fiók ehhez: <0>{email}</0>, elküldtünk egy bejelentkezési linket."
 
@@ -11450,6 +11517,10 @@ msgstr ""
 #: packages/admin/src/components/settings/ChangeDomainDialog.tsx:188
 msgid "If the site can't be reached from the internet yet, for example on localhost or behind a login, you can use the address without the check."
 msgstr "Ha a weboldal még nem érhető el az internetről, például localhoston fut vagy bejelentkezés védi, ellenőrzés nélkül is használhatod a címet."
+
+#: packages/admin/src/components/MagicLinkConfirmPage.tsx:79
+msgid "If you didn't ask for this link, close this page. Nobody can sign in without your email."
+msgstr ""
 
 #: packages/admin/src/locales/emails.ts:111
 msgid "If you didn't request this, you can safely ignore this email."
@@ -12388,7 +12459,7 @@ msgstr ""
 msgid "Landscape"
 msgstr "Fekvő"
 
-#: packages/admin/src/components/auth/SignInLayout.tsx:23
+#: packages/admin/src/components/auth/SignInLayout.tsx:57
 #: packages/admin/src/components/editor/CodeBlockNode.tsx:286
 #: packages/admin/src/components/Settings.tsx:206
 #: packages/admin/src/components/Settings.tsx:220
@@ -14641,7 +14712,7 @@ msgstr "Nem található megfelelő tartalom."
 msgid "No matching media"
 msgstr "Nincs megfelelő média"
 
-#: packages/admin/src/components/auth/PasskeyLogin.tsx:261
+#: packages/admin/src/components/auth/PasskeyLogin.tsx:270
 msgid "No matching passkey found for this account."
 msgstr "Nem található megfelelő passkey ehhez a fiókhoz."
 
@@ -14859,7 +14930,7 @@ msgstr "Még nincsenek szakaszok"
 msgid "No SEO description"
 msgstr ""
 
-#: packages/admin/src/components/multisite/ProviderSignIn.tsx:36
+#: packages/admin/src/components/multisite/ProviderSignIn.tsx:54
 msgid "No sign-in provider is configured. Add one to authProviders in the EmDash config."
 msgstr ""
 
@@ -15109,6 +15180,10 @@ msgstr ""
 
 #: packages/plugins/forms/src/admin.tsx:1865
 msgid "Notes"
+msgstr ""
+
+#: packages/admin/src/components/LoginPage.tsx:161
+msgid "Nothing after a few minutes? Check your spam folder, then send it again."
 msgstr ""
 
 #: packages/admin/src/components/calendar/CalendarAgenda.tsx:143
@@ -15451,6 +15526,10 @@ msgstr ""
 msgid "Open the dashboard"
 msgstr "Vezérlőpult megnyitása"
 
+#: packages/admin/src/components/LoginPage.tsx:156
+msgid "Open the email we sent you."
+msgstr ""
+
 #: packages/admin/src/locales/emails.ts:117
 msgid "Open the sign-in page at the new address:"
 msgstr "Nyisd meg a bejelentkezési oldalt az új címen:"
@@ -15537,6 +15616,10 @@ msgstr ""
 msgid "Options (one per line)"
 msgstr "Opciók (soronként egy)"
 
+#: packages/admin/src/components/auth/SignInLayout.tsx:326
+msgid "or"
+msgstr ""
+
 #: packages/admin/src/components/MediaUploadDialog.tsx:390
 msgid "Or browse files from your computer"
 msgstr "Vagy tallózz fájlokat a számítógépedről"
@@ -15550,7 +15633,6 @@ msgid "or connect by URL"
 msgstr "vagy kapcsolódj URL-cím alapján"
 
 #: packages/admin/src/components/InviteAcceptPage.tsx:126
-#: packages/admin/src/components/LoginPage.tsx:310
 #: packages/admin/src/components/SetupWizard.tsx:376
 msgid "Or continue with"
 msgstr "Vagy folytatás ezzel"
@@ -15612,6 +15694,11 @@ msgstr ""
 #: packages/admin/src/components/JsonShapeField.tsx:554
 #: packages/admin/src/components/JsonShapeField.tsx:565
 msgid "Other values"
+msgstr ""
+
+#: packages/admin/src/components/LoginPage.tsx:135
+#: packages/admin/src/components/LoginPage.tsx:364
+msgid "Other ways to sign in"
 msgstr ""
 
 #: packages/admin/src/components/editor/DocumentOutline.tsx:242
@@ -15804,7 +15891,7 @@ msgstr "A passkey biztonságos, jelszó nélküli bejelentkezési mód. Több pa
 msgid "Passkeys from the old address don't work there. Sign in with an email link, then add a passkey in Security settings."
 msgstr "A régi címhez tartozó passkeyek ott nem működnek. Jelentkezz be e-mailes hivatkozással, majd adj hozzá egy passkeyt a Biztonság beállításainál."
 
-#: packages/admin/src/components/auth/PasskeyLogin.tsx:297
+#: packages/admin/src/components/auth/PasskeyLogin.tsx:306
 #: packages/admin/src/components/auth/PasskeyRegistration.tsx:476
 msgid "Passkeys Not Available Here"
 msgstr "A passkeyek itt nem érhetők el"
@@ -15829,7 +15916,7 @@ msgstr "A passkeyek csak azon a címen működnek, ahol létrehozták őket. Fol
 msgid "Passkeys require a <0>secure context</0>: use <1>HTTPS</1>, or open the admin at <2>http://localhost</2> (with your dev port). Plain <3>http://</3> on a custom hostname is not treated as secure, even on loopback."
 msgstr "A passkeyekhez <0>biztonságos környezet</0> szükséges: használj <1>HTTPS</1>-t, vagy nyisd meg az adminfelületet a <2>http://localhost</2> címen (a fejlesztői porttal). Egyéni hosztnéven a sima <3>http://</3> kapcsolat nem számít biztonságosnak, még visszacsatolási címen sem."
 
-#: packages/admin/src/components/auth/PasskeyLogin.tsx:155
+#: packages/admin/src/components/auth/PasskeyLogin.tsx:164
 msgid "Passkeys require HTTPS or http://localhost (with your port); this hostname is not a secure browser context."
 msgstr "A passkey használatához HTTPS vagy http://localhost szükséges (a saját portoddal); ez a hosztnév nem biztonságos böngészőkörnyezet."
 
@@ -16325,7 +16412,7 @@ msgstr "Weboldal előkészítése"
 msgid "Preparing to download files from WordPress..."
 msgstr "WordPress-fájlok letöltésének előkészítése..."
 
-#: packages/admin/src/components/auth/PasskeyLogin.tsx:163
+#: packages/admin/src/components/auth/PasskeyLogin.tsx:172
 #: packages/admin/src/components/SetupWizard.tsx:304
 msgid "Preparing..."
 msgstr "Előkészítés..."
@@ -18926,7 +19013,7 @@ msgstr "Szakaszok"
 msgid "Sections could not be loaded."
 msgstr "Nem sikerült betölteni a szakaszokat."
 
-#: packages/admin/src/components/SetupWizard.tsx:638
+#: packages/admin/src/components/SetupWizard.tsx:639
 msgid "Secure your account"
 msgstr "Fiók biztonságossá tétele"
 
@@ -18966,7 +19053,7 @@ msgstr "A biztonsági audit sikeres"
 msgid "Security contacts"
 msgstr "Biztonsági kapcsolattartók"
 
-#: packages/admin/src/components/auth/PasskeyLogin.tsx:267
+#: packages/admin/src/components/auth/PasskeyLogin.tsx:276
 #: packages/admin/src/components/auth/PasskeyRegistration.tsx:436
 msgid "Security error. Make sure you're on a secure connection."
 msgstr "Biztonsági hiba. Ellenőrizd, hogy biztonságos kapcsolaton vagy-e."
@@ -19162,6 +19249,10 @@ msgstr ""
 msgid "Select text within one paragraph to comment on it"
 msgstr ""
 
+#: packages/admin/src/components/LoginPage.tsx:157
+msgid "Select the sign-in link. It works once, for 15 minutes."
+msgstr ""
+
 #: packages/admin/src/components/ContentList.tsx:735
 msgid "Select up to 50 posts at a time."
 msgstr "Egyszerre legfeljebb 50 bejegyzést válassz ki."
@@ -19268,9 +19359,9 @@ msgstr ""
 msgid "Send Invite"
 msgstr "Meghívó küldése"
 
-#: packages/admin/src/components/LoginPage.tsx:153
-msgid "Send magic link"
-msgstr "Bejelentkezési link küldése"
+#: packages/admin/src/components/LoginPage.tsx:179
+msgid "Send it again"
+msgstr ""
 
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:1493
 msgid "Send me a test"
@@ -19279,6 +19370,10 @@ msgstr ""
 #: packages/admin/src/components/users/UserDetail.tsx:342
 msgid "Send Recovery Link"
 msgstr "Helyreállítási link küldése"
+
+#: packages/admin/src/components/LoginPage.tsx:132
+msgid "Send sign-in link"
+msgstr ""
 
 #: packages/admin/src/components/settings/EmailSettings.tsx:410
 msgid "Send Test"
@@ -19304,7 +19399,7 @@ msgstr "Feladó e-mail-címe (opcionális)"
 msgid "Sender name (optional)"
 msgstr "Feladó neve (opcionális)"
 
-#: packages/admin/src/components/LoginPage.tsx:153
+#: packages/admin/src/components/LoginPage.tsx:132
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:1493
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:1641
 #: packages/admin/src/components/review/EntryReviewBar.tsx:262
@@ -19326,6 +19421,10 @@ msgstr ""
 #. placeholder {1}: progress.total
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:1303
 msgid "Sent {0} of {1}. Waiting a minute to stay within the email limit..."
+msgstr ""
+
+#: packages/admin/src/components/LoginPage.tsx:150
+msgid "Sent again."
 msgstr ""
 
 #: packages/admin/src/components/ContentSettingsPanel.tsx:1301
@@ -19435,7 +19534,7 @@ msgstr ""
 msgid "Set up your passkey"
 msgstr ""
 
-#: packages/admin/src/components/SetupWizard.tsx:636
+#: packages/admin/src/components/SetupWizard.tsx:637
 msgid "Set up your site"
 msgstr "Weboldal beállítása"
 
@@ -19650,7 +19749,8 @@ msgstr "Gombot jelenít meg új bejegyzés létrehozásához"
 msgid "Sidebars"
 msgstr "Oldalsávok"
 
-#: packages/admin/src/components/LoginPage.tsx:262
+#: packages/admin/src/components/LoginPage.tsx:291
+#: packages/admin/src/components/LoginPage.tsx:372
 #: packages/admin/src/components/SignupPage.tsx:466
 #: packages/admin/src/locales/emails.ts:109
 #: packages/auth-atproto/src/admin.tsx:112
@@ -19675,17 +19775,13 @@ msgstr "Bejelentkezés ide: {siteName}"
 msgid "Sign in to become the first administrator. Only accounts from {domains} can sign in. Next you'll create companies and their sites."
 msgstr ""
 
-#: packages/admin/src/components/LoginPage.tsx:281
-msgid "Sign in to your site"
-msgstr "Bejelentkezés a weboldaladra"
-
 #: packages/admin/src/locales/emails.ts:155
 msgid "Sign in using {email}."
 msgstr ""
 
 #. placeholder {0}: activeProviderEntry.label ?? activeProvider
 #. placeholder {0}: provider.label
-#: packages/admin/src/components/LoginPage.tsx:280
+#: packages/admin/src/components/LoginPage.tsx:354
 #: packages/admin/src/components/SetupWizard.tsx:334
 msgid "Sign in with {0}"
 msgstr "Bejelentkezés ezzel: {0}"
@@ -19694,17 +19790,7 @@ msgstr "Bejelentkezés ezzel: {0}"
 msgid "Sign in with {provider} using {email}."
 msgstr ""
 
-#: packages/admin/src/components/LoginPage.tsx:278
-#: packages/admin/src/components/MagicLinkConfirmPage.tsx:63
-msgid "Sign in with email"
-msgstr "Bejelentkezés e-maillel"
-
-#: packages/admin/src/components/LoginPage.tsx:339
-msgid "Sign in with email link"
-msgstr "Bejelentkezés e-mailes linkkel"
-
-#: packages/admin/src/components/auth/PasskeyLogin.tsx:134
-#: packages/admin/src/components/LoginPage.tsx:301
+#: packages/admin/src/components/auth/PasskeyLogin.tsx:143
 msgid "Sign in with Passkey"
 msgstr "Bejelentkezés passkeyjel"
 
@@ -19759,11 +19845,15 @@ msgstr "Regisztráció"
 msgid "Sign-in"
 msgstr ""
 
+#: packages/admin/src/components/LoginPage.tsx:240
+msgid "Sign-in didn't finish"
+msgstr ""
+
 #: packages/admin/src/components/settings/SessionList.tsx:20
 msgid "Sign-in provider"
 msgstr ""
 
-#: packages/admin/src/components/LoginPage.tsx:204
+#: packages/admin/src/components/LoginPage.tsx:229
 msgid "Sign-in was cancelled. Try again when you're ready."
 msgstr ""
 
@@ -19793,7 +19883,7 @@ msgstr "Aláírt kiadás ellenőrizve"
 msgid "Signed-in sessions"
 msgstr ""
 
-#: packages/admin/src/components/MagicLinkConfirmPage.tsx:56
+#: packages/admin/src/components/MagicLinkConfirmPage.tsx:55
 msgid "Signing in failed. Please try again."
 msgstr "A bejelentkezés sikertelen. Próbáld újra."
 
@@ -20862,6 +20952,10 @@ msgstr "a(z) {1} tartalomtípus {0} mezője, amely az erre hivatkozó bejegyzés
 msgid "the {0} field on {1}, which picks entries it links to"
 msgstr "a(z) {1} tartalomtípus {0} mezője, amely az általa hivatkozott bejegyzéseket választja ki"
 
+#: packages/admin/src/components/LoginPage.tsx:158
+msgid "The admin opens, signed in."
+msgstr ""
+
 #: packages/admin/src/components/multisite/SiteSettingsFields.tsx:385
 msgid "The admin shows a language switch and translations only for sites with more than one language."
 msgstr ""
@@ -21097,7 +21191,6 @@ msgstr "A legutóbbi exportálás sikertelen"
 msgid "The latest media request failed. Showing the previous page."
 msgstr "A legutóbbi médiakérés sikertelen. Az előző oldal jelenik meg."
 
-#: packages/admin/src/components/LoginPage.tsx:116
 #: packages/admin/src/components/SignupPage.tsx:159
 msgid "The link will expire in 15 minutes."
 msgstr "A link 15 perc múlva lejár."
@@ -21482,8 +21575,8 @@ msgstr "Témák"
 msgid "There are too many redirects to check them for loops before importing"
 msgstr "Túl sok átirányítás van ahhoz, hogy importálás előtt ellenőrizzük a körkörös hivatkozásokat"
 
-#: packages/admin/src/components/LoginPage.tsx:196
-msgid "There's no invitation for that account. Check that you chose the account your invitation was sent to, or ask your administrator to invite you."
+#: packages/admin/src/components/LoginPage.tsx:239
+msgid "There's no invitation for that account"
 msgstr ""
 
 #: packages/admin/src/components/WordPressImport.tsx:2458
@@ -21781,11 +21874,11 @@ msgstr "Ez az importálás már elindult"
 msgid "This invitation expires on {expiryDate}."
 msgstr ""
 
-#: packages/admin/src/components/LoginPage.tsx:200
+#: packages/admin/src/components/LoginPage.tsx:225
 msgid "This invitation link has expired or was already used. If your invitation is still pending, sign in below; otherwise ask for a new one."
 msgstr ""
 
-#: packages/admin/src/components/LoginPage.tsx:198
+#: packages/admin/src/components/LoginPage.tsx:223
 msgid "This invitation was sent to a different email address. Sign in with the account it was sent to."
 msgstr ""
 
@@ -21808,6 +21901,10 @@ msgstr ""
 #: packages/admin/src/components/editor/LinkDestinationInput.tsx:347
 msgid "This link can't be used. Enter a web address, such as https://example.com."
 msgstr "Ez a hivatkozás nem használható. Adj meg egy webcímet, például https://example.com."
+
+#: packages/admin/src/components/MagicLinkConfirmPage.tsx:64
+msgid "This link can't sign you in"
+msgstr ""
 
 #: packages/admin/src/locales/emails.ts:110
 msgid "This link expires in 15 minutes."
@@ -21956,11 +22053,11 @@ msgstr ""
 msgid "this shape"
 msgstr ""
 
-#: packages/admin/src/components/MagicLinkConfirmPage.tsx:51
+#: packages/admin/src/components/MagicLinkConfirmPage.tsx:50
 msgid "This sign-in link has expired. Request a new one from the login page."
 msgstr "Ez a bejelentkezési hivatkozás lejárt. Kérj újat a bejelentkezési oldalon."
 
-#: packages/admin/src/components/MagicLinkConfirmPage.tsx:53
+#: packages/admin/src/components/MagicLinkConfirmPage.tsx:52
 msgid "This sign-in link is invalid or has already been used. Request a new one from the login page."
 msgstr "Ez a bejelentkezési hivatkozás érvénytelen, vagy már felhasználták. Kérj újat a bejelentkezési oldalon."
 
@@ -22006,7 +22103,7 @@ msgstr "Ezen a weboldalon még nincs tartalom, ezért importálhatsz egy másik 
 msgid "This site has no images yet. Upload one instead."
 msgstr ""
 
-#: packages/admin/src/components/MagicLinkConfirmPage.tsx:55
+#: packages/admin/src/components/MagicLinkConfirmPage.tsx:54
 msgid "This site has no session storage configured, so sign-in cannot complete. Ask the site administrator to set session.driver in astro.config.mjs."
 msgstr "Ezen a weboldalon nincs beállítva munkamenet-tárolás, ezért a bejelentkezés nem fejezhető be. Kérd meg a weboldal adminisztrátorát, hogy állítsa be a session.driver értékét az astro.config.mjs fájlban."
 
@@ -22070,6 +22167,10 @@ msgstr ""
 #: packages/admin/src/components/editor/VideoNode.tsx:253
 msgid "This video can't be played."
 msgstr "Ez a videó nem játszható le."
+
+#: packages/admin/src/components/auth/SignInLayout.tsx:75
+msgid "This website's pages, posts and media, written and published in one place."
+msgstr ""
 
 #: packages/admin/src/components/Widgets.tsx:791
 msgid "This will delete the widget area and all its widgets. This action cannot be undone."
@@ -23161,6 +23262,14 @@ msgstr "Használd az 587-es (STARTTLS) vagy a 465-ös (implicit TLS) portot."
 msgid "Use 63 characters or fewer."
 msgstr "Legfeljebb 63 karaktert használj."
 
+#: packages/admin/src/components/LoginPage.tsx:181
+msgid "Use a different email"
+msgstr ""
+
+#: packages/admin/src/components/LoginPage.tsx:418
+msgid "Use a passkey"
+msgstr ""
+
 #: packages/admin/src/components/auth/PasskeyRegistration.tsx:624
 msgid "Use a security key"
 msgstr "Biztonsági kulcs használata"
@@ -23195,8 +23304,17 @@ msgstr "Használj kisbetűket, számokat és kötőjeleket."
 msgid "Use lowercase letters, numbers, and underscores, starting with a letter."
 msgstr "Használj kisbetűket, számokat és aláhúzásjeleket, betűvel kezdve."
 
+#: packages/admin/src/components/LoginPage.tsx:292
+#: packages/admin/src/components/LoginPage.tsx:375
+msgid "Use the account your invitation was sent to."
+msgstr ""
+
 #: packages/admin/src/components/settings/UploadSettings.tsx:178
 msgid "Use the default file types"
+msgstr ""
+
+#: packages/admin/src/components/auth/SignInLayout.tsx:89
+msgid "Use the email address or passkey your invitation was sent to."
 msgstr ""
 
 #: packages/admin/src/components/multisite/AccessSection.tsx:447
@@ -23207,13 +23325,13 @@ msgstr ""
 msgid "Use URL"
 msgstr "URL használata"
 
-#: packages/admin/src/components/auth/PasskeyLogin.tsx:333
+#: packages/admin/src/components/auth/PasskeyLogin.tsx:343
 msgid "Use your device's biometric authentication, security key, or PIN to sign in."
 msgstr "A bejelentkezéshez használd az eszköz biometrikus azonosítását, biztonsági kulcsát vagy PIN-kódját."
 
-#: packages/admin/src/components/LoginPage.tsx:246
-msgid "Use your registered passkey to sign in securely."
-msgstr "Használd a regisztrált passkeyedet a biztonságos bejelentkezéshez."
+#: packages/admin/src/components/LoginPage.tsx:376
+msgid "Use your passkey, or get a sign-in link by email."
+msgstr ""
 
 #: packages/admin/src/components/settings/SeoSettings.tsx:191
 msgid "Used as the fallback Open Graph image when a page has none. Recommended size: 1200×630."
@@ -23367,7 +23485,7 @@ msgstr "Meghívó ellenőrzése..."
 msgid "Verifying your link..."
 msgstr "Link ellenőrzése..."
 
-#: packages/admin/src/components/auth/PasskeyLogin.tsx:208
+#: packages/admin/src/components/auth/PasskeyLogin.tsx:217
 #: packages/admin/src/components/auth/PasskeyRegistration.tsx:373
 #: packages/admin/src/components/RegistryPluginDetail.tsx:646
 msgid "Verifying..."
@@ -23397,6 +23515,10 @@ msgstr "{0}. verzió (aktív)"
 #. placeholder {0}: item.latestVersion
 #: packages/admin/src/components/plugin-store/StorePlugin.tsx:152
 msgid "Version {0} is out. This plugin is built into the CMS, so the update arrives with the next CMS release."
+msgstr ""
+
+#: packages/admin/src/components/auth/SignInLayout.tsx:239
+msgid "Version {build}"
 msgstr ""
 
 #: packages/admin/src/components/revisions/useRevisionView.ts:674
@@ -23559,7 +23681,7 @@ msgstr ""
 msgid "Waiting for my review"
 msgstr ""
 
-#: packages/admin/src/components/auth/PasskeyLogin.tsx:177
+#: packages/admin/src/components/auth/PasskeyLogin.tsx:186
 #: packages/admin/src/components/auth/PasskeyRegistration.tsx:341
 msgid "Waiting for passkey..."
 msgstr "Várakozás a passkeyre..."
@@ -23594,9 +23716,9 @@ msgstr "Nem sikerült WordPress weboldalhez kapcsolódni itt: {0}. Ez azt jelent
 msgid "We'll check what import options are available for your site."
 msgstr "Ellenőrizzük, milyen importálási lehetőségek érhetők el a weboldaledhez."
 
-#: packages/admin/src/components/LoginPage.tsx:239
-msgid "We'll send you a link to sign in without a password."
-msgstr "Küldünk egy linket, amellyel jelszó nélkül bejelentkezhetsz."
+#: packages/admin/src/components/LoginPage.tsx:315
+msgid "We'll send a link that signs you in without a password. It works once and expires in 15 minutes."
+msgstr ""
 
 #: packages/admin/src/components/SignupPage.tsx:26
 msgid "We've sent a verification link to <0>{email}</0>"
@@ -23606,7 +23728,7 @@ msgstr "Ellenőrző hivatkozást küldtünk ide: <0>{email}</0>"
 msgid "Web address"
 msgstr "Webcím"
 
-#: packages/admin/src/components/auth/PasskeyLogin.tsx:156
+#: packages/admin/src/components/auth/PasskeyLogin.tsx:165
 #: packages/admin/src/components/auth/PasskeyRegistration.tsx:320
 msgid "WebAuthn is not supported in this browser"
 msgstr "Ez a böngésző nem támogatja a WebAuthn-t"
@@ -23641,6 +23763,10 @@ msgstr "Weboldal"
 #: packages/admin/src/components/BylineFormDialog.tsx:444
 msgid "Website URL"
 msgstr "Weboldal URL"
+
+#: packages/admin/src/components/auth/SignInLayout.tsx:158
+msgid "Websites edited here"
+msgstr ""
 
 #: packages/admin/src/components/dashboard/ContentInsights.tsx:167
 msgid "Week of"
@@ -23683,6 +23809,10 @@ msgstr "Mi történik ezután?"
 #: packages/admin/src/components/WordPressImport.tsx:2173
 msgid "What happens when you import:"
 msgstr "Mi történik importáláskor:"
+
+#: packages/admin/src/components/auth/SignInLayout.tsx:138
+msgid "What happens when you sign in"
+msgstr ""
 
 #: packages/admin/src/components/auth/PasskeyRegistration.tsx:235
 msgid "What is a passkey?"
@@ -24134,6 +24264,14 @@ msgstr "Már nincs jogosultságod a bejegyzés szerkesztéséhez. A módosítás
 msgid "You no longer hold this entry"
 msgstr "Már nem te szerkeszted ezt a bejegyzést"
 
+#: packages/admin/src/components/auth/SignInLayout.tsx:103
+msgid "You see the websites you have been given, and nothing else."
+msgstr ""
+
+#: packages/admin/src/components/auth/SignInLayout.tsx:107
+msgid "You see what your role lets you edit, and nothing else."
+msgstr ""
+
 #. placeholder {0}: passkey.name
 #: packages/admin/src/components/settings/PasskeyItem.tsx:181
 msgid "You won't be able to use \"{0}\" to sign in anymore. This action cannot be undone."
@@ -24187,7 +24325,7 @@ msgstr "Nincs internetkapcsolat"
 msgid "You're signed in at {0}"
 msgstr "Bejelentkeztél ide: {0}"
 
-#: packages/admin/src/components/SetupWizard.tsx:641
+#: packages/admin/src/components/SetupWizard.tsx:642
 msgid "You're signed in via Cloudflare Access"
 msgstr "Cloudflare Accessen keresztül vagy bejelentkezve"
 
@@ -24237,11 +24375,11 @@ msgstr ""
 msgid "Your account has been created successfully."
 msgstr "A fiókod sikeresen létrejött."
 
-#: packages/admin/src/components/LoginPage.tsx:202
+#: packages/admin/src/components/LoginPage.tsx:227
 msgid "Your account no longer exists. Ask your administrator to invite you again."
 msgstr ""
 
-#: packages/admin/src/components/auth/PasskeyLogin.tsx:303
+#: packages/admin/src/components/auth/PasskeyLogin.tsx:312
 #: packages/admin/src/components/auth/PasskeyRegistration.tsx:482
 msgid "Your browser doesn't support passkeys. Please use a modern browser like Chrome, Safari, Firefox, or Edge."
 msgstr "A böngésződ nem támogatja a passkeyeket. Használj modern böngészőt, például Chrome-ot, Safarit, Firefoxot vagy Edge-et."
@@ -24271,7 +24409,7 @@ msgstr "A hitelesítőadat-kezelőd, például a Google Jelszókezelő menti el,
 msgid "Your credential manager, such as iCloud Keychain, saves it and may sync it to your other devices."
 msgstr "A hitelesítőadat-kezelőd, például az iCloud-kulcskarika menti el, és szinkronizálhatja a többi eszközödre."
 
-#: packages/admin/src/components/auth/PasskeyLogin.tsx:264
+#: packages/admin/src/components/auth/PasskeyLogin.tsx:273
 #: packages/admin/src/components/auth/PasskeyRegistration.tsx:433
 msgid "Your device doesn't support the required security features."
 msgstr "Az eszközöd nem támogatja a szükséges biztonsági funkciókat."
@@ -24347,6 +24485,11 @@ msgstr "Neved"
 msgid "Your name (optional)"
 msgstr "Neved (opcionális)"
 
+#: packages/admin/src/components/LoginPage.tsx:427
+#: packages/admin/src/components/multisite/ProviderSignIn.tsx:49
+msgid "Your provider confirms who you are and sends you back here. We never see your password."
+msgstr ""
+
 #: packages/admin/src/components/multisite/OrganizationsPage.tsx:116
 #: packages/admin/src/locales/emails.ts:150
 msgid "Your role"
@@ -24368,11 +24511,15 @@ msgstr "A szerepköröddel nem szerkesztheted ezt a bejegyzést."
 msgid "Your role does not permit any of the permissions this device requested."
 msgstr "A szerepköröd az eszköz által kért engedélyek egyikét sem teszi lehetővé."
 
+#: packages/admin/src/components/auth/SignInLayout.tsx:98
+msgid "Your sign-in is confirmed and you return here. No new password."
+msgstr ""
+
 #: packages/admin/src/components/auth/SecondFactorGate.tsx:79
 msgid "Your sign-in is more than 5 minutes old. Sign out and sign in again to set up your passkey."
 msgstr ""
 
-#: packages/admin/src/components/LoginPage.tsx:206
+#: packages/admin/src/components/LoginPage.tsx:231
 msgid "Your sign-in took too long. Please try again."
 msgstr ""
 
