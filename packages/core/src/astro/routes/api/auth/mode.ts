@@ -18,6 +18,9 @@ import { adminHostSignInDomains } from "../../../../multisite/sign-in.js";
 
 export const prerender = false;
 
+/** At most this many site names go to the sign-in page. */
+const MAX_SIGN_IN_SITES = 50;
+
 export const GET: APIRoute = async ({ locals }) => {
 	const { emdash } = locals;
 
@@ -47,10 +50,22 @@ export const GET: APIRoute = async ({ locals }) => {
 	// through the configured providers.
 	const providersOnly = adminHostSignInDomains(emdash?.config) !== null;
 
+	// The admin host's sign-in page lists the websites edited there. The names
+	// come from the site table hostname routing has already cached.
+	let sites: string[] | undefined;
+	if (providersOnly) {
+		try {
+			sites = (await locals.emdashMultiSite?.router.activeSiteNames())?.slice(0, MAX_SIGN_IN_SITES);
+		} catch {
+			sites = undefined;
+		}
+	}
+
 	return apiSuccess({
 		authMode: authMode.type === "external" ? authMode.providerType : "passkey",
 		signupEnabled: signupEnabled && !providersOnly,
 		providers,
 		...(providersOnly ? { providersOnly: true } : {}),
+		...(sites?.length ? { sites } : {}),
 	});
 };

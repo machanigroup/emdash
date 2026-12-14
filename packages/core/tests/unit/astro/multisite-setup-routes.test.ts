@@ -85,6 +85,25 @@ describe("multi-site admin host setup", () => {
 		expect(body.data.providersOnly).toBe(true);
 	});
 
+	it("lists the active sites' names for the login page on the admin host only", async () => {
+		const request = new Request("https://admin.example.com/_emdash/api/auth/mode");
+		const router = { activeSiteNames: async () => ["Svasa Homes", "Tresa Motors"] };
+		const callMode = (siteId: string) =>
+			runWithContext({ editMode: false, siteId }, () =>
+				authMode({
+					request,
+					url: new URL(request.url),
+					locals: { emdash: { db, config }, emdashMultiSite: { router } },
+				} as never),
+			);
+		const admin = (await (await callMode(CONTROL_PLANE_SITE_ID)).json()) as {
+			data: { sites?: string[] };
+		};
+		expect(admin.data.sites).toEqual(["Svasa Homes", "Tresa Motors"]);
+		const site = (await (await callMode("site-a")).json()) as { data: { sites?: string[] } };
+		expect(site.data.sites).toBeUndefined();
+	});
+
 	it("keeps the usual setup on a site", async () => {
 		const response = await call(status as never, "site-a");
 		const body = (await response.json()) as { data: Record<string, unknown> };
