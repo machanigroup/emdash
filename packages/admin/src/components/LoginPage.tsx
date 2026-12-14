@@ -15,6 +15,7 @@
 
 import { Button, Input, Loader } from "@cloudflare/kumo";
 import { Trans, useLingui } from "@lingui/react/macro";
+import { EnvelopeSimpleIcon, KeyIcon } from "@phosphor-icons/react";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import * as React from "react";
@@ -23,9 +24,10 @@ import { useAdminBranding } from "../lib/admin-branding-context";
 import { apiFetch, fetchAuthMode } from "../lib/api";
 import { useAuthProviderList } from "../lib/auth-provider-context";
 import { sanitizeRedirectUrl } from "../lib/url";
+import { ArrowPrev } from "./ArrowIcons.js";
 import { PasskeyLogin } from "./auth/PasskeyLogin";
-import { SignInLanguageSelect } from "./auth/SignInLayout.js";
-import { BrandLogo, SignInLogo } from "./Logo.js";
+import { SignInDivider, SignInLayout, type SignInStory } from "./auth/SignInLayout.js";
+import { BrandLogo } from "./Logo.js";
 import { ProviderSignIn } from "./multisite/ProviderSignIn.js";
 
 // ============================================================================
@@ -37,91 +39,65 @@ interface LoginPageProps {
 	redirectUrl?: string;
 }
 
-type LoginMethod = "passkey" | "magic-link";
+type LoginView = "start" | "email" | "sent";
 
 // ============================================================================
 // Components
 // ============================================================================
 
+/** Asks the server to email a sign-in link. Resolves to an error message, or null once sent. */
+async function requestMagicLink(email: string, fallback: string): Promise<string | null> {
+	try {
+		const response = await apiFetch("/_emdash/api/auth/magic-link/send", {
+			method: "POST",
+			headers: { "Content-Type": "application/json" },
+			body: JSON.stringify({ email: email.trim().toLowerCase() }),
+		});
+		if (!response.ok) {
+			const body: { error?: { message?: string } } = await response.json().catch(() => ({}));
+			return body?.error?.message || fallback;
+		}
+		return null;
+	} catch (err) {
+		return err instanceof Error ? err.message : fallback;
+	}
+}
+
+function BackButton({ onClick, children }: { onClick: () => void; children: React.ReactNode }) {
+	return (
+		<Button
+			type="button"
+			variant="ghost"
+			className="w-full justify-center"
+			icon={<ArrowPrev aria-hidden="true" />}
+			onClick={onClick}
+		>
+			{children}
+		</Button>
+	);
+}
+
 interface MagicLinkFormProps {
+	email: string;
+	onEmailChange: (email: string) => void;
+	onSent: () => void;
 	onBack: () => void;
 }
 
-function MagicLinkForm({ onBack }: MagicLinkFormProps) {
+function MagicLinkForm({ email, onEmailChange, onSent, onBack }: MagicLinkFormProps) {
 	const { t } = useLingui();
-	const [email, setEmail] = React.useState("");
 	const [isLoading, setIsLoading] = React.useState(false);
 	const [error, setError] = React.useState<string | null>(null);
-	const [sent, setSent] = React.useState(false);
 
 	const handleSubmit = async (e: React.FormEvent) => {
 		e.preventDefault();
 		setError(null);
 		setIsLoading(true);
-
-		try {
-			const response = await apiFetch("/_emdash/api/auth/magic-link/send", {
-				method: "POST",
-				headers: { "Content-Type": "application/json" },
-				body: JSON.stringify({ email: email.trim().toLowerCase() }),
-			});
-
-			if (!response.ok) {
-				const body: { error?: { message?: string } } = await response.json().catch(() => ({}));
-				throw new Error(body?.error?.message || t`Failed to send magic link`);
-			}
-
-			setSent(true);
-		} catch (err) {
-			setError(err instanceof Error ? err.message : t`Failed to send magic link`);
-		} finally {
-			setIsLoading(false);
-		}
+		const failure = await requestMagicLink(email, t`Failed to send magic link`);
+		setIsLoading(false);
+		if (failure) setError(failure);
+		else onSent();
 	};
-
-	if (sent) {
-		return (
-			<div className="space-y-6 text-center">
-				<div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-kumo-brand/10 mx-auto">
-					<svg
-						className="w-8 h-8 text-kumo-link"
-						fill="none"
-						stroke="currentColor"
-						viewBox="0 0 24 24"
-					>
-						<path
-							strokeLinecap="round"
-							strokeLinejoin="round"
-							strokeWidth={2}
-							d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
-						/>
-					</svg>
-				</div>
-
-				<div>
-					<h2 className="text-xl font-semibold">{t`Check your email`}</h2>
-					<p className="text-kumo-subtle mt-2">
-						<Trans>
-							If an account exists for{" "}
-							<span dir="ltr" className="font-medium text-kumo-default">
-								{email}
-							</span>
-							, we've sent a sign-in link.
-						</Trans>
-					</p>
-				</div>
-
-				<div className="text-sm text-kumo-subtle">
-					<p>{t`Click the link in the email to sign in.`}</p>
-					<p className="mt-2">{t`The link will expire in 15 minutes.`}</p>
-				</div>
-
-				<Button variant="outline" onClick={onBack} className="mt-4 w-full justify-center">
-					{t`Back to login`}
-				</Button>
-			</div>
-		);
-	}
 
 	return (
 		<form onSubmit={handleSubmit} className="space-y-4">
@@ -130,7 +106,7 @@ function MagicLinkForm({ onBack }: MagicLinkFormProps) {
 				label={t`Email address`}
 				type="email"
 				value={email}
-				onChange={(e) => setEmail(e.target.value)}
+				onChange={(e) => onEmailChange(e.target.value)}
 				placeholder="you@example.com"
 				className={error ? "border-kumo-danger" : ""}
 				disabled={isLoading}
@@ -140,7 +116,9 @@ function MagicLinkForm({ onBack }: MagicLinkFormProps) {
 			/>
 
 			{error && (
-				<div className="rounded-lg bg-kumo-danger/10 p-3 text-sm text-kumo-danger">{error}</div>
+				<div role="alert" className="rounded-lg bg-kumo-danger/10 p-3 text-sm text-kumo-danger">
+					{error}
+				</div>
 			)}
 
 			<Button
@@ -149,14 +127,60 @@ function MagicLinkForm({ onBack }: MagicLinkFormProps) {
 				variant="primary"
 				loading={isLoading}
 				disabled={!email}
+				icon={<EnvelopeSimpleIcon aria-hidden="true" />}
 			>
-				{isLoading ? t`Sending...` : t`Send magic link`}
+				{isLoading ? t`Sending...` : t`Send sign-in link`}
 			</Button>
 
-			<Button type="button" variant="ghost" className="w-full justify-center" onClick={onBack}>
-				{t`Back to login`}
-			</Button>
+			<BackButton onClick={onBack}>{t`Other ways to sign in`}</BackButton>
 		</form>
+	);
+}
+
+function MagicLinkSent({ email, onBack }: { email: string; onBack: () => void }) {
+	const { t } = useLingui();
+	const [isLoading, setIsLoading] = React.useState(false);
+	const [notice, setNotice] = React.useState<{ ok: boolean; text: string } | null>(null);
+
+	const resend = async () => {
+		setIsLoading(true);
+		setNotice(null);
+		const failure = await requestMagicLink(email, t`Failed to send magic link`);
+		setIsLoading(false);
+		setNotice(failure ? { ok: false, text: failure } : { ok: true, text: t`Sent again.` });
+	};
+
+	return (
+		<div className="space-y-6">
+			<ol className="list-decimal space-y-2 ps-5 text-sm text-kumo-default marker:font-medium">
+				<li>{t`Open the email we sent you.`}</li>
+				<li>{t`Select the sign-in link. It works once, for 15 minutes.`}</li>
+				<li>{t`The admin opens, signed in.`}</li>
+			</ol>
+			<p className="text-sm text-kumo-subtle">
+				{t`Nothing after a few minutes? Check your spam folder, then send it again.`}
+			</p>
+			{notice && (
+				<p
+					role={notice.ok ? "status" : "alert"}
+					className={notice.ok ? "text-sm text-kumo-success" : "text-sm text-kumo-danger"}
+				>
+					{notice.text}
+				</p>
+			)}
+			<div className="space-y-3">
+				<Button
+					type="button"
+					variant="outline"
+					className="w-full justify-center"
+					loading={isLoading}
+					onClick={() => void resend()}
+				>
+					{t`Send it again`}
+				</Button>
+				<BackButton onClick={onBack}>{t`Use a different email`}</BackButton>
+			</div>
+		</div>
 	);
 }
 
@@ -168,9 +192,10 @@ export function LoginPage({ redirectUrl = "/_emdash/admin" }: LoginPageProps) {
 	// Defense-in-depth: sanitize even if the caller already validated
 	const safeRedirectUrl = sanitizeRedirectUrl(redirectUrl);
 	const { t } = useLingui();
-	const { logo: brandLogo, siteName: brandSiteName, loginLogos } = useAdminBranding();
-	const [method, setMethod] = React.useState<LoginMethod>("passkey");
-	const [urlError, setUrlError] = React.useState<string | null>(null);
+	const { logo: brandLogo, siteName: brandSiteName } = useAdminBranding();
+	const [view, setView] = React.useState<LoginView>("start");
+	const [email, setEmail] = React.useState("");
+	const [urlError, setUrlError] = React.useState<{ title: string; message: string } | null>(null);
 	const [activeProvider, setActiveProvider] = React.useState<string | null>(null);
 
 	// Auth provider components from virtual module (via context)
@@ -193,7 +218,7 @@ export function LoginPage({ redirectUrl = "/_emdash/admin" }: LoginPageProps) {
 	const signInErrorMessage = (code: string): string | undefined => {
 		switch (code) {
 			case "signup_not_allowed":
-				return t`There's no invitation for that account. Check that you chose the account your invitation was sent to, or ask your administrator to invite you.`;
+				return t`Check that you chose the account your invitation was sent to, or ask your administrator to invite you.`;
 			case "invite_email_mismatch":
 				return t`This invitation was sent to a different email address. Sign in with the account it was sent to.`;
 			case "invite_invalid":
@@ -209,6 +234,11 @@ export function LoginPage({ redirectUrl = "/_emdash/admin" }: LoginPageProps) {
 		}
 	};
 
+	const signInErrorTitle = (code: string): string =>
+		code === "signup_not_allowed"
+			? t`There's no invitation for that account`
+			: t`Sign-in didn't finish`;
+
 	// Check for error in URL (from OAuth/provider redirect)
 	React.useEffect(() => {
 		const params = new URLSearchParams(window.location.search);
@@ -216,7 +246,10 @@ export function LoginPage({ redirectUrl = "/_emdash/admin" }: LoginPageProps) {
 		const message = params.get("message");
 
 		if (error) {
-			setUrlError(signInErrorMessage(error) ?? (message || t`Authentication error: ${error}`));
+			setUrlError({
+				title: signInErrorTitle(error),
+				message: signInErrorMessage(error) ?? (message || t`Authentication error: ${error}`),
+			});
 			// Clean up URL
 			window.history.replaceState({}, "", window.location.pathname);
 		}
@@ -227,24 +260,18 @@ export function LoginPage({ redirectUrl = "/_emdash/admin" }: LoginPageProps) {
 		window.location.href = safeRedirectUrl;
 	};
 
-	// All providers with a LoginButton show in the button grid
+	// All providers with a LoginButton show as buttons
 	const buttonProviders = authProviderList.filter((p) => p.LoginButton);
 
 	const activeProviderEntry = activeProvider
 		? authProviderList.find((p) => p.id === activeProvider)
 		: undefined;
 
-	let helpText: React.ReactNode;
-	if (method === "magic-link") {
-		helpText = t`We'll send you a link to sign in without a password.`;
-	} else if (activeProviderEntry?.loginHelp) {
-		const LoginHelp = activeProviderEntry.loginHelp;
-		helpText = typeof LoginHelp === "string" ? LoginHelp : <LoginHelp />;
-	} else if (activeProviderEntry) {
-		helpText = t`Continue with ${activeProviderEntry.label}.`;
-	} else {
-		helpText = t`Use your registered passkey to sign in securely.`;
-	}
+	const story: SignInStory = {
+		shared: !!authInfo?.providersOnly,
+		sites: authInfo?.sites,
+		provider: buttonProviders.length === 1 ? buttonProviders[0]!.label : undefined,
+	};
 
 	// Show loading state while checking auth mode
 	if (authModeLoading || (authInfo?.authMode && authInfo.authMode !== "passkey")) {
@@ -259,130 +286,148 @@ export function LoginPage({ redirectUrl = "/_emdash/admin" }: LoginPageProps) {
 	}
 
 	if (authInfo?.providersOnly) {
-		return <ProviderSignIn title={t`Sign in`} error={urlError} />;
+		return (
+			<ProviderSignIn
+				title={t`Sign in`}
+				description={t`Use the account your invitation was sent to.`}
+				error={urlError?.message}
+				errorTitle={urlError?.title}
+				story={story}
+			/>
+		);
+	}
+
+	const signupLink = authInfo?.signupEnabled ? (
+		<p className="mt-6 text-center text-sm text-kumo-subtle">
+			<Trans>
+				Don't have an account?{" "}
+				<Link to="/signup" className="text-kumo-link hover:underline font-medium">
+					Sign up
+				</Link>
+			</Trans>
+		</p>
+	) : undefined;
+
+	if (view === "email") {
+		return (
+			<SignInLayout
+				title={t`Email me a sign-in link`}
+				description={t`We'll send a link that signs you in without a password. It works once and expires in 15 minutes.`}
+				story={story}
+				footer={signupLink}
+			>
+				<MagicLinkForm
+					email={email}
+					onEmailChange={setEmail}
+					onSent={() => setView("sent")}
+					onBack={() => setView("start")}
+				/>
+			</SignInLayout>
+		);
+	}
+
+	if (view === "sent") {
+		return (
+			<SignInLayout
+				title={t`Check your email`}
+				description={
+					<Trans>
+						If an account exists for{" "}
+						<span dir="ltr" className="font-medium text-kumo-default break-all">
+							{email}
+						</span>
+						, we've sent a sign-in link.
+					</Trans>
+				}
+				story={story}
+			>
+				<MagicLinkSent email={email} onBack={() => setView("email")} />
+			</SignInLayout>
+		);
+	}
+
+	if (activeProviderEntry?.LoginForm) {
+		const Form = activeProviderEntry.LoginForm;
+		const LoginHelp = activeProviderEntry.loginHelp;
+		return (
+			<SignInLayout
+				title={t`Sign in with ${activeProviderEntry.label ?? activeProvider}`}
+				description={
+					LoginHelp ? typeof LoginHelp === "string" ? LoginHelp : <LoginHelp /> : undefined
+				}
+				story={story}
+			>
+				<div className="space-y-4">
+					<Form />
+					<BackButton
+						onClick={() => setActiveProvider(null)}
+					>{t`Other ways to sign in`}</BackButton>
+				</div>
+			</SignInLayout>
+		);
 	}
 
 	return (
-		<div className="min-h-screen flex items-center justify-center bg-kumo-base p-4">
-			<div className="w-full max-w-md">
-				{/* Header */}
-				<div className="text-center mb-8">
-					<SignInLogo
-						logoUrl={brandLogo}
-						siteName={brandSiteName}
-						logos={loginLogos}
-						className="h-10 mx-auto mb-2"
-					/>
-					<h1 className="text-2xl font-semibold text-kumo-default">
-						{method === "magic-link"
-							? t`Sign in with email`
-							: activeProviderEntry
-								? t`Sign in with ${activeProviderEntry.label ?? activeProvider}`
-								: t`Sign in to your site`}
-					</h1>
-				</div>
-
-				{/* Error from URL (provider failure) */}
-				{urlError && (
-					<div className="mb-6 rounded-lg bg-kumo-danger/10 border border-kumo-danger/20 p-4 text-sm text-kumo-danger">
-						{urlError}
-					</div>
-				)}
-
-				{/* Login Card */}
-				<div className="bg-kumo-base border rounded-lg shadow-sm p-6">
-					{method === "passkey" && !activeProvider && (
-						<div className="space-y-6">
-							{/* Passkey Login */}
-							<PasskeyLogin
-								optionsEndpoint="/_emdash/api/auth/passkey/options"
-								verifyEndpoint="/_emdash/api/auth/passkey/verify"
-								onSuccess={handleSuccess}
-								buttonText={t`Sign in with Passkey`}
-							/>
-
-							{/* Divider */}
-							<div className="relative">
-								<div className="absolute inset-0 flex items-center">
-									<span className="w-full border-t" />
-								</div>
-								<div className="relative flex justify-center text-xs uppercase">
-									<span className="bg-kumo-base px-2 text-kumo-subtle">{t`Or continue with`}</span>
-								</div>
-							</div>
-
-							{/* Auth provider buttons */}
-							{buttonProviders.length > 0 && (
-								<div
-									className={`grid gap-3 ${buttonProviders.length === 1 ? "grid-cols-1" : "grid-cols-2"}`}
-								>
-									{buttonProviders.map((provider) => {
-										const Btn = provider.LoginButton!;
-										const hasForm = !!provider.LoginForm;
-										const selectProvider = () => setActiveProvider(provider.id);
-										return (
-											<div key={provider.id} onClick={hasForm ? selectProvider : undefined}>
-												<Btn />
-											</div>
-										);
-									})}
-								</div>
-							)}
-
-							{/* Magic Link Option */}
-							<Button
-								variant="ghost"
-								className="w-full justify-center"
-								type="button"
-								onClick={() => setMethod("magic-link")}
-							>
-								{t`Sign in with email link`}
-							</Button>
+		<SignInLayout
+			title={t`Sign in`}
+			description={
+				buttonProviders.length > 0
+					? t`Use the account your invitation was sent to.`
+					: t`Use your passkey, or get a sign-in link by email.`
+			}
+			error={urlError?.message}
+			errorTitle={urlError?.title}
+			story={story}
+			footer={signupLink}
+		>
+			<div className="space-y-4">
+				{buttonProviders.length > 0 && (
+					<>
+						<div className="grid gap-3">
+							{buttonProviders.map((provider) => {
+								const Btn = provider.LoginButton!;
+								const hasForm = !!provider.LoginForm;
+								const selectProvider = () => setActiveProvider(provider.id);
+								const name = provider.label;
+								return (
+									<div key={provider.id} onClick={hasForm ? selectProvider : undefined}>
+										<Btn label={hasForm ? undefined : t`Continue with ${name}`} />
+									</div>
+								);
+							})}
 						</div>
-					)}
-
-					{/* Provider form (full card replacement, like magic link) */}
-					{method === "passkey" &&
-						activeProvider &&
-						(() => {
-							const provider = authProviderList.find((p) => p.id === activeProvider);
-							if (!provider?.LoginForm) return null;
-							const Form = provider.LoginForm;
-							return (
-								<div className="space-y-4">
-									<Form />
-									<Button
-										type="button"
-										variant="ghost"
-										className="w-full justify-center"
-										onClick={() => setActiveProvider(null)}
-									>
-										{t`Back to login`}
-									</Button>
-								</div>
-							);
-						})()}
-
-					{method === "magic-link" && <MagicLinkForm onBack={() => setMethod("passkey")} />}
-				</div>
-
-				{/* Help text */}
-				<p className="text-center mt-6 text-sm text-kumo-subtle">{helpText}</p>
-
-				{/* Signup link — only shown when self-signup is enabled */}
-				{authInfo?.signupEnabled && (
-					<p className="text-center mt-4 text-sm text-kumo-subtle">
-						<Trans>
-							Don't have an account?{" "}
-							<Link to="/signup" className="text-kumo-link hover:underline font-medium">
-								Sign up
-							</Link>
-						</Trans>
-					</p>
+						<SignInDivider />
+					</>
 				)}
 
-				<SignInLanguageSelect />
+				<div className="grid gap-3">
+					<Button
+						variant="outline"
+						className="w-full justify-center"
+						type="button"
+						icon={<EnvelopeSimpleIcon aria-hidden="true" />}
+						onClick={() => setView("email")}
+					>
+						{t`Email me a sign-in link`}
+					</Button>
+
+					<PasskeyLogin
+						optionsEndpoint="/_emdash/api/auth/passkey/options"
+						verifyEndpoint="/_emdash/api/auth/passkey/verify"
+						onSuccess={handleSuccess}
+						buttonText={t`Use a passkey`}
+						variant="outline"
+						showHelp={false}
+						icon={<KeyIcon aria-hidden="true" />}
+					/>
+				</div>
+
+				<p className="text-xs text-pretty text-kumo-subtle">
+					{buttonProviders.length > 0
+						? t`Your provider confirms who you are and sends you back here. We never see your password.`
+						: t`A passkey uses your device's fingerprint, face, screen lock or security key.`}
+				</p>
 			</div>
-		</div>
+		</SignInLayout>
 	);
 }

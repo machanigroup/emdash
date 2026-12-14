@@ -70,6 +70,12 @@ export interface PasskeyLoginProps {
 	showEmailInput?: boolean;
 	/** Button text */
 	buttonText?: string;
+	/** The button's look. Default: `"primary"`. */
+	variant?: "primary" | "outline";
+	/** Whether to explain passkeys under the button. Default: true. */
+	showHelp?: boolean;
+	/** An icon before the button text. */
+	icon?: React.ReactNode;
 }
 
 type LoginState =
@@ -129,6 +135,9 @@ export function PasskeyLogin({
 	onSuccess,
 	onError,
 	buttonText,
+	variant = "primary",
+	showHelp = true,
+	icon,
 }: PasskeyLoginProps) {
 	const { t } = useLingui();
 	const resolvedButtonText = buttonText ?? t`Sign in with Passkey`;
@@ -323,15 +332,17 @@ export function PasskeyLogin({
 				onClick={() => handleLogin(false)}
 				loading={state.status === "loading"}
 				className="w-full justify-center"
-				variant="primary"
+				variant={variant}
+				icon={state.status === "loading" ? undefined : icon}
 			>
 				{state.status === "loading" ? <>{state.message}</> : resolvedButtonText}
 			</Button>
 
-			{/* Help text */}
-			<p className="text-xs text-kumo-subtle text-center">
-				{t`Use your device's biometric authentication, security key, or PIN to sign in.`}
-			</p>
+			{showHelp && (
+				<p className="text-xs text-kumo-subtle text-center">
+					{t`Use your device's biometric authentication, security key, or PIN to sign in.`}
+				</p>
+			)}
 		</div>
 	);
 }

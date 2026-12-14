@@ -1,6 +1,6 @@
 /**
  * Site health and audit history across a multi-site deployment, for
- * Deployment Admins, and the media list export of one site.
+ * Group admins, and the media list export of one site.
  */
 
 import { i18n } from "@lingui/core";

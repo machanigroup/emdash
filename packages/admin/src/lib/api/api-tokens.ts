@@ -78,7 +78,7 @@ export const API_TOKEN_SCOPES = {
 export type ApiTokenScopeValue = (typeof API_TOKEN_SCOPES)[keyof typeof API_TOKEN_SCOPES];
 
 /**
- * Scopes for managing a multi-site deployment. Only Deployment Admins hold
+ * Scopes for managing a multi-site deployment. Only Group admins hold
  * them, and tokens with them expire within 90 days.
  */
 export const DEPLOYMENT_TOKEN_SCOPES: readonly ApiTokenScopeValue[] = [
@@ -100,6 +100,19 @@ export const DEPLOYMENT_TOKEN_SCOPES: readonly ApiTokenScopeValue[] = [
  */
 export const IT_DASHBOARD_PRESET = {
 	scopes: DEPLOYMENT_TOKEN_SCOPES.filter((scope) => scope !== API_TOKEN_SCOPES.MultisiteAccess),
+	expiryDays: 30,
+} as const;
+
+/**
+ * What the "Console" preset selects, for 30 days: reading the deployment,
+ * and giving people access (invitations, roles and extra access).
+ */
+export const CONSOLE_PRESET = {
+	scopes: [
+		API_TOKEN_SCOPES.MultisiteRead,
+		API_TOKEN_SCOPES.MultisitePeople,
+		API_TOKEN_SCOPES.MultisiteAccess,
+	],
 	expiryDays: 30,
 } as const;
 
@@ -142,9 +155,9 @@ export async function createApiToken(input: CreateApiTokenInput): Promise<ApiTok
 }
 
 /**
- * The signed-in Deployment Admin's tokens on the admin host of a multi-site
+ * The signed-in Group admin's tokens on the admin host of a multi-site
  * deployment, which the multi-site routes accept. Null when the person isn't a
- * Deployment Admin.
+ * Group admin.
  */
 export async function fetchDeploymentTokens(): Promise<ApiTokenInfo[] | null> {
 	const response = await apiFetch(`${API_BASE}/multisite/tokens`);

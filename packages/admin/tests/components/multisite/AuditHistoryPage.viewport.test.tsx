@@ -130,7 +130,7 @@ describe("Audit history fits every screen", () => {
 		await userEvent.click(screen.getByRole("button", { name: "Filter" }));
 		const sheet = screen.getByRole("dialog", { name: "Filter" });
 		await expect.element(sheet).toBeVisible();
-		await expect.element(sheet.getByRole("combobox", { name: "Organization" })).toBeVisible();
+		await expect.element(sheet.getByRole("combobox", { name: "Company" })).toBeVisible();
 		await userEvent.click(sheet.getByRole("button", { name: "Done" }));
 		await expect.element(sheet).not.toBeInTheDocument();
 

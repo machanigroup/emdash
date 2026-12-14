@@ -24,6 +24,10 @@ export interface AdminBranding {
 	siteName?: string;
 	/** Logos the sign-in page cycles through in place of `logo`. */
 	loginLogos?: { src: string; name: string; background?: string }[];
+	/** Who people contact when they can't sign in; `href` is a `mailto:` or `https:` address. */
+	helpContact?: { label: string; href?: string };
+	/** The copyright holder named at the foot of the sign-in screens. */
+	copyright?: string;
 }
 
 const AdminBrandingContext = createContext<AdminBranding>({});

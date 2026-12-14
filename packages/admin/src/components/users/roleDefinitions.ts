@@ -15,7 +15,7 @@ export const ROLE_ENTRIES = [
 	{
 		value: 10,
 		color: "gray",
-		label: msg`Subscriber`,
+		label: msg`Viewer`,
 		description: msg`Can view content`,
 	},
 	{
@@ -39,8 +39,8 @@ export const ROLE_ENTRIES = [
 	{
 		value: 50,
 		color: "red",
-		label: msg`Admin`,
-		description: msg`Full access`,
+		label: msg`Site admin`,
+		description: msg`Full access to the site, including its settings and people`,
 	},
 ] as const satisfies readonly {
 	value: number;
@@ -64,7 +64,27 @@ function unknownRoleConfig(role: number): RoleLevelConfig {
 	};
 }
 
+/**
+ * Where a role applies. The same EmDash role reads as a site role, as a role across a company's
+ * sites, or, for the deployment's admins, as Group admin.
+ */
+export type RoleScope = "site" | "company" | "group";
+
+const COMPANY_ADMIN: RoleLevelConfig = {
+	label: msg`Company admin`,
+	description: msg`Full access to every site of the company, including its people`,
+	color: "red",
+};
+
+const GROUP_ADMIN: RoleLevelConfig = {
+	label: msg`Group admin`,
+	description: msg`Full access to every company and site of the group`,
+	color: "inverted",
+};
+
 /** Badge / display config for a numeric role level */
-export function getRoleConfig(role: number): RoleLevelConfig {
+export function getRoleConfig(role: number, scope: RoleScope = "site"): RoleLevelConfig {
+	if (role >= 50 && scope === "group") return GROUP_ADMIN;
+	if (role >= 50 && scope === "company") return COMPANY_ADMIN;
 	return ROLE_CONFIG[role] ?? unknownRoleConfig(role);
 }

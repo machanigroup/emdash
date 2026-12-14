@@ -108,7 +108,7 @@ describe("SiteSwitcher", () => {
 			.toHaveTextContent("No domain yet");
 	});
 
-	it("groups sites by organization", async () => {
+	it("groups sites by company", async () => {
 		const screen = await renderSwitcher("site-c");
 		await screen.getByRole("button", { name: "Switch site, current: Beach House" }).click();
 		const azara = screen.getByRole("group", { name: "Azara" });
@@ -121,7 +121,7 @@ describe("SiteSwitcher", () => {
 			.toBeInTheDocument();
 	});
 
-	it("names a one-site organization only once when the site has the organization's name", async () => {
+	it("names a one-site company only once when the site has the company's name", async () => {
 		const screen = await renderSwitcher("site-a");
 		await screen.getByRole("button", { name: "Switch site, current: Brand A" }).click();
 		const row = screen.getByRole("menuitem", { name: /Svasa Homes/ });
@@ -137,7 +137,7 @@ describe("SiteSwitcher", () => {
 			.not.toBeInTheDocument();
 	});
 
-	it("heads an organization with several sites, or one whose site has another name", async () => {
+	it("heads a company with several sites, or one whose site has another name", async () => {
 		const screen = await renderSwitcher("site-a");
 		await screen.getByRole("button", { name: "Switch site, current: Brand A" }).click();
 		await expect.element(screen.getByRole("group", { name: "Acme" })).toBeInTheDocument();
@@ -180,20 +180,20 @@ describe("SiteSwitcher", () => {
 		expect(api.switchToSite).not.toHaveBeenCalled();
 	});
 
-	it("offers Manage organizations to an Admin of the site", async () => {
+	it("offers Manage companies to an Admin of the site", async () => {
 		const screen = await renderSwitcher("site-a");
 		await screen.getByRole("button", { name: "Switch site, current: Brand A" }).click();
-		await screen.getByRole("menuitem", { name: "Manage organizations" }).click();
+		await screen.getByRole("menuitem", { name: "Manage companies" }).click();
 		expect(navigate).toHaveBeenCalledWith({ to: "/organizations" });
 	});
 
-	it("leaves Manage organizations out for an Editor of the site", async () => {
+	it("leaves Manage companies out for an Editor of the site", async () => {
 		currentUser.role = 40;
 		const screen = await renderSwitcher("site-b");
 		await screen.getByRole("button", { name: "Switch site, current: Brand B" }).click();
 		await expect.element(screen.getByRole("menuitem", { name: /Brand A/ })).toBeInTheDocument();
 		await expect
-			.element(screen.getByRole("menuitem", { name: "Manage organizations" }))
+			.element(screen.getByRole("menuitem", { name: "Manage companies" }))
 			.not.toBeInTheDocument();
 	});
 
