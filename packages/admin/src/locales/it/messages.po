@@ -245,7 +245,7 @@ msgstr "{0, plural, one {# cartella caricata} other {# cartelle caricate}}"
 #. placeholder {0}: item.count
 #. placeholder {0}: redirect.hits
 #: packages/admin/src/components/Redirects.tsx:376
-#: packages/admin/src/components/Redirects.tsx:706
+#: packages/admin/src/components/Redirects.tsx:704
 msgid "{0, plural, one {# hit} other {# hits}}"
 msgstr "{0, plural, one {# accesso} other {# accessi}}"
 
@@ -358,7 +358,7 @@ msgid "{0, plural, one {# post} other {# posts}}"
 msgstr "{0, plural, one {# articolo} other {# articoli}}"
 
 #. placeholder {0}: loopRedirectIds.size
-#: packages/admin/src/components/Redirects.tsx:782
+#: packages/admin/src/components/Redirects.tsx:780
 msgid "{0, plural, one {# redirect is part of a loop.} other {# redirects are part of a loop.}}"
 msgstr "{0, plural, one {# reindirizzamento fa parte di un ciclo.} other {# reindirizzamenti fanno parte di un ciclo.}}"
 
@@ -1478,7 +1478,7 @@ msgstr "Il sito {siteName} si trova su {siteHost}. D'ora in poi accedi da lì."
 msgid "{siteZone} · Your time: {viewerZone}"
 msgstr "{siteZone} · Il tuo fuso orario: {viewerZone}"
 
-#: packages/admin/src/components/PagedDataTable.tsx:552
+#: packages/admin/src/components/PagedDataTable.tsx:558
 msgid "{size} rows"
 msgstr ""
 
@@ -1834,7 +1834,7 @@ msgstr "4. Fai clic su \"Scarica il file di esportazione\""
 msgid "4. Enter \"EmDash\" and click \"Add New\""
 msgstr "4. Inserisci \"EmDash\" e fai clic su \"Aggiungi nuova\""
 
-#: packages/admin/src/components/Redirects.tsx:757
+#: packages/admin/src/components/Redirects.tsx:755
 msgid "404 Errors"
 msgstr "Errori 404"
 
@@ -2139,7 +2139,7 @@ msgstr ""
 #: packages/admin/src/components/RelationList.tsx:99
 #: packages/admin/src/components/TaxonomyManager.tsx:1329
 #: packages/admin/src/routes/byline-schema.tsx:238
-#: packages/admin/src/routes/bylines.tsx:384
+#: packages/admin/src/routes/bylines.tsx:252
 #: packages/plugins/forms/src/admin.tsx:461
 #: packages/plugins/forms/src/admin.tsx:1677
 msgid "Actions"
@@ -2153,7 +2153,7 @@ msgstr "Azioni"
 #: packages/admin/src/components/tasks/TaskRow.tsx:146
 #: packages/admin/src/components/TaxonomyManager.tsx:398
 #: packages/admin/src/routes/byline-schema.tsx:422
-#: packages/admin/src/routes/bylines.tsx:441
+#: packages/admin/src/routes/bylines.tsx:257
 msgid "Actions for {0}"
 msgstr "Azioni per {0}"
 
@@ -2818,7 +2818,7 @@ msgid "All authors"
 msgstr "Tutti gli autori"
 
 #: packages/admin/src/components/BylineFilter.tsx:104
-#: packages/admin/src/routes/bylines.tsx:364
+#: packages/admin/src/routes/bylines.tsx:358
 msgid "All bylines"
 msgstr "Tutti i crediti"
 
@@ -2898,14 +2898,14 @@ msgid "All sources"
 msgstr "Tutte le fonti"
 
 #: packages/admin/src/components/ContentList.tsx:1085
-#: packages/admin/src/components/Redirects.tsx:833
+#: packages/admin/src/components/Redirects.tsx:831
 #: packages/plugins/forms/src/admin.tsx:1555
 msgid "All statuses"
 msgstr "Tutti gli stati"
 
 #: packages/admin/src/components/MediaLibrary.tsx:973
 #: packages/admin/src/components/MediaPickerModal.tsx:440
-#: packages/admin/src/components/Redirects.tsx:842
+#: packages/admin/src/components/Redirects.tsx:840
 msgid "All types"
 msgstr "Tutti i tipi"
 
@@ -3572,7 +3572,7 @@ msgstr "Gli autori verranno associati agli utenti di questo sito"
 msgid "auto"
 msgstr "automatico"
 
-#: packages/admin/src/components/Redirects.tsx:842
+#: packages/admin/src/components/Redirects.tsx:840
 msgid "Auto (slug change)"
 msgstr "Automatico (modifica dello slug)"
 
@@ -3766,6 +3766,7 @@ msgid "Bing Verification"
 msgstr "Verifica Bing"
 
 #: packages/admin/src/components/BylineFormDialog.tsx:457
+#: packages/admin/src/routes/bylines.tsx:229
 msgid "Bio"
 msgstr "Biografia"
 
@@ -3910,16 +3911,16 @@ msgstr "pulsante"
 msgid "Buttons"
 msgstr "Pulsanti"
 
-#: packages/admin/src/routes/bylines.tsx:556
+#: packages/admin/src/routes/bylines.tsx:409
 msgid "byline"
 msgstr "profilo dei crediti"
 
 #: packages/admin/src/components/BylineCreditsEditor.tsx:239
-#: packages/admin/src/routes/bylines.tsx:376
+#: packages/admin/src/routes/bylines.tsx:216
 msgid "Byline"
 msgstr "Profilo"
 
-#: packages/admin/src/routes/bylines.tsx:298
+#: packages/admin/src/routes/bylines.tsx:210
 msgid "Byline created"
 msgstr "Profilo creato"
 
@@ -3928,7 +3929,7 @@ msgstr "Profilo creato"
 msgid "Byline credits"
 msgstr "Attribuzioni nei contenuti"
 
-#: packages/admin/src/routes/bylines.tsx:224
+#: packages/admin/src/routes/bylines.tsx:139
 msgid "Byline deleted"
 msgstr "Profilo eliminato"
 
@@ -3948,7 +3949,7 @@ msgid "Byline fields"
 msgstr "Campi dei crediti"
 
 #: packages/admin/src/routes/byline-schema.tsx:210
-#: packages/admin/src/routes/bylines.tsx:341
+#: packages/admin/src/routes/bylines.tsx:319
 msgid "Byline schema"
 msgstr "Schema dei crediti"
 
@@ -3957,7 +3958,7 @@ msgstr "Schema dei crediti"
 msgid "Byline Schema"
 msgstr "Schema dei crediti"
 
-#: packages/admin/src/routes/bylines.tsx:298
+#: packages/admin/src/routes/bylines.tsx:210
 msgid "Byline updated"
 msgstr "Profilo aggiornato"
 
@@ -3969,7 +3970,8 @@ msgstr "Profilo aggiornato"
 #: packages/admin/src/components/Sidebar.tsx:601
 #: packages/admin/src/lib/editor-sections.ts:34
 #: packages/admin/src/router.tsx:4017
-#: packages/admin/src/routes/bylines.tsx:305
+#: packages/admin/src/routes/bylines.tsx:283
+#: packages/admin/src/routes/bylines.tsx:330
 msgid "Bylines"
 msgstr "Crediti"
 
@@ -4779,7 +4781,6 @@ msgstr "Rimuovi completati"
 #: packages/admin/src/components/ToolbarFilters.tsx:83
 #: packages/admin/src/components/users/UserList.tsx:140
 #: packages/admin/src/lib/block-strings.tsx:11
-#: packages/admin/src/routes/bylines.tsx:491
 msgid "Clear filters"
 msgstr "Cancella filtri"
 
@@ -5027,7 +5028,7 @@ msgstr "Larghezze delle colonne reimpostate"
 #: packages/admin/src/components/editor/GalleryDetailPanel.tsx:249
 #: packages/admin/src/components/editor/TableControls.tsx:26
 #: packages/admin/src/components/editor/TableControls.tsx:162
-#: packages/admin/src/components/PagedDataTable.tsx:486
+#: packages/admin/src/components/PagedDataTable.tsx:492
 msgid "Columns"
 msgstr "Colonne"
 
@@ -5172,7 +5173,7 @@ msgstr ""
 msgid "Comments with this status will appear here."
 msgstr "I commenti con questo stato appariranno qui."
 
-#: packages/admin/src/components/PagedDataTable.tsx:475
+#: packages/admin/src/components/PagedDataTable.tsx:481
 msgid "Compact"
 msgstr ""
 
@@ -5922,10 +5923,6 @@ msgstr "Crea nuovo elemento: {singularLabel}"
 msgid "Create a numbered list"
 msgstr "Crea un elenco numerato"
 
-#: packages/admin/src/routes/bylines.tsx:476
-msgid "Create a profile for someone credited on your content."
-msgstr "Crea un profilo per una persona a cui sono attribuiti i tuoi contenuti."
-
 #: packages/admin/src/components/SignupPage.tsx:426
 msgid "Create an account"
 msgstr "Crea un account"
@@ -6481,7 +6478,7 @@ msgstr ""
 #: packages/admin/src/components/multisite/RolesSection.tsx:224
 #: packages/admin/src/components/multisite/TeamsSection.tsx:139
 #: packages/admin/src/components/Redirects.tsx:625
-#: packages/admin/src/components/Redirects.tsx:876
+#: packages/admin/src/components/Redirects.tsx:874
 #: packages/admin/src/components/RelationDeleteDialog.tsx:40
 #: packages/admin/src/components/RelationList.tsx:239
 #: packages/admin/src/components/releases/ReleasePanel.tsx:301
@@ -6553,7 +6550,7 @@ msgstr "Elimina l'area widget {0}"
 #. placeholder {0}: deleteTarget?.displayName ?? t`byline`
 #. placeholder {0}: taxonomyDef.labelSingular || t`Term`
 #: packages/admin/src/components/TaxonomyManager.tsx:1414
-#: packages/admin/src/routes/bylines.tsx:556
+#: packages/admin/src/routes/bylines.tsx:409
 msgid "Delete {0}?"
 msgstr "Eliminare {0}?"
 
@@ -6571,13 +6568,13 @@ msgstr "Elimina il blocco"
 
 #: packages/admin/src/components/BylineFormDialog.tsx:539
 #: packages/admin/src/components/BylineFormDialog.tsx:545
-#: packages/admin/src/routes/bylines.tsx:455
-#: packages/admin/src/routes/bylines.tsx:558
+#: packages/admin/src/routes/bylines.tsx:271
+#: packages/admin/src/routes/bylines.tsx:411
 msgid "Delete byline"
 msgstr "Elimina profilo"
 
 #. placeholder {0}: item.displayName
-#: packages/admin/src/routes/bylines.tsx:452
+#: packages/admin/src/routes/bylines.tsx:268
 msgid "Delete byline {0}"
 msgstr "Elimina il profilo {0}"
 
@@ -6662,7 +6659,7 @@ msgstr "Eliminare definitivamente?"
 msgid "Delete redirect {0}"
 msgstr "Elimina il reindirizzamento {0}"
 
-#: packages/admin/src/components/Redirects.tsx:874
+#: packages/admin/src/components/Redirects.tsx:872
 msgid "Delete Redirect?"
 msgstr "Eliminare il reindirizzamento?"
 
@@ -6786,7 +6783,7 @@ msgstr "L'eliminazione di \"{0}\" comporta anche la rimozione di {1, plural, one
 #: packages/admin/src/components/multisite/GroupAssetPanel.tsx:377
 #: packages/admin/src/components/multisite/RolesSection.tsx:225
 #: packages/admin/src/components/multisite/TeamsSection.tsx:140
-#: packages/admin/src/components/Redirects.tsx:877
+#: packages/admin/src/components/Redirects.tsx:875
 #: packages/admin/src/components/RelationDeleteDialog.tsx:41
 #: packages/admin/src/components/releases/ReleasePanel.tsx:422
 #: packages/admin/src/components/Sections.tsx:425
@@ -6796,7 +6793,7 @@ msgstr "L'eliminazione di \"{0}\" comporta anche la rimozione di {1, plural, one
 #: packages/admin/src/components/TaxonomyManager.tsx:1435
 #: packages/admin/src/components/Widgets.tsx:793
 #: packages/admin/src/components/Widgets.tsx:915
-#: packages/admin/src/routes/bylines.tsx:559
+#: packages/admin/src/routes/bylines.tsx:412
 msgid "Deleting..."
 msgstr "Eliminazione in corso..."
 
@@ -7006,8 +7003,8 @@ msgstr "Disattivare l'utente?"
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:223
 #: packages/admin/src/components/plugin-store/DeploymentPluginStorePage.tsx:265
 #: packages/admin/src/components/PluginManager.tsx:488
-#: packages/admin/src/components/Redirects.tsx:680
-#: packages/admin/src/components/Redirects.tsx:833
+#: packages/admin/src/components/Redirects.tsx:681
+#: packages/admin/src/components/Redirects.tsx:831
 #: packages/admin/src/components/users/UserDetail.tsx:205
 #: packages/admin/src/components/users/UserList.tsx:203
 msgid "Disabled"
@@ -7534,7 +7531,7 @@ msgstr "Prima versione salvata"
 #: packages/admin/src/components/TaxonomyManager.tsx:403
 #: packages/admin/src/components/TranslationsPanel.tsx:95
 #: packages/admin/src/routes/byline-schema.tsx:427
-#: packages/admin/src/routes/bylines.tsx:446
+#: packages/admin/src/routes/bylines.tsx:262
 #: packages/plugins/forms/src/admin.tsx:548
 msgid "Edit"
 msgstr "Modifica"
@@ -7556,7 +7553,7 @@ msgstr "Modifica"
 #: packages/admin/src/components/TaxonomyManager.tsx:386
 #: packages/admin/src/components/TaxonomyManager.tsx:715
 #: packages/admin/src/routes/byline-schema.tsx:405
-#: packages/admin/src/routes/bylines.tsx:398
+#: packages/admin/src/routes/bylines.tsx:337
 msgid "Edit {0}"
 msgstr "Modifica {0}"
 
@@ -7700,7 +7697,7 @@ msgid "Edit Redirect"
 msgstr "Modifica il reindirizzamento"
 
 #. placeholder {0}: redirect.source
-#: packages/admin/src/components/Redirects.tsx:801
+#: packages/admin/src/components/Redirects.tsx:799
 msgid "Edit redirect {0}"
 msgstr "Modifica il reindirizzamento {0}"
 
@@ -8080,8 +8077,8 @@ msgid "Enable tracking to index existing content and keep references up to date.
 msgstr "Attiva il monitoraggio per indicizzare i contenuti esistenti e mantenere aggiornati i riferimenti."
 
 #: packages/admin/src/components/Redirects.tsx:295
-#: packages/admin/src/components/Redirects.tsx:680
-#: packages/admin/src/components/Redirects.tsx:833
+#: packages/admin/src/components/Redirects.tsx:681
+#: packages/admin/src/components/Redirects.tsx:831
 msgid "Enabled"
 msgstr "Attivato"
 
@@ -8466,7 +8463,7 @@ msgstr "Tutto è di nuovo visibile nell'ordine predefinito."
 msgid "Everything published was updated recently."
 msgstr ""
 
-#: packages/admin/src/components/Redirects.tsx:821
+#: packages/admin/src/components/Redirects.tsx:819
 msgid "Exact group name..."
 msgstr "Nome esatto del gruppo..."
 
@@ -9442,7 +9439,7 @@ msgid "Failed to load backup settings"
 msgstr "Impossibile caricare le impostazioni di backup"
 
 #. placeholder {0}: error.message
-#: packages/admin/src/routes/bylines.tsx:269
+#: packages/admin/src/routes/bylines.tsx:176
 msgid "Failed to load bylines: {0}"
 msgstr "Impossibile caricare i profili dei crediti: {0}"
 
@@ -10414,7 +10411,7 @@ msgstr "Filtra per collezione"
 msgid "Filter by date range: {rangeLabel}"
 msgstr "Filtra per intervallo di date: {rangeLabel}"
 
-#: packages/admin/src/components/Redirects.tsx:820
+#: packages/admin/src/components/Redirects.tsx:818
 msgid "Filter by group"
 msgstr "Filtra per gruppo"
 
@@ -10427,18 +10424,18 @@ msgid "Filter by source"
 msgstr "Filtra per origine"
 
 #: packages/admin/src/components/ContentList.tsx:1127
-#: packages/admin/src/components/Redirects.tsx:834
+#: packages/admin/src/components/Redirects.tsx:832
 #: packages/plugins/forms/src/admin.tsx:1616
 msgid "Filter by status"
 msgstr "Filtra per stato"
 
 #: packages/admin/src/components/MediaLibrary.tsx:980
 #: packages/admin/src/components/MediaPickerModal.tsx:1432
-#: packages/admin/src/components/Redirects.tsx:843
+#: packages/admin/src/components/Redirects.tsx:841
 msgid "Filter by type"
 msgstr "Filtra per tipo"
 
-#: packages/admin/src/routes/bylines.tsx:360
+#: packages/admin/src/routes/bylines.tsx:354
 msgid "Filter byline type"
 msgstr "Filtra per tipo di profilo"
 
@@ -10470,7 +10467,7 @@ msgstr "Termina le modifiche in corso."
 #: packages/admin/src/components/ListPaginationFooter.tsx:109
 #: packages/admin/src/components/MediaPickerModal.tsx:1727
 #: packages/admin/src/components/multisite/RolesSection.tsx:199
-#: packages/admin/src/components/PagedDataTable.tsx:556
+#: packages/admin/src/components/PagedDataTable.tsx:562
 msgid "First page"
 msgstr "Prima pagina"
 
@@ -10910,7 +10907,8 @@ msgstr ""
 msgid "Groups of members, such as Marketing or Legal. A person can be in several teams."
 msgstr ""
 
-#: packages/admin/src/routes/bylines.tsx:96
+#: packages/admin/src/routes/bylines.tsx:34
+#: packages/admin/src/routes/bylines.tsx:240
 msgid "Guest"
 msgstr "Ospite"
 
@@ -10918,7 +10916,7 @@ msgstr "Ospite"
 msgid "Guest byline"
 msgstr "Profilo ospite"
 
-#: packages/admin/src/routes/bylines.tsx:365
+#: packages/admin/src/routes/bylines.tsx:359
 msgid "Guest only"
 msgstr "Solo ospiti"
 
@@ -12249,7 +12247,7 @@ msgstr "Ultimo accesso"
 #: packages/admin/src/components/ListPaginationFooter.tsx:112
 #: packages/admin/src/components/MediaPickerModal.tsx:1730
 #: packages/admin/src/components/multisite/RolesSection.tsx:202
-#: packages/admin/src/components/PagedDataTable.tsx:568
+#: packages/admin/src/components/PagedDataTable.tsx:574
 msgid "Last page"
 msgstr "Ultima pagina"
 
@@ -12449,7 +12447,8 @@ msgstr "Lato di destinazione (singolare)"
 
 #: packages/admin/src/components/BylineFormDialog.tsx:471
 #: packages/admin/src/components/BylineFormDialog.tsx:472
-#: packages/admin/src/routes/bylines.tsx:96
+#: packages/admin/src/routes/bylines.tsx:34
+#: packages/admin/src/routes/bylines.tsx:240
 msgid "Linked user"
 msgstr "Utente collegato"
 
@@ -12555,7 +12554,6 @@ msgstr ""
 #: packages/admin/src/components/RegistryBrowse.tsx:187
 #: packages/admin/src/components/settings/transfer/ApprovalsSection.tsx:134
 #: packages/admin/src/components/ThemeMarketplaceBrowse.tsx:170
-#: packages/admin/src/routes/bylines.tsx:510
 msgid "Load more"
 msgstr "Carica altri"
 
@@ -12748,8 +12746,8 @@ msgstr "Caricamento dei widget in corso..."
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:160
 #: packages/admin/src/components/multisite/SiteSettingsFields.tsx:173
 #: packages/admin/src/components/multisite/SiteSettingsFields.tsx:209
-#: packages/admin/src/components/PagedDataTable.tsx:236
-#: packages/admin/src/components/PagedDataTable.tsx:423
+#: packages/admin/src/components/PagedDataTable.tsx:243
+#: packages/admin/src/components/PagedDataTable.tsx:429
 #: packages/admin/src/components/PortableTextEditor.tsx:1975
 #: packages/admin/src/components/RegistryBrowse.tsx:187
 #: packages/admin/src/components/releases/ReleasePanel.tsx:159
@@ -12772,7 +12770,6 @@ msgstr "Caricamento dei widget in corso..."
 #: packages/admin/src/components/ThemeMarketplaceDetail.tsx:143
 #: packages/admin/src/components/users/SitePermissionsPanel.tsx:71
 #: packages/admin/src/components/users/UserList.tsx:171
-#: packages/admin/src/routes/bylines.tsx:510
 msgid "Loading..."
 msgstr "Caricamento in corso..."
 
@@ -12964,11 +12961,11 @@ msgstr ""
 msgid "Manage teams"
 msgstr ""
 
-#: packages/admin/src/routes/bylines.tsx:307
+#: packages/admin/src/routes/bylines.tsx:285
 msgid "Manage the people and teams credited on your content."
 msgstr "Gestisci le persone e i team a cui sono attribuiti i tuoi contenuti."
 
-#: packages/admin/src/components/Redirects.tsx:722
+#: packages/admin/src/components/Redirects.tsx:720
 msgid "Manage URL redirects and view 404 errors."
 msgstr "Gestisci i reindirizzamenti degli URL e visualizza gli errori 404."
 
@@ -12989,7 +12986,7 @@ msgstr "Gestito da un fornitore di media esterno"
 msgid "Managed by your identity provider. Change the name there."
 msgstr "Gestito dal tuo provider di identità. Modifica il nome presso il provider."
 
-#: packages/admin/src/components/Redirects.tsx:842
+#: packages/admin/src/components/Redirects.tsx:840
 msgid "Manual"
 msgstr "Manuale"
 
@@ -13453,7 +13450,7 @@ msgstr ""
 msgid "More actions for {0}"
 msgstr "Altre azioni per {0}"
 
-#: packages/admin/src/routes/bylines.tsx:332
+#: packages/admin/src/routes/bylines.tsx:310
 msgid "More actions for Bylines"
 msgstr ""
 
@@ -13863,8 +13860,7 @@ msgid "New {singularLower} name"
 msgstr "Nuovo nome per {singularLower}"
 
 #: packages/admin/src/components/BylineFormDialog.tsx:387
-#: packages/admin/src/routes/bylines.tsx:321
-#: packages/admin/src/routes/bylines.tsx:491
+#: packages/admin/src/routes/bylines.tsx:299
 msgid "New byline"
 msgstr "Nuovo profilo"
 
@@ -13928,7 +13924,7 @@ msgid "New public routes"
 msgstr "Nuove route pubbliche"
 
 #: packages/admin/src/components/Redirects.tsx:237
-#: packages/admin/src/components/Redirects.tsx:729
+#: packages/admin/src/components/Redirects.tsx:727
 msgid "New Redirect"
 msgstr "Nuovo reindirizzamento"
 
@@ -14011,7 +14007,7 @@ msgstr "Mese successivo"
 #: packages/admin/src/components/MediaPickerModal.tsx:1729
 #: packages/admin/src/components/multisite/GroupLibraryPage.tsx:520
 #: packages/admin/src/components/multisite/RolesSection.tsx:201
-#: packages/admin/src/components/PagedDataTable.tsx:566
+#: packages/admin/src/components/PagedDataTable.tsx:572
 msgid "Next page"
 msgstr "Pagina successiva"
 
@@ -14140,9 +14136,9 @@ msgstr "Nessun profilo disponibile."
 msgid "No bylines found"
 msgstr "Nessun profilo trovato"
 
-#: packages/admin/src/routes/bylines.tsx:471
-msgid "No bylines yet"
-msgstr "Nessun profilo nei crediti"
+#: packages/admin/src/routes/bylines.tsx:342
+msgid "No bylines yet. Create a profile for someone credited on your content."
+msgstr ""
 
 #: packages/admin/src/components/revisions/change-labels.ts:163
 #: packages/admin/src/components/settings/RestoreBackupSection.tsx:89
@@ -14399,13 +14395,13 @@ msgstr "Nessuna corrispondenza. Premi Invio per usare «{freeFormLanguage}»."
 msgid "No matching block types"
 msgstr "Nessun tipo di blocco corrispondente"
 
-#: packages/admin/src/routes/bylines.tsx:471
-msgid "No matching bylines"
-msgstr "Nessun profilo corrispondente"
-
 #: packages/admin/src/components/BylineCreditsEditor.tsx:445
 msgid "No matching bylines."
 msgstr "Nessun profilo corrispondente."
+
+#: packages/admin/src/routes/bylines.tsx:341
+msgid "No matching bylines. Try a different search or filter."
+msgstr ""
 
 #: packages/admin/src/components/editor/LinkDestinationInput.tsx:358
 msgid "No matching content found."
@@ -14581,11 +14577,11 @@ msgstr "Nessun URL pubblico disponibile"
 msgid "No recent activity"
 msgstr "Nessuna attività recente"
 
-#: packages/admin/src/components/Redirects.tsx:806
+#: packages/admin/src/components/Redirects.tsx:804
 msgid "No redirects match these filters. Try changing or clearing your filters."
 msgstr ""
 
-#: packages/admin/src/components/Redirects.tsx:807
+#: packages/admin/src/components/Redirects.tsx:805
 msgid "No redirects yet. Create redirect rules to manage URL changes."
 msgstr ""
 
@@ -14770,7 +14766,7 @@ msgstr "Nessun autenticatore Windows Hello trovato"
 msgid "Nobody yet"
 msgstr ""
 
-#: packages/admin/src/routes/bylines.tsx:366
+#: packages/admin/src/routes/bylines.tsx:360
 msgid "Non-guest"
 msgstr "Non ospite"
 
@@ -14946,7 +14942,7 @@ msgstr ""
 msgid "Nothing to preview yet."
 msgstr "Nessun contenuto da mostrare in anteprima."
 
-#: packages/admin/src/components/PagedDataTable.tsx:240
+#: packages/admin/src/components/PagedDataTable.tsx:247
 msgid "Nothing to show"
 msgstr ""
 
@@ -15513,7 +15509,7 @@ msgid "Page size"
 msgstr "Elementi per pagina"
 
 #: packages/admin/src/components/dashboard/CompanyInsights.tsx:141
-#: packages/admin/src/components/PagedDataTable.tsx:537
+#: packages/admin/src/components/PagedDataTable.tsx:543
 #: packages/admin/src/components/PluginManager.tsx:521
 #: packages/admin/src/components/tasks/ForMePage.tsx:106
 #: packages/admin/src/components/WordPressImport.tsx:1416
@@ -16210,7 +16206,7 @@ msgstr "Mese precedente"
 #: packages/admin/src/components/MediaPickerModal.tsx:1728
 #: packages/admin/src/components/multisite/GroupLibraryPage.tsx:511
 #: packages/admin/src/components/multisite/RolesSection.tsx:200
-#: packages/admin/src/components/PagedDataTable.tsx:562
+#: packages/admin/src/components/PagedDataTable.tsx:568
 msgid "Previous page"
 msgstr "Pagina precedente"
 
@@ -16673,7 +16669,7 @@ msgstr "I record senza genitore sono stati esclusi"
 msgid "Recovery link sent to {0}"
 msgstr "Link di recupero inviato a {0}"
 
-#: packages/admin/src/components/Redirects.tsx:780
+#: packages/admin/src/components/Redirects.tsx:778
 msgid "Redirect loop detected"
 msgstr "Rilevato un ciclo di reindirizzamenti"
 
@@ -16685,9 +16681,9 @@ msgstr ""
 msgid "Redirecting to login..."
 msgstr "Reindirizzamento all'accesso in corso…"
 
-#: packages/admin/src/components/Redirects.tsx:721
-#: packages/admin/src/components/Redirects.tsx:743
-#: packages/admin/src/components/Redirects.tsx:794
+#: packages/admin/src/components/Redirects.tsx:719
+#: packages/admin/src/components/Redirects.tsx:741
+#: packages/admin/src/components/Redirects.tsx:792
 #: packages/admin/src/components/settings/transfer/labels.ts:33
 #: packages/admin/src/components/settings/transfer/labels.ts:90
 #: packages/admin/src/components/Sidebar.tsx:580
@@ -17997,7 +17993,7 @@ msgstr ""
 msgid "Rolled back to the version from {0}"
 msgstr ""
 
-#: packages/admin/src/components/PagedDataTable.tsx:478
+#: packages/admin/src/components/PagedDataTable.tsx:484
 msgid "Roomy"
 msgstr ""
 
@@ -18027,12 +18023,12 @@ msgstr "Riga aggiunta sotto"
 
 #: packages/admin/src/components/editor/TableControls.tsx:25
 #: packages/admin/src/components/editor/TableControls.tsx:162
-#: packages/admin/src/components/PagedDataTable.tsx:467
+#: packages/admin/src/components/PagedDataTable.tsx:473
 msgid "Rows"
 msgstr "Righe"
 
 #: packages/admin/src/components/multisite/GroupLibraryPage.tsx:496
-#: packages/admin/src/components/PagedDataTable.tsx:548
+#: packages/admin/src/components/PagedDataTable.tsx:554
 msgid "Rows per page"
 msgstr ""
 
@@ -18484,8 +18480,8 @@ msgstr "Cerca per nome o email…"
 
 #: packages/admin/src/components/BylineCreditsEditor.tsx:335
 #: packages/admin/src/components/BylineFilter.tsx:129
-#: packages/admin/src/routes/bylines.tsx:353
-#: packages/admin/src/routes/bylines.tsx:354
+#: packages/admin/src/routes/bylines.tsx:348
+#: packages/admin/src/routes/bylines.tsx:349
 msgid "Search bylines"
 msgstr "Cerca nei crediti"
 
@@ -19810,6 +19806,7 @@ msgstr ""
 #: packages/admin/src/components/TaxonomyManager.tsx:748
 #: packages/admin/src/lib/content-editor-draft.ts:119
 #: packages/admin/src/routes/byline-schema.tsx:226
+#: packages/admin/src/routes/bylines.tsx:221
 #: packages/plugins/forms/src/admin.tsx:449
 #: packages/plugins/forms/src/admin.tsx:869
 msgid "Slug"
@@ -20355,7 +20352,7 @@ msgstr "Tabella inserita"
 msgid "Table size"
 msgstr "Dimensioni della tabella"
 
-#: packages/admin/src/components/PagedDataTable.tsx:459
+#: packages/admin/src/components/PagedDataTable.tsx:465
 msgid "Table view"
 msgstr ""
 
@@ -21662,7 +21659,7 @@ msgstr "L'handle di questo editore non rimanda alla sua identità. L'installazio
 msgid "This range has more than {maxEntries} entries"
 msgstr "Questo intervallo contiene più di {maxEntries} elementi"
 
-#: packages/admin/src/components/Redirects.tsx:875
+#: packages/admin/src/components/Redirects.tsx:873
 msgid "This redirect rule will be permanently removed."
 msgstr "Questa regola di reindirizzamento verrà rimossa definitivamente."
 
@@ -21674,7 +21671,7 @@ msgstr "Questo reindirizzamento è già stato eliminato."
 msgid "This release requires a newer environment than your site currently runs. Upgrade before installing."
 msgstr "Questa versione richiede un ambiente più recente di quello attualmente usato dal tuo sito. Aggiornalo prima dell'installazione."
 
-#: packages/admin/src/routes/bylines.tsx:557
+#: packages/admin/src/routes/bylines.tsx:410
 msgid "This removes the byline profile. Content byline links are removed and lead pointers are cleared."
 msgstr "Questa operazione elimina il profilo. Le attribuzioni al profilo nei contenuti vengono rimosse e i riferimenti che lo indicano come principale vengono cancellati."
 
@@ -22104,10 +22101,6 @@ msgstr "Prova un tipo di media più generico oppure azzera i filtri."
 msgid "Try a different search or collection filter."
 msgstr "Prova un altro termine di ricerca o un altro filtro per collezione."
 
-#: packages/admin/src/routes/bylines.tsx:475
-msgid "Try a different search or filter."
-msgstr "Prova una ricerca o un filtro diverso."
-
 #: packages/admin/src/components/ContentPickerModal.tsx:294
 #: packages/admin/src/components/SectionPickerModal.tsx:103
 msgid "Try adjusting your search"
@@ -22246,7 +22239,7 @@ msgstr "Due record hanno lo stesso valore dove è richiesto un valore univoco"
 #: packages/admin/src/components/FieldEditor.tsx:1708
 #: packages/admin/src/components/MediaLibrary.tsx:1233
 #: packages/admin/src/routes/byline-schema.tsx:229
-#: packages/admin/src/routes/bylines.tsx:378
+#: packages/admin/src/routes/bylines.tsx:236
 #: packages/plugins/forms/src/admin.tsx:1178
 msgid "Type"
 msgstr "Tipo"
@@ -22385,7 +22378,8 @@ msgstr ""
 msgid "Unknown user"
 msgstr ""
 
-#: packages/admin/src/routes/bylines.tsx:96
+#: packages/admin/src/routes/bylines.tsx:34
+#: packages/admin/src/routes/bylines.tsx:240
 msgid "Unlinked"
 msgstr "Non collegato"
 
@@ -23197,7 +23191,7 @@ msgstr "Caricamento del video non riuscito. Riprova."
 #: packages/admin/src/components/multisite/GroupLibraryPage.tsx:315
 #: packages/admin/src/components/multisite/RolesSection.tsx:49
 #: packages/admin/src/components/multisite/RolesSection.tsx:351
-#: packages/admin/src/components/PagedDataTable.tsx:463
+#: packages/admin/src/components/PagedDataTable.tsx:469
 msgid "View"
 msgstr ""
 
@@ -23271,7 +23265,7 @@ msgstr "Visibile ai motori di ricerca"
 msgid "Visitors can open the site, but search engines are asked not to index it. Go live when it's ready to be found."
 msgstr "I visitatori possono aprire il sito, ma ai motori di ricerca viene chiesto di non indicizzarlo. Consenti l'indicizzazione quando il sito sarà pronto per essere trovato."
 
-#: packages/admin/src/components/Redirects.tsx:786
+#: packages/admin/src/components/Redirects.tsx:784
 msgid "Visitors hitting these paths will see an error."
 msgstr "I visitatori che aprono questi percorsi vedranno un errore."
 
@@ -23387,7 +23381,7 @@ msgstr ""
 
 #: packages/admin/src/components/MarketplacePluginDetail.tsx:247
 #: packages/admin/src/components/RegistryPluginDetail.tsx:790
-#: packages/admin/src/routes/bylines.tsx:381
+#: packages/admin/src/routes/bylines.tsx:244
 msgid "Website"
 msgstr "Sito web"
 

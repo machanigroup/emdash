@@ -245,7 +245,7 @@ msgstr "{0, plural, one {Φορτώθηκε # φάκελος} other {Φορτώ�
 #. placeholder {0}: item.count
 #. placeholder {0}: redirect.hits
 #: packages/admin/src/components/Redirects.tsx:376
-#: packages/admin/src/components/Redirects.tsx:706
+#: packages/admin/src/components/Redirects.tsx:704
 msgid "{0, plural, one {# hit} other {# hits}}"
 msgstr "{0, plural, one {# επίσκεψη} other {# επισκέψεις}}"
 
@@ -358,7 +358,7 @@ msgid "{0, plural, one {# post} other {# posts}}"
 msgstr "{0, plural, one {# άρθρο} other {# άρθρα}}"
 
 #. placeholder {0}: loopRedirectIds.size
-#: packages/admin/src/components/Redirects.tsx:782
+#: packages/admin/src/components/Redirects.tsx:780
 msgid "{0, plural, one {# redirect is part of a loop.} other {# redirects are part of a loop.}}"
 msgstr "{0, plural, one {# ανακατεύθυνση οδηγεί σε βρόχο.} other {# ανακατευθύνσεις οδηγούν σε βρόχο.}}"
 
@@ -1478,7 +1478,7 @@ msgstr "Το {siteName} είναι πλέον διαθέσιμο στο {siteHos
 msgid "{siteZone} · Your time: {viewerZone}"
 msgstr "{siteZone} · Τοπική ώρα: {viewerZone}"
 
-#: packages/admin/src/components/PagedDataTable.tsx:552
+#: packages/admin/src/components/PagedDataTable.tsx:558
 msgid "{size} rows"
 msgstr ""
 
@@ -1834,7 +1834,7 @@ msgstr "4. Πατήστε «Λήψη αρχείου εξαγωγής»"
 msgid "4. Enter \"EmDash\" and click \"Add New\""
 msgstr "4. Πληκτρολογήστε «EmDash» και πατήστε «Προσθήκη νέου»"
 
-#: packages/admin/src/components/Redirects.tsx:757
+#: packages/admin/src/components/Redirects.tsx:755
 msgid "404 Errors"
 msgstr "Σφάλματα 404"
 
@@ -2139,7 +2139,7 @@ msgstr ""
 #: packages/admin/src/components/RelationList.tsx:99
 #: packages/admin/src/components/TaxonomyManager.tsx:1329
 #: packages/admin/src/routes/byline-schema.tsx:238
-#: packages/admin/src/routes/bylines.tsx:384
+#: packages/admin/src/routes/bylines.tsx:252
 #: packages/plugins/forms/src/admin.tsx:461
 #: packages/plugins/forms/src/admin.tsx:1677
 msgid "Actions"
@@ -2153,7 +2153,7 @@ msgstr "Ενέργειες"
 #: packages/admin/src/components/tasks/TaskRow.tsx:146
 #: packages/admin/src/components/TaxonomyManager.tsx:398
 #: packages/admin/src/routes/byline-schema.tsx:422
-#: packages/admin/src/routes/bylines.tsx:441
+#: packages/admin/src/routes/bylines.tsx:257
 msgid "Actions for {0}"
 msgstr "Ενέργειες για {0}"
 
@@ -2818,7 +2818,7 @@ msgid "All authors"
 msgstr "Όλοι οι συγγραφείς"
 
 #: packages/admin/src/components/BylineFilter.tsx:104
-#: packages/admin/src/routes/bylines.tsx:364
+#: packages/admin/src/routes/bylines.tsx:358
 msgid "All bylines"
 msgstr "Όλες οι υπογραφές συντακτών"
 
@@ -2898,14 +2898,14 @@ msgid "All sources"
 msgstr "Όλες οι πηγές"
 
 #: packages/admin/src/components/ContentList.tsx:1085
-#: packages/admin/src/components/Redirects.tsx:833
+#: packages/admin/src/components/Redirects.tsx:831
 #: packages/plugins/forms/src/admin.tsx:1555
 msgid "All statuses"
 msgstr "Όλες οι καταστάσεις"
 
 #: packages/admin/src/components/MediaLibrary.tsx:973
 #: packages/admin/src/components/MediaPickerModal.tsx:440
-#: packages/admin/src/components/Redirects.tsx:842
+#: packages/admin/src/components/Redirects.tsx:840
 msgid "All types"
 msgstr "Όλα τα είδη"
 
@@ -3572,7 +3572,7 @@ msgstr "Οι συντάκτες θα αντιστοιχιστούν σε χρή�
 msgid "auto"
 msgstr "αυτόματα"
 
-#: packages/admin/src/components/Redirects.tsx:842
+#: packages/admin/src/components/Redirects.tsx:840
 msgid "Auto (slug change)"
 msgstr "Αυτόματη αλλαγή (τμήμα URL)"
 
@@ -3766,6 +3766,7 @@ msgid "Bing Verification"
 msgstr "Επαλήθευση Bing"
 
 #: packages/admin/src/components/BylineFormDialog.tsx:457
+#: packages/admin/src/routes/bylines.tsx:229
 msgid "Bio"
 msgstr "Βιογραφικό σημείωμα"
 
@@ -3910,16 +3911,16 @@ msgstr "κουμπί"
 msgid "Buttons"
 msgstr "Κουμπιά"
 
-#: packages/admin/src/routes/bylines.tsx:556
+#: packages/admin/src/routes/bylines.tsx:409
 msgid "byline"
 msgstr "υπογραφή συντάκτη"
 
 #: packages/admin/src/components/BylineCreditsEditor.tsx:239
-#: packages/admin/src/routes/bylines.tsx:376
+#: packages/admin/src/routes/bylines.tsx:216
 msgid "Byline"
 msgstr "Υπογραφή συντάκτη"
 
-#: packages/admin/src/routes/bylines.tsx:298
+#: packages/admin/src/routes/bylines.tsx:210
 msgid "Byline created"
 msgstr "Η υπογραφή συντάκτη δημιουργήθηκε"
 
@@ -3928,7 +3929,7 @@ msgstr "Η υπογραφή συντάκτη δημιουργήθηκε"
 msgid "Byline credits"
 msgstr "Αναφορές συντελεστών στην υπογραφή"
 
-#: packages/admin/src/routes/bylines.tsx:224
+#: packages/admin/src/routes/bylines.tsx:139
 msgid "Byline deleted"
 msgstr "Η υπογραφή συντάκτη διαγράφηκε"
 
@@ -3948,7 +3949,7 @@ msgid "Byline fields"
 msgstr "Πεδία υπογραφής συντάκτη"
 
 #: packages/admin/src/routes/byline-schema.tsx:210
-#: packages/admin/src/routes/bylines.tsx:341
+#: packages/admin/src/routes/bylines.tsx:319
 msgid "Byline schema"
 msgstr "Δομή υπογραφών συντακτών"
 
@@ -3957,7 +3958,7 @@ msgstr "Δομή υπογραφών συντακτών"
 msgid "Byline Schema"
 msgstr "Δομή υπογραφών συντακτών"
 
-#: packages/admin/src/routes/bylines.tsx:298
+#: packages/admin/src/routes/bylines.tsx:210
 msgid "Byline updated"
 msgstr "Η υπογραφή συντάκτη ενημερώθηκε"
 
@@ -3969,7 +3970,8 @@ msgstr "Η υπογραφή συντάκτη ενημερώθηκε"
 #: packages/admin/src/components/Sidebar.tsx:601
 #: packages/admin/src/lib/editor-sections.ts:34
 #: packages/admin/src/router.tsx:4017
-#: packages/admin/src/routes/bylines.tsx:305
+#: packages/admin/src/routes/bylines.tsx:283
+#: packages/admin/src/routes/bylines.tsx:330
 msgid "Bylines"
 msgstr "Υπογραφές συντακτών"
 
@@ -4779,7 +4781,6 @@ msgstr "Εκκαθάριση ολοκληρωμένων στοιχείων"
 #: packages/admin/src/components/ToolbarFilters.tsx:83
 #: packages/admin/src/components/users/UserList.tsx:140
 #: packages/admin/src/lib/block-strings.tsx:11
-#: packages/admin/src/routes/bylines.tsx:491
 msgid "Clear filters"
 msgstr "Καθαρισμός φίλτρων"
 
@@ -5027,7 +5028,7 @@ msgstr "Επαναφορά των διαστάσεων των στηλών"
 #: packages/admin/src/components/editor/GalleryDetailPanel.tsx:249
 #: packages/admin/src/components/editor/TableControls.tsx:26
 #: packages/admin/src/components/editor/TableControls.tsx:162
-#: packages/admin/src/components/PagedDataTable.tsx:486
+#: packages/admin/src/components/PagedDataTable.tsx:492
 msgid "Columns"
 msgstr "Στήλες"
 
@@ -5172,7 +5173,7 @@ msgstr ""
 msgid "Comments with this status will appear here."
 msgstr "Τα σχόλια με αυτή την κατάσταση θα εμφανίζονται εδώ."
 
-#: packages/admin/src/components/PagedDataTable.tsx:475
+#: packages/admin/src/components/PagedDataTable.tsx:481
 msgid "Compact"
 msgstr ""
 
@@ -5922,10 +5923,6 @@ msgstr "Δημιουργήστε μια νέα {singularLabel}"
 msgid "Create a numbered list"
 msgstr "Δημιουργήστε μια αριθμημένη λίστα"
 
-#: packages/admin/src/routes/bylines.tsx:476
-msgid "Create a profile for someone credited on your content."
-msgstr "Δημιουργήστε ένα προφίλ για κάποιον που αναφέρεται στο περιεχόμενό σας."
-
 #: packages/admin/src/components/SignupPage.tsx:426
 msgid "Create an account"
 msgstr "Δημιουργήστε έναν λογαριασμό"
@@ -6481,7 +6478,7 @@ msgstr ""
 #: packages/admin/src/components/multisite/RolesSection.tsx:224
 #: packages/admin/src/components/multisite/TeamsSection.tsx:139
 #: packages/admin/src/components/Redirects.tsx:625
-#: packages/admin/src/components/Redirects.tsx:876
+#: packages/admin/src/components/Redirects.tsx:874
 #: packages/admin/src/components/RelationDeleteDialog.tsx:40
 #: packages/admin/src/components/RelationList.tsx:239
 #: packages/admin/src/components/releases/ReleasePanel.tsx:301
@@ -6553,7 +6550,7 @@ msgstr "Διαγραφή περιοχής μικροεφαρμογών «{0}»"
 #. placeholder {0}: deleteTarget?.displayName ?? t`byline`
 #. placeholder {0}: taxonomyDef.labelSingular || t`Term`
 #: packages/admin/src/components/TaxonomyManager.tsx:1414
-#: packages/admin/src/routes/bylines.tsx:556
+#: packages/admin/src/routes/bylines.tsx:409
 msgid "Delete {0}?"
 msgstr "Διαγραφή {0};"
 
@@ -6571,13 +6568,13 @@ msgstr "Διαγραφή μπλοκ"
 
 #: packages/admin/src/components/BylineFormDialog.tsx:539
 #: packages/admin/src/components/BylineFormDialog.tsx:545
-#: packages/admin/src/routes/bylines.tsx:455
-#: packages/admin/src/routes/bylines.tsx:558
+#: packages/admin/src/routes/bylines.tsx:271
+#: packages/admin/src/routes/bylines.tsx:411
 msgid "Delete byline"
 msgstr "Διαγραφή υπογραφής συντάκτη"
 
 #. placeholder {0}: item.displayName
-#: packages/admin/src/routes/bylines.tsx:452
+#: packages/admin/src/routes/bylines.tsx:268
 msgid "Delete byline {0}"
 msgstr "Διαγραφή υπογραφής συντάκτη {0}"
 
@@ -6662,7 +6659,7 @@ msgstr "Να γίνει οριστική διαγραφή;"
 msgid "Delete redirect {0}"
 msgstr "Διαγραφή ανακατεύθυνσης {0}"
 
-#: packages/admin/src/components/Redirects.tsx:874
+#: packages/admin/src/components/Redirects.tsx:872
 msgid "Delete Redirect?"
 msgstr "Διαγραφή ανακατεύθυνσης;"
 
@@ -6786,7 +6783,7 @@ msgstr "Αν διαγράψετε το «{0}», θα διαγραφούν επί
 #: packages/admin/src/components/multisite/GroupAssetPanel.tsx:377
 #: packages/admin/src/components/multisite/RolesSection.tsx:225
 #: packages/admin/src/components/multisite/TeamsSection.tsx:140
-#: packages/admin/src/components/Redirects.tsx:877
+#: packages/admin/src/components/Redirects.tsx:875
 #: packages/admin/src/components/RelationDeleteDialog.tsx:41
 #: packages/admin/src/components/releases/ReleasePanel.tsx:422
 #: packages/admin/src/components/Sections.tsx:425
@@ -6796,7 +6793,7 @@ msgstr "Αν διαγράψετε το «{0}», θα διαγραφούν επί
 #: packages/admin/src/components/TaxonomyManager.tsx:1435
 #: packages/admin/src/components/Widgets.tsx:793
 #: packages/admin/src/components/Widgets.tsx:915
-#: packages/admin/src/routes/bylines.tsx:559
+#: packages/admin/src/routes/bylines.tsx:412
 msgid "Deleting..."
 msgstr "Διαγραφή…"
 
@@ -7006,8 +7003,8 @@ msgstr "Απενεργοποίηση χρήστη;"
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:223
 #: packages/admin/src/components/plugin-store/DeploymentPluginStorePage.tsx:265
 #: packages/admin/src/components/PluginManager.tsx:488
-#: packages/admin/src/components/Redirects.tsx:680
-#: packages/admin/src/components/Redirects.tsx:833
+#: packages/admin/src/components/Redirects.tsx:681
+#: packages/admin/src/components/Redirects.tsx:831
 #: packages/admin/src/components/users/UserDetail.tsx:205
 #: packages/admin/src/components/users/UserList.tsx:203
 msgid "Disabled"
@@ -7534,7 +7531,7 @@ msgstr "Πρώτη αποθηκευμένη έκδοση"
 #: packages/admin/src/components/TaxonomyManager.tsx:403
 #: packages/admin/src/components/TranslationsPanel.tsx:95
 #: packages/admin/src/routes/byline-schema.tsx:427
-#: packages/admin/src/routes/bylines.tsx:446
+#: packages/admin/src/routes/bylines.tsx:262
 #: packages/plugins/forms/src/admin.tsx:548
 msgid "Edit"
 msgstr "Επεξεργασία"
@@ -7556,7 +7553,7 @@ msgstr "Επεξεργασία"
 #: packages/admin/src/components/TaxonomyManager.tsx:386
 #: packages/admin/src/components/TaxonomyManager.tsx:715
 #: packages/admin/src/routes/byline-schema.tsx:405
-#: packages/admin/src/routes/bylines.tsx:398
+#: packages/admin/src/routes/bylines.tsx:337
 msgid "Edit {0}"
 msgstr "Επεξεργαστείτε το {0}"
 
@@ -7700,7 +7697,7 @@ msgid "Edit Redirect"
 msgstr "Επεξεργασία ανακατεύθυνσης"
 
 #. placeholder {0}: redirect.source
-#: packages/admin/src/components/Redirects.tsx:801
+#: packages/admin/src/components/Redirects.tsx:799
 msgid "Edit redirect {0}"
 msgstr "Επεξεργαστείτε την ανακατεύθυνση {0}"
 
@@ -8080,8 +8077,8 @@ msgid "Enable tracking to index existing content and keep references up to date.
 msgstr "Ενεργοποιήστε την παρακολούθηση για να ευρετηριαστεί το υπάρχον περιεχόμενο και να ενημερώνονται οι αναφορές."
 
 #: packages/admin/src/components/Redirects.tsx:295
-#: packages/admin/src/components/Redirects.tsx:680
-#: packages/admin/src/components/Redirects.tsx:833
+#: packages/admin/src/components/Redirects.tsx:681
+#: packages/admin/src/components/Redirects.tsx:831
 msgid "Enabled"
 msgstr "Ενεργό"
 
@@ -8466,7 +8463,7 @@ msgstr "Όλα εμφανίζονται ξανά, με τη σειρά που κ
 msgid "Everything published was updated recently."
 msgstr ""
 
-#: packages/admin/src/components/Redirects.tsx:821
+#: packages/admin/src/components/Redirects.tsx:819
 msgid "Exact group name..."
 msgstr "Ακριβές όνομα ομάδας…"
 
@@ -9442,7 +9439,7 @@ msgid "Failed to load backup settings"
 msgstr "Δεν ήταν δυνατή η φόρτωση των ρυθμίσεων αντιγράφων ασφαλείας."
 
 #. placeholder {0}: error.message
-#: packages/admin/src/routes/bylines.tsx:269
+#: packages/admin/src/routes/bylines.tsx:176
 msgid "Failed to load bylines: {0}"
 msgstr "Δεν ήταν δυνατή η φόρτωση των υπογραφών συντακτών: {0}"
 
@@ -10414,7 +10411,7 @@ msgstr "Φιλτράρισμα κατά συλλογή"
 msgid "Filter by date range: {rangeLabel}"
 msgstr "Φιλτράρετε με βάση το χρονικό διάστημα: {rangeLabel}"
 
-#: packages/admin/src/components/Redirects.tsx:820
+#: packages/admin/src/components/Redirects.tsx:818
 msgid "Filter by group"
 msgstr "Φιλτράρετε ανά ομάδα"
 
@@ -10427,18 +10424,18 @@ msgid "Filter by source"
 msgstr "Φιλτράρετε ανά πηγή"
 
 #: packages/admin/src/components/ContentList.tsx:1127
-#: packages/admin/src/components/Redirects.tsx:834
+#: packages/admin/src/components/Redirects.tsx:832
 #: packages/plugins/forms/src/admin.tsx:1616
 msgid "Filter by status"
 msgstr "Φιλτράρετε με βάση την κατάσταση"
 
 #: packages/admin/src/components/MediaLibrary.tsx:980
 #: packages/admin/src/components/MediaPickerModal.tsx:1432
-#: packages/admin/src/components/Redirects.tsx:843
+#: packages/admin/src/components/Redirects.tsx:841
 msgid "Filter by type"
 msgstr "Φιλτράρετε ανά τύπο"
 
-#: packages/admin/src/routes/bylines.tsx:360
+#: packages/admin/src/routes/bylines.tsx:354
 msgid "Filter byline type"
 msgstr "Φιλτράρισμα κατά τύπο υπογραφής συντάκτη"
 
@@ -10470,7 +10467,7 @@ msgstr "Ολοκληρώστε οποιεσδήποτε τρέχουσες επ�
 #: packages/admin/src/components/ListPaginationFooter.tsx:109
 #: packages/admin/src/components/MediaPickerModal.tsx:1727
 #: packages/admin/src/components/multisite/RolesSection.tsx:199
-#: packages/admin/src/components/PagedDataTable.tsx:556
+#: packages/admin/src/components/PagedDataTable.tsx:562
 msgid "First page"
 msgstr "Πρώτη σελίδα"
 
@@ -10910,7 +10907,8 @@ msgstr ""
 msgid "Groups of members, such as Marketing or Legal. A person can be in several teams."
 msgstr ""
 
-#: packages/admin/src/routes/bylines.tsx:96
+#: packages/admin/src/routes/bylines.tsx:34
+#: packages/admin/src/routes/bylines.tsx:240
 msgid "Guest"
 msgstr "Επισκέπτης"
 
@@ -10918,7 +10916,7 @@ msgstr "Επισκέπτης"
 msgid "Guest byline"
 msgstr "Υπογραφή επισκέπτη συντάκτη"
 
-#: packages/admin/src/routes/bylines.tsx:365
+#: packages/admin/src/routes/bylines.tsx:359
 msgid "Guest only"
 msgstr "Μόνο για τους επισκέπτες"
 
@@ -12249,7 +12247,7 @@ msgstr "Τελευταία σύνδεση"
 #: packages/admin/src/components/ListPaginationFooter.tsx:112
 #: packages/admin/src/components/MediaPickerModal.tsx:1730
 #: packages/admin/src/components/multisite/RolesSection.tsx:202
-#: packages/admin/src/components/PagedDataTable.tsx:568
+#: packages/admin/src/components/PagedDataTable.tsx:574
 msgid "Last page"
 msgstr "Τελευταία σελίδα"
 
@@ -12449,7 +12447,8 @@ msgstr "Πλευρά προορισμού της σύνδεσης (ενικός)
 
 #: packages/admin/src/components/BylineFormDialog.tsx:471
 #: packages/admin/src/components/BylineFormDialog.tsx:472
-#: packages/admin/src/routes/bylines.tsx:96
+#: packages/admin/src/routes/bylines.tsx:34
+#: packages/admin/src/routes/bylines.tsx:240
 msgid "Linked user"
 msgstr "Συνδεδεμένος χρήστης"
 
@@ -12555,7 +12554,6 @@ msgstr ""
 #: packages/admin/src/components/RegistryBrowse.tsx:187
 #: packages/admin/src/components/settings/transfer/ApprovalsSection.tsx:134
 #: packages/admin/src/components/ThemeMarketplaceBrowse.tsx:170
-#: packages/admin/src/routes/bylines.tsx:510
 msgid "Load more"
 msgstr "Φόρτωση περισσότερων"
 
@@ -12748,8 +12746,8 @@ msgstr "Φόρτωση μικροεφαρμογών…"
 #: packages/admin/src/components/multisite/OrganizationPage.tsx:160
 #: packages/admin/src/components/multisite/SiteSettingsFields.tsx:173
 #: packages/admin/src/components/multisite/SiteSettingsFields.tsx:209
-#: packages/admin/src/components/PagedDataTable.tsx:236
-#: packages/admin/src/components/PagedDataTable.tsx:423
+#: packages/admin/src/components/PagedDataTable.tsx:243
+#: packages/admin/src/components/PagedDataTable.tsx:429
 #: packages/admin/src/components/PortableTextEditor.tsx:1975
 #: packages/admin/src/components/RegistryBrowse.tsx:187
 #: packages/admin/src/components/releases/ReleasePanel.tsx:159
@@ -12772,7 +12770,6 @@ msgstr "Φόρτωση μικροεφαρμογών…"
 #: packages/admin/src/components/ThemeMarketplaceDetail.tsx:143
 #: packages/admin/src/components/users/SitePermissionsPanel.tsx:71
 #: packages/admin/src/components/users/UserList.tsx:171
-#: packages/admin/src/routes/bylines.tsx:510
 msgid "Loading..."
 msgstr "Φόρτωση…"
 
@@ -12964,11 +12961,11 @@ msgstr ""
 msgid "Manage teams"
 msgstr ""
 
-#: packages/admin/src/routes/bylines.tsx:307
+#: packages/admin/src/routes/bylines.tsx:285
 msgid "Manage the people and teams credited on your content."
 msgstr "Διαχειριστείτε τους ανθρώπους και τις ομάδες που αναφέρονται ως υπεύθυνοι για το περιεχόμενό σας."
 
-#: packages/admin/src/components/Redirects.tsx:722
+#: packages/admin/src/components/Redirects.tsx:720
 msgid "Manage URL redirects and view 404 errors."
 msgstr "Διαχειριστείτε τις ανακατευθύνσεις URL και δείτε τα σφάλματα 404."
 
@@ -12989,7 +12986,7 @@ msgstr "Το διαχειρίζεται εξωτερικός πάροχος πο
 msgid "Managed by your identity provider. Change the name there."
 msgstr "Το όνομα ορίζεται από τον πάροχο ταυτότητάς σας. Μπορείτε να το αλλάξετε εκεί."
 
-#: packages/admin/src/components/Redirects.tsx:842
+#: packages/admin/src/components/Redirects.tsx:840
 msgid "Manual"
 msgstr "Χειροκίνητα"
 
@@ -13453,7 +13450,7 @@ msgstr ""
 msgid "More actions for {0}"
 msgstr "Περισσότερες ενέργειες για το {0}"
 
-#: packages/admin/src/routes/bylines.tsx:332
+#: packages/admin/src/routes/bylines.tsx:310
 msgid "More actions for Bylines"
 msgstr ""
 
@@ -13863,8 +13860,7 @@ msgid "New {singularLower} name"
 msgstr "Νέο όνομα για {singularLower}"
 
 #: packages/admin/src/components/BylineFormDialog.tsx:387
-#: packages/admin/src/routes/bylines.tsx:321
-#: packages/admin/src/routes/bylines.tsx:491
+#: packages/admin/src/routes/bylines.tsx:299
 msgid "New byline"
 msgstr "Νέα υπογραφή συντάκτη"
 
@@ -13928,7 +13924,7 @@ msgid "New public routes"
 msgstr "Νέες δημόσιες διαδρομές"
 
 #: packages/admin/src/components/Redirects.tsx:237
-#: packages/admin/src/components/Redirects.tsx:729
+#: packages/admin/src/components/Redirects.tsx:727
 msgid "New Redirect"
 msgstr "Νέα ανακατεύθυνση"
 
@@ -14011,7 +14007,7 @@ msgstr "Επόμενος μήνας"
 #: packages/admin/src/components/MediaPickerModal.tsx:1729
 #: packages/admin/src/components/multisite/GroupLibraryPage.tsx:520
 #: packages/admin/src/components/multisite/RolesSection.tsx:201
-#: packages/admin/src/components/PagedDataTable.tsx:566
+#: packages/admin/src/components/PagedDataTable.tsx:572
 msgid "Next page"
 msgstr "Επόμενη σελίδα"
 
@@ -14140,9 +14136,9 @@ msgstr "Δεν υπάρχουν διαθέσιμες υπογραφές συντ
 msgid "No bylines found"
 msgstr "Δεν βρέθηκαν υπογραφές συντακτών"
 
-#: packages/admin/src/routes/bylines.tsx:471
-msgid "No bylines yet"
-msgstr "Δεν υπάρχουν ακόμη υπογραφές συντακτών"
+#: packages/admin/src/routes/bylines.tsx:342
+msgid "No bylines yet. Create a profile for someone credited on your content."
+msgstr ""
 
 #: packages/admin/src/components/revisions/change-labels.ts:163
 #: packages/admin/src/components/settings/RestoreBackupSection.tsx:89
@@ -14399,13 +14395,13 @@ msgstr "Δεν βρέθηκαν αποτελέσματα. Πατήστε Enter �
 msgid "No matching block types"
 msgstr "Δεν βρέθηκαν αντίστοιχοι τύποι μπλοκ."
 
-#: packages/admin/src/routes/bylines.tsx:471
-msgid "No matching bylines"
-msgstr "Δεν βρέθηκαν αντίστοιχες υπογραφές συντακτών"
-
 #: packages/admin/src/components/BylineCreditsEditor.tsx:445
 msgid "No matching bylines."
 msgstr "Δεν βρέθηκαν αντίστοιχες υπογραφές συντακτών."
+
+#: packages/admin/src/routes/bylines.tsx:341
+msgid "No matching bylines. Try a different search or filter."
+msgstr ""
 
 #: packages/admin/src/components/editor/LinkDestinationInput.tsx:358
 msgid "No matching content found."
@@ -14581,11 +14577,11 @@ msgstr "Δεν υπάρχει διαθέσιμη δημόσια διεύθυνσ
 msgid "No recent activity"
 msgstr "Καμία πρόσφατη δραστηριότητα"
 
-#: packages/admin/src/components/Redirects.tsx:806
+#: packages/admin/src/components/Redirects.tsx:804
 msgid "No redirects match these filters. Try changing or clearing your filters."
 msgstr ""
 
-#: packages/admin/src/components/Redirects.tsx:807
+#: packages/admin/src/components/Redirects.tsx:805
 msgid "No redirects yet. Create redirect rules to manage URL changes."
 msgstr ""
 
@@ -14770,7 +14766,7 @@ msgstr "Δεν βρέθηκε εφαρμογή Windows Hello για επαλήθ
 msgid "Nobody yet"
 msgstr ""
 
-#: packages/admin/src/routes/bylines.tsx:366
+#: packages/admin/src/routes/bylines.tsx:360
 msgid "Non-guest"
 msgstr "Μη επισκέπτης"
 
@@ -14946,7 +14942,7 @@ msgstr ""
 msgid "Nothing to preview yet."
 msgstr "Δεν υπάρχει τίποτα προς προεπισκόπηση προς το παρόν."
 
-#: packages/admin/src/components/PagedDataTable.tsx:240
+#: packages/admin/src/components/PagedDataTable.tsx:247
 msgid "Nothing to show"
 msgstr ""
 
@@ -15513,7 +15509,7 @@ msgid "Page size"
 msgstr "Μέγεθος σελίδας"
 
 #: packages/admin/src/components/dashboard/CompanyInsights.tsx:141
-#: packages/admin/src/components/PagedDataTable.tsx:537
+#: packages/admin/src/components/PagedDataTable.tsx:543
 #: packages/admin/src/components/PluginManager.tsx:521
 #: packages/admin/src/components/tasks/ForMePage.tsx:106
 #: packages/admin/src/components/WordPressImport.tsx:1416
@@ -16210,7 +16206,7 @@ msgstr "Προηγούμενος μήνας"
 #: packages/admin/src/components/MediaPickerModal.tsx:1728
 #: packages/admin/src/components/multisite/GroupLibraryPage.tsx:511
 #: packages/admin/src/components/multisite/RolesSection.tsx:200
-#: packages/admin/src/components/PagedDataTable.tsx:562
+#: packages/admin/src/components/PagedDataTable.tsx:568
 msgid "Previous page"
 msgstr "Προηγούμενη σελίδα"
 
@@ -16673,7 +16669,7 @@ msgstr "Οι εγγραφές χωρίς γονικό στοιχείο παρα�
 msgid "Recovery link sent to {0}"
 msgstr "Ο σύνδεσμος ανάκτησης στάλθηκε στη διεύθυνση {0}."
 
-#: packages/admin/src/components/Redirects.tsx:780
+#: packages/admin/src/components/Redirects.tsx:778
 msgid "Redirect loop detected"
 msgstr "Αναγνωρίστηκε βρόχος ανακατεύθυνσης."
 
@@ -16685,9 +16681,9 @@ msgstr ""
 msgid "Redirecting to login..."
 msgstr "Μετάβαση στη σελίδα σύνδεσης…"
 
-#: packages/admin/src/components/Redirects.tsx:721
-#: packages/admin/src/components/Redirects.tsx:743
-#: packages/admin/src/components/Redirects.tsx:794
+#: packages/admin/src/components/Redirects.tsx:719
+#: packages/admin/src/components/Redirects.tsx:741
+#: packages/admin/src/components/Redirects.tsx:792
 #: packages/admin/src/components/settings/transfer/labels.ts:33
 #: packages/admin/src/components/settings/transfer/labels.ts:90
 #: packages/admin/src/components/Sidebar.tsx:580
@@ -17997,7 +17993,7 @@ msgstr ""
 msgid "Rolled back to the version from {0}"
 msgstr ""
 
-#: packages/admin/src/components/PagedDataTable.tsx:478
+#: packages/admin/src/components/PagedDataTable.tsx:484
 msgid "Roomy"
 msgstr ""
 
@@ -18027,12 +18023,12 @@ msgstr "Προστέθηκε γραμμή από κάτω"
 
 #: packages/admin/src/components/editor/TableControls.tsx:25
 #: packages/admin/src/components/editor/TableControls.tsx:162
-#: packages/admin/src/components/PagedDataTable.tsx:467
+#: packages/admin/src/components/PagedDataTable.tsx:473
 msgid "Rows"
 msgstr "Γραμμές"
 
 #: packages/admin/src/components/multisite/GroupLibraryPage.tsx:496
-#: packages/admin/src/components/PagedDataTable.tsx:548
+#: packages/admin/src/components/PagedDataTable.tsx:554
 msgid "Rows per page"
 msgstr ""
 
@@ -18484,8 +18480,8 @@ msgstr "Αναζητήστε με όνομα ή διεύθυνση email..."
 
 #: packages/admin/src/components/BylineCreditsEditor.tsx:335
 #: packages/admin/src/components/BylineFilter.tsx:129
-#: packages/admin/src/routes/bylines.tsx:353
-#: packages/admin/src/routes/bylines.tsx:354
+#: packages/admin/src/routes/bylines.tsx:348
+#: packages/admin/src/routes/bylines.tsx:349
 msgid "Search bylines"
 msgstr "Αναζήτηση υπογραφών συντακτών"
 
@@ -19810,6 +19806,7 @@ msgstr ""
 #: packages/admin/src/components/TaxonomyManager.tsx:748
 #: packages/admin/src/lib/content-editor-draft.ts:119
 #: packages/admin/src/routes/byline-schema.tsx:226
+#: packages/admin/src/routes/bylines.tsx:221
 #: packages/plugins/forms/src/admin.tsx:449
 #: packages/plugins/forms/src/admin.tsx:869
 msgid "Slug"
@@ -20355,7 +20352,7 @@ msgstr "Εισήχθη πίνακας"
 msgid "Table size"
 msgstr "Μέγεθος πίνακα"
 
-#: packages/admin/src/components/PagedDataTable.tsx:459
+#: packages/admin/src/components/PagedDataTable.tsx:465
 msgid "Table view"
 msgstr ""
 
@@ -21662,7 +21659,7 @@ msgstr "Το όνομα χρήστη αυτού του εκδότη δεν αν�
 msgid "This range has more than {maxEntries} entries"
 msgstr "Το διάστημα περιλαμβάνει περισσότερες από {maxEntries} καταχωρίσεις"
 
-#: packages/admin/src/components/Redirects.tsx:875
+#: packages/admin/src/components/Redirects.tsx:873
 msgid "This redirect rule will be permanently removed."
 msgstr "Αυτός ο κανόνας ανακατεύθυνσης θα αφαιρεθεί οριστικά."
 
@@ -21674,7 +21671,7 @@ msgstr "Αυτή η ανακατεύθυνση έχει ήδη διαγραφε�
 msgid "This release requires a newer environment than your site currently runs. Upgrade before installing."
 msgstr "Αυτή η έκδοση απαιτεί ένα νεότερο περιβάλλον από αυτό που χρησιμοποιεί η ιστοσελίδα σας. Ενημερώστε το πριν την εγκατάσταση."
 
-#: packages/admin/src/routes/bylines.tsx:557
+#: packages/admin/src/routes/bylines.tsx:410
 msgid "This removes the byline profile. Content byline links are removed and lead pointers are cleared."
 msgstr "Το προφίλ της υπογραφής συντάκτη θα διαγραφεί. Θα αφαιρεθούν οι συνδέσεις της υπογραφής με το περιεχόμενο και θα διαγραφούν οι αναφορές σε αυτή ως κύρια υπογραφή."
 
@@ -22104,10 +22101,6 @@ msgstr "Επιλέξτε έναν ευρύτερο τύπο πολυμέσων �
 msgid "Try a different search or collection filter."
 msgstr "Δοκιμάστε μια διαφορετική αναζήτηση ή φίλτρο συλλογής."
 
-#: packages/admin/src/routes/bylines.tsx:475
-msgid "Try a different search or filter."
-msgstr "Δοκιμάστε μια διαφορετική αναζήτηση ή φίλτρο."
-
 #: packages/admin/src/components/ContentPickerModal.tsx:294
 #: packages/admin/src/components/SectionPickerModal.tsx:103
 msgid "Try adjusting your search"
@@ -22246,7 +22239,7 @@ msgstr "Δύο καταχωρίσεις έχουν την ίδια τιμή, ε�
 #: packages/admin/src/components/FieldEditor.tsx:1708
 #: packages/admin/src/components/MediaLibrary.tsx:1233
 #: packages/admin/src/routes/byline-schema.tsx:229
-#: packages/admin/src/routes/bylines.tsx:378
+#: packages/admin/src/routes/bylines.tsx:236
 #: packages/plugins/forms/src/admin.tsx:1178
 msgid "Type"
 msgstr "Τύπος"
@@ -22385,7 +22378,8 @@ msgstr ""
 msgid "Unknown user"
 msgstr ""
 
-#: packages/admin/src/routes/bylines.tsx:96
+#: packages/admin/src/routes/bylines.tsx:34
+#: packages/admin/src/routes/bylines.tsx:240
 msgid "Unlinked"
 msgstr "Χωρίς σύνδεση"
 
@@ -23197,7 +23191,7 @@ msgstr "Η μεταφόρτωση βίντεο απέτυχε. Παρακαλο�
 #: packages/admin/src/components/multisite/GroupLibraryPage.tsx:315
 #: packages/admin/src/components/multisite/RolesSection.tsx:49
 #: packages/admin/src/components/multisite/RolesSection.tsx:351
-#: packages/admin/src/components/PagedDataTable.tsx:463
+#: packages/admin/src/components/PagedDataTable.tsx:469
 msgid "View"
 msgstr ""
 
@@ -23271,7 +23265,7 @@ msgstr "Εμφανίζεται στις μηχανές αναζήτησης"
 msgid "Visitors can open the site, but search engines are asked not to index it. Go live when it's ready to be found."
 msgstr "Οι επισκέπτες μπορούν να ανοίξουν τον ιστότοπο. Έχετε ζητήσει από τις μηχανές αναζήτησης να μην τον ευρετηριάζουν. Όταν είστε έτοιμοι, επιτρέψτε την ευρετηρίαση."
 
-#: packages/admin/src/components/Redirects.tsx:786
+#: packages/admin/src/components/Redirects.tsx:784
 msgid "Visitors hitting these paths will see an error."
 msgstr "Οι επισκέπτες που θα προσπαθήσουν να προσπελάσουν αυτές τις διαδρομές θα λάβουν ένα σφάλμα."
 
@@ -23387,7 +23381,7 @@ msgstr ""
 
 #: packages/admin/src/components/MarketplacePluginDetail.tsx:247
 #: packages/admin/src/components/RegistryPluginDetail.tsx:790
-#: packages/admin/src/routes/bylines.tsx:381
+#: packages/admin/src/routes/bylines.tsx:244
 msgid "Website"
 msgstr "Ιστότοπος"
 
