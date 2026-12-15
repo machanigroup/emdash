@@ -40,6 +40,7 @@ export default defineConfig({
 			"@codemirror/state",
 			"@codemirror/view",
 			"@lezer/highlight",
+			"@lingui/message-utils/compileMessage",
 			"lib0/buffer",
 			"lib0/decoding",
 			"lib0/encoding",
