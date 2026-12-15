@@ -339,7 +339,7 @@ describe("ApiTokenSettings IT dashboard safeguards", () => {
 		const section = screen.getByRole("region", { name: "IT dashboard tokens" });
 		await expect.element(section.getByText(/Manage people and roles/)).toBeVisible();
 		await expect.element(section.getByText(/Audit history/)).toBeVisible();
-		await expect.element(screen.getByText("Content Read, Admin")).toBeVisible();
+		await expect.element(screen.getByText("Content Read, Admin").first()).toBeVisible();
 		expect(document.body.textContent).not.toMatch(/multisite:|audit:read|content:read/);
 	});
 
@@ -352,7 +352,8 @@ describe("ApiTokenSettings IT dashboard safeguards", () => {
 		]);
 		const screen = await renderApiTokenSettings();
 		await vi.waitFor(() =>
-			expect(screen.getByText(name, { exact: true }).elements()).toHaveLength(2),
+			// The API token shows in the table and its narrow-screen card, the IT token once.
+			expect(screen.getByText(name, { exact: true }).elements()).toHaveLength(3),
 		);
 		expect(document.querySelector("[data-injected]")).toBeNull();
 		expect((window as { __tokenXss?: number }).__tokenXss).toBeUndefined();
@@ -448,17 +449,17 @@ describe("ApiTokenSettings", () => {
 		mockFetchApiTokens.mockResolvedValue([{ ...token, createdAt: storedCreatedAt }]);
 		const screen = await renderApiTokenSettings();
 
-		await expect.element(screen.getByText("CI token")).toBeInTheDocument();
-		await expect.element(screen.getByText(correct)).toBeInTheDocument();
+		await expect.element(screen.getByText("CI token").first()).toBeInTheDocument();
+		await expect.element(screen.getByText(correct).first()).toBeInTheDocument();
 		expect(screen.getByText(localMisread).query()).toBeNull();
 	});
 
 	it("requires confirmation before revoking a token", async () => {
 		mockFetchApiTokens.mockResolvedValue([token]);
 		const screen = await renderApiTokenSettings();
-		await expect.element(screen.getByText("CI token")).toBeInTheDocument();
+		await expect.element(screen.getByText("CI token").first()).toBeInTheDocument();
 
-		await userEvent.click(screen.getByRole("button", { name: "Revoke token CI token" }));
+		await userEvent.click(screen.getByRole("button", { name: "Revoke token CI token" }).first());
 		await expect.element(screen.getByRole("heading", { name: "Revoke?" })).toBeInTheDocument();
 		expect(mockRevokeApiToken).not.toHaveBeenCalled();
 		screen.getByRole("button", { name: "Confirm" }).element().click();
@@ -472,9 +473,9 @@ describe("ApiTokenSettings", () => {
 		mockFetchApiTokens.mockResolvedValue([token]);
 		mockRevokeApiToken.mockRejectedValue(new Error("Token is still in use"));
 		const screen = await renderApiTokenSettings();
-		await expect.element(screen.getByText("CI token")).toBeInTheDocument();
+		await expect.element(screen.getByText("CI token").first()).toBeInTheDocument();
 
-		await userEvent.click(screen.getByRole("button", { name: "Revoke token CI token" }));
+		await userEvent.click(screen.getByRole("button", { name: "Revoke token CI token" }).first());
 		screen.getByRole("button", { name: "Confirm" }).element().click();
 
 		await expect.element(screen.getByRole("alert")).toHaveTextContent("Token is still in use");

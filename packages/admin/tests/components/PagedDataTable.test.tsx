@@ -1,4 +1,5 @@
 import { BlockRenderer, type Block, type BlockInteraction } from "@emdash-cms/blocks";
+import * as React from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { page, userEvent } from "vitest/browser";
 
@@ -163,6 +164,87 @@ describe("PagedDataTable", () => {
 		await expect
 			.element(screen.getByRole("combobox", { name: "Page size" }))
 			.toHaveTextContent("50");
+	});
+});
+
+describe("PagedDataTable phone cards", () => {
+	const withActions: PagedColumn<Entry>[] = [
+		...columns,
+		{
+			key: "actions",
+			label: "Actions",
+			width: "3.5rem",
+			align: "end",
+			actions: true,
+			render: (row) => (
+				<button type="button" aria-label={`Actions for ${row.id}`}>
+					...
+				</button>
+			),
+		},
+	];
+
+	function renderCards(onRowOpen: (row: Entry) => void) {
+		return render(
+			<div style={{ width: 360 }}>
+				<PagedDataTable
+					label="Audit history"
+					columns={withActions}
+					rows={entries.slice(0, 2)}
+					rowKey={(row) => row.id}
+					onRowOpen={onRowOpen}
+					openLabel={(row) => `Open ${row.id}`}
+				/>
+			</div>,
+		);
+	}
+
+	it("opens a card from a real button, and keeps its actions outside that button", async () => {
+		const onRowOpen = vi.fn<(row: Entry) => void>();
+		const screen = await renderCards(onRowOpen);
+		const open = screen.getByRole("button", { name: "Open e0", exact: true });
+		await expect.element(open).toBeVisible();
+		const actions = screen.getByRole("button", { name: "Actions for e0", exact: true });
+		await expect.element(actions).toBeVisible();
+
+		// The card is a plain list item; the open button and the actions are siblings in it.
+		const item = open.element().closest("li")!;
+		expect(item.getAttribute("role")).toBeNull();
+		expect(item.querySelector("[role=button]")).toBeNull();
+		expect(open.element().localName).toBe("button");
+		expect(open.element().contains(actions.element())).toBe(false);
+		expect(item.contains(actions.element())).toBe(true);
+		// The actions aren't repeated as a label and value line in the card.
+		expect(open.element().textContent).not.toContain("Actions");
+
+		// Pressing the actions doesn't open the row; pressing the card does.
+		await userEvent.click(actions);
+		expect(onRowOpen).not.toHaveBeenCalled();
+		await userEvent.click(open);
+		expect(onRowOpen).toHaveBeenCalledWith(entries[0]);
+	});
+
+	it("reaches a card and then its actions from the keyboard, and opens it with Enter or Space", async () => {
+		const onRowOpen = vi.fn<(row: Entry) => void>();
+		const screen = await renderCards(onRowOpen);
+		const open = screen.getByRole("button", { name: "Open e0", exact: true });
+		await expect.element(open).toBeVisible();
+		(open.element() as HTMLElement).focus();
+		await userEvent.keyboard("{Enter}");
+		expect(onRowOpen).toHaveBeenLastCalledWith(entries[0]);
+		await userEvent.keyboard(" ");
+		expect(onRowOpen).toHaveBeenCalledTimes(2);
+
+		await userEvent.tab();
+		await expect
+			.element(screen.getByRole("button", { name: "Actions for e0", exact: true }))
+			.toHaveFocus();
+		await userEvent.keyboard("{Enter}");
+		expect(onRowOpen).toHaveBeenCalledTimes(2);
+		await userEvent.tab();
+		await expect
+			.element(screen.getByRole("button", { name: "Open e1", exact: true }))
+			.toHaveFocus();
 	});
 });
 

@@ -26,18 +26,9 @@ import type {
 } from "../../lib/api/comments.js";
 import { formatDate } from "../../lib/utils.js";
 import { ADMIN_NAV_ICONS } from "../admin-navigation-icons.js";
-import { CaretNext, CaretPrev } from "../ArrowIcons.js";
 import { ConfirmDialog } from "../ConfirmDialog.js";
-import {
-	DataTable,
-	DataTableBulkBar,
-	DataTableMessage,
-	RowActionsMenu,
-	RowMeta,
-	RowTitleButton,
-	cellCodeClassName,
-	tertiaryColumn,
-} from "../DataTable.js";
+import { DataTableBulkBar, RowActionsMenu, cellCodeClassName, keepRowFocus } from "../DataTable.js";
+import { PagedDataTable, type CursorPagination, type PagedColumn } from "../PagedDataTable.js";
 import { PageHeader } from "../PageHeader.js";
 import { FILTER_CONTROL_CLASS, TableToolbarSearch } from "../TableToolbar.js";
 import { CommentDetail } from "./CommentDetail.js";
@@ -53,7 +44,8 @@ export interface CommentInboxProps {
 	comments: AdminComment[];
 	counts: CommentCounts;
 	isLoading: boolean;
-	nextCursor?: string;
+	/** The pager under the table, for a list the server pages. */
+	pagination?: CursorPagination;
 	collections: Record<string, { label: string }>;
 	activeStatus: CommentStatus;
 	onStatusChange: (status: CommentStatus) => void;
@@ -66,7 +58,6 @@ export interface CommentInboxProps {
 	onCommentDelete: (id: string) => Promise<unknown>;
 	/** Rejects when the action fails, so the selection survives for a retry. */
 	onBulkAction: (ids: string[], action: BulkAction) => Promise<unknown>;
-	onLoadMore: () => void;
 	isAdmin: boolean;
 	isStatusPending: boolean;
 	deleteError: unknown;
@@ -79,7 +70,6 @@ export interface CommentInboxProps {
 // Component
 // ---------------------------------------------------------------------------
 
-const PAGE_SIZE = 20;
 const STATUS_TAB_CLASS_NAME = "flex-1 justify-center text-xs sm:flex-none sm:text-sm";
 const STATUS_TAB_ICON_CLASS_NAME = "size-3.5 shrink-0 sm:size-4";
 const STATUS_TAB_LABEL_CLASS_NAME = "flex items-center gap-1 sm:gap-1.5";
@@ -94,7 +84,7 @@ export function CommentInbox({
 	comments,
 	counts,
 	isLoading,
-	nextCursor,
+	pagination,
 	collections,
 	activeStatus,
 	onStatusChange,
@@ -105,7 +95,6 @@ export function CommentInbox({
 	onCommentStatusChange,
 	onCommentDelete,
 	onBulkAction,
-	onLoadMore,
 	isAdmin,
 	isStatusPending,
 	deleteError,
@@ -113,7 +102,7 @@ export function CommentInbox({
 	bulkError,
 	onBulkErrorReset,
 }: CommentInboxProps) {
-	const { t } = useLingui();
+	const { t, i18n } = useLingui();
 
 	// Selection state
 	const [selected, setSelected] = React.useState<Set<string>>(new Set());
@@ -127,32 +116,30 @@ export function CommentInbox({
 	// action, which isn't working on the selection.
 	const [bulkRunning, setBulkRunning] = React.useState(false);
 
-	// Pagination (client-side within loaded data)
-	const [page, setPage] = React.useState(0);
-
-	// Reset selection and page when status tab or filters change
+	// Reset the selection when the tab, the filters or the page change
 	React.useEffect(() => {
 		setSelected(new Set());
-		setPage(0);
-	}, [activeStatus, collectionFilter, searchQuery]);
+	}, [activeStatus, collectionFilter, searchQuery, comments]);
 
 	const clearSelection = React.useCallback(() => setSelected(new Set()), []);
 
-	const totalPages = Math.max(1, Math.ceil(comments.length / PAGE_SIZE));
-	const paginatedComments = comments.slice(page * PAGE_SIZE, (page + 1) * PAGE_SIZE);
-	const showLoading = isLoading && comments.length === 0;
+	// When a moderated comment leaves the list, keyboard focus moves to the row taking its place.
+	const trayRef = React.useRef<HTMLDivElement>(null);
+	React.useEffect(() => {
+		const tray = trayRef.current;
+		return tray ? keepRowFocus(tray) : undefined;
+	}, []);
 
 	// Bulk select
-	const allOnPageSelected =
-		paginatedComments.length > 0 && paginatedComments.every((c) => selected.has(c.id));
+	const allOnPageSelected = comments.length > 0 && comments.every((c) => selected.has(c.id));
 
 	const toggleAll = () => {
 		setSelected((prev) => {
 			const next = new Set(prev);
 			if (allOnPageSelected) {
-				for (const c of paginatedComments) next.delete(c.id);
+				for (const c of comments) next.delete(c.id);
 			} else {
-				for (const c of paginatedComments) next.add(c.id);
+				for (const c of comments) next.add(c.id);
 			}
 			return next;
 		});
@@ -192,6 +179,63 @@ export function CommentInbox({
 	}
 
 	const searchPlaceholder = t`Search comments...`;
+
+	const actionsFor = (comment: AdminComment) => (
+		<CommentActions
+			comment={comment}
+			isSelected={selected.has(comment.id)}
+			onToggle={() => toggleOne(comment.id)}
+			onStatusChange={(id, status) => {
+				void onCommentStatusChange(id, status).then(clearSelection);
+			}}
+			onDelete={(id) => {
+				setDeleteId(id);
+				onDeleteErrorReset();
+			}}
+			isAdmin={isAdmin}
+			isStatusPending={isStatusPending}
+		/>
+	);
+
+	const columns: PagedColumn<AdminComment>[] = [
+		{
+			key: "author",
+			label: t`Author`,
+			title: (comment) => comment.authorName,
+			render: (comment) => <bdi dir="auto">{comment.authorName}</bdi>,
+		},
+		{
+			key: "comment",
+			label: t`Comment`,
+			title: (comment) => comment.body,
+			render: (comment) => <bdi dir="auto">{comment.body}</bdi>,
+		},
+		{
+			key: "email",
+			label: t`Email`,
+			hideable: true,
+			render: (comment) => <bdi dir="ltr">{comment.authorEmail}</bdi>,
+		},
+		{
+			key: "collection",
+			label: t`Content`,
+			hideable: true,
+			render: (comment) => <span className={cellCodeClassName}>{comment.collection}</span>,
+		},
+		{
+			key: "date",
+			label: t`Date`,
+			hideable: true,
+			render: (comment) => <bdi>{formatDate(new Date(comment.createdAt), i18n.locale)}</bdi>,
+		},
+		{
+			key: "actions",
+			label: t`Actions`,
+			align: "end",
+			render: actionsFor,
+			actions: true,
+		},
+	];
 
 	return (
 		<div className="space-y-6">
@@ -347,97 +391,36 @@ export function CommentInbox({
 				</DataTableBulkBar>
 			)}
 
-			{/* Table */}
-			{!showLoading && paginatedComments.length === 0 ? (
-				<EmptyState status={activeStatus} hasFilters={Boolean(searchQuery || collectionFilter)} />
-			) : (
-				<DataTable>
-					<thead>
-						<tr>
-							<th scope="col" className="w-10">
-								<Checkbox
-									checked={allOnPageSelected}
-									onCheckedChange={toggleAll}
-									aria-label={t`Select all on this page`}
-								/>
-							</th>
-							<th scope="col">{t`Comment`}</th>
-							<th scope="col" {...tertiaryColumn}>
-								{t`Content`}
-							</th>
-							<th scope="col" {...tertiaryColumn}>
-								{t`Date`}
-							</th>
-							<th scope="col" className="w-0">
-								<span className="sr-only">{t`Actions`}</span>
-							</th>
-						</tr>
-					</thead>
-					<tbody>
-						{showLoading ? (
-							<DataTableMessage colSpan={5}>{t`Loading comments...`}</DataTableMessage>
-						) : (
-							paginatedComments.map((comment) => (
-								<CommentRow
-									key={comment.id}
-									comment={comment}
-									isSelected={selected.has(comment.id)}
-									onToggle={() => toggleOne(comment.id)}
-									onRowClick={() => setDetailComment(comment)}
-									onStatusChange={(id, status) => {
-										void onCommentStatusChange(id, status).then(clearSelection);
-									}}
-									onDelete={(id) => {
-										setDeleteId(id);
-										onDeleteErrorReset();
-									}}
-									isAdmin={isAdmin}
-									isStatusPending={isStatusPending}
-								/>
-							))
-						)}
-					</tbody>
-				</DataTable>
-			)}
-
-			{/* Pagination */}
-			{(totalPages > 1 || nextCursor) && (
-				<div className="flex items-center justify-between">
-					<span className="text-sm text-kumo-subtle">
-						{plural(comments.length, { one: "# comment", other: "# comments" })}
-					</span>
-					<div className="flex items-center gap-2">
-						<Button
-							variant="outline"
-							shape="square"
-							disabled={page === 0}
-							onClick={() => setPage(page - 1)}
-							aria-label={t`Previous page`}
-						>
-							<CaretPrev className="h-4 w-4" />
-						</Button>
-						<span className="text-sm">
-							{page + 1} / {totalPages}
-						</span>
-						<Button
-							variant="outline"
-							shape="square"
-							disabled={page >= totalPages - 1 && !nextCursor}
-							onClick={() => {
-								if (page >= totalPages - 1 && nextCursor) {
-									onLoadMore();
-									setPage(page + 1);
-								} else {
-									setPage(page + 1);
-								}
-							}}
-							aria-label={t`Next page`}
-						>
-							<CaretNext className="h-4 w-4" />
-						</Button>
-					</div>
-				</div>
-			)}
+			<div ref={trayRef} className="contents">
+				<PagedDataTable
+					label={t`Comments`}
+					rows={comments}
+					rowKey={(comment) => comment.id}
+					columns={columns}
+					card={(comment) => <CommentCard comment={comment} />}
+					onRowOpen={setDetailComment}
+					openLabel={(comment) => t`Open comment by ${comment.authorName}`}
+					selectedKey={detailComment?.id}
+					loading={isLoading}
+					empty={
+						<EmptyState
+							status={activeStatus}
+							hasFilters={Boolean(searchQuery || collectionFilter)}
+						/>
+					}
+					toolbar={
+						comments.length > 0 ? (
+							<Checkbox
+								checked={allOnPageSelected}
+								onCheckedChange={toggleAll}
+								label={t`Select all on this page`}
+							/>
+						) : undefined
+					}
+					pagination={pagination}
+					fill
+				/>
+			</div>
 
 			{/* Detail slide-over */}
 			{detailComment && (
@@ -512,118 +495,103 @@ export function CommentInbox({
 // Sub-components
 // ---------------------------------------------------------------------------
 
-interface CommentRowProps {
+interface CommentActionsProps {
 	comment: AdminComment;
 	isSelected: boolean;
 	onToggle: () => void;
-	onRowClick: () => void;
 	onStatusChange: (id: string, status: CommentStatus) => void;
 	onDelete: (id: string) => void;
 	isAdmin: boolean;
 	isStatusPending: boolean;
 }
 
-function CommentRow({
+/** A row's selection checkbox, Approve and its menu. */
+function CommentActions({
 	comment,
 	isSelected,
 	onToggle,
-	onRowClick,
 	onStatusChange,
 	onDelete,
 	isAdmin,
 	isStatusPending,
-}: CommentRowProps) {
-	const { t, i18n } = useLingui();
+}: CommentActionsProps) {
+	const { t } = useLingui();
 	const author = comment.authorName;
-	const excerpt = comment.body.length > 120 ? comment.body.slice(0, 120) + "..." : comment.body;
-	const formattedDate = <bdi>{formatDate(new Date(comment.createdAt), i18n.locale)}</bdi>;
-	const collection = <span className={cellCodeClassName}>{comment.collection}</span>;
 
 	return (
-		<tr data-selected={isSelected || undefined}>
-			<td>
-				<Checkbox
-					checked={isSelected}
-					onCheckedChange={onToggle}
-					aria-label={t`Select comment by ${comment.authorName}`}
-				/>
-			</td>
-			<td>
-				<div className="flex flex-wrap items-baseline gap-x-2">
-					<RowTitleButton dir="auto" className="wrap-anywhere" onClick={onRowClick}>
-						{author}
-					</RowTitleButton>
-					<span className="text-sm text-kumo-subtle wrap-anywhere @max-md:hidden">
-						<bdi dir="ltr">{comment.authorEmail}</bdi>
-					</span>
-				</div>
-				<button
-					type="button"
-					dir="auto"
-					onClick={onRowClick}
-					className="mt-0.5 line-clamp-2 cursor-pointer text-start text-kumo-subtle wrap-anywhere hover:text-kumo-default"
+		<div className="flex items-center justify-end gap-1">
+			<Checkbox
+				checked={isSelected}
+				onCheckedChange={onToggle}
+				aria-label={t`Select comment by ${author}`}
+			/>
+			{comment.status !== "approved" && (
+				<Button
+					variant="ghost"
+					shape="square"
+					size="sm"
+					aria-label={t`Approve`}
+					onClick={() => onStatusChange(comment.id, "approved")}
+					disabled={isStatusPending}
 				>
-					{excerpt}
-				</button>
-				<RowMeta priority="tertiary">
-					{collection}
-					{formattedDate}
-				</RowMeta>
-			</td>
-			<td {...tertiaryColumn}>{collection}</td>
-			<td className="whitespace-nowrap text-kumo-subtle" {...tertiaryColumn}>
-				{formattedDate}
-			</td>
-			<td>
-				<div className="flex items-center justify-end gap-1">
-					{comment.status !== "approved" && (
-						<Button
-							variant="ghost"
-							shape="square"
-							size="sm"
-							aria-label={t`Approve`}
-							onClick={() => onStatusChange(comment.id, "approved")}
+					<Check className="h-4 w-4 text-kumo-success" aria-hidden="true" />
+				</Button>
+			)}
+			<RowActionsMenu label={t`Actions for comment by ${author}`}>
+				{comment.status !== "spam" && (
+					<DropdownMenu.Item
+						icon={<Warning className="size-4" aria-hidden="true" />}
+						disabled={isStatusPending}
+						onClick={() => onStatusChange(comment.id, "spam")}
+					>
+						{t`Mark as spam`}
+					</DropdownMenu.Item>
+				)}
+				{comment.status !== "trash" && (
+					<DropdownMenu.Item
+						icon={<Trash className="size-4" aria-hidden="true" />}
+						disabled={isStatusPending}
+						onClick={() => onStatusChange(comment.id, "trash")}
+					>
+						{t`Trash`}
+					</DropdownMenu.Item>
+				)}
+				{isAdmin && (
+					<>
+						<DropdownMenu.Separator />
+						<DropdownMenu.Item
+							variant="danger"
+							icon={<Trash className="size-4" aria-hidden="true" />}
 							disabled={isStatusPending}
+							onClick={() => onDelete(comment.id)}
 						>
-							<Check className="h-4 w-4 text-kumo-success" aria-hidden="true" />
-						</Button>
-					)}
-					<RowActionsMenu label={t`Actions for comment by ${author}`}>
-						{comment.status !== "spam" && (
-							<DropdownMenu.Item
-								icon={<Warning className="size-4" aria-hidden="true" />}
-								disabled={isStatusPending}
-								onClick={() => onStatusChange(comment.id, "spam")}
-							>
-								{t`Mark as spam`}
-							</DropdownMenu.Item>
-						)}
-						{comment.status !== "trash" && (
-							<DropdownMenu.Item
-								icon={<Trash className="size-4" aria-hidden="true" />}
-								disabled={isStatusPending}
-								onClick={() => onStatusChange(comment.id, "trash")}
-							>
-								{t`Trash`}
-							</DropdownMenu.Item>
-						)}
-						{isAdmin && (
-							<>
-								<DropdownMenu.Separator />
-								<DropdownMenu.Item
-									variant="danger"
-									icon={<Trash className="size-4" aria-hidden="true" />}
-									disabled={isStatusPending}
-									onClick={() => onDelete(comment.id)}
-								>
-									{t`Delete permanently`}
-								</DropdownMenu.Item>
-							</>
-						)}
-					</RowActionsMenu>
-				</div>
-			</td>
-		</tr>
+							{t`Delete permanently`}
+						</DropdownMenu.Item>
+					</>
+				)}
+			</RowActionsMenu>
+		</div>
+	);
+}
+
+/** A comment as a card on narrow screens. */
+function CommentCard({ comment }: { comment: AdminComment }) {
+	const { i18n } = useLingui();
+	const excerpt = comment.body.length > 120 ? comment.body.slice(0, 120) + "..." : comment.body;
+
+	return (
+		<div className="flex min-w-0 flex-col gap-1">
+			<span dir="auto" className="min-w-0 font-medium wrap-anywhere">
+				{comment.authorName}
+			</span>
+			<p dir="auto" className="line-clamp-2 text-sm text-kumo-subtle wrap-anywhere">
+				{excerpt}
+			</p>
+			<p className="flex flex-wrap gap-x-2 text-xs text-kumo-subtle">
+				<span className={cellCodeClassName}>{comment.collection}</span>
+				<bdi>{formatDate(new Date(comment.createdAt), i18n.locale)}</bdi>
+			</p>
+		</div>
 	);
 }
 

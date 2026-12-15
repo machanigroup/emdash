@@ -83,6 +83,8 @@ async function renderPage() {
 
 afterEach(async () => {
 	await page.viewport(1280, 800);
+	// The list keeps its search and page in the URL; start each test from a clean one.
+	window.history.replaceState(null, "", window.location.pathname);
 });
 
 function searchArgs(): (string | undefined)[] {
@@ -168,7 +170,9 @@ describe("BylinesPage search", () => {
 			);
 
 			await vi.advanceTimersByTimeAsync(0);
-			await expect.element(screen.getByText("Alice Example")).toBeInTheDocument();
+			await expect
+				.element(screen.getByRole("table").getByText("Alice Example"))
+				.toBeInTheDocument();
 
 			const input = screen.getByPlaceholder("Search bylines");
 			await input.fill("ali");
@@ -183,7 +187,9 @@ describe("BylinesPage search", () => {
 			// the centered full-page loader: the search input keeps focus and
 			// the previous results stay visible.
 			await expect.element(screen.getByPlaceholder("Search bylines")).toBeInTheDocument();
-			await expect.element(screen.getByText("Alice Example")).toBeInTheDocument();
+			await expect
+				.element(screen.getByRole("table").getByText("Alice Example"))
+				.toBeInTheDocument();
 
 			resolveSearch({ items: [], nextCursor: undefined });
 		} finally {
@@ -213,7 +219,7 @@ describe("BylinesPage directory", () => {
 		fetchBylinesMock.mockResolvedValue({ items: [guestByline], nextCursor: undefined });
 	});
 
-	it("fits a byline with a long bio and slug in a phone-width table", async () => {
+	it("fits a byline with a long bio and slug in a phone-width card", async () => {
 		fetchBylinesMock.mockResolvedValue({
 			items: [
 				{
@@ -236,19 +242,17 @@ describe("BylinesPage directory", () => {
 
 		const actions = screen.getByRole("button", { name: "Actions for Guest Contributor" });
 		await expect.element(actions).toBeVisible();
-		const tray = screen.getByRole("table").element().parentElement!;
+		await expect.element(screen.getByRole("table")).not.toBeInTheDocument();
+		const tray = actions.element().closest("ul")!;
 		const trayBounds = tray.getBoundingClientRect();
 		const actionsBounds = actions.element().getBoundingClientRect();
-		const bylineCell = screen
-			.getByRole("button", { name: "Edit Guest Contributor" })
-			.element()
-			.closest("td")!;
+		const card = actions.element().closest("li")!;
 
 		expect(tray.scrollWidth).toBeLessThanOrEqual(tray.clientWidth);
 		expect(actionsBounds.left).toBeGreaterThanOrEqual(trayBounds.left);
 		expect(actionsBounds.right).toBeLessThanOrEqual(trayBounds.right);
 		await expect
-			.element(page.elementLocator(bylineCell).getByText("Guest", { exact: true }))
+			.element(page.elementLocator(card).getByText("Guest", { exact: true }))
 			.toBeVisible();
 	});
 
@@ -286,8 +290,9 @@ describe("BylinesPage directory", () => {
 		);
 
 		for (const text of [websiteUrl, bio]) {
-			await expect.element(screen.getByText(text, { exact: true })).toBeVisible();
-			const element = screen.getByText(text, { exact: true }).element();
+			const value = screen.getByRole("table").getByText(text, { exact: true });
+			await expect.element(value).toBeVisible();
+			const element = value.element();
 			let clip = element as HTMLElement;
 			while (getComputedStyle(clip).overflowX === "visible") clip = clip.parentElement!;
 			const firstCharacter = document.createRange();
@@ -387,8 +392,9 @@ describe("BylinesPage directory", () => {
 			</QueryWrapper>,
 		);
 
-		await expect.element(screen.getByText("Guest Contributor")).toBeInTheDocument();
-		await expect.element(screen.getByText("A visiting writer")).toBeInTheDocument();
+		const table = screen.getByRole("table");
+		await expect.element(table.getByText("Guest Contributor")).toBeInTheDocument();
+		await expect.element(table.getByText("A visiting writer")).toBeInTheDocument();
 		await expect
 			.element(screen.getByRole("cell", { name: "Guest", exact: true }))
 			.toBeInTheDocument();

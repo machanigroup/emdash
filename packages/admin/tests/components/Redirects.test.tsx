@@ -45,7 +45,7 @@ function deferred<T>() {
 }
 
 async function openNewRedirect(screen: Awaited<ReturnType<typeof render>>) {
-	await expect.element(screen.getByText("/source-1", { exact: true })).toBeInTheDocument();
+	await expect.element(screen.getByText("/source-1", { exact: true }).first()).toBeInTheDocument();
 	await screen.getByRole("button", { name: "New Redirect" }).click();
 	const dialog = screen.getByRole("dialog", { name: "New Redirect" });
 	await expect.element(dialog).toBeVisible();
@@ -85,6 +85,7 @@ async function renderNotFoundTab(item: NotFoundSummary = missingPage) {
 
 describe("Redirects", () => {
 	beforeEach(() => {
+		window.history.replaceState(null, "", "/");
 		vi.clearAllMocks();
 		vi.mocked(fetch404Summary).mockResolvedValue([]);
 		vi.mocked(updateRedirect).mockResolvedValue(makeRedirect(1));
@@ -101,67 +102,28 @@ describe("Redirects", () => {
 		});
 	});
 
-	it("loads redirects beyond the first page", async () => {
+	it("pages with Next and Previous and keeps the cursor and page size in the URL", async () => {
+		window.history.replaceState(null, "", "/redirects");
 		const screen = await render(<Redirects />);
-
-		await expect.element(screen.getByText("/source-100")).toBeInTheDocument();
-		await screen.getByRole("button", { name: "Load more" }).click();
-
-		await expect.element(screen.getByText("/source-101")).toBeInTheDocument();
-		expect(screen.getByRole("button", { name: "Load more" }).query()).toBeNull();
-		expect(fetchRedirects).toHaveBeenLastCalledWith(
-			expect.objectContaining({ cursor: "page-2", limit: 100 }),
+		await expect
+			.element(screen.getByText("/source-1", { exact: true }).first())
+			.toBeInTheDocument();
+		expect(vi.mocked(fetchRedirects)).toHaveBeenLastCalledWith(
+			expect.objectContaining({ cursor: undefined, limit: 50 }),
 		);
-	});
 
-	it("restarts pagination after a redirect mutation", async () => {
-		const screen = await render(<Redirects />);
+		await screen.getByRole("button", { name: "Next page" }).click();
+		await expect
+			.element(screen.getByText("/source-101", { exact: true }).first())
+			.toBeInTheDocument();
+		expect(new URLSearchParams(window.location.search).get("cursor")).toBe("page-2");
 
-		await expect.element(screen.getByText("/source-100")).toBeInTheDocument();
-		await screen.getByRole("button", { name: "Load more" }).click();
-		await expect.element(screen.getByText("/source-101")).toBeInTheDocument();
-
-		await screen.getByRole("switch", { name: "Disable redirect" }).first().click();
-
-		await expect.element(screen.getByRole("button", { name: "Load more" })).toBeInTheDocument();
-		expect(screen.getByText("/source-101").query()).toBeNull();
-	});
-
-	it("loads the next page after the reload when Load more is pressed while the list reloads", async () => {
-		let redirects = Array.from({ length: 102 }, (_, index) => makeRedirect(index + 1));
-		let reloaded: Promise<void> = Promise.resolve();
-		let finishReload: () => void = () => {};
-		vi.mocked(fetchRedirects).mockImplementation(async ({ cursor } = {}) => {
-			await reloaded;
-			const start = cursor === "page-2" ? 100 : 0;
-			return {
-				items: redirects.slice(start, start + 100),
-				nextCursor: start === 0 && redirects.length > 100 ? "page-2" : undefined,
-			};
-		});
-		vi.mocked(deleteRedirect).mockImplementation(async (id) => {
-			redirects = redirects.filter((redirect) => redirect.id !== id);
-			reloaded = new Promise((resolve) => {
-				finishReload = () => resolve();
-			});
-		});
-		const screen = await render(<Redirects />);
-		const loadMore = screen.getByRole("button", { name: "Load more" });
-		await loadMore.click();
-		await expect.element(screen.getByText("/source-101")).toBeInTheDocument();
-		await screen
-			.getByRole("button", { name: "Actions for redirect /source-2", exact: true })
-			.click();
-		await screen.getByRole("menuitem", { name: "Delete redirect /source-2", exact: true }).click();
-		const dialog = screen.getByRole("dialog", { name: "Delete Redirect?" });
-		dialog.getByRole("button", { name: "Delete", exact: true }).element().click();
-		await expect.element(dialog).not.toBeInTheDocument();
-
-		loadMore.element().click();
-		finishReload();
-
-		await expect.element(screen.getByText("/source-102")).toBeInTheDocument();
-		expect(screen.getByText("/source-2", { exact: true }).query()).toBeNull();
+		await screen.getByRole("button", { name: "Previous page" }).click();
+		await expect
+			.element(screen.getByText("/source-1", { exact: true }).first())
+			.toBeInTheDocument();
+		expect(new URLSearchParams(window.location.search).get("cursor")).toBeNull();
+		window.history.replaceState(null, "", "/");
 	});
 
 	it("edits a redirect from its source", async () => {
@@ -204,31 +166,6 @@ describe("Redirects", () => {
 		expect(deleteRedirect).toHaveBeenCalledExactlyOnceWith("redirect-2");
 	});
 
-	it("moves focus to the next redirect's menu once a redirect deleted from the keyboard leaves", async () => {
-		let redirects = [makeRedirect(1), makeRedirect(2), makeRedirect(3)];
-		vi.mocked(fetchRedirects).mockImplementation(async () => ({ items: redirects }));
-		vi.mocked(deleteRedirect).mockImplementation(async (id) => {
-			redirects = redirects.filter((redirect) => redirect.id !== id);
-		});
-		const screen = await render(<Redirects />);
-		const actions = (source: string) =>
-			screen.getByRole("button", { name: `Actions for redirect ${source}`, exact: true });
-		await userEvent.hover(document.body);
-		await expect.element(actions("/source-2")).toBeInTheDocument();
-		actions("/source-2").element().focus();
-		await userEvent.keyboard("{Enter}");
-		await expect.element(screen.getByRole("menuitem").first()).toHaveFocus();
-		await userEvent.keyboard("{End}{Enter}");
-		const dialog = screen.getByRole("dialog", { name: "Delete Redirect?" });
-		await expect.element(dialog).toBeVisible();
-		dialog.getByRole("button", { name: "Delete", exact: true }).element().focus();
-
-		await userEvent.keyboard("{Enter}");
-
-		await expect.element(actions("/source-2")).not.toBeInTheDocument();
-		await expect.element(actions("/source-3")).toHaveFocus();
-	});
-
 	it("keeps focus on a redirect's switch while the list reloads after a toggle", async () => {
 		let enabled = true;
 		vi.mocked(fetchRedirects).mockImplementation(async () => {
@@ -248,27 +185,6 @@ describe("Redirects", () => {
 
 		await expect.element(screen.getByRole("switch", { name: "Enable redirect" })).toHaveFocus();
 		expect(fetchRedirects).toHaveBeenCalledTimes(2);
-	});
-
-	it("moves focus to the last redirect's menu when a toggled redirect leaves with its page", async () => {
-		const screen = await render(<Redirects />);
-		await expect.element(screen.getByText("/source-100")).toBeInTheDocument();
-		await screen.getByRole("button", { name: "Load more" }).click();
-		const toggle = screen.getByRole("switch", {
-			name: "Disable redirect /source-101",
-			exact: true,
-		});
-		await expect.element(toggle).toBeInTheDocument();
-		toggle.element().focus();
-
-		await userEvent.keyboard(" ");
-
-		await expect.element(toggle).not.toBeInTheDocument();
-		await expect
-			.element(
-				screen.getByRole("button", { name: "Actions for redirect /source-100", exact: true }),
-			)
-			.toHaveFocus();
 	});
 
 	it("shows a redirect's loop warning, automatic badge, and disabled state on its own row", async () => {
@@ -296,8 +212,12 @@ describe("Redirects", () => {
 		await expect
 			.element(row("/source-1").getByRole("switch", { name: "Disable redirect" }))
 			.toBeChecked();
-		expect(screen.getByRole("img", { name: "Part of a redirect loop" }).elements()).toHaveLength(1);
-		expect(screen.getByText("auto", { exact: true }).elements()).toHaveLength(1);
+		// Phone cards repeat each row and are hidden at this width, so count what is shown.
+		const shown = (elements: Element[]) => elements.filter((element) => element.checkVisibility());
+		expect(
+			shown(screen.getByRole("img", { name: "Part of a redirect loop" }).elements()),
+		).toHaveLength(1);
+		expect(shown(screen.getByText("auto", { exact: true }).elements())).toHaveLength(1);
 	});
 
 	it("opens a new redirect for a 404 path", async () => {
@@ -539,7 +459,9 @@ describe("Redirects", () => {
 
 	it("starts each opening of the form from the redirect it opens with", async () => {
 		const screen = await render(<Redirects />);
-		await expect.element(screen.getByText("/source-1", { exact: true })).toBeInTheDocument();
+		await expect
+			.element(screen.getByText("/source-1", { exact: true }).first())
+			.toBeInTheDocument();
 
 		await screen.getByRole("button", { name: "Edit redirect /source-1", exact: true }).click();
 		const edit = screen.getByRole("dialog", { name: "Edit Redirect" });
@@ -576,5 +498,77 @@ describe("Redirects", () => {
 		await expect.element(confirm).not.toBeInTheDocument();
 		await expect.element(screen.getByText("This redirect was already deleted.")).toBeVisible();
 		expect(screen.getByText('Redirect "redirect-1" not found').query()).toBeNull();
+	});
+	it("keeps the page after a redirect mutation and refetches it", async () => {
+		const screen = await render(<Redirects />);
+		await expect
+			.element(screen.getByText("/source-1", { exact: true }).first())
+			.toBeInTheDocument();
+		await screen.getByRole("button", { name: "Next page" }).click();
+		const toggle = screen.getByRole("switch", {
+			name: "Disable redirect /source-101",
+			exact: true,
+		});
+		await expect.element(toggle).toBeInTheDocument();
+		vi.mocked(fetchRedirects).mockClear();
+
+		await toggle.click();
+
+		await vi.waitFor(() =>
+			expect(vi.mocked(fetchRedirects)).toHaveBeenCalledWith(
+				expect.objectContaining({ cursor: "page-2" }),
+			),
+		);
+		expect(vi.mocked(fetchRedirects)).not.toHaveBeenCalledWith(
+			expect.objectContaining({ cursor: undefined }),
+		);
+		await expect.element(screen.getByText("/source-101", { exact: true }).first()).toBeVisible();
+		expect(new URLSearchParams(window.location.search).get("cursor")).toBe("page-2");
+	});
+
+	it("moves focus to the next redirect's menu once a redirect deleted from the keyboard leaves", async () => {
+		let redirects = [makeRedirect(1), makeRedirect(2), makeRedirect(3)];
+		vi.mocked(fetchRedirects).mockImplementation(async () => ({ items: redirects }));
+		vi.mocked(deleteRedirect).mockImplementation(async (id) => {
+			redirects = redirects.filter((redirect) => redirect.id !== id);
+		});
+		const screen = await render(<Redirects />);
+		const actions = (source: string) =>
+			screen.getByRole("button", { name: `Actions for redirect ${source}`, exact: true });
+		await userEvent.hover(document.body);
+		await expect.element(actions("/source-2")).toBeInTheDocument();
+		actions("/source-2").element().focus();
+		await userEvent.keyboard("{Enter}");
+		await expect.element(screen.getByRole("menuitem").first()).toHaveFocus();
+		await userEvent.keyboard("{End}{Enter}");
+		const dialog = screen.getByRole("dialog", { name: "Delete Redirect?" });
+		await expect.element(dialog).toBeVisible();
+		dialog.getByRole("button", { name: "Delete", exact: true }).element().focus();
+
+		await userEvent.keyboard("{Enter}");
+
+		await expect.element(actions("/source-2")).not.toBeInTheDocument();
+		await expect.element(actions("/source-3")).toHaveFocus();
+	});
+
+	it("moves focus to the previous redirect's menu when a toggled last redirect leaves the list", async () => {
+		// A list that shows only enabled redirects drops one once it's disabled.
+		let redirects = [makeRedirect(1), makeRedirect(2), makeRedirect(3)];
+		vi.mocked(fetchRedirects).mockImplementation(async () => ({ items: redirects }));
+		vi.mocked(updateRedirect).mockImplementation(async (id) => {
+			redirects = redirects.filter((redirect) => redirect.id !== id);
+			return makeRedirect(3);
+		});
+		const screen = await render(<Redirects />);
+		const toggle = screen.getByRole("switch", { name: "Disable redirect /source-3", exact: true });
+		await expect.element(toggle).toBeInTheDocument();
+		toggle.element().focus();
+
+		await userEvent.keyboard(" ");
+
+		await expect.element(toggle).not.toBeInTheDocument();
+		await expect
+			.element(screen.getByRole("button", { name: "Actions for redirect /source-2", exact: true }))
+			.toHaveFocus();
 	});
 });

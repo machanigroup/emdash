@@ -212,6 +212,7 @@ import {
 } from "./lib/content-permissions";
 import { describeContentValidationError } from "./lib/content-validation-errors";
 import { invalidateContentViews } from "./lib/invalidate-content-views.js";
+import { cursorQuery, useCursorPages, useListUrlState } from "./lib/list-url-state.js";
 import { usePluginAdmins, usePluginPage } from "./lib/plugin-context";
 import { getPluginBlocks } from "./lib/pluginBlocks";
 import {
@@ -3296,24 +3297,29 @@ function CommentsPage() {
 		return () => clearTimeout(timer);
 	}, [searchQuery]);
 
+	// The page and page size are in the URL; a new tab or filter starts at the first page.
+	const listState = useListUrlState();
+	const { cursor, limit } = cursorQuery(listState);
+	const listKey = `comments|${activeStatus}|${collectionFilter}|${debouncedSearch}`;
+	const previousListKey = React.useRef(listKey);
+	React.useEffect(() => {
+		if (previousListKey.current === listKey) return;
+		previousListKey.current = listKey;
+		listState.set({ cursor: null });
+	}, [listKey, listState]);
+
 	// Fetch comments
-	const {
-		data: commentsData,
-		isLoading,
-		fetchNextPage,
-		hasNextPage,
-	} = useInfiniteQuery({
-		queryKey: ["comments", activeStatus, collectionFilter, debouncedSearch],
-		queryFn: ({ pageParam }) =>
+	const { data: commentsData, isLoading } = useQuery({
+		queryKey: ["comments", activeStatus, collectionFilter, debouncedSearch, cursor, limit],
+		queryFn: () =>
 			fetchComments({
 				status: activeStatus,
 				collection: collectionFilter || undefined,
 				search: debouncedSearch || undefined,
-				cursor: pageParam,
-				limit: 50,
+				cursor,
+				limit,
 			}),
-		initialPageParam: undefined as string | undefined,
-		getNextPageParam: (lastPage) => lastPage.nextCursor,
+		placeholderData: keepPreviousData,
 	});
 
 	// Fetch counts
@@ -3375,8 +3381,13 @@ function CommentsPage() {
 		},
 	});
 
-	const allComments = commentsData?.pages.flatMap((p) => p.items) ?? [];
-	const lastPage = commentsData?.pages[commentsData.pages.length - 1];
+	const pageComments = commentsData?.items ?? [];
+	const pagination = useCursorPages({
+		state: listState,
+		listKey,
+		nextCursor: commentsData?.nextCursor,
+		shown: pageComments.length,
+	});
 
 	// Require EDITOR role for comment moderation
 	if (currentUser && currentUser.role < ROLE_EDITOR) {
@@ -3392,10 +3403,10 @@ function CommentsPage() {
 
 	return (
 		<CommentInbox
-			comments={allComments}
+			comments={pageComments}
 			counts={counts ?? { pending: 0, approved: 0, spam: 0, trash: 0 }}
 			isLoading={isLoading}
-			nextCursor={lastPage?.nextCursor}
+			pagination={pagination}
 			collections={manifest?.collections ?? {}}
 			activeStatus={activeStatus}
 			onStatusChange={setActiveStatus}
@@ -3408,9 +3419,6 @@ function CommentsPage() {
 			}
 			onCommentDelete={(id) => deleteMutation.mutateAsync(id)}
 			onBulkAction={(ids, action) => bulkMutation.mutateAsync({ ids, action })}
-			onLoadMore={() => {
-				if (hasNextPage) void fetchNextPage();
-			}}
 			isAdmin={(currentUser?.role ?? 0) >= ROLE_ADMIN}
 			isStatusPending={
 				statusMutation.isPending || deleteMutation.isPending || bulkMutation.isPending

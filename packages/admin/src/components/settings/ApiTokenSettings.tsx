@@ -26,11 +26,18 @@ import {
 	type ApiTokenScopeValue,
 } from "../../lib/api/api-tokens.js";
 import { fetchPlugins } from "../../lib/api/plugins.js";
+import { useListUrlState, useLoadedPages } from "../../lib/list-url-state.js";
 import { parseTimestamp } from "../../lib/utils.js";
 import { ConfirmDialog } from "../ConfirmDialog.js";
+import { PagedDataTable, type PagedColumn } from "../PagedDataTable.js";
 import { ItDashboardTokens } from "./ItDashboardTokens.js";
 import { ReauthenticateDialog } from "./ReauthenticateDialog.js";
 import { SettingRow, SettingsFrame, SettingsSection } from "./SettingsLayout.js";
+
+/** The table brings its own frame, so the section adds none around it. */
+const TABLE_SECTION = "divide-y-0 overflow-visible rounded-none border-0 bg-transparent";
+
+type ApiTokenRow = Awaited<ReturnType<typeof fetchApiTokens>>[number];
 
 // =============================================================================
 // Expiry options
@@ -204,6 +211,21 @@ function computeExpiryDate(option: string): string | undefined {
 // Main component
 // =============================================================================
 
+/** A token's name with the prefix that identifies it. */
+function tokenName(token: ApiTokenRow) {
+	return (
+		<span className="flex min-w-0 items-center gap-2">
+			<span className="truncate font-medium">{token.name}</span>
+			<code
+				dir="ltr"
+				className="shrink-0 rounded bg-kumo-tint px-1.5 py-0.5 font-mono text-[0.9em] text-kumo-subtle"
+			>
+				{token.prefix}...
+			</code>
+		</span>
+	);
+}
+
 export function ApiTokenSettings() {
 	const { t, i18n } = useLingui();
 	const queryClient = useQueryClient();
@@ -221,6 +243,11 @@ export function ApiTokenSettings() {
 	} = useQuery({
 		queryKey: ["api-tokens"],
 		queryFn: fetchApiTokens,
+	});
+	const listState = useListUrlState();
+	const { rows: tokenRows, pagination: tokenPagination } = useLoadedPages({
+		state: listState,
+		rows: tokens ?? [],
 	});
 	const { data: plugins = [] } = useQuery({
 		queryKey: ["plugins"],
@@ -283,6 +310,84 @@ export function ApiTokenSettings() {
 		</>
 	) : (
 		t(msg`Revoke token`)
+	);
+	const formatDate = (value: string) => i18n.date(parseTimestamp(value), { dateStyle: "medium" });
+	const scopesText = (token: ApiTokenRow) =>
+		token.scopes.map((scope) => scopeLabel(scope)).join(", ");
+	const revokeButton = (token: ApiTokenRow) => (
+		<Button
+			variant="ghost"
+			shape="square"
+			size="sm"
+			onClick={() => {
+				revokeMutation.reset();
+				setRevokeConfirmId(token.id);
+			}}
+			aria-label={t`Revoke token ${token.name}`}
+		>
+			<Trash className="h-4 w-4 text-kumo-danger" />
+		</Button>
+	);
+	const tokenColumns: PagedColumn<ApiTokenRow>[] = [
+		{ key: "name", label: t`Name`, render: tokenName, title: (token) => token.name },
+		{ key: "scopes", label: t(msg`Scopes`), render: scopesText, title: scopesText },
+		{
+			key: "created",
+			label: t`Created`,
+			width: "8rem",
+			hideable: true,
+			render: (token) => <span className="tabular-nums">{formatDate(token.createdAt)}</span>,
+		},
+		{
+			key: "expiry",
+			label: t(msg`Expiry`),
+			width: "8rem",
+			hideable: true,
+			render: (token) =>
+				token.expiresAt ? (
+					<span className="tabular-nums">{formatDate(token.expiresAt)}</span>
+				) : (
+					<span className="text-kumo-subtle">{t`Never`}</span>
+				),
+		},
+		{
+			key: "lastUsed",
+			label: t`Last used`,
+			width: "8rem",
+			hideable: true,
+			render: (token) =>
+				token.lastUsedAt ? (
+					<span className="tabular-nums">{formatDate(token.lastUsedAt)}</span>
+				) : (
+					<span className="text-kumo-subtle">{t`Never`}</span>
+				),
+		},
+		{
+			key: "actions",
+			label: t`Actions`,
+			width: "4rem",
+			align: "end",
+			render: revokeButton,
+		},
+	];
+	const tokenCard = (token: ApiTokenRow) => (
+		<>
+			<span className="flex min-w-0 items-center justify-between gap-2">
+				{tokenName(token)}
+				{revokeButton(token)}
+			</span>
+			<span className="min-w-0 truncate text-xs text-kumo-subtle">{scopesText(token)}</span>
+			<span className="flex min-w-0 flex-wrap gap-x-3 text-xs text-kumo-subtle tabular-nums">
+				<span>
+					{t`Created`} {formatDate(token.createdAt)}
+				</span>
+				{token.expiresAt && (
+					<span>
+						{t(msg`Expiry`)} {formatDate(token.expiresAt)}
+					</span>
+				)}
+			</span>
+		</>
 	);
 	const title = t`API Tokens`;
 	const description = t`Create personal access tokens for programmatic API access`;
@@ -430,82 +535,17 @@ export function ApiTokenSettings() {
 					</SettingsSection>
 				)}
 
-				<SettingsSection
-					title={t`API Tokens`}
-					contentClassName={
-						tokens && tokens.length > 0 ? undefined : "border-2 border-dashed border-kumo-subtle/60"
-					}
-				>
-					{tokens && tokens.length > 0 ? (
-						tokens.map((token) => (
-							<SettingRow key={token.id}>
-								<div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-									<div className="min-w-0 flex-1">
-										<div className="flex min-w-0 flex-wrap items-center gap-2">
-											<span className="truncate text-sm font-medium">{token.name}</span>
-											<code
-												dir="ltr"
-												className="rounded bg-kumo-tint px-1.5 py-0.5 font-mono text-[0.9em] text-kumo-subtle"
-											>
-												{token.prefix}...
-											</code>
-										</div>
-										<dl className="mt-2 grid gap-1 text-sm leading-5">
-											<div className="flex min-w-0 flex-col gap-0.5 sm:flex-row sm:gap-2">
-												<dt className="shrink-0 font-medium">{t(msg`Scopes`)}</dt>
-												<dd className="min-w-0 break-words text-kumo-subtle">
-													{token.scopes.map((scope) => scopeLabel(scope)).join(", ")}
-												</dd>
-											</div>
-											<div className="flex flex-wrap gap-x-4 gap-y-1 text-kumo-subtle">
-												<div className="flex gap-1.5">
-													<dt>{t`Created`}</dt>
-													<dd className="tabular-nums">
-														{i18n.date(parseTimestamp(token.createdAt), { dateStyle: "medium" })}
-													</dd>
-												</div>
-												{token.expiresAt && (
-													<div className="flex gap-1.5">
-														<dt>{t(msg`Expiry`)}</dt>
-														<dd className="tabular-nums">
-															{i18n.date(new Date(token.expiresAt), { dateStyle: "medium" })}
-														</dd>
-													</div>
-												)}
-												{token.lastUsedAt && (
-													<div className="flex gap-1.5">
-														<dt>{t`Last used`}</dt>
-														<dd className="tabular-nums">
-															{i18n.date(new Date(token.lastUsedAt), { dateStyle: "medium" })}
-														</dd>
-													</div>
-												)}
-											</div>
-										</dl>
-									</div>
-									<div className="flex shrink-0 justify-end">
-										<Button
-											variant="ghost"
-											size="sm"
-											icon={<Trash />}
-											className="text-kumo-danger"
-											onClick={() => {
-												revokeMutation.reset();
-												setRevokeConfirmId(token.id);
-											}}
-											aria-label={t`Revoke token ${token.name}`}
-										>
-											{t(msg`Revoke token`)}
-										</Button>
-									</div>
-								</div>
-							</SettingRow>
-						))
-					) : (
-						<SettingRow className="py-8 text-center text-sm text-kumo-subtle">
-							{t`No API tokens yet. Create one to get started.`}
-						</SettingRow>
-					)}
+				<SettingsSection title={t`API Tokens`} contentClassName={TABLE_SECTION}>
+					<PagedDataTable
+						label={t`API Tokens`}
+						columns={tokenColumns}
+						rows={tokenRows}
+						rowKey={(token) => token.id}
+						card={tokenCard}
+						pagination={tokenPagination}
+						preferencesKey="api-tokens"
+						empty={t`No API tokens yet. Create one to get started.`}
+					/>
 				</SettingsSection>
 
 				{multiSite && <ItDashboardTokens scopeLabel={scopeLabel} />}

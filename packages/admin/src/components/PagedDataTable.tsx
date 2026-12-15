@@ -11,6 +11,7 @@ import * as React from "react";
 
 import { useDebouncedValue } from "../lib/hooks.js";
 import { cn } from "../lib/utils.js";
+import { keepRowFocus } from "./DataTable.js";
 import { TableToolbarSearch } from "./TableToolbar.js";
 
 export const DEFAULT_PAGE_SIZES = [25, 50, 100] as const;
@@ -28,6 +29,11 @@ export interface PagedColumn<Row> {
 	align?: "start" | "end";
 	/** A CSS width such as `8rem`; other columns share the rest. */
 	width?: string;
+	/**
+	 * Holds the row's controls, such as its actions menu. On phones they sit beside the card's
+	 * open button rather than inside it, so they can be reached on their own.
+	 */
+	actions?: boolean;
 }
 
 /**
@@ -196,6 +202,10 @@ export function PagedDataTable<Row>({
 	className,
 }: PagedDataTableProps<Row>) {
 	const fillRef = useFillHeight(fill && pagination !== undefined);
+	// When the row holding keyboard focus leaves, focus moves to the row that takes its place,
+	// as in DataTable.
+	const [tableElement, setTableElement] = React.useState<HTMLTableElement | null>(null);
+	React.useEffect(() => (tableElement ? keepRowFocus(tableElement) : undefined), [tableElement]);
 	const { t } = useLingui();
 	const [preferences, setPreferences] = usePreferences(preferencesKey);
 	const hidden = new Set(
@@ -204,7 +214,9 @@ export function PagedDataTable<Row>({
 	);
 	const shown = columns.filter((column) => !column.hideable || !hidden.has(column.key));
 	const hideable = columns.filter((column) => column.hideable);
-	const [primary, ...rest] = shown;
+	const [primary, ...others] = shown;
+	const rest = others.filter((column) => !column.actions);
+	const actionColumns = others.filter((column) => column.actions);
 
 	const toggleColumn = (key: string, visible: boolean) => {
 		const next = new Set(hidden);
@@ -260,7 +272,10 @@ export function PagedDataTable<Row>({
 				>
 					{state ?? (
 						<>
-							<table className="w-full table-fixed border-separate border-spacing-0 text-base @max-md:hidden">
+							<table
+								ref={setTableElement}
+								className="w-full table-fixed border-separate border-spacing-0 text-base @max-md:hidden"
+							>
 								<thead className="sticky top-0 z-10 bg-kumo-elevated">
 									<tr>
 										{shown.map((column) => (
@@ -351,6 +366,9 @@ export function PagedDataTable<Row>({
 							<ul className="hidden flex-col bg-kumo-base @max-md:flex">
 								{rows.map((row) => {
 									const key = rowKey(row);
+									const controls = actionColumns.map((column) => (
+										<React.Fragment key={column.key}>{column.render(row)}</React.Fragment>
+									));
 									const body = card ? (
 										card(row)
 									) : (
@@ -372,30 +390,26 @@ export function PagedDataTable<Row>({
 										<li
 											key={key}
 											data-selected={key === selectedKey || undefined}
-											className="border-b border-kumo-line bg-kumo-base data-selected:bg-kumo-tint"
+											className="relative flex min-w-0 items-start gap-2 border-b border-kumo-line bg-kumo-base px-3 py-3 data-selected:bg-kumo-tint"
 										>
+											{/* The open button covers the whole card, and the row's controls sit above it
+											    as its siblings, so each can be reached and named on its own. */}
 											{onRowOpen ? (
-												<div
-													role="button"
-													tabIndex={0}
+												<button
+													type="button"
 													aria-label={openLabel?.(row)}
-													onClick={(event) => {
-														if ((event.target as Element).closest("a, button")) return;
-														onRowOpen(row);
-													}}
-													onKeyDown={(event) => {
-														if (event.target !== event.currentTarget) return;
-														if (event.key === "Enter" || event.key === " ") {
-															event.preventDefault();
-															onRowOpen(row);
-														}
-													}}
-													className="flex w-full cursor-pointer flex-col gap-1 px-3 py-3 text-start text-base"
+													onClick={() => onRowOpen(row)}
+													className="flex min-w-0 flex-1 cursor-pointer flex-col gap-1 text-start text-base outline-none after:absolute after:inset-0 focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-kumo-brand"
 												>
 													{body}
-												</div>
+												</button>
 											) : (
-												<div className="flex flex-col gap-1 px-3 py-3 text-base">{body}</div>
+												<div className="flex min-w-0 flex-1 flex-col gap-1 text-base">{body}</div>
+											)}
+											{controls.length > 0 && (
+												<div className="relative z-10 flex shrink-0 items-center gap-1">
+													{controls}
+												</div>
 											)}
 										</li>
 									);

@@ -232,7 +232,7 @@ describe("AllowedDomainsSettings", () => {
 	it("updates a domain immediately when its switch changes", async () => {
 		mockFetchAllowedDomains.mockResolvedValue(domains);
 		const screen = await renderAllowedDomainsSettings();
-		await expect.element(screen.getByText("example.com")).toBeInTheDocument();
+		await expect.element(screen.getByText("example.com").first()).toBeInTheDocument();
 
 		await userEvent.click(screen.getByRole("switch", { name: "example.com" }));
 		expect(mockUpdateAllowedDomain).toHaveBeenCalledWith("example.com", { enabled: false });
@@ -241,7 +241,7 @@ describe("AllowedDomainsSettings", () => {
 	it("updates the default role from the edit dialog", async () => {
 		mockFetchAllowedDomains.mockResolvedValue(domains);
 		const screen = await renderAllowedDomainsSettings();
-		await expect.element(screen.getByText("example.com")).toBeInTheDocument();
+		await expect.element(screen.getByText("example.com").first()).toBeInTheDocument();
 
 		await userEvent.click(screen.getByRole("button", { name: "Edit example.com" }));
 		const dialog = screen.getByRole("dialog", { name: "Edit Domain" });
@@ -308,7 +308,7 @@ describe("AllowedDomainsSettings", () => {
 	it("requires confirmation before deleting a domain", async () => {
 		mockFetchAllowedDomains.mockResolvedValue(domains);
 		const screen = await renderAllowedDomainsSettings();
-		await expect.element(screen.getByText("example.com")).toBeInTheDocument();
+		await expect.element(screen.getByText("example.com").first()).toBeInTheDocument();
 
 		await userEvent.click(screen.getByRole("button", { name: "Delete example.com" }));
 		await expect
@@ -329,7 +329,7 @@ describe("AllowedDomainsSettings", () => {
 		mockFetchAllowedDomains.mockResolvedValue(domains);
 		mockDeleteAllowedDomain.mockRejectedValue(new Error("Domain is still in use"));
 		const screen = await renderAllowedDomainsSettings();
-		await expect.element(screen.getByText("example.com")).toBeInTheDocument();
+		await expect.element(screen.getByText("example.com").first()).toBeInTheDocument();
 
 		await userEvent.click(screen.getByRole("button", { name: "Delete example.com" }));
 		const confirmButton = screen

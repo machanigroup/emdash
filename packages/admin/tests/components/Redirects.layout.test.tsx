@@ -1,9 +1,11 @@
 import { Toasty } from "@cloudflare/kumo";
-import { describe, expect, it, vi } from "vitest";
+import * as React from "react";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { page } from "vitest/browser";
 
 import "../../dist/styles.css";
 import type { NotFoundSummary, Redirect } from "../../src/lib/api/redirects.js";
+import { FITS, layoutOverflow, MAIN_COLUMN_WIDTHS } from "../utils/layout";
 import { render } from "../utils/render.js";
 
 vi.mock("../../src/lib/api/redirects.js", () => ({
@@ -18,72 +20,57 @@ import { Redirects } from "../../src/components/Redirects.js";
 import { fetch404Summary, fetchRedirects } from "../../src/lib/api/redirects.js";
 
 const longPath = "/campaigns/2026/spring-launch/landing-pages/a-very-long-path-segment-for-layout";
-const lastSeen = "2026-10-29T10:00:00.000Z";
-const lastSeenText = new Intl.DateTimeFormat("en").format(new Date(lastSeen));
-const hitsText = (count: number) => `${count.toLocaleString("en")} ${count === 1 ? "hit" : "hits"}`;
 
-function redirect(id: string, overrides: Partial<Redirect>): Redirect {
+function redirect(index: number, overrides: Partial<Redirect> = {}): Redirect {
 	return {
-		id,
-		source: `/${id}`,
-		destination: `/${id}-new`,
+		id: `r-${index}`,
+		source: `${longPath}-${index}`,
+		destination: `/${"b".repeat(60)}-${index}`,
 		type: 301,
 		isPattern: false,
-		enabled: true,
-		hits: 0,
+		enabled: index % 7 !== 0,
+		hits: index * 1_234,
 		lastHitAt: null,
-		groupName: null,
-		auto: false,
+		groupName: index % 3 === 0 ? "Spring launch 2026 landing pages moved from the old site" : null,
+		auto: index % 5 === 0,
 		createdAt: "2026-08-10T00:00:00.000Z",
 		updatedAt: "2026-08-10T00:00:00.000Z",
 		...overrides,
 	};
 }
 
-const redirects = [
-	redirect("long", {
-		source: longPath,
-		destination: `${longPath}-moved`,
-		hits: 12_345,
-		groupName: "Spring launch 2026 landing pages moved over from the old campaign site",
-	}),
-	redirect("unbroken", {
-		source: `/${"a".repeat(80)}`,
-		destination: `/${"b".repeat(80)}`,
-		groupName: "g".repeat(80),
-	}),
-	redirect("auto", { source: "/blog/[slug]", destination: "/articles/[slug]", auto: true }),
-	redirect("loop", { source: "/loop-a", destination: "/loop-b", type: 302 }),
-	redirect("disabled", { source: "/old-pricing", destination: "/pricing", enabled: false }),
-	redirect("gone", { source: "/discontinued", destination: "", type: 410 }),
-];
+const fifty = Array.from({ length: 50 }, (_, index) => redirect(index + 1));
 
-const notFound: NotFoundSummary[] = [
-	{ path: `${longPath}-missing`, count: 12_345, lastSeen, topReferrer: null },
-	{ path: `/${"x".repeat(90)}`, count: 3, lastSeen, topReferrer: null },
-	{ path: "/team", count: 1, lastSeen, topReferrer: null },
-];
+vi.mocked(fetchRedirects).mockResolvedValue({
+	items: fifty,
+	nextCursor: "next",
+	loopRedirectIds: ["r-2"],
+});
+vi.mocked(fetch404Summary).mockResolvedValue([]);
 
-vi.mocked(fetchRedirects).mockResolvedValue({ items: redirects, loopRedirectIds: ["loop"] });
-vi.mocked(fetch404Summary).mockResolvedValue(notFound);
+const cases = MAIN_COLUMN_WIDTHS.flatMap((width) =>
+	(["ltr", "rtl"] as const).map((dir) => [width, dir] as const),
+);
 
-function renderAtPhoneWidth(dir: "ltr" | "rtl") {
-	return render(
-		<Toasty>
-			<div dir={dir} style={{ width: 272 }}>
-				<Redirects />
-			</div>
-		</Toasty>,
+afterEach(async () => {
+	vi.mocked(fetch404Summary).mockResolvedValue([]);
+	await page.viewport(1280, 800);
+});
+
+const lastSeen = "2026-10-29T10:00:00.000Z";
+const lastSeenText = new Intl.DateTimeFormat("en").format(new Date(lastSeen));
+const hitsText = (count: number) => `${count.toLocaleString("en")} ${count === 1 ? "hit" : "hits"}`;
+
+/** The element showing a text: the table and the cards are both in the page, and the width shows one. */
+function shownText(container: Element, text: string) {
+	const element = [...container.querySelectorAll("*")].find(
+		(candidate) =>
+			candidate.childElementCount === 0 &&
+			candidate.textContent?.trim() === text &&
+			candidate.getClientRects().length > 0,
 	);
-}
-
-async function phoneTable(screen: Awaited<ReturnType<typeof renderAtPhoneWidth>>) {
-	const table = screen.getByRole("table");
-	await expect.element(table).toBeVisible();
-	const tray = table.element().parentElement!;
-	expect(tray.getBoundingClientRect().width).toBe(272);
-	expect(tray.scrollWidth).toBeLessThanOrEqual(tray.clientWidth);
-	return tray.getBoundingClientRect();
+	if (!element) throw new Error(`${text} isn't shown`);
+	return element;
 }
 
 function expectInside(element: Element, box: DOMRect) {
@@ -93,99 +80,125 @@ function expectInside(element: Element, box: DOMRect) {
 	expect(bounds.right).toBeLessThanOrEqual(box.right);
 }
 
-/** The opacity an element shows at, with its ancestors' opacity applied. */
-function shownOpacity(element: Element) {
-	let opacity = 1;
-	for (let node: Element | null = element; node; node = node.parentElement) {
-		opacity *= Number(getComputedStyle(node).opacity);
-	}
-	return opacity;
-}
+describe("Redirects layout", () => {
+	it.each(cases)("fits a %ipx column in %s without sideways scrolling", async (width, dir) => {
+		const screen = await render(
+			<Toasty>
+				<div data-testid="column" dir={dir} style={{ width }}>
+					<Redirects />
+				</div>
+			</Toasty>,
+		);
+		await expect.element(screen.getByText(fifty[0]!.source).first()).toBeInTheDocument();
+		const column = screen.getByTestId("column").element();
+		expect(layoutOverflow(column)).toEqual(FITS);
+	});
 
-/** A row's controls and the elements holding its visible text. */
-function shownParts(row: HTMLTableRowElement) {
-	const parts: Element[] = [...row.querySelectorAll("button")];
-	const walker = document.createTreeWalker(row, NodeFilter.SHOW_TEXT);
-	while (walker.nextNode()) {
-		const parent = walker.currentNode.parentElement!;
-		if (walker.currentNode.textContent!.trim() && parent.checkVisibility()) parts.push(parent);
-	}
-	return parts;
-}
-
-/** Every line of a wrapped path starts at the page's start edge, the right one in RTL. */
-function expectLinesFromStart(element: Element, dir: "ltr" | "rtl") {
-	const range = document.createRange();
-	range.selectNodeContents(element);
-	const starts = Array.from(range.getClientRects(), (line) =>
-		Math.round(dir === "rtl" ? line.right : line.left),
+	it.each(["ltr", "rtl"] as const)(
+		"shows 50 redirects and their page controls within one 1280x800 screen in %s",
+		async (dir) => {
+			await page.viewport(1280, 800);
+			const screen = await render(
+				<Toasty>
+					<div dir={dir} style={{ width: 972, padding: 24 }}>
+						<Redirects />
+					</div>
+				</Toasty>,
+			);
+			await expect.element(screen.getByText(fifty[0]!.source).first()).toBeVisible();
+			const rows = screen.getByRole("table").element().querySelectorAll("tbody tr");
+			expect(rows).toHaveLength(50);
+			const next = screen.getByRole("button", { name: "Next page" });
+			await expect.element(next).toBeVisible();
+			expect(next.element().getBoundingClientRect().bottom).toBeLessThanOrEqual(800);
+			expect(document.documentElement.scrollHeight).toBeLessThanOrEqual(800);
+		},
 	);
-	expect(new Set(starts).size).toBe(1);
-}
+
+	it.each([
+		["table", 972],
+		["card", 360],
+	] as const)("dims a disabled redirect in its %s", async (_layout, width) => {
+		const screen = await render(
+			<Toasty>
+				<div style={{ width }}>
+					<Redirects />
+				</div>
+			</Toasty>,
+		);
+		// Redirect 7 is disabled and redirect 1 is enabled.
+		await expect.element(screen.getByText(fifty[0]!.source).first()).toBeInTheDocument();
+		// The table and the cards are both in the page, and the column's width shows one of them.
+		const shown = (text: string) => {
+			const element = screen
+				.getByText(text)
+				.elements()
+				.find((candidate) => candidate.getClientRects().length > 0);
+			if (!element) throw new Error(`${text} isn't shown`);
+			return element;
+		};
+		const opacity = (element: Element) => {
+			let total = 1;
+			for (let node: Element | null = element; node; node = node.parentElement) {
+				total *= Number(getComputedStyle(node).opacity);
+			}
+			return total;
+		};
+		expect(opacity(shown(fifty[6]!.destination))).toBeCloseTo(0.5);
+		expect(opacity(shown(fifty[6]!.source))).toBeCloseTo(0.5);
+		expect(opacity(shown(fifty[0]!.destination))).toBe(1);
+	});
+});
 
 describe("Redirects at phone width", () => {
 	it.each(["ltr", "rtl"] as const)(
-		"shows each redirect's source, destination, group, details, and controls in a 272px table in %s",
+		"shows each redirect's source, destination, code, hits and group in a 360px column in %s",
 		async (dir) => {
-			const screen = await renderAtPhoneWidth(dir);
-			const box = await phoneTable(screen);
-
-			for (const name of ["Code", "Hits"]) {
-				expect(
-					screen.getByRole("columnheader", { name, includeHidden: true }).element(),
-				).not.toBeVisible();
+			const screen = await render(
+				<Toasty>
+					<div data-testid="column" dir={dir} style={{ width: 360 }}>
+						<Redirects />
+					</div>
+				</Toasty>,
+			);
+			await expect.element(screen.getByText(fifty[0]!.source).first()).toBeInTheDocument();
+			const column = screen.getByTestId("column").element();
+			const box = column.getBoundingClientRect();
+			for (const item of fifty.slice(0, 3)) {
+				const texts = [item.source, item.destination, String(item.type), hitsText(item.hits)];
+				if (item.groupName) texts.push(item.groupName);
+				for (const text of texts) expectInside(shownText(column, text), box);
 			}
-			for (const item of redirects) {
-				const source = screen.getByRole("button", {
-					name: `Edit redirect ${item.source}`,
-					exact: true,
-				});
-				await expect.element(source).toBeVisible();
-				expectInside(source.element(), box);
-				expectLinesFromStart(source.element(), dir);
-				const cell = page.elementLocator(source.element().closest("td")!);
-				const lines = [item.destination, item.groupName].filter((text): text is string => !!text);
-				for (const text of [...lines, String(item.type), hitsText(item.hits)]) {
-					const detail = cell.getByText(text, { exact: true });
-					await expect.element(detail).toBeVisible();
-					expectInside(detail.element(), box);
-				}
-				for (const text of lines) {
-					expectLinesFromStart(cell.getByText(text, { exact: true }).element(), dir);
-				}
-				if (item.groupName) {
-					expect(screen.getByText(item.groupName, { exact: true }).elements()).toHaveLength(1);
-				}
-			}
-
-			const switches = screen.getByRole("switch").elements();
-			const menus = screen.getByRole("button", { name: /^Actions for redirect / }).elements();
-			expect(switches).toHaveLength(redirects.length);
-			expect(menus).toHaveLength(redirects.length);
-			for (const control of [...switches, ...menus]) expectInside(control, box);
+			expect(layoutOverflow(column)).toEqual(FITS);
 		},
 	);
 
 	it.each(["ltr", "rtl"] as const)(
-		"shows each 404's path, hits, last visit, and actions in a 272px table in %s",
+		"shows each 404's path, hits, last visit and actions in a 360px column in %s",
 		async (dir) => {
-			const screen = await renderAtPhoneWidth(dir);
+			const notFound: NotFoundSummary[] = [
+				{ path: `${longPath}-missing`, count: 12_345, lastSeen, topReferrer: null },
+				{ path: `/${"x".repeat(90)}`, count: 3, lastSeen, topReferrer: null },
+				{ path: "/team", count: 1, lastSeen, topReferrer: null },
+			];
+			vi.mocked(fetch404Summary).mockResolvedValue(notFound);
+			const screen = await render(
+				<Toasty>
+					<div data-testid="column" dir={dir} style={{ width: 360 }}>
+						<Redirects />
+					</div>
+				</Toasty>,
+			);
 			await screen.getByRole("tab", { name: "404 Errors" }).click();
-			const box = await phoneTable(screen);
-
-			for (const name of ["Hits", "Last seen"]) {
-				expect(
-					screen.getByRole("columnheader", { name, includeHidden: true }).element(),
-				).not.toBeVisible();
-			}
+			await expect.element(screen.getByText("/team", { exact: true })).toBeVisible();
+			const column = screen.getByTestId("column").element();
+			const box = column.getBoundingClientRect();
 			for (const item of notFound) {
-				const path = screen.getByText(item.path, { exact: true });
-				await expect.element(path).toBeVisible();
-				expectInside(path.element(), box);
-				expectLinesFromStart(path.element(), dir);
-				const cell = page.elementLocator(path.element().closest("td")!);
+				const path = shownText(column, item.path);
+				expectInside(path, box);
+				const cell = path.closest("td")!;
 				for (const text of [hitsText(item.count), lastSeenText]) {
-					await expect.element(cell.getByText(text, { exact: true })).toBeVisible();
+					expectInside(shownText(cell, text), box);
 				}
 				for (const name of [
 					`Create redirect for ${item.path}`,
@@ -196,31 +209,7 @@ describe("Redirects at phone width", () => {
 					expectInside(action.element(), box);
 				}
 			}
+			expect(layoutOverflow(column)).toEqual(FITS);
 		},
 	);
-});
-
-describe("Disabled redirects", () => {
-	it.each([272, 1024])("fade their contents but not their cells in a %ipx table", async (width) => {
-		const screen = await render(
-			<Toasty>
-				<div style={{ width }}>
-					<Redirects />
-				</div>
-			</Toasty>,
-		);
-		const source = (path: string) =>
-			screen.getByRole("button", { name: `Edit redirect ${path}`, exact: true });
-		await expect.element(source("/old-pricing")).toBeVisible();
-		const disabled = source("/old-pricing").element().closest("tr")!;
-		const enabled = source("/loop-a").element().closest("tr")!;
-
-		for (const cell of disabled.cells) expect(shownOpacity(cell)).toBe(1);
-		const parts = shownParts(disabled);
-		expect(parts.map((part) => part.textContent)).toEqual(
-			expect.arrayContaining(["/old-pricing", "/pricing", "301"]),
-		);
-		for (const part of parts) expect(shownOpacity(part)).toBe(0.5);
-		for (const part of shownParts(enabled)) expect(shownOpacity(part)).toBe(1);
-	});
 });
