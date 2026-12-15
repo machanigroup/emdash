@@ -158,14 +158,9 @@ msgid "{0, plural, one {# comment imported} other {# comments imported}}"
 msgstr ""
 
 #. placeholder {0}: result.affected
-#: packages/admin/src/router.tsx:3364
+#: packages/admin/src/router.tsx:3370
 msgid "{0, plural, one {# comment updated} other {# comments updated}}"
 msgstr "{0, plural, one {# kommentar oppdatert} other {# kommentarer oppdatert}}"
-
-#. placeholder {0}: comments.length
-#: packages/admin/src/components/comments/CommentInbox.tsx:407
-msgid "{0, plural, one {# comment} other {# comments}}"
-msgstr "{0, plural, one {# kommentar} other {# kommentarer}}"
 
 #. placeholder {0}: result.errors.length
 #: packages/admin/src/components/WordPressImport.tsx:2366
@@ -244,8 +239,8 @@ msgstr ""
 
 #. placeholder {0}: item.count
 #. placeholder {0}: redirect.hits
-#: packages/admin/src/components/Redirects.tsx:382
-#: packages/admin/src/components/Redirects.tsx:505
+#: packages/admin/src/components/Redirects.tsx:376
+#: packages/admin/src/components/Redirects.tsx:704
 msgid "{0, plural, one {# hit} other {# hits}}"
 msgstr ""
 
@@ -358,7 +353,7 @@ msgid "{0, plural, one {# post} other {# posts}}"
 msgstr "{0, plural, one {# innlegg} other {# innlegg}}"
 
 #. placeholder {0}: loopRedirectIds.size
-#: packages/admin/src/components/Redirects.tsx:793
+#: packages/admin/src/components/Redirects.tsx:780
 msgid "{0, plural, one {# redirect is part of a loop.} other {# redirects are part of a loop.}}"
 msgstr "{0, plural, one {# omdirigering er del av en løkke.} other {# omdirigeringer er del av en løkke.}}"
 
@@ -471,19 +466,9 @@ msgstr ""
 msgid "{0, plural, one {Add # image} other {Add # images}}"
 msgstr ""
 
-#. placeholder {0}: parsed.valid.length
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1339
-msgid "{0, plural, one {Add # member} other {Add # members}}"
-msgstr ""
-
 #. placeholder {0}: selectedItems.length
 #: packages/admin/src/components/MediaPickerModal.tsx:969
 msgid "{0, plural, one {Add # video} other {Add # videos}}"
-msgstr ""
-
-#. placeholder {0}: parsed.valid.length
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1335
-msgid "{0, plural, one {Add and email # person} other {Add and email # people}}"
 msgstr ""
 
 #. placeholder {0}: bounds.min
@@ -494,11 +479,6 @@ msgstr ""
 #. placeholder {0}: state.columns
 #: packages/admin/src/components/editor/TableControls.tsx:230
 msgid "{0, plural, one {Column deleted} other {# columns deleted}}"
-msgstr ""
-
-#. placeholder {0}: member.siteRoles.length
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:890
-msgid "{0, plural, one {Differs on # site} other {Differs on # sites}}"
 msgstr ""
 
 #. placeholder {0}: data.draftCount
@@ -532,7 +512,7 @@ msgid "{0, plural, one {One more entry is not shown.} other {# more entries are 
 msgstr ""
 
 #. placeholder {0}: bulkDeleteIds.length
-#: packages/admin/src/components/comments/CommentInbox.tsx:492
+#: packages/admin/src/components/comments/CommentInbox.tsx:475
 msgid "{0, plural, one {Permanently delete # comment? This cannot be undone.} other {Permanently delete # comments? This cannot be undone.}}"
 msgstr ""
 
@@ -681,12 +661,6 @@ msgstr "{0} oppføringer vil bli importert"
 msgid "{0} loses \"{1}\" on {2} from their next request. Their role stays."
 msgstr ""
 
-#. placeholder {0}: removing?.name || removing?.email || ""
-#. placeholder {1}: org.name
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1042
-msgid "{0} loses access to every site in {1}, including any API tokens they created there."
-msgstr ""
-
 #. placeholder {0}: removing ? memberName(removing) : ""
 #. placeholder {1}: org.name
 #: packages/admin/src/components/users/CompanyUsers.tsx:467
@@ -741,17 +715,17 @@ msgid "{0} of {1} steps · {2} of {3}"
 msgstr ""
 
 #. placeholder {0}: failedIds.length
-#: packages/admin/src/router.tsx:910
+#: packages/admin/src/router.tsx:911
 msgid "{0} of {total} could not be deleted"
 msgstr ""
 
 #. placeholder {0}: failedIds.length
-#: packages/admin/src/router.tsx:866
+#: packages/admin/src/router.tsx:867
 msgid "{0} of {total} could not be published"
 msgstr ""
 
 #. placeholder {0}: failedIds.length
-#: packages/admin/src/router.tsx:889
+#: packages/admin/src/router.tsx:890
 msgid "{0} of {total} could not be updated"
 msgstr ""
 
@@ -1222,7 +1196,7 @@ msgstr ""
 msgid "{name} (default)"
 msgstr ""
 
-#: packages/admin/src/router.tsx:1356
+#: packages/admin/src/router.tsx:1357
 msgid "{name} changed this entry"
 msgstr ""
 
@@ -1733,11 +1707,11 @@ msgstr ""
 msgid "{words, plural, one {# word} other {# words}}"
 msgstr ""
 
-#: packages/admin/src/components/Redirects.tsx:266
+#: packages/admin/src/components/Redirects.tsx:260
 msgid "/new-page or /articles/[slug]"
 msgstr "/new-page or /articles/[slug]"
 
-#: packages/admin/src/components/Redirects.tsx:254
+#: packages/admin/src/components/Redirects.tsx:248
 msgid "/old-page or /blog/[slug]"
 msgstr "/old-page or /blog/[slug]"
 
@@ -1812,7 +1786,7 @@ msgstr ""
 msgid "1 post updated"
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:44
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:51
 msgid "1 year"
 msgstr "1 år"
 
@@ -1848,23 +1822,23 @@ msgstr "3. Bla ned til \"Application Passwords\""
 msgid "3. Select \"All content\""
 msgstr "3. Velg \"All content\""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:42
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:49
 msgid "30 days"
 msgstr "30 dager"
 
-#: packages/admin/src/components/Redirects.tsx:284
+#: packages/admin/src/components/Redirects.tsx:278
 msgid "301 Permanent"
 msgstr "301 Permanent"
 
-#: packages/admin/src/components/Redirects.tsx:285
+#: packages/admin/src/components/Redirects.tsx:279
 msgid "302 Temporary"
 msgstr "302 Midlertidig"
 
-#: packages/admin/src/components/Redirects.tsx:286
+#: packages/admin/src/components/Redirects.tsx:280
 msgid "307 Temporary (Strict)"
 msgstr "307 Midlertidig (streng)"
 
-#: packages/admin/src/components/Redirects.tsx:287
+#: packages/admin/src/components/Redirects.tsx:281
 msgid "308 Permanent (Strict)"
 msgstr "308 Permanent (streng)"
 
@@ -1880,15 +1854,15 @@ msgstr "4. Klikk \"Download Export File\""
 msgid "4. Enter \"EmDash\" and click \"Add New\""
 msgstr "4. Skriv inn \"EmDash\" og klikk \"Add New\""
 
-#: packages/admin/src/components/Redirects.tsx:768
+#: packages/admin/src/components/Redirects.tsx:755
 msgid "404 Errors"
 msgstr "404-feil"
 
-#: packages/admin/src/components/Redirects.tsx:288
+#: packages/admin/src/components/Redirects.tsx:282
 msgid "410 Content Deleted (Gone)"
 msgstr ""
 
-#: packages/admin/src/components/Redirects.tsx:289
+#: packages/admin/src/components/Redirects.tsx:283
 msgid "451 Unavailable for legal reasons"
 msgstr ""
 
@@ -1900,11 +1874,11 @@ msgstr "5. Kopier det genererte passordet"
 msgid "5. Upload the file here"
 msgstr "5. Last opp filen her"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:41
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:48
 msgid "7 days"
 msgstr "7 dager"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:43
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:50
 msgid "90 days"
 msgstr "90 dager"
 
@@ -1970,7 +1944,7 @@ msgstr ""
 msgid "A media file is missing from the package"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:210
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:163
 msgid "A member's role here applies to every site in the company, unless a site gives them a different role."
 msgstr ""
 
@@ -2033,7 +2007,7 @@ msgstr ""
 msgid "A short description of your site"
 msgstr "En kort beskrivelse av nettstedet ditt"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:778
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:723
 msgid "A site that isn't online answers every request with \"Site not found\", and nobody can manage it until it is back online."
 msgstr ""
 
@@ -2113,7 +2087,7 @@ msgid "Accept & Update"
 msgstr "Godta og oppdater"
 
 #: packages/admin/src/locales/emails.ts:152
-#: packages/admin/src/router.tsx:558
+#: packages/admin/src/router.tsx:559
 msgid "Accept invitation"
 msgstr ""
 
@@ -2144,7 +2118,7 @@ msgstr ""
 msgid "Access denied"
 msgstr "Tilgang nektet"
 
-#: packages/admin/src/router.tsx:3386
+#: packages/admin/src/router.tsx:3397
 msgid "Access Denied"
 msgstr "Tilgang nektet"
 
@@ -2180,22 +2154,21 @@ msgid "Action"
 msgstr ""
 
 #: packages/admin/src/components/BlockListField.tsx:751
-#: packages/admin/src/components/comments/CommentInbox.tsx:372
+#: packages/admin/src/components/comments/CommentInbox.tsx:233
 #: packages/admin/src/components/ContentList.tsx:851
 #: packages/admin/src/components/ContentList.tsx:994
 #: packages/admin/src/components/ContentTypeList.tsx:227
 #: packages/admin/src/components/multisite/AccessSection.tsx:184
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:414
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:977
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1700
-#: packages/admin/src/components/Redirects.tsx:362
-#: packages/admin/src/components/Redirects.tsx:844
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:359
+#: packages/admin/src/components/Redirects.tsx:356
 #: packages/admin/src/components/RelationList.tsx:99
+#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:286
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:367
 #: packages/admin/src/components/TaxonomyManager.tsx:1329
 #: packages/admin/src/components/users/CompanyUsers.tsx:365
 #: packages/admin/src/components/users/CompanyUsers.tsx:756
 #: packages/admin/src/routes/byline-schema.tsx:238
-#: packages/admin/src/routes/bylines.tsx:384
+#: packages/admin/src/routes/bylines.tsx:252
 #: packages/plugins/forms/src/admin.tsx:461
 #: packages/plugins/forms/src/admin.tsx:1677
 msgid "Actions"
@@ -2211,7 +2184,7 @@ msgstr "Handlinger"
 #: packages/admin/src/components/users/CompanyUsers.tsx:431
 #: packages/admin/src/components/users/CompanyUsers.tsx:784
 #: packages/admin/src/routes/byline-schema.tsx:422
-#: packages/admin/src/routes/bylines.tsx:441
+#: packages/admin/src/routes/bylines.tsx:257
 msgid "Actions for {0}"
 msgstr ""
 
@@ -2229,12 +2202,12 @@ msgstr ""
 msgid "Actions for {title}"
 msgstr ""
 
-#: packages/admin/src/components/comments/CommentInbox.tsx:591
+#: packages/admin/src/components/comments/CommentInbox.tsx:540
 msgid "Actions for comment by {author}"
 msgstr ""
 
 #. placeholder {0}: redirect.source
-#: packages/admin/src/components/Redirects.tsx:525
+#: packages/admin/src/components/Redirects.tsx:611
 msgid "Actions for redirect {0}"
 msgstr ""
 
@@ -2419,8 +2392,8 @@ msgstr "Legg til egendefinert lenke"
 msgid "Add dark mode variant"
 msgstr ""
 
-#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:287
-#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:384
+#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:369
+#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:413
 msgid "Add Domain"
 msgstr "Legg til domene"
 
@@ -2507,21 +2480,9 @@ msgstr "Legg til lenke"
 msgid "Add links to build your navigation menu"
 msgstr "Legg til lenker for å bygge navigasjonsmenyen din"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1027
-msgid "Add member"
-msgstr ""
-
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1174
-msgid "Add members"
-msgstr ""
-
 #: packages/admin/src/components/AllowedTypesEditor.tsx:196
 msgid "Add MIME type or extension"
 msgstr "Legg til MIME-type eller filendelse"
-
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1322
-msgid "Add more"
-msgstr ""
 
 #: packages/admin/src/components/ContentList.tsx:557
 msgid "Add New"
@@ -2536,16 +2497,6 @@ msgstr ""
 #: packages/admin/src/components/SeoPanel.tsx:366
 msgid "Add noindex meta tag"
 msgstr "Legg til noindex-metatagg"
-
-#. placeholder {0}: org.name
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1184
-msgid "Add one address or many. Each person gets their own invitation email; people without an account are invited to create one and join {0}."
-msgstr ""
-
-#. placeholder {0}: org.name
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1185
-msgid "Add one address or many. People without an account are invited to create one and join {0}."
-msgstr ""
 
 #: packages/admin/src/components/PortableTextEditor.tsx:2483
 msgid "Add one or more link buttons"
@@ -2590,13 +2541,13 @@ msgstr ""
 msgid "Add SEO metadata fields (title, description, image) and include in sitemap"
 msgstr "Legg til SEO-metadatafelt (tittel, beskrivelse, bilde) og ta med i nettstedskartet"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:523
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:601
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:672
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:468
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:546
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:617
 msgid "Add site"
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:135
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:142
 msgid "Add sites and companies, and change a site's name, hostnames, logo and status."
 msgstr ""
 
@@ -2646,7 +2597,6 @@ msgid "Add your social media profiles. These are available to your site's theme 
 msgstr "Legg til profilene dine på sosiale medier. Disse er tilgjengelige for temaet på nettstedet ditt og kan vises i topptekster, bunntekster eller forfatterbiografier."
 
 #: packages/admin/src/components/BulkTagDialog.tsx:66
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1382
 #: packages/admin/src/components/settings/RestoreBackupSection.tsx:84
 #: packages/admin/src/components/users/CompanyUsers.tsx:938
 msgid "Added"
@@ -2654,10 +2604,6 @@ msgstr ""
 
 #: packages/admin/src/components/revisions/change-labels.ts:133
 msgid "Added “{snippet}”"
-msgstr ""
-
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1371
-msgid "Added (email sent)"
 msgstr ""
 
 #: packages/admin/src/components/revisions/change-labels.ts:121
@@ -2726,22 +2672,15 @@ msgstr ""
 msgid "Added:"
 msgstr ""
 
-#. placeholder {0}: progress.done + 1
-#. placeholder {1}: progress.total
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1304
-msgid "Adding {0} of {1}..."
-msgstr ""
-
 #: packages/admin/src/components/settings/SecuritySettings.tsx:253
 msgid "Adding a passkey needs a sign-in from the last 5 minutes."
 msgstr ""
 
 #: packages/admin/src/components/MediaStorageImportDialog.tsx:267
 #: packages/admin/src/components/MenuEditor.tsx:674
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:672
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1333
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:617
 #: packages/admin/src/components/multisite/TeamsSection.tsx:364
-#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:384
+#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:413
 msgid "Adding..."
 msgstr "Legger til …"
 
@@ -2774,7 +2713,7 @@ msgid "admin"
 msgstr ""
 
 #: packages/admin/src/components/multisite/AccessSection.tsx:66
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:174
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:181
 msgid "Admin"
 msgstr "Administrasjon"
 
@@ -2880,7 +2819,7 @@ msgid "All authors"
 msgstr ""
 
 #: packages/admin/src/components/BylineFilter.tsx:104
-#: packages/admin/src/routes/bylines.tsx:364
+#: packages/admin/src/routes/bylines.tsx:358
 msgid "All bylines"
 msgstr "Alle bylines"
 
@@ -2896,7 +2835,7 @@ msgstr ""
 msgid "All clear"
 msgstr ""
 
-#: packages/admin/src/components/comments/CommentInbox.tsx:189
+#: packages/admin/src/components/comments/CommentInbox.tsx:176
 #: packages/admin/src/components/multisite/RolesSection.tsx:337
 msgid "All collections"
 msgstr "Alle samlinger"
@@ -2958,14 +2897,14 @@ msgid "All sources"
 msgstr ""
 
 #: packages/admin/src/components/ContentList.tsx:1085
-#: packages/admin/src/components/Redirects.tsx:723
+#: packages/admin/src/components/Redirects.tsx:831
 #: packages/plugins/forms/src/admin.tsx:1555
 msgid "All statuses"
 msgstr "Alle statuser"
 
 #: packages/admin/src/components/MediaLibrary.tsx:977
 #: packages/admin/src/components/MediaPickerModal.tsx:440
-#: packages/admin/src/components/Redirects.tsx:730
+#: packages/admin/src/components/Redirects.tsx:840
 msgid "All types"
 msgstr "Alle typer"
 
@@ -2982,7 +2921,7 @@ msgid "Allow multiple references"
 msgstr ""
 
 #: packages/admin/src/components/Settings.tsx:132
-#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:220
+#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:302
 msgid "Allow users from specific domains to sign up"
 msgstr "Tillat brukere fra bestemte domener å registrere seg"
 
@@ -2995,8 +2934,9 @@ msgstr "Tillat besøkende å legge igjen kommentarer på innholdet i denne samli
 msgid "Allowed block types"
 msgstr ""
 
-#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:265
-#: packages/admin/src/router.tsx:3516
+#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:347
+#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:376
+#: packages/admin/src/router.tsx:3524
 msgid "Allowed Domains"
 msgstr "Tillatte domener"
 
@@ -3111,11 +3051,11 @@ msgstr ""
 #: packages/admin/src/components/review/EntryReviewBar.tsx:148
 #: packages/admin/src/components/review/ReviewQueue.tsx:46
 #: packages/admin/src/components/review/ReviewQueue.tsx:47
-#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:161
-#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:191
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:309
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:310
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:617
+#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:180
+#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:210
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:414
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:415
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:657
 #: packages/admin/src/components/settings/BackupSettings.tsx:105
 #: packages/admin/src/components/settings/BackupSettings.tsx:125
 #: packages/admin/src/components/settings/BackupSettings.tsx:168
@@ -3151,22 +3091,22 @@ msgstr ""
 #: packages/admin/src/components/TaxonomySidebar.tsx:712
 #: packages/admin/src/components/TaxonomySidebar.tsx:875
 #: packages/admin/src/components/ThemeMarketplaceBrowse.tsx:114
-#: packages/admin/src/router.tsx:815
-#: packages/admin/src/router.tsx:841
-#: packages/admin/src/router.tsx:1069
-#: packages/admin/src/router.tsx:1301
-#: packages/admin/src/router.tsx:1467
-#: packages/admin/src/router.tsx:1535
-#: packages/admin/src/router.tsx:1925
-#: packages/admin/src/router.tsx:2103
-#: packages/admin/src/router.tsx:2128
-#: packages/admin/src/router.tsx:2215
-#: packages/admin/src/router.tsx:2247
-#: packages/admin/src/router.tsx:2268
-#: packages/admin/src/router.tsx:3336
-#: packages/admin/src/router.tsx:3372
-#: packages/admin/src/router.tsx:4146
-#: packages/admin/src/router.tsx:4340
+#: packages/admin/src/router.tsx:816
+#: packages/admin/src/router.tsx:842
+#: packages/admin/src/router.tsx:1070
+#: packages/admin/src/router.tsx:1302
+#: packages/admin/src/router.tsx:1468
+#: packages/admin/src/router.tsx:1536
+#: packages/admin/src/router.tsx:1926
+#: packages/admin/src/router.tsx:2104
+#: packages/admin/src/router.tsx:2129
+#: packages/admin/src/router.tsx:2216
+#: packages/admin/src/router.tsx:2248
+#: packages/admin/src/router.tsx:2269
+#: packages/admin/src/router.tsx:3342
+#: packages/admin/src/router.tsx:3378
+#: packages/admin/src/router.tsx:4154
+#: packages/admin/src/router.tsx:4348
 #: packages/admin/src/routes/byline-schema.tsx:143
 msgid "An error occurred"
 msgstr "Det oppstod en feil"
@@ -3220,7 +3160,7 @@ msgstr ""
 msgid "Another menu already uses this name. Enter a different one."
 msgstr ""
 
-#: packages/admin/src/components/Redirects.tsx:185
+#: packages/admin/src/components/Redirects.tsx:179
 msgid "Another redirect already uses this source path. Enter a different one."
 msgstr ""
 
@@ -3291,9 +3231,10 @@ msgstr ""
 
 #: packages/admin/src/components/Settings.tsx:150
 #: packages/admin/src/components/Settings.tsx:154
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:287
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:434
-#: packages/admin/src/router.tsx:3530
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:392
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:538
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:540
+#: packages/admin/src/router.tsx:3538
 msgid "API Tokens"
 msgstr "API-tokener"
 
@@ -3355,8 +3296,8 @@ msgid "Approvals needed to publish"
 msgstr ""
 
 #: packages/admin/src/components/comments/CommentDetail.tsx:151
-#: packages/admin/src/components/comments/CommentInbox.tsx:307
-#: packages/admin/src/components/comments/CommentInbox.tsx:584
+#: packages/admin/src/components/comments/CommentInbox.tsx:351
+#: packages/admin/src/components/comments/CommentInbox.tsx:533
 #: packages/admin/src/components/multisite/RolesSection.tsx:54
 #: packages/admin/src/components/review/EntryReviewBar.tsx:297
 #: packages/admin/src/components/settings/transfer/ApprovalsSection.tsx:118
@@ -3384,7 +3325,7 @@ msgstr ""
 msgid "approved"
 msgstr "godkjent"
 
-#: packages/admin/src/components/comments/CommentInbox.tsx:257
+#: packages/admin/src/components/comments/CommentInbox.tsx:301
 #: packages/admin/src/components/review/EntryReviewBar.tsx:98
 #: packages/admin/src/components/review/EntryReviewBar.tsx:166
 msgid "Approved"
@@ -3554,9 +3495,9 @@ msgstr "Lyd"
 
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:296
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:546
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:169
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:176
 #: packages/admin/src/components/Sidebar.tsx:661
-#: packages/admin/src/router.tsx:3907
+#: packages/admin/src/router.tsx:3915
 msgid "Audit history"
 msgstr ""
 
@@ -3584,6 +3525,7 @@ msgid "Authentication was cancelled or timed out. Please try again."
 msgstr "Autentiseringen ble avbrutt eller tidsavbrutt. Prøv på nytt."
 
 #: packages/admin/src/components/comments/CommentDetail.tsx:80
+#: packages/admin/src/components/comments/CommentInbox.tsx:203
 #: packages/admin/src/components/ContentSettingsPanel.tsx:1535
 #: packages/admin/src/components/RelationForm.tsx:395
 #: packages/admin/src/components/users/roleDefinitions.ts:30
@@ -3607,7 +3549,7 @@ msgstr "Autorisasjon mislyktes"
 msgid "Authorize"
 msgstr "Autoriser"
 
-#: packages/admin/src/router.tsx:569
+#: packages/admin/src/router.tsx:570
 msgid "Authorize device"
 msgstr ""
 
@@ -3637,11 +3579,11 @@ msgstr ""
 msgid "Authors will be assigned to users on this site"
 msgstr ""
 
-#: packages/admin/src/components/Redirects.tsx:478
+#: packages/admin/src/components/Redirects.tsx:597
 msgid "auto"
 msgstr "auto"
 
-#: packages/admin/src/components/Redirects.tsx:730
+#: packages/admin/src/components/Redirects.tsx:840
 msgid "Auto (slug change)"
 msgstr "Auto (slug-endring)"
 
@@ -3683,7 +3625,7 @@ msgstr ""
 msgid "Autoresponder subject and body are required"
 msgstr ""
 
-#: packages/admin/src/router.tsx:2070
+#: packages/admin/src/router.tsx:2071
 msgid "Autosave failed"
 msgstr "Autolagring mislyktes"
 
@@ -3795,7 +3737,7 @@ msgstr ""
 
 #: packages/admin/src/components/Settings.tsx:174
 #: packages/admin/src/components/settings/BackupSettings.tsx:145
-#: packages/admin/src/router.tsx:3568
+#: packages/admin/src/router.tsx:3576
 msgid "Backups"
 msgstr ""
 
@@ -3832,6 +3774,7 @@ msgid "Bing Verification"
 msgstr "Bing-verifisering"
 
 #: packages/admin/src/components/BylineFormDialog.tsx:457
+#: packages/admin/src/routes/bylines.tsx:229
 msgid "Bio"
 msgstr "Biografi"
 
@@ -3976,16 +3919,16 @@ msgstr ""
 msgid "Buttons"
 msgstr ""
 
-#: packages/admin/src/routes/bylines.tsx:556
+#: packages/admin/src/routes/bylines.tsx:409
 msgid "byline"
 msgstr ""
 
 #: packages/admin/src/components/BylineCreditsEditor.tsx:239
-#: packages/admin/src/routes/bylines.tsx:376
+#: packages/admin/src/routes/bylines.tsx:216
 msgid "Byline"
 msgstr ""
 
-#: packages/admin/src/routes/bylines.tsx:298
+#: packages/admin/src/routes/bylines.tsx:210
 msgid "Byline created"
 msgstr ""
 
@@ -3994,7 +3937,7 @@ msgstr ""
 msgid "Byline credits"
 msgstr ""
 
-#: packages/admin/src/routes/bylines.tsx:224
+#: packages/admin/src/routes/bylines.tsx:139
 msgid "Byline deleted"
 msgstr ""
 
@@ -4014,16 +3957,16 @@ msgid "Byline fields"
 msgstr ""
 
 #: packages/admin/src/routes/byline-schema.tsx:210
-#: packages/admin/src/routes/bylines.tsx:341
+#: packages/admin/src/routes/bylines.tsx:319
 msgid "Byline schema"
 msgstr "Byline-skjema"
 
 #: packages/admin/src/components/Sidebar.tsx:675
-#: packages/admin/src/router.tsx:4083
+#: packages/admin/src/router.tsx:4091
 msgid "Byline Schema"
 msgstr ""
 
-#: packages/admin/src/routes/bylines.tsx:298
+#: packages/admin/src/routes/bylines.tsx:210
 msgid "Byline updated"
 msgstr ""
 
@@ -4034,8 +3977,9 @@ msgstr ""
 #: packages/admin/src/components/settings/transfer/labels.ts:79
 #: packages/admin/src/components/Sidebar.tsx:608
 #: packages/admin/src/lib/editor-sections.ts:34
-#: packages/admin/src/router.tsx:4072
-#: packages/admin/src/routes/bylines.tsx:305
+#: packages/admin/src/router.tsx:4080
+#: packages/admin/src/routes/bylines.tsx:283
+#: packages/admin/src/routes/bylines.tsx:330
 msgid "Bylines"
 msgstr "Bylines"
 
@@ -4055,7 +3999,7 @@ msgstr ""
 #: packages/admin/src/components/ContentTypeEditor.tsx:613
 #: packages/admin/src/components/dashboard/OpsWidgets.tsx:258
 #: packages/admin/src/components/Sidebar.tsx:504
-#: packages/admin/src/router.tsx:647
+#: packages/admin/src/router.tsx:648
 #: packages/admin/src/routes/calendar.tsx:290
 msgid "Calendar"
 msgstr ""
@@ -4142,10 +4086,9 @@ msgstr ""
 #: packages/admin/src/components/MenuList.tsx:238
 #: packages/admin/src/components/multisite/AccessSection.tsx:470
 #: packages/admin/src/components/multisite/GroupBulkEditDialog.tsx:178
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:315
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:670
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:799
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1326
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:260
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:615
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:744
 #: packages/admin/src/components/multisite/OrganizationsPage.tsx:204
 #: packages/admin/src/components/multisite/RolesSection.tsx:504
 #: packages/admin/src/components/multisite/SiteSettingsFields.tsx:216
@@ -4155,14 +4098,14 @@ msgstr ""
 #: packages/admin/src/components/PortableTextEditor.tsx:4795
 #: packages/admin/src/components/PortableTextEditor.tsx:5546
 #: packages/admin/src/components/PublishingDateTimeEditor.tsx:386
-#: packages/admin/src/components/Redirects.tsx:306
+#: packages/admin/src/components/Redirects.tsx:300
 #: packages/admin/src/components/RelationDialog.tsx:72
 #: packages/admin/src/components/releases/ReleaseFormDialog.tsx:146
 #: packages/admin/src/components/SectionPickerModal.tsx:131
 #: packages/admin/src/components/Sections.tsx:300
-#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:277
-#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:420
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:336
+#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:359
+#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:449
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:441
 #: packages/admin/src/components/settings/ChangeDomainDialog.tsx:216
 #: packages/admin/src/components/settings/ItDashboardTokens.tsx:105
 #: packages/admin/src/components/settings/SecuritySettings.tsx:194
@@ -4193,9 +4136,6 @@ msgstr ""
 msgid "Cancel import"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1659
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1660
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1780
 #: packages/admin/src/components/users/CompanyUsers.tsx:792
 msgid "Cancel invitation"
 msgstr ""
@@ -4299,7 +4239,7 @@ msgstr "Endre"
 msgid "Change <0>{0}</0> from <1>{1}</1> to <2>{2}</2>? They will lose access to higher-level features."
 msgstr "Endre <0>{0}</0> fra <1>{1}</1> til <2>{2}</2>? De vil miste tilgang til funksjoner på høyere nivå."
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:160
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:167
 msgid "Change deployment settings such as the invitation email."
 msgstr ""
 
@@ -4332,7 +4272,7 @@ msgstr "Endre bilde"
 msgid "Change Logo"
 msgstr "Endre logo"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:140
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:147
 msgid "Change members and their roles, invitations and custom roles, and sign people out."
 msgstr ""
 
@@ -4440,7 +4380,7 @@ msgstr "Endringslogg"
 msgid "Changes apply everywhere this byline appears."
 msgstr ""
 
-#: packages/admin/src/router.tsx:2146
+#: packages/admin/src/router.tsx:2147
 msgid "Changes discarded"
 msgstr "Endringene ble forkastet"
 
@@ -4867,7 +4807,6 @@ msgstr ""
 #: packages/admin/src/components/ToolbarFilters.tsx:83
 #: packages/admin/src/components/users/UserList.tsx:140
 #: packages/admin/src/lib/block-strings.tsx:11
-#: packages/admin/src/routes/bylines.tsx:491
 msgid "Clear filters"
 msgstr "Tøm filtre"
 
@@ -4997,7 +4936,7 @@ msgstr ""
 
 #: packages/admin/src/components/ContentTypeList.tsx:415
 #: packages/admin/src/components/editor/IframeBlockNode.tsx:41
-#: packages/admin/src/components/Redirects.tsx:837
+#: packages/admin/src/components/Redirects.tsx:659
 msgid "Code"
 msgstr "Kode"
 
@@ -5047,9 +4986,9 @@ msgstr ""
 msgid "Collection “{0}” was created on this site"
 msgstr ""
 
-#: packages/admin/src/router.tsx:930
-#: packages/admin/src/router.tsx:1136
-#: packages/admin/src/router.tsx:2699
+#: packages/admin/src/router.tsx:931
+#: packages/admin/src/router.tsx:1137
+#: packages/admin/src/router.tsx:2700
 msgid "Collection \"{collection}\" not found"
 msgstr ""
 
@@ -5111,7 +5050,7 @@ msgstr ""
 #: packages/admin/src/components/editor/GalleryDetailPanel.tsx:249
 #: packages/admin/src/components/editor/TableControls.tsx:26
 #: packages/admin/src/components/editor/TableControls.tsx:162
-#: packages/admin/src/components/PagedDataTable.tsx:485
+#: packages/admin/src/components/PagedDataTable.tsx:499
 msgid "Columns"
 msgstr ""
 
@@ -5139,7 +5078,7 @@ msgid "visualEditing.comment"
 msgstr ""
 
 #: packages/admin/src/components/comments/CommentDetail.tsx:98
-#: packages/admin/src/components/comments/CommentInbox.tsx:364
+#: packages/admin/src/components/comments/CommentInbox.tsx:209
 msgid "Comment"
 msgstr "Kommentar"
 
@@ -5214,14 +5153,15 @@ msgstr ""
 msgid "Comment thread"
 msgstr ""
 
-#: packages/admin/src/components/comments/CommentInbox.tsx:199
+#: packages/admin/src/components/comments/CommentInbox.tsx:243
+#: packages/admin/src/components/comments/CommentInbox.tsx:396
 #: packages/admin/src/components/ContentTypeEditor.tsx:729
 #: packages/admin/src/components/editorial/MarginComments.tsx:477
 #: packages/admin/src/components/editorial/MarginComments.tsx:479
 #: packages/admin/src/components/settings/transfer/labels.ts:34
 #: packages/admin/src/components/settings/transfer/labels.ts:88
 #: packages/admin/src/components/Sidebar.tsx:572
-#: packages/admin/src/router.tsx:3261
+#: packages/admin/src/router.tsx:3262
 msgid "Comments"
 msgstr "Kommentarer"
 
@@ -5257,7 +5197,7 @@ msgstr ""
 msgid "visualEditing.commentsOnEntryCount"
 msgstr ""
 
-#: packages/admin/src/components/comments/CommentInbox.tsx:649
+#: packages/admin/src/components/comments/CommentInbox.tsx:617
 msgid "Comments with this status will appear here."
 msgstr ""
 
@@ -5267,7 +5207,7 @@ msgstr ""
 #: packages/admin/src/components/multisite/PeoplePage.tsx:208
 #: packages/admin/src/components/multisite/SiteSwitcher.tsx:58
 #: packages/admin/src/components/Sidebar.tsx:638
-#: packages/admin/src/router.tsx:3885
+#: packages/admin/src/router.tsx:3893
 msgid "Companies"
 msgstr ""
 
@@ -5284,12 +5224,12 @@ msgid "Companies that may use them"
 msgstr ""
 
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:510
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:157
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:118
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:176
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:241
 #: packages/admin/src/components/users/CompanyUsers.tsx:215
 #: packages/admin/src/components/users/CompanyUsers.tsx:989
-#: packages/admin/src/router.tsx:4019
+#: packages/admin/src/router.tsx:4027
 msgid "Company"
 msgstr ""
 
@@ -5304,11 +5244,6 @@ msgstr ""
 
 #: packages/admin/src/components/multisite/OrganizationsPage.tsx:58
 msgid "Company created"
-msgstr ""
-
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:830
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:844
-msgid "Company role"
 msgstr ""
 
 #. placeholder {0}: getRoleLabel(member.role)
@@ -5358,7 +5293,7 @@ msgstr "Konfigurer felt"
 msgid "Configure the email provider, view pipeline status, and send test emails"
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:534
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:574
 #: packages/admin/src/components/settings/ItDashboardTokens.tsx:318
 msgid "Confirm"
 msgstr "Bekreft"
@@ -5368,7 +5303,7 @@ msgstr "Bekreft"
 msgid "Confirm it's you"
 msgstr ""
 
-#: packages/admin/src/router.tsx:532
+#: packages/admin/src/router.tsx:533
 msgid "Confirm magic link"
 msgstr ""
 
@@ -5429,7 +5364,7 @@ msgstr "Koblet til {0}"
 #: packages/admin/src/components/multisite/ConnectedApplications.tsx:46
 #: packages/admin/src/components/Settings.tsx:139
 #: packages/admin/src/components/Settings.tsx:143
-#: packages/admin/src/router.tsx:3539
+#: packages/admin/src/router.tsx:3547
 msgid "Connected applications"
 msgstr ""
 
@@ -5461,13 +5396,13 @@ msgstr ""
 
 #: packages/admin/src/components/AdminCommandPalette.tsx:411
 #: packages/admin/src/components/comments/CommentDetail.tsx:106
-#: packages/admin/src/components/comments/CommentInbox.tsx:366
+#: packages/admin/src/components/comments/CommentInbox.tsx:221
 #: packages/admin/src/components/Dashboard.tsx:1142
 #: packages/admin/src/components/Dashboard.tsx:1145
 #: packages/admin/src/components/SectionEditor.tsx:197
 #: packages/admin/src/components/Sidebar.tsx:476
 #: packages/admin/src/components/Widgets.tsx:985
-#: packages/admin/src/router.tsx:682
+#: packages/admin/src/router.tsx:683
 msgid "Content"
 msgstr "Innhold"
 
@@ -5488,7 +5423,7 @@ msgstr "Innholdsfeil ({0})"
 msgid "Content found:"
 msgstr "Innhold funnet:"
 
-#: packages/admin/src/router.tsx:2196
+#: packages/admin/src/router.tsx:2197
 msgid "Content has been scheduled for publishing"
 msgstr "Innholdet er planlagt for publisering"
 
@@ -5496,7 +5431,7 @@ msgstr "Innholdet er planlagt for publisering"
 msgid "Content ID:"
 msgstr "Innholds-ID:"
 
-#: packages/admin/src/router.tsx:2097
+#: packages/admin/src/router.tsx:2098
 msgid "Content is now live"
 msgstr "Innholdet er nå publisert"
 
@@ -5508,7 +5443,7 @@ msgstr ""
 msgid "Content languages"
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:59
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:66
 msgid "Content Read"
 msgstr "Les innhold"
 
@@ -5525,11 +5460,11 @@ msgstr ""
 msgid "Content refers to media that is not in the package"
 msgstr ""
 
-#: packages/admin/src/router.tsx:2122
+#: packages/admin/src/router.tsx:2123
 msgid "Content removed from public view"
 msgstr "Innholdet er fjernet fra offentlig visning"
 
-#: packages/admin/src/router.tsx:2208
+#: packages/admin/src/router.tsx:2209
 msgid "Content reverted to draft"
 msgstr "Innholdet er tilbakestilt til kladd"
 
@@ -5556,7 +5491,7 @@ msgstr ""
 #: packages/admin/src/components/AdminCommandPalette.tsx:206
 #: packages/admin/src/components/ContentTypeList.tsx:148
 #: packages/admin/src/components/Sidebar.tsx:671
-#: packages/admin/src/router.tsx:4091
+#: packages/admin/src/router.tsx:4099
 msgid "Content Types"
 msgstr "Innholdstyper"
 
@@ -5572,7 +5507,7 @@ msgstr ""
 msgid "Content was skipped because it already exists"
 msgstr "Innholdet ble hoppet over fordi det allerede finnes"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:64
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:71
 msgid "Content Write"
 msgstr "Skriv innhold"
 
@@ -5640,16 +5575,13 @@ msgstr "Bidragsyter"
 #: packages/admin/src/components/co-editing/SyncStatus.tsx:240
 #: packages/admin/src/components/editor/CodeBlockNode.tsx:254
 #: packages/admin/src/components/editor/CodeBlockNode.tsx:278
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1220
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1407
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1759
 #: packages/admin/src/components/settings/transfer/CopyableDigest.tsx:43
 #: packages/admin/src/components/settings/transfer/ImportSection.tsx:576
 #: packages/admin/src/components/users/CompanyUsers.tsx:973
 msgid "Copied"
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:406
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:511
 #: packages/admin/src/components/settings/ItDashboardTokens.tsx:193
 #: packages/admin/src/components/users/InviteUserModal.tsx:169
 msgid "Copied to clipboard"
@@ -5676,14 +5608,8 @@ msgstr ""
 msgid "Copy invite link"
 msgstr "Kopier invitasjonslenke"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1407
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1759
 #: packages/admin/src/components/users/CompanyUsers.tsx:973
 msgid "Copy link"
-msgstr ""
-
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1220
-msgid "Copy message"
 msgstr ""
 
 #: packages/admin/src/components/co-editing/SyncStatus.tsx:238
@@ -5698,7 +5624,7 @@ msgstr ""
 msgid "Copy slug"
 msgstr "Kopier slug"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:356
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:461
 msgid "Copy this token now — it won't be shown again."
 msgstr "Kopier denne tokenen nå — den vises ikke igjen."
 
@@ -5710,8 +5636,8 @@ msgstr ""
 msgid "Copy this token now. It won't be shown again. Paste it into mgneb desktop. It is stored in your Keychain, never on disk."
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:390
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:397
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:495
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:502
 #: packages/admin/src/components/settings/ItDashboardTokens.tsx:178
 #: packages/admin/src/components/settings/ItDashboardTokens.tsx:185
 msgid "Copy token"
@@ -5833,10 +5759,6 @@ msgstr ""
 
 #: packages/admin/src/components/MenuEditor.tsx:306
 msgid "Couldn’t add the menu item"
-msgstr ""
-
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1121
-msgid "Couldn't add this address"
 msgstr ""
 
 #: packages/admin/src/components/review/EntryReviewBar.tsx:168
@@ -6003,7 +5925,7 @@ msgstr ""
 #: packages/admin/src/components/MediaFolderDialog.tsx:207
 #: packages/admin/src/components/MenuList.tsx:244
 #: packages/admin/src/components/multisite/RolesSection.tsx:50
-#: packages/admin/src/components/Redirects.tsx:314
+#: packages/admin/src/components/Redirects.tsx:308
 #: packages/admin/src/components/TaxonomyManager.tsx:827
 #: packages/admin/src/components/Widgets.tsx:530
 msgid "Create"
@@ -6065,10 +5987,6 @@ msgstr ""
 msgid "Create a numbered list"
 msgstr "Opprett en nummerert liste"
 
-#: packages/admin/src/routes/bylines.tsx:476
-msgid "Create a profile for someone credited on your content."
-msgstr ""
-
 #: packages/admin/src/components/SignupPage.tsx:426
 msgid "Create an account"
 msgstr "Opprett en konto"
@@ -6115,7 +6033,7 @@ msgstr "Opprett meny"
 msgid "Create new {singularLower}"
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:332
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:437
 msgid "Create New Token"
 msgstr "Opprett ny token"
 
@@ -6132,22 +6050,18 @@ msgid "Create passkey"
 msgstr ""
 
 #: packages/admin/src/components/Settings.tsx:155
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:288
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:393
 msgid "Create personal access tokens for programmatic API access"
 msgstr "Opprett personlige tilgangstokener for programmatisk API-tilgang"
 
 #. placeholder {0}: item.path
-#: packages/admin/src/components/Redirects.tsx:400
+#: packages/admin/src/components/Redirects.tsx:394
 msgid "Create redirect for {0}"
 msgstr "Opprett omdirigering for {0}"
 
-#: packages/admin/src/components/Redirects.tsx:399
+#: packages/admin/src/components/Redirects.tsx:393
 msgid "Create redirect for this path"
 msgstr "Opprett omdirigering for denne stien"
-
-#: packages/admin/src/components/Redirects.tsx:815
-msgid "Create redirect rules to manage URL changes."
-msgstr "Opprett omdirigeringsregler for å håndtere URL-endringer."
 
 #: packages/admin/src/components/FieldEditor.tsx:1104
 msgid "Create relation"
@@ -6200,8 +6114,8 @@ msgstr ""
 msgid "Create team"
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:324
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:692
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:429
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:732
 #: packages/admin/src/components/settings/ItDashboardTokens.tsx:246
 msgid "Create Token"
 msgstr "Opprett token"
@@ -6234,7 +6148,7 @@ msgstr "Opprett din første"
 msgid "Create your first reusable content section to get started."
 msgstr "Opprett din første gjenbrukbare innholdsseksjon for å komme i gang."
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:150
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:157
 msgid "Create, change and delete teams and their members."
 msgstr ""
 
@@ -6243,15 +6157,15 @@ msgstr ""
 msgid "Create, update, and delete content"
 msgstr "Opprett, oppdater og slett innhold"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:95
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:102
 msgid "Create, update, and delete navigation menus"
 msgstr "Opprett, oppdater og slett navigasjonsmenyer"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:90
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:97
 msgid "Create, update, and delete taxonomy terms"
 msgstr "Opprett, oppdater og slett taksonomitermer"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:65
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:72
 msgid "Create, update, delete content"
 msgstr "Opprett, oppdater, slett innhold"
 
@@ -6259,7 +6173,8 @@ msgstr "Opprett, oppdater, slett innhold"
 #: packages/admin/src/components/ContentSettingsPanel.tsx:1142
 #: packages/admin/src/components/ContentTypeEditor.tsx:694
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:36
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:462
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:336
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:382
 #: packages/admin/src/components/settings/ItDashboardTokens.tsx:265
 #: packages/admin/src/components/users/UserDetail.tsx:223
 msgid "Created"
@@ -6276,7 +6191,7 @@ msgid "Created {0}"
 msgstr "Opprettet {0}"
 
 #. placeholder {0}: result.locale?.toUpperCase() ?? t`new`
-#: packages/admin/src/router.tsx:2239
+#: packages/admin/src/router.tsx:2240
 msgid "Created {0} translation"
 msgstr "Opprettet {0}-oversettelse"
 
@@ -6306,10 +6221,10 @@ msgstr ""
 
 #: packages/admin/src/components/MenuList.tsx:244
 #: packages/admin/src/components/multisite/OrganizationsPage.tsx:210
-#: packages/admin/src/components/Redirects.tsx:311
+#: packages/admin/src/components/Redirects.tsx:305
 #: packages/admin/src/components/RelationFormPanel.tsx:148
 #: packages/admin/src/components/Sections.tsx:306
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:692
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:732
 #: packages/admin/src/components/settings/ItDashboardTokens.tsx:246
 #: packages/admin/src/components/TaxonomyManager.tsx:1023
 #: packages/admin/src/components/Widgets.tsx:530
@@ -6357,8 +6272,8 @@ msgstr ""
 #: packages/admin/src/components/FieldEditor.tsx:1930
 #: packages/admin/src/components/Settings.tsx:112
 #: packages/admin/src/components/settings/CropPresetSettings.tsx:92
-#: packages/admin/src/router.tsx:3467
-#: packages/admin/src/router.tsx:3468
+#: packages/admin/src/router.tsx:3475
+#: packages/admin/src/router.tsx:3476
 msgid "Crop shapes"
 msgstr ""
 
@@ -6481,12 +6396,12 @@ msgstr ""
 #: packages/admin/src/components/dashboard/DashboardGreeting.tsx:49
 #: packages/admin/src/components/Shell.tsx:95
 #: packages/admin/src/components/Sidebar.tsx:494
-#: packages/admin/src/router.tsx:623
+#: packages/admin/src/router.tsx:624
 msgid "Dashboard"
 msgstr "Dashbord"
 
 #: packages/admin/src/components/dashboard/OpsWidgets.tsx:438
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:644
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:589
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:179
 msgid "Database"
 msgstr ""
@@ -6496,7 +6411,7 @@ msgstr ""
 msgid "Database answered in {0} ms"
 msgstr ""
 
-#: packages/admin/src/components/comments/CommentInbox.tsx:369
+#: packages/admin/src/components/comments/CommentInbox.tsx:227
 #: packages/admin/src/components/ContentList.tsx:524
 #: packages/admin/src/components/ContentList.tsx:839
 #: packages/plugins/forms/src/admin.tsx:618
@@ -6550,12 +6465,13 @@ msgctxt "button style"
 msgid "Default"
 msgstr ""
 
-#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:371
-#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:404
+#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:282
+#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:400
+#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:433
 msgid "Default Role"
 msgstr "Standardrolle"
 
-#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:317
+#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:296
 msgid "Default role:"
 msgstr "Standardrolle:"
 
@@ -6598,9 +6514,9 @@ msgstr ""
 
 #: packages/admin/src/components/BlocksField.tsx:1224
 #: packages/admin/src/components/BylineFormDialog.tsx:549
-#: packages/admin/src/components/comments/CommentInbox.tsx:344
-#: packages/admin/src/components/comments/CommentInbox.tsx:470
-#: packages/admin/src/components/comments/CommentInbox.tsx:496
+#: packages/admin/src/components/comments/CommentInbox.tsx:388
+#: packages/admin/src/components/comments/CommentInbox.tsx:453
+#: packages/admin/src/components/comments/CommentInbox.tsx:479
 #: packages/admin/src/components/ContentTypeEditor.tsx:926
 #: packages/admin/src/components/ContentTypeEditor.tsx:1037
 #: packages/admin/src/components/ContentTypeList.tsx:271
@@ -6621,8 +6537,8 @@ msgstr ""
 #: packages/admin/src/components/multisite/RolesSection.tsx:53
 #: packages/admin/src/components/multisite/RolesSection.tsx:224
 #: packages/admin/src/components/multisite/TeamsSection.tsx:139
-#: packages/admin/src/components/Redirects.tsx:539
-#: packages/admin/src/components/Redirects.tsx:903
+#: packages/admin/src/components/Redirects.tsx:625
+#: packages/admin/src/components/Redirects.tsx:874
 #: packages/admin/src/components/RelationDeleteDialog.tsx:40
 #: packages/admin/src/components/RelationList.tsx:239
 #: packages/admin/src/components/releases/ReleasePanel.tsx:301
@@ -6668,7 +6584,7 @@ msgstr ""
 #: packages/admin/src/components/RelationList.tsx:236
 #: packages/admin/src/components/RelationsPanel.tsx:212
 #: packages/admin/src/components/Sections.tsx:540
-#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:343
+#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:271
 #: packages/admin/src/components/settings/BackupSettings.tsx:342
 #: packages/admin/src/components/TaxonomyManager.tsx:445
 #: packages/admin/src/components/Widgets.tsx:888
@@ -6694,7 +6610,7 @@ msgstr "Slett widgetområdet {0}"
 #. placeholder {0}: deleteTarget?.displayName ?? t`byline`
 #. placeholder {0}: taxonomyDef.labelSingular || t`Term`
 #: packages/admin/src/components/TaxonomyManager.tsx:1414
-#: packages/admin/src/routes/bylines.tsx:556
+#: packages/admin/src/routes/bylines.tsx:409
 msgid "Delete {0}?"
 msgstr "Slette {0}?"
 
@@ -6712,13 +6628,13 @@ msgstr ""
 
 #: packages/admin/src/components/BylineFormDialog.tsx:539
 #: packages/admin/src/components/BylineFormDialog.tsx:545
-#: packages/admin/src/routes/bylines.tsx:455
-#: packages/admin/src/routes/bylines.tsx:558
+#: packages/admin/src/routes/bylines.tsx:271
+#: packages/admin/src/routes/bylines.tsx:411
 msgid "Delete byline"
 msgstr ""
 
 #. placeholder {0}: item.displayName
-#: packages/admin/src/routes/bylines.tsx:452
+#: packages/admin/src/routes/bylines.tsx:268
 msgid "Delete byline {0}"
 msgstr ""
 
@@ -6739,7 +6655,7 @@ msgstr ""
 msgid "Delete comment"
 msgstr ""
 
-#: packages/admin/src/components/comments/CommentInbox.tsx:468
+#: packages/admin/src/components/comments/CommentInbox.tsx:451
 msgid "Delete Comment?"
 msgstr "Slette kommentar?"
 
@@ -6783,7 +6699,7 @@ msgstr ""
 msgid "Delete menu item?"
 msgstr ""
 
-#: packages/admin/src/components/comments/CommentInbox.tsx:619
+#: packages/admin/src/components/comments/CommentInbox.tsx:568
 #: packages/admin/src/components/ContentList.tsx:1889
 msgid "Delete permanently"
 msgstr "Slett permanent"
@@ -6793,17 +6709,17 @@ msgstr "Slett permanent"
 msgid "Delete Permanently"
 msgstr "Slett permanent"
 
-#: packages/admin/src/components/comments/CommentInbox.tsx:491
+#: packages/admin/src/components/comments/CommentInbox.tsx:474
 #: packages/admin/src/components/ContentList.tsx:1894
 msgid "Delete Permanently?"
 msgstr "Slette permanent?"
 
 #. placeholder {0}: redirect.source
-#: packages/admin/src/components/Redirects.tsx:536
+#: packages/admin/src/components/Redirects.tsx:622
 msgid "Delete redirect {0}"
 msgstr "Slett omdirigering {0}"
 
-#: packages/admin/src/components/Redirects.tsx:901
+#: packages/admin/src/components/Redirects.tsx:872
 msgid "Delete Redirect?"
 msgstr "Slette omdirigering?"
 
@@ -6912,8 +6828,8 @@ msgid "Deleting \"{0}\" will also remove {1, plural, one {# stored value} other 
 msgstr "Sletting av \"{0}\" fjerner også {1, plural, one {# lagret verdi} other {# lagrede verdier}} på tvers av alle bylines. Dette kan ikke angres."
 
 #: packages/admin/src/components/BlocksField.tsx:1225
-#: packages/admin/src/components/comments/CommentInbox.tsx:471
-#: packages/admin/src/components/comments/CommentInbox.tsx:497
+#: packages/admin/src/components/comments/CommentInbox.tsx:454
+#: packages/admin/src/components/comments/CommentInbox.tsx:480
 #: packages/admin/src/components/ContentList.tsx:1897
 #: packages/admin/src/components/ContentTypeEditor.tsx:927
 #: packages/admin/src/components/ContentTypeList.tsx:272
@@ -6927,7 +6843,7 @@ msgstr "Sletting av \"{0}\" fjerner også {1, plural, one {# lagret verdi} other
 #: packages/admin/src/components/multisite/GroupAssetPanel.tsx:377
 #: packages/admin/src/components/multisite/RolesSection.tsx:225
 #: packages/admin/src/components/multisite/TeamsSection.tsx:140
-#: packages/admin/src/components/Redirects.tsx:904
+#: packages/admin/src/components/Redirects.tsx:875
 #: packages/admin/src/components/RelationDeleteDialog.tsx:41
 #: packages/admin/src/components/releases/ReleasePanel.tsx:422
 #: packages/admin/src/components/Sections.tsx:425
@@ -6937,7 +6853,7 @@ msgstr "Sletting av \"{0}\" fjerner også {1, plural, one {# lagret verdi} other
 #: packages/admin/src/components/TaxonomyManager.tsx:1435
 #: packages/admin/src/components/Widgets.tsx:793
 #: packages/admin/src/components/Widgets.tsx:915
-#: packages/admin/src/routes/bylines.tsx:559
+#: packages/admin/src/routes/bylines.tsx:412
 msgid "Deleting..."
 msgstr "Sletter …"
 
@@ -6981,7 +6897,7 @@ msgstr "Nedgraderer …"
 msgid "Deny"
 msgstr "Avslå"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:159
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:166
 msgid "Deployment settings"
 msgstr ""
 
@@ -7039,11 +6955,11 @@ msgstr "Beskrivelse (valgfri)"
 msgid "Desktop width"
 msgstr ""
 
-#: packages/admin/src/components/Redirects.tsx:828
+#: packages/admin/src/components/Redirects.tsx:640
 msgid "Destination"
 msgstr "Mål"
 
-#: packages/admin/src/components/Redirects.tsx:265
+#: packages/admin/src/components/Redirects.tsx:259
 msgid "Destination path"
 msgstr "Målsti"
 
@@ -7077,7 +6993,7 @@ msgstr "Enhetsbundet"
 msgid "Device-bound passkey"
 msgstr "Enhetsbundet passnøkkel"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:784
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:729
 msgid "Did this site have its own accounts before it joined? Import them so those people can sign in here, with the roles they had on the site."
 msgstr ""
 
@@ -7122,7 +7038,7 @@ msgid "Disable plugin MCP tools"
 msgstr ""
 
 #. placeholder {0}: redirect.source
-#: packages/admin/src/components/Redirects.tsx:519
+#: packages/admin/src/components/Redirects.tsx:607
 msgid "Disable redirect {0}"
 msgstr ""
 
@@ -7134,15 +7050,16 @@ msgstr "Deaktiver bruker"
 msgid "Disable User?"
 msgstr "Deaktivere bruker?"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:395
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:461
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:340
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:406
 #: packages/admin/src/components/multisite/PeoplePage.tsx:89
 #: packages/admin/src/components/multisite/PeoplePage.tsx:202
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:41
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:223
 #: packages/admin/src/components/plugin-store/DeploymentPluginStorePage.tsx:265
 #: packages/admin/src/components/PluginManager.tsx:488
-#: packages/admin/src/components/Redirects.tsx:723
+#: packages/admin/src/components/Redirects.tsx:681
+#: packages/admin/src/components/Redirects.tsx:831
 #: packages/admin/src/components/users/UserDetail.tsx:205
 #: packages/admin/src/components/users/UserList.tsx:203
 msgid "Disabled"
@@ -7216,7 +7133,7 @@ msgstr ""
 #: packages/admin/src/components/editor/ImageUploadExtension.ts:117
 #: packages/admin/src/components/editorial/MarginComments.tsx:543
 #: packages/admin/src/components/EditorPreviewPane.tsx:495
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:365
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:470
 #: packages/admin/src/components/settings/ItDashboardTokens.tsx:154
 msgid "Dismiss"
 msgstr "Lukk"
@@ -7302,11 +7219,12 @@ msgstr "Dokumenter"
 msgid "Does not equal"
 msgstr ""
 
-#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:362
+#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:279
+#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:391
 msgid "Domain"
 msgstr "Domene"
 
-#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:103
+#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:122
 msgid "Domain added successfully"
 msgstr "Domenet ble lagt til"
 
@@ -7314,15 +7232,15 @@ msgstr "Domenet ble lagt til"
 msgid "Domain changed to {url}"
 msgstr ""
 
-#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:127
+#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:146
 msgid "Domain removed"
 msgstr "Domenet ble fjernet"
 
-#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:118
+#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:137
 msgid "Domain updated"
 msgstr "Domenet ble oppdatert"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:402
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:347
 msgid "Domains"
 msgstr ""
 
@@ -7339,8 +7257,6 @@ msgstr ""
 #: packages/admin/src/components/ContentList.tsx:1321
 #: packages/admin/src/components/MediaUploadDialog.tsx:498
 #: packages/admin/src/components/multisite/BrandAdminsDialog.tsx:113
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1311
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1558
 #: packages/admin/src/components/multisite/RolesSection.tsx:658
 #: packages/admin/src/components/multisite/TeamsSection.tsx:358
 #: packages/admin/src/components/tasks/ForMePage.tsx:476
@@ -7365,7 +7281,7 @@ msgstr ""
 msgid "Download a complete backup of your site: all content (including drafts and trash), collections, taxonomies, menus, widgets, media metadata, and site settings. User accounts and secrets are never included."
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:115
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:122
 msgid "Download a copy of the entire site, including drafts, media, settings, and author emails. Admin includes this; choose it instead of Admin to give an agent narrower access."
 msgstr ""
 
@@ -7590,7 +7506,7 @@ msgstr ""
 msgid "Duplicated {name}"
 msgstr ""
 
-#: packages/admin/src/router.tsx:2263
+#: packages/admin/src/router.tsx:2264
 msgid "Duplicated as a new draft"
 msgstr ""
 
@@ -7598,11 +7514,11 @@ msgstr ""
 msgid "e.g. application/zip or .pdf"
 msgstr "f.eks. application/zip eller .pdf"
 
-#: packages/admin/src/components/Redirects.tsx:295
+#: packages/admin/src/components/Redirects.tsx:289
 msgid "e.g. import, blog"
 msgstr "f.eks. import, blogg"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:625
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:665
 msgid "e.g., CI/CD Pipeline"
 msgstr "f.eks. CI/CD-pipeline"
 
@@ -7629,10 +7545,6 @@ msgstr ""
 #. placeholder {0}: "/{year}/{slug}"
 #: packages/admin/src/components/ContentTypeEditor.tsx:598
 msgid "Each path segment can contain at most one placeholder, e.g. {0}"
-msgstr ""
-
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1179
-msgid "Each person got their own email with a link to accept. They sign in using the address it was sent to."
 msgstr ""
 
 #: packages/admin/src/components/users/CompanyUsers.tsx:815
@@ -7665,7 +7577,7 @@ msgstr ""
 #: packages/admin/src/components/MenuCard.tsx:59
 #: packages/admin/src/components/MenuEditor.tsx:790
 #: packages/admin/src/components/multisite/RolesSection.tsx:51
-#: packages/admin/src/components/Redirects.tsx:530
+#: packages/admin/src/components/Redirects.tsx:616
 #: packages/admin/src/components/RelationList.tsx:230
 #: packages/admin/src/components/releases/ReleasePanel.tsx:277
 #: packages/admin/src/components/Sections.tsx:514
@@ -7674,7 +7586,7 @@ msgstr ""
 #: packages/admin/src/components/TaxonomyManager.tsx:403
 #: packages/admin/src/components/TranslationsPanel.tsx:95
 #: packages/admin/src/routes/byline-schema.tsx:427
-#: packages/admin/src/routes/bylines.tsx:446
+#: packages/admin/src/routes/bylines.tsx:262
 #: packages/plugins/forms/src/admin.tsx:548
 msgid "Edit"
 msgstr "Rediger"
@@ -7683,8 +7595,8 @@ msgstr "Rediger"
 #. placeholder {0}: collection.label
 #. placeholder {0}: domain.domain
 #: packages/admin/src/components/ContentTypeList.tsx:388
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:501
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:744
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:446
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:689
 #: packages/admin/src/components/multisite/RolesSection.tsx:161
 #: packages/admin/src/components/multisite/TeamsSection.tsx:101
 #: packages/admin/src/components/PortableTextEditor.tsx:1405
@@ -7692,11 +7604,11 @@ msgstr "Rediger"
 #: packages/admin/src/components/RelationList.tsx:183
 #: packages/admin/src/components/RelationsPanel.tsx:203
 #: packages/admin/src/components/Sections.tsx:512
-#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:331
+#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:258
 #: packages/admin/src/components/TaxonomyManager.tsx:386
 #: packages/admin/src/components/TaxonomyManager.tsx:715
 #: packages/admin/src/routes/byline-schema.tsx:405
-#: packages/admin/src/routes/bylines.tsx:398
+#: packages/admin/src/routes/bylines.tsx:337
 msgid "Edit {0}"
 msgstr "Rediger {0}"
 
@@ -7757,12 +7669,12 @@ msgstr ""
 msgid "Edit comment"
 msgstr ""
 
-#: packages/admin/src/router.tsx:1180
+#: packages/admin/src/router.tsx:1181
 msgid "Edit content"
 msgstr ""
 
-#: packages/admin/src/router.tsx:4286
-#: packages/admin/src/router.tsx:4305
+#: packages/admin/src/router.tsx:4294
+#: packages/admin/src/router.tsx:4313
 msgid "Edit content type"
 msgstr ""
 
@@ -7770,7 +7682,7 @@ msgstr ""
 msgid "Edit dark mode asset"
 msgstr ""
 
-#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:397
+#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:426
 msgid "Edit Domain"
 msgstr "Rediger domene"
 
@@ -7822,7 +7734,7 @@ msgid "Edit media alt text, captions, and focal points"
 msgstr ""
 
 #: packages/admin/src/components/MenuEditor.tsx:186
-#: packages/admin/src/router.tsx:3843
+#: packages/admin/src/router.tsx:3851
 msgid "Edit menu"
 msgstr ""
 
@@ -7839,12 +7751,12 @@ msgstr "Rediger menyelementer"
 msgid "visualEditing.editMode"
 msgstr ""
 
-#: packages/admin/src/components/Redirects.tsx:243
+#: packages/admin/src/components/Redirects.tsx:237
 msgid "Edit Redirect"
 msgstr "Rediger omdirigering"
 
 #. placeholder {0}: redirect.source
-#: packages/admin/src/components/Redirects.tsx:462
+#: packages/admin/src/components/Redirects.tsx:799
 msgid "Edit redirect {0}"
 msgstr "Rediger omdirigering {0}"
 
@@ -7858,7 +7770,7 @@ msgid "Edit role"
 msgstr ""
 
 #: packages/admin/src/components/SectionEditor.tsx:50
-#: packages/admin/src/router.tsx:4036
+#: packages/admin/src/router.tsx:4044
 msgid "Edit section"
 msgstr ""
 
@@ -8014,17 +7926,16 @@ msgstr ""
 msgid "em1.…"
 msgstr ""
 
+#: packages/admin/src/components/comments/CommentInbox.tsx:215
 #: packages/admin/src/components/InviteAcceptPage.tsx:69
 #: packages/admin/src/components/multisite/BrandAdminsDialog.tsx:104
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:954
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1671
 #: packages/admin/src/components/multisite/PeoplePage.tsx:96
 #: packages/admin/src/components/multisite/PeoplePage.tsx:194
 #: packages/admin/src/components/Settings.tsx:166
 #: packages/admin/src/components/SignupPage.tsx:220
 #: packages/admin/src/components/users/CompanyUsers.tsx:748
 #: packages/admin/src/components/users/UserDetail.tsx:158
-#: packages/admin/src/router.tsx:3555
+#: packages/admin/src/router.tsx:3563
 #: packages/plugins/forms/src/admin.tsx:613
 msgid "Email"
 msgstr "E-post"
@@ -8035,7 +7946,6 @@ msgstr "E-post"
 msgid "Email address"
 msgstr "E-postadresse"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1239
 #: packages/admin/src/components/users/CompanyUsers.tsx:982
 msgid "Email addresses"
 msgstr ""
@@ -8080,7 +7990,7 @@ msgstr "E-postleverandør aktiv"
 
 #: packages/admin/src/components/Settings.tsx:161
 #: packages/admin/src/components/settings/EmailSettings.tsx:181
-#: packages/admin/src/router.tsx:3554
+#: packages/admin/src/router.tsx:3562
 msgid "Email Settings"
 msgstr "E-postinnstillinger"
 
@@ -8174,7 +8084,7 @@ msgstr ""
 msgid "EmDash never receives your PIN, password, or biometric information."
 msgstr ""
 
-#: packages/admin/src/router.tsx:2746
+#: packages/admin/src/router.tsx:2747
 msgid "EmDash or this entry’s fields changed since you opened it."
 msgstr ""
 
@@ -8230,7 +8140,7 @@ msgid "Enable plugin MCP tools"
 msgstr ""
 
 #. placeholder {0}: redirect.source
-#: packages/admin/src/components/Redirects.tsx:520
+#: packages/admin/src/components/Redirects.tsx:608
 msgid "Enable redirect {0}"
 msgstr ""
 
@@ -8242,8 +8152,10 @@ msgstr ""
 msgid "Enable tracking to index existing content and keep references up to date."
 msgstr ""
 
-#: packages/admin/src/components/Redirects.tsx:301
-#: packages/admin/src/components/Redirects.tsx:723
+#: packages/admin/src/components/Redirects.tsx:295
+#: packages/admin/src/components/Redirects.tsx:681
+#: packages/admin/src/components/Redirects.tsx:831
+#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:278
 msgid "Enabled"
 msgstr "Aktivert"
 
@@ -8259,11 +8171,11 @@ msgstr ""
 msgid "Enter {formatted} or more"
 msgstr ""
 
-#: packages/admin/src/components/Redirects.tsx:115
+#: packages/admin/src/components/Redirects.tsx:109
 msgid "Enter a destination different from the source."
 msgstr ""
 
-#: packages/admin/src/components/Redirects.tsx:111
+#: packages/admin/src/components/Redirects.tsx:105
 msgid "Enter a destination path."
 msgstr ""
 
@@ -8279,11 +8191,11 @@ msgstr ""
 msgid "Enter a domain such as example.com, without a path or port"
 msgstr ""
 
-#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:59
+#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:64
 msgid "Enter a domain such as example.com."
 msgstr ""
 
-#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:58
+#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:63
 msgid "Enter a domain."
 msgstr ""
 
@@ -8351,7 +8263,7 @@ msgid "Enter a number."
 msgstr ""
 
 #: packages/admin/src/components/MenuEditor.tsx:141
-#: packages/admin/src/components/Redirects.tsx:88
+#: packages/admin/src/components/Redirects.tsx:82
 msgid "Enter a path that starts with a single /."
 msgstr ""
 
@@ -8368,7 +8280,7 @@ msgstr ""
 msgid "Enter a slug."
 msgstr ""
 
-#: packages/admin/src/components/Redirects.tsx:106
+#: packages/admin/src/components/Redirects.tsx:100
 msgid "Enter a source path."
 msgstr ""
 
@@ -8535,7 +8447,7 @@ msgstr ""
 #: packages/admin/src/components/MenuEditor.tsx:358
 #: packages/admin/src/components/SetupWizard.tsx:609
 #: packages/admin/src/components/TaxonomyManager.tsx:1127
-#: packages/admin/src/router.tsx:4673
+#: packages/admin/src/router.tsx:4681
 msgid "Error"
 msgstr "Feil"
 
@@ -8642,7 +8554,7 @@ msgstr ""
 msgid "Everything published was updated recently."
 msgstr ""
 
-#: packages/admin/src/components/Redirects.tsx:712
+#: packages/admin/src/components/Redirects.tsx:819
 msgid "Exact group name..."
 msgstr ""
 
@@ -8650,7 +8562,7 @@ msgstr ""
 msgid "Example: {pattern} → {preview}"
 msgstr ""
 
-#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:363
+#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:392
 #: packages/admin/src/components/settings/ChangeDomainDialog.tsx:163
 msgid "example.com"
 msgstr ""
@@ -8676,7 +8588,6 @@ msgstr ""
 msgid "Expand details"
 msgstr "Vis detaljer"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1634
 #: packages/admin/src/components/settings/transfer/ExportSection.tsx:303
 #: packages/admin/src/components/settings/transfer/ExportSection.tsx:307
 #: packages/admin/src/components/users/CompanyUsers.tsx:777
@@ -8687,8 +8598,6 @@ msgstr ""
 msgid "Expired licences"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1697
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1740
 #: packages/admin/src/components/users/CompanyUsers.tsx:753
 msgid "Expires"
 msgstr ""
@@ -8697,8 +8606,9 @@ msgstr ""
 msgid "Expires {expires}"
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:469
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:678
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:343
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:386
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:718
 #: packages/admin/src/components/settings/ItDashboardTokens.tsx:233
 #: packages/admin/src/components/settings/ItDashboardTokens.tsx:270
 msgid "Expiry"
@@ -8749,7 +8659,7 @@ msgstr ""
 msgid "External provider"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:195
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:148
 #: packages/admin/src/components/users/CompanyUsers.tsx:359
 #: packages/admin/src/components/users/CompanyUsers.tsx:641
 #: packages/admin/src/components/users/CompanyUsers.tsx:647
@@ -8798,7 +8708,7 @@ msgstr ""
 msgid "Failed to activate block type version"
 msgstr ""
 
-#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:159
+#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:178
 msgid "Failed to add domain"
 msgstr "Kunne ikke legge til domene"
 
@@ -8872,7 +8782,6 @@ msgstr ""
 msgid "Failed to cancel invitation"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:874
 #: packages/admin/src/lib/api/multisite.ts:447
 msgid "Failed to change role"
 msgstr ""
@@ -9049,7 +8958,7 @@ msgid "Failed to create the team"
 msgstr ""
 
 #: packages/admin/src/components/TaxonomySidebar.tsx:874
-#: packages/admin/src/router.tsx:2244
+#: packages/admin/src/router.tsx:2245
 msgid "Failed to create translation"
 msgstr "Kunne ikke opprette oversettelse"
 
@@ -9061,7 +8970,7 @@ msgstr ""
 msgid "Failed to create widget area"
 msgstr ""
 
-#: packages/admin/src/router.tsx:909
+#: packages/admin/src/router.tsx:910
 msgid "Failed to delete"
 msgstr "Kunne ikke slette"
 
@@ -9223,8 +9132,8 @@ msgstr "Kunne ikke lukke velkomstmelding"
 msgid "Failed to download a package file"
 msgstr ""
 
-#: packages/admin/src/router.tsx:840
-#: packages/admin/src/router.tsx:2267
+#: packages/admin/src/router.tsx:841
+#: packages/admin/src/router.tsx:2268
 msgid "Failed to duplicate"
 msgstr "Kunne ikke duplisere"
 
@@ -9504,7 +9413,7 @@ msgstr ""
 #: packages/admin/src/lib/api/current-user.ts:43
 #: packages/admin/src/lib/api/users.ts:91
 #: packages/admin/src/lib/api/users.ts:96
-#: packages/admin/src/router.tsx:3282
+#: packages/admin/src/router.tsx:3283
 msgid "Failed to fetch user"
 msgstr "Kunne ikke hente bruker"
 
@@ -9606,12 +9515,12 @@ msgstr ""
 msgid "Failed to load access"
 msgstr ""
 
-#: packages/admin/src/router.tsx:607
+#: packages/admin/src/router.tsx:608
 msgid "Failed to load admin"
 msgstr "Kunne ikke laste inn admin"
 
-#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:254
-#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:255
+#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:336
+#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:337
 msgid "Failed to load allowed domains"
 msgstr "Kunne ikke laste inn tillatte domener"
 
@@ -9629,7 +9538,7 @@ msgid "Failed to load backup settings"
 msgstr ""
 
 #. placeholder {0}: error.message
-#: packages/admin/src/routes/bylines.tsx:269
+#: packages/admin/src/routes/bylines.tsx:176
 msgid "Failed to load bylines: {0}"
 msgstr "Kunne ikke laste inn bylines: {0}"
 
@@ -9647,7 +9556,7 @@ msgstr ""
 msgid "Failed to load companies"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:171
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:132
 #: packages/admin/src/components/users/SitePermissionsPanel.tsx:76
 #: packages/admin/src/lib/api/multisite.ts:261
 msgid "Failed to load company"
@@ -9809,7 +9718,6 @@ msgstr ""
 msgid "Failed to load the dashboard overview"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1471
 #: packages/admin/src/lib/api/multisite.ts:485
 msgid "Failed to load the email preview"
 msgstr ""
@@ -9897,13 +9805,13 @@ msgstr ""
 msgid "Failed to notify the live site"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:135
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:96
 #: packages/admin/src/lib/api/multisite.ts:532
 msgid "Failed to open the site"
 msgstr ""
 
 #: packages/admin/src/lib/api/comments.ts:131
-#: packages/admin/src/router.tsx:3371
+#: packages/admin/src/router.tsx:3377
 msgid "Failed to perform bulk action"
 msgstr "Kunne ikke utføre masseoperasjon"
 
@@ -9920,9 +9828,9 @@ msgstr "Kunne ikke forberede import"
 msgid "Failed to probe URL"
 msgstr ""
 
-#: packages/admin/src/router.tsx:865
-#: packages/admin/src/router.tsx:2102
-#: packages/admin/src/router.tsx:2477
+#: packages/admin/src/router.tsx:866
+#: packages/admin/src/router.tsx:2103
+#: packages/admin/src/router.tsx:2478
 msgid "Failed to publish"
 msgstr "Kunne ikke publisere"
 
@@ -9942,7 +9850,7 @@ msgstr "Kunne ikke lese bruk av byline-felt"
 msgid "Failed to read the backup file"
 msgstr ""
 
-#: packages/admin/src/router.tsx:4145
+#: packages/admin/src/router.tsx:4153
 msgid "Failed to register {slug}"
 msgstr ""
 
@@ -10045,12 +9953,11 @@ msgstr ""
 msgid "Failed to request changes"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1618
 #: packages/admin/src/lib/api/multisite.ts:472
 msgid "Failed to resend the invitation"
 msgstr ""
 
-#: packages/admin/src/router.tsx:814
+#: packages/admin/src/router.tsx:815
 msgid "Failed to restore"
 msgstr "Kunne ikke gjenopprette"
 
@@ -10088,9 +9995,9 @@ msgstr ""
 
 #: packages/admin/src/components/ContentEditor.tsx:3790
 #: packages/admin/src/components/ContentEditor.tsx:4042
-#: packages/admin/src/router.tsx:1064
-#: packages/admin/src/router.tsx:1920
-#: packages/admin/src/router.tsx:4339
+#: packages/admin/src/router.tsx:1065
+#: packages/admin/src/router.tsx:1921
+#: packages/admin/src/router.tsx:4347
 msgid "Failed to save"
 msgstr "Kunne ikke lagre"
 
@@ -10255,8 +10162,8 @@ msgstr ""
 msgid "Failed to uninstall plugin"
 msgstr "Kunne ikke avinstallere utvidelse"
 
-#: packages/admin/src/router.tsx:2127
-#: packages/admin/src/router.tsx:2524
+#: packages/admin/src/router.tsx:2128
+#: packages/admin/src/router.tsx:2525
 msgid "Failed to unpublish"
 msgstr "Kunne ikke avpublisere"
 
@@ -10264,8 +10171,8 @@ msgstr "Kunne ikke avpublisere"
 msgid "Failed to unpublish content"
 msgstr ""
 
-#: packages/admin/src/router.tsx:2214
-#: packages/admin/src/router.tsx:2618
+#: packages/admin/src/router.tsx:2215
+#: packages/admin/src/router.tsx:2619
 msgid "Failed to unschedule"
 msgstr "Kunne ikke oppheve planlegging"
 
@@ -10277,7 +10184,7 @@ msgstr ""
 msgid "Failed to unschedule the release"
 msgstr ""
 
-#: packages/admin/src/router.tsx:888
+#: packages/admin/src/router.tsx:889
 msgid "Failed to update"
 msgstr ""
 
@@ -10322,7 +10229,7 @@ msgstr ""
 msgid "Failed to update content"
 msgstr ""
 
-#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:189
+#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:208
 msgid "Failed to update domain"
 msgstr "Kunne ikke oppdatere domene"
 
@@ -10380,7 +10287,7 @@ msgstr ""
 msgid "Failed to update site"
 msgstr ""
 
-#: packages/admin/src/router.tsx:3335
+#: packages/admin/src/router.tsx:3341
 msgid "Failed to update status"
 msgstr "Kunne ikke oppdatere status"
 
@@ -10606,7 +10513,7 @@ msgstr ""
 msgid "Filter by capability"
 msgstr "Filtrer etter kapabilitet"
 
-#: packages/admin/src/components/comments/CommentInbox.tsx:224
+#: packages/admin/src/components/comments/CommentInbox.tsx:268
 msgid "Filter by collection"
 msgstr "Filtrer etter samling"
 
@@ -10614,7 +10521,7 @@ msgstr "Filtrer etter samling"
 msgid "Filter by date range: {rangeLabel}"
 msgstr ""
 
-#: packages/admin/src/components/Redirects.tsx:711
+#: packages/admin/src/components/Redirects.tsx:818
 msgid "Filter by group"
 msgstr ""
 
@@ -10628,18 +10535,18 @@ msgid "Filter by source"
 msgstr "Filtrer etter kilde"
 
 #: packages/admin/src/components/ContentList.tsx:1127
-#: packages/admin/src/components/Redirects.tsx:724
+#: packages/admin/src/components/Redirects.tsx:832
 #: packages/plugins/forms/src/admin.tsx:1616
 msgid "Filter by status"
 msgstr "Filtrer etter status"
 
 #: packages/admin/src/components/MediaLibrary.tsx:984
 #: packages/admin/src/components/MediaPickerModal.tsx:1432
-#: packages/admin/src/components/Redirects.tsx:731
+#: packages/admin/src/components/Redirects.tsx:841
 msgid "Filter by type"
 msgstr "Filtrer etter type"
 
-#: packages/admin/src/routes/bylines.tsx:360
+#: packages/admin/src/routes/bylines.tsx:354
 msgid "Filter byline type"
 msgstr "Filtrer byline-type"
 
@@ -10656,7 +10563,7 @@ msgstr ""
 msgid "Find files in this site's storage that are not in the media library yet, and add them."
 msgstr ""
 
-#: packages/admin/src/router.tsx:1312
+#: packages/admin/src/router.tsx:1313
 msgid "Find it in this entry’s revisions."
 msgstr ""
 
@@ -10675,7 +10582,7 @@ msgstr ""
 #: packages/admin/src/components/ListPaginationFooter.tsx:109
 #: packages/admin/src/components/MediaPickerModal.tsx:1727
 #: packages/admin/src/components/multisite/RolesSection.tsx:199
-#: packages/admin/src/components/PagedDataTable.tsx:553
+#: packages/admin/src/components/PagedDataTable.tsx:567
 msgid "First page"
 msgstr ""
 
@@ -10716,7 +10623,7 @@ msgstr ""
 msgid "Fix the {block} block to resume saving."
 msgstr ""
 
-#: packages/admin/src/components/Redirects.tsx:94
+#: packages/admin/src/components/Redirects.tsx:88
 msgid "Fix the percent-encoding in the path."
 msgstr ""
 
@@ -10738,7 +10645,7 @@ msgstr ""
 #: packages/admin/src/components/multisite/GroupAssetPanel.tsx:226
 #: packages/admin/src/components/multisite/GroupBulkEditDialog.tsx:139
 #: packages/admin/src/components/multisite/GroupLibraryPage.tsx:447
-#: packages/admin/src/router.tsx:3186
+#: packages/admin/src/router.tsx:3187
 msgid "Folder"
 msgstr ""
 
@@ -10746,7 +10653,7 @@ msgstr ""
 msgid "Folder deleted"
 msgstr ""
 
-#: packages/admin/src/router.tsx:2965
+#: packages/admin/src/router.tsx:2966
 msgid "Folder no longer exists"
 msgstr ""
 
@@ -10812,7 +10719,7 @@ msgstr ""
 #: packages/admin/src/components/Sidebar.tsx:497
 #: packages/admin/src/components/tasks/ForMePage.tsx:412
 #: packages/admin/src/components/tasks/ForMePage.tsx:495
-#: packages/admin/src/router.tsx:663
+#: packages/admin/src/router.tsx:664
 msgid "For me"
 msgstr ""
 
@@ -10897,7 +10804,7 @@ msgstr ""
 msgid "Full access to the site, including its settings and people"
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:175
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:182
 msgid "Full admin access"
 msgstr "Full admintilgang"
 
@@ -10914,12 +10821,12 @@ msgid "Gallery settings"
 msgstr ""
 
 #: packages/admin/src/components/Settings.tsx:66
-#: packages/admin/src/router.tsx:3610
+#: packages/admin/src/router.tsx:3618
 msgid "General"
 msgstr "Generelt"
 
 #: packages/admin/src/components/settings/GeneralSettings.tsx:319
-#: packages/admin/src/router.tsx:3609
+#: packages/admin/src/router.tsx:3617
 msgid "General Settings"
 msgstr "Generelle innstillinger"
 
@@ -10939,15 +10846,11 @@ msgstr "GitHub"
 msgid "GitHub access"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1529
-msgid "Give {label} a different role on a site, or keep their company role."
-msgstr ""
-
 #: packages/admin/src/components/users/SitePermissionsPanel.tsx:299
 msgid "Give a role"
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:145
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:152
 msgid "Give and take back access to sites, collections and entries. Not part of the IT dashboard preset."
 msgstr ""
 
@@ -10958,7 +10861,7 @@ msgstr ""
 #: packages/admin/src/components/multisite/AccessSection.tsx:257
 #: packages/admin/src/components/multisite/AccessSection.tsx:386
 #: packages/admin/src/components/multisite/AccessSection.tsx:472
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:144
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:151
 #: packages/admin/src/components/users/SitePermissionsPanel.tsx:487
 msgid "Give extra access"
 msgstr ""
@@ -11009,7 +10912,7 @@ msgid "Go to block"
 msgstr ""
 
 #: packages/admin/src/components/WordPressImport.tsx:2542
-#: packages/admin/src/router.tsx:4693
+#: packages/admin/src/router.tsx:4701
 msgid "Go to Dashboard"
 msgstr "Gå til dashbordet"
 
@@ -11080,8 +10983,7 @@ msgid "Grid view"
 msgstr "Rutenettvisning"
 
 #: packages/admin/src/components/ContentTypeEditor.tsx:610
-#: packages/admin/src/components/Redirects.tsx:495
-#: packages/admin/src/components/Redirects.tsx:832
+#: packages/admin/src/components/Redirects.tsx:651
 msgid "Group"
 msgstr ""
 
@@ -11090,7 +10992,7 @@ msgctxt "navigation group"
 msgid "Group"
 msgstr ""
 
-#: packages/admin/src/components/Redirects.tsx:294
+#: packages/admin/src/components/Redirects.tsx:288
 msgid "Group (optional)"
 msgstr "Gruppe (valgfri)"
 
@@ -11110,7 +11012,7 @@ msgstr ""
 #: packages/admin/src/components/MediaPickerModal.tsx:405
 #: packages/admin/src/components/MediaPickerModal.tsx:434
 #: packages/admin/src/components/multisite/GroupLibraryPage.tsx:65
-#: packages/admin/src/router.tsx:2925
+#: packages/admin/src/router.tsx:2926
 msgid "Group library"
 msgstr ""
 
@@ -11126,7 +11028,7 @@ msgstr ""
 msgid "Group media into a folder in the library."
 msgstr ""
 
-#: packages/admin/src/router.tsx:3683
+#: packages/admin/src/router.tsx:3691
 msgid "Group store"
 msgstr ""
 
@@ -11141,7 +11043,8 @@ msgstr ""
 msgid "Groups of members, such as Marketing or Legal. A person can be in several teams."
 msgstr ""
 
-#: packages/admin/src/routes/bylines.tsx:96
+#: packages/admin/src/routes/bylines.tsx:34
+#: packages/admin/src/routes/bylines.tsx:240
 msgid "Guest"
 msgstr ""
 
@@ -11149,7 +11052,7 @@ msgstr ""
 msgid "Guest byline"
 msgstr "Gjestebyline"
 
-#: packages/admin/src/routes/bylines.tsx:365
+#: packages/admin/src/routes/bylines.tsx:359
 msgid "Guest only"
 msgstr "Kun gjest"
 
@@ -11241,19 +11144,6 @@ msgstr ""
 msgid "Height"
 msgstr "Høyde"
 
-#. placeholder {0}: org.name
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1134
-msgid ""
-"Hello,\n"
-"\n"
-"You've been invited to help manage {0}'s website.\n"
-"\n"
-"1. Go to {adminUrl}\n"
-"2. Choose \"Sign in with Google\" and use the email address this message was sent to.\n"
-"\n"
-"If you have any trouble, reply to this email."
-msgstr ""
-
 #: packages/plugins/forms/src/admin.tsx:1203
 msgid "Help text"
 msgstr ""
@@ -11292,10 +11182,6 @@ msgstr ""
 msgid "Hide earlier entries"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1289
-msgid "Hide email preview"
-msgstr ""
-
 #: packages/admin/src/components/ContentTypeEditor.tsx:638
 msgid "Hide from navigation"
 msgstr ""
@@ -11317,8 +11203,8 @@ msgstr ""
 msgid "Hide the site beside the editor"
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:377
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:384
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:482
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:489
 #: packages/admin/src/components/settings/ItDashboardTokens.tsx:165
 #: packages/admin/src/components/settings/ItDashboardTokens.tsx:172
 msgid "Hide token"
@@ -11337,8 +11223,8 @@ msgstr ""
 msgid "Hierarchical (like categories, with parent/child relationships)"
 msgstr "Hierarkisk (som kategorier, med foreldre/barn-relasjoner)"
 
-#: packages/admin/src/components/Redirects.tsx:356
-#: packages/admin/src/components/Redirects.tsx:840
+#: packages/admin/src/components/Redirects.tsx:350
+#: packages/admin/src/components/Redirects.tsx:667
 msgid "Hits"
 msgstr "Treff"
 
@@ -11398,7 +11284,7 @@ msgstr ""
 msgid "Host and user are required."
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:636
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:581
 #: packages/admin/src/components/multisite/SiteSettingsFields.tsx:257
 msgid "Hostnames"
 msgstr ""
@@ -11666,11 +11552,11 @@ msgstr "Importer {0}"
 msgid "Import a site package"
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:125
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:132
 msgid "Import a site package into this site while it is empty, overwriting its initial setup. Admin includes this; choose it instead of Admin to give an agent narrower access."
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:792
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:737
 msgid "Import accounts"
 msgstr ""
 
@@ -11714,7 +11600,7 @@ msgid "Import from storage"
 msgstr ""
 
 #: packages/admin/src/components/WordPressImport.tsx:759
-#: packages/admin/src/router.tsx:3828
+#: packages/admin/src/router.tsx:3836
 msgid "Import from WordPress"
 msgstr "Importer fra WordPress"
 
@@ -11750,7 +11636,7 @@ msgstr "Importer via EmDash Exporter"
 msgid "Imported"
 msgstr "Importert"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:702
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:647
 msgid "Imported {imported} accounts, {linked} already here"
 msgstr ""
 
@@ -11805,7 +11691,7 @@ msgstr ""
 msgid "Importing terms and bylines"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:792
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:737
 msgid "Importing..."
 msgstr ""
 
@@ -12006,11 +11892,11 @@ msgstr "Installer"
 msgid "Install {0} on {1}"
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:154
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:161
 msgid "Install and remove plugins"
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:155
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:162
 msgid "Install and remove plugins from the plugin store on a site."
 msgstr ""
 
@@ -12036,7 +11922,7 @@ msgstr ""
 #: packages/admin/src/components/plugin-store/SitePluginStorePage.tsx:130
 #: packages/admin/src/components/RegistryBrowse.tsx:242
 #: packages/admin/src/components/RegistryPluginDetail.tsx:631
-#: packages/admin/src/router.tsx:3681
+#: packages/admin/src/router.tsx:3689
 msgid "Installed"
 msgstr "Installert"
 
@@ -12083,25 +11969,9 @@ msgstr "Ugyldig lenke"
 msgid "Invalid port"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1480
-msgid "Invitation email preview"
-msgstr ""
-
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1745
-msgid "Invitation link"
-msgstr ""
-
 #. placeholder {0}: result.email
 #: packages/admin/src/components/users/CompanyUsers.tsx:737
 msgid "Invitation renewed for {0}"
-msgstr ""
-
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1610
-msgid "Invitation renewed until {until}"
-msgstr ""
-
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1600
-msgid "Invitation renewed, but the email wasn't sent"
 msgstr ""
 
 #: packages/admin/src/components/users/CompanyUsers.tsx:939
@@ -12109,7 +11979,6 @@ msgid "Invitation sent"
 msgstr ""
 
 #. placeholder {0}: result.email
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1593
 #: packages/admin/src/components/users/CompanyUsers.tsx:736
 msgid "Invitation sent to {0}"
 msgstr ""
@@ -12121,10 +11990,6 @@ msgstr ""
 #: packages/admin/src/components/users/CompanyUsers.tsx:180
 #: packages/admin/src/components/users/CompanyUsers.tsx:952
 msgid "Invitations"
-msgstr ""
-
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1174
-msgid "Invitations sent"
 msgstr ""
 
 #: packages/admin/src/components/InviteAcceptPage.tsx:272
@@ -12161,11 +12026,7 @@ msgstr ""
 msgid "Invite your first team member"
 msgstr "Inviter ditt første teammedlem"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1382
-msgid "Invited"
-msgstr ""
-
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:110
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:117
 msgid "Invoke MCP tools from all enabled plugins"
 msgstr ""
 
@@ -12173,7 +12034,7 @@ msgstr ""
 msgid "Invoke MCP tools from the {pluginId} plugin"
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:669
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:709
 msgid "Invoke only this plugin's enabled MCP tools"
 msgstr ""
 
@@ -12197,7 +12058,7 @@ msgstr ""
 msgid "It can't be deleted while a site uses it."
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:633
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:673
 #: packages/admin/src/components/settings/ItDashboardTokens.tsx:132
 msgid "IT dashboard (mgneb desktop)"
 msgstr ""
@@ -12214,10 +12075,6 @@ msgstr ""
 msgid "It is stored by the authenticator or credential manager you selected in the secure system prompt."
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1594
-msgid "It now expires {until}."
-msgstr ""
-
 #: packages/admin/src/components/plugin-store/SitePluginStorePage.tsx:77
 msgid "It stops running on {siteName}. Its stored data stays, so installing it again picks up where it left off."
 msgstr ""
@@ -12226,7 +12083,7 @@ msgstr ""
 msgid "It was started somewhere else, so its plan can no longer be changed. Its progress will appear here."
 msgstr ""
 
-#: packages/admin/src/router.tsx:2767
+#: packages/admin/src/router.tsx:2768
 msgid "It’s shown read-only. An entry in Trash can be restored from there."
 msgstr ""
 
@@ -12325,15 +12182,6 @@ msgstr ""
 #: packages/admin/src/components/ContentEditor.tsx:3776
 #: packages/admin/src/components/SaveButton.tsx:54
 msgid "Joining…"
-msgstr ""
-
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1735
-msgid "Joins"
-msgstr ""
-
-#. placeholder {0}: teamNames(invite.teamIds)
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1691
-msgid "Joins {0}"
 msgstr ""
 
 #: packages/admin/src/components/editor/HtmlBlockNode.tsx:65
@@ -12504,7 +12352,7 @@ msgstr "Sist innlogget"
 #: packages/admin/src/components/ListPaginationFooter.tsx:112
 #: packages/admin/src/components/MediaPickerModal.tsx:1730
 #: packages/admin/src/components/multisite/RolesSection.tsx:202
-#: packages/admin/src/components/PagedDataTable.tsx:565
+#: packages/admin/src/components/PagedDataTable.tsx:579
 msgid "Last page"
 msgstr ""
 
@@ -12515,7 +12363,7 @@ msgstr ""
 msgid "Last publish"
 msgstr ""
 
-#: packages/admin/src/components/Redirects.tsx:359
+#: packages/admin/src/components/Redirects.tsx:353
 msgid "Last seen"
 msgstr "Sist sett"
 
@@ -12541,7 +12389,7 @@ msgstr "Sist oppdatert"
 msgid "Last updated (default)"
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:477
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:355
 #: packages/admin/src/components/settings/ItDashboardTokens.tsx:275
 #: packages/admin/src/components/settings/PasskeyItem.tsx:136
 msgid "Last used"
@@ -12705,7 +12553,8 @@ msgstr ""
 
 #: packages/admin/src/components/BylineFormDialog.tsx:471
 #: packages/admin/src/components/BylineFormDialog.tsx:472
-#: packages/admin/src/routes/bylines.tsx:96
+#: packages/admin/src/routes/bylines.tsx:34
+#: packages/admin/src/routes/bylines.tsx:240
 msgid "Linked user"
 msgstr "Tilknyttet bruker"
 
@@ -12808,11 +12657,9 @@ msgstr ""
 #: packages/admin/src/components/MediaPickerModal.tsx:1692
 #: packages/admin/src/components/MediaUsedIn.tsx:248
 #: packages/admin/src/components/multisite/SiteSettingsFields.tsx:209
-#: packages/admin/src/components/Redirects.tsx:868
 #: packages/admin/src/components/RegistryBrowse.tsx:187
 #: packages/admin/src/components/settings/transfer/ApprovalsSection.tsx:134
 #: packages/admin/src/components/ThemeMarketplaceBrowse.tsx:170
-#: packages/admin/src/routes/bylines.tsx:510
 msgid "Load more"
 msgstr "Last inn mer"
 
@@ -12837,7 +12684,7 @@ msgstr ""
 #: packages/admin/src/components/calendar/CalendarToolbar.tsx:113
 #: packages/admin/src/components/ContentEditor.tsx:3451
 #: packages/admin/src/components/dashboard/AllCompanies.tsx:228
-#: packages/admin/src/router.tsx:4648
+#: packages/admin/src/router.tsx:4656
 msgid "Loading"
 msgstr ""
 
@@ -12862,12 +12709,8 @@ msgstr "Laster bylinjefelt…"
 msgid "Loading collections..."
 msgstr "Laster samlinger..."
 
-#: packages/admin/src/components/comments/CommentInbox.tsx:378
-msgid "Loading comments..."
-msgstr "Laster kommentarer..."
-
-#: packages/admin/src/router.tsx:4650
-#: packages/admin/src/router.tsx:4662
+#: packages/admin/src/router.tsx:4658
+#: packages/admin/src/router.tsx:4670
 msgid "Loading configuration..."
 msgstr "Laster konfigurasjon..."
 
@@ -12928,14 +12771,6 @@ msgstr "Laster utvidelser..."
 #: packages/admin/src/components/EditorPreviewPane.tsx:455
 msgid "Loading preview"
 msgstr ""
-
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1466
-msgid "Loading preview..."
-msgstr ""
-
-#: packages/admin/src/components/Redirects.tsx:805
-msgid "Loading redirects..."
-msgstr "Laster videresendinger..."
 
 #: packages/admin/src/components/ContentEditor.tsx:5265
 msgid "Loading references..."
@@ -13006,21 +12841,20 @@ msgstr "Laster moduler..."
 #: packages/admin/src/components/multisite/BrandKitPanel.tsx:72
 #: packages/admin/src/components/multisite/GroupLibraryPage.tsx:73
 #: packages/admin/src/components/multisite/GroupLibraryPage.tsx:483
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:163
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:124
 #: packages/admin/src/components/multisite/SiteSettingsFields.tsx:173
 #: packages/admin/src/components/multisite/SiteSettingsFields.tsx:209
-#: packages/admin/src/components/PagedDataTable.tsx:224
-#: packages/admin/src/components/PagedDataTable.tsx:408
+#: packages/admin/src/components/PagedDataTable.tsx:236
+#: packages/admin/src/components/PagedDataTable.tsx:422
 #: packages/admin/src/components/PortableTextEditor.tsx:1975
-#: packages/admin/src/components/Redirects.tsx:868
 #: packages/admin/src/components/RegistryBrowse.tsx:187
 #: packages/admin/src/components/releases/ReleasePanel.tsx:159
 #: packages/admin/src/components/releases/ReleasesPage.tsx:146
 #: packages/admin/src/components/review/ReviewQueue.tsx:41
 #: packages/admin/src/components/revisions/RevisionRollbackDialog.tsx:138
 #: packages/admin/src/components/SandboxedPluginPage.tsx:185
-#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:230
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:298
+#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:312
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:403
 #: packages/admin/src/components/settings/BackupSettings.tsx:156
 #: packages/admin/src/components/settings/EmailSettings.tsx:192
 #: packages/admin/src/components/settings/LandingPageSetting.tsx:72
@@ -13035,7 +12869,6 @@ msgstr "Laster moduler..."
 #: packages/admin/src/components/users/CompanyUsers.tsx:158
 #: packages/admin/src/components/users/SitePermissionsPanel.tsx:71
 #: packages/admin/src/components/users/UserList.tsx:171
-#: packages/admin/src/routes/bylines.tsx:510
 msgid "Loading..."
 msgstr "Laster..."
 
@@ -13089,7 +12922,7 @@ msgstr "Lås sideforhold"
 msgid "Locked because this field has stored values. Delete the values (or the field) to change this."
 msgstr "Låst fordi dette feltet har lagrede verdier. Slett verdiene (eller feltet) for å endre dette."
 
-#: packages/admin/src/router.tsx:518
+#: packages/admin/src/router.tsx:519
 msgid "Log in"
 msgstr ""
 
@@ -13170,8 +13003,8 @@ msgstr "Hovedsidefelt"
 msgid "Make primary"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:422
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:481
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:367
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:426
 #: packages/admin/src/components/Sidebar.tsx:477
 msgid "Manage"
 msgstr "Administrer"
@@ -13210,11 +13043,11 @@ msgstr ""
 msgid "Manage navigation menus for your site"
 msgstr "Administrer navigasjonsmenyer for nettstedet ditt"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:139
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:146
 msgid "Manage people and roles"
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:134
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:141
 msgid "Manage sites"
 msgstr ""
 
@@ -13223,15 +13056,15 @@ msgstr ""
 msgid "Manage store"
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:149
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:156
 msgid "Manage teams"
 msgstr ""
 
-#: packages/admin/src/routes/bylines.tsx:307
+#: packages/admin/src/routes/bylines.tsx:285
 msgid "Manage the people and teams credited on your content."
 msgstr ""
 
-#: packages/admin/src/components/Redirects.tsx:689
+#: packages/admin/src/components/Redirects.tsx:720
 msgid "Manage URL redirects and view 404 errors."
 msgstr "Administrer URL-videresendinger og se 404-feil."
 
@@ -13252,7 +13085,7 @@ msgstr ""
 msgid "Managed by your identity provider. Change the name there."
 msgstr ""
 
-#: packages/admin/src/components/Redirects.tsx:730
+#: packages/admin/src/components/Redirects.tsx:840
 msgid "Manual"
 msgstr "Manuelt"
 
@@ -13266,7 +13099,7 @@ msgid "Map WordPress user {0} to EmDash user"
 msgstr "Tilordne WordPress-bruker {0} til EmDash-bruker"
 
 #. placeholder {0}: item.path
-#: packages/admin/src/components/Redirects.tsx:409
+#: packages/admin/src/components/Redirects.tsx:403
 msgid "Mark {0} as Gone (410)"
 msgstr ""
 
@@ -13279,7 +13112,7 @@ msgstr ""
 msgid "Mark all as read"
 msgstr ""
 
-#: packages/admin/src/components/Redirects.tsx:344
+#: packages/admin/src/components/Redirects.tsx:338
 msgid "Mark as Gone (410) — tells search engines it was permanently deleted"
 msgstr ""
 
@@ -13291,7 +13124,7 @@ msgstr ""
 msgid "Mark as read"
 msgstr ""
 
-#: packages/admin/src/components/comments/CommentInbox.tsx:598
+#: packages/admin/src/components/comments/CommentInbox.tsx:547
 msgid "Mark as spam"
 msgstr "Merk som spam"
 
@@ -13304,11 +13137,11 @@ msgstr ""
 msgid "Marketplace"
 msgstr "Markedsplass"
 
-#: packages/admin/src/router.tsx:3816
+#: packages/admin/src/router.tsx:3824
 msgid "Marketplace browsing is no longer available."
 msgstr ""
 
-#: packages/admin/src/router.tsx:3789
+#: packages/admin/src/router.tsx:3797
 msgid "Marketplace browsing is no longer available. Manage installed plugins from Plugins."
 msgstr ""
 
@@ -13368,8 +13201,8 @@ msgstr ""
 #: packages/admin/src/components/WordPressImport.tsx:822
 #: packages/admin/src/components/WordPressImport.tsx:1229
 #: packages/admin/src/components/WordPressImport.tsx:1422
-#: packages/admin/src/router.tsx:2893
-#: packages/admin/src/router.tsx:3915
+#: packages/admin/src/router.tsx:2894
+#: packages/admin/src/router.tsx:3923
 msgid "Media"
 msgstr "Medier"
 
@@ -13436,7 +13269,7 @@ msgstr ""
 msgid "Media pagination"
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:69
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:76
 msgid "Media Read"
 msgstr "Lese medier"
 
@@ -13444,17 +13277,17 @@ msgstr "Lese medier"
 msgid "Media results"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:656
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:601
 msgid "Media storage"
 msgstr ""
 
-#: packages/admin/src/router.tsx:3439
+#: packages/admin/src/router.tsx:3447
 msgid "Media Usage"
 msgstr ""
 
 #: packages/admin/src/components/Settings.tsx:96
 #: packages/admin/src/components/settings/MediaUsageSettings.tsx:299
-#: packages/admin/src/router.tsx:3440
+#: packages/admin/src/router.tsx:3448
 msgid "Media usage tracking"
 msgstr ""
 
@@ -13478,7 +13311,7 @@ msgstr ""
 msgid "Media usage tracking needs attention"
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:74
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:81
 msgid "Media Write"
 msgstr "Skrive medier"
 
@@ -13490,7 +13323,6 @@ msgstr "Mellomstor seksjonsoverskrift"
 msgid "Member"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:991
 #: packages/admin/src/components/multisite/OrganizationsPage.tsx:108
 #: packages/admin/src/components/multisite/TeamsSection.tsx:96
 #: packages/admin/src/components/multisite/TeamsSection.tsx:290
@@ -13573,7 +13405,7 @@ msgstr ""
 #: packages/admin/src/components/settings/transfer/labels.ts:28
 #: packages/admin/src/components/Sidebar.tsx:580
 #: packages/admin/src/components/WordPressImport.tsx:1233
-#: packages/admin/src/router.tsx:3836
+#: packages/admin/src/router.tsx:3844
 msgid "Menus"
 msgstr "Menyer"
 
@@ -13582,16 +13414,12 @@ msgstr "Menyer"
 msgid "Menus ({0})"
 msgstr "Menyer ({0})"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:94
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:101
 msgid "Menus Manage"
 msgstr "Administrer menyer"
 
 #: packages/admin/src/components/editor/TableControls.tsx:28
 msgid "Merge selected cells"
-msgstr ""
-
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1199
-msgid "Message"
 msgstr ""
 
 #: packages/admin/src/components/SeoPanel.tsx:324
@@ -13612,7 +13440,7 @@ msgstr "Metatagg-innhold for verifisering med Google Search Console"
 msgid "Meta titles, descriptions, and social images"
 msgstr "Metatitler, beskrivelser og sosiale bilder"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:588
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:628
 #: packages/admin/src/components/settings/ItDashboardTokens.tsx:127
 msgid "mgneb desktop"
 msgstr ""
@@ -13678,7 +13506,7 @@ msgstr "Moderering"
 msgid "Moderation Signals"
 msgstr "Modereringssignaler"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:85
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:92
 msgid "Modify collection schemas"
 msgstr "Endre samlingsskjemaer"
 
@@ -13717,7 +13545,7 @@ msgstr ""
 msgid "More actions for {0}"
 msgstr ""
 
-#: packages/admin/src/routes/bylines.tsx:332
+#: packages/admin/src/routes/bylines.tsx:310
 msgid "More actions for Bylines"
 msgstr ""
 
@@ -13878,11 +13706,11 @@ msgstr ""
 msgid "Moved {name} to position {position} of {total}"
 msgstr ""
 
-#: packages/admin/src/router.tsx:885
+#: packages/admin/src/router.tsx:886
 msgid "Moved {total} items to draft"
 msgstr ""
 
-#: packages/admin/src/router.tsx:906
+#: packages/admin/src/router.tsx:907
 msgid "Moved {total} items to trash"
 msgstr ""
 
@@ -13994,15 +13822,15 @@ msgstr "Bloggen min"
 #: packages/admin/src/components/MenuList.tsx:220
 #: packages/admin/src/components/MenuList.tsx:223
 #: packages/admin/src/components/multisite/BrandKitPanel.tsx:109
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:307
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:616
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:757
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:951
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:252
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:561
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:702
 #: packages/admin/src/components/multisite/OrganizationsPage.tsx:91
 #: packages/admin/src/components/multisite/OrganizationsPage.tsx:182
 #: packages/admin/src/components/multisite/RolesSection.tsx:381
 #: packages/admin/src/components/multisite/TeamsSection.tsx:212
 #: packages/admin/src/components/releases/ReleaseFormDialog.tsx:104
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:332
 #: packages/admin/src/components/settings/CropPresetSettings.tsx:175
 #: packages/admin/src/components/TaxonomyManager.tsx:726
 #: packages/admin/src/components/TaxonomyManager.tsx:977
@@ -14079,7 +13907,7 @@ msgstr ""
 #: packages/admin/src/components/notifications/NotificationsBell.tsx:298
 #: packages/admin/src/components/review/ReviewQueue.tsx:33
 #: packages/admin/src/components/Sidebar.tsx:520
-#: packages/admin/src/router.tsx:671
+#: packages/admin/src/router.tsx:672
 msgid "Needs my review"
 msgstr ""
 
@@ -14090,6 +13918,8 @@ msgstr ""
 #: packages/admin/src/components/dashboard/AllCompanies.tsx:153
 #: packages/admin/src/components/multisite/PeoplePage.tsx:142
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:257
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:350
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:362
 #: packages/admin/src/components/users/CompanyUsers.tsx:427
 #: packages/admin/src/components/users/UserDetail.tsx:240
 #: packages/admin/src/components/users/UserList.tsx:198
@@ -14102,7 +13932,7 @@ msgstr "Aldri"
 msgid "Never signed in"
 msgstr ""
 
-#: packages/admin/src/router.tsx:2239
+#: packages/admin/src/router.tsx:2240
 msgid "new"
 msgstr "ny"
 
@@ -14128,8 +13958,7 @@ msgid "New {singularLower} name"
 msgstr ""
 
 #: packages/admin/src/components/BylineFormDialog.tsx:387
-#: packages/admin/src/routes/bylines.tsx:321
-#: packages/admin/src/routes/bylines.tsx:491
+#: packages/admin/src/routes/bylines.tsx:299
 msgid "New byline"
 msgstr ""
 
@@ -14146,11 +13975,11 @@ msgstr "Ny samling"
 msgid "New company"
 msgstr ""
 
-#: packages/admin/src/router.tsx:1016
+#: packages/admin/src/router.tsx:1017
 msgid "New content"
 msgstr ""
 
-#: packages/admin/src/router.tsx:4188
+#: packages/admin/src/router.tsx:4196
 msgid "New content type"
 msgstr ""
 
@@ -14192,8 +14021,8 @@ msgstr ""
 msgid "New public routes"
 msgstr "Nye offentlige ruter"
 
-#: packages/admin/src/components/Redirects.tsx:243
-#: packages/admin/src/components/Redirects.tsx:696
+#: packages/admin/src/components/Redirects.tsx:237
+#: packages/admin/src/components/Redirects.tsx:727
 msgid "New Redirect"
 msgstr "Ny omdirigering"
 
@@ -14270,13 +14099,12 @@ msgstr "Neste"
 msgid "Next month"
 msgstr ""
 
-#: packages/admin/src/components/comments/CommentInbox.tsx:434
 #: packages/admin/src/components/ContentList.tsx:952
 #: packages/admin/src/components/ListPaginationFooter.tsx:111
 #: packages/admin/src/components/MediaPickerModal.tsx:1729
 #: packages/admin/src/components/multisite/GroupLibraryPage.tsx:528
 #: packages/admin/src/components/multisite/RolesSection.tsx:201
-#: packages/admin/src/components/PagedDataTable.tsx:563
+#: packages/admin/src/components/PagedDataTable.tsx:577
 msgid "Next page"
 msgstr "Neste side"
 
@@ -14318,12 +14146,10 @@ msgstr "Ingen {0} ennå. Opprett en for å komme i gang."
 msgid "No {label} found."
 msgstr ""
 
-#: packages/admin/src/components/Redirects.tsx:340
+#: packages/admin/src/components/Redirects.tsx:334
 msgid "No 404 errors recorded yet."
 msgstr "Ingen 404-feil registrert ennå."
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:831
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:845
 #: packages/admin/src/components/multisite/PeoplePage.tsx:112
 #: packages/admin/src/components/users/CompanyUsers.tsx:126
 #: packages/admin/src/components/users/CompanyUsers.tsx:607
@@ -14345,7 +14171,7 @@ msgstr ""
 msgid "No alt text"
 msgstr "Ingen alt-tekst"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:506
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:547
 msgid "No API tokens yet. Create one to get started."
 msgstr "Ingen API-tokener ennå. Opprett en for å komme i gang."
 
@@ -14353,7 +14179,7 @@ msgstr "Ingen API-tokener ennå. Opprett en for å komme i gang."
 msgid "No applications are connected. When you connect an AI client such as Claude to this admin, it appears here."
 msgstr ""
 
-#: packages/admin/src/components/comments/CommentInbox.tsx:635
+#: packages/admin/src/components/comments/CommentInbox.tsx:603
 msgid "No approved comments yet."
 msgstr "Ingen godkjente kommentarer ennå."
 
@@ -14415,8 +14241,8 @@ msgstr ""
 msgid "No bylines found"
 msgstr "Fant ingen bylines"
 
-#: packages/admin/src/routes/bylines.tsx:471
-msgid "No bylines yet"
+#: packages/admin/src/routes/bylines.tsx:342
+msgid "No bylines yet. Create a profile for someone credited on your content."
 msgstr ""
 
 #: packages/admin/src/components/revisions/change-labels.ts:163
@@ -14436,11 +14262,11 @@ msgstr "Ingen samlinger konfigurert"
 msgid "No collections yet."
 msgstr ""
 
-#: packages/admin/src/components/comments/CommentInbox.tsx:634
+#: packages/admin/src/components/comments/CommentInbox.tsx:602
 msgid "No comments awaiting moderation."
 msgstr "Ingen kommentarer venter på moderering."
 
-#: packages/admin/src/components/comments/CommentInbox.tsx:644
+#: packages/admin/src/components/comments/CommentInbox.tsx:612
 msgid "No comments match your filters."
 msgstr ""
 
@@ -14505,8 +14331,8 @@ msgstr ""
 msgid "No detailed description available."
 msgstr "Ingen detaljert beskrivelse tilgjengelig."
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:408
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:470
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:353
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:415
 #: packages/admin/src/components/multisite/SiteSwitcher.tsx:57
 msgid "No domain yet"
 msgstr ""
@@ -14515,7 +14341,7 @@ msgstr ""
 msgid "No domain yet. The site can't be visited until it has one."
 msgstr ""
 
-#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:353
+#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:383
 msgid "No domains configured. Users must be invited individually."
 msgstr "Ingen domener konfigurert. Brukere må inviteres enkeltvis."
 
@@ -14572,7 +14398,7 @@ msgstr ""
 msgid "No exact match on this site"
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:40
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:47
 msgid "No expiry"
 msgstr "Ingen utløp"
 
@@ -14616,10 +14442,6 @@ msgstr ""
 msgid "No forms yet"
 msgstr ""
 
-#: packages/admin/src/components/Redirects.tsx:500
-msgid "No group"
-msgstr ""
-
 #: packages/admin/src/components/multisite/GroupLibraryPage.tsx:289
 msgid "No Group library storage"
 msgstr ""
@@ -14649,10 +14471,6 @@ msgstr ""
 #: packages/admin/src/components/RegistryPluginDetail.tsx:683
 msgid "No installable releases"
 msgstr "Ingen installerbare utgivelser"
-
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1723
-msgid "No invitations match."
-msgstr ""
 
 #: packages/admin/src/components/InviteAcceptPage.tsx:224
 msgid "No invite token provided"
@@ -14695,13 +14513,13 @@ msgstr ""
 msgid "No matching block types"
 msgstr ""
 
-#: packages/admin/src/routes/bylines.tsx:471
-msgid "No matching bylines"
-msgstr ""
-
 #: packages/admin/src/components/BylineCreditsEditor.tsx:445
 msgid "No matching bylines."
 msgstr "Ingen samsvarende bylines."
+
+#: packages/admin/src/routes/bylines.tsx:341
+msgid "No matching bylines. Try a different search or filter."
+msgstr ""
 
 #: packages/admin/src/components/editor/LinkDestinationInput.tsx:358
 msgid "No matching content found."
@@ -14738,16 +14556,8 @@ msgstr ""
 msgid "No media found"
 msgstr "Fant ingen medier"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1014
-msgid "No members match."
-msgstr ""
-
 #: packages/admin/src/components/multisite/TeamsSection.tsx:84
 msgid "No members yet"
-msgstr ""
-
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1014
-msgid "No members yet."
 msgstr ""
 
 #: packages/admin/src/components/MenuEditor.tsx:722
@@ -14828,7 +14638,6 @@ msgstr "Ingen passkeys registrert"
 msgid "No passkeys registered yet."
 msgstr "Ingen passkeys registrert ennå."
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1723
 #: packages/admin/src/components/users/CompanyUsers.tsx:762
 msgid "No pending invitations."
 msgstr ""
@@ -14869,13 +14678,13 @@ msgstr ""
 msgid "No recent activity"
 msgstr "Ingen nylig aktivitet"
 
-#: packages/admin/src/components/Redirects.tsx:810
-msgid "No redirects match these filters"
+#: packages/admin/src/components/Redirects.tsx:804
+msgid "No redirects match these filters. Try changing or clearing your filters."
 msgstr ""
 
-#: packages/admin/src/components/Redirects.tsx:810
-msgid "No redirects yet"
-msgstr "Ingen omdirigeringer ennå"
+#: packages/admin/src/components/Redirects.tsx:805
+msgid "No redirects yet. Create redirect rules to manage URL changes."
+msgstr ""
 
 #: packages/admin/src/components/ContentEditor.tsx:5175
 msgid "No references selected."
@@ -14942,7 +14751,7 @@ msgstr ""
 msgid "No site uses this asset yet. The URL stays the same."
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:506
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:451
 msgid "No sites match."
 msgstr ""
 
@@ -14954,11 +14763,11 @@ msgstr ""
 msgid "No sites yet."
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:509
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:454
 msgid "No sites yet. A Group admin can add them."
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:508
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:453
 msgid "No sites yet. Add one to start publishing."
 msgstr ""
 
@@ -14966,7 +14775,7 @@ msgstr ""
 msgid "No size limits yet."
 msgstr ""
 
-#: packages/admin/src/components/comments/CommentInbox.tsx:636
+#: packages/admin/src/components/comments/CommentInbox.tsx:604
 msgid "No spam comments."
 msgstr "Ingen useriøse kommentarer."
 
@@ -15058,7 +14867,7 @@ msgstr ""
 msgid "Nobody yet"
 msgstr ""
 
-#: packages/admin/src/routes/bylines.tsx:366
+#: packages/admin/src/routes/bylines.tsx:360
 msgid "Non-guest"
 msgstr ""
 
@@ -15088,11 +14897,6 @@ msgstr ""
 
 #: packages/admin/src/components/settings/EmailSettings.tsx:301
 msgid "noreply@example.com"
-msgstr ""
-
-#. placeholder {0}: parsed.invalid.join(", ")
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1247
-msgid "Not an email address: {0}"
 msgstr ""
 
 #: packages/admin/src/components/plugin-store/StorePlugin.tsx:31
@@ -15144,10 +14948,6 @@ msgstr ""
 
 #: packages/admin/src/components/ContentEditor.tsx:3792
 msgid "Not saved yet"
-msgstr ""
-
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1377
-msgid "Not sent"
 msgstr ""
 
 #: packages/admin/src/components/ContentList.tsx:1751
@@ -15244,7 +15044,7 @@ msgstr ""
 msgid "Nothing to preview yet."
 msgstr ""
 
-#: packages/admin/src/components/PagedDataTable.tsx:228
+#: packages/admin/src/components/PagedDataTable.tsx:240
 msgid "Nothing to show"
 msgstr ""
 
@@ -15355,10 +15155,6 @@ msgstr ""
 msgid "One MIME type per line, such as image/png. End a line with a slash, such as video/, to allow every type in that group."
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1240
-msgid "One per line, or separated by commas."
-msgstr ""
-
 #: packages/admin/src/components/MediaStorageImportDialog.tsx:162
 msgid "One per line: a folder such as frames/, or a pattern such as *-640.webp."
 msgstr ""
@@ -15445,6 +15241,11 @@ msgstr ""
 msgid "Open and scheduled"
 msgstr ""
 
+#. placeholder {0}: comment.authorName
+#: packages/admin/src/components/comments/CommentInbox.tsx:402
+msgid "Open comment by {0}"
+msgstr ""
+
 #: packages/admin/src/components/users/SitePermissionsPanel.tsx:116
 msgid "Open company members"
 msgstr ""
@@ -15463,14 +15264,6 @@ msgstr ""
 
 #: packages/admin/src/components/calendar/CalendarEntryPanel.tsx:491
 msgid "Open in editor"
-msgstr ""
-
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1214
-msgid "Open in email app"
-msgstr ""
-
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1211
-msgid "Open in Gmail"
 msgstr ""
 
 #: packages/admin/src/components/editor/ImageDetailPanel.tsx:557
@@ -15590,12 +15383,8 @@ msgstr "Valgfritt verktøytips ved peking"
 msgid "Optional. Leave empty for the whole collection."
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:637
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:582
 msgid "Optional. One per line; the first is the site's main address. Point each domain at this deployment."
-msgstr ""
-
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1259
-msgid "Optional. Someone invited joins these teams when they accept."
 msgstr ""
 
 #: packages/admin/src/components/releases/ReleaseFormDialog.tsx:117
@@ -15767,11 +15556,11 @@ msgstr ""
 msgid "Page {page} of {pageCount}"
 msgstr ""
 
-#: packages/admin/src/router.tsx:4545
+#: packages/admin/src/router.tsx:4553
 msgid "Page not found"
 msgstr ""
 
-#: packages/admin/src/router.tsx:4688
+#: packages/admin/src/router.tsx:4696
 msgid "Page Not Found"
 msgstr "Fant ikke siden"
 
@@ -15783,12 +15572,12 @@ msgstr ""
 
 #: packages/admin/src/components/ListPaginationFooter.tsx:114
 #: packages/admin/src/components/MediaPickerModal.tsx:1732
-#: packages/admin/src/components/PagedDataTable.tsx:543
+#: packages/admin/src/components/PagedDataTable.tsx:557
 msgid "Page size"
 msgstr ""
 
 #: packages/admin/src/components/dashboard/CompanyInsights.tsx:141
-#: packages/admin/src/components/PagedDataTable.tsx:550
+#: packages/admin/src/components/PagedDataTable.tsx:564
 #: packages/admin/src/components/PluginManager.tsx:521
 #: packages/admin/src/components/tasks/ForMePage.tsx:106
 #: packages/admin/src/components/WordPressImport.tsx:1416
@@ -15818,12 +15607,11 @@ msgid "Parent"
 msgstr "Overordnet"
 
 #. placeholder {0}: org.name
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:745
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:690
 msgid "Part of {0}."
 msgstr ""
 
-#: packages/admin/src/components/Redirects.tsx:468
-#: packages/admin/src/components/Redirects.tsx:474
+#: packages/admin/src/components/Redirects.tsx:594
 msgid "Part of a redirect loop"
 msgstr "Del av en omdirigeringssløyfe"
 
@@ -15941,7 +15729,7 @@ msgstr ""
 msgid "Paste your migration key"
 msgstr ""
 
-#: packages/admin/src/components/Redirects.tsx:354
+#: packages/admin/src/components/Redirects.tsx:348
 msgid "Path"
 msgstr "Sti"
 
@@ -15989,7 +15777,7 @@ msgstr "PDF"
 msgid "pending"
 msgstr "venter"
 
-#: packages/admin/src/components/comments/CommentInbox.tsx:241
+#: packages/admin/src/components/comments/CommentInbox.tsx:285
 msgid "Pending"
 msgstr "Venter"
 
@@ -15997,15 +15785,11 @@ msgstr "Venter"
 msgid "Pending changes"
 msgstr "Ventende endringer"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1714
-msgid "Pending invitations"
-msgstr ""
-
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:194
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:147
 #: packages/admin/src/components/multisite/PeoplePage.tsx:72
 #: packages/admin/src/components/Sidebar.tsx:644
 #: packages/admin/src/components/users/CompanyUsers.tsx:179
-#: packages/admin/src/router.tsx:3975
+#: packages/admin/src/router.tsx:3983
 msgid "People"
 msgstr ""
 
@@ -16035,7 +15819,7 @@ msgid "People with these roles can approve entries in any collection that doesn'
 msgstr ""
 
 #: packages/admin/src/components/ListPaginationFooter.tsx:128
-#: packages/admin/src/components/PagedDataTable.tsx:541
+#: packages/admin/src/components/PagedDataTable.tsx:555
 msgid "Per page"
 msgstr ""
 
@@ -16156,7 +15940,7 @@ msgstr "Skriv inn en gyldig URL"
 #: packages/admin/src/components/BlockTypeList.tsx:67
 #: packages/admin/src/components/FieldEditor.tsx:1505
 #: packages/admin/src/components/WordPressImport.tsx:1266
-#: packages/admin/src/router.tsx:4491
+#: packages/admin/src/router.tsx:4499
 msgid "Plugin"
 msgstr "Utvidelse"
 
@@ -16194,8 +15978,8 @@ msgid "Plugin details"
 msgstr "Detaljer om utvidelse"
 
 #: packages/admin/src/components/RegistryPluginDetail.tsx:466
-#: packages/admin/src/router.tsx:3758
 #: packages/admin/src/router.tsx:3766
+#: packages/admin/src/router.tsx:3774
 msgid "Plugin Details"
 msgstr ""
 
@@ -16225,7 +16009,7 @@ msgid "Plugin MCP access updated"
 msgstr ""
 
 #: packages/admin/src/components/DeviceAuthorizePage.tsx:497
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:109
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:116
 msgid "Plugin MCP Tools"
 msgstr ""
 
@@ -16258,7 +16042,7 @@ msgid "Plugin Permissions"
 msgstr "Tillatelser for utvidelse"
 
 #: packages/admin/src/components/RegistryBrowse.tsx:112
-#: packages/admin/src/router.tsx:3707
+#: packages/admin/src/router.tsx:3715
 msgid "Plugin Registry"
 msgstr "Utvidelsesregister"
 
@@ -16267,8 +16051,8 @@ msgstr "Utvidelsesregister"
 msgid "Plugin registry configuration error"
 msgstr ""
 
-#: packages/admin/src/router.tsx:3743
-#: packages/admin/src/router.tsx:3780
+#: packages/admin/src/router.tsx:3751
+#: packages/admin/src/router.tsx:3788
 msgid "Plugin registry is not configured."
 msgstr ""
 
@@ -16278,7 +16062,7 @@ msgid "Plugin responded with {0}: {text}"
 msgstr "Utvidelsen svarte med {0}: {text}"
 
 #: packages/admin/src/components/PluginSettings.tsx:39
-#: packages/admin/src/router.tsx:4474
+#: packages/admin/src/router.tsx:4482
 msgid "Plugin Settings"
 msgstr ""
 
@@ -16288,8 +16072,8 @@ msgid "Plugin store"
 msgstr ""
 
 #. placeholder {0}: plugin.name
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:664
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:667
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:704
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:707
 msgid "Plugin tools: {0}"
 msgstr ""
 
@@ -16319,11 +16103,11 @@ msgstr ""
 #: packages/admin/src/components/PluginManager.tsx:211
 #: packages/admin/src/components/Sidebar.tsx:480
 #: packages/admin/src/components/Sidebar.tsx:685
-#: packages/admin/src/router.tsx:3654
-#: packages/admin/src/router.tsx:3750
-#: packages/admin/src/router.tsx:3799
-#: packages/admin/src/router.tsx:3923
-#: packages/admin/src/router.tsx:3967
+#: packages/admin/src/router.tsx:3662
+#: packages/admin/src/router.tsx:3758
+#: packages/admin/src/router.tsx:3807
+#: packages/admin/src/router.tsx:3931
+#: packages/admin/src/router.tsx:3975
 msgid "Plugins"
 msgstr "Utvidelser"
 
@@ -16450,10 +16234,6 @@ msgstr "Forhåndsvis innhold før publisering"
 msgid "Preview draft"
 msgstr "Forhåndsvis kladd"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1289
-msgid "Preview email"
-msgstr ""
-
 #. placeholder {0}: section.title
 #: packages/admin/src/components/Sections.tsx:456
 msgid "Preview of {0}"
@@ -16463,7 +16243,7 @@ msgstr ""
 msgid "Preview of this entry"
 msgstr ""
 
-#: packages/admin/src/router.tsx:1544
+#: packages/admin/src/router.tsx:1545
 msgid "Preview opens once your edits are saved"
 msgstr ""
 
@@ -16485,13 +16265,12 @@ msgstr "Forrige"
 msgid "Previous month"
 msgstr ""
 
-#: packages/admin/src/components/comments/CommentInbox.tsx:415
 #: packages/admin/src/components/ContentList.tsx:940
 #: packages/admin/src/components/ListPaginationFooter.tsx:110
 #: packages/admin/src/components/MediaPickerModal.tsx:1728
 #: packages/admin/src/components/multisite/GroupLibraryPage.tsx:519
 #: packages/admin/src/components/multisite/RolesSection.tsx:200
-#: packages/admin/src/components/PagedDataTable.tsx:559
+#: packages/admin/src/components/PagedDataTable.tsx:573
 msgid "Previous page"
 msgstr "Forrige side"
 
@@ -16646,7 +16425,7 @@ msgstr ""
 #: packages/admin/src/components/review/EntryReviewBar.tsx:100
 #: packages/admin/src/components/revisions/RevisionList.tsx:271
 #: packages/admin/src/components/revisions/RevisionViewBar.tsx:177
-#: packages/admin/src/router.tsx:2097
+#: packages/admin/src/router.tsx:2098
 msgid "Published"
 msgstr "Publisert"
 
@@ -16661,7 +16440,7 @@ msgstr "Publisert {0}"
 msgid "Published {liveSince}"
 msgstr ""
 
-#: packages/admin/src/router.tsx:862
+#: packages/admin/src/router.tsx:863
 msgid "Published {total} items"
 msgstr ""
 
@@ -16779,7 +16558,7 @@ msgstr ""
 msgid "Read and change email your site sends"
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:170
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:177
 msgid "Read and export the audit history of every site."
 msgstr ""
 
@@ -16787,7 +16566,7 @@ msgstr ""
 msgid "Read and restore trashed content"
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:165
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:172
 msgid "Read and retry webhook deliveries and change endpoints."
 msgstr ""
 
@@ -16795,7 +16574,7 @@ msgstr ""
 msgid "Read collection and field definitions"
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:80
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:87
 msgid "Read collection schemas"
 msgstr "Les samlingsskjemaer"
 
@@ -16803,7 +16582,7 @@ msgstr "Les samlingsskjemaer"
 msgid "Read comment bodies, author email addresses, pseudonymous IP hashes, user agents, and moderation metadata"
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:60
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:67
 msgid "Read content entries"
 msgstr "Les innholdsoppføringer"
 
@@ -16811,7 +16590,7 @@ msgstr "Les innholdsoppføringer"
 msgid "Read media file contents"
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:70
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:77
 msgid "Read media files"
 msgstr "Les mediefiler"
 
@@ -16831,15 +16610,15 @@ msgstr ""
 msgid "Read selected unsaved editor content after you explicitly invoke the plugin"
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:100
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:107
 msgid "Read site settings"
 msgstr "Les nettstedsinnstillinger"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:130
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:137
 msgid "Read sites, companies, people, teams, roles, plugins and health. Group admins only."
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:129
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:136
 msgid "Read sites, people and teams"
 msgstr ""
 
@@ -16858,7 +16637,7 @@ msgid "Read your taxonomies and terms"
 msgstr ""
 
 #: packages/admin/src/components/EntryLockNotice.tsx:96
-#: packages/admin/src/router.tsx:2724
+#: packages/admin/src/router.tsx:2725
 msgid "Read-only"
 msgstr ""
 
@@ -16954,7 +16733,7 @@ msgstr ""
 msgid "Recovery link sent to {0}"
 msgstr "Gjenopprettingslenke sendt til {0}"
 
-#: packages/admin/src/components/Redirects.tsx:791
+#: packages/admin/src/components/Redirects.tsx:778
 msgid "Redirect loop detected"
 msgstr "Omdirigeringssløyfe oppdaget"
 
@@ -16966,12 +16745,13 @@ msgstr ""
 msgid "Redirecting to login..."
 msgstr "Omdirigerer til innlogging …"
 
-#: packages/admin/src/components/Redirects.tsx:688
-#: packages/admin/src/components/Redirects.tsx:748
+#: packages/admin/src/components/Redirects.tsx:719
+#: packages/admin/src/components/Redirects.tsx:741
+#: packages/admin/src/components/Redirects.tsx:792
 #: packages/admin/src/components/settings/transfer/labels.ts:33
 #: packages/admin/src/components/settings/transfer/labels.ts:90
 #: packages/admin/src/components/Sidebar.tsx:587
-#: packages/admin/src/router.tsx:3878
+#: packages/admin/src/router.tsx:3886
 msgid "Redirects"
 msgstr "Omdirigeringer"
 
@@ -17050,7 +16830,7 @@ msgstr "Registreringen ble avbrutt eller fikk tidsavbrudd. Prøv på nytt."
 #: packages/admin/src/components/PluginManager.tsx:229
 #: packages/admin/src/components/PluginManager.tsx:490
 #: packages/admin/src/components/Sidebar.tsx:694
-#: packages/admin/src/router.tsx:3707
+#: packages/admin/src/router.tsx:3715
 msgid "Registry"
 msgstr "Register"
 
@@ -17059,7 +16839,7 @@ msgstr "Register"
 #: packages/admin/src/components/RelationsPanel.tsx:65
 #: packages/admin/src/components/settings/transfer/labels.ts:14
 #: packages/admin/src/components/settings/transfer/labels.ts:77
-#: packages/admin/src/router.tsx:4224
+#: packages/admin/src/router.tsx:4232
 msgid "Relations"
 msgstr ""
 
@@ -17112,7 +16892,7 @@ msgstr ""
 #: packages/admin/src/components/releases/ReleasesPage.tsx:101
 #: packages/admin/src/components/releases/ReleasesPage.tsx:139
 #: packages/admin/src/components/Sidebar.tsx:511
-#: packages/admin/src/router.tsx:655
+#: packages/admin/src/router.tsx:656
 msgid "Releases"
 msgstr ""
 
@@ -17121,7 +16901,7 @@ msgid "Releases pages"
 msgstr ""
 
 #: packages/admin/src/components/co-editing/SyncStatus.tsx:109
-#: packages/admin/src/router.tsx:2754
+#: packages/admin/src/router.tsx:2755
 msgid "Reload"
 msgstr ""
 
@@ -17142,7 +16922,7 @@ msgstr ""
 msgid "Reloading preview"
 msgstr ""
 
-#: packages/admin/src/router.tsx:2745
+#: packages/admin/src/router.tsx:2746
 msgid "Reloading the admin"
 msgstr ""
 
@@ -17162,7 +16942,6 @@ msgstr ""
 #: packages/admin/src/components/ImageFieldRenderer.tsx:925
 #: packages/admin/src/components/media/MediaBrowserItems.tsx:250
 #: packages/admin/src/components/multisite/AccessSection.tsx:278
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1043
 #: packages/admin/src/components/multisite/SiteSettingsFields.tsx:110
 #: packages/admin/src/components/plugin-store/DeploymentPluginStorePage.tsx:134
 #: packages/admin/src/components/plugin-store/DeploymentPluginStorePage.tsx:230
@@ -17242,7 +17021,6 @@ msgstr ""
 #: packages/admin/src/components/ContentEditor.tsx:5843
 #: packages/admin/src/components/ContentEditor.tsx:5909
 #: packages/admin/src/components/ImageFieldRenderer.tsx:912
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:935
 #: packages/admin/src/components/SeoImageField.tsx:206
 #: packages/admin/src/components/SeoImageField.tsx:207
 msgid "Remove {label}"
@@ -17278,11 +17056,11 @@ msgstr ""
 msgid "Remove dark mode variant"
 msgstr ""
 
-#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:440
+#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:469
 msgid "Remove Domain"
 msgstr "Fjern domene"
 
-#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:438
+#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:467
 msgid "Remove Domain?"
 msgstr "Fjerne domene?"
 
@@ -17341,10 +17119,6 @@ msgstr ""
 msgid "Remove link"
 msgstr "Fjern lenke"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1041
-msgid "Remove member?"
-msgstr ""
-
 #: packages/plugins/forms/src/admin.tsx:1341
 msgid "Remove option"
 msgstr ""
@@ -17370,7 +17144,7 @@ msgstr "Fjern underfelt"
 msgid "Remove tags"
 msgstr ""
 
-#: packages/admin/src/components/Redirects.tsx:96
+#: packages/admin/src/components/Redirects.tsx:90
 msgid "Remove the .. segments from the path."
 msgstr ""
 
@@ -17479,17 +17253,16 @@ msgstr ""
 
 #: packages/admin/src/components/editor/ImageDetailPanel.tsx:360
 #: packages/admin/src/components/multisite/AccessSection.tsx:279
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1044
 #: packages/admin/src/components/plugin-store/DeploymentPluginStorePage.tsx:147
 #: packages/admin/src/components/plugin-store/DeploymentPluginStorePage.tsx:231
 #: packages/admin/src/components/plugin-store/SitePluginStorePage.tsx:79
-#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:441
+#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:470
 #: packages/admin/src/components/settings/PasskeyItem.tsx:185
 #: packages/admin/src/components/users/CompanyUsers.tsx:469
 msgid "Removing..."
 msgstr "Fjerner …"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:214
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:167
 #: packages/admin/src/components/settings/PasskeyItem.tsx:151
 msgid "Rename"
 msgstr "Gi nytt navn"
@@ -17499,7 +17272,7 @@ msgstr "Gi nytt navn"
 msgid "Rename {0}"
 msgstr "Gi {0} nytt navn"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:295
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:240
 msgid "Rename company"
 msgstr ""
 
@@ -17765,10 +17538,6 @@ msgstr "Send e-post på nytt"
 msgid "Resend in {resendCooldown}s"
 msgstr "Send på nytt om {resendCooldown} s"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1641
-msgid "Resend invitation"
-msgstr ""
-
 #: packages/admin/src/components/editor/ImageDetailPanel.tsx:444
 #: packages/admin/src/components/ImageCropDialog.tsx:141
 #: packages/admin/src/components/MediaDetailPanel.tsx:1722
@@ -17939,7 +17708,6 @@ msgid "Resubmit for review"
 msgstr ""
 
 #: packages/admin/src/components/BulkTagDialog.tsx:446
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1385
 msgid "Results"
 msgstr ""
 
@@ -17975,7 +17743,7 @@ msgstr ""
 #: packages/admin/src/components/settings/SidebarsSettings.tsx:94
 #: packages/admin/src/components/ThemeMarketplaceBrowse.tsx:122
 #: packages/admin/src/lib/content-editor-panels.tsx:319
-#: packages/admin/src/router.tsx:4676
+#: packages/admin/src/router.tsx:4684
 #: packages/admin/src/routes/byline-schema.tsx:264
 #: packages/admin/src/routes/calendar.tsx:323
 msgid "Retry"
@@ -18048,7 +17816,7 @@ msgstr ""
 msgid "Reverted {0}"
 msgstr ""
 
-#: packages/admin/src/router.tsx:2147
+#: packages/admin/src/router.tsx:2148
 msgid "Reverted to published version"
 msgstr "Tilbakestilt til publisert versjon"
 
@@ -18065,7 +17833,7 @@ msgstr "Gjennomgå"
 msgid "Review and block publishing, scheduling, and unpublishing content"
 msgstr ""
 
-#: packages/admin/src/components/comments/CommentInbox.tsx:200
+#: packages/admin/src/components/comments/CommentInbox.tsx:244
 msgid "Review and moderate comments across your content."
 msgstr ""
 
@@ -18113,8 +17881,8 @@ msgstr ""
 #: packages/admin/src/components/Settings.tsx:84
 #: packages/admin/src/components/settings/ReviewSettings.tsx:90
 #: packages/admin/src/components/tasks/ForMePage.tsx:448
-#: packages/admin/src/router.tsx:3481
-#: packages/admin/src/router.tsx:3482
+#: packages/admin/src/router.tsx:3489
+#: packages/admin/src/router.tsx:3490
 msgid "Reviews"
 msgstr ""
 
@@ -18135,16 +17903,15 @@ msgstr ""
 msgid "Revisions"
 msgstr "Revisjoner"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:282
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:285
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:498
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:309
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:312
 #: packages/admin/src/components/settings/ItDashboardTokens.tsx:292
 #: packages/admin/src/components/settings/ItDashboardTokens.tsx:317
 msgid "Revoke token"
 msgstr "Tilbakekall token"
 
 #. placeholder {0}: token.name
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:496
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:326
 #: packages/admin/src/components/settings/ItDashboardTokens.tsx:290
 msgid "Revoke token {0}"
 msgstr ""
@@ -18154,12 +17921,12 @@ msgstr ""
 msgid "Revoke token: {0}"
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:532
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:572
 #: packages/admin/src/components/settings/ItDashboardTokens.tsx:316
 msgid "Revoke?"
 msgstr "Tilbakekalle?"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:535
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:575
 #: packages/admin/src/components/settings/ItDashboardTokens.tsx:319
 msgid "Revoking..."
 msgstr "Tilbakekaller …"
@@ -18194,11 +17961,6 @@ msgstr "Risikoscore: {0}/100"
 msgid "robots.txt"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:968
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1252
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1253
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1677
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1730
 #: packages/admin/src/components/multisite/PeoplePage.tsx:103
 #: packages/admin/src/components/multisite/RolesSection.tsx:373
 #: packages/admin/src/components/users/CompanyUsers.tsx:353
@@ -18223,15 +17985,12 @@ msgstr "Rolle {role}"
 msgid "Role holders"
 msgstr ""
 
-#. placeholder {0}: memberLabel(member)
 #. placeholder {0}: memberName(member)
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:903
 #: packages/admin/src/components/users/CompanyUsers.tsx:380
 msgid "Role of {0}"
 msgstr ""
 
 #. placeholder {0}: site.name
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1539
 #: packages/admin/src/components/users/CompanyUsers.tsx:615
 msgid "Role on {0}"
 msgstr ""
@@ -18366,10 +18125,6 @@ msgstr ""
 msgid "Same as role ({companyRole})"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:895
-msgid "Same everywhere"
-msgstr ""
-
 #: packages/admin/src/components/MenuEditor.tsx:646
 #: packages/admin/src/components/MenuEditor.tsx:648
 #: packages/admin/src/components/MenuEditor.tsx:868
@@ -18391,15 +18146,15 @@ msgstr ""
 #: packages/admin/src/components/MenuEditor.tsx:575
 #: packages/admin/src/components/MenuEditor.tsx:901
 #: packages/admin/src/components/multisite/GroupAssetPanel.tsx:278
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:321
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:801
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:266
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:746
 #: packages/admin/src/components/multisite/RolesSection.tsx:506
 #: packages/admin/src/components/multisite/TeamsSection.tsx:237
 #: packages/admin/src/components/PortableTextEditor.tsx:1465
-#: packages/admin/src/components/Redirects.tsx:313
+#: packages/admin/src/components/Redirects.tsx:307
 #: packages/admin/src/components/releases/ReleaseFormDialog.tsx:148
 #: packages/admin/src/components/SaveButton.tsx:51
-#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:426
+#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:455
 #: packages/admin/src/components/tasks/TaskDialog.tsx:141
 #: packages/admin/src/components/Widgets.tsx:1069
 msgid "Save"
@@ -18542,17 +18297,17 @@ msgstr ""
 #: packages/admin/src/components/MenuEditor.tsx:575
 #: packages/admin/src/components/MenuEditor.tsx:901
 #: packages/admin/src/components/multisite/GroupBulkEditDialog.tsx:180
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:321
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:801
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:266
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:746
 #: packages/admin/src/components/multisite/RolesSection.tsx:506
 #: packages/admin/src/components/multisite/TeamsSection.tsx:237
 #: packages/admin/src/components/PluginSettings.tsx:154
 #: packages/admin/src/components/PluginSettings.tsx:197
-#: packages/admin/src/components/Redirects.tsx:310
+#: packages/admin/src/components/Redirects.tsx:304
 #: packages/admin/src/components/RelationFormPanel.tsx:151
 #: packages/admin/src/components/releases/ReleaseFormDialog.tsx:148
 #: packages/admin/src/components/SaveButton.tsx:52
-#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:426
+#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:455
 #: packages/admin/src/components/settings/EmailSettings.tsx:325
 #: packages/admin/src/components/tasks/TaskDialog.tsx:141
 #: packages/admin/src/components/TaxonomyManager.tsx:827
@@ -18632,7 +18387,7 @@ msgstr ""
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:191
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:299
 #: packages/admin/src/components/releases/release-display.tsx:11
-#: packages/admin/src/router.tsx:2195
+#: packages/admin/src/router.tsx:2196
 msgid "Scheduled"
 msgstr "Planlagt"
 
@@ -18692,16 +18447,16 @@ msgstr "Skjemaendringer"
 msgid "Schema preparation failed"
 msgstr "Klargjøring av skjema mislyktes"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:79
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:86
 msgid "Schema Read"
 msgstr "Lese skjema"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:84
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:91
 msgid "Schema Write"
 msgstr "Skrive skjema"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:455
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:642
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:333
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:682
 #: packages/admin/src/components/settings/ItDashboardTokens.tsx:227
 msgid "Scopes"
 msgstr "Omfang"
@@ -18789,8 +18544,8 @@ msgstr "Søk etter navn eller e-post …"
 
 #: packages/admin/src/components/BylineCreditsEditor.tsx:335
 #: packages/admin/src/components/BylineFilter.tsx:129
-#: packages/admin/src/routes/bylines.tsx:353
-#: packages/admin/src/routes/bylines.tsx:354
+#: packages/admin/src/routes/bylines.tsx:348
+#: packages/admin/src/routes/bylines.tsx:349
 msgid "Search bylines"
 msgstr "Søk i bylines"
 
@@ -18802,11 +18557,11 @@ msgstr ""
 msgid "Search bylines…"
 msgstr ""
 
-#: packages/admin/src/components/comments/CommentInbox.tsx:212
+#: packages/admin/src/components/comments/CommentInbox.tsx:256
 msgid "Search comments"
 msgstr "Søk i kommentarer"
 
-#: packages/admin/src/components/comments/CommentInbox.tsx:194
+#: packages/admin/src/components/comments/CommentInbox.tsx:181
 msgid "Search comments..."
 msgstr "Søk i kommentarer …"
 
@@ -18860,18 +18615,10 @@ msgstr ""
 msgid "Search form"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1724
-msgid "Search invitations"
-msgstr ""
-
 #: packages/admin/src/components/MediaLibrary.tsx:959
 #: packages/admin/src/components/MediaPickerModal.tsx:1413
 msgid "Search media"
 msgstr "Søk i medier"
-
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1017
-msgid "Search members"
-msgstr ""
 
 #: packages/admin/src/components/TaxonomySidebar.tsx:524
 msgid "Search or create {label}"
@@ -18916,11 +18663,11 @@ msgstr ""
 msgid "Search sections..."
 msgstr "Søk i seksjoner …"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:513
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:458
 msgid "Search sites"
 msgstr ""
 
-#: packages/admin/src/components/Redirects.tsx:683
+#: packages/admin/src/components/Redirects.tsx:581
 msgid "Search source or destination..."
 msgstr "Søk i kilde eller destinasjon …"
 
@@ -18971,7 +18718,7 @@ msgstr "Søkbar"
 msgid "Searching…"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:229
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:182
 #: packages/admin/src/components/PortableTextEditor.tsx:2591
 msgid "Section"
 msgstr "Seksjon"
@@ -19005,7 +18752,7 @@ msgstr "Seksjonstittel"
 #: packages/admin/src/components/settings/transfer/labels.ts:32
 #: packages/admin/src/components/settings/transfer/labels.ts:93
 #: packages/admin/src/components/Sidebar.tsx:601
-#: packages/admin/src/router.tsx:4028
+#: packages/admin/src/router.tsx:4036
 msgid "Sections"
 msgstr "Seksjoner"
 
@@ -19021,7 +18768,7 @@ msgstr "Sikre kontoen din"
 #: packages/admin/src/components/Settings.tsx:124
 #: packages/admin/src/components/settings/EmailSettings.tsx:261
 #: packages/admin/src/components/settings/EmailSettings.tsx:350
-#: packages/admin/src/router.tsx:3493
+#: packages/admin/src/router.tsx:3501
 msgid "Security"
 msgstr "Sikkerhet"
 
@@ -19063,7 +18810,7 @@ msgstr "Sikkerhetsfeil. Sørg for at du er på en sikker tilkobling."
 #: packages/admin/src/components/Settings.tsx:120
 #: packages/admin/src/components/settings/SecuritySettings.tsx:110
 #: packages/admin/src/components/settings/SecuritySettings.tsx:132
-#: packages/admin/src/router.tsx:3492
+#: packages/admin/src/router.tsx:3500
 msgid "Security Settings"
 msgstr "Sikkerhetsinnstillinger"
 
@@ -19139,7 +18886,7 @@ msgstr ""
 msgid "Select all"
 msgstr ""
 
-#: packages/admin/src/components/comments/CommentInbox.tsx:361
+#: packages/admin/src/components/comments/CommentInbox.tsx:416
 #: packages/admin/src/components/ContentList.tsx:802
 msgid "Select all on this page"
 msgstr ""
@@ -19160,10 +18907,9 @@ msgstr ""
 msgid "Select column"
 msgstr ""
 
-#. placeholder {0}: comment.authorName
-#: packages/admin/src/components/comments/CommentInbox.tsx:548
-msgid "Select comment by {0}"
-msgstr "Velg kommentar fra {0}"
+#: packages/admin/src/components/comments/CommentInbox.tsx:526
+msgid "Select comment by {author}"
+msgstr ""
 
 #: packages/admin/src/components/ContentPickerModal.tsx:219
 msgid "Select content"
@@ -19303,14 +19049,14 @@ msgstr ""
 msgid "Selection actions"
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:636
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:676
 msgid "Selects the multi-site and audit scopes, for 30 days."
 msgstr ""
 
 #: packages/admin/src/components/Settings.tsx:131
-#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:219
-#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:241
-#: packages/admin/src/router.tsx:3517
+#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:301
+#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:323
+#: packages/admin/src/router.tsx:3525
 msgid "Self-Signup Domains"
 msgstr "Domener for selvregistrering"
 
@@ -19363,10 +19109,6 @@ msgstr "Send invitasjon"
 msgid "Send it again"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1493
-msgid "Send me a test"
-msgstr ""
-
 #: packages/admin/src/components/users/UserDetail.tsx:342
 msgid "Send Recovery Link"
 msgstr "Send gjenopprettingslenke"
@@ -19383,10 +19125,6 @@ msgstr "Send test"
 msgid "Send Test Email"
 msgstr "Send test-e-post"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1174
-msgid "Send the invitation"
-msgstr ""
-
 #: packages/admin/src/components/settings/EmailSettings.tsx:357
 msgid "Sender email"
 msgstr ""
@@ -19400,8 +19138,6 @@ msgid "Sender name (optional)"
 msgstr ""
 
 #: packages/admin/src/components/LoginPage.tsx:132
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1493
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1641
 #: packages/admin/src/components/review/EntryReviewBar.tsx:262
 #: packages/admin/src/components/settings/EmailSettings.tsx:410
 #: packages/admin/src/components/settings/GeneralSettings.tsx:682
@@ -19413,16 +19149,6 @@ msgstr ""
 msgid "Sending..."
 msgstr "Sender …"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1371
-msgid "Sent"
-msgstr ""
-
-#. placeholder {0}: progress.done
-#. placeholder {1}: progress.total
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1303
-msgid "Sent {0} of {1}. Waiting a minute to stay within the email limit..."
-msgstr ""
-
 #: packages/admin/src/components/LoginPage.tsx:150
 msgid "Sent again."
 msgstr ""
@@ -19431,7 +19157,7 @@ msgstr ""
 #: packages/admin/src/components/ContentTypeEditor.tsx:716
 #: packages/admin/src/components/Settings.tsx:78
 #: packages/admin/src/lib/editor-sections.ts:37
-#: packages/admin/src/router.tsx:3640
+#: packages/admin/src/router.tsx:3648
 msgid "SEO"
 msgstr "SEO"
 
@@ -19442,7 +19168,7 @@ msgid "SEO settings"
 msgstr ""
 
 #: packages/admin/src/components/settings/SeoSettings.tsx:134
-#: packages/admin/src/router.tsx:3639
+#: packages/admin/src/router.tsx:3647
 msgid "SEO Settings"
 msgstr "SEO-innstillinger"
 
@@ -19558,16 +19284,16 @@ msgstr "Setter opp …"
 #: packages/admin/src/components/Settings.tsx:56
 #: packages/admin/src/components/Sidebar.tsx:710
 #: packages/admin/src/components/WordPressImport.tsx:1893
-#: packages/admin/src/router.tsx:3431
+#: packages/admin/src/router.tsx:3439
 #: packages/plugins/forms/src/admin.tsx:910
 msgid "Settings"
 msgstr "Innstillinger"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:104
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:111
 msgid "Settings Manage"
 msgstr "Administrer innstillinger"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:99
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:106
 msgid "Settings Read"
 msgstr "Les innstillinger"
 
@@ -19576,7 +19302,7 @@ msgstr "Les innstillinger"
 msgid "Settings saved successfully"
 msgstr "Innstillingene ble lagret"
 
-#: packages/admin/src/router.tsx:510
+#: packages/admin/src/router.tsx:511
 msgid "Setup"
 msgstr ""
 
@@ -19684,11 +19410,6 @@ msgstr ""
 msgid "Show the change to {0}"
 msgstr ""
 
-#. placeholder {0}: invite.email
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1720
-msgid "Show the invitation for {0}"
-msgstr ""
-
 #: packages/admin/src/components/EditorPreviewPane.tsx:73
 msgid "Show the site beside the editor"
 msgstr ""
@@ -19697,8 +19418,8 @@ msgstr ""
 msgid "Show thumbnails"
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:377
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:384
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:482
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:489
 #: packages/admin/src/components/settings/ItDashboardTokens.tsx:165
 #: packages/admin/src/components/settings/ItDashboardTokens.tsx:172
 msgid "Show token"
@@ -19722,7 +19443,7 @@ msgstr ""
 msgid "Showing {pageShowingRange} of {0}"
 msgstr ""
 
-#: packages/admin/src/components/PagedDataTable.tsx:537
+#: packages/admin/src/components/PagedDataTable.tsx:551
 msgid "Showing {summary}"
 msgstr ""
 
@@ -19745,7 +19466,7 @@ msgstr ""
 
 #: packages/admin/src/components/Settings.tsx:193
 #: packages/admin/src/components/settings/SidebarsSettings.tsx:82
-#: packages/admin/src/router.tsx:3589
+#: packages/admin/src/router.tsx:3597
 msgid "Sidebars"
 msgstr ""
 
@@ -19837,7 +19558,7 @@ msgstr ""
 msgid "Sign out everywhere?"
 msgstr ""
 
-#: packages/admin/src/router.tsx:550
+#: packages/admin/src/router.tsx:551
 msgid "Sign up"
 msgstr ""
 
@@ -19929,14 +19650,14 @@ msgstr "Enlinjes tekstfelt"
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:375
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:511
 #: packages/admin/src/components/multisite/ConnectedApplications.tsx:68
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:389
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:334
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:217
 #: packages/admin/src/components/Settings.tsx:62
 #: packages/admin/src/components/SetupWizard.tsx:415
 msgid "Site"
 msgstr "Nettsted"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:575
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:520
 msgid "Site added"
 msgstr ""
 
@@ -19953,14 +19674,14 @@ msgstr ""
 msgid "Site didn't answer ({status})"
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:114
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:121
 msgid "Site Export"
 msgstr ""
 
 #: packages/admin/src/components/dashboard/OpsWidgets.tsx:417
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:360
 #: packages/admin/src/components/Sidebar.tsx:655
-#: packages/admin/src/router.tsx:3896
+#: packages/admin/src/router.tsx:3904
 msgid "Site health"
 msgstr ""
 
@@ -19981,29 +19702,20 @@ msgstr ""
 msgid "Site identity, logo, favicon, and reading preferences"
 msgstr "Nettstedsidentitet, logo, favicon og lesepreferanser"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:124
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:131
 msgid "Site Import"
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:119
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:126
 msgid "Site Import Analysis"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:775
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:720
 msgid "Site is online"
 msgstr ""
 
 #: packages/admin/src/components/settings/EmailSettings.tsx:294
 msgid "Site Name"
-msgstr ""
-
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:961
-msgid "Site roles"
-msgstr ""
-
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:924
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1527
-msgid "Site roles of {label}"
 msgstr ""
 
 #: packages/admin/src/components/settings/transfer/labels.ts:36
@@ -20058,8 +19770,8 @@ msgid "Sitemaps and absolute URLs in search and social metadata will use the new
 msgstr ""
 
 #: packages/admin/src/components/dashboard/AllCompanies.tsx:132
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:192
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:447
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:145
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:392
 #: packages/admin/src/components/multisite/OrganizationsPage.tsx:101
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:322
 #: packages/admin/src/components/users/CompanyUsers.tsx:356
@@ -20103,7 +19815,7 @@ msgid "Skipped"
 msgstr "Hoppet over"
 
 #. placeholder {0}: conflicts.join(", ")
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:705
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:650
 msgid "Skipped because another account uses the email: {0}"
 msgstr ""
 
@@ -20125,7 +19837,7 @@ msgstr ""
 #: packages/admin/src/components/FieldEditor.tsx:1678
 #: packages/admin/src/components/FieldEditor.tsx:1681
 #: packages/admin/src/components/FieldEditor.tsx:1684
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:626
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:571
 #: packages/admin/src/components/multisite/OrganizationsPage.tsx:94
 #: packages/admin/src/components/multisite/OrganizationsPage.tsx:192
 #: packages/admin/src/components/multisite/RolesSection.tsx:392
@@ -20141,6 +19853,7 @@ msgstr ""
 #: packages/admin/src/components/TaxonomyManager.tsx:748
 #: packages/admin/src/lib/content-editor-draft.ts:119
 #: packages/admin/src/routes/byline-schema.tsx:226
+#: packages/admin/src/routes/bylines.tsx:221
 #: packages/plugins/forms/src/admin.tsx:449
 #: packages/plugins/forms/src/admin.tsx:869
 msgid "Slug"
@@ -20193,7 +19906,7 @@ msgstr ""
 
 #: packages/admin/src/components/Settings.tsx:72
 #: packages/admin/src/components/settings/SocialSettings.tsx:89
-#: packages/admin/src/router.tsx:3625
+#: packages/admin/src/router.tsx:3633
 msgid "Social Links"
 msgstr "Sosiale lenker"
 
@@ -20210,7 +19923,7 @@ msgstr "Lenker til profiler på sosiale medier"
 msgid "Social Profiles"
 msgstr "Sosiale profiler"
 
-#: packages/admin/src/router.tsx:3624
+#: packages/admin/src/router.tsx:3632
 msgid "Social Settings"
 msgstr ""
 
@@ -20237,10 +19950,6 @@ msgstr ""
 
 #: packages/admin/src/components/settings/transfer/labels.ts:175
 msgid "Some decimal numbers will be rounded"
-msgstr ""
-
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1181
-msgid "Some emails didn't go out. Send those people the invitation from your own email, or resend it later from Pending invitations."
 msgstr ""
 
 #: packages/admin/src/components/releases/ReleasePanel.tsx:394
@@ -20271,7 +19980,7 @@ msgstr ""
 #: packages/admin/src/components/review/ReviewQueue.tsx:66
 #: packages/admin/src/components/tasks/ForMePage.tsx:216
 #: packages/admin/src/components/tasks/ForMePage.tsx:265
-#: packages/admin/src/router.tsx:1354
+#: packages/admin/src/router.tsx:1355
 msgid "Someone"
 msgstr ""
 
@@ -20314,12 +20023,12 @@ msgstr ""
 #: packages/admin/src/components/editor/ImageDetailPanel.tsx:791
 #: packages/admin/src/components/MarketplacePluginDetail.tsx:236
 #: packages/admin/src/components/PluginManager.tsx:725
-#: packages/admin/src/components/Redirects.tsx:825
+#: packages/admin/src/components/Redirects.tsx:634
 #: packages/admin/src/components/SectionEditor.tsx:301
 msgid "Source"
 msgstr "Kilde"
 
-#: packages/admin/src/components/Redirects.tsx:253
+#: packages/admin/src/components/Redirects.tsx:247
 msgid "Source path"
 msgstr "Kildesti"
 
@@ -20332,8 +20041,8 @@ msgid "spam"
 msgstr "søppelpost"
 
 #: packages/admin/src/components/comments/CommentDetail.tsx:162
-#: packages/admin/src/components/comments/CommentInbox.tsx:272
-#: packages/admin/src/components/comments/CommentInbox.tsx:318
+#: packages/admin/src/components/comments/CommentInbox.tsx:316
+#: packages/admin/src/components/comments/CommentInbox.tsx:362
 msgid "Spam"
 msgstr "Søppelpost"
 
@@ -20459,7 +20168,7 @@ msgstr ""
 #: packages/admin/src/components/ContentList.tsx:823
 #: packages/admin/src/components/ContentTypeEditor.tsx:157
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:220
-#: packages/admin/src/components/Redirects.tsx:842
+#: packages/admin/src/components/Redirects.tsx:676
 #: packages/admin/src/components/releases/ReleasesPage.tsx:167
 #: packages/admin/src/components/settings/MediaUsageSettings.tsx:382
 #: packages/admin/src/components/settings/MediaUsageSettings.tsx:613
@@ -20470,7 +20179,7 @@ msgstr ""
 msgid "Status"
 msgstr "Status"
 
-#: packages/admin/src/components/Redirects.tsx:279
+#: packages/admin/src/components/Redirects.tsx:273
 msgid "Status code"
 msgstr "Statuskode"
 
@@ -20501,7 +20210,7 @@ msgstr ""
 msgid "Storage not checked"
 msgstr ""
 
-#: packages/admin/src/router.tsx:3682
+#: packages/admin/src/router.tsx:3690
 msgid "Store"
 msgstr ""
 
@@ -20550,14 +20259,6 @@ msgstr ""
 #: packages/admin/src/components/FieldEditor.tsx:1600
 msgid "Sub-Fields"
 msgstr "Underfelt"
-
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1194
-msgid "Subject"
-msgstr ""
-
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1476
-msgid "Subject:"
-msgstr ""
 
 #: packages/plugins/forms/src/admin.tsx:1972
 msgid "Submission"
@@ -20758,11 +20459,11 @@ msgstr ""
 #: packages/admin/src/components/settings/transfer/labels.ts:13
 #: packages/admin/src/components/TaxonomySidebar.tsx:989
 #: packages/admin/src/lib/editor-sections.ts:36
-#: packages/admin/src/router.tsx:3856
+#: packages/admin/src/router.tsx:3864
 msgid "Taxonomies"
 msgstr "Taksonomier"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:89
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:96
 msgid "Taxonomies Manage"
 msgstr "Administrer taksonomier"
 
@@ -20813,8 +20514,6 @@ msgstr ""
 msgid "Team members"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1257
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1687
 #: packages/admin/src/components/multisite/TeamsSection.tsx:53
 #: packages/admin/src/components/users/CompanyUsers.tsx:182
 #: packages/admin/src/components/users/CompanyUsers.tsx:687
@@ -20879,7 +20578,6 @@ msgstr ""
 msgid "Terms"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1442
 #: packages/admin/src/components/settings/EmailSettings.tsx:99
 msgid "Test email sent to {to}"
 msgstr ""
@@ -20960,7 +20658,7 @@ msgstr ""
 msgid "The admin shows a language switch and translations only for sites with more than one language."
 msgstr ""
 
-#: packages/admin/src/router.tsx:1287
+#: packages/admin/src/router.tsx:1288
 msgid "The admin was updated"
 msgstr ""
 
@@ -21021,14 +20719,6 @@ msgstr ""
 msgid "The colours {0} uses, by name."
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1604
-msgid "The company has reached its email limit. Try again later, or copy the link and send it yourself."
-msgstr ""
-
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1448
-msgid "The company has reached its email limit. Try again later."
-msgstr ""
-
 #: packages/admin/src/components/multisite/ConnectedApplications.tsx:56
 msgid "The connected applications could not be loaded."
 msgstr ""
@@ -21071,15 +20761,6 @@ msgstr ""
 
 #: packages/admin/src/components/settings/transfer/ExportDownload.tsx:97
 msgid "The download stopped"
-msgstr ""
-
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1364
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1447
-msgid "The email provider refused it."
-msgstr ""
-
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1603
-msgid "The email provider refused it. Copy the link and send it yourself."
 msgstr ""
 
 #: packages/admin/src/components/releases/ReleasePanel.tsx:420
@@ -21300,7 +20981,7 @@ msgstr ""
 msgid "The package’s file index is not valid."
 msgstr ""
 
-#: packages/admin/src/router.tsx:4690
+#: packages/admin/src/router.tsx:4698
 msgid "The page you're looking for doesn't exist."
 msgstr "Siden du leter etter, finnes ikke."
 
@@ -21415,7 +21096,7 @@ msgstr ""
 msgid "The site as it was before is saved as {safetyBackup}."
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:603
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:548
 msgid "The site gets its own content and media, kept in the database and storage you choose. You can add its domain now or later."
 msgstr ""
 
@@ -21457,11 +21138,6 @@ msgstr ""
 
 #: packages/admin/src/components/NonListFieldValue.tsx:26
 msgid "The stored value doesn't match this field's type"
-msgstr ""
-
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1444
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1455
-msgid "The test email wasn't sent"
 msgstr ""
 
 #: packages/admin/src/components/ThemeMarketplaceBrowse.tsx:153
@@ -21542,7 +21218,7 @@ msgstr "Tema"
 msgid "Theme \"{id}\" not found"
 msgstr ""
 
-#: packages/admin/src/router.tsx:3807
+#: packages/admin/src/router.tsx:3815
 msgid "Theme Details"
 msgstr ""
 
@@ -21587,15 +21263,11 @@ msgstr ""
 msgid "These may not be the latest comments."
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1710
-msgid "These people join when they first sign in with the invited email. Invitations expire after 7 days; resend one to renew it for 7 more days."
-msgstr ""
-
 #: packages/admin/src/components/CapabilityConsentDialog.tsx:295
 msgid "These tools remain disabled after installation until you explicitly enable agent access."
 msgstr ""
 
-#: packages/admin/src/router.tsx:1357
+#: packages/admin/src/router.tsx:1358
 msgid "They changed its publishing or schedule, or replaced its draft."
 msgstr ""
 
@@ -21707,7 +21379,7 @@ msgstr ""
 msgid "This doesn't look like a valid migration key. Generate a new one in the plugin and paste the full string starting with \"em1.\"."
 msgstr ""
 
-#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:134
+#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:153
 msgid "This domain is already in the list. Enter a different one."
 msgstr ""
 
@@ -21724,7 +21396,7 @@ msgid "This entry changed somewhere else after you opened it."
 msgstr ""
 
 #: packages/admin/src/components/ContentEditor.tsx:2588
-#: packages/admin/src/router.tsx:1660
+#: packages/admin/src/router.tsx:1661
 msgid "This entry changed somewhere else. Save anyway, or reload to get the newer version."
 msgstr ""
 
@@ -21732,11 +21404,11 @@ msgstr ""
 msgid "This entry does not use these fields yet. Add one to edit it."
 msgstr ""
 
-#: packages/admin/src/router.tsx:2711
+#: packages/admin/src/router.tsx:2712
 msgid "This entry doesn't exist or isn't published. Your role can only view published content."
 msgstr ""
 
-#: packages/admin/src/router.tsx:2712
+#: packages/admin/src/router.tsx:2713
 msgid "This entry doesn't exist or was deleted."
 msgstr ""
 
@@ -21764,7 +21436,7 @@ msgstr ""
 msgid "This entry was due {lateness} but hasn't published. Scheduled publishing may not be running."
 msgstr ""
 
-#: packages/admin/src/router.tsx:2766
+#: packages/admin/src/router.tsx:2767
 msgid "This entry was moved to Trash or deleted"
 msgstr ""
 
@@ -22000,11 +21672,11 @@ msgstr ""
 msgid "This range has more than {maxEntries} entries"
 msgstr ""
 
-#: packages/admin/src/components/Redirects.tsx:902
+#: packages/admin/src/components/Redirects.tsx:873
 msgid "This redirect rule will be permanently removed."
 msgstr "Denne omdirigeringsregelen vil bli fjernet permanent."
 
-#: packages/admin/src/components/Redirects.tsx:643
+#: packages/admin/src/components/Redirects.tsx:547
 msgid "This redirect was already deleted."
 msgstr ""
 
@@ -22012,7 +21684,7 @@ msgstr ""
 msgid "This release requires a newer environment than your site currently runs. Upgrade before installing."
 msgstr "Denne versjonen krever et nyere miljø enn nettstedet ditt kjører på nå. Oppgrader før du installerer."
 
-#: packages/admin/src/routes/bylines.tsx:557
+#: packages/admin/src/routes/bylines.tsx:410
 msgid "This removes the byline profile. Content byline links are removed and lead pointers are cleared."
 msgstr "Dette fjerner forfatterprofilen. Lenker til forfattersignaturer i innhold fjernes, og hovedpekere tømmes."
 
@@ -22062,7 +21734,7 @@ msgid "This sign-in link is invalid or has already been used. Request a new one 
 msgstr ""
 
 #: packages/admin/src/components/Dashboard.tsx:187
-#: packages/admin/src/router.tsx:2924
+#: packages/admin/src/router.tsx:2925
 msgid "This site"
 msgstr ""
 
@@ -22190,7 +21862,7 @@ msgstr "Dette sletter \"{0}\" permanent og fjerner det fra alt innhold."
 msgid "This will permanently delete \"{0}\". This action cannot be undone."
 msgstr "Dette sletter \"{0}\" permanent. Denne handlingen kan ikke angres."
 
-#: packages/admin/src/components/comments/CommentInbox.tsx:469
+#: packages/admin/src/components/comments/CommentInbox.tsx:452
 msgid "This will permanently delete this comment. This action cannot be undone."
 msgstr "Dette sletter denne kommentaren permanent. Denne handlingen kan ikke angres."
 
@@ -22277,10 +21949,6 @@ msgstr "for å velge"
 msgid "Today"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1361
-msgid "Today's email limit is reached. Resend the invitation tomorrow."
-msgstr ""
-
 #: packages/admin/src/components/TaxonomySidebar.tsx:630
 msgid "Toggle"
 msgstr ""
@@ -22304,12 +21972,12 @@ msgstr ""
 
 #. placeholder {0}: created.info.name
 #. placeholder {0}: newToken.info.name
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:353
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:458
 #: packages/admin/src/components/settings/ItDashboardTokens.tsx:145
 msgid "Token created: {0}"
 msgstr "Token opprettet: {0}"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:622
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:662
 #: packages/admin/src/components/settings/ItDashboardTokens.tsx:221
 msgid "Token Name"
 msgstr "Tokennavn"
@@ -22338,14 +22006,6 @@ msgstr ""
 msgid "Tomorrow"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1363
-msgid "Too many emails this minute. Resend the invitation in a minute."
-msgstr ""
-
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1621
-msgid "Too many emails this minute. Try again in a minute."
-msgstr ""
-
 #: packages/admin/src/components/editor/ImageDetailPanel.tsx:537
 msgid "Tooltip text"
 msgstr ""
@@ -22369,7 +22029,7 @@ msgstr ""
 #: packages/admin/src/components/Settings.tsx:182
 #: packages/admin/src/components/settings/TransferSettings.tsx:47
 #: packages/admin/src/components/settings/TransferSettings.tsx:80
-#: packages/admin/src/router.tsx:3575
+#: packages/admin/src/router.tsx:3583
 msgid "Transfer"
 msgstr ""
 
@@ -22398,7 +22058,7 @@ msgstr "Oversetter …"
 #: packages/admin/src/components/MenuEditor.tsx:211
 #: packages/admin/src/components/TaxonomyManager.tsx:1173
 #: packages/admin/src/components/TaxonomySidebar.tsx:870
-#: packages/admin/src/router.tsx:2238
+#: packages/admin/src/router.tsx:2239
 msgid "Translation created"
 msgstr "Oversettelse opprettet"
 
@@ -22416,9 +22076,9 @@ msgid "trash"
 msgstr "papirkurv"
 
 #: packages/admin/src/components/comments/CommentDetail.tsx:173
-#: packages/admin/src/components/comments/CommentInbox.tsx:288
-#: packages/admin/src/components/comments/CommentInbox.tsx:329
-#: packages/admin/src/components/comments/CommentInbox.tsx:607
+#: packages/admin/src/components/comments/CommentInbox.tsx:332
+#: packages/admin/src/components/comments/CommentInbox.tsx:373
+#: packages/admin/src/components/comments/CommentInbox.tsx:556
 #: packages/admin/src/components/ContentList.tsx:574
 msgid "Trash"
 msgstr "Papirkurv"
@@ -22427,7 +22087,7 @@ msgstr "Papirkurv"
 msgid "Trash is empty"
 msgstr "Papirkurven er tom"
 
-#: packages/admin/src/components/comments/CommentInbox.tsx:637
+#: packages/admin/src/components/comments/CommentInbox.tsx:605
 msgid "Trash is empty."
 msgstr "Papirkurven er tom."
 
@@ -22443,12 +22103,8 @@ msgstr "Av/på-bryter (sann/usann)"
 msgid "Try a broader media type or clear your filters."
 msgstr ""
 
-#: packages/admin/src/components/comments/CommentInbox.tsx:648
+#: packages/admin/src/components/comments/CommentInbox.tsx:616
 msgid "Try a different search or collection filter."
-msgstr ""
-
-#: packages/admin/src/routes/bylines.tsx:475
-msgid "Try a different search or filter."
 msgstr ""
 
 #: packages/admin/src/components/ContentPickerModal.tsx:294
@@ -22481,7 +22137,7 @@ msgstr "Prøv igjen"
 msgid "Try Again"
 msgstr "Prøv igjen"
 
-#: packages/admin/src/router.tsx:1545
+#: packages/admin/src/router.tsx:1546
 msgid "Try again in a moment."
 msgstr ""
 
@@ -22510,10 +22166,6 @@ msgstr ""
 #: packages/admin/src/components/WordPressImport.tsx:1496
 msgid "Try Another URL"
 msgstr "Prøv en annen URL"
-
-#: packages/admin/src/components/Redirects.tsx:814
-msgid "Try changing or clearing your filters."
-msgstr ""
 
 #: packages/admin/src/components/ThemeMarketplaceBrowse.tsx:244
 #: packages/admin/src/components/ThemeMarketplaceDetail.tsx:143
@@ -22593,7 +22245,7 @@ msgstr ""
 #: packages/admin/src/components/FieldEditor.tsx:1708
 #: packages/admin/src/components/MediaLibrary.tsx:1237
 #: packages/admin/src/routes/byline-schema.tsx:229
-#: packages/admin/src/routes/bylines.tsx:378
+#: packages/admin/src/routes/bylines.tsx:236
 #: packages/plugins/forms/src/admin.tsx:1178
 msgid "Type"
 msgstr "Type"
@@ -22697,7 +22349,6 @@ msgid "Unique identifier (ULID)"
 msgstr "Unik identifikator (ULID)"
 
 #: packages/admin/src/components/dashboard/OpsWidgets.tsx:497
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1741
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:78
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:95
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:128
@@ -22732,7 +22383,8 @@ msgstr ""
 msgid "Unknown user"
 msgstr ""
 
-#: packages/admin/src/routes/bylines.tsx:96
+#: packages/admin/src/routes/bylines.tsx:34
+#: packages/admin/src/routes/bylines.tsx:240
 msgid "Unlinked"
 msgstr ""
 
@@ -22791,7 +22443,7 @@ msgid "Unpublish {itemLabel}?"
 msgstr ""
 
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:40
-#: packages/admin/src/router.tsx:2122
+#: packages/admin/src/router.tsx:2123
 msgid "Unpublished"
 msgstr "Avpublisert"
 
@@ -22840,7 +22492,7 @@ msgid "Unschedule"
 msgstr ""
 
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:42
-#: packages/admin/src/router.tsx:2207
+#: packages/admin/src/router.tsx:2208
 msgid "Unscheduled"
 msgstr "Ikke planlagt"
 
@@ -22920,11 +22572,11 @@ msgid "Update scheduled"
 msgstr ""
 
 #. placeholder {0}: editingDomain?.domain
-#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:399
+#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:428
 msgid "Update settings for {0}"
 msgstr "Oppdater innstillinger for {0}"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:105
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:112
 msgid "Update site settings"
 msgstr "Oppdater nettstedinnstillinger"
 
@@ -22942,7 +22594,7 @@ msgstr ""
 msgid "Update the profile for {0}."
 msgstr ""
 
-#: packages/admin/src/components/Redirects.tsx:246
+#: packages/admin/src/components/Redirects.tsx:240
 msgid "Update this redirect rule."
 msgstr "Oppdater denne omdirigeringsregelen."
 
@@ -23026,7 +22678,7 @@ msgstr "Last opp en eksportfil"
 msgid "Upload an image to get started"
 msgstr "Last opp et bilde for å komme i gang"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:75
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:82
 msgid "Upload and delete media"
 msgstr "Last opp og slett medier"
 
@@ -23082,8 +22734,8 @@ msgstr ""
 
 #: packages/admin/src/components/Settings.tsx:104
 #: packages/admin/src/components/settings/UploadSettings.tsx:113
-#: packages/admin/src/router.tsx:3453
-#: packages/admin/src/router.tsx:3454
+#: packages/admin/src/router.tsx:3461
+#: packages/admin/src/router.tsx:3462
 msgid "Upload rules"
 msgstr ""
 
@@ -23091,7 +22743,7 @@ msgstr ""
 msgid "Upload rules saved"
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:120
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:127
 msgid "Upload site packages and check whether they can be imported. Admin includes this; choose it instead of Admin to give an agent narrower access."
 msgstr ""
 
@@ -23227,7 +22879,7 @@ msgstr ""
 msgid "Use"
 msgstr ""
 
-#: packages/admin/src/components/Redirects.tsx:247
+#: packages/admin/src/components/Redirects.tsx:241
 msgid "Use [param] or [...rest] in paths for pattern matching."
 msgstr "Bruk [param] eller [...rest] i stier for mønstertilpasning."
 
@@ -23385,7 +23037,7 @@ msgid "User"
 msgstr "Bruker"
 
 #. placeholder {0}: manifest?.authMode
-#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:242
+#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:324
 msgid "User access is managed by an external provider ({0}). Self-signup domain settings are not available when using external authentication."
 msgstr "Brukertilgang administreres av en ekstern leverandør ({0}). Innstillinger for selvregistreringsdomene er ikke tilgjengelige ved bruk av ekstern autentisering."
 
@@ -23418,7 +23070,7 @@ msgstr ""
 #: packages/admin/src/components/Sidebar.tsx:678
 #: packages/admin/src/components/users/CompanyUsers.tsx:195
 #: packages/admin/src/components/users/UserList.tsx:74
-#: packages/admin/src/router.tsx:4050
+#: packages/admin/src/router.tsx:4058
 msgid "Users"
 msgstr "Brukere"
 
@@ -23426,11 +23078,11 @@ msgstr "Brukere"
 msgid "Users are not transferred. Choose the user on this site who should own each author’s content. Content of authors you don’t map will have no author."
 msgstr ""
 
-#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:48
+#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:50
 msgid "Users from <0>{domain}</0> will no longer be able to sign up without an invite. Existing users are not affected."
 msgstr ""
 
-#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:266
+#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:348
 msgid "Users with email addresses from these domains can sign up without an invite. They will be assigned the specified role automatically."
 msgstr "Brukere med e-postadresser fra disse domenene kan registrere seg uten en invitasjon. De tildeles automatisk den angitte rollen."
 
@@ -23570,8 +23222,8 @@ msgid "View"
 msgstr ""
 
 #. placeholder {0}: site.name
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:429
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:489
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:374
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:434
 msgid "View {0}"
 msgstr ""
 
@@ -23640,7 +23292,7 @@ msgstr ""
 msgid "Visitors can open the site, but search engines are asked not to index it. Go live when it's ready to be found."
 msgstr ""
 
-#: packages/admin/src/components/Redirects.tsx:797
+#: packages/admin/src/components/Redirects.tsx:784
 msgid "Visitors hitting these paths will see an error."
 msgstr "Besøkende som åpner disse stiene, vil se en feil."
 
@@ -23750,13 +23402,13 @@ msgstr ""
 msgid "Webhook URL (optional)"
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:164
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:171
 msgid "Webhooks"
 msgstr ""
 
 #: packages/admin/src/components/MarketplacePluginDetail.tsx:247
 #: packages/admin/src/components/RegistryPluginDetail.tsx:790
-#: packages/admin/src/routes/bylines.tsx:381
+#: packages/admin/src/routes/bylines.tsx:244
 msgid "Website"
 msgstr "Nettsted"
 
@@ -24013,7 +23665,7 @@ msgstr "Widget oppdatert"
 #: packages/admin/src/components/Sidebar.tsx:594
 #: packages/admin/src/components/Widgets.tsx:456
 #: packages/admin/src/components/WordPressImport.tsx:1241
-#: packages/admin/src/router.tsx:3870
+#: packages/admin/src/router.tsx:3878
 msgid "Widgets"
 msgstr "Widgeter"
 
@@ -24094,10 +23746,6 @@ msgstr ""
 
 #: packages/admin/src/components/editor/HtmlBlockNode.tsx:67
 msgid "Write JavaScript…"
-msgstr ""
-
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1182
-msgid "Write the invitation once and send it to everyone from your own email. Each person signs in with Google using the address it was sent to."
 msgstr ""
 
 #: packages/admin/src/components/Widgets.tsx:990
@@ -24252,7 +23900,7 @@ msgstr ""
 msgid "You need admin permissions to view this page."
 msgstr ""
 
-#: packages/admin/src/router.tsx:3387
+#: packages/admin/src/router.tsx:3398
 msgid "You need Editor permissions to moderate comments."
 msgstr "Du trenger redaktørtillatelser for å moderere kommentarer."
 
@@ -24304,11 +23952,6 @@ msgstr ""
 
 #: packages/admin/src/components/notifications/NotificationsBell.tsx:263
 msgid "You're all caught up"
-msgstr ""
-
-#. placeholder {0}: org.name
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1132
-msgid "You're invited to {0}'s website"
 msgstr ""
 
 #: packages/admin/src/locales/emails.ts:127
@@ -24435,11 +24078,11 @@ msgstr ""
 msgid "Your earlier edits weren’t kept"
 msgstr ""
 
-#: packages/admin/src/router.tsx:1288
+#: packages/admin/src/router.tsx:1289
 msgid "Your edits are still on this page. Reload it to edit with others."
 msgstr ""
 
-#: packages/admin/src/router.tsx:1509
+#: packages/admin/src/router.tsx:1510
 msgid "Your edits couldn’t be saved, so this didn’t run. Try again."
 msgstr ""
 
@@ -24463,7 +24106,7 @@ msgstr "Instagram-brukernavnet ditt"
 msgid "Your last edits weren’t saved"
 msgstr ""
 
-#: packages/admin/src/router.tsx:1321
+#: packages/admin/src/router.tsx:1322
 msgid "Your latest edits couldn’t be saved"
 msgstr ""
 
@@ -24499,11 +24142,11 @@ msgstr ""
 msgid "Your Role"
 msgstr "Rollen din"
 
-#: packages/admin/src/router.tsx:2732
+#: packages/admin/src/router.tsx:2733
 msgid "Your role can edit your own entries only while they are drafts."
 msgstr ""
 
-#: packages/admin/src/router.tsx:2733
+#: packages/admin/src/router.tsx:2734
 msgid "Your role can't edit this entry."
 msgstr ""
 
@@ -24554,15 +24197,15 @@ msgstr "Twitter/X-brukernavnet ditt (f.eks. @username)"
 msgid "Your unsaved changes will be lost."
 msgstr ""
 
-#: packages/admin/src/router.tsx:1311
+#: packages/admin/src/router.tsx:1312
 msgid "Your unsaved edits are in a recovery revision"
 msgstr ""
 
-#: packages/admin/src/router.tsx:1296
+#: packages/admin/src/router.tsx:1297
 msgid "Your unsaved edits are in a recovery revision. Reload the page to edit with others."
 msgstr ""
 
-#: packages/admin/src/router.tsx:1300
+#: packages/admin/src/router.tsx:1301
 msgid "Your unsaved edits couldn’t be kept"
 msgstr ""
 

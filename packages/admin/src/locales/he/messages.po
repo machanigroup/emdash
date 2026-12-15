@@ -159,14 +159,9 @@ msgid "{0, plural, one {# comment imported} other {# comments imported}}"
 msgstr "{0, plural, one {תגובה אחת יובאה} two {שתי תגובות יובאו} other {# תגובות יובאו}}"
 
 #. placeholder {0}: result.affected
-#: packages/admin/src/router.tsx:3364
+#: packages/admin/src/router.tsx:3370
 msgid "{0, plural, one {# comment updated} other {# comments updated}}"
 msgstr "{0, plural, one {תגובה אחת עודכנה} two {שתי תגובות עודכנו} other {# תגובות עודכנו}}"
-
-#. placeholder {0}: comments.length
-#: packages/admin/src/components/comments/CommentInbox.tsx:407
-msgid "{0, plural, one {# comment} other {# comments}}"
-msgstr "{0, plural, one {תגובה אחת} two {שתי תגובות} other {# תגובות}}"
 
 #. placeholder {0}: result.errors.length
 #: packages/admin/src/components/WordPressImport.tsx:2366
@@ -245,8 +240,8 @@ msgstr "{0, plural, one {תיקייה אחת נטענה} two {שתי תיקיו�
 
 #. placeholder {0}: item.count
 #. placeholder {0}: redirect.hits
-#: packages/admin/src/components/Redirects.tsx:382
-#: packages/admin/src/components/Redirects.tsx:505
+#: packages/admin/src/components/Redirects.tsx:376
+#: packages/admin/src/components/Redirects.tsx:704
 msgid "{0, plural, one {# hit} other {# hits}}"
 msgstr ""
 
@@ -359,7 +354,7 @@ msgid "{0, plural, one {# post} other {# posts}}"
 msgstr "{0, plural, one {פוסט אחד} two {שני פוסטים} other {# פוסטים}}"
 
 #. placeholder {0}: loopRedirectIds.size
-#: packages/admin/src/components/Redirects.tsx:793
+#: packages/admin/src/components/Redirects.tsx:780
 msgid "{0, plural, one {# redirect is part of a loop.} other {# redirects are part of a loop.}}"
 msgstr "{0, plural, one {הפניה אחת היא חלק מלולאה.} two {שתי הפניות הן חלק מלולאה.} other {# הפניות הן חלק מלולאה.}}"
 
@@ -472,19 +467,9 @@ msgstr "{0, plural, one {הוספת קובץ אחד} two {הוספת שני קב
 msgid "{0, plural, one {Add # image} other {Add # images}}"
 msgstr "{0, plural, one {הוספת תמונה אחת} two {הוספת שתי תמונות} other {הוספת # תמונות}}"
 
-#. placeholder {0}: parsed.valid.length
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1339
-msgid "{0, plural, one {Add # member} other {Add # members}}"
-msgstr ""
-
 #. placeholder {0}: selectedItems.length
 #: packages/admin/src/components/MediaPickerModal.tsx:969
 msgid "{0, plural, one {Add # video} other {Add # videos}}"
-msgstr ""
-
-#. placeholder {0}: parsed.valid.length
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1335
-msgid "{0, plural, one {Add and email # person} other {Add and email # people}}"
 msgstr ""
 
 #. placeholder {0}: bounds.min
@@ -496,11 +481,6 @@ msgstr "{0, plural, one {תו אחד לפחות} two {שני תווים לפחו
 #: packages/admin/src/components/editor/TableControls.tsx:230
 msgid "{0, plural, one {Column deleted} other {# columns deleted}}"
 msgstr "{0, plural, one {עמודה נמחקה} two {שתי עמודות נמחקו} other {# עמודות נמחקו}}"
-
-#. placeholder {0}: member.siteRoles.length
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:890
-msgid "{0, plural, one {Differs on # site} other {Differs on # sites}}"
-msgstr ""
 
 #. placeholder {0}: data.draftCount
 #: packages/admin/src/components/dashboard/OpsWidgets.tsx:278
@@ -533,7 +513,7 @@ msgid "{0, plural, one {One more entry is not shown.} other {# more entries are 
 msgstr ""
 
 #. placeholder {0}: bulkDeleteIds.length
-#: packages/admin/src/components/comments/CommentInbox.tsx:492
+#: packages/admin/src/components/comments/CommentInbox.tsx:475
 msgid "{0, plural, one {Permanently delete # comment? This cannot be undone.} other {Permanently delete # comments? This cannot be undone.}}"
 msgstr ""
 
@@ -682,12 +662,6 @@ msgstr "{0} פריטים ייובאו"
 msgid "{0} loses \"{1}\" on {2} from their next request. Their role stays."
 msgstr ""
 
-#. placeholder {0}: removing?.name || removing?.email || ""
-#. placeholder {1}: org.name
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1042
-msgid "{0} loses access to every site in {1}, including any API tokens they created there."
-msgstr ""
-
 #. placeholder {0}: removing ? memberName(removing) : ""
 #. placeholder {1}: org.name
 #: packages/admin/src/components/users/CompanyUsers.tsx:467
@@ -742,17 +716,17 @@ msgid "{0} of {1} steps · {2} of {3}"
 msgstr "{0} מתוך {1} שלבים · {2} מתוך {3}"
 
 #. placeholder {0}: failedIds.length
-#: packages/admin/src/router.tsx:910
+#: packages/admin/src/router.tsx:911
 msgid "{0} of {total} could not be deleted"
 msgstr "לא ניתן למחוק {0} מתוך {total}"
 
 #. placeholder {0}: failedIds.length
-#: packages/admin/src/router.tsx:866
+#: packages/admin/src/router.tsx:867
 msgid "{0} of {total} could not be published"
 msgstr "לא ניתן לפרסם {0} מתוך {total}"
 
 #. placeholder {0}: failedIds.length
-#: packages/admin/src/router.tsx:889
+#: packages/admin/src/router.tsx:890
 msgid "{0} of {total} could not be updated"
 msgstr "לא ניתן לעדכן {0} מתוך {total}"
 
@@ -1223,7 +1197,7 @@ msgstr ""
 msgid "{name} (default)"
 msgstr ""
 
-#: packages/admin/src/router.tsx:1356
+#: packages/admin/src/router.tsx:1357
 msgid "{name} changed this entry"
 msgstr ""
 
@@ -1734,11 +1708,11 @@ msgstr "{widgetType} באזור {areaName}"
 msgid "{words, plural, one {# word} other {# words}}"
 msgstr "{words, plural, one {מילה אחת} two {שתי מילים} other {# מילים}}"
 
-#: packages/admin/src/components/Redirects.tsx:266
+#: packages/admin/src/components/Redirects.tsx:260
 msgid "/new-page or /articles/[slug]"
 msgstr "/new-page או /articles/[slug]"
 
-#: packages/admin/src/components/Redirects.tsx:254
+#: packages/admin/src/components/Redirects.tsx:248
 msgid "/old-page or /blog/[slug]"
 msgstr "/old-page או /blog/[slug]"
 
@@ -1813,7 +1787,7 @@ msgstr ""
 msgid "1 post updated"
 msgstr "פוסט אחד עודכן"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:44
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:51
 msgid "1 year"
 msgstr "שנה אחת"
 
@@ -1849,23 +1823,23 @@ msgstr "3. גללו אל \"סיסמאות יישום\""
 msgid "3. Select \"All content\""
 msgstr "3. בחרו \"כל התוכן\""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:42
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:49
 msgid "30 days"
 msgstr "30 ימים"
 
-#: packages/admin/src/components/Redirects.tsx:284
+#: packages/admin/src/components/Redirects.tsx:278
 msgid "301 Permanent"
 msgstr "301 קבועה"
 
-#: packages/admin/src/components/Redirects.tsx:285
+#: packages/admin/src/components/Redirects.tsx:279
 msgid "302 Temporary"
 msgstr "302 זמנית"
 
-#: packages/admin/src/components/Redirects.tsx:286
+#: packages/admin/src/components/Redirects.tsx:280
 msgid "307 Temporary (Strict)"
 msgstr "307 זמנית (מחמירה)"
 
-#: packages/admin/src/components/Redirects.tsx:287
+#: packages/admin/src/components/Redirects.tsx:281
 msgid "308 Permanent (Strict)"
 msgstr "308 קבועה (מחמירה)"
 
@@ -1881,15 +1855,15 @@ msgstr "4. לחצו על \"הורדת קובץ ייצוא\""
 msgid "4. Enter \"EmDash\" and click \"Add New\""
 msgstr "4. הזינו \"EmDash\" ולחצו על \"הוספה חדשה\""
 
-#: packages/admin/src/components/Redirects.tsx:768
+#: packages/admin/src/components/Redirects.tsx:755
 msgid "404 Errors"
 msgstr "שגיאות 404"
 
-#: packages/admin/src/components/Redirects.tsx:288
+#: packages/admin/src/components/Redirects.tsx:282
 msgid "410 Content Deleted (Gone)"
 msgstr "410 תוכן נמחק (נעלם)"
 
-#: packages/admin/src/components/Redirects.tsx:289
+#: packages/admin/src/components/Redirects.tsx:283
 msgid "451 Unavailable for legal reasons"
 msgstr "451 לא זמין מסיבות משפטיות"
 
@@ -1901,11 +1875,11 @@ msgstr "5. העתיקו את הסיסמה שנוצרה"
 msgid "5. Upload the file here"
 msgstr "5. העלו את הקובץ כאן"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:41
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:48
 msgid "7 days"
 msgstr "7 ימים"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:43
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:50
 msgid "90 days"
 msgstr "90 ימים"
 
@@ -1971,7 +1945,7 @@ msgstr "קובץ מדיה גדול יותר ממה שהאתר הזה מקבל"
 msgid "A media file is missing from the package"
 msgstr "קובץ מדיה חסר בחבילה"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:210
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:163
 msgid "A member's role here applies to every site in the company, unless a site gives them a different role."
 msgstr ""
 
@@ -2034,7 +2008,7 @@ msgstr ""
 msgid "A short description of your site"
 msgstr "תיאור קצר של האתר שלכם"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:778
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:723
 msgid "A site that isn't online answers every request with \"Site not found\", and nobody can manage it until it is back online."
 msgstr ""
 
@@ -2114,7 +2088,7 @@ msgid "Accept & Update"
 msgstr "אישור ועדכון"
 
 #: packages/admin/src/locales/emails.ts:152
-#: packages/admin/src/router.tsx:558
+#: packages/admin/src/router.tsx:559
 msgid "Accept invitation"
 msgstr ""
 
@@ -2145,7 +2119,7 @@ msgstr ""
 msgid "Access denied"
 msgstr "הגישה נדחתה"
 
-#: packages/admin/src/router.tsx:3386
+#: packages/admin/src/router.tsx:3397
 msgid "Access Denied"
 msgstr "הגישה נדחתה"
 
@@ -2181,22 +2155,21 @@ msgid "Action"
 msgstr ""
 
 #: packages/admin/src/components/BlockListField.tsx:751
-#: packages/admin/src/components/comments/CommentInbox.tsx:372
+#: packages/admin/src/components/comments/CommentInbox.tsx:233
 #: packages/admin/src/components/ContentList.tsx:851
 #: packages/admin/src/components/ContentList.tsx:994
 #: packages/admin/src/components/ContentTypeList.tsx:227
 #: packages/admin/src/components/multisite/AccessSection.tsx:184
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:414
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:977
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1700
-#: packages/admin/src/components/Redirects.tsx:362
-#: packages/admin/src/components/Redirects.tsx:844
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:359
+#: packages/admin/src/components/Redirects.tsx:356
 #: packages/admin/src/components/RelationList.tsx:99
+#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:286
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:367
 #: packages/admin/src/components/TaxonomyManager.tsx:1329
 #: packages/admin/src/components/users/CompanyUsers.tsx:365
 #: packages/admin/src/components/users/CompanyUsers.tsx:756
 #: packages/admin/src/routes/byline-schema.tsx:238
-#: packages/admin/src/routes/bylines.tsx:384
+#: packages/admin/src/routes/bylines.tsx:252
 #: packages/plugins/forms/src/admin.tsx:461
 #: packages/plugins/forms/src/admin.tsx:1677
 msgid "Actions"
@@ -2212,7 +2185,7 @@ msgstr "פעולות"
 #: packages/admin/src/components/users/CompanyUsers.tsx:431
 #: packages/admin/src/components/users/CompanyUsers.tsx:784
 #: packages/admin/src/routes/byline-schema.tsx:422
-#: packages/admin/src/routes/bylines.tsx:441
+#: packages/admin/src/routes/bylines.tsx:257
 msgid "Actions for {0}"
 msgstr ""
 
@@ -2230,12 +2203,12 @@ msgstr ""
 msgid "Actions for {title}"
 msgstr ""
 
-#: packages/admin/src/components/comments/CommentInbox.tsx:591
+#: packages/admin/src/components/comments/CommentInbox.tsx:540
 msgid "Actions for comment by {author}"
 msgstr ""
 
 #. placeholder {0}: redirect.source
-#: packages/admin/src/components/Redirects.tsx:525
+#: packages/admin/src/components/Redirects.tsx:611
 msgid "Actions for redirect {0}"
 msgstr ""
 
@@ -2420,8 +2393,8 @@ msgstr "הוספת קישור מותאם אישית"
 msgid "Add dark mode variant"
 msgstr "הוספת גרסה למצב כהה"
 
-#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:287
-#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:384
+#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:369
+#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:413
 msgid "Add Domain"
 msgstr "הוספת דומיין"
 
@@ -2508,21 +2481,9 @@ msgstr "הוספת קישור"
 msgid "Add links to build your navigation menu"
 msgstr "הוסיפו קישורים לבניית תפריט הניווט שלכם"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1027
-msgid "Add member"
-msgstr ""
-
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1174
-msgid "Add members"
-msgstr ""
-
 #: packages/admin/src/components/AllowedTypesEditor.tsx:196
 msgid "Add MIME type or extension"
 msgstr "הוספת סוג MIME או סיומת"
-
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1322
-msgid "Add more"
-msgstr ""
 
 #: packages/admin/src/components/ContentList.tsx:557
 msgid "Add New"
@@ -2537,16 +2498,6 @@ msgstr "הוספת תיקייה חדשה"
 #: packages/admin/src/components/SeoPanel.tsx:366
 msgid "Add noindex meta tag"
 msgstr "הוספת תגית meta מסוג noindex"
-
-#. placeholder {0}: org.name
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1184
-msgid "Add one address or many. Each person gets their own invitation email; people without an account are invited to create one and join {0}."
-msgstr ""
-
-#. placeholder {0}: org.name
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1185
-msgid "Add one address or many. People without an account are invited to create one and join {0}."
-msgstr ""
 
 #: packages/admin/src/components/PortableTextEditor.tsx:2483
 msgid "Add one or more link buttons"
@@ -2591,13 +2542,13 @@ msgstr "הוספת הנבחרים"
 msgid "Add SEO metadata fields (title, description, image) and include in sitemap"
 msgstr "הוספת שדות מטא-נתונים של SEO (כותרת, תיאור, תמונה) והכללה במפת האתר"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:523
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:601
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:672
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:468
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:546
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:617
 msgid "Add site"
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:135
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:142
 msgid "Add sites and companies, and change a site's name, hostnames, logo and status."
 msgstr ""
 
@@ -2647,7 +2598,6 @@ msgid "Add your social media profiles. These are available to your site's theme 
 msgstr "הוסיפו את פרופילי המדיה החברתית שלכם. הם זמינים לערכת העיצוב של האתר שלכם וניתן להציגם בכותרות עליונות, תחתונות או בביוגרפיות כותבים/ות."
 
 #: packages/admin/src/components/BulkTagDialog.tsx:66
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1382
 #: packages/admin/src/components/settings/RestoreBackupSection.tsx:84
 #: packages/admin/src/components/users/CompanyUsers.tsx:938
 msgid "Added"
@@ -2655,10 +2605,6 @@ msgstr "נוסף"
 
 #: packages/admin/src/components/revisions/change-labels.ts:133
 msgid "Added “{snippet}”"
-msgstr ""
-
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1371
-msgid "Added (email sent)"
 msgstr ""
 
 #: packages/admin/src/components/revisions/change-labels.ts:121
@@ -2727,22 +2673,15 @@ msgstr ""
 msgid "Added:"
 msgstr ""
 
-#. placeholder {0}: progress.done + 1
-#. placeholder {1}: progress.total
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1304
-msgid "Adding {0} of {1}..."
-msgstr ""
-
 #: packages/admin/src/components/settings/SecuritySettings.tsx:253
 msgid "Adding a passkey needs a sign-in from the last 5 minutes."
 msgstr ""
 
 #: packages/admin/src/components/MediaStorageImportDialog.tsx:267
 #: packages/admin/src/components/MenuEditor.tsx:674
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:672
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1333
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:617
 #: packages/admin/src/components/multisite/TeamsSection.tsx:364
-#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:384
+#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:413
 msgid "Adding..."
 msgstr "בהוספה..."
 
@@ -2775,7 +2714,7 @@ msgid "admin"
 msgstr "ניהול"
 
 #: packages/admin/src/components/multisite/AccessSection.tsx:66
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:174
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:181
 msgid "Admin"
 msgstr "מנהל/ת"
 
@@ -2881,7 +2820,7 @@ msgid "All authors"
 msgstr "כל הכותבים/ות"
 
 #: packages/admin/src/components/BylineFilter.tsx:104
-#: packages/admin/src/routes/bylines.tsx:364
+#: packages/admin/src/routes/bylines.tsx:358
 msgid "All bylines"
 msgstr "כל הקרדיטים"
 
@@ -2897,7 +2836,7 @@ msgstr ""
 msgid "All clear"
 msgstr ""
 
-#: packages/admin/src/components/comments/CommentInbox.tsx:189
+#: packages/admin/src/components/comments/CommentInbox.tsx:176
 #: packages/admin/src/components/multisite/RolesSection.tsx:337
 msgid "All collections"
 msgstr "כל האוספים"
@@ -2959,14 +2898,14 @@ msgid "All sources"
 msgstr "כל המקורות"
 
 #: packages/admin/src/components/ContentList.tsx:1085
-#: packages/admin/src/components/Redirects.tsx:723
+#: packages/admin/src/components/Redirects.tsx:831
 #: packages/plugins/forms/src/admin.tsx:1555
 msgid "All statuses"
 msgstr "כל הסטטוסים"
 
 #: packages/admin/src/components/MediaLibrary.tsx:977
 #: packages/admin/src/components/MediaPickerModal.tsx:440
-#: packages/admin/src/components/Redirects.tsx:730
+#: packages/admin/src/components/Redirects.tsx:840
 msgid "All types"
 msgstr "כל הסוגים"
 
@@ -2983,7 +2922,7 @@ msgid "Allow multiple references"
 msgstr "אפשר קישורים מרובים"
 
 #: packages/admin/src/components/Settings.tsx:132
-#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:220
+#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:302
 msgid "Allow users from specific domains to sign up"
 msgstr "אפשרו למשתמשים מדומיינים מסוימים להירשם"
 
@@ -2996,8 +2935,9 @@ msgstr "אפשרו למבקרים להשאיר תגובות על תוכן האו
 msgid "Allowed block types"
 msgstr "סוגי בלוקים מותרים"
 
-#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:265
-#: packages/admin/src/router.tsx:3516
+#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:347
+#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:376
+#: packages/admin/src/router.tsx:3524
 msgid "Allowed Domains"
 msgstr "דומיינים מורשים"
 
@@ -3112,11 +3052,11 @@ msgstr ""
 #: packages/admin/src/components/review/EntryReviewBar.tsx:148
 #: packages/admin/src/components/review/ReviewQueue.tsx:46
 #: packages/admin/src/components/review/ReviewQueue.tsx:47
-#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:161
-#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:191
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:309
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:310
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:617
+#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:180
+#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:210
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:414
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:415
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:657
 #: packages/admin/src/components/settings/BackupSettings.tsx:105
 #: packages/admin/src/components/settings/BackupSettings.tsx:125
 #: packages/admin/src/components/settings/BackupSettings.tsx:168
@@ -3152,22 +3092,22 @@ msgstr ""
 #: packages/admin/src/components/TaxonomySidebar.tsx:712
 #: packages/admin/src/components/TaxonomySidebar.tsx:875
 #: packages/admin/src/components/ThemeMarketplaceBrowse.tsx:114
-#: packages/admin/src/router.tsx:815
-#: packages/admin/src/router.tsx:841
-#: packages/admin/src/router.tsx:1069
-#: packages/admin/src/router.tsx:1301
-#: packages/admin/src/router.tsx:1467
-#: packages/admin/src/router.tsx:1535
-#: packages/admin/src/router.tsx:1925
-#: packages/admin/src/router.tsx:2103
-#: packages/admin/src/router.tsx:2128
-#: packages/admin/src/router.tsx:2215
-#: packages/admin/src/router.tsx:2247
-#: packages/admin/src/router.tsx:2268
-#: packages/admin/src/router.tsx:3336
-#: packages/admin/src/router.tsx:3372
-#: packages/admin/src/router.tsx:4146
-#: packages/admin/src/router.tsx:4340
+#: packages/admin/src/router.tsx:816
+#: packages/admin/src/router.tsx:842
+#: packages/admin/src/router.tsx:1070
+#: packages/admin/src/router.tsx:1302
+#: packages/admin/src/router.tsx:1468
+#: packages/admin/src/router.tsx:1536
+#: packages/admin/src/router.tsx:1926
+#: packages/admin/src/router.tsx:2104
+#: packages/admin/src/router.tsx:2129
+#: packages/admin/src/router.tsx:2216
+#: packages/admin/src/router.tsx:2248
+#: packages/admin/src/router.tsx:2269
+#: packages/admin/src/router.tsx:3342
+#: packages/admin/src/router.tsx:3378
+#: packages/admin/src/router.tsx:4154
+#: packages/admin/src/router.tsx:4348
 #: packages/admin/src/routes/byline-schema.tsx:143
 msgid "An error occurred"
 msgstr "אירעה שגיאה"
@@ -3221,7 +3161,7 @@ msgstr "ייבוא אחר כבר משתמש בחבילה הזו."
 msgid "Another menu already uses this name. Enter a different one."
 msgstr ""
 
-#: packages/admin/src/components/Redirects.tsx:185
+#: packages/admin/src/components/Redirects.tsx:179
 msgid "Another redirect already uses this source path. Enter a different one."
 msgstr ""
 
@@ -3292,9 +3232,10 @@ msgstr ""
 
 #: packages/admin/src/components/Settings.tsx:150
 #: packages/admin/src/components/Settings.tsx:154
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:287
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:434
-#: packages/admin/src/router.tsx:3530
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:392
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:538
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:540
+#: packages/admin/src/router.tsx:3538
 msgid "API Tokens"
 msgstr "אסימוני API"
 
@@ -3356,8 +3297,8 @@ msgid "Approvals needed to publish"
 msgstr ""
 
 #: packages/admin/src/components/comments/CommentDetail.tsx:151
-#: packages/admin/src/components/comments/CommentInbox.tsx:307
-#: packages/admin/src/components/comments/CommentInbox.tsx:584
+#: packages/admin/src/components/comments/CommentInbox.tsx:351
+#: packages/admin/src/components/comments/CommentInbox.tsx:533
 #: packages/admin/src/components/multisite/RolesSection.tsx:54
 #: packages/admin/src/components/review/EntryReviewBar.tsx:297
 #: packages/admin/src/components/settings/transfer/ApprovalsSection.tsx:118
@@ -3385,7 +3326,7 @@ msgstr "אשרו באמצעות הפנים, טביעת האצבע, ה-PIN או �
 msgid "approved"
 msgstr "אושרה"
 
-#: packages/admin/src/components/comments/CommentInbox.tsx:257
+#: packages/admin/src/components/comments/CommentInbox.tsx:301
 #: packages/admin/src/components/review/EntryReviewBar.tsx:98
 #: packages/admin/src/components/review/EntryReviewBar.tsx:166
 msgid "Approved"
@@ -3555,9 +3496,9 @@ msgstr "שמע"
 
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:296
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:546
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:169
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:176
 #: packages/admin/src/components/Sidebar.tsx:661
-#: packages/admin/src/router.tsx:3907
+#: packages/admin/src/router.tsx:3915
 msgid "Audit history"
 msgstr ""
 
@@ -3585,6 +3526,7 @@ msgid "Authentication was cancelled or timed out. Please try again."
 msgstr "האימות בוטל או שתם זמנו. נסו שוב."
 
 #: packages/admin/src/components/comments/CommentDetail.tsx:80
+#: packages/admin/src/components/comments/CommentInbox.tsx:203
 #: packages/admin/src/components/ContentSettingsPanel.tsx:1535
 #: packages/admin/src/components/RelationForm.tsx:395
 #: packages/admin/src/components/users/roleDefinitions.ts:30
@@ -3608,7 +3550,7 @@ msgstr "ההרשאה נכשלה"
 msgid "Authorize"
 msgstr "מתן הרשאה"
 
-#: packages/admin/src/router.tsx:569
+#: packages/admin/src/router.tsx:570
 msgid "Authorize device"
 msgstr ""
 
@@ -3638,11 +3580,11 @@ msgstr ""
 msgid "Authors will be assigned to users on this site"
 msgstr "המחברים ישויכו למשתמשים באתר הזה"
 
-#: packages/admin/src/components/Redirects.tsx:478
+#: packages/admin/src/components/Redirects.tsx:597
 msgid "auto"
 msgstr "אוטומטי"
 
-#: packages/admin/src/components/Redirects.tsx:730
+#: packages/admin/src/components/Redirects.tsx:840
 msgid "Auto (slug change)"
 msgstr "אוטומטי (שינוי slug)"
 
@@ -3684,7 +3626,7 @@ msgstr ""
 msgid "Autoresponder subject and body are required"
 msgstr ""
 
-#: packages/admin/src/router.tsx:2070
+#: packages/admin/src/router.tsx:2071
 msgid "Autosave failed"
 msgstr "שמירה אוטומטית נכשלה"
 
@@ -3796,7 +3738,7 @@ msgstr "הגדרות הגיבוי נשמרו"
 
 #: packages/admin/src/components/Settings.tsx:174
 #: packages/admin/src/components/settings/BackupSettings.tsx:145
-#: packages/admin/src/router.tsx:3568
+#: packages/admin/src/router.tsx:3576
 msgid "Backups"
 msgstr "גיבויים"
 
@@ -3833,6 +3775,7 @@ msgid "Bing Verification"
 msgstr "אימות Bing"
 
 #: packages/admin/src/components/BylineFormDialog.tsx:457
+#: packages/admin/src/routes/bylines.tsx:229
 msgid "Bio"
 msgstr "ביוגרפיה"
 
@@ -3977,16 +3920,16 @@ msgstr ""
 msgid "Buttons"
 msgstr ""
 
-#: packages/admin/src/routes/bylines.tsx:556
+#: packages/admin/src/routes/bylines.tsx:409
 msgid "byline"
 msgstr "קרדיט"
 
 #: packages/admin/src/components/BylineCreditsEditor.tsx:239
-#: packages/admin/src/routes/bylines.tsx:376
+#: packages/admin/src/routes/bylines.tsx:216
 msgid "Byline"
 msgstr "קרדיט"
 
-#: packages/admin/src/routes/bylines.tsx:298
+#: packages/admin/src/routes/bylines.tsx:210
 msgid "Byline created"
 msgstr "הקרדיט נוצר"
 
@@ -3995,7 +3938,7 @@ msgstr "הקרדיט נוצר"
 msgid "Byline credits"
 msgstr "שיוכי קרדיטים"
 
-#: packages/admin/src/routes/bylines.tsx:224
+#: packages/admin/src/routes/bylines.tsx:139
 msgid "Byline deleted"
 msgstr "הקרדיט נמחק"
 
@@ -4015,16 +3958,16 @@ msgid "Byline fields"
 msgstr "שדות קרדיט"
 
 #: packages/admin/src/routes/byline-schema.tsx:210
-#: packages/admin/src/routes/bylines.tsx:341
+#: packages/admin/src/routes/bylines.tsx:319
 msgid "Byline schema"
 msgstr "סכמת קרדיטים"
 
 #: packages/admin/src/components/Sidebar.tsx:675
-#: packages/admin/src/router.tsx:4083
+#: packages/admin/src/router.tsx:4091
 msgid "Byline Schema"
 msgstr "סכמת קרדיטים"
 
-#: packages/admin/src/routes/bylines.tsx:298
+#: packages/admin/src/routes/bylines.tsx:210
 msgid "Byline updated"
 msgstr "הקרדיט עודכן"
 
@@ -4035,8 +3978,9 @@ msgstr "הקרדיט עודכן"
 #: packages/admin/src/components/settings/transfer/labels.ts:79
 #: packages/admin/src/components/Sidebar.tsx:608
 #: packages/admin/src/lib/editor-sections.ts:34
-#: packages/admin/src/router.tsx:4072
-#: packages/admin/src/routes/bylines.tsx:305
+#: packages/admin/src/router.tsx:4080
+#: packages/admin/src/routes/bylines.tsx:283
+#: packages/admin/src/routes/bylines.tsx:330
 msgid "Bylines"
 msgstr "קרדיטים"
 
@@ -4056,7 +4000,7 @@ msgstr "שפת C++"
 #: packages/admin/src/components/ContentTypeEditor.tsx:613
 #: packages/admin/src/components/dashboard/OpsWidgets.tsx:258
 #: packages/admin/src/components/Sidebar.tsx:504
-#: packages/admin/src/router.tsx:647
+#: packages/admin/src/router.tsx:648
 #: packages/admin/src/routes/calendar.tsx:290
 msgid "Calendar"
 msgstr "לוח שנה"
@@ -4143,10 +4087,9 @@ msgstr ""
 #: packages/admin/src/components/MenuList.tsx:238
 #: packages/admin/src/components/multisite/AccessSection.tsx:470
 #: packages/admin/src/components/multisite/GroupBulkEditDialog.tsx:178
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:315
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:670
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:799
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1326
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:260
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:615
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:744
 #: packages/admin/src/components/multisite/OrganizationsPage.tsx:204
 #: packages/admin/src/components/multisite/RolesSection.tsx:504
 #: packages/admin/src/components/multisite/SiteSettingsFields.tsx:216
@@ -4156,14 +4099,14 @@ msgstr ""
 #: packages/admin/src/components/PortableTextEditor.tsx:4795
 #: packages/admin/src/components/PortableTextEditor.tsx:5546
 #: packages/admin/src/components/PublishingDateTimeEditor.tsx:386
-#: packages/admin/src/components/Redirects.tsx:306
+#: packages/admin/src/components/Redirects.tsx:300
 #: packages/admin/src/components/RelationDialog.tsx:72
 #: packages/admin/src/components/releases/ReleaseFormDialog.tsx:146
 #: packages/admin/src/components/SectionPickerModal.tsx:131
 #: packages/admin/src/components/Sections.tsx:300
-#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:277
-#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:420
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:336
+#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:359
+#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:449
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:441
 #: packages/admin/src/components/settings/ChangeDomainDialog.tsx:216
 #: packages/admin/src/components/settings/ItDashboardTokens.tsx:105
 #: packages/admin/src/components/settings/SecuritySettings.tsx:194
@@ -4194,9 +4137,6 @@ msgstr "ביטול {0}"
 msgid "Cancel import"
 msgstr "ביטול הייבוא"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1659
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1660
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1780
 #: packages/admin/src/components/users/CompanyUsers.tsx:792
 msgid "Cancel invitation"
 msgstr ""
@@ -4300,7 +4240,7 @@ msgstr "שינוי"
 msgid "Change <0>{0}</0> from <1>{1}</1> to <2>{2}</2>? They will lose access to higher-level features."
 msgstr "האם לשנות את <0>{0}</0> מ-<1>{1}</1> ל-<2>{2}</2>? הם יאבדו גישה לתכונות ברמה גבוהה יותר."
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:160
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:167
 msgid "Change deployment settings such as the invitation email."
 msgstr ""
 
@@ -4333,7 +4273,7 @@ msgstr "שינוי תמונה"
 msgid "Change Logo"
 msgstr "שינוי לוגו"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:140
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:147
 msgid "Change members and their roles, invitations and custom roles, and sign people out."
 msgstr ""
 
@@ -4441,7 +4381,7 @@ msgstr "יומן שינויים"
 msgid "Changes apply everywhere this byline appears."
 msgstr "השינויים חלים בכל מקום שבו הקרדיט הזה מופיע."
 
-#: packages/admin/src/router.tsx:2146
+#: packages/admin/src/router.tsx:2147
 msgid "Changes discarded"
 msgstr "השינויים בוטלו"
 
@@ -4868,7 +4808,6 @@ msgstr "ניקוי שהושלמו"
 #: packages/admin/src/components/ToolbarFilters.tsx:83
 #: packages/admin/src/components/users/UserList.tsx:140
 #: packages/admin/src/lib/block-strings.tsx:11
-#: packages/admin/src/routes/bylines.tsx:491
 msgid "Clear filters"
 msgstr "ניקוי מסננים"
 
@@ -4998,7 +4937,7 @@ msgstr ""
 
 #: packages/admin/src/components/ContentTypeList.tsx:415
 #: packages/admin/src/components/editor/IframeBlockNode.tsx:41
-#: packages/admin/src/components/Redirects.tsx:837
+#: packages/admin/src/components/Redirects.tsx:659
 msgid "Code"
 msgstr "קוד"
 
@@ -5048,9 +4987,9 @@ msgstr "באוסף “{0}” יש פריטים"
 msgid "Collection “{0}” was created on this site"
 msgstr "האוסף “{0}” נוצר באתר הזה"
 
-#: packages/admin/src/router.tsx:930
-#: packages/admin/src/router.tsx:1136
-#: packages/admin/src/router.tsx:2699
+#: packages/admin/src/router.tsx:931
+#: packages/admin/src/router.tsx:1137
+#: packages/admin/src/router.tsx:2700
 msgid "Collection \"{collection}\" not found"
 msgstr ""
 
@@ -5112,7 +5051,7 @@ msgstr "רוחבי העמודות אופסו"
 #: packages/admin/src/components/editor/GalleryDetailPanel.tsx:249
 #: packages/admin/src/components/editor/TableControls.tsx:26
 #: packages/admin/src/components/editor/TableControls.tsx:162
-#: packages/admin/src/components/PagedDataTable.tsx:485
+#: packages/admin/src/components/PagedDataTable.tsx:499
 msgid "Columns"
 msgstr "עמודות"
 
@@ -5140,7 +5079,7 @@ msgid "visualEditing.comment"
 msgstr ""
 
 #: packages/admin/src/components/comments/CommentDetail.tsx:98
-#: packages/admin/src/components/comments/CommentInbox.tsx:364
+#: packages/admin/src/components/comments/CommentInbox.tsx:209
 msgid "Comment"
 msgstr "תגובה"
 
@@ -5215,14 +5154,15 @@ msgstr "תגובות רגשיות לתגובות"
 msgid "Comment thread"
 msgstr ""
 
-#: packages/admin/src/components/comments/CommentInbox.tsx:199
+#: packages/admin/src/components/comments/CommentInbox.tsx:243
+#: packages/admin/src/components/comments/CommentInbox.tsx:396
 #: packages/admin/src/components/ContentTypeEditor.tsx:729
 #: packages/admin/src/components/editorial/MarginComments.tsx:477
 #: packages/admin/src/components/editorial/MarginComments.tsx:479
 #: packages/admin/src/components/settings/transfer/labels.ts:34
 #: packages/admin/src/components/settings/transfer/labels.ts:88
 #: packages/admin/src/components/Sidebar.tsx:572
-#: packages/admin/src/router.tsx:3261
+#: packages/admin/src/router.tsx:3262
 msgid "Comments"
 msgstr "תגובות"
 
@@ -5258,7 +5198,7 @@ msgstr ""
 msgid "visualEditing.commentsOnEntryCount"
 msgstr ""
 
-#: packages/admin/src/components/comments/CommentInbox.tsx:649
+#: packages/admin/src/components/comments/CommentInbox.tsx:617
 msgid "Comments with this status will appear here."
 msgstr "תגובות בסטטוס הזה יופיעו כאן."
 
@@ -5268,7 +5208,7 @@ msgstr "תגובות בסטטוס הזה יופיעו כאן."
 #: packages/admin/src/components/multisite/PeoplePage.tsx:208
 #: packages/admin/src/components/multisite/SiteSwitcher.tsx:58
 #: packages/admin/src/components/Sidebar.tsx:638
-#: packages/admin/src/router.tsx:3885
+#: packages/admin/src/router.tsx:3893
 msgid "Companies"
 msgstr ""
 
@@ -5285,12 +5225,12 @@ msgid "Companies that may use them"
 msgstr ""
 
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:510
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:157
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:118
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:176
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:241
 #: packages/admin/src/components/users/CompanyUsers.tsx:215
 #: packages/admin/src/components/users/CompanyUsers.tsx:989
-#: packages/admin/src/router.tsx:4019
+#: packages/admin/src/router.tsx:4027
 msgid "Company"
 msgstr ""
 
@@ -5305,11 +5245,6 @@ msgstr ""
 
 #: packages/admin/src/components/multisite/OrganizationsPage.tsx:58
 msgid "Company created"
-msgstr ""
-
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:830
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:844
-msgid "Company role"
 msgstr ""
 
 #. placeholder {0}: getRoleLabel(member.role)
@@ -5359,7 +5294,7 @@ msgstr "הגדרת שדה"
 msgid "Configure the email provider, view pipeline status, and send test emails"
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:534
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:574
 #: packages/admin/src/components/settings/ItDashboardTokens.tsx:318
 msgid "Confirm"
 msgstr "אישור"
@@ -5369,7 +5304,7 @@ msgstr "אישור"
 msgid "Confirm it's you"
 msgstr ""
 
-#: packages/admin/src/router.tsx:532
+#: packages/admin/src/router.tsx:533
 msgid "Confirm magic link"
 msgstr ""
 
@@ -5430,7 +5365,7 @@ msgstr "{0} מחובר"
 #: packages/admin/src/components/multisite/ConnectedApplications.tsx:46
 #: packages/admin/src/components/Settings.tsx:139
 #: packages/admin/src/components/Settings.tsx:143
-#: packages/admin/src/router.tsx:3539
+#: packages/admin/src/router.tsx:3547
 msgid "Connected applications"
 msgstr ""
 
@@ -5462,13 +5397,13 @@ msgstr "תוכן"
 
 #: packages/admin/src/components/AdminCommandPalette.tsx:411
 #: packages/admin/src/components/comments/CommentDetail.tsx:106
-#: packages/admin/src/components/comments/CommentInbox.tsx:366
+#: packages/admin/src/components/comments/CommentInbox.tsx:221
 #: packages/admin/src/components/Dashboard.tsx:1142
 #: packages/admin/src/components/Dashboard.tsx:1145
 #: packages/admin/src/components/SectionEditor.tsx:197
 #: packages/admin/src/components/Sidebar.tsx:476
 #: packages/admin/src/components/Widgets.tsx:985
-#: packages/admin/src/router.tsx:682
+#: packages/admin/src/router.tsx:683
 msgid "Content"
 msgstr "תוכן"
 
@@ -5489,7 +5424,7 @@ msgstr "שגיאות תוכן ({0})"
 msgid "Content found:"
 msgstr "תוכן שנמצא:"
 
-#: packages/admin/src/router.tsx:2196
+#: packages/admin/src/router.tsx:2197
 msgid "Content has been scheduled for publishing"
 msgstr "התוכן תוזמן לפרסום"
 
@@ -5497,7 +5432,7 @@ msgstr "התוכן תוזמן לפרסום"
 msgid "Content ID:"
 msgstr "מזהה תוכן:"
 
-#: packages/admin/src/router.tsx:2097
+#: packages/admin/src/router.tsx:2098
 msgid "Content is now live"
 msgstr "התוכן חי כעת"
 
@@ -5509,7 +5444,7 @@ msgstr "שפת התוכן"
 msgid "Content languages"
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:59
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:66
 msgid "Content Read"
 msgstr "קריאת תוכן"
 
@@ -5526,11 +5461,11 @@ msgstr "התוכן מפנה למדיה בצורה לא תקינה"
 msgid "Content refers to media that is not in the package"
 msgstr "התוכן מפנה למדיה שאינה בחבילה"
 
-#: packages/admin/src/router.tsx:2122
+#: packages/admin/src/router.tsx:2123
 msgid "Content removed from public view"
 msgstr "התוכן הוסר מהתצוגה הציבורית"
 
-#: packages/admin/src/router.tsx:2208
+#: packages/admin/src/router.tsx:2209
 msgid "Content reverted to draft"
 msgstr "התוכן הוחזר לטיוטה"
 
@@ -5557,7 +5492,7 @@ msgstr "סוגי תוכן"
 #: packages/admin/src/components/AdminCommandPalette.tsx:206
 #: packages/admin/src/components/ContentTypeList.tsx:148
 #: packages/admin/src/components/Sidebar.tsx:671
-#: packages/admin/src/router.tsx:4091
+#: packages/admin/src/router.tsx:4099
 msgid "Content Types"
 msgstr "סוגי תוכן"
 
@@ -5573,7 +5508,7 @@ msgstr "תוכן המשתמש בפריט מדיה זה עשוי להציג קי�
 msgid "Content was skipped because it already exists"
 msgstr "התוכן דולג כי הוא כבר קיים"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:64
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:71
 msgid "Content Write"
 msgstr "כתיבת תוכן"
 
@@ -5641,16 +5576,13 @@ msgstr "תורם/ת"
 #: packages/admin/src/components/co-editing/SyncStatus.tsx:240
 #: packages/admin/src/components/editor/CodeBlockNode.tsx:254
 #: packages/admin/src/components/editor/CodeBlockNode.tsx:278
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1220
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1407
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1759
 #: packages/admin/src/components/settings/transfer/CopyableDigest.tsx:43
 #: packages/admin/src/components/settings/transfer/ImportSection.tsx:576
 #: packages/admin/src/components/users/CompanyUsers.tsx:973
 msgid "Copied"
 msgstr "הועתק"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:406
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:511
 #: packages/admin/src/components/settings/ItDashboardTokens.tsx:193
 #: packages/admin/src/components/users/InviteUserModal.tsx:169
 msgid "Copied to clipboard"
@@ -5677,14 +5609,8 @@ msgstr "ההעתקה נכשלה"
 msgid "Copy invite link"
 msgstr "העתקת קישור הזמנה"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1407
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1759
 #: packages/admin/src/components/users/CompanyUsers.tsx:973
 msgid "Copy link"
-msgstr ""
-
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1220
-msgid "Copy message"
 msgstr ""
 
 #: packages/admin/src/components/co-editing/SyncStatus.tsx:238
@@ -5699,7 +5625,7 @@ msgstr "העתקת הקבלה"
 msgid "Copy slug"
 msgstr "העתקת slug"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:356
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:461
 msgid "Copy this token now — it won't be shown again."
 msgstr "העתיקו את האסימון הזה כעת — הוא לא יוצג שוב."
 
@@ -5711,8 +5637,8 @@ msgstr ""
 msgid "Copy this token now. It won't be shown again. Paste it into mgneb desktop. It is stored in your Keychain, never on disk."
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:390
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:397
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:495
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:502
 #: packages/admin/src/components/settings/ItDashboardTokens.tsx:178
 #: packages/admin/src/components/settings/ItDashboardTokens.tsx:185
 msgid "Copy token"
@@ -5834,10 +5760,6 @@ msgstr ""
 
 #: packages/admin/src/components/MenuEditor.tsx:306
 msgid "Couldn’t add the menu item"
-msgstr ""
-
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1121
-msgid "Couldn't add this address"
 msgstr ""
 
 #: packages/admin/src/components/review/EntryReviewBar.tsx:168
@@ -6004,7 +5926,7 @@ msgstr ""
 #: packages/admin/src/components/MediaFolderDialog.tsx:207
 #: packages/admin/src/components/MenuList.tsx:244
 #: packages/admin/src/components/multisite/RolesSection.tsx:50
-#: packages/admin/src/components/Redirects.tsx:314
+#: packages/admin/src/components/Redirects.tsx:308
 #: packages/admin/src/components/TaxonomyManager.tsx:827
 #: packages/admin/src/components/Widgets.tsx:530
 msgid "Create"
@@ -6066,10 +5988,6 @@ msgstr "יצירת {singularLabel} חדש"
 msgid "Create a numbered list"
 msgstr "יצירת רשימה ממוספרת"
 
-#: packages/admin/src/routes/bylines.tsx:476
-msgid "Create a profile for someone credited on your content."
-msgstr "יצירת פרופיל למי שמקבל/ת קרדיט על התוכן שלכם."
-
 #: packages/admin/src/components/SignupPage.tsx:426
 msgid "Create an account"
 msgstr "יצירת חשבון"
@@ -6116,7 +6034,7 @@ msgstr "יצירת תפריט"
 msgid "Create new {singularLower}"
 msgstr "יצירת {singularLower} חדש/ה"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:332
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:437
 msgid "Create New Token"
 msgstr "יצירת אסימון חדש"
 
@@ -6133,22 +6051,18 @@ msgid "Create passkey"
 msgstr "יצירת מפתח גישה"
 
 #: packages/admin/src/components/Settings.tsx:155
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:288
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:393
 msgid "Create personal access tokens for programmatic API access"
 msgstr "יצירת אסימוני גישה אישיים לגישת API תוכניתית"
 
 #. placeholder {0}: item.path
-#: packages/admin/src/components/Redirects.tsx:400
+#: packages/admin/src/components/Redirects.tsx:394
 msgid "Create redirect for {0}"
 msgstr "יצירת הפניה עבור {0}"
 
-#: packages/admin/src/components/Redirects.tsx:399
+#: packages/admin/src/components/Redirects.tsx:393
 msgid "Create redirect for this path"
 msgstr "יצירת הפניה עבור נתיב זה"
-
-#: packages/admin/src/components/Redirects.tsx:815
-msgid "Create redirect rules to manage URL changes."
-msgstr "צרו כללי הפניה לניהול שינויי URL."
 
 #: packages/admin/src/components/FieldEditor.tsx:1104
 msgid "Create relation"
@@ -6201,8 +6115,8 @@ msgstr "יצירת מונחי טקסונומיה ושינוי סיווגי תו�
 msgid "Create team"
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:324
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:692
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:429
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:732
 #: packages/admin/src/components/settings/ItDashboardTokens.tsx:246
 msgid "Create Token"
 msgstr "יצירת אסימון"
@@ -6235,7 +6149,7 @@ msgstr "יצירת הראשון שלכם"
 msgid "Create your first reusable content section to get started."
 msgstr "צרו את מקטע התוכן הראשון שלכם לשימוש חוזר כדי להתחיל."
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:150
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:157
 msgid "Create, change and delete teams and their members."
 msgstr ""
 
@@ -6244,15 +6158,15 @@ msgstr ""
 msgid "Create, update, and delete content"
 msgstr "יצירה, עדכון ומחיקת תוכן"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:95
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:102
 msgid "Create, update, and delete navigation menus"
 msgstr "יצירה, עדכון ומחיקת תפריטי ניווט"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:90
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:97
 msgid "Create, update, and delete taxonomy terms"
 msgstr "יצירה, עדכון ומחיקת מונחי טקסונומיה"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:65
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:72
 msgid "Create, update, delete content"
 msgstr "יצירה, עדכון ומחיקת תוכן"
 
@@ -6260,7 +6174,8 @@ msgstr "יצירה, עדכון ומחיקת תוכן"
 #: packages/admin/src/components/ContentSettingsPanel.tsx:1142
 #: packages/admin/src/components/ContentTypeEditor.tsx:694
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:36
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:462
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:336
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:382
 #: packages/admin/src/components/settings/ItDashboardTokens.tsx:265
 #: packages/admin/src/components/users/UserDetail.tsx:223
 msgid "Created"
@@ -6277,7 +6192,7 @@ msgid "Created {0}"
 msgstr "{0} נוצר"
 
 #. placeholder {0}: result.locale?.toUpperCase() ?? t`new`
-#: packages/admin/src/router.tsx:2239
+#: packages/admin/src/router.tsx:2240
 msgid "Created {0} translation"
 msgstr "נוצר תרגום {0}"
 
@@ -6307,10 +6222,10 @@ msgstr "מתבצעת יצירת עותק חתוך..."
 
 #: packages/admin/src/components/MenuList.tsx:244
 #: packages/admin/src/components/multisite/OrganizationsPage.tsx:210
-#: packages/admin/src/components/Redirects.tsx:311
+#: packages/admin/src/components/Redirects.tsx:305
 #: packages/admin/src/components/RelationFormPanel.tsx:148
 #: packages/admin/src/components/Sections.tsx:306
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:692
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:732
 #: packages/admin/src/components/settings/ItDashboardTokens.tsx:246
 #: packages/admin/src/components/TaxonomyManager.tsx:1023
 #: packages/admin/src/components/Widgets.tsx:530
@@ -6358,8 +6273,8 @@ msgstr ""
 #: packages/admin/src/components/FieldEditor.tsx:1930
 #: packages/admin/src/components/Settings.tsx:112
 #: packages/admin/src/components/settings/CropPresetSettings.tsx:92
-#: packages/admin/src/router.tsx:3467
-#: packages/admin/src/router.tsx:3468
+#: packages/admin/src/router.tsx:3475
+#: packages/admin/src/router.tsx:3476
 msgid "Crop shapes"
 msgstr ""
 
@@ -6482,12 +6397,12 @@ msgstr "גרסה למצב כהה"
 #: packages/admin/src/components/dashboard/DashboardGreeting.tsx:49
 #: packages/admin/src/components/Shell.tsx:95
 #: packages/admin/src/components/Sidebar.tsx:494
-#: packages/admin/src/router.tsx:623
+#: packages/admin/src/router.tsx:624
 msgid "Dashboard"
 msgstr "לוח בקרה"
 
 #: packages/admin/src/components/dashboard/OpsWidgets.tsx:438
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:644
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:589
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:179
 msgid "Database"
 msgstr ""
@@ -6497,7 +6412,7 @@ msgstr ""
 msgid "Database answered in {0} ms"
 msgstr ""
 
-#: packages/admin/src/components/comments/CommentInbox.tsx:369
+#: packages/admin/src/components/comments/CommentInbox.tsx:227
 #: packages/admin/src/components/ContentList.tsx:524
 #: packages/admin/src/components/ContentList.tsx:839
 #: packages/plugins/forms/src/admin.tsx:618
@@ -6551,12 +6466,13 @@ msgctxt "button style"
 msgid "Default"
 msgstr ""
 
-#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:371
-#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:404
+#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:282
+#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:400
+#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:433
 msgid "Default Role"
 msgstr "תפקיד ברירת מחדל"
 
-#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:317
+#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:296
 msgid "Default role:"
 msgstr "תפקיד ברירת מחדל:"
 
@@ -6599,9 +6515,9 @@ msgstr ""
 
 #: packages/admin/src/components/BlocksField.tsx:1224
 #: packages/admin/src/components/BylineFormDialog.tsx:549
-#: packages/admin/src/components/comments/CommentInbox.tsx:344
-#: packages/admin/src/components/comments/CommentInbox.tsx:470
-#: packages/admin/src/components/comments/CommentInbox.tsx:496
+#: packages/admin/src/components/comments/CommentInbox.tsx:388
+#: packages/admin/src/components/comments/CommentInbox.tsx:453
+#: packages/admin/src/components/comments/CommentInbox.tsx:479
 #: packages/admin/src/components/ContentTypeEditor.tsx:926
 #: packages/admin/src/components/ContentTypeEditor.tsx:1037
 #: packages/admin/src/components/ContentTypeList.tsx:271
@@ -6622,8 +6538,8 @@ msgstr ""
 #: packages/admin/src/components/multisite/RolesSection.tsx:53
 #: packages/admin/src/components/multisite/RolesSection.tsx:224
 #: packages/admin/src/components/multisite/TeamsSection.tsx:139
-#: packages/admin/src/components/Redirects.tsx:539
-#: packages/admin/src/components/Redirects.tsx:903
+#: packages/admin/src/components/Redirects.tsx:625
+#: packages/admin/src/components/Redirects.tsx:874
 #: packages/admin/src/components/RelationDeleteDialog.tsx:40
 #: packages/admin/src/components/RelationList.tsx:239
 #: packages/admin/src/components/releases/ReleasePanel.tsx:301
@@ -6669,7 +6585,7 @@ msgstr ""
 #: packages/admin/src/components/RelationList.tsx:236
 #: packages/admin/src/components/RelationsPanel.tsx:212
 #: packages/admin/src/components/Sections.tsx:540
-#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:343
+#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:271
 #: packages/admin/src/components/settings/BackupSettings.tsx:342
 #: packages/admin/src/components/TaxonomyManager.tsx:445
 #: packages/admin/src/components/Widgets.tsx:888
@@ -6695,7 +6611,7 @@ msgstr "מחיקת אזור וידג׳טים {0}"
 #. placeholder {0}: deleteTarget?.displayName ?? t`byline`
 #. placeholder {0}: taxonomyDef.labelSingular || t`Term`
 #: packages/admin/src/components/TaxonomyManager.tsx:1414
-#: packages/admin/src/routes/bylines.tsx:556
+#: packages/admin/src/routes/bylines.tsx:409
 msgid "Delete {0}?"
 msgstr "למחוק את {0}?"
 
@@ -6713,13 +6629,13 @@ msgstr "מחיקת הבלוק"
 
 #: packages/admin/src/components/BylineFormDialog.tsx:539
 #: packages/admin/src/components/BylineFormDialog.tsx:545
-#: packages/admin/src/routes/bylines.tsx:455
-#: packages/admin/src/routes/bylines.tsx:558
+#: packages/admin/src/routes/bylines.tsx:271
+#: packages/admin/src/routes/bylines.tsx:411
 msgid "Delete byline"
 msgstr "מחיקת קרדיט"
 
 #. placeholder {0}: item.displayName
-#: packages/admin/src/routes/bylines.tsx:452
+#: packages/admin/src/routes/bylines.tsx:268
 msgid "Delete byline {0}"
 msgstr "מחיקת הקרדיט {0}"
 
@@ -6740,7 +6656,7 @@ msgstr "מחיקת עמודות"
 msgid "Delete comment"
 msgstr ""
 
-#: packages/admin/src/components/comments/CommentInbox.tsx:468
+#: packages/admin/src/components/comments/CommentInbox.tsx:451
 msgid "Delete Comment?"
 msgstr "למחוק תגובה?"
 
@@ -6784,7 +6700,7 @@ msgstr "מחיקת תפריט"
 msgid "Delete menu item?"
 msgstr ""
 
-#: packages/admin/src/components/comments/CommentInbox.tsx:619
+#: packages/admin/src/components/comments/CommentInbox.tsx:568
 #: packages/admin/src/components/ContentList.tsx:1889
 msgid "Delete permanently"
 msgstr "מחיקה לצמיתות"
@@ -6794,17 +6710,17 @@ msgstr "מחיקה לצמיתות"
 msgid "Delete Permanently"
 msgstr "מחיקה לצמיתות"
 
-#: packages/admin/src/components/comments/CommentInbox.tsx:491
+#: packages/admin/src/components/comments/CommentInbox.tsx:474
 #: packages/admin/src/components/ContentList.tsx:1894
 msgid "Delete Permanently?"
 msgstr "למחוק לצמיתות?"
 
 #. placeholder {0}: redirect.source
-#: packages/admin/src/components/Redirects.tsx:536
+#: packages/admin/src/components/Redirects.tsx:622
 msgid "Delete redirect {0}"
 msgstr "מחיקת הפניה {0}"
 
-#: packages/admin/src/components/Redirects.tsx:901
+#: packages/admin/src/components/Redirects.tsx:872
 msgid "Delete Redirect?"
 msgstr "למחוק הפניה?"
 
@@ -6913,8 +6829,8 @@ msgid "Deleting \"{0}\" will also remove {1, plural, one {# stored value} other 
 msgstr "מחיקת \"{0}\" תסיר גם {1, plural, one {ערך שמור אחד} two {שני ערכים שמורים} other {# ערכים שמורים}} מכל הקרדיטים. לא ניתן לבטל פעולה זו."
 
 #: packages/admin/src/components/BlocksField.tsx:1225
-#: packages/admin/src/components/comments/CommentInbox.tsx:471
-#: packages/admin/src/components/comments/CommentInbox.tsx:497
+#: packages/admin/src/components/comments/CommentInbox.tsx:454
+#: packages/admin/src/components/comments/CommentInbox.tsx:480
 #: packages/admin/src/components/ContentList.tsx:1897
 #: packages/admin/src/components/ContentTypeEditor.tsx:927
 #: packages/admin/src/components/ContentTypeList.tsx:272
@@ -6928,7 +6844,7 @@ msgstr "מחיקת \"{0}\" תסיר גם {1, plural, one {ערך שמור אחד
 #: packages/admin/src/components/multisite/GroupAssetPanel.tsx:377
 #: packages/admin/src/components/multisite/RolesSection.tsx:225
 #: packages/admin/src/components/multisite/TeamsSection.tsx:140
-#: packages/admin/src/components/Redirects.tsx:904
+#: packages/admin/src/components/Redirects.tsx:875
 #: packages/admin/src/components/RelationDeleteDialog.tsx:41
 #: packages/admin/src/components/releases/ReleasePanel.tsx:422
 #: packages/admin/src/components/Sections.tsx:425
@@ -6938,7 +6854,7 @@ msgstr "מחיקת \"{0}\" תסיר גם {1, plural, one {ערך שמור אחד
 #: packages/admin/src/components/TaxonomyManager.tsx:1435
 #: packages/admin/src/components/Widgets.tsx:793
 #: packages/admin/src/components/Widgets.tsx:915
-#: packages/admin/src/routes/bylines.tsx:559
+#: packages/admin/src/routes/bylines.tsx:412
 msgid "Deleting..."
 msgstr "במחיקה..."
 
@@ -6982,7 +6898,7 @@ msgstr "בהורדת הרשאה..."
 msgid "Deny"
 msgstr "דחייה"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:159
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:166
 msgid "Deployment settings"
 msgstr ""
 
@@ -7040,11 +6956,11 @@ msgstr "תיאור (אופציונלי)"
 msgid "Desktop width"
 msgstr ""
 
-#: packages/admin/src/components/Redirects.tsx:828
+#: packages/admin/src/components/Redirects.tsx:640
 msgid "Destination"
 msgstr "יעד"
 
-#: packages/admin/src/components/Redirects.tsx:265
+#: packages/admin/src/components/Redirects.tsx:259
 msgid "Destination path"
 msgstr "נתיב יעד"
 
@@ -7078,7 +6994,7 @@ msgstr "קשור למכשיר"
 msgid "Device-bound passkey"
 msgstr "מפתח גישה הקשור למכשיר"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:784
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:729
 msgid "Did this site have its own accounts before it joined? Import them so those people can sign in here, with the roles they had on the site."
 msgstr ""
 
@@ -7123,7 +7039,7 @@ msgid "Disable plugin MCP tools"
 msgstr "השבתת כלי MCP של תוסף"
 
 #. placeholder {0}: redirect.source
-#: packages/admin/src/components/Redirects.tsx:519
+#: packages/admin/src/components/Redirects.tsx:607
 msgid "Disable redirect {0}"
 msgstr ""
 
@@ -7135,15 +7051,16 @@ msgstr "השבתת משתמש"
 msgid "Disable User?"
 msgstr "להשבית משתמש?"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:395
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:461
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:340
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:406
 #: packages/admin/src/components/multisite/PeoplePage.tsx:89
 #: packages/admin/src/components/multisite/PeoplePage.tsx:202
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:41
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:223
 #: packages/admin/src/components/plugin-store/DeploymentPluginStorePage.tsx:265
 #: packages/admin/src/components/PluginManager.tsx:488
-#: packages/admin/src/components/Redirects.tsx:723
+#: packages/admin/src/components/Redirects.tsx:681
+#: packages/admin/src/components/Redirects.tsx:831
 #: packages/admin/src/components/users/UserDetail.tsx:205
 #: packages/admin/src/components/users/UserList.tsx:203
 msgid "Disabled"
@@ -7217,7 +7134,7 @@ msgstr ""
 #: packages/admin/src/components/editor/ImageUploadExtension.ts:117
 #: packages/admin/src/components/editorial/MarginComments.tsx:543
 #: packages/admin/src/components/EditorPreviewPane.tsx:495
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:365
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:470
 #: packages/admin/src/components/settings/ItDashboardTokens.tsx:154
 msgid "Dismiss"
 msgstr "סגירה"
@@ -7303,11 +7220,12 @@ msgstr "מסמכים"
 msgid "Does not equal"
 msgstr ""
 
-#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:362
+#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:279
+#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:391
 msgid "Domain"
 msgstr "דומיין"
 
-#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:103
+#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:122
 msgid "Domain added successfully"
 msgstr "הדומיין נוסף בהצלחה"
 
@@ -7315,15 +7233,15 @@ msgstr "הדומיין נוסף בהצלחה"
 msgid "Domain changed to {url}"
 msgstr "הדומיין שונה ל-{url}"
 
-#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:127
+#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:146
 msgid "Domain removed"
 msgstr "הדומיין הוסר"
 
-#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:118
+#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:137
 msgid "Domain updated"
 msgstr "הדומיין עודכן"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:402
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:347
 msgid "Domains"
 msgstr ""
 
@@ -7340,8 +7258,6 @@ msgstr "ללא מיפוי"
 #: packages/admin/src/components/ContentList.tsx:1321
 #: packages/admin/src/components/MediaUploadDialog.tsx:498
 #: packages/admin/src/components/multisite/BrandAdminsDialog.tsx:113
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1311
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1558
 #: packages/admin/src/components/multisite/RolesSection.tsx:658
 #: packages/admin/src/components/multisite/TeamsSection.tsx:358
 #: packages/admin/src/components/tasks/ForMePage.tsx:476
@@ -7366,7 +7282,7 @@ msgstr "הורדת {0}"
 msgid "Download a complete backup of your site: all content (including drafts and trash), collections, taxonomies, menus, widgets, media metadata, and site settings. User accounts and secrets are never included."
 msgstr "הורידו גיבוי מלא של האתר שלכם: כל התוכן (כולל טיוטות ופח), אוספים, טקסונומיות, תפריטים, וידג׳טים, מטא-נתוני מדיה והגדרות אתר. חשבונות משתמשים וסודות אינם נכללים לעולם."
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:115
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:122
 msgid "Download a copy of the entire site, including drafts, media, settings, and author emails. Admin includes this; choose it instead of Admin to give an agent narrower access."
 msgstr "הורדת עותק של האתר כולו, כולל טיוטות, מדיה, הגדרות וכתובות האימייל של הכותבים. ההרשאה מנהל/ת כוללת זאת; בחרו בה במקום מנהל/ת כדי לתת לסוכן גישה מצומצמת יותר."
 
@@ -7591,7 +7507,7 @@ msgstr ""
 msgid "Duplicated {name}"
 msgstr ""
 
-#: packages/admin/src/router.tsx:2263
+#: packages/admin/src/router.tsx:2264
 msgid "Duplicated as a new draft"
 msgstr ""
 
@@ -7599,11 +7515,11 @@ msgstr ""
 msgid "e.g. application/zip or .pdf"
 msgstr "למשל, application/zip או .pdf"
 
-#: packages/admin/src/components/Redirects.tsx:295
+#: packages/admin/src/components/Redirects.tsx:289
 msgid "e.g. import, blog"
 msgstr "למשל, import, blog"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:625
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:665
 msgid "e.g., CI/CD Pipeline"
 msgstr "למשל, צינור CI/CD"
 
@@ -7631,10 +7547,6 @@ msgstr ""
 #: packages/admin/src/components/ContentTypeEditor.tsx:598
 msgid "Each path segment can contain at most one placeholder, e.g. {0}"
 msgstr "כל מקטע בנתיב יכול להכיל מציין מיקום אחד לכל היותר, למשל {0}"
-
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1179
-msgid "Each person got their own email with a link to accept. They sign in using the address it was sent to."
-msgstr ""
 
 #: packages/admin/src/components/users/CompanyUsers.tsx:815
 msgid "Each role is one EmDash role. A person has one company role, and can have a different role, or no access, on a site."
@@ -7666,7 +7578,7 @@ msgstr ""
 #: packages/admin/src/components/MenuCard.tsx:59
 #: packages/admin/src/components/MenuEditor.tsx:790
 #: packages/admin/src/components/multisite/RolesSection.tsx:51
-#: packages/admin/src/components/Redirects.tsx:530
+#: packages/admin/src/components/Redirects.tsx:616
 #: packages/admin/src/components/RelationList.tsx:230
 #: packages/admin/src/components/releases/ReleasePanel.tsx:277
 #: packages/admin/src/components/Sections.tsx:514
@@ -7675,7 +7587,7 @@ msgstr ""
 #: packages/admin/src/components/TaxonomyManager.tsx:403
 #: packages/admin/src/components/TranslationsPanel.tsx:95
 #: packages/admin/src/routes/byline-schema.tsx:427
-#: packages/admin/src/routes/bylines.tsx:446
+#: packages/admin/src/routes/bylines.tsx:262
 #: packages/plugins/forms/src/admin.tsx:548
 msgid "Edit"
 msgstr "עריכה"
@@ -7684,8 +7596,8 @@ msgstr "עריכה"
 #. placeholder {0}: collection.label
 #. placeholder {0}: domain.domain
 #: packages/admin/src/components/ContentTypeList.tsx:388
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:501
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:744
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:446
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:689
 #: packages/admin/src/components/multisite/RolesSection.tsx:161
 #: packages/admin/src/components/multisite/TeamsSection.tsx:101
 #: packages/admin/src/components/PortableTextEditor.tsx:1405
@@ -7693,11 +7605,11 @@ msgstr "עריכה"
 #: packages/admin/src/components/RelationList.tsx:183
 #: packages/admin/src/components/RelationsPanel.tsx:203
 #: packages/admin/src/components/Sections.tsx:512
-#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:331
+#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:258
 #: packages/admin/src/components/TaxonomyManager.tsx:386
 #: packages/admin/src/components/TaxonomyManager.tsx:715
 #: packages/admin/src/routes/byline-schema.tsx:405
-#: packages/admin/src/routes/bylines.tsx:398
+#: packages/admin/src/routes/bylines.tsx:337
 msgid "Edit {0}"
 msgstr "עריכת {0}"
 
@@ -7758,12 +7670,12 @@ msgstr ""
 msgid "Edit comment"
 msgstr ""
 
-#: packages/admin/src/router.tsx:1180
+#: packages/admin/src/router.tsx:1181
 msgid "Edit content"
 msgstr ""
 
-#: packages/admin/src/router.tsx:4286
-#: packages/admin/src/router.tsx:4305
+#: packages/admin/src/router.tsx:4294
+#: packages/admin/src/router.tsx:4313
 msgid "Edit content type"
 msgstr ""
 
@@ -7771,7 +7683,7 @@ msgstr ""
 msgid "Edit dark mode asset"
 msgstr "עריכת נכס למצב כהה"
 
-#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:397
+#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:426
 msgid "Edit Domain"
 msgstr "עריכת דומיין"
 
@@ -7823,7 +7735,7 @@ msgid "Edit media alt text, captions, and focal points"
 msgstr "עריכת טקסט חלופי, כיתובים ונקודות מוקד של מדיה"
 
 #: packages/admin/src/components/MenuEditor.tsx:186
-#: packages/admin/src/router.tsx:3843
+#: packages/admin/src/router.tsx:3851
 msgid "Edit menu"
 msgstr ""
 
@@ -7840,12 +7752,12 @@ msgstr "עריכת פריטי תפריט"
 msgid "visualEditing.editMode"
 msgstr "מצב עריכה חזותית"
 
-#: packages/admin/src/components/Redirects.tsx:243
+#: packages/admin/src/components/Redirects.tsx:237
 msgid "Edit Redirect"
 msgstr "עריכת הפניה"
 
 #. placeholder {0}: redirect.source
-#: packages/admin/src/components/Redirects.tsx:462
+#: packages/admin/src/components/Redirects.tsx:799
 msgid "Edit redirect {0}"
 msgstr "עריכת הפניה {0}"
 
@@ -7859,7 +7771,7 @@ msgid "Edit role"
 msgstr "עריכת תפקיד"
 
 #: packages/admin/src/components/SectionEditor.tsx:50
-#: packages/admin/src/router.tsx:4036
+#: packages/admin/src/router.tsx:4044
 msgid "Edit section"
 msgstr ""
 
@@ -8015,17 +7927,16 @@ msgstr "עורכים/ות יכולים לבחור תמונה שנייה שהאת
 msgid "em1.…"
 msgstr "מזהה em1.…"
 
+#: packages/admin/src/components/comments/CommentInbox.tsx:215
 #: packages/admin/src/components/InviteAcceptPage.tsx:69
 #: packages/admin/src/components/multisite/BrandAdminsDialog.tsx:104
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:954
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1671
 #: packages/admin/src/components/multisite/PeoplePage.tsx:96
 #: packages/admin/src/components/multisite/PeoplePage.tsx:194
 #: packages/admin/src/components/Settings.tsx:166
 #: packages/admin/src/components/SignupPage.tsx:220
 #: packages/admin/src/components/users/CompanyUsers.tsx:748
 #: packages/admin/src/components/users/UserDetail.tsx:158
-#: packages/admin/src/router.tsx:3555
+#: packages/admin/src/router.tsx:3563
 #: packages/plugins/forms/src/admin.tsx:613
 msgid "Email"
 msgstr "אימייל"
@@ -8036,7 +7947,6 @@ msgstr "אימייל"
 msgid "Email address"
 msgstr "כתובת אימייל"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1239
 #: packages/admin/src/components/users/CompanyUsers.tsx:982
 msgid "Email addresses"
 msgstr ""
@@ -8081,7 +7991,7 @@ msgstr "ספק אימייל פעיל"
 
 #: packages/admin/src/components/Settings.tsx:161
 #: packages/admin/src/components/settings/EmailSettings.tsx:181
-#: packages/admin/src/router.tsx:3554
+#: packages/admin/src/router.tsx:3562
 msgid "Email Settings"
 msgstr "הגדרות אימייל"
 
@@ -8175,7 +8085,7 @@ msgstr "EmDash סורק תוכן קיים."
 msgid "EmDash never receives your PIN, password, or biometric information."
 msgstr "EmDash אינו מקבל לעולם את ה-PIN, הסיסמה או המידע הביומטרי שלכם."
 
-#: packages/admin/src/router.tsx:2746
+#: packages/admin/src/router.tsx:2747
 msgid "EmDash or this entry’s fields changed since you opened it."
 msgstr ""
 
@@ -8231,7 +8141,7 @@ msgid "Enable plugin MCP tools"
 msgstr "הפעלת כלי MCP של תוסף"
 
 #. placeholder {0}: redirect.source
-#: packages/admin/src/components/Redirects.tsx:520
+#: packages/admin/src/components/Redirects.tsx:608
 msgid "Enable redirect {0}"
 msgstr ""
 
@@ -8243,8 +8153,10 @@ msgstr "הפעלת מעקב"
 msgid "Enable tracking to index existing content and keep references up to date."
 msgstr "הפעילו מעקב כדי לאנדקס תוכן קיים ולשמור קישורים מעודכנים."
 
-#: packages/admin/src/components/Redirects.tsx:301
-#: packages/admin/src/components/Redirects.tsx:723
+#: packages/admin/src/components/Redirects.tsx:295
+#: packages/admin/src/components/Redirects.tsx:681
+#: packages/admin/src/components/Redirects.tsx:831
+#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:278
 msgid "Enabled"
 msgstr "מופעל"
 
@@ -8260,11 +8172,11 @@ msgstr ""
 msgid "Enter {formatted} or more"
 msgstr ""
 
-#: packages/admin/src/components/Redirects.tsx:115
+#: packages/admin/src/components/Redirects.tsx:109
 msgid "Enter a destination different from the source."
 msgstr ""
 
-#: packages/admin/src/components/Redirects.tsx:111
+#: packages/admin/src/components/Redirects.tsx:105
 msgid "Enter a destination path."
 msgstr ""
 
@@ -8280,11 +8192,11 @@ msgstr ""
 msgid "Enter a domain such as example.com, without a path or port"
 msgstr ""
 
-#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:59
+#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:64
 msgid "Enter a domain such as example.com."
 msgstr ""
 
-#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:58
+#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:63
 msgid "Enter a domain."
 msgstr ""
 
@@ -8352,7 +8264,7 @@ msgid "Enter a number."
 msgstr ""
 
 #: packages/admin/src/components/MenuEditor.tsx:141
-#: packages/admin/src/components/Redirects.tsx:88
+#: packages/admin/src/components/Redirects.tsx:82
 msgid "Enter a path that starts with a single /."
 msgstr ""
 
@@ -8369,7 +8281,7 @@ msgstr "הזינו אזור זמן מוכר כדי לשמור"
 msgid "Enter a slug."
 msgstr ""
 
-#: packages/admin/src/components/Redirects.tsx:106
+#: packages/admin/src/components/Redirects.tsx:100
 msgid "Enter a source path."
 msgstr ""
 
@@ -8536,7 +8448,7 @@ msgstr ""
 #: packages/admin/src/components/MenuEditor.tsx:358
 #: packages/admin/src/components/SetupWizard.tsx:609
 #: packages/admin/src/components/TaxonomyManager.tsx:1127
-#: packages/admin/src/router.tsx:4673
+#: packages/admin/src/router.tsx:4681
 msgid "Error"
 msgstr "שגיאה"
 
@@ -8643,7 +8555,7 @@ msgstr ""
 msgid "Everything published was updated recently."
 msgstr ""
 
-#: packages/admin/src/components/Redirects.tsx:712
+#: packages/admin/src/components/Redirects.tsx:819
 msgid "Exact group name..."
 msgstr ""
 
@@ -8651,7 +8563,7 @@ msgstr ""
 msgid "Example: {pattern} → {preview}"
 msgstr "דוגמה: {pattern} ← {preview}"
 
-#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:363
+#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:392
 #: packages/admin/src/components/settings/ChangeDomainDialog.tsx:163
 msgid "example.com"
 msgstr "דוגמה: example.com"
@@ -8677,7 +8589,6 @@ msgstr ""
 msgid "Expand details"
 msgstr "הרחבת פרטים"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1634
 #: packages/admin/src/components/settings/transfer/ExportSection.tsx:303
 #: packages/admin/src/components/settings/transfer/ExportSection.tsx:307
 #: packages/admin/src/components/users/CompanyUsers.tsx:777
@@ -8688,8 +8599,6 @@ msgstr "פג תוקף"
 msgid "Expired licences"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1697
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1740
 #: packages/admin/src/components/users/CompanyUsers.tsx:753
 msgid "Expires"
 msgstr ""
@@ -8698,8 +8607,9 @@ msgstr ""
 msgid "Expires {expires}"
 msgstr "בתוקף עד {expires}"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:469
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:678
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:343
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:386
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:718
 #: packages/admin/src/components/settings/ItDashboardTokens.tsx:233
 #: packages/admin/src/components/settings/ItDashboardTokens.tsx:270
 msgid "Expiry"
@@ -8750,7 +8660,7 @@ msgstr "בייצוא: {stage}"
 msgid "External provider"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:195
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:148
 #: packages/admin/src/components/users/CompanyUsers.tsx:359
 #: packages/admin/src/components/users/CompanyUsers.tsx:641
 #: packages/admin/src/components/users/CompanyUsers.tsx:647
@@ -8799,7 +8709,7 @@ msgstr "נטישת הייבוא נכשלה"
 msgid "Failed to activate block type version"
 msgstr ""
 
-#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:159
+#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:178
 msgid "Failed to add domain"
 msgstr "הוספת דומיין נכשלה"
 
@@ -8873,7 +8783,6 @@ msgstr "ביטול הייבוא נכשל"
 msgid "Failed to cancel invitation"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:874
 #: packages/admin/src/lib/api/multisite.ts:447
 msgid "Failed to change role"
 msgstr ""
@@ -9050,7 +8959,7 @@ msgid "Failed to create the team"
 msgstr ""
 
 #: packages/admin/src/components/TaxonomySidebar.tsx:874
-#: packages/admin/src/router.tsx:2244
+#: packages/admin/src/router.tsx:2245
 msgid "Failed to create translation"
 msgstr "יצירת תרגום נכשלה"
 
@@ -9062,7 +8971,7 @@ msgstr ""
 msgid "Failed to create widget area"
 msgstr ""
 
-#: packages/admin/src/router.tsx:909
+#: packages/admin/src/router.tsx:910
 msgid "Failed to delete"
 msgstr "המחיקה נכשלה"
 
@@ -9224,8 +9133,8 @@ msgstr "סגירת הודעת הפתיחה נכשלה"
 msgid "Failed to download a package file"
 msgstr "הורדת קובץ חבילה נכשלה"
 
-#: packages/admin/src/router.tsx:840
-#: packages/admin/src/router.tsx:2267
+#: packages/admin/src/router.tsx:841
+#: packages/admin/src/router.tsx:2268
 msgid "Failed to duplicate"
 msgstr "השכפול נכשל"
 
@@ -9505,7 +9414,7 @@ msgstr "אחזור סטטוס העדכון נכשל"
 #: packages/admin/src/lib/api/current-user.ts:43
 #: packages/admin/src/lib/api/users.ts:91
 #: packages/admin/src/lib/api/users.ts:96
-#: packages/admin/src/router.tsx:3282
+#: packages/admin/src/router.tsx:3283
 msgid "Failed to fetch user"
 msgstr "אחזור משתמש נכשל"
 
@@ -9607,12 +9516,12 @@ msgstr "הצגת רשימת הקבצים להעלאה נכשלה"
 msgid "Failed to load access"
 msgstr ""
 
-#: packages/admin/src/router.tsx:607
+#: packages/admin/src/router.tsx:608
 msgid "Failed to load admin"
 msgstr "טעינת הניהול נכשלה"
 
-#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:254
-#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:255
+#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:336
+#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:337
 msgid "Failed to load allowed domains"
 msgstr "טעינת דומיינים מורשים נכשלה"
 
@@ -9630,7 +9539,7 @@ msgid "Failed to load backup settings"
 msgstr "טעינת הגדרות הגיבוי נכשלה"
 
 #. placeholder {0}: error.message
-#: packages/admin/src/routes/bylines.tsx:269
+#: packages/admin/src/routes/bylines.tsx:176
 msgid "Failed to load bylines: {0}"
 msgstr "טעינת קרדיטים נכשלה: {0}"
 
@@ -9648,7 +9557,7 @@ msgstr ""
 msgid "Failed to load companies"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:171
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:132
 #: packages/admin/src/components/users/SitePermissionsPanel.tsx:76
 #: packages/admin/src/lib/api/multisite.ts:261
 msgid "Failed to load company"
@@ -9810,7 +9719,6 @@ msgstr ""
 msgid "Failed to load the dashboard overview"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1471
 #: packages/admin/src/lib/api/multisite.ts:485
 msgid "Failed to load the email preview"
 msgstr ""
@@ -9898,13 +9806,13 @@ msgstr ""
 msgid "Failed to notify the live site"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:135
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:96
 #: packages/admin/src/lib/api/multisite.ts:532
 msgid "Failed to open the site"
 msgstr ""
 
 #: packages/admin/src/lib/api/comments.ts:131
-#: packages/admin/src/router.tsx:3371
+#: packages/admin/src/router.tsx:3377
 msgid "Failed to perform bulk action"
 msgstr "ביצוע פעולה בכמות גדולה נכשל"
 
@@ -9921,9 +9829,9 @@ msgstr "הכנת הייבוא נכשלה"
 msgid "Failed to probe URL"
 msgstr ""
 
-#: packages/admin/src/router.tsx:865
-#: packages/admin/src/router.tsx:2102
-#: packages/admin/src/router.tsx:2477
+#: packages/admin/src/router.tsx:866
+#: packages/admin/src/router.tsx:2103
+#: packages/admin/src/router.tsx:2478
 msgid "Failed to publish"
 msgstr "הפרסום נכשל"
 
@@ -9943,7 +9851,7 @@ msgstr "קריאת השימוש בשדה קרדיט נכשלה"
 msgid "Failed to read the backup file"
 msgstr ""
 
-#: packages/admin/src/router.tsx:4145
+#: packages/admin/src/router.tsx:4153
 msgid "Failed to register {slug}"
 msgstr ""
 
@@ -10046,12 +9954,11 @@ msgstr ""
 msgid "Failed to request changes"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1618
 #: packages/admin/src/lib/api/multisite.ts:472
 msgid "Failed to resend the invitation"
 msgstr ""
 
-#: packages/admin/src/router.tsx:814
+#: packages/admin/src/router.tsx:815
 msgid "Failed to restore"
 msgstr "השחזור נכשל"
 
@@ -10089,9 +9996,9 @@ msgstr ""
 
 #: packages/admin/src/components/ContentEditor.tsx:3790
 #: packages/admin/src/components/ContentEditor.tsx:4042
-#: packages/admin/src/router.tsx:1064
-#: packages/admin/src/router.tsx:1920
-#: packages/admin/src/router.tsx:4339
+#: packages/admin/src/router.tsx:1065
+#: packages/admin/src/router.tsx:1921
+#: packages/admin/src/router.tsx:4347
 msgid "Failed to save"
 msgstr "השמירה נכשלה"
 
@@ -10256,8 +10163,8 @@ msgstr ""
 msgid "Failed to uninstall plugin"
 msgstr "הסרת תוסף נכשלה"
 
-#: packages/admin/src/router.tsx:2127
-#: packages/admin/src/router.tsx:2524
+#: packages/admin/src/router.tsx:2128
+#: packages/admin/src/router.tsx:2525
 msgid "Failed to unpublish"
 msgstr "ביטול הפרסום נכשל"
 
@@ -10265,8 +10172,8 @@ msgstr "ביטול הפרסום נכשל"
 msgid "Failed to unpublish content"
 msgstr ""
 
-#: packages/admin/src/router.tsx:2214
-#: packages/admin/src/router.tsx:2618
+#: packages/admin/src/router.tsx:2215
+#: packages/admin/src/router.tsx:2619
 msgid "Failed to unschedule"
 msgstr "ביטול התזמון נכשל"
 
@@ -10278,7 +10185,7 @@ msgstr ""
 msgid "Failed to unschedule the release"
 msgstr ""
 
-#: packages/admin/src/router.tsx:888
+#: packages/admin/src/router.tsx:889
 msgid "Failed to update"
 msgstr "העדכון נכשל"
 
@@ -10323,7 +10230,7 @@ msgstr ""
 msgid "Failed to update content"
 msgstr ""
 
-#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:189
+#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:208
 msgid "Failed to update domain"
 msgstr "עדכון דומיין נכשל"
 
@@ -10381,7 +10288,7 @@ msgstr "עדכון הגדרות נכשל"
 msgid "Failed to update site"
 msgstr ""
 
-#: packages/admin/src/router.tsx:3335
+#: packages/admin/src/router.tsx:3341
 msgid "Failed to update status"
 msgstr "עדכון סטטוס נכשל"
 
@@ -10607,7 +10514,7 @@ msgstr "סינון לפי קרדיט"
 msgid "Filter by capability"
 msgstr "סינון לפי הרשאה"
 
-#: packages/admin/src/components/comments/CommentInbox.tsx:224
+#: packages/admin/src/components/comments/CommentInbox.tsx:268
 msgid "Filter by collection"
 msgstr "סינון לפי אוסף"
 
@@ -10615,7 +10522,7 @@ msgstr "סינון לפי אוסף"
 msgid "Filter by date range: {rangeLabel}"
 msgstr "סינון לפי טווח תאריכים: {rangeLabel}"
 
-#: packages/admin/src/components/Redirects.tsx:711
+#: packages/admin/src/components/Redirects.tsx:818
 msgid "Filter by group"
 msgstr ""
 
@@ -10629,18 +10536,18 @@ msgid "Filter by source"
 msgstr "סינון לפי מקור"
 
 #: packages/admin/src/components/ContentList.tsx:1127
-#: packages/admin/src/components/Redirects.tsx:724
+#: packages/admin/src/components/Redirects.tsx:832
 #: packages/plugins/forms/src/admin.tsx:1616
 msgid "Filter by status"
 msgstr "סינון לפי סטטוס"
 
 #: packages/admin/src/components/MediaLibrary.tsx:984
 #: packages/admin/src/components/MediaPickerModal.tsx:1432
-#: packages/admin/src/components/Redirects.tsx:731
+#: packages/admin/src/components/Redirects.tsx:841
 msgid "Filter by type"
 msgstr "סינון לפי סוג"
 
-#: packages/admin/src/routes/bylines.tsx:360
+#: packages/admin/src/routes/bylines.tsx:354
 msgid "Filter byline type"
 msgstr "סינון לפי סוג קרדיט"
 
@@ -10657,7 +10564,7 @@ msgstr ""
 msgid "Find files in this site's storage that are not in the media library yet, and add them."
 msgstr ""
 
-#: packages/admin/src/router.tsx:1312
+#: packages/admin/src/router.tsx:1313
 msgid "Find it in this entry’s revisions."
 msgstr ""
 
@@ -10676,7 +10583,7 @@ msgstr ""
 #: packages/admin/src/components/ListPaginationFooter.tsx:109
 #: packages/admin/src/components/MediaPickerModal.tsx:1727
 #: packages/admin/src/components/multisite/RolesSection.tsx:199
-#: packages/admin/src/components/PagedDataTable.tsx:553
+#: packages/admin/src/components/PagedDataTable.tsx:567
 msgid "First page"
 msgstr "עמוד ראשון"
 
@@ -10717,7 +10624,7 @@ msgstr "תקנו שדות לא תקינים לפני שינוי התזמון"
 msgid "Fix the {block} block to resume saving."
 msgstr ""
 
-#: packages/admin/src/components/Redirects.tsx:94
+#: packages/admin/src/components/Redirects.tsx:88
 msgid "Fix the percent-encoding in the path."
 msgstr ""
 
@@ -10739,7 +10646,7 @@ msgstr ""
 #: packages/admin/src/components/multisite/GroupAssetPanel.tsx:226
 #: packages/admin/src/components/multisite/GroupBulkEditDialog.tsx:139
 #: packages/admin/src/components/multisite/GroupLibraryPage.tsx:447
-#: packages/admin/src/router.tsx:3186
+#: packages/admin/src/router.tsx:3187
 msgid "Folder"
 msgstr "תיקייה"
 
@@ -10747,7 +10654,7 @@ msgstr "תיקייה"
 msgid "Folder deleted"
 msgstr "התיקייה נמחקה"
 
-#: packages/admin/src/router.tsx:2965
+#: packages/admin/src/router.tsx:2966
 msgid "Folder no longer exists"
 msgstr "התיקייה אינה קיימת עוד"
 
@@ -10813,7 +10720,7 @@ msgstr ""
 #: packages/admin/src/components/Sidebar.tsx:497
 #: packages/admin/src/components/tasks/ForMePage.tsx:412
 #: packages/admin/src/components/tasks/ForMePage.tsx:495
-#: packages/admin/src/router.tsx:663
+#: packages/admin/src/router.tsx:664
 msgid "For me"
 msgstr ""
 
@@ -10898,7 +10805,7 @@ msgstr ""
 msgid "Full access to the site, including its settings and people"
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:175
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:182
 msgid "Full admin access"
 msgstr "גישת ניהול מלאה"
 
@@ -10915,12 +10822,12 @@ msgid "Gallery settings"
 msgstr "הגדרות גלריה"
 
 #: packages/admin/src/components/Settings.tsx:66
-#: packages/admin/src/router.tsx:3610
+#: packages/admin/src/router.tsx:3618
 msgid "General"
 msgstr "כללי"
 
 #: packages/admin/src/components/settings/GeneralSettings.tsx:319
-#: packages/admin/src/router.tsx:3609
+#: packages/admin/src/router.tsx:3617
 msgid "General Settings"
 msgstr "הגדרות כלליות"
 
@@ -10940,15 +10847,11 @@ msgstr "GitHub"
 msgid "GitHub access"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1529
-msgid "Give {label} a different role on a site, or keep their company role."
-msgstr ""
-
 #: packages/admin/src/components/users/SitePermissionsPanel.tsx:299
 msgid "Give a role"
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:145
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:152
 msgid "Give and take back access to sites, collections and entries. Not part of the IT dashboard preset."
 msgstr ""
 
@@ -10959,7 +10862,7 @@ msgstr ""
 #: packages/admin/src/components/multisite/AccessSection.tsx:257
 #: packages/admin/src/components/multisite/AccessSection.tsx:386
 #: packages/admin/src/components/multisite/AccessSection.tsx:472
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:144
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:151
 #: packages/admin/src/components/users/SitePermissionsPanel.tsx:487
 msgid "Give extra access"
 msgstr ""
@@ -11010,7 +10913,7 @@ msgid "Go to block"
 msgstr ""
 
 #: packages/admin/src/components/WordPressImport.tsx:2542
-#: packages/admin/src/router.tsx:4693
+#: packages/admin/src/router.tsx:4701
 msgid "Go to Dashboard"
 msgstr "מעבר ללוח הבקרה"
 
@@ -11081,8 +10984,7 @@ msgid "Grid view"
 msgstr "תצוגת רשת"
 
 #: packages/admin/src/components/ContentTypeEditor.tsx:610
-#: packages/admin/src/components/Redirects.tsx:495
-#: packages/admin/src/components/Redirects.tsx:832
+#: packages/admin/src/components/Redirects.tsx:651
 msgid "Group"
 msgstr "קבוצה"
 
@@ -11091,7 +10993,7 @@ msgctxt "navigation group"
 msgid "Group"
 msgstr ""
 
-#: packages/admin/src/components/Redirects.tsx:294
+#: packages/admin/src/components/Redirects.tsx:288
 msgid "Group (optional)"
 msgstr "קבוצה (אופציונלי)"
 
@@ -11111,7 +11013,7 @@ msgstr ""
 #: packages/admin/src/components/MediaPickerModal.tsx:405
 #: packages/admin/src/components/MediaPickerModal.tsx:434
 #: packages/admin/src/components/multisite/GroupLibraryPage.tsx:65
-#: packages/admin/src/router.tsx:2925
+#: packages/admin/src/router.tsx:2926
 msgid "Group library"
 msgstr ""
 
@@ -11127,7 +11029,7 @@ msgstr ""
 msgid "Group media into a folder in the library."
 msgstr ""
 
-#: packages/admin/src/router.tsx:3683
+#: packages/admin/src/router.tsx:3691
 msgid "Group store"
 msgstr ""
 
@@ -11142,7 +11044,8 @@ msgstr ""
 msgid "Groups of members, such as Marketing or Legal. A person can be in several teams."
 msgstr ""
 
-#: packages/admin/src/routes/bylines.tsx:96
+#: packages/admin/src/routes/bylines.tsx:34
+#: packages/admin/src/routes/bylines.tsx:240
 msgid "Guest"
 msgstr "אורח/ת"
 
@@ -11150,7 +11053,7 @@ msgstr "אורח/ת"
 msgid "Guest byline"
 msgstr "קרדיט אורח"
 
-#: packages/admin/src/routes/bylines.tsx:365
+#: packages/admin/src/routes/bylines.tsx:359
 msgid "Guest only"
 msgstr "אורחים בלבד"
 
@@ -11242,19 +11145,6 @@ msgstr ""
 msgid "Height"
 msgstr "גובה"
 
-#. placeholder {0}: org.name
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1134
-msgid ""
-"Hello,\n"
-"\n"
-"You've been invited to help manage {0}'s website.\n"
-"\n"
-"1. Go to {adminUrl}\n"
-"2. Choose \"Sign in with Google\" and use the email address this message was sent to.\n"
-"\n"
-"If you have any trouble, reply to this email."
-msgstr ""
-
 #: packages/plugins/forms/src/admin.tsx:1203
 msgid "Help text"
 msgstr ""
@@ -11293,10 +11183,6 @@ msgstr ""
 msgid "Hide earlier entries"
 msgstr "הסתרת פריטים מוקדמים"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1289
-msgid "Hide email preview"
-msgstr ""
-
 #: packages/admin/src/components/ContentTypeEditor.tsx:638
 msgid "Hide from navigation"
 msgstr "הסתרה מהניווט"
@@ -11318,8 +11204,8 @@ msgstr ""
 msgid "Hide the site beside the editor"
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:377
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:384
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:482
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:489
 #: packages/admin/src/components/settings/ItDashboardTokens.tsx:165
 #: packages/admin/src/components/settings/ItDashboardTokens.tsx:172
 msgid "Hide token"
@@ -11338,8 +11224,8 @@ msgstr "הסתרת סרגל כלים"
 msgid "Hierarchical (like categories, with parent/child relationships)"
 msgstr "היררכי (כמו קטגוריות, עם יחסי הורה/צאצא)"
 
-#: packages/admin/src/components/Redirects.tsx:356
-#: packages/admin/src/components/Redirects.tsx:840
+#: packages/admin/src/components/Redirects.tsx:350
+#: packages/admin/src/components/Redirects.tsx:667
 msgid "Hits"
 msgstr "כניסות"
 
@@ -11399,7 +11285,7 @@ msgstr ""
 msgid "Host and user are required."
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:636
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:581
 #: packages/admin/src/components/multisite/SiteSettingsFields.tsx:257
 msgid "Hostnames"
 msgstr ""
@@ -11667,11 +11553,11 @@ msgstr "ייבוא {0}"
 msgid "Import a site package"
 msgstr "ייבוא חבילת אתר"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:125
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:132
 msgid "Import a site package into this site while it is empty, overwriting its initial setup. Admin includes this; choose it instead of Admin to give an agent narrower access."
 msgstr "ייבוא חבילת אתר לאתר הזה כל עוד הוא ריק, תוך דריסת ההגדרה הראשונית שלו. ההרשאה מנהל/ת כוללת זאת; בחרו בה במקום מנהל/ת כדי לתת לסוכן גישה מצומצמת יותר."
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:792
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:737
 msgid "Import accounts"
 msgstr ""
 
@@ -11715,7 +11601,7 @@ msgid "Import from storage"
 msgstr ""
 
 #: packages/admin/src/components/WordPressImport.tsx:759
-#: packages/admin/src/router.tsx:3828
+#: packages/admin/src/router.tsx:3836
 msgid "Import from WordPress"
 msgstr "ייבוא מ-WordPress"
 
@@ -11751,7 +11637,7 @@ msgstr "ייבוא באמצעות EmDash Exporter"
 msgid "Imported"
 msgstr "יובא"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:702
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:647
 msgid "Imported {imported} accounts, {linked} already here"
 msgstr ""
 
@@ -11806,7 +11692,7 @@ msgstr "מתבצע ייבוא בלוקים לשימוש חוזר..."
 msgid "Importing terms and bylines"
 msgstr "ייבוא מונחים וקרדיטים"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:792
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:737
 msgid "Importing..."
 msgstr ""
 
@@ -12007,11 +11893,11 @@ msgstr "התקנה"
 msgid "Install {0} on {1}"
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:154
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:161
 msgid "Install and remove plugins"
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:155
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:162
 msgid "Install and remove plugins from the plugin store on a site."
 msgstr ""
 
@@ -12037,7 +11923,7 @@ msgstr "ההתקנה אינה זמינה."
 #: packages/admin/src/components/plugin-store/SitePluginStorePage.tsx:130
 #: packages/admin/src/components/RegistryBrowse.tsx:242
 #: packages/admin/src/components/RegistryPluginDetail.tsx:631
-#: packages/admin/src/router.tsx:3681
+#: packages/admin/src/router.tsx:3689
 msgid "Installed"
 msgstr "מותקן"
 
@@ -12084,25 +11970,9 @@ msgstr "קישור לא תקין"
 msgid "Invalid port"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1480
-msgid "Invitation email preview"
-msgstr ""
-
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1745
-msgid "Invitation link"
-msgstr ""
-
 #. placeholder {0}: result.email
 #: packages/admin/src/components/users/CompanyUsers.tsx:737
 msgid "Invitation renewed for {0}"
-msgstr ""
-
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1610
-msgid "Invitation renewed until {until}"
-msgstr ""
-
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1600
-msgid "Invitation renewed, but the email wasn't sent"
 msgstr ""
 
 #: packages/admin/src/components/users/CompanyUsers.tsx:939
@@ -12110,7 +11980,6 @@ msgid "Invitation sent"
 msgstr ""
 
 #. placeholder {0}: result.email
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1593
 #: packages/admin/src/components/users/CompanyUsers.tsx:736
 msgid "Invitation sent to {0}"
 msgstr ""
@@ -12122,10 +11991,6 @@ msgstr ""
 #: packages/admin/src/components/users/CompanyUsers.tsx:180
 #: packages/admin/src/components/users/CompanyUsers.tsx:952
 msgid "Invitations"
-msgstr ""
-
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1174
-msgid "Invitations sent"
 msgstr ""
 
 #: packages/admin/src/components/InviteAcceptPage.tsx:272
@@ -12162,11 +12027,7 @@ msgstr ""
 msgid "Invite your first team member"
 msgstr "הזמנת חבר/ת הצוות הראשון שלכם"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1382
-msgid "Invited"
-msgstr ""
-
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:110
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:117
 msgid "Invoke MCP tools from all enabled plugins"
 msgstr "הפעלת כלי MCP מכל התוספים המופעלים"
 
@@ -12174,7 +12035,7 @@ msgstr "הפעלת כלי MCP מכל התוספים המופעלים"
 msgid "Invoke MCP tools from the {pluginId} plugin"
 msgstr "הפעלת כלי MCP מהתוסף {pluginId}"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:669
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:709
 msgid "Invoke only this plugin's enabled MCP tools"
 msgstr "הפעלת כלי MCP מופעלים של תוסף זה בלבד"
 
@@ -12198,7 +12059,7 @@ msgstr ""
 msgid "It can't be deleted while a site uses it."
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:633
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:673
 #: packages/admin/src/components/settings/ItDashboardTokens.tsx:132
 msgid "IT dashboard (mgneb desktop)"
 msgstr ""
@@ -12215,10 +12076,6 @@ msgstr ""
 msgid "It is stored by the authenticator or credential manager you selected in the secure system prompt."
 msgstr "הוא נשמר על ידי המאמת או מנהל האישורים שבחרתם בהנחיית המערכת המאובטחת."
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1594
-msgid "It now expires {until}."
-msgstr ""
-
 #: packages/admin/src/components/plugin-store/SitePluginStorePage.tsx:77
 msgid "It stops running on {siteName}. Its stored data stays, so installing it again picks up where it left off."
 msgstr ""
@@ -12227,7 +12084,7 @@ msgstr ""
 msgid "It was started somewhere else, so its plan can no longer be changed. Its progress will appear here."
 msgstr "הוא הופעל ממקום אחר, כך שכבר לא ניתן לשנות את התוכנית שלו. ההתקדמות שלו תוצג כאן."
 
-#: packages/admin/src/router.tsx:2767
+#: packages/admin/src/router.tsx:2768
 msgid "It’s shown read-only. An entry in Trash can be restored from there."
 msgstr ""
 
@@ -12326,15 +12183,6 @@ msgstr ""
 #: packages/admin/src/components/ContentEditor.tsx:3776
 #: packages/admin/src/components/SaveButton.tsx:54
 msgid "Joining…"
-msgstr ""
-
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1735
-msgid "Joins"
-msgstr ""
-
-#. placeholder {0}: teamNames(invite.teamIds)
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1691
-msgid "Joins {0}"
 msgstr ""
 
 #: packages/admin/src/components/editor/HtmlBlockNode.tsx:65
@@ -12505,7 +12353,7 @@ msgstr "התחברות אחרונה"
 #: packages/admin/src/components/ListPaginationFooter.tsx:112
 #: packages/admin/src/components/MediaPickerModal.tsx:1730
 #: packages/admin/src/components/multisite/RolesSection.tsx:202
-#: packages/admin/src/components/PagedDataTable.tsx:565
+#: packages/admin/src/components/PagedDataTable.tsx:579
 msgid "Last page"
 msgstr "עמוד אחרון"
 
@@ -12516,7 +12364,7 @@ msgstr "עמוד אחרון"
 msgid "Last publish"
 msgstr ""
 
-#: packages/admin/src/components/Redirects.tsx:359
+#: packages/admin/src/components/Redirects.tsx:353
 msgid "Last seen"
 msgstr "נראה לאחרונה"
 
@@ -12542,7 +12390,7 @@ msgstr "עודכן לאחרונה"
 msgid "Last updated (default)"
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:477
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:355
 #: packages/admin/src/components/settings/ItDashboardTokens.tsx:275
 #: packages/admin/src/components/settings/PasskeyItem.tsx:136
 msgid "Last used"
@@ -12706,7 +12554,8 @@ msgstr "הצד המקושר (יחיד)"
 
 #: packages/admin/src/components/BylineFormDialog.tsx:471
 #: packages/admin/src/components/BylineFormDialog.tsx:472
-#: packages/admin/src/routes/bylines.tsx:96
+#: packages/admin/src/routes/bylines.tsx:34
+#: packages/admin/src/routes/bylines.tsx:240
 msgid "Linked user"
 msgstr "משתמש מקושר"
 
@@ -12809,11 +12658,9 @@ msgstr ""
 #: packages/admin/src/components/MediaPickerModal.tsx:1692
 #: packages/admin/src/components/MediaUsedIn.tsx:248
 #: packages/admin/src/components/multisite/SiteSettingsFields.tsx:209
-#: packages/admin/src/components/Redirects.tsx:868
 #: packages/admin/src/components/RegistryBrowse.tsx:187
 #: packages/admin/src/components/settings/transfer/ApprovalsSection.tsx:134
 #: packages/admin/src/components/ThemeMarketplaceBrowse.tsx:170
-#: packages/admin/src/routes/bylines.tsx:510
 msgid "Load more"
 msgstr "טעינת עוד"
 
@@ -12838,7 +12685,7 @@ msgstr "טעינת תצוגה מקדימה"
 #: packages/admin/src/components/calendar/CalendarToolbar.tsx:113
 #: packages/admin/src/components/ContentEditor.tsx:3451
 #: packages/admin/src/components/dashboard/AllCompanies.tsx:228
-#: packages/admin/src/router.tsx:4648
+#: packages/admin/src/router.tsx:4656
 msgid "Loading"
 msgstr "בטעינה"
 
@@ -12863,12 +12710,8 @@ msgstr "מתבצעת טעינת שדות קרדיט…"
 msgid "Loading collections..."
 msgstr "מתבצעת טעינת אוספים..."
 
-#: packages/admin/src/components/comments/CommentInbox.tsx:378
-msgid "Loading comments..."
-msgstr "מתבצעת טעינת תגובות..."
-
-#: packages/admin/src/router.tsx:4650
-#: packages/admin/src/router.tsx:4662
+#: packages/admin/src/router.tsx:4658
+#: packages/admin/src/router.tsx:4670
 msgid "Loading configuration..."
 msgstr "מתבצעת טעינת תצורה..."
 
@@ -12929,14 +12772,6 @@ msgstr "מתבצעת טעינת תוספים..."
 #: packages/admin/src/components/EditorPreviewPane.tsx:455
 msgid "Loading preview"
 msgstr ""
-
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1466
-msgid "Loading preview..."
-msgstr ""
-
-#: packages/admin/src/components/Redirects.tsx:805
-msgid "Loading redirects..."
-msgstr "מתבצעת טעינת הפניות..."
 
 #: packages/admin/src/components/ContentEditor.tsx:5265
 msgid "Loading references..."
@@ -13007,21 +12842,20 @@ msgstr "מתבצעת טעינת וידג׳טים..."
 #: packages/admin/src/components/multisite/BrandKitPanel.tsx:72
 #: packages/admin/src/components/multisite/GroupLibraryPage.tsx:73
 #: packages/admin/src/components/multisite/GroupLibraryPage.tsx:483
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:163
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:124
 #: packages/admin/src/components/multisite/SiteSettingsFields.tsx:173
 #: packages/admin/src/components/multisite/SiteSettingsFields.tsx:209
-#: packages/admin/src/components/PagedDataTable.tsx:224
-#: packages/admin/src/components/PagedDataTable.tsx:408
+#: packages/admin/src/components/PagedDataTable.tsx:236
+#: packages/admin/src/components/PagedDataTable.tsx:422
 #: packages/admin/src/components/PortableTextEditor.tsx:1975
-#: packages/admin/src/components/Redirects.tsx:868
 #: packages/admin/src/components/RegistryBrowse.tsx:187
 #: packages/admin/src/components/releases/ReleasePanel.tsx:159
 #: packages/admin/src/components/releases/ReleasesPage.tsx:146
 #: packages/admin/src/components/review/ReviewQueue.tsx:41
 #: packages/admin/src/components/revisions/RevisionRollbackDialog.tsx:138
 #: packages/admin/src/components/SandboxedPluginPage.tsx:185
-#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:230
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:298
+#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:312
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:403
 #: packages/admin/src/components/settings/BackupSettings.tsx:156
 #: packages/admin/src/components/settings/EmailSettings.tsx:192
 #: packages/admin/src/components/settings/LandingPageSetting.tsx:72
@@ -13036,7 +12870,6 @@ msgstr "מתבצעת טעינת וידג׳טים..."
 #: packages/admin/src/components/users/CompanyUsers.tsx:158
 #: packages/admin/src/components/users/SitePermissionsPanel.tsx:71
 #: packages/admin/src/components/users/UserList.tsx:171
-#: packages/admin/src/routes/bylines.tsx:510
 msgid "Loading..."
 msgstr "בטעינה..."
 
@@ -13090,7 +12923,7 @@ msgstr "נעילת יחס ממדים"
 msgid "Locked because this field has stored values. Delete the values (or the field) to change this."
 msgstr "נעול כי לשדה זה יש ערכים שמורים. מחקו את הערכים (או את השדה) כדי לשנות זאת."
 
-#: packages/admin/src/router.tsx:518
+#: packages/admin/src/router.tsx:519
 msgid "Log in"
 msgstr ""
 
@@ -13171,8 +13004,8 @@ msgstr "סרגל צד ראשי"
 msgid "Make primary"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:422
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:481
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:367
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:426
 #: packages/admin/src/components/Sidebar.tsx:477
 msgid "Manage"
 msgstr "ניהול"
@@ -13211,11 +13044,11 @@ msgstr ""
 msgid "Manage navigation menus for your site"
 msgstr "ניהול תפריטי ניווט לאתר שלכם"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:139
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:146
 msgid "Manage people and roles"
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:134
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:141
 msgid "Manage sites"
 msgstr ""
 
@@ -13224,15 +13057,15 @@ msgstr ""
 msgid "Manage store"
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:149
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:156
 msgid "Manage teams"
 msgstr ""
 
-#: packages/admin/src/routes/bylines.tsx:307
+#: packages/admin/src/routes/bylines.tsx:285
 msgid "Manage the people and teams credited on your content."
 msgstr "ניהול האנשים והצוותים שמקבלים קרדיט על התוכן שלכם."
 
-#: packages/admin/src/components/Redirects.tsx:689
+#: packages/admin/src/components/Redirects.tsx:720
 msgid "Manage URL redirects and view 404 errors."
 msgstr "ניהול הפניות URL והצגת שגיאות 404."
 
@@ -13253,7 +13086,7 @@ msgstr "מנוהל על ידי ספק מדיה חיצוני"
 msgid "Managed by your identity provider. Change the name there."
 msgstr ""
 
-#: packages/admin/src/components/Redirects.tsx:730
+#: packages/admin/src/components/Redirects.tsx:840
 msgid "Manual"
 msgstr "ידני"
 
@@ -13267,7 +13100,7 @@ msgid "Map WordPress user {0} to EmDash user"
 msgstr "מיפוי משתמש WordPress {0} למשתמש EmDash"
 
 #. placeholder {0}: item.path
-#: packages/admin/src/components/Redirects.tsx:409
+#: packages/admin/src/components/Redirects.tsx:403
 msgid "Mark {0} as Gone (410)"
 msgstr "סימון {0} כנעלם (410)"
 
@@ -13280,7 +13113,7 @@ msgstr ""
 msgid "Mark all as read"
 msgstr ""
 
-#: packages/admin/src/components/Redirects.tsx:344
+#: packages/admin/src/components/Redirects.tsx:338
 msgid "Mark as Gone (410) — tells search engines it was permanently deleted"
 msgstr "סימון כנעלם (410) — מודיע למנועי חיפוש שהוא נמחק לצמיתות"
 
@@ -13292,7 +13125,7 @@ msgstr ""
 msgid "Mark as read"
 msgstr ""
 
-#: packages/admin/src/components/comments/CommentInbox.tsx:598
+#: packages/admin/src/components/comments/CommentInbox.tsx:547
 msgid "Mark as spam"
 msgstr "סימון כספאם"
 
@@ -13305,11 +13138,11 @@ msgstr "תחביר Markdown"
 msgid "Marketplace"
 msgstr "חנות התוספים"
 
-#: packages/admin/src/router.tsx:3816
+#: packages/admin/src/router.tsx:3824
 msgid "Marketplace browsing is no longer available."
 msgstr "העיון בחנות התוספים אינו זמין עוד."
 
-#: packages/admin/src/router.tsx:3789
+#: packages/admin/src/router.tsx:3797
 msgid "Marketplace browsing is no longer available. Manage installed plugins from Plugins."
 msgstr "העיון בחנות התוספים אינו זמין עוד. נהלו תוספים מותקנים ממסך התוספים."
 
@@ -13369,8 +13202,8 @@ msgstr "תחביר MDX"
 #: packages/admin/src/components/WordPressImport.tsx:822
 #: packages/admin/src/components/WordPressImport.tsx:1229
 #: packages/admin/src/components/WordPressImport.tsx:1422
-#: packages/admin/src/router.tsx:2893
-#: packages/admin/src/router.tsx:3915
+#: packages/admin/src/router.tsx:2894
+#: packages/admin/src/router.tsx:3923
 msgid "Media"
 msgstr "מדיה"
 
@@ -13437,7 +13270,7 @@ msgstr ""
 msgid "Media pagination"
 msgstr "חלוקת מדיה לעמודים"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:69
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:76
 msgid "Media Read"
 msgstr "קריאת מדיה"
 
@@ -13445,17 +13278,17 @@ msgstr "קריאת מדיה"
 msgid "Media results"
 msgstr "תוצאות מדיה"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:656
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:601
 msgid "Media storage"
 msgstr ""
 
-#: packages/admin/src/router.tsx:3439
+#: packages/admin/src/router.tsx:3447
 msgid "Media Usage"
 msgstr ""
 
 #: packages/admin/src/components/Settings.tsx:96
 #: packages/admin/src/components/settings/MediaUsageSettings.tsx:299
-#: packages/admin/src/router.tsx:3440
+#: packages/admin/src/router.tsx:3448
 msgid "Media usage tracking"
 msgstr "מעקב שימוש במדיה"
 
@@ -13479,7 +13312,7 @@ msgstr "מעקב השימוש במדיה מוגדר"
 msgid "Media usage tracking needs attention"
 msgstr "מעקב השימוש במדיה דורש תשומת לב"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:74
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:81
 msgid "Media Write"
 msgstr "כתיבת מדיה"
 
@@ -13491,7 +13324,6 @@ msgstr "כותרת מקטע בינונית"
 msgid "Member"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:991
 #: packages/admin/src/components/multisite/OrganizationsPage.tsx:108
 #: packages/admin/src/components/multisite/TeamsSection.tsx:96
 #: packages/admin/src/components/multisite/TeamsSection.tsx:290
@@ -13574,7 +13406,7 @@ msgstr ""
 #: packages/admin/src/components/settings/transfer/labels.ts:28
 #: packages/admin/src/components/Sidebar.tsx:580
 #: packages/admin/src/components/WordPressImport.tsx:1233
-#: packages/admin/src/router.tsx:3836
+#: packages/admin/src/router.tsx:3844
 msgid "Menus"
 msgstr "תפריטים"
 
@@ -13583,17 +13415,13 @@ msgstr "תפריטים"
 msgid "Menus ({0})"
 msgstr "תפריטים ({0})"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:94
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:101
 msgid "Menus Manage"
 msgstr "ניהול תפריטים"
 
 #: packages/admin/src/components/editor/TableControls.tsx:28
 msgid "Merge selected cells"
 msgstr "מיזוג תאים נבחרים"
-
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1199
-msgid "Message"
-msgstr ""
 
 #: packages/admin/src/components/SeoPanel.tsx:324
 #: packages/admin/src/components/SeoPanel.tsx:328
@@ -13613,7 +13441,7 @@ msgstr "תוכן תגית meta לאימות Google Search Console"
 msgid "Meta titles, descriptions, and social images"
 msgstr "כותרות meta, תיאורים ותמונות חברתיות"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:588
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:628
 #: packages/admin/src/components/settings/ItDashboardTokens.tsx:127
 msgid "mgneb desktop"
 msgstr ""
@@ -13679,7 +13507,7 @@ msgstr "ניהול תגובות"
 msgid "Moderation Signals"
 msgstr "אותות ניהול תגובות"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:85
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:92
 msgid "Modify collection schemas"
 msgstr "שינוי סכמות אוספים"
 
@@ -13718,7 +13546,7 @@ msgstr ""
 msgid "More actions for {0}"
 msgstr "פעולות נוספות עבור {0}"
 
-#: packages/admin/src/routes/bylines.tsx:332
+#: packages/admin/src/routes/bylines.tsx:310
 msgid "More actions for Bylines"
 msgstr ""
 
@@ -13879,11 +13707,11 @@ msgstr ""
 msgid "Moved {name} to position {position} of {total}"
 msgstr ""
 
-#: packages/admin/src/router.tsx:885
+#: packages/admin/src/router.tsx:886
 msgid "Moved {total} items to draft"
 msgstr "{total} פריטים הועברו לטיוטה"
 
-#: packages/admin/src/router.tsx:906
+#: packages/admin/src/router.tsx:907
 msgid "Moved {total} items to trash"
 msgstr "{total} פריטים הועברו לפח"
 
@@ -13995,15 +13823,15 @@ msgstr "הבלוג הנהדר שלי"
 #: packages/admin/src/components/MenuList.tsx:220
 #: packages/admin/src/components/MenuList.tsx:223
 #: packages/admin/src/components/multisite/BrandKitPanel.tsx:109
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:307
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:616
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:757
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:951
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:252
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:561
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:702
 #: packages/admin/src/components/multisite/OrganizationsPage.tsx:91
 #: packages/admin/src/components/multisite/OrganizationsPage.tsx:182
 #: packages/admin/src/components/multisite/RolesSection.tsx:381
 #: packages/admin/src/components/multisite/TeamsSection.tsx:212
 #: packages/admin/src/components/releases/ReleaseFormDialog.tsx:104
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:332
 #: packages/admin/src/components/settings/CropPresetSettings.tsx:175
 #: packages/admin/src/components/TaxonomyManager.tsx:726
 #: packages/admin/src/components/TaxonomyManager.tsx:977
@@ -14080,7 +13908,7 @@ msgstr "דורש תשומת לב"
 #: packages/admin/src/components/notifications/NotificationsBell.tsx:298
 #: packages/admin/src/components/review/ReviewQueue.tsx:33
 #: packages/admin/src/components/Sidebar.tsx:520
-#: packages/admin/src/router.tsx:671
+#: packages/admin/src/router.tsx:672
 msgid "Needs my review"
 msgstr ""
 
@@ -14091,6 +13919,8 @@ msgstr ""
 #: packages/admin/src/components/dashboard/AllCompanies.tsx:153
 #: packages/admin/src/components/multisite/PeoplePage.tsx:142
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:257
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:350
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:362
 #: packages/admin/src/components/users/CompanyUsers.tsx:427
 #: packages/admin/src/components/users/UserDetail.tsx:240
 #: packages/admin/src/components/users/UserList.tsx:198
@@ -14103,7 +13933,7 @@ msgstr "לעולם לא"
 msgid "Never signed in"
 msgstr ""
 
-#: packages/admin/src/router.tsx:2239
+#: packages/admin/src/router.tsx:2240
 msgid "new"
 msgstr "חדש"
 
@@ -14129,8 +13959,7 @@ msgid "New {singularLower} name"
 msgstr "שם {singularLower} חדש"
 
 #: packages/admin/src/components/BylineFormDialog.tsx:387
-#: packages/admin/src/routes/bylines.tsx:321
-#: packages/admin/src/routes/bylines.tsx:491
+#: packages/admin/src/routes/bylines.tsx:299
 msgid "New byline"
 msgstr "קרדיט חדש"
 
@@ -14147,11 +13976,11 @@ msgstr "אוסף חדש"
 msgid "New company"
 msgstr ""
 
-#: packages/admin/src/router.tsx:1016
+#: packages/admin/src/router.tsx:1017
 msgid "New content"
 msgstr ""
 
-#: packages/admin/src/router.tsx:4188
+#: packages/admin/src/router.tsx:4196
 msgid "New content type"
 msgstr ""
 
@@ -14193,8 +14022,8 @@ msgstr "גילוי תוספים חדשים משתמש ברישום. עדיין �
 msgid "New public routes"
 msgstr "נתיבים ציבוריים חדשים"
 
-#: packages/admin/src/components/Redirects.tsx:243
-#: packages/admin/src/components/Redirects.tsx:696
+#: packages/admin/src/components/Redirects.tsx:237
+#: packages/admin/src/components/Redirects.tsx:727
 msgid "New Redirect"
 msgstr "הפניה חדשה"
 
@@ -14271,13 +14100,12 @@ msgstr "הבא"
 msgid "Next month"
 msgstr "החודש הבא"
 
-#: packages/admin/src/components/comments/CommentInbox.tsx:434
 #: packages/admin/src/components/ContentList.tsx:952
 #: packages/admin/src/components/ListPaginationFooter.tsx:111
 #: packages/admin/src/components/MediaPickerModal.tsx:1729
 #: packages/admin/src/components/multisite/GroupLibraryPage.tsx:528
 #: packages/admin/src/components/multisite/RolesSection.tsx:201
-#: packages/admin/src/components/PagedDataTable.tsx:563
+#: packages/admin/src/components/PagedDataTable.tsx:577
 msgid "Next page"
 msgstr "העמוד הבא"
 
@@ -14319,12 +14147,10 @@ msgstr "עדיין אין {0}. צרו אחד כדי להתחיל."
 msgid "No {label} found."
 msgstr "לא נמצאו {label}."
 
-#: packages/admin/src/components/Redirects.tsx:340
+#: packages/admin/src/components/Redirects.tsx:334
 msgid "No 404 errors recorded yet."
 msgstr "עדיין לא נרשמו שגיאות 404."
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:831
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:845
 #: packages/admin/src/components/multisite/PeoplePage.tsx:112
 #: packages/admin/src/components/users/CompanyUsers.tsx:126
 #: packages/admin/src/components/users/CompanyUsers.tsx:607
@@ -14346,7 +14172,7 @@ msgstr ""
 msgid "No alt text"
 msgstr "אין טקסט חלופי"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:506
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:547
 msgid "No API tokens yet. Create one to get started."
 msgstr "עדיין אין אסימוני API. צרו אחד כדי להתחיל."
 
@@ -14354,7 +14180,7 @@ msgstr "עדיין אין אסימוני API. צרו אחד כדי להתחיל.
 msgid "No applications are connected. When you connect an AI client such as Claude to this admin, it appears here."
 msgstr ""
 
-#: packages/admin/src/components/comments/CommentInbox.tsx:635
+#: packages/admin/src/components/comments/CommentInbox.tsx:603
 msgid "No approved comments yet."
 msgstr "עדיין אין תגובות מאושרות."
 
@@ -14416,9 +14242,9 @@ msgstr "אין קרדיטים זמינים."
 msgid "No bylines found"
 msgstr "לא נמצאו קרדיטים"
 
-#: packages/admin/src/routes/bylines.tsx:471
-msgid "No bylines yet"
-msgstr "עדיין אין קרדיטים"
+#: packages/admin/src/routes/bylines.tsx:342
+msgid "No bylines yet. Create a profile for someone credited on your content."
+msgstr ""
 
 #: packages/admin/src/components/revisions/change-labels.ts:163
 #: packages/admin/src/components/settings/RestoreBackupSection.tsx:89
@@ -14437,11 +14263,11 @@ msgstr "לא הוגדרו אוספים"
 msgid "No collections yet."
 msgstr ""
 
-#: packages/admin/src/components/comments/CommentInbox.tsx:634
+#: packages/admin/src/components/comments/CommentInbox.tsx:602
 msgid "No comments awaiting moderation."
 msgstr "אין תגובות הממתינות לניהול."
 
-#: packages/admin/src/components/comments/CommentInbox.tsx:644
+#: packages/admin/src/components/comments/CommentInbox.tsx:612
 msgid "No comments match your filters."
 msgstr "אין תגובות שתואמות לסינון."
 
@@ -14506,8 +14332,8 @@ msgstr "אין עדיין תיאור"
 msgid "No detailed description available."
 msgstr "אין תיאור מפורט זמין."
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:408
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:470
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:353
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:415
 #: packages/admin/src/components/multisite/SiteSwitcher.tsx:57
 msgid "No domain yet"
 msgstr ""
@@ -14516,7 +14342,7 @@ msgstr ""
 msgid "No domain yet. The site can't be visited until it has one."
 msgstr ""
 
-#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:353
+#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:383
 msgid "No domains configured. Users must be invited individually."
 msgstr "לא הוגדרו דומיינים. יש להזמין משתמשים בנפרד."
 
@@ -14573,7 +14399,7 @@ msgstr ""
 msgid "No exact match on this site"
 msgstr "אין התאמה מדויקת באתר הזה"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:40
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:47
 msgid "No expiry"
 msgstr "ללא תפוגה"
 
@@ -14617,10 +14443,6 @@ msgstr ""
 msgid "No forms yet"
 msgstr ""
 
-#: packages/admin/src/components/Redirects.tsx:500
-msgid "No group"
-msgstr ""
-
 #: packages/admin/src/components/multisite/GroupLibraryPage.tsx:289
 msgid "No Group library storage"
 msgstr ""
@@ -14650,10 +14472,6 @@ msgstr "עדיין אין תמונות בגלריה זו."
 #: packages/admin/src/components/RegistryPluginDetail.tsx:683
 msgid "No installable releases"
 msgstr "אין גרסאות שניתן להתקין"
-
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1723
-msgid "No invitations match."
-msgstr ""
 
 #: packages/admin/src/components/InviteAcceptPage.tsx:224
 msgid "No invite token provided"
@@ -14696,13 +14514,13 @@ msgstr "אין התאמות. לחצו Enter כדי להשתמש ב-„{freeFormL
 msgid "No matching block types"
 msgstr "אין סוגי בלוקים תואמים"
 
-#: packages/admin/src/routes/bylines.tsx:471
-msgid "No matching bylines"
-msgstr "אין קרדיטים תואמים"
-
 #: packages/admin/src/components/BylineCreditsEditor.tsx:445
 msgid "No matching bylines."
 msgstr "אין קרדיטים תואמים."
+
+#: packages/admin/src/routes/bylines.tsx:341
+msgid "No matching bylines. Try a different search or filter."
+msgstr ""
 
 #: packages/admin/src/components/editor/LinkDestinationInput.tsx:358
 msgid "No matching content found."
@@ -14739,16 +14557,8 @@ msgstr "אין מדיה זמינה מספק זה."
 msgid "No media found"
 msgstr "לא נמצאה מדיה"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1014
-msgid "No members match."
-msgstr ""
-
 #: packages/admin/src/components/multisite/TeamsSection.tsx:84
 msgid "No members yet"
-msgstr ""
-
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1014
-msgid "No members yet."
 msgstr ""
 
 #: packages/admin/src/components/MenuEditor.tsx:722
@@ -14829,7 +14639,6 @@ msgstr "לא נרשמו מפתחות גישה"
 msgid "No passkeys registered yet."
 msgstr "עדיין לא נרשמו מפתחות גישה."
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1723
 #: packages/admin/src/components/users/CompanyUsers.tsx:762
 msgid "No pending invitations."
 msgstr ""
@@ -14870,13 +14679,13 @@ msgstr "אין URL ציבורי זמין"
 msgid "No recent activity"
 msgstr "אין פעילות אחרונה"
 
-#: packages/admin/src/components/Redirects.tsx:810
-msgid "No redirects match these filters"
+#: packages/admin/src/components/Redirects.tsx:804
+msgid "No redirects match these filters. Try changing or clearing your filters."
 msgstr ""
 
-#: packages/admin/src/components/Redirects.tsx:810
-msgid "No redirects yet"
-msgstr "עדיין אין הפניות"
+#: packages/admin/src/components/Redirects.tsx:805
+msgid "No redirects yet. Create redirect rules to manage URL changes."
+msgstr ""
 
 #: packages/admin/src/components/ContentEditor.tsx:5175
 msgid "No references selected."
@@ -14943,7 +14752,7 @@ msgstr ""
 msgid "No site uses this asset yet. The URL stays the same."
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:506
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:451
 msgid "No sites match."
 msgstr ""
 
@@ -14955,11 +14764,11 @@ msgstr ""
 msgid "No sites yet."
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:509
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:454
 msgid "No sites yet. A Group admin can add them."
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:508
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:453
 msgid "No sites yet. Add one to start publishing."
 msgstr ""
 
@@ -14967,7 +14776,7 @@ msgstr ""
 msgid "No size limits yet."
 msgstr ""
 
-#: packages/admin/src/components/comments/CommentInbox.tsx:636
+#: packages/admin/src/components/comments/CommentInbox.tsx:604
 msgid "No spam comments."
 msgstr "אין תגובות ספאם."
 
@@ -15059,7 +14868,7 @@ msgstr "לא נמצא מאמת Windows Hello"
 msgid "Nobody yet"
 msgstr ""
 
-#: packages/admin/src/routes/bylines.tsx:366
+#: packages/admin/src/routes/bylines.tsx:360
 msgid "Non-guest"
 msgstr "לא אורחים"
 
@@ -15089,11 +14898,6 @@ msgstr ""
 
 #: packages/admin/src/components/settings/EmailSettings.tsx:301
 msgid "noreply@example.com"
-msgstr ""
-
-#. placeholder {0}: parsed.invalid.join(", ")
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1247
-msgid "Not an email address: {0}"
 msgstr ""
 
 #: packages/admin/src/components/plugin-store/StorePlugin.tsx:31
@@ -15145,10 +14949,6 @@ msgstr ""
 
 #: packages/admin/src/components/ContentEditor.tsx:3792
 msgid "Not saved yet"
-msgstr ""
-
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1377
-msgid "Not sent"
 msgstr ""
 
 #: packages/admin/src/components/ContentList.tsx:1751
@@ -15245,7 +15045,7 @@ msgstr ""
 msgid "Nothing to preview yet."
 msgstr "אין עדיין מה להציג."
 
-#: packages/admin/src/components/PagedDataTable.tsx:228
+#: packages/admin/src/components/PagedDataTable.tsx:240
 msgid "Nothing to show"
 msgstr ""
 
@@ -15356,10 +15156,6 @@ msgstr "אחד"
 msgid "One MIME type per line, such as image/png. End a line with a slash, such as video/, to allow every type in that group."
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1240
-msgid "One per line, or separated by commas."
-msgstr ""
-
 #: packages/admin/src/components/MediaStorageImportDialog.tsx:162
 msgid "One per line: a folder such as frames/, or a pattern such as *-640.webp."
 msgstr ""
@@ -15446,6 +15242,11 @@ msgstr ""
 msgid "Open and scheduled"
 msgstr ""
 
+#. placeholder {0}: comment.authorName
+#: packages/admin/src/components/comments/CommentInbox.tsx:402
+msgid "Open comment by {0}"
+msgstr ""
+
 #: packages/admin/src/components/users/SitePermissionsPanel.tsx:116
 msgid "Open company members"
 msgstr ""
@@ -15465,14 +15266,6 @@ msgstr "פתיחה בניהול העריכה החזותית"
 #: packages/admin/src/components/calendar/CalendarEntryPanel.tsx:491
 msgid "Open in editor"
 msgstr "פתיחה בעורך"
-
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1214
-msgid "Open in email app"
-msgstr ""
-
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1211
-msgid "Open in Gmail"
-msgstr ""
 
 #: packages/admin/src/components/editor/ImageDetailPanel.tsx:557
 #: packages/admin/src/components/editor/ImageDetailPanel.tsx:579
@@ -15591,12 +15384,8 @@ msgstr "חלונית מידע אופציונלית במעבר עכבר"
 msgid "Optional. Leave empty for the whole collection."
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:637
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:582
 msgid "Optional. One per line; the first is the site's main address. Point each domain at this deployment."
-msgstr ""
-
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1259
-msgid "Optional. Someone invited joins these teams when they accept."
 msgstr ""
 
 #: packages/admin/src/components/releases/ReleaseFormDialog.tsx:117
@@ -15768,11 +15557,11 @@ msgstr ""
 msgid "Page {page} of {pageCount}"
 msgstr ""
 
-#: packages/admin/src/router.tsx:4545
+#: packages/admin/src/router.tsx:4553
 msgid "Page not found"
 msgstr ""
 
-#: packages/admin/src/router.tsx:4688
+#: packages/admin/src/router.tsx:4696
 msgid "Page Not Found"
 msgstr "העמוד לא נמצא"
 
@@ -15784,12 +15573,12 @@ msgstr "מספר עמוד"
 
 #: packages/admin/src/components/ListPaginationFooter.tsx:114
 #: packages/admin/src/components/MediaPickerModal.tsx:1732
-#: packages/admin/src/components/PagedDataTable.tsx:543
+#: packages/admin/src/components/PagedDataTable.tsx:557
 msgid "Page size"
 msgstr "גודל עמוד"
 
 #: packages/admin/src/components/dashboard/CompanyInsights.tsx:141
-#: packages/admin/src/components/PagedDataTable.tsx:550
+#: packages/admin/src/components/PagedDataTable.tsx:564
 #: packages/admin/src/components/PluginManager.tsx:521
 #: packages/admin/src/components/tasks/ForMePage.tsx:106
 #: packages/admin/src/components/WordPressImport.tsx:1416
@@ -15819,12 +15608,11 @@ msgid "Parent"
 msgstr "הורה"
 
 #. placeholder {0}: org.name
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:745
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:690
 msgid "Part of {0}."
 msgstr ""
 
-#: packages/admin/src/components/Redirects.tsx:468
-#: packages/admin/src/components/Redirects.tsx:474
+#: packages/admin/src/components/Redirects.tsx:594
 msgid "Part of a redirect loop"
 msgstr "חלק מלולאת הפניות"
 
@@ -15942,7 +15730,7 @@ msgstr ""
 msgid "Paste your migration key"
 msgstr "הדביקו את מפתח ההעברה שלכם"
 
-#: packages/admin/src/components/Redirects.tsx:354
+#: packages/admin/src/components/Redirects.tsx:348
 msgid "Path"
 msgstr "נתיב"
 
@@ -15990,7 +15778,7 @@ msgstr "קובץ PDF"
 msgid "pending"
 msgstr "ממתין"
 
-#: packages/admin/src/components/comments/CommentInbox.tsx:241
+#: packages/admin/src/components/comments/CommentInbox.tsx:285
 msgid "Pending"
 msgstr "ממתין"
 
@@ -15998,15 +15786,11 @@ msgstr "ממתין"
 msgid "Pending changes"
 msgstr "שינויים ממתינים"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1714
-msgid "Pending invitations"
-msgstr ""
-
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:194
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:147
 #: packages/admin/src/components/multisite/PeoplePage.tsx:72
 #: packages/admin/src/components/Sidebar.tsx:644
 #: packages/admin/src/components/users/CompanyUsers.tsx:179
-#: packages/admin/src/router.tsx:3975
+#: packages/admin/src/router.tsx:3983
 msgid "People"
 msgstr ""
 
@@ -16036,7 +15820,7 @@ msgid "People with these roles can approve entries in any collection that doesn'
 msgstr ""
 
 #: packages/admin/src/components/ListPaginationFooter.tsx:128
-#: packages/admin/src/components/PagedDataTable.tsx:541
+#: packages/admin/src/components/PagedDataTable.tsx:555
 msgid "Per page"
 msgstr "בכל עמוד"
 
@@ -16157,7 +15941,7 @@ msgstr "הזינו URL תקין"
 #: packages/admin/src/components/BlockTypeList.tsx:67
 #: packages/admin/src/components/FieldEditor.tsx:1505
 #: packages/admin/src/components/WordPressImport.tsx:1266
-#: packages/admin/src/router.tsx:4491
+#: packages/admin/src/router.tsx:4499
 msgid "Plugin"
 msgstr "תוסף"
 
@@ -16195,8 +15979,8 @@ msgid "Plugin details"
 msgstr "פרטי תוסף"
 
 #: packages/admin/src/components/RegistryPluginDetail.tsx:466
-#: packages/admin/src/router.tsx:3758
 #: packages/admin/src/router.tsx:3766
+#: packages/admin/src/router.tsx:3774
 msgid "Plugin Details"
 msgstr ""
 
@@ -16226,7 +16010,7 @@ msgid "Plugin MCP access updated"
 msgstr "גישת MCP של תוסף עודכנה"
 
 #: packages/admin/src/components/DeviceAuthorizePage.tsx:497
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:109
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:116
 msgid "Plugin MCP Tools"
 msgstr "כלי MCP של תוסף"
 
@@ -16259,7 +16043,7 @@ msgid "Plugin Permissions"
 msgstr "הרשאות תוסף"
 
 #: packages/admin/src/components/RegistryBrowse.tsx:112
-#: packages/admin/src/router.tsx:3707
+#: packages/admin/src/router.tsx:3715
 msgid "Plugin Registry"
 msgstr "רישום תוספים"
 
@@ -16268,8 +16052,8 @@ msgstr "רישום תוספים"
 msgid "Plugin registry configuration error"
 msgstr "שגיאת תצורת רישום תוספים"
 
-#: packages/admin/src/router.tsx:3743
-#: packages/admin/src/router.tsx:3780
+#: packages/admin/src/router.tsx:3751
+#: packages/admin/src/router.tsx:3788
 msgid "Plugin registry is not configured."
 msgstr "רישום התוספים אינו מוגדר."
 
@@ -16279,7 +16063,7 @@ msgid "Plugin responded with {0}: {text}"
 msgstr "התוסף השיב עם {0}: {text}"
 
 #: packages/admin/src/components/PluginSettings.tsx:39
-#: packages/admin/src/router.tsx:4474
+#: packages/admin/src/router.tsx:4482
 msgid "Plugin Settings"
 msgstr ""
 
@@ -16289,8 +16073,8 @@ msgid "Plugin store"
 msgstr ""
 
 #. placeholder {0}: plugin.name
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:664
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:667
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:704
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:707
 msgid "Plugin tools: {0}"
 msgstr "כלי תוסף: {0}"
 
@@ -16320,11 +16104,11 @@ msgstr "שגיאת וידג׳ט של תוסף"
 #: packages/admin/src/components/PluginManager.tsx:211
 #: packages/admin/src/components/Sidebar.tsx:480
 #: packages/admin/src/components/Sidebar.tsx:685
-#: packages/admin/src/router.tsx:3654
-#: packages/admin/src/router.tsx:3750
-#: packages/admin/src/router.tsx:3799
-#: packages/admin/src/router.tsx:3923
-#: packages/admin/src/router.tsx:3967
+#: packages/admin/src/router.tsx:3662
+#: packages/admin/src/router.tsx:3758
+#: packages/admin/src/router.tsx:3807
+#: packages/admin/src/router.tsx:3931
+#: packages/admin/src/router.tsx:3975
 msgid "Plugins"
 msgstr "תוספים"
 
@@ -16451,10 +16235,6 @@ msgstr "תצוגה מקדימה של תוכן לפני פרסום"
 msgid "Preview draft"
 msgstr "תצוגה מקדימה של טיוטה"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1289
-msgid "Preview email"
-msgstr ""
-
 #. placeholder {0}: section.title
 #: packages/admin/src/components/Sections.tsx:456
 msgid "Preview of {0}"
@@ -16464,7 +16244,7 @@ msgstr "תצוגה מקדימה של {0}"
 msgid "Preview of this entry"
 msgstr ""
 
-#: packages/admin/src/router.tsx:1544
+#: packages/admin/src/router.tsx:1545
 msgid "Preview opens once your edits are saved"
 msgstr ""
 
@@ -16486,13 +16266,12 @@ msgstr "הקודם"
 msgid "Previous month"
 msgstr "החודש הקודם"
 
-#: packages/admin/src/components/comments/CommentInbox.tsx:415
 #: packages/admin/src/components/ContentList.tsx:940
 #: packages/admin/src/components/ListPaginationFooter.tsx:110
 #: packages/admin/src/components/MediaPickerModal.tsx:1728
 #: packages/admin/src/components/multisite/GroupLibraryPage.tsx:519
 #: packages/admin/src/components/multisite/RolesSection.tsx:200
-#: packages/admin/src/components/PagedDataTable.tsx:559
+#: packages/admin/src/components/PagedDataTable.tsx:573
 msgid "Previous page"
 msgstr "העמוד הקודם"
 
@@ -16647,7 +16426,7 @@ msgstr "פורסם"
 #: packages/admin/src/components/review/EntryReviewBar.tsx:100
 #: packages/admin/src/components/revisions/RevisionList.tsx:271
 #: packages/admin/src/components/revisions/RevisionViewBar.tsx:177
-#: packages/admin/src/router.tsx:2097
+#: packages/admin/src/router.tsx:2098
 msgid "Published"
 msgstr "פורסם"
 
@@ -16662,7 +16441,7 @@ msgstr "{0} פורסם"
 msgid "Published {liveSince}"
 msgstr "פורסם בתאריך {liveSince}"
 
-#: packages/admin/src/router.tsx:862
+#: packages/admin/src/router.tsx:863
 msgid "Published {total} items"
 msgstr "פורסמו {total} פריטים"
 
@@ -16780,7 +16559,7 @@ msgstr ""
 msgid "Read and change email your site sends"
 msgstr "קריאה ושינוי של הדואר שהאתר שולח"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:170
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:177
 msgid "Read and export the audit history of every site."
 msgstr ""
 
@@ -16788,7 +16567,7 @@ msgstr ""
 msgid "Read and restore trashed content"
 msgstr "קריאה ושחזור תוכן מהפח"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:165
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:172
 msgid "Read and retry webhook deliveries and change endpoints."
 msgstr ""
 
@@ -16796,7 +16575,7 @@ msgstr ""
 msgid "Read collection and field definitions"
 msgstr "קריאת הגדרות אוסף ושדה"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:80
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:87
 msgid "Read collection schemas"
 msgstr "קריאת סכמות אוספים"
 
@@ -16804,7 +16583,7 @@ msgstr "קריאת סכמות אוספים"
 msgid "Read comment bodies, author email addresses, pseudonymous IP hashes, user agents, and moderation metadata"
 msgstr "קריאת גופי תגובות, כתובות אימייל של כותבים/ות, גיבובי IP בדויים, סוכני משתמש ומטא-נתוני ניהול תגובות"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:60
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:67
 msgid "Read content entries"
 msgstr "קריאת פריטי תוכן"
 
@@ -16812,7 +16591,7 @@ msgstr "קריאת פריטי תוכן"
 msgid "Read media file contents"
 msgstr "קריאת תוכן קובצי מדיה"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:70
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:77
 msgid "Read media files"
 msgstr "קריאת קובצי מדיה"
 
@@ -16832,15 +16611,15 @@ msgstr "קריאת היסטוריית גרסאות תוכן שנשמרה"
 msgid "Read selected unsaved editor content after you explicitly invoke the plugin"
 msgstr "קריאת תוכן נבחר שלא נשמר בעורך, אחרי הפעלה מפורשת של התוסף"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:100
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:107
 msgid "Read site settings"
 msgstr "קריאת הגדרות אתר"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:130
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:137
 msgid "Read sites, companies, people, teams, roles, plugins and health. Group admins only."
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:129
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:136
 msgid "Read sites, people and teams"
 msgstr ""
 
@@ -16859,7 +16638,7 @@ msgid "Read your taxonomies and terms"
 msgstr "קריאת הטקסונומיות והמונחים שלכם"
 
 #: packages/admin/src/components/EntryLockNotice.tsx:96
-#: packages/admin/src/router.tsx:2724
+#: packages/admin/src/router.tsx:2725
 msgid "Read-only"
 msgstr "קריאה בלבד"
 
@@ -16955,7 +16734,7 @@ msgstr "רשומות ללא הורה לא נכללו"
 msgid "Recovery link sent to {0}"
 msgstr "קישור שחזור נשלח אל {0}"
 
-#: packages/admin/src/components/Redirects.tsx:791
+#: packages/admin/src/components/Redirects.tsx:778
 msgid "Redirect loop detected"
 msgstr "זוהתה לולאת הפניות"
 
@@ -16967,12 +16746,13 @@ msgstr ""
 msgid "Redirecting to login..."
 msgstr "מתבצעת הפניה להתחברות..."
 
-#: packages/admin/src/components/Redirects.tsx:688
-#: packages/admin/src/components/Redirects.tsx:748
+#: packages/admin/src/components/Redirects.tsx:719
+#: packages/admin/src/components/Redirects.tsx:741
+#: packages/admin/src/components/Redirects.tsx:792
 #: packages/admin/src/components/settings/transfer/labels.ts:33
 #: packages/admin/src/components/settings/transfer/labels.ts:90
 #: packages/admin/src/components/Sidebar.tsx:587
-#: packages/admin/src/router.tsx:3878
+#: packages/admin/src/router.tsx:3886
 msgid "Redirects"
 msgstr "הפניות"
 
@@ -17051,7 +16831,7 @@ msgstr "ההרשמה בוטלה או שתם זמנה. נסו שוב."
 #: packages/admin/src/components/PluginManager.tsx:229
 #: packages/admin/src/components/PluginManager.tsx:490
 #: packages/admin/src/components/Sidebar.tsx:694
-#: packages/admin/src/router.tsx:3707
+#: packages/admin/src/router.tsx:3715
 msgid "Registry"
 msgstr "רישום"
 
@@ -17060,7 +16840,7 @@ msgstr "רישום"
 #: packages/admin/src/components/RelationsPanel.tsx:65
 #: packages/admin/src/components/settings/transfer/labels.ts:14
 #: packages/admin/src/components/settings/transfer/labels.ts:77
-#: packages/admin/src/router.tsx:4224
+#: packages/admin/src/router.tsx:4232
 msgid "Relations"
 msgstr "קשרים"
 
@@ -17113,7 +16893,7 @@ msgstr ""
 #: packages/admin/src/components/releases/ReleasesPage.tsx:101
 #: packages/admin/src/components/releases/ReleasesPage.tsx:139
 #: packages/admin/src/components/Sidebar.tsx:511
-#: packages/admin/src/router.tsx:655
+#: packages/admin/src/router.tsx:656
 msgid "Releases"
 msgstr ""
 
@@ -17122,7 +16902,7 @@ msgid "Releases pages"
 msgstr ""
 
 #: packages/admin/src/components/co-editing/SyncStatus.tsx:109
-#: packages/admin/src/router.tsx:2754
+#: packages/admin/src/router.tsx:2755
 msgid "Reload"
 msgstr ""
 
@@ -17143,7 +16923,7 @@ msgstr ""
 msgid "Reloading preview"
 msgstr ""
 
-#: packages/admin/src/router.tsx:2745
+#: packages/admin/src/router.tsx:2746
 msgid "Reloading the admin"
 msgstr ""
 
@@ -17163,7 +16943,6 @@ msgstr "מתבצעת טעינה מחדש של התוכנית…"
 #: packages/admin/src/components/ImageFieldRenderer.tsx:925
 #: packages/admin/src/components/media/MediaBrowserItems.tsx:250
 #: packages/admin/src/components/multisite/AccessSection.tsx:278
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1043
 #: packages/admin/src/components/multisite/SiteSettingsFields.tsx:110
 #: packages/admin/src/components/plugin-store/DeploymentPluginStorePage.tsx:134
 #: packages/admin/src/components/plugin-store/DeploymentPluginStorePage.tsx:230
@@ -17243,7 +17022,6 @@ msgstr ""
 #: packages/admin/src/components/ContentEditor.tsx:5843
 #: packages/admin/src/components/ContentEditor.tsx:5909
 #: packages/admin/src/components/ImageFieldRenderer.tsx:912
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:935
 #: packages/admin/src/components/SeoImageField.tsx:206
 #: packages/admin/src/components/SeoImageField.tsx:207
 msgid "Remove {label}"
@@ -17279,11 +17057,11 @@ msgstr "הסרת שיוך"
 msgid "Remove dark mode variant"
 msgstr "הסרת גרסה למצב כהה"
 
-#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:440
+#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:469
 msgid "Remove Domain"
 msgstr "הסרת דומיין"
 
-#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:438
+#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:467
 msgid "Remove Domain?"
 msgstr "להסיר דומיין?"
 
@@ -17342,10 +17120,6 @@ msgstr ""
 msgid "Remove link"
 msgstr "הסרת קישור"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1041
-msgid "Remove member?"
-msgstr ""
-
 #: packages/plugins/forms/src/admin.tsx:1341
 msgid "Remove option"
 msgstr ""
@@ -17371,7 +17145,7 @@ msgstr "הסרת שדה משנה"
 msgid "Remove tags"
 msgstr ""
 
-#: packages/admin/src/components/Redirects.tsx:96
+#: packages/admin/src/components/Redirects.tsx:90
 msgid "Remove the .. segments from the path."
 msgstr ""
 
@@ -17480,17 +17254,16 @@ msgstr "מתבצעת הסרת תוכן ההתחלה"
 
 #: packages/admin/src/components/editor/ImageDetailPanel.tsx:360
 #: packages/admin/src/components/multisite/AccessSection.tsx:279
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1044
 #: packages/admin/src/components/plugin-store/DeploymentPluginStorePage.tsx:147
 #: packages/admin/src/components/plugin-store/DeploymentPluginStorePage.tsx:231
 #: packages/admin/src/components/plugin-store/SitePluginStorePage.tsx:79
-#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:441
+#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:470
 #: packages/admin/src/components/settings/PasskeyItem.tsx:185
 #: packages/admin/src/components/users/CompanyUsers.tsx:469
 msgid "Removing..."
 msgstr "בהסרה..."
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:214
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:167
 #: packages/admin/src/components/settings/PasskeyItem.tsx:151
 msgid "Rename"
 msgstr "שינוי שם"
@@ -17500,7 +17273,7 @@ msgstr "שינוי שם"
 msgid "Rename {0}"
 msgstr "שינוי שם {0}"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:295
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:240
 msgid "Rename company"
 msgstr ""
 
@@ -17766,10 +17539,6 @@ msgstr "שליחת אימייל מחדש"
 msgid "Resend in {resendCooldown}s"
 msgstr "שליחה מחדש בעוד {resendCooldown} שניות"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1641
-msgid "Resend invitation"
-msgstr ""
-
 #: packages/admin/src/components/editor/ImageDetailPanel.tsx:444
 #: packages/admin/src/components/ImageCropDialog.tsx:141
 #: packages/admin/src/components/MediaDetailPanel.tsx:1722
@@ -17940,7 +17709,6 @@ msgid "Resubmit for review"
 msgstr ""
 
 #: packages/admin/src/components/BulkTagDialog.tsx:446
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1385
 msgid "Results"
 msgstr "תוצאות"
 
@@ -17976,7 +17744,7 @@ msgstr "הוצא משימוש"
 #: packages/admin/src/components/settings/SidebarsSettings.tsx:94
 #: packages/admin/src/components/ThemeMarketplaceBrowse.tsx:122
 #: packages/admin/src/lib/content-editor-panels.tsx:319
-#: packages/admin/src/router.tsx:4676
+#: packages/admin/src/router.tsx:4684
 #: packages/admin/src/routes/byline-schema.tsx:264
 #: packages/admin/src/routes/calendar.tsx:323
 msgid "Retry"
@@ -18049,7 +17817,7 @@ msgstr ""
 msgid "Reverted {0}"
 msgstr ""
 
-#: packages/admin/src/router.tsx:2147
+#: packages/admin/src/router.tsx:2148
 msgid "Reverted to published version"
 msgstr "הוחזר לגרסה שפורסמה"
 
@@ -18066,7 +17834,7 @@ msgstr "סקירה"
 msgid "Review and block publishing, scheduling, and unpublishing content"
 msgstr "סקירה וחסימת פרסום, תזמון וביטול פרסום של תוכן"
 
-#: packages/admin/src/components/comments/CommentInbox.tsx:200
+#: packages/admin/src/components/comments/CommentInbox.tsx:244
 msgid "Review and moderate comments across your content."
 msgstr "סקירה וניהול של תגובות בכל התוכן."
 
@@ -18114,8 +17882,8 @@ msgstr "בסקירה…"
 #: packages/admin/src/components/Settings.tsx:84
 #: packages/admin/src/components/settings/ReviewSettings.tsx:90
 #: packages/admin/src/components/tasks/ForMePage.tsx:448
-#: packages/admin/src/router.tsx:3481
-#: packages/admin/src/router.tsx:3482
+#: packages/admin/src/router.tsx:3489
+#: packages/admin/src/router.tsx:3490
 msgid "Reviews"
 msgstr ""
 
@@ -18136,16 +17904,15 @@ msgstr ""
 msgid "Revisions"
 msgstr "גרסאות"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:282
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:285
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:498
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:309
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:312
 #: packages/admin/src/components/settings/ItDashboardTokens.tsx:292
 #: packages/admin/src/components/settings/ItDashboardTokens.tsx:317
 msgid "Revoke token"
 msgstr "ביטול אסימון"
 
 #. placeholder {0}: token.name
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:496
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:326
 #: packages/admin/src/components/settings/ItDashboardTokens.tsx:290
 msgid "Revoke token {0}"
 msgstr "ביטול אסימון {0}"
@@ -18155,12 +17922,12 @@ msgstr "ביטול אסימון {0}"
 msgid "Revoke token: {0}"
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:532
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:572
 #: packages/admin/src/components/settings/ItDashboardTokens.tsx:316
 msgid "Revoke?"
 msgstr "לבטל?"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:535
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:575
 #: packages/admin/src/components/settings/ItDashboardTokens.tsx:319
 msgid "Revoking..."
 msgstr "בביטול..."
@@ -18195,11 +17962,6 @@ msgstr "ציון סיכון: {0}/100"
 msgid "robots.txt"
 msgstr "קובץ robots.txt"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:968
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1252
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1253
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1677
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1730
 #: packages/admin/src/components/multisite/PeoplePage.tsx:103
 #: packages/admin/src/components/multisite/RolesSection.tsx:373
 #: packages/admin/src/components/users/CompanyUsers.tsx:353
@@ -18224,15 +17986,12 @@ msgstr "תפקיד {role}"
 msgid "Role holders"
 msgstr ""
 
-#. placeholder {0}: memberLabel(member)
 #. placeholder {0}: memberName(member)
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:903
 #: packages/admin/src/components/users/CompanyUsers.tsx:380
 msgid "Role of {0}"
 msgstr ""
 
 #. placeholder {0}: site.name
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1539
 #: packages/admin/src/components/users/CompanyUsers.tsx:615
 msgid "Role on {0}"
 msgstr ""
@@ -18367,10 +18126,6 @@ msgstr ""
 msgid "Same as role ({companyRole})"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:895
-msgid "Same everywhere"
-msgstr ""
-
 #: packages/admin/src/components/MenuEditor.tsx:646
 #: packages/admin/src/components/MenuEditor.tsx:648
 #: packages/admin/src/components/MenuEditor.tsx:868
@@ -18392,15 +18147,15 @@ msgstr "תוכן לדוגמה"
 #: packages/admin/src/components/MenuEditor.tsx:575
 #: packages/admin/src/components/MenuEditor.tsx:901
 #: packages/admin/src/components/multisite/GroupAssetPanel.tsx:278
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:321
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:801
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:266
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:746
 #: packages/admin/src/components/multisite/RolesSection.tsx:506
 #: packages/admin/src/components/multisite/TeamsSection.tsx:237
 #: packages/admin/src/components/PortableTextEditor.tsx:1465
-#: packages/admin/src/components/Redirects.tsx:313
+#: packages/admin/src/components/Redirects.tsx:307
 #: packages/admin/src/components/releases/ReleaseFormDialog.tsx:148
 #: packages/admin/src/components/SaveButton.tsx:51
-#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:426
+#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:455
 #: packages/admin/src/components/tasks/TaskDialog.tsx:141
 #: packages/admin/src/components/Widgets.tsx:1069
 msgid "Save"
@@ -18543,17 +18298,17 @@ msgstr ""
 #: packages/admin/src/components/MenuEditor.tsx:575
 #: packages/admin/src/components/MenuEditor.tsx:901
 #: packages/admin/src/components/multisite/GroupBulkEditDialog.tsx:180
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:321
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:801
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:266
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:746
 #: packages/admin/src/components/multisite/RolesSection.tsx:506
 #: packages/admin/src/components/multisite/TeamsSection.tsx:237
 #: packages/admin/src/components/PluginSettings.tsx:154
 #: packages/admin/src/components/PluginSettings.tsx:197
-#: packages/admin/src/components/Redirects.tsx:310
+#: packages/admin/src/components/Redirects.tsx:304
 #: packages/admin/src/components/RelationFormPanel.tsx:151
 #: packages/admin/src/components/releases/ReleaseFormDialog.tsx:148
 #: packages/admin/src/components/SaveButton.tsx:52
-#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:426
+#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:455
 #: packages/admin/src/components/settings/EmailSettings.tsx:325
 #: packages/admin/src/components/tasks/TaskDialog.tsx:141
 #: packages/admin/src/components/TaxonomyManager.tsx:827
@@ -18633,7 +18388,7 @@ msgstr "התזמון הוסר"
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:191
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:299
 #: packages/admin/src/components/releases/release-display.tsx:11
-#: packages/admin/src/router.tsx:2195
+#: packages/admin/src/router.tsx:2196
 msgid "Scheduled"
 msgstr "מתוזמן"
 
@@ -18693,16 +18448,16 @@ msgstr "שינויי סכמה"
 msgid "Schema preparation failed"
 msgstr "הכנת הסכמה נכשלה"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:79
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:86
 msgid "Schema Read"
 msgstr "קריאת סכמה"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:84
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:91
 msgid "Schema Write"
 msgstr "כתיבת סכמה"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:455
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:642
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:333
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:682
 #: packages/admin/src/components/settings/ItDashboardTokens.tsx:227
 msgid "Scopes"
 msgstr "היקפים"
@@ -18790,8 +18545,8 @@ msgstr "חיפוש לפי שם או אימייל..."
 
 #: packages/admin/src/components/BylineCreditsEditor.tsx:335
 #: packages/admin/src/components/BylineFilter.tsx:129
-#: packages/admin/src/routes/bylines.tsx:353
-#: packages/admin/src/routes/bylines.tsx:354
+#: packages/admin/src/routes/bylines.tsx:348
+#: packages/admin/src/routes/bylines.tsx:349
 msgid "Search bylines"
 msgstr "חיפוש קרדיטים"
 
@@ -18803,11 +18558,11 @@ msgstr "חיפוש קרדיטים להוספה…"
 msgid "Search bylines…"
 msgstr "חיפוש קרדיטים…"
 
-#: packages/admin/src/components/comments/CommentInbox.tsx:212
+#: packages/admin/src/components/comments/CommentInbox.tsx:256
 msgid "Search comments"
 msgstr "חיפוש תגובות"
 
-#: packages/admin/src/components/comments/CommentInbox.tsx:194
+#: packages/admin/src/components/comments/CommentInbox.tsx:181
 msgid "Search comments..."
 msgstr "חיפוש תגובות..."
 
@@ -18861,18 +18616,10 @@ msgstr "חיפוש אזור זמן IANA (למשל Asia/Jerusalem)"
 msgid "Search form"
 msgstr "טופס חיפוש"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1724
-msgid "Search invitations"
-msgstr ""
-
 #: packages/admin/src/components/MediaLibrary.tsx:959
 #: packages/admin/src/components/MediaPickerModal.tsx:1413
 msgid "Search media"
 msgstr "חיפוש מדיה"
-
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1017
-msgid "Search members"
-msgstr ""
 
 #: packages/admin/src/components/TaxonomySidebar.tsx:524
 msgid "Search or create {label}"
@@ -18917,11 +18664,11 @@ msgstr "חיפוש פרופילים ציבוריים לשימוש חוזר."
 msgid "Search sections..."
 msgstr "חיפוש מקטעים..."
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:513
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:458
 msgid "Search sites"
 msgstr ""
 
-#: packages/admin/src/components/Redirects.tsx:683
+#: packages/admin/src/components/Redirects.tsx:581
 msgid "Search source or destination..."
 msgstr "חיפוש מקור או יעד..."
 
@@ -18972,7 +18719,7 @@ msgstr "ניתן לחיפוש"
 msgid "Searching…"
 msgstr "בחיפוש…"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:229
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:182
 #: packages/admin/src/components/PortableTextEditor.tsx:2591
 msgid "Section"
 msgstr "מקטע"
@@ -19006,7 +18753,7 @@ msgstr "כותרת מקטע"
 #: packages/admin/src/components/settings/transfer/labels.ts:32
 #: packages/admin/src/components/settings/transfer/labels.ts:93
 #: packages/admin/src/components/Sidebar.tsx:601
-#: packages/admin/src/router.tsx:4028
+#: packages/admin/src/router.tsx:4036
 msgid "Sections"
 msgstr "מקטעים"
 
@@ -19022,7 +18769,7 @@ msgstr "אבטחו את החשבון שלכם"
 #: packages/admin/src/components/Settings.tsx:124
 #: packages/admin/src/components/settings/EmailSettings.tsx:261
 #: packages/admin/src/components/settings/EmailSettings.tsx:350
-#: packages/admin/src/router.tsx:3493
+#: packages/admin/src/router.tsx:3501
 msgid "Security"
 msgstr "אבטחה"
 
@@ -19064,7 +18811,7 @@ msgstr "שגיאת אבטחה. ודאו שאתם בחיבור מאובטח."
 #: packages/admin/src/components/Settings.tsx:120
 #: packages/admin/src/components/settings/SecuritySettings.tsx:110
 #: packages/admin/src/components/settings/SecuritySettings.tsx:132
-#: packages/admin/src/router.tsx:3492
+#: packages/admin/src/router.tsx:3500
 msgid "Security Settings"
 msgstr "הגדרות אבטחה"
 
@@ -19140,7 +18887,7 @@ msgstr "בחרו גרסה לפני אימותה"
 msgid "Select all"
 msgstr ""
 
-#: packages/admin/src/components/comments/CommentInbox.tsx:361
+#: packages/admin/src/components/comments/CommentInbox.tsx:416
 #: packages/admin/src/components/ContentList.tsx:802
 msgid "Select all on this page"
 msgstr "בחירת הכול בעמוד זה"
@@ -19161,10 +18908,9 @@ msgstr "בחרו פריט אחד לפחות."
 msgid "Select column"
 msgstr "בחירת עמודה"
 
-#. placeholder {0}: comment.authorName
-#: packages/admin/src/components/comments/CommentInbox.tsx:548
-msgid "Select comment by {0}"
-msgstr "בחירת תגובה מאת {0}"
+#: packages/admin/src/components/comments/CommentInbox.tsx:526
+msgid "Select comment by {author}"
+msgstr ""
 
 #: packages/admin/src/components/ContentPickerModal.tsx:219
 msgid "Select content"
@@ -19304,14 +19050,14 @@ msgstr "בחירה"
 msgid "Selection actions"
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:636
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:676
 msgid "Selects the multi-site and audit scopes, for 30 days."
 msgstr ""
 
 #: packages/admin/src/components/Settings.tsx:131
-#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:219
-#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:241
-#: packages/admin/src/router.tsx:3517
+#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:301
+#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:323
+#: packages/admin/src/router.tsx:3525
 msgid "Self-Signup Domains"
 msgstr "דומיינים להרשמה עצמית"
 
@@ -19364,10 +19110,6 @@ msgstr "שליחת הזמנה"
 msgid "Send it again"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1493
-msgid "Send me a test"
-msgstr ""
-
 #: packages/admin/src/components/users/UserDetail.tsx:342
 msgid "Send Recovery Link"
 msgstr "שליחת קישור שחזור"
@@ -19384,10 +19126,6 @@ msgstr "שליחת בדיקה"
 msgid "Send Test Email"
 msgstr "שליחת אימייל בדיקה"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1174
-msgid "Send the invitation"
-msgstr ""
-
 #: packages/admin/src/components/settings/EmailSettings.tsx:357
 msgid "Sender email"
 msgstr ""
@@ -19401,8 +19139,6 @@ msgid "Sender name (optional)"
 msgstr ""
 
 #: packages/admin/src/components/LoginPage.tsx:132
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1493
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1641
 #: packages/admin/src/components/review/EntryReviewBar.tsx:262
 #: packages/admin/src/components/settings/EmailSettings.tsx:410
 #: packages/admin/src/components/settings/GeneralSettings.tsx:682
@@ -19414,16 +19150,6 @@ msgstr ""
 msgid "Sending..."
 msgstr "בשליחה..."
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1371
-msgid "Sent"
-msgstr ""
-
-#. placeholder {0}: progress.done
-#. placeholder {1}: progress.total
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1303
-msgid "Sent {0} of {1}. Waiting a minute to stay within the email limit..."
-msgstr ""
-
 #: packages/admin/src/components/LoginPage.tsx:150
 msgid "Sent again."
 msgstr ""
@@ -19432,7 +19158,7 @@ msgstr ""
 #: packages/admin/src/components/ContentTypeEditor.tsx:716
 #: packages/admin/src/components/Settings.tsx:78
 #: packages/admin/src/lib/editor-sections.ts:37
-#: packages/admin/src/router.tsx:3640
+#: packages/admin/src/router.tsx:3648
 msgid "SEO"
 msgstr "SEO"
 
@@ -19443,7 +19169,7 @@ msgid "SEO settings"
 msgstr "הגדרות SEO"
 
 #: packages/admin/src/components/settings/SeoSettings.tsx:134
-#: packages/admin/src/router.tsx:3639
+#: packages/admin/src/router.tsx:3647
 msgid "SEO Settings"
 msgstr "הגדרות SEO"
 
@@ -19559,16 +19285,16 @@ msgstr "בהגדרה..."
 #: packages/admin/src/components/Settings.tsx:56
 #: packages/admin/src/components/Sidebar.tsx:710
 #: packages/admin/src/components/WordPressImport.tsx:1893
-#: packages/admin/src/router.tsx:3431
+#: packages/admin/src/router.tsx:3439
 #: packages/plugins/forms/src/admin.tsx:910
 msgid "Settings"
 msgstr "הגדרות"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:104
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:111
 msgid "Settings Manage"
 msgstr "ניהול הגדרות"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:99
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:106
 msgid "Settings Read"
 msgstr "קריאת הגדרות"
 
@@ -19577,7 +19303,7 @@ msgstr "קריאת הגדרות"
 msgid "Settings saved successfully"
 msgstr "ההגדרות נשמרו בהצלחה"
 
-#: packages/admin/src/router.tsx:510
+#: packages/admin/src/router.tsx:511
 msgid "Setup"
 msgstr ""
 
@@ -19685,11 +19411,6 @@ msgstr ""
 msgid "Show the change to {0}"
 msgstr ""
 
-#. placeholder {0}: invite.email
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1720
-msgid "Show the invitation for {0}"
-msgstr ""
-
 #: packages/admin/src/components/EditorPreviewPane.tsx:73
 msgid "Show the site beside the editor"
 msgstr ""
@@ -19698,8 +19419,8 @@ msgstr ""
 msgid "Show thumbnails"
 msgstr "הצגת תמונות ממוזערות"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:377
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:384
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:482
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:489
 #: packages/admin/src/components/settings/ItDashboardTokens.tsx:165
 #: packages/admin/src/components/settings/ItDashboardTokens.tsx:172
 msgid "Show token"
@@ -19723,7 +19444,7 @@ msgstr ""
 msgid "Showing {pageShowingRange} of {0}"
 msgstr "מוצגים {pageShowingRange} מתוך {0}"
 
-#: packages/admin/src/components/PagedDataTable.tsx:537
+#: packages/admin/src/components/PagedDataTable.tsx:551
 msgid "Showing {summary}"
 msgstr ""
 
@@ -19746,7 +19467,7 @@ msgstr "מציג כפתור ליצירת פריט חדש"
 
 #: packages/admin/src/components/Settings.tsx:193
 #: packages/admin/src/components/settings/SidebarsSettings.tsx:82
-#: packages/admin/src/router.tsx:3589
+#: packages/admin/src/router.tsx:3597
 msgid "Sidebars"
 msgstr ""
 
@@ -19838,7 +19559,7 @@ msgstr ""
 msgid "Sign out everywhere?"
 msgstr ""
 
-#: packages/admin/src/router.tsx:550
+#: packages/admin/src/router.tsx:551
 msgid "Sign up"
 msgstr ""
 
@@ -19930,14 +19651,14 @@ msgstr "קלט טקסט בשורה אחת"
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:375
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:511
 #: packages/admin/src/components/multisite/ConnectedApplications.tsx:68
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:389
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:334
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:217
 #: packages/admin/src/components/Settings.tsx:62
 #: packages/admin/src/components/SetupWizard.tsx:415
 msgid "Site"
 msgstr "אתר"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:575
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:520
 msgid "Site added"
 msgstr ""
 
@@ -19954,14 +19675,14 @@ msgstr ""
 msgid "Site didn't answer ({status})"
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:114
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:121
 msgid "Site Export"
 msgstr "ייצוא אתר"
 
 #: packages/admin/src/components/dashboard/OpsWidgets.tsx:417
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:360
 #: packages/admin/src/components/Sidebar.tsx:655
-#: packages/admin/src/router.tsx:3896
+#: packages/admin/src/router.tsx:3904
 msgid "Site health"
 msgstr ""
 
@@ -19982,29 +19703,20 @@ msgstr "זהות האתר הוחלה (כותרת, סלוגן, לוגו)"
 msgid "Site identity, logo, favicon, and reading preferences"
 msgstr "זהות האתר, לוגו, סמל אתר והעדפות קריאה"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:124
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:131
 msgid "Site Import"
 msgstr "ייבוא אתר"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:119
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:126
 msgid "Site Import Analysis"
 msgstr "ניתוח ייבוא אתר"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:775
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:720
 msgid "Site is online"
 msgstr ""
 
 #: packages/admin/src/components/settings/EmailSettings.tsx:294
 msgid "Site Name"
-msgstr ""
-
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:961
-msgid "Site roles"
-msgstr ""
-
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:924
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1527
-msgid "Site roles of {label}"
 msgstr ""
 
 #: packages/admin/src/components/settings/transfer/labels.ts:36
@@ -20059,8 +19771,8 @@ msgid "Sitemaps and absolute URLs in search and social metadata will use the new
 msgstr "מפות אתר וכתובות URL מלאות במטא-דאטה לחיפוש ולרשתות חברתיות ישתמשו בדומיין החדש. קישורים באימיילים ובתוספים ימשיכו להשתמש ב-{configuredUrl}, שנקבע בהגדרות הפריסה."
 
 #: packages/admin/src/components/dashboard/AllCompanies.tsx:132
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:192
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:447
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:145
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:392
 #: packages/admin/src/components/multisite/OrganizationsPage.tsx:101
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:322
 #: packages/admin/src/components/users/CompanyUsers.tsx:356
@@ -20104,7 +19816,7 @@ msgid "Skipped"
 msgstr "דולג"
 
 #. placeholder {0}: conflicts.join(", ")
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:705
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:650
 msgid "Skipped because another account uses the email: {0}"
 msgstr ""
 
@@ -20126,7 +19838,7 @@ msgstr ""
 #: packages/admin/src/components/FieldEditor.tsx:1678
 #: packages/admin/src/components/FieldEditor.tsx:1681
 #: packages/admin/src/components/FieldEditor.tsx:1684
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:626
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:571
 #: packages/admin/src/components/multisite/OrganizationsPage.tsx:94
 #: packages/admin/src/components/multisite/OrganizationsPage.tsx:192
 #: packages/admin/src/components/multisite/RolesSection.tsx:392
@@ -20142,6 +19854,7 @@ msgstr ""
 #: packages/admin/src/components/TaxonomyManager.tsx:748
 #: packages/admin/src/lib/content-editor-draft.ts:119
 #: packages/admin/src/routes/byline-schema.tsx:226
+#: packages/admin/src/routes/bylines.tsx:221
 #: packages/plugins/forms/src/admin.tsx:449
 #: packages/plugins/forms/src/admin.tsx:869
 msgid "Slug"
@@ -20194,7 +19907,7 @@ msgstr ""
 
 #: packages/admin/src/components/Settings.tsx:72
 #: packages/admin/src/components/settings/SocialSettings.tsx:89
-#: packages/admin/src/router.tsx:3625
+#: packages/admin/src/router.tsx:3633
 msgid "Social Links"
 msgstr "קישורים חברתיים"
 
@@ -20211,7 +19924,7 @@ msgstr "קישורי פרופילי מדיה חברתית"
 msgid "Social Profiles"
 msgstr "פרופילים חברתיים"
 
-#: packages/admin/src/router.tsx:3624
+#: packages/admin/src/router.tsx:3632
 msgid "Social Settings"
 msgstr ""
 
@@ -20239,10 +19952,6 @@ msgstr "לחלק מהתוכן לא יהיה מחבר"
 #: packages/admin/src/components/settings/transfer/labels.ts:175
 msgid "Some decimal numbers will be rounded"
 msgstr "חלק מהמספרים העשרוניים יעוגלו"
-
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1181
-msgid "Some emails didn't go out. Send those people the invitation from your own email, or resend it later from Pending invitations."
-msgstr ""
 
 #: packages/admin/src/components/releases/ReleasePanel.tsx:394
 msgid "Some entries have problems. Publishing checks every entry first and publishes none if one can't go live."
@@ -20272,7 +19981,7 @@ msgstr ""
 #: packages/admin/src/components/review/ReviewQueue.tsx:66
 #: packages/admin/src/components/tasks/ForMePage.tsx:216
 #: packages/admin/src/components/tasks/ForMePage.tsx:265
-#: packages/admin/src/router.tsx:1354
+#: packages/admin/src/router.tsx:1355
 msgid "Someone"
 msgstr ""
 
@@ -20315,12 +20024,12 @@ msgstr ""
 #: packages/admin/src/components/editor/ImageDetailPanel.tsx:791
 #: packages/admin/src/components/MarketplacePluginDetail.tsx:236
 #: packages/admin/src/components/PluginManager.tsx:725
-#: packages/admin/src/components/Redirects.tsx:825
+#: packages/admin/src/components/Redirects.tsx:634
 #: packages/admin/src/components/SectionEditor.tsx:301
 msgid "Source"
 msgstr "מקור"
 
-#: packages/admin/src/components/Redirects.tsx:253
+#: packages/admin/src/components/Redirects.tsx:247
 msgid "Source path"
 msgstr "נתיב מקור"
 
@@ -20333,8 +20042,8 @@ msgid "spam"
 msgstr "ספאם"
 
 #: packages/admin/src/components/comments/CommentDetail.tsx:162
-#: packages/admin/src/components/comments/CommentInbox.tsx:272
-#: packages/admin/src/components/comments/CommentInbox.tsx:318
+#: packages/admin/src/components/comments/CommentInbox.tsx:316
+#: packages/admin/src/components/comments/CommentInbox.tsx:362
 msgid "Spam"
 msgstr "ספאם"
 
@@ -20460,7 +20169,7 @@ msgstr "מצב"
 #: packages/admin/src/components/ContentList.tsx:823
 #: packages/admin/src/components/ContentTypeEditor.tsx:157
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:220
-#: packages/admin/src/components/Redirects.tsx:842
+#: packages/admin/src/components/Redirects.tsx:676
 #: packages/admin/src/components/releases/ReleasesPage.tsx:167
 #: packages/admin/src/components/settings/MediaUsageSettings.tsx:382
 #: packages/admin/src/components/settings/MediaUsageSettings.tsx:613
@@ -20471,7 +20180,7 @@ msgstr "מצב"
 msgid "Status"
 msgstr "סטטוס"
 
-#: packages/admin/src/components/Redirects.tsx:279
+#: packages/admin/src/components/Redirects.tsx:273
 msgid "Status code"
 msgstr "קוד סטטוס"
 
@@ -20502,7 +20211,7 @@ msgstr "עצירת הייבוא"
 msgid "Storage not checked"
 msgstr ""
 
-#: packages/admin/src/router.tsx:3682
+#: packages/admin/src/router.tsx:3690
 msgid "Store"
 msgstr ""
 
@@ -20551,14 +20260,6 @@ msgstr ""
 #: packages/admin/src/components/FieldEditor.tsx:1600
 msgid "Sub-Fields"
 msgstr "שדות משנה"
-
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1194
-msgid "Subject"
-msgstr ""
-
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1476
-msgid "Subject:"
-msgstr ""
 
 #: packages/plugins/forms/src/admin.tsx:1972
 msgid "Submission"
@@ -20759,11 +20460,11 @@ msgstr ""
 #: packages/admin/src/components/settings/transfer/labels.ts:13
 #: packages/admin/src/components/TaxonomySidebar.tsx:989
 #: packages/admin/src/lib/editor-sections.ts:36
-#: packages/admin/src/router.tsx:3856
+#: packages/admin/src/router.tsx:3864
 msgid "Taxonomies"
 msgstr "טקסונומיות"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:89
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:96
 msgid "Taxonomies Manage"
 msgstr "ניהול טקסונומיות"
 
@@ -20814,8 +20515,6 @@ msgstr ""
 msgid "Team members"
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1257
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1687
 #: packages/admin/src/components/multisite/TeamsSection.tsx:53
 #: packages/admin/src/components/users/CompanyUsers.tsx:182
 #: packages/admin/src/components/users/CompanyUsers.tsx:687
@@ -20880,7 +20579,6 @@ msgstr ""
 msgid "Terms"
 msgstr "מונחים"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1442
 #: packages/admin/src/components/settings/EmailSettings.tsx:99
 msgid "Test email sent to {to}"
 msgstr ""
@@ -20961,7 +20659,7 @@ msgstr ""
 msgid "The admin shows a language switch and translations only for sites with more than one language."
 msgstr ""
 
-#: packages/admin/src/router.tsx:1287
+#: packages/admin/src/router.tsx:1288
 msgid "The admin was updated"
 msgstr ""
 
@@ -21022,14 +20720,6 @@ msgstr "לא ניתן היה לטעון את עורך הקוד. שמרו את ה
 msgid "The colours {0} uses, by name."
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1604
-msgid "The company has reached its email limit. Try again later, or copy the link and send it yourself."
-msgstr ""
-
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1448
-msgid "The company has reached its email limit. Try again later."
-msgstr ""
-
 #: packages/admin/src/components/multisite/ConnectedApplications.tsx:56
 msgid "The connected applications could not be loaded."
 msgstr ""
@@ -21073,15 +20763,6 @@ msgstr ""
 #: packages/admin/src/components/settings/transfer/ExportDownload.tsx:97
 msgid "The download stopped"
 msgstr "ההורדה נעצרה"
-
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1364
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1447
-msgid "The email provider refused it."
-msgstr ""
-
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1603
-msgid "The email provider refused it. Copy the link and send it yourself."
-msgstr ""
 
 #: packages/admin/src/components/releases/ReleasePanel.tsx:420
 msgid "The entries keep their drafts and can be published on their own."
@@ -21301,7 +20982,7 @@ msgstr "תוכן החבילה נכתב לאתר זה. אי אפשר לבטל א�
 msgid "The package’s file index is not valid."
 msgstr "אינדקס הקבצים של החבילה אינו תקין."
 
-#: packages/admin/src/router.tsx:4690
+#: packages/admin/src/router.tsx:4698
 msgid "The page you're looking for doesn't exist."
 msgstr "העמוד שאתם מחפשים אינו קיים."
 
@@ -21416,7 +21097,7 @@ msgstr "רשומות המפרסם החתומות והחבילה תקינות. מ
 msgid "The site as it was before is saved as {safetyBackup}."
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:603
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:548
 msgid "The site gets its own content and media, kept in the database and storage you choose. You can add its domain now or later."
 msgstr ""
 
@@ -21459,11 +21140,6 @@ msgstr ""
 #: packages/admin/src/components/NonListFieldValue.tsx:26
 msgid "The stored value doesn't match this field's type"
 msgstr "הערך השמור אינו תואם לסוג השדה הזה"
-
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1444
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1455
-msgid "The test email wasn't sent"
-msgstr ""
 
 #: packages/admin/src/components/ThemeMarketplaceBrowse.tsx:153
 msgid "The theme marketplace is empty. Check back later."
@@ -21543,7 +21219,7 @@ msgstr "ערכת עיצוב"
 msgid "Theme \"{id}\" not found"
 msgstr ""
 
-#: packages/admin/src/router.tsx:3807
+#: packages/admin/src/router.tsx:3815
 msgid "Theme Details"
 msgstr ""
 
@@ -21588,15 +21264,11 @@ msgstr ""
 msgid "These may not be the latest comments."
 msgstr ""
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1710
-msgid "These people join when they first sign in with the invited email. Invitations expire after 7 days; resend one to renew it for 7 more days."
-msgstr ""
-
 #: packages/admin/src/components/CapabilityConsentDialog.tsx:295
 msgid "These tools remain disabled after installation until you explicitly enable agent access."
 msgstr "כלים אלה נשארים מושבתים לאחר ההתקנה עד שתפעילו במפורש גישת סוכן."
 
-#: packages/admin/src/router.tsx:1357
+#: packages/admin/src/router.tsx:1358
 msgid "They changed its publishing or schedule, or replaced its draft."
 msgstr ""
 
@@ -21708,7 +21380,7 @@ msgstr "המכשיר הזה מבקש הרשאה להשתמש ב:"
 msgid "This doesn't look like a valid migration key. Generate a new one in the plugin and paste the full string starting with \"em1.\"."
 msgstr "זה אינו נראה כמפתח העברה תקין. צרו מפתח חדש בתוסף והדביקו את המחרוזת המלאה המתחילה ב-\"em1.\"."
 
-#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:134
+#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:153
 msgid "This domain is already in the list. Enter a different one."
 msgstr ""
 
@@ -21725,7 +21397,7 @@ msgid "This entry changed somewhere else after you opened it."
 msgstr "פריט זה השתנה במקום אחר לאחר שפתחתם אותו."
 
 #: packages/admin/src/components/ContentEditor.tsx:2588
-#: packages/admin/src/router.tsx:1660
+#: packages/admin/src/router.tsx:1661
 msgid "This entry changed somewhere else. Save anyway, or reload to get the newer version."
 msgstr "פריט זה השתנה במקום אחר. שמרו בכל זאת או טענו מחדש כדי לקבל את הגרסה החדשה יותר."
 
@@ -21733,11 +21405,11 @@ msgstr "פריט זה השתנה במקום אחר. שמרו בכל זאת או 
 msgid "This entry does not use these fields yet. Add one to edit it."
 msgstr ""
 
-#: packages/admin/src/router.tsx:2711
+#: packages/admin/src/router.tsx:2712
 msgid "This entry doesn't exist or isn't published. Your role can only view published content."
 msgstr ""
 
-#: packages/admin/src/router.tsx:2712
+#: packages/admin/src/router.tsx:2713
 msgid "This entry doesn't exist or was deleted."
 msgstr ""
 
@@ -21765,7 +21437,7 @@ msgstr ""
 msgid "This entry was due {lateness} but hasn't published. Scheduled publishing may not be running."
 msgstr "הפריט היה אמור להתפרסם {lateness} אך לא פורסם. ייתכן שהפרסום המתוזמן אינו פועל."
 
-#: packages/admin/src/router.tsx:2766
+#: packages/admin/src/router.tsx:2767
 msgid "This entry was moved to Trash or deleted"
 msgstr ""
 
@@ -22001,11 +21673,11 @@ msgstr "הכינוי של מפרסם זה אינו נפתר בחזרה לזהו�
 msgid "This range has more than {maxEntries} entries"
 msgstr "בטווח הזה יש יותר מ-{maxEntries} פריטים"
 
-#: packages/admin/src/components/Redirects.tsx:902
+#: packages/admin/src/components/Redirects.tsx:873
 msgid "This redirect rule will be permanently removed."
 msgstr "כלל הפניה זה יוסר לצמיתות."
 
-#: packages/admin/src/components/Redirects.tsx:643
+#: packages/admin/src/components/Redirects.tsx:547
 msgid "This redirect was already deleted."
 msgstr ""
 
@@ -22013,7 +21685,7 @@ msgstr ""
 msgid "This release requires a newer environment than your site currently runs. Upgrade before installing."
 msgstr "גרסה זו דורשת סביבה חדשה יותר מזו שהאתר שלכם מפעיל כעת. שדרגו לפני ההתקנה."
 
-#: packages/admin/src/routes/bylines.tsx:557
+#: packages/admin/src/routes/bylines.tsx:410
 msgid "This removes the byline profile. Content byline links are removed and lead pointers are cleared."
 msgstr "פעולה זו מסירה את פרופיל הקרדיט. קישורי קרדיט בתוכן מוסרים ומצביעי קרדיט ראשי מתנקים."
 
@@ -22063,7 +21735,7 @@ msgid "This sign-in link is invalid or has already been used. Request a new one 
 msgstr "קישור ההתחברות אינו תקין, או שכבר נעשה בו שימוש. בקשו חדש מעמוד ההתחברות."
 
 #: packages/admin/src/components/Dashboard.tsx:187
-#: packages/admin/src/router.tsx:2924
+#: packages/admin/src/router.tsx:2925
 msgid "This site"
 msgstr ""
 
@@ -22191,7 +21863,7 @@ msgstr "פעולה זו תמחק לצמיתות את \"{0}\" ותסיר אותו
 msgid "This will permanently delete \"{0}\". This action cannot be undone."
 msgstr "פעולה זו תמחק לצמיתות את \"{0}\". לא ניתן לבטל פעולה זו."
 
-#: packages/admin/src/components/comments/CommentInbox.tsx:469
+#: packages/admin/src/components/comments/CommentInbox.tsx:452
 msgid "This will permanently delete this comment. This action cannot be undone."
 msgstr "פעולה זו תמחק תגובה זו לצמיתות. לא ניתן לבטל פעולה זו."
 
@@ -22278,10 +21950,6 @@ msgstr "לבחירה"
 msgid "Today"
 msgstr "היום"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1361
-msgid "Today's email limit is reached. Resend the invitation tomorrow."
-msgstr ""
-
 #: packages/admin/src/components/TaxonomySidebar.tsx:630
 msgid "Toggle"
 msgstr "החלפה"
@@ -22305,12 +21973,12 @@ msgstr "אסימון {0} · תוקף עד {expires}"
 
 #. placeholder {0}: created.info.name
 #. placeholder {0}: newToken.info.name
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:353
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:458
 #: packages/admin/src/components/settings/ItDashboardTokens.tsx:145
 msgid "Token created: {0}"
 msgstr "אסימון נוצר: {0}"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:622
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:662
 #: packages/admin/src/components/settings/ItDashboardTokens.tsx:221
 msgid "Token Name"
 msgstr "שם אסימון"
@@ -22339,14 +22007,6 @@ msgstr "קובץ TOML"
 msgid "Tomorrow"
 msgstr "מחר"
 
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1363
-msgid "Too many emails this minute. Resend the invitation in a minute."
-msgstr ""
-
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1621
-msgid "Too many emails this minute. Try again in a minute."
-msgstr ""
-
 #: packages/admin/src/components/editor/ImageDetailPanel.tsx:537
 msgid "Tooltip text"
 msgstr "טקסט חלונית מידע"
@@ -22370,7 +22030,7 @@ msgstr "עקבו אחר השימוש במדיה בכל התוכן שלכם."
 #: packages/admin/src/components/Settings.tsx:182
 #: packages/admin/src/components/settings/TransferSettings.tsx:47
 #: packages/admin/src/components/settings/TransferSettings.tsx:80
-#: packages/admin/src/router.tsx:3575
+#: packages/admin/src/router.tsx:3583
 msgid "Transfer"
 msgstr "העברה"
 
@@ -22399,7 +22059,7 @@ msgstr "בתרגום..."
 #: packages/admin/src/components/MenuEditor.tsx:211
 #: packages/admin/src/components/TaxonomyManager.tsx:1173
 #: packages/admin/src/components/TaxonomySidebar.tsx:870
-#: packages/admin/src/router.tsx:2238
+#: packages/admin/src/router.tsx:2239
 msgid "Translation created"
 msgstr "התרגום נוצר"
 
@@ -22417,9 +22077,9 @@ msgid "trash"
 msgstr "פח"
 
 #: packages/admin/src/components/comments/CommentDetail.tsx:173
-#: packages/admin/src/components/comments/CommentInbox.tsx:288
-#: packages/admin/src/components/comments/CommentInbox.tsx:329
-#: packages/admin/src/components/comments/CommentInbox.tsx:607
+#: packages/admin/src/components/comments/CommentInbox.tsx:332
+#: packages/admin/src/components/comments/CommentInbox.tsx:373
+#: packages/admin/src/components/comments/CommentInbox.tsx:556
 #: packages/admin/src/components/ContentList.tsx:574
 msgid "Trash"
 msgstr "פח"
@@ -22428,7 +22088,7 @@ msgstr "פח"
 msgid "Trash is empty"
 msgstr "הפח ריק"
 
-#: packages/admin/src/components/comments/CommentInbox.tsx:637
+#: packages/admin/src/components/comments/CommentInbox.tsx:605
 msgid "Trash is empty."
 msgstr "הפח ריק."
 
@@ -22444,13 +22104,9 @@ msgstr "מתג אמת/שקר"
 msgid "Try a broader media type or clear your filters."
 msgstr "נסו סוג מדיה רחב יותר או נקו את המסננים."
 
-#: packages/admin/src/components/comments/CommentInbox.tsx:648
+#: packages/admin/src/components/comments/CommentInbox.tsx:616
 msgid "Try a different search or collection filter."
 msgstr "נסו חיפוש אחר או סינון אוסף אחר."
-
-#: packages/admin/src/routes/bylines.tsx:475
-msgid "Try a different search or filter."
-msgstr "נסו חיפוש או מסנן אחר."
 
 #: packages/admin/src/components/ContentPickerModal.tsx:294
 #: packages/admin/src/components/SectionPickerModal.tsx:103
@@ -22482,7 +22138,7 @@ msgstr "נסו שוב"
 msgid "Try Again"
 msgstr "נסו שוב"
 
-#: packages/admin/src/router.tsx:1545
+#: packages/admin/src/router.tsx:1546
 msgid "Try again in a moment."
 msgstr ""
 
@@ -22511,10 +22167,6 @@ msgstr "נסו שם קובץ אחר או נקו את החיפוש והמסנני
 #: packages/admin/src/components/WordPressImport.tsx:1496
 msgid "Try Another URL"
 msgstr "נסו URL אחר"
-
-#: packages/admin/src/components/Redirects.tsx:814
-msgid "Try changing or clearing your filters."
-msgstr ""
 
 #: packages/admin/src/components/ThemeMarketplaceBrowse.tsx:244
 #: packages/admin/src/components/ThemeMarketplaceDetail.tsx:143
@@ -22594,7 +22246,7 @@ msgstr "לשתי רשומות יש אותו ערך בשדה שחייב להיו�
 #: packages/admin/src/components/FieldEditor.tsx:1708
 #: packages/admin/src/components/MediaLibrary.tsx:1237
 #: packages/admin/src/routes/byline-schema.tsx:229
-#: packages/admin/src/routes/bylines.tsx:378
+#: packages/admin/src/routes/bylines.tsx:236
 #: packages/plugins/forms/src/admin.tsx:1178
 msgid "Type"
 msgstr "סוג"
@@ -22698,7 +22350,6 @@ msgid "Unique identifier (ULID)"
 msgstr "מזהה ייחודי (ULID)"
 
 #: packages/admin/src/components/dashboard/OpsWidgets.tsx:497
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1741
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:78
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:95
 #: packages/admin/src/components/multisite/SiteHealthPage.tsx:128
@@ -22733,7 +22384,8 @@ msgstr ""
 msgid "Unknown user"
 msgstr ""
 
-#: packages/admin/src/routes/bylines.tsx:96
+#: packages/admin/src/routes/bylines.tsx:34
+#: packages/admin/src/routes/bylines.tsx:240
 msgid "Unlinked"
 msgstr "לא מקושר"
 
@@ -22792,7 +22444,7 @@ msgid "Unpublish {itemLabel}?"
 msgstr ""
 
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:40
-#: packages/admin/src/router.tsx:2122
+#: packages/admin/src/router.tsx:2123
 msgid "Unpublished"
 msgstr "לא פורסם"
 
@@ -22841,7 +22493,7 @@ msgid "Unschedule"
 msgstr ""
 
 #: packages/admin/src/components/multisite/AuditHistoryPage.tsx:42
-#: packages/admin/src/router.tsx:2207
+#: packages/admin/src/router.tsx:2208
 msgid "Unscheduled"
 msgstr "לא מתוזמן"
 
@@ -22921,11 +22573,11 @@ msgid "Update scheduled"
 msgstr "עדכון מתוזמן"
 
 #. placeholder {0}: editingDomain?.domain
-#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:399
+#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:428
 msgid "Update settings for {0}"
 msgstr "עדכון הגדרות עבור {0}"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:105
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:112
 msgid "Update site settings"
 msgstr "עדכון הגדרות אתר"
 
@@ -22943,7 +22595,7 @@ msgstr "עדכנו את החבילה emdash בפרויקט שלכם ופרסו �
 msgid "Update the profile for {0}."
 msgstr "עדכון הפרופיל של {0}."
 
-#: packages/admin/src/components/Redirects.tsx:246
+#: packages/admin/src/components/Redirects.tsx:240
 msgid "Update this redirect rule."
 msgstr "עדכנו כלל הפניה זה."
 
@@ -23027,7 +22679,7 @@ msgstr "העלאת קובץ ייצוא"
 msgid "Upload an image to get started"
 msgstr "העלו תמונה כדי להתחיל"
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:75
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:82
 msgid "Upload and delete media"
 msgstr "העלאה ומחיקת מדיה"
 
@@ -23083,8 +22735,8 @@ msgstr ""
 
 #: packages/admin/src/components/Settings.tsx:104
 #: packages/admin/src/components/settings/UploadSettings.tsx:113
-#: packages/admin/src/router.tsx:3453
-#: packages/admin/src/router.tsx:3454
+#: packages/admin/src/router.tsx:3461
+#: packages/admin/src/router.tsx:3462
 msgid "Upload rules"
 msgstr ""
 
@@ -23092,7 +22744,7 @@ msgstr ""
 msgid "Upload rules saved"
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:120
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:127
 msgid "Upload site packages and check whether they can be imported. Admin includes this; choose it instead of Admin to give an agent narrower access."
 msgstr "העלאת חבילות אתר ובדיקה אם ניתן לייבא אותן. הרשאת מנהל/ת כוללת זאת; בחרו בה במקום מנהל/ת כדי לתת לסוכן גישה מצומצמת יותר."
 
@@ -23228,7 +22880,7 @@ msgstr "ייתכן שנתוני השימוש אינם מעודכנים."
 msgid "Use"
 msgstr ""
 
-#: packages/admin/src/components/Redirects.tsx:247
+#: packages/admin/src/components/Redirects.tsx:241
 msgid "Use [param] or [...rest] in paths for pattern matching."
 msgstr "השתמשו ב-[param] או ב-[...rest] בנתיבים להתאמת תבניות."
 
@@ -23386,7 +23038,7 @@ msgid "User"
 msgstr "משתמש"
 
 #. placeholder {0}: manifest?.authMode
-#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:242
+#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:324
 msgid "User access is managed by an external provider ({0}). Self-signup domain settings are not available when using external authentication."
 msgstr "גישת משתמשים מנוהלת על ידי ספק חיצוני ({0}). הגדרות דומיינים להרשמה עצמית אינן זמינות בשימוש באימות חיצוני."
 
@@ -23419,7 +23071,7 @@ msgstr ""
 #: packages/admin/src/components/Sidebar.tsx:678
 #: packages/admin/src/components/users/CompanyUsers.tsx:195
 #: packages/admin/src/components/users/UserList.tsx:74
-#: packages/admin/src/router.tsx:4050
+#: packages/admin/src/router.tsx:4058
 msgid "Users"
 msgstr "משתמשים"
 
@@ -23427,11 +23079,11 @@ msgstr "משתמשים"
 msgid "Users are not transferred. Choose the user on this site who should own each author’s content. Content of authors you don’t map will have no author."
 msgstr "משתמשים אינם מועברים. בחרו את המשתמש באתר זה שיהיה הבעלים של התוכן של כל כותב/ת. לתוכן של כותבים/ות שלא תמפו לא יהיה כותב/ת."
 
-#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:48
+#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:50
 msgid "Users from <0>{domain}</0> will no longer be able to sign up without an invite. Existing users are not affected."
 msgstr "משתמשים מ-<0>{domain}</0> לא יוכלו עוד להירשם ללא הזמנה. משתמשים קיימים אינם מושפעים."
 
-#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:266
+#: packages/admin/src/components/settings/AllowedDomainsSettings.tsx:348
 msgid "Users with email addresses from these domains can sign up without an invite. They will be assigned the specified role automatically."
 msgstr "משתמשים עם כתובות אימייל מדומיינים אלה יכולים להירשם ללא הזמנה. התפקיד שצוין יוקצה להם אוטומטית."
 
@@ -23571,8 +23223,8 @@ msgid "View"
 msgstr ""
 
 #. placeholder {0}: site.name
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:429
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:489
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:374
+#: packages/admin/src/components/multisite/OrganizationPage.tsx:434
 msgid "View {0}"
 msgstr ""
 
@@ -23641,7 +23293,7 @@ msgstr ""
 msgid "Visitors can open the site, but search engines are asked not to index it. Go live when it's ready to be found."
 msgstr ""
 
-#: packages/admin/src/components/Redirects.tsx:797
+#: packages/admin/src/components/Redirects.tsx:784
 msgid "Visitors hitting these paths will see an error."
 msgstr "מבקרים שיגיעו לנתיבים אלה יראו שגיאה."
 
@@ -23751,13 +23403,13 @@ msgstr ""
 msgid "Webhook URL (optional)"
 msgstr ""
 
-#: packages/admin/src/components/settings/ApiTokenSettings.tsx:164
+#: packages/admin/src/components/settings/ApiTokenSettings.tsx:171
 msgid "Webhooks"
 msgstr ""
 
 #: packages/admin/src/components/MarketplacePluginDetail.tsx:247
 #: packages/admin/src/components/RegistryPluginDetail.tsx:790
-#: packages/admin/src/routes/bylines.tsx:381
+#: packages/admin/src/routes/bylines.tsx:244
 msgid "Website"
 msgstr "אתר אינטרנט"
 
@@ -24014,7 +23666,7 @@ msgstr "הווידג׳ט עודכן"
 #: packages/admin/src/components/Sidebar.tsx:594
 #: packages/admin/src/components/Widgets.tsx:456
 #: packages/admin/src/components/WordPressImport.tsx:1241
-#: packages/admin/src/router.tsx:3870
+#: packages/admin/src/router.tsx:3878
 msgid "Widgets"
 msgstr "וידג׳טים"
 
@@ -24096,10 +23748,6 @@ msgstr "כתבו HTML…"
 #: packages/admin/src/components/editor/HtmlBlockNode.tsx:67
 msgid "Write JavaScript…"
 msgstr "כתבו JavaScript…"
-
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1182
-msgid "Write the invitation once and send it to everyone from your own email. Each person signs in with Google using the address it was sent to."
-msgstr ""
 
 #: packages/admin/src/components/Widgets.tsx:990
 msgid "Write widget content..."
@@ -24253,7 +23901,7 @@ msgstr "נדרשות הרשאות מנהל/ת כדי להעביר את האתר 
 msgid "You need admin permissions to view this page."
 msgstr ""
 
-#: packages/admin/src/router.tsx:3387
+#: packages/admin/src/router.tsx:3398
 msgid "You need Editor permissions to moderate comments."
 msgstr "נדרשות הרשאות עורך/ת כדי לנהל תגובות."
 
@@ -24305,11 +23953,6 @@ msgstr ""
 
 #: packages/admin/src/components/notifications/NotificationsBell.tsx:263
 msgid "You're all caught up"
-msgstr ""
-
-#. placeholder {0}: org.name
-#: packages/admin/src/components/multisite/OrganizationPage.tsx:1132
-msgid "You're invited to {0}'s website"
 msgstr ""
 
 #: packages/admin/src/locales/emails.ts:127
@@ -24436,11 +24079,11 @@ msgstr ""
 msgid "Your earlier edits weren’t kept"
 msgstr ""
 
-#: packages/admin/src/router.tsx:1288
+#: packages/admin/src/router.tsx:1289
 msgid "Your edits are still on this page. Reload it to edit with others."
 msgstr ""
 
-#: packages/admin/src/router.tsx:1509
+#: packages/admin/src/router.tsx:1510
 msgid "Your edits couldn’t be saved, so this didn’t run. Try again."
 msgstr ""
 
@@ -24464,7 +24107,7 @@ msgstr "שם המשתמש שלכם באינסטגרם"
 msgid "Your last edits weren’t saved"
 msgstr ""
 
-#: packages/admin/src/router.tsx:1321
+#: packages/admin/src/router.tsx:1322
 msgid "Your latest edits couldn’t be saved"
 msgstr ""
 
@@ -24500,11 +24143,11 @@ msgstr ""
 msgid "Your Role"
 msgstr "התפקיד שלכם"
 
-#: packages/admin/src/router.tsx:2732
+#: packages/admin/src/router.tsx:2733
 msgid "Your role can edit your own entries only while they are drafts."
 msgstr ""
 
-#: packages/admin/src/router.tsx:2733
+#: packages/admin/src/router.tsx:2734
 msgid "Your role can't edit this entry."
 msgstr ""
 
@@ -24555,15 +24198,15 @@ msgstr "הכינוי שלכם ב-Twitter/X (למשל, @username)"
 msgid "Your unsaved changes will be lost."
 msgstr ""
 
-#: packages/admin/src/router.tsx:1311
+#: packages/admin/src/router.tsx:1312
 msgid "Your unsaved edits are in a recovery revision"
 msgstr ""
 
-#: packages/admin/src/router.tsx:1296
+#: packages/admin/src/router.tsx:1297
 msgid "Your unsaved edits are in a recovery revision. Reload the page to edit with others."
 msgstr ""
 
-#: packages/admin/src/router.tsx:1300
+#: packages/admin/src/router.tsx:1301
 msgid "Your unsaved edits couldn’t be kept"
 msgstr ""
 
