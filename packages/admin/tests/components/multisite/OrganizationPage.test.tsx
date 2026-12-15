@@ -6,22 +6,15 @@ import { userEvent } from "vitest/browser";
 
 import "../../../dist/styles.css";
 import { OrganizationPage } from "../../../src/components/multisite/OrganizationPage";
+import { TeamsSection } from "../../../src/components/multisite/TeamsSection";
 import { ApiResponseError, type OrganizationDetail } from "../../../src/lib/api";
 import { render } from "../../utils/render";
 
 const api = vi.hoisted(() => ({
 	fetchOrganization: vi.fn(),
 	fetchSiteRefs: vi.fn(),
-	addMember: vi.fn(),
-	updateMemberRole: vi.fn(),
-	removeMember: vi.fn(),
-	setSiteRole: vi.fn(),
 	createSite: vi.fn(),
 	updateSite: vi.fn(),
-	cancelInvite: vi.fn(),
-	resendInvite: vi.fn(),
-	fetchInviteEmailPreview: vi.fn(),
-	sendTestInviteEmail: vi.fn(),
 	renameOrganization: vi.fn(),
 	switchToSite: vi.fn(),
 	createSiteSignInLink: vi.fn(),
@@ -85,7 +78,7 @@ function org(overrides: Partial<OrganizationDetail> = {}): OrganizationDetail {
 	};
 }
 
-async function renderPage(tab?: "members" | "invites" | "teams") {
+async function renderPage(tab?: string) {
 	window.history.replaceState(null, "", tab ? `/?tab=${tab}` : "/");
 	const queryClient = new QueryClient({
 		defaultOptions: { queries: { retry: false }, mutations: { retry: false } },
@@ -103,28 +96,7 @@ beforeEach(() => {
 	vi.clearAllMocks();
 	api.fetchOrganization.mockResolvedValue(org());
 	api.fetchSiteRefs.mockResolvedValue({ databases: ["default", "brand-a"], storages: ["default"] });
-	api.addMember.mockResolvedValue({ status: "invited" });
-	api.updateMemberRole.mockResolvedValue(undefined);
-	api.removeMember.mockResolvedValue(undefined);
-	api.setSiteRole.mockResolvedValue(undefined);
 });
-
-/** Waits for a visible element with this text: the table and the phone cards both hold each row. */
-async function expectVisibleText(
-	screen: {
-		getByText: (text: string, options?: { exact?: boolean }) => { elements: () => Element[] };
-	},
-	text: string,
-) {
-	await vi.waitFor(() =>
-		expect(
-			screen
-				.getByText(text, { exact: true })
-				.elements()
-				.some((element) => element.checkVisibility()),
-		).toBe(true),
-	);
-}
 
 describe("OrganizationPage", () => {
 	it("has no Access tab while resource access is off", async () => {
@@ -149,322 +121,25 @@ describe("OrganizationPage", () => {
 		expect(new URLSearchParams(window.location.search).get("tab")).toBe("members");
 	});
 
-	it("shows 50 members a page and searches them", async () => {
-		api.fetchOrganization.mockResolvedValue(
-			org({
-				members: Array.from({ length: 60 }, (_, index) => ({
-					userId: `u-${index}`,
-					email: `person${index + 1}@example.com`,
-					name: `Person ${index + 1}`,
-					role: 30,
-					siteRoles: [],
-				})),
-			}),
-		);
-		const screen = await renderPage("members");
-		await expect.element(screen.getByText("1–50 of 60")).toBeVisible();
-		await screen.getByRole("button", { name: "Next page" }).click();
-		await expect.element(screen.getByText("51–60 of 60")).toBeVisible();
-		await userEvent.fill(screen.getByLabelText("Search members"), "person7@");
-		await expect.element(screen.getByText("1–1 of 1")).toBeVisible();
-		await expectVisibleText(screen, "Person 7");
-	});
-
-	it("marks expired invitations and shows when the others expire", async () => {
-		api.fetchOrganization.mockResolvedValue(
-			org({
-				invites: [
-					{
-						email: "late@example.com",
-						role: 30,
-						createdAt: "2026-01-01T00:00:00.000Z",
-						expiresAt: "2026-01-08T00:00:00.000Z",
-						expired: true,
-					},
-					{
-						email: "soon@example.com",
-						role: 30,
-						createdAt: new Date().toISOString(),
-						expiresAt: new Date(Date.now() + 3 * 24 * 60 * 60 * 1000).toISOString(),
-						expired: false,
-					},
-				],
-			}),
-		);
-		const screen = await renderPage("invites");
-		await expect.element(screen.getByText("Expired").first()).toBeInTheDocument();
-		await expect
-			.element(screen.getByRole("row", { name: /soon@example\.com/ }).getByRole("time"))
-			.toHaveAttribute("datetime", expect.stringMatching(/^\d{4}-/));
-	});
+	it.each(["members", "invites", "teams", "roles"])(
+		"keeps only Sites, People and Extra access, and opens Sites for ?tab=%s",
+		async (moved) => {
+			api.fetchOrganization.mockResolvedValue(org({ resourceAccess: true }));
+			const screen = await renderPage(moved);
+			await expect.element(screen.getByText("brand-a.com").first()).toBeInTheDocument();
+			expect(screen.getByRole("tab").elements()).toHaveLength(3);
+			for (const name of [/^Sites/, /^People/, "Extra access"]) {
+				await expect.element(screen.getByRole("tab", { name })).toBeVisible();
+			}
+			expect(screen.getByRole("button", { name: "Add member" }).elements()).toHaveLength(0);
+			expect(screen.getByRole("heading", { name: "Teams" }).elements()).toHaveLength(0);
+		},
+	);
 
 	it("switches the admin to a site from its row", async () => {
 		const screen = await renderPage();
 		await screen.getByRole("button", { name: "Manage" }).click();
 		expect(api.switchToSite).toHaveBeenCalledWith("site-a");
-	});
-
-	it("removes a member after confirming", async () => {
-		const screen = await renderPage("members");
-		await screen.getByRole("button", { name: "Remove Ravi" }).click();
-		await expect
-			.element(screen.getByRole("heading", { name: "Remove member?" }))
-			.toBeInTheDocument();
-		await screen.getByRole("button", { name: "Remove", exact: true }).click();
-
-		await vi.waitFor(() => expect(api.removeMember).toHaveBeenCalledWith("org-1", "u-ravi"));
-	});
-
-	it("adds a member by email with the chosen role", async () => {
-		const screen = await renderPage("members");
-		await screen.getByRole("button", { name: "Add member" }).click();
-		await userEvent.fill(screen.getByLabelText("Email addresses"), "sam@example.com");
-		await screen.getByRole("dialog").getByRole("button", { name: "Add 1 member" }).click();
-
-		await vi.waitFor(() =>
-			expect(api.addMember).toHaveBeenCalledWith("org-1", { email: "sam@example.com", role: 30 }),
-		);
-		const results = screen.getByRole("list", { name: "Results" });
-		await expect.element(results.getByText("sam@example.com")).toBeVisible();
-		await expect.element(results.getByText("Invited")).toBeVisible();
-	});
-
-	it("shows roles without controls to members who can't manage the organization", async () => {
-		api.fetchOrganization.mockResolvedValue(
-			org({ canManageMembers: false, canManageSites: false, viewerRole: 40, invites: [] }),
-		);
-		const screen = await renderPage("members");
-
-		await expect.element(screen.getByText("ravi@example.com").first()).toBeInTheDocument();
-		expect(screen.getByRole("button", { name: "Add member" }).query()).toBeNull();
-		expect(screen.getByRole("button", { name: "Remove Ravi" }).query()).toBeNull();
-		expect(screen.getByRole("button", { name: "Add site" }).query()).toBeNull();
-		await expect.element(screen.getByText("Editor").first()).toBeInTheDocument();
-	});
-
-	it("shows the account invitation link when no email provider is configured", async () => {
-		api.addMember.mockResolvedValue({
-			status: "invited",
-			inviteUrl: "https://admin.example.com/_emdash/admin/invite/accept?token=abc",
-		});
-		const screen = await renderPage("members");
-		await screen.getByRole("button", { name: "Add member" }).click();
-		await userEvent.fill(screen.getByLabelText("Email addresses"), "sam@example.com");
-		await screen.getByRole("dialog").getByRole("button", { name: "Add 1 member" }).click();
-
-		await expect
-			.element(screen.getByText("https://admin.example.com/_emdash/admin/invite/accept?token=abc"))
-			.toBeVisible();
-		await expect
-			.element(screen.getByRole("heading", { name: "Send the invitation" }))
-			.toBeVisible();
-	});
-
-	it("invites several people at once and writes one email to all of them", async () => {
-		api.addMember.mockImplementation(async (_org: string, { email }: { email: string }) => {
-			if (email === "ravi@example.com") return { status: "added" };
-			if (email === "dup@example.com") throw new Error("This person is already a member");
-			return { status: "invited" };
-		});
-		const screen = await renderPage("members");
-		await screen.getByRole("button", { name: "Add member" }).click();
-		await userEvent.fill(
-			screen.getByLabelText("Email addresses"),
-			"sam@example.com, Ravi@example.com\nana@example.com;dup@example.com sam@example.com",
-		);
-		await screen.getByRole("dialog").getByRole("button", { name: "Add 4 members" }).click();
-
-		await vi.waitFor(() => expect(api.addMember).toHaveBeenCalledTimes(4));
-		const results = screen.getByRole("list", { name: "Results" });
-		await expect.element(results.getByText("Added")).toBeVisible();
-		await expect.element(results.getByText("This person is already a member")).toBeVisible();
-
-		const gmail = new URL(
-			screen.getByRole("link", { name: "Open in Gmail" }).element().getAttribute("href")!,
-		);
-		expect(gmail.origin).toBe("https://mail.google.com");
-		expect(gmail.searchParams.get("bcc")?.split(",")).toEqual([
-			"sam@example.com",
-			"ravi@example.com",
-			"ana@example.com",
-		]);
-		expect(gmail.searchParams.get("body")).toContain("Sign in with Google");
-		expect(gmail.searchParams.get("body")).toContain("/_emdash/admin");
-
-		const mail = screen
-			.getByRole("link", { name: "Open in email app" })
-			.element()
-			.getAttribute("href")!;
-		expect(mail.startsWith("mailto:?bcc=")).toBe(true);
-	});
-
-	describe("with an email provider", () => {
-		beforeEach(() => {
-			api.fetchOrganization.mockResolvedValue(org({ inviteEmail: true }));
-		});
-
-		it("lists who was emailed and who wasn't, and offers the manual email only for those", async () => {
-			api.addMember.mockImplementation(async (_org: string, { email }: { email: string }) => {
-				if (email === "ravi@example.com") return { status: "added", emailDelivery: "sent" };
-				if (email === "late@example.com") {
-					return {
-						status: "invited",
-						emailDelivery: "daily_limit",
-						inviteUrl: "https://admin.example.com/_emdash/admin/invite/accept?token=late",
-					};
-				}
-				return { status: "invited", emailDelivery: "sent" };
-			});
-			const screen = await renderPage("members");
-			await screen.getByRole("button", { name: "Add member" }).click();
-			await userEvent.fill(
-				screen.getByLabelText("Email addresses"),
-				"sam@example.com, ravi@example.com, late@example.com",
-			);
-			await screen
-				.getByRole("dialog")
-				.getByRole("button", { name: "Add and email 3 people" })
-				.click();
-
-			const results = screen.getByRole("list", { name: "Results" });
-			await expect.element(results.getByText("Sent", { exact: true })).toBeVisible();
-			await expect.element(results.getByText("Added (email sent)")).toBeVisible();
-			await expect.element(results.getByText("Not sent", { exact: true })).toBeVisible();
-			await expect
-				.element(
-					results.getByText("Today's email limit is reached. Resend the invitation tomorrow."),
-				)
-				.toBeVisible();
-			await expect
-				.element(
-					results.getByText("https://admin.example.com/_emdash/admin/invite/accept?token=late"),
-				)
-				.toBeVisible();
-			const gmail = new URL(
-				screen.getByRole("link", { name: "Open in Gmail" }).element().getAttribute("href")!,
-			);
-			expect(gmail.searchParams.get("to")).toBe("late@example.com");
-		});
-
-		it("says the invitations were sent when every email went out", async () => {
-			api.addMember.mockResolvedValue({ status: "invited", emailDelivery: "sent" });
-			const screen = await renderPage("members");
-			await screen.getByRole("button", { name: "Add member" }).click();
-			await userEvent.fill(screen.getByLabelText("Email addresses"), "sam@example.com");
-			await screen
-				.getByRole("dialog")
-				.getByRole("button", { name: "Add and email 1 person" })
-				.click();
-
-			await expect.element(screen.getByRole("heading", { name: "Invitations sent" })).toBeVisible();
-			expect(screen.getByRole("link", { name: "Open in Gmail" }).query()).toBeNull();
-		});
-
-		it("waits for the per-minute email limit and carries on with the list", async () => {
-			api.addMember
-				.mockRejectedValueOnce(
-					new ApiResponseError(429, "RATE_LIMITED", "Too many emails", { retryAfter: 1 }),
-				)
-				.mockResolvedValue({ status: "invited", emailDelivery: "sent" });
-			const screen = await renderPage("members");
-			await screen.getByRole("button", { name: "Add member" }).click();
-			await userEvent.fill(screen.getByLabelText("Email addresses"), "sam@example.com");
-			await screen
-				.getByRole("dialog")
-				.getByRole("button", { name: "Add and email 1 person" })
-				.click();
-
-			await expect
-				.element(
-					screen.getByText("Sent 0 of 1. Waiting a minute to stay within the email limit..."),
-				)
-				.toBeVisible();
-			const results = screen.getByRole("list", { name: "Results" });
-			await expect.element(results.getByText("Sent", { exact: true })).toBeVisible();
-			expect(api.addMember).toHaveBeenCalledTimes(2);
-		});
-
-		it("previews the email in a sandboxed frame and sends the admin a test copy", async () => {
-			api.fetchInviteEmailPreview.mockResolvedValue({
-				subject: "Priya invited you to Acme",
-				html: "<!DOCTYPE html><html><body><h1>You're invited to Acme</h1></body></html>",
-				text: "You're invited to Acme",
-				canSend: true,
-			});
-			api.sendTestInviteEmail.mockResolvedValue({ to: "priya@example.com", emailDelivery: "sent" });
-			const screen = await renderPage("members");
-			await screen.getByRole("button", { name: "Add member" }).click();
-			await userEvent.fill(screen.getByLabelText("Email addresses"), "sam@example.com");
-			await screen.getByRole("button", { name: "Preview email" }).click();
-
-			const frame = screen.getByTitle("Invitation email preview");
-			await expect.element(frame).toBeVisible();
-			expect(frame.element().getAttribute("sandbox")).toBe("");
-			expect(frame.element().getAttribute("srcdoc")).toContain("You're invited to Acme");
-			await expect.element(screen.getByText("Priya invited you to Acme")).toBeVisible();
-			expect(api.fetchInviteEmailPreview).toHaveBeenCalledWith("org-1", {
-				role: 30,
-				email: "sam@example.com",
-			});
-
-			await screen.getByRole("button", { name: "Send me a test" }).click();
-			await vi.waitFor(() =>
-				expect(api.sendTestInviteEmail).toHaveBeenCalledWith("org-1", { role: 30 }),
-			);
-			await expect.element(screen.getByText("Test email sent to priya@example.com")).toBeVisible();
-			expect(api.addMember).not.toHaveBeenCalled();
-		});
-
-		it("resends a pending invitation", async () => {
-			api.resendInvite.mockResolvedValue({
-				email: "new@example.com",
-				expiresAt: "2026-12-10T00:00:00.000Z",
-				emailDelivery: "sent",
-			});
-			const screen = await renderPage("invites");
-			await screen.getByRole("button", { name: "Resend invitation" }).click();
-
-			await vi.waitFor(() =>
-				expect(api.resendInvite).toHaveBeenCalledWith("org-1", "new@example.com"),
-			);
-			await expect.element(screen.getByText("Invitation sent to new@example.com")).toBeVisible();
-		});
-	});
-
-	it("renews a pending invitation and shows its link when no email provider is active", async () => {
-		api.resendInvite.mockResolvedValue({
-			email: "new@example.com",
-			expiresAt: "2026-12-10T00:00:00.000Z",
-			inviteUrl: "https://admin.example.com/_emdash/admin/invite/accept?token=renewed",
-		});
-		const screen = await renderPage("invites");
-		await screen.getByRole("button", { name: "Resend invitation" }).click();
-
-		await expect
-			.element(
-				screen.getByText("https://admin.example.com/_emdash/admin/invite/accept?token=renewed"),
-			)
-			.toBeVisible();
-	});
-
-	it("refuses a list with something that isn't an email address", async () => {
-		const screen = await renderPage("members");
-		await screen.getByRole("button", { name: "Add member" }).click();
-		await userEvent.fill(screen.getByLabelText("Email addresses"), "sam@example.com, not-an-email");
-
-		await expect.element(screen.getByText("Not an email address: not-an-email")).toBeVisible();
-		await expect
-			.element(screen.getByRole("dialog").getByRole("button", { name: "Add 1 member" }))
-			.toBeDisabled();
-	});
-
-	it("opens a member's site roles and closes with Done", async () => {
-		const screen = await renderPage("members");
-		await screen.getByRole("button", { name: "Site roles of Ravi" }).click();
-		const dialog = screen.getByRole("dialog", { name: "Site roles of Ravi" });
-		await expect.element(dialog.getByText("Brand A")).toBeVisible();
-		await dialog.getByRole("button", { name: "Done" }).click();
-		await expect.element(dialog).not.toBeInTheDocument();
 	});
 
 	describe("editing a site", () => {
@@ -596,7 +271,7 @@ describe("OrganizationPage", () => {
 	});
 });
 
-describe("OrganizationPage teams", () => {
+describe("TeamsSection", () => {
 	const brand = {
 		id: "team-brand",
 		orgId: "org-1",
@@ -605,8 +280,20 @@ describe("OrganizationPage teams", () => {
 		memberIds: ["u-ravi"],
 	};
 
+	function renderTeams(detail = org({ teams: [brand] })) {
+		const queryClient = new QueryClient({
+			defaultOptions: { queries: { retry: false }, mutations: { retry: false } },
+		});
+		return render(
+			<Toasty>
+				<QueryClientProvider client={queryClient}>
+					<TeamsSection org={detail} />
+				</QueryClientProvider>
+			</Toasty>,
+		);
+	}
+
 	beforeEach(() => {
-		api.fetchOrganization.mockResolvedValue(org({ teams: [brand] }));
 		api.createTeam.mockResolvedValue({ ...brand, id: "team-legal", slug: "legal", name: "Legal" });
 		api.updateTeam.mockResolvedValue(brand);
 		api.deleteTeam.mockResolvedValue(undefined);
@@ -615,14 +302,14 @@ describe("OrganizationPage teams", () => {
 	});
 
 	it("lists each team with its handle and members", async () => {
-		const screen = await renderPage("teams");
+		const screen = await renderTeams();
 		await expect.element(screen.getByRole("heading", { name: "Teams" })).toBeInTheDocument();
 		await expect.element(screen.getByText("@brand")).toBeInTheDocument();
 		await expect.element(screen.getByText("1 member")).toBeInTheDocument();
 	});
 
 	it("creates a team with a slug taken from its name", async () => {
-		const screen = await renderPage("teams");
+		const screen = await renderTeams();
 		await screen.getByRole("button", { name: "Create team" }).click();
 		await userEvent.fill(screen.getByRole("dialog").getByLabelText("Name"), "Legal and Compliance");
 		await screen.getByRole("dialog").getByRole("button", { name: "Create team" }).click();
@@ -635,7 +322,7 @@ describe("OrganizationPage teams", () => {
 	});
 
 	it("sends only what changed when a team is renamed", async () => {
-		const screen = await renderPage("teams");
+		const screen = await renderTeams();
 		await screen.getByRole("button", { name: "Edit Brand", exact: true }).click();
 		await userEvent.fill(screen.getByRole("dialog").getByLabelText("Name"), "Brand and design");
 		await screen.getByRole("dialog").getByRole("button", { name: "Save" }).click();
@@ -647,7 +334,7 @@ describe("OrganizationPage teams", () => {
 	});
 
 	it("adds an organization member to a team and takes another out", async () => {
-		const screen = await renderPage("teams");
+		const screen = await renderTeams();
 		await screen.getByRole("button", { name: "Members", exact: true }).click();
 		const dialog = screen.getByRole("dialog");
 		await expect.element(dialog.getByRole("list", { name: "Team members" })).toBeInTheDocument();
@@ -665,49 +352,15 @@ describe("OrganizationPage teams", () => {
 	});
 
 	it("deletes a team after confirming", async () => {
-		const screen = await renderPage("teams");
+		const screen = await renderTeams();
 		await screen.getByRole("button", { name: "Delete Brand" }).click();
 		await expect.element(screen.getByRole("heading", { name: "Delete team?" })).toBeInTheDocument();
 		await screen.getByRole("button", { name: "Delete", exact: true }).click();
 		await vi.waitFor(() => expect(api.deleteTeam).toHaveBeenCalledWith("org-1", "team-brand"));
 	});
 
-	it("invites people straight into the teams chosen in Add member", async () => {
-		const screen = await renderPage("members");
-		await screen.getByRole("button", { name: "Add member" }).click();
-		const dialog = screen.getByRole("dialog");
-		await userEvent.fill(dialog.getByLabelText("Email addresses"), "sam@example.com");
-		await dialog.getByRole("checkbox", { name: "Brand" }).click();
-		await dialog.getByRole("button", { name: "Add 1 member" }).click();
-		await vi.waitFor(() =>
-			expect(api.addMember).toHaveBeenCalledWith("org-1", {
-				email: "sam@example.com",
-				role: 30,
-				teamIds: ["team-brand"],
-			}),
-		);
-	});
-
-	it("names the teams a pending invitation joins", async () => {
-		api.fetchOrganization.mockResolvedValue(
-			org({
-				teams: [brand],
-				invites: [
-					{
-						email: "new@example.com",
-						role: 30,
-						createdAt: "2026-11-24T00:00:00.000Z",
-						teamIds: ["team-brand"],
-					},
-				],
-			}),
-		);
-		const screen = await renderPage("invites");
-		await expect.element(screen.getByRole("cell", { name: "Joins Brand" })).toBeInTheDocument();
-	});
-
 	it("shows teams without controls to members who can't manage the organization", async () => {
-		api.fetchOrganization.mockResolvedValue(
+		const screen = await renderTeams(
 			org({
 				canManageMembers: false,
 				canManageSites: false,
@@ -716,7 +369,6 @@ describe("OrganizationPage teams", () => {
 				teams: [brand],
 			}),
 		);
-		const screen = await renderPage("teams");
 		await expect.element(screen.getByText("@brand")).toBeInTheDocument();
 		expect(screen.getByRole("button", { name: "Create team" }).elements()).toHaveLength(0);
 		expect(screen.getByRole("button", { name: "Delete Brand" }).elements()).toHaveLength(0);
